@@ -413,7 +413,8 @@ are two coordinates, filled rows fire where they are below 5, and three `Rows` r
 example : [wideCount [], wideCount [[], []], wideCount [[("WN", .value "9")], [("WN", .value "1")], [("WN", .value "1")]],
       wideCount [] [[], [], []]] = [some 1, some 2, some 2, some 3] := by native_decide
 
-/-- The kill fixture for the instantiated-only seam of the Q2 proposal's gate 3: a rule every slot fails,
+/-- The kill fixture for the instantiated-only rule-iteration seam, gate 3 of a12-dmkits' test data generator
+spec (`docs/TEST-DATA-GENERATOR-SPEC.md` there): a rule every slot fails,
 an empty read as `0` and a value on one side of 5 or the other. In both regimes it fires on a document
 with no row, so with `Anchor` absolute-required no document is accepted, while a scan of instantiated
 rows alone accepts one with `Anchor` filled and no row, and replay rejects that witness. -/
