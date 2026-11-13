@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, adds **computation-table analysis** to the test data generator: for the table that computes one target of a model, whether its guard can hold, whether each alternative is ever selected, whether two alternatives overlap, whether it has a gap and whether its scan can abort, each with a witness document when it does. a12-dmkits' [feature gaps](../../a12-rulekit/docs/FEATURE-GAPS.md#4-deferred--out-of-scope--wont-build) record it as Q3, deferred behind a reopen trigger, and the generator spec excludes "Q3 computation-table partition"; the owner's consumer order of 2026-10-30 reopens it, and it takes a fresh gap ID there.
 
-The question reuses the generator as handed back for Q2-P10 and extended for Q2-P11, rule reachability: profile `test-data-v1`, kernel 31.3.1, DM 29.8.0, the encoder, solver protocol, model check, row bounds and Q2-P3 domains, unchanged in meaning, and the interpreter replay, whose acceptance check Q3 replaces by the scan check below. `model generate-test-data`, `model detect-contradictions` and the Q2-P11 operation keep their semantics and result bytes. Work starts from the Q2-P11 implementation or its successor.
+The question reuses the generator as handed back for Q2-P10 and extended for Q2-P11, rule reachability: profile `test-data-v1`, kernel 31.3.1, DM 29.8.0, the encoder, solver protocol, model check, row bounds and Q2-P3 domains, unchanged in meaning, and the interpreter replay, whose acceptance check Q3 replaces by the scan check below. `model generate-test-data`, `model detect-contradictions` and the Q2-P11 operation keep their semantics and result bytes. Work starts once the Q2-P11 implementation is committed, from it or a successor.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -15,8 +15,9 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Item | Owner of the statement | Executable check |
 |---|---|---|
 | Which table | [Q2-P12 `table`](PLAN.md#q2-preparation-checklist) | `Split` in [`ComputationTableControlLocks.lean`](../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
-| The five questions | [Q2-P12 `question`](PLAN.md#q2-preparation-checklist) | `answers` in the same file, over every listed document, a superset of the searched ones; on the control capture the two give the same answers |
-| Whose truth | [Q2-P12 `level`](PLAN.md#q2-preparation-checklist) | `EmptyZero`, `Unknown`, `PoisonRead`, `PoisonDirect` |
+| The five questions | [Q2-P12 `question`](PLAN.md#q2-preparation-checklist) | `answers` in the same file, over the listed documents, which cover every cell class the search ranges over |
+| Whose truth | [Q2-P12 `level`](PLAN.md#q2-preparation-checklist) | `EmptyZero`, `Unknown`, `PoisonRead`, `Short`, `PoisonDirect` |
+| What is admitted | [Q2-P12 `admitted`](PLAN.md#q2-preparation-checklist) | — |
 | What a result names | [Q2-P12 `result`](PLAN.md#q2-preparation-checklist) | — |
 | Separating controls | [Q2-P12 `controls`](PLAN.md#q2-preparation-checklist), [controls checkpoint](sources/kernel-31-calibration-probes.md#src-q3-computation-table-controls) | [`ComputationTableControlLocks.lean`](../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
 
@@ -24,40 +25,39 @@ In short: a target's table concatenates the alternatives of every computation fo
 
 ## The questions
 
-Per target, over the searched documents:
+Per admitted target, over the searched documents, alternatives numbered 1, 2, … in table order:
 
-| Answer | Holds when some searched document |
-|---|---|
-| `guarded` | makes a common precondition of the table known-true, an absent one counting as true |
-| `selected(i)` | has a scan that selects alternative `i`; an alternative known-true only where an earlier one is is shadowed |
-| `overlap(i, j)`, `i < j` | makes both alternatives' joined preconditions known-true; selection resolves it for `i` |
-| `gap` | makes a common precondition known-true while every alternative falls through, leaving the target without a value |
-| `aborts` | has a scan that reaches a poisoned read before selecting |
+| Answer | Holds when some searched document | The replay shows |
+|---|---|---|
+| `guarded` | has a scan of the declarations' common preconditions in table order, an absent one being true, that reaches a known-true one before any poisoned read | that guard scan selecting |
+| `selected(i)` | has a scan that selects alternative `i`; it is shadowed when an earlier alternative is known-true wherever it is | alternatives before `i` falling through cleanly, `i` known-true, the target holding `i`'s operation's outcome |
+| `overlap(i, j)`, every pair `i < j` | makes both joined preconditions known-true, each judged on its own | `i` and `j` known-true |
+| `gap` | is guarded while every alternative falls through cleanly | the guard scan selecting, every alternative falling through, the target a clean no value |
+| `aborts` | has a scan that reaches a poisoned read before selecting | the alternatives before it falling through, it poisoned, the target poisoned |
 
-A poisoned read arises inside the searched documents only from a computed field, since a searched document holds no formally invalid value: the `PoisonRead` control's `Src` divides by zero. So `aborts` needs the operations of the computed fields a table's preconditions read, transitively, in dependency order.
+A precondition's state is known-true, a clean fall-through or poisoned, judged on its own as the probes of `QTable` do, not only where the scan reaches it; `overlap(i, j)` needs `j`'s state where the scan stops at `i`. Within the admitted constructs a poisoned read arises only from a computed operand, since a searched document holds no formally invalid value; `PoisonRead`'s `Src` divides by zero. So the encoding carries each computed operand's full outcome in dependency order: its value, a clean no value read as empty, or poison ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty), [§3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons)).
 
 ## The searched documents
 
-The searched documents are those the generator searches for Q2 under `test-data-v1`'s sample form, except that a computed field's cell is no search variable: a compute call strips it and reads only the value computed in that call ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty)). So `solverReportedUnsatWithinBounds` means that no searched document has the answer's property.
+The searched documents are those the generator searches for Q2 under `test-data-v1`'s sample form, with no computed field's cell present: a compute call strips it and reads only the value computed in that call ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty)), and an absent cell keeps the kernel's change projection from hiding a computed value equal to a stored one. A witness holds no computed field. So `solverReportedUnsatWithinBounds` means that no searched document has the answer's property.
 
 ## Responsibilities
 
-- **a12-dmkits** encodes each question over the computation account above, constrains no rule of the model, and replays each decoded witness through the interpreter's computation engine: the witness is `verifiedSat` only when the replay shows the claimed preconditions' states and the target's outcome; a replay the interpreter does not support stays `replayRejected`.
-- **Admission** extends the generator's for this question only: a model's computations are admitted when every target and every field they read lie in `test-data-v1`'s admitted fields and groups and every precondition and operation uses only constructs the profile admits in rules. Admission stays whole-model, so a model outside it answers every target with that refusal. Q2's own answers for models with computations are FC1's, a later request.
-- **Repeatable groups.** A target in a repeatable group scans each row independently ([spec/09 §5.3](../spec/09-computations.md#53-selection-across-alternatives-and-declarations)), so an answer holds when it holds at some row. No gate checks this, since no control holds a repeatable group.
+- **Admission is per target.** A target is admitted when [Q2-P12 `admitted`](PLAN.md#q2-preparation-checklist) admits it: a nonrepeatable Number target whose table and whose computed operands, transitively, use only the listed constructs, each in `test-data-v1`'s admitted fields and groups, the profile's refused shapes, such as the nested-power base, staying refused. Any other target is answered with a refusal naming the first construct outside the list. The model's validation rules constrain nothing. FC1, a later request, admits the rest, repeatable and non-Number targets among them, and Q2's own answers for models with computations.
+- **a12-dmkits** encodes each question over the computation account above and replays each decoded witness: the witness is `verifiedSat` only when the replay shows what the table's third column states. The interpreter's `compute` reports only targets, so the recommended replay runs a derived model: the input model plus, for the guard scan and for each alternative's joined precondition, a probe computation computing 1 under it alone, and for each probe and for the target a status probe `[P] + 1` that computes 2, 1 or no value for known-true, a clean fall-through and poison, as `QTable` does. That route needs no interpreter change; if a12-dmkits extends the interpreter instead, moving its pinned source is a12-dmkits' decision. A replay the interpreter does not support stays `replayRejected`.
 - **This repository** owns the semantics in `spec/` and the contract in Q2-P12, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
 ## Public surface
 
-Recommended, a12-dmkits deciding: a verb of its own, for example `model analyze-computations`, asking every computed target of the model by default and one target given by its element path, repeatable. A path naming no computed target is a usage error, not a result.
+Recommended, a12-dmkits deciding: a verb of its own, for example `model analyze-computations`, asking every computed target of the model by default and one target given by its element path, repeatable, answered in the order given with repeats kept, as Q2-P11's verb does. A path naming no computed target is a usage error, not a result.
 
 ## Versioned bytes of a result
 
-Per target: its element path, each alternative by its declaration's element path and its position there, and per answer the generator's result under the generator's labels. On `verifiedSat` the result carries the witness document and the replay's preconditions' states and target outcome. On `solverReportedUnsatWithinBounds` it carries `declaredCapacities` and `searchedRowBounds`. The result names its own contract revision, the a12-kernel-lean revision the hand-off pins, in a field of its own. The byte layout is a12-dmkits'.
+Per target: its element path, each alternative by its declaration's element path and its 1-based position there, and per answer the generator's result under the generator's labels, or the target's refusal. On `verifiedSat` the result carries the witness document and the replay's precondition states and target outcome. On `solverReportedUnsatWithinBounds` it carries `declaredCapacities` and `searchedRowBounds`. The result names its own contract revision, the a12-kernel-lean revision the hand-off pins, in a field of its own. The byte layout is a12-dmkits'.
 
 ## Acceptance gates
 
-1. **Controls.** For the retained control model [`QTable.json`](../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/QTable.json), the eight tables `XT` answer as the `answers` lock states, alternatives numbered in table order:
+1. **Controls.** For the retained control model [`QTable.json`](../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/QTable.json), the nine tables `XT` answer as the `answers` lock states:
 
    | Target | `guarded` | `selected(1)`, `selected(2)` | `overlap(1, 2)` | `gap` | `aborts` |
    |---|---|---|---|---|---|
@@ -67,24 +67,27 @@ Per target: its element path, each alternative by its declaration's element path
    | `UnknownT` | yes | yes, yes | no | yes | no |
    | `SplitT` | yes | yes, yes | yes | no | no |
    | `PoisonReadT` | yes | no, yes | no | no | yes |
+   | `ShortT` | yes | no, yes | no | yes | no |
    | `EmptyZeroT` | yes | yes, yes | no | no | no |
    | `PoisonDirectT` | yes | no, yes | no | no | no |
 
-   "yes" is `verifiedSat`, "no" `solverReportedUnsatWithinBounds`. The model's probe targets (`XGuard`, `XAlt<i>`, their status probes `…S` and `Src`) are computed targets too; their answers are not gated.
-2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute`, under kernel 31.3.1, both strategies agreeing. Compute reports only targets, so the kernel side reads a precondition's state off a probe computation as `QTable` does: one computing 1 under that precondition alone, and a status probe `[P] + 1` that computes 2, 1 or no value for known-true, a clean fall-through and poison.
-3. **Seeded mutations.** One mutant at each named seam is killed by a control answer. A kill is any answer other than the expected one, `replayRejected` included.
-   - A common precondition ignored: killed by `DisabledT`.
+   "yes" is `verifiedSat`, "no" `solverReportedUnsatWithinBounds`. The model's probe targets (`XGuard`, `XAlt<i>`, their status probes `…S` and `Src`) are admitted targets too; their answers are not gated.
+2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute`, under kernel 31.3.1, both strategies agreeing, each side reading the states off the derived model's probes.
+3. **Seeded mutations.** One mutant at each named seam is killed by a control answer. A kill is any answer other than the expected one, `replayRejected` included, so a runner requiring a settled answer to flip needs that rule relaxed here; most of these mutants are caught by the replay.
+   - A common precondition ignored: killed by `DisabledT`'s `guarded`.
    - Alternatives judged unordered, so a known-true alternative counts as selected behind an earlier one: killed by `OverlapT`'s `selected(2)`.
    - One table per declaration instead of the target's combined table: killed by `SplitT`'s `gap`.
    - An empty Boolean read as `false`, so UNKNOWN selects a negative comparison: killed by `UnknownT`'s `gap`.
    - Validation's account for an empty Number in a precondition, UNKNOWN instead of 0: killed by `EmptyZeroT`'s `gap`.
    - A poisoned read treated as a fall-through: killed by `PoisonReadT`'s `aborts`.
+   - `And` evaluated eagerly, so a right side behind a false left is read: killed by `ShortT`'s `aborts`.
    - A division by zero inside a precondition treated as poison: killed by `PoisonDirectT`'s `aborts`.
+   - A computed operand encoded by its poison alone, its value left free: killed by `PoisonReadT`'s `selected(1)`.
 
 ## Handback
 
-The committed a12-dmkits revision and the one command that runs gates 1 to 3, together with the test data generator's gates 1 to 4 and Q2-P9's, Q2-P10's and Q2-P11's gates still passing at that revision. Per control target: each answer and its witness. The mutation kill table. Any semantic disagreement as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
+The committed a12-dmkits revision and the one command that runs gates 1 to 3, together with the test data generator's gates 1 to 4 and Q2-P9's, Q2-P10's and Q2-P11's gates still passing at that revision. Per control target: each answer and its witness. The mutation kill table. Any semantic disagreement as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry; an interpreter disagreement with the kernel on `QTable` is such a finding.
 
 ## Excluded
 
-Q2's own answers for models with computations (FC1); documents holding formally invalid values or leaving a required cell empty; key-joined and parallel targets, which the profile's lack of index fields already excludes; a computed field's stored value, which a compute call strips; the value an operation computes beyond whether it poisons a precondition that reads it; partial validation; certified UNSAT.
+Targets and constructs outside Q2-P12 `admitted` (FC1); Q2's own answers for models with computations (FC1); documents holding formally invalid values or leaving a required cell empty; a computed field's stored value, which a compute call strips; the value the table's own target computes beyond poison and no value; partial validation; certified UNSAT.
