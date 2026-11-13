@@ -22,7 +22,8 @@ holds five models, each over every cell class of its fields, the root missing in
 
 `CUnsat`'s four single-removal models, each without one of `TComp`, `TFilled`, `ASmall` and `TLarge`,
 each accept a document, so the four form an irreducible contradiction explanation with the computation
-among them: an explanation drawn from authored rules alone cannot remove its generated rule. Every row
+among them: an explanation drawn from authored rules alone cannot remove its generated rule. So do
+`COverlap`'s three, without `UComp`, `UFilled` and `ALarge`. Every row
 agrees with the Kernel on both relations, both strategies agreeing, and each model's answer is
 then judged by Lean alone over the listed documents. -/
 
@@ -35,23 +36,32 @@ row disagrees or is undecided. -/
 private def accepts (modelText requestText artifactText : String) : Option Bool :=
   (agreed modelText requestText artifactText).map (·.any (·.1))
 
-private def removalModel : String → String
-  | "noTComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noTComp.json"
-  | "noTFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noTFilled.json"
-  | "noASmall" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noASmall.json"
-  | _ => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noTLarge.json"
+private def capture (file : String) : String := match file with
+  | "CUnsat-noTComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noTComp.json"
+  | "CUnsat-noTFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noTFilled.json"
+  | "CUnsat-noASmall" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noASmall.json"
+  | "CUnsat-noTLarge" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat-noTLarge.json"
+  | "COverlap-noUComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/COverlap-noUComp.json"
+  | "COverlap-noUFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/COverlap-noUFilled.json"
+  | "COverlap-noALarge" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/COverlap-noALarge.json"
+  | "request-CUnsat-noTComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noTComp.json"
+  | "request-CUnsat-noTFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noTFilled.json"
+  | "request-CUnsat-noASmall" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noASmall.json"
+  | "request-CUnsat-noTLarge" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noTLarge.json"
+  | "request-COverlap-noUComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-COverlap-noUComp.json"
+  | "request-COverlap-noUFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-COverlap-noUFilled.json"
+  | "request-COverlap-noALarge" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-COverlap-noALarge.json"
+  | "artifact-CUnsat-noTComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noTComp.json"
+  | "artifact-CUnsat-noTFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noTFilled.json"
+  | "artifact-CUnsat-noASmall" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noASmall.json"
+  | "artifact-CUnsat-noTLarge" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noTLarge.json"
+  | "artifact-COverlap-noUComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-COverlap-noUComp.json"
+  | "artifact-COverlap-noUFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-COverlap-noUFilled.json"
+  | _ => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-COverlap-noALarge.json"
 
-private def removalRequest : String → String
-  | "noTComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noTComp.json"
-  | "noTFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noTFilled.json"
-  | "noASmall" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noASmall.json"
-  | _ => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CUnsat-noTLarge.json"
-
-private def removalArtifact : String → String
-  | "noTComp" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noTComp.json"
-  | "noTFilled" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noTFilled.json"
-  | "noASmall" => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noASmall.json"
-  | _ => include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CUnsat-noTLarge.json"
+/-- Whether the removal model `name` accepts some listed document, every row agreeing with the Kernel. -/
+private def removalAccepts (name : String) : Option Bool :=
+  accepts (capture name) (capture s!"request-{name}") (capture s!"artifact-{name}")
 
 example : accepts
     (include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CUnsat.json")
@@ -83,9 +93,21 @@ example : accepts
     (include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CRows.json") =
     some true := by native_decide
 
-/-- Each single removal from `CUnsat` admits a document, over the same listed documents. -/
-example : ["noTComp", "noTFilled", "noASmall", "noTLarge"].all (fun removal =>
-    accepts (removalModel removal) (removalRequest removal) (removalArtifact removal) == some true) = true := by
+/-- Each single removal from `CUnsat` and from `COverlap` admits a document, over the same listed documents. -/
+example : ["CUnsat-noTComp", "CUnsat-noTFilled", "CUnsat-noASmall", "CUnsat-noTLarge", "COverlap-noUComp",
+    "COverlap-noUFilled", "COverlap-noALarge"].all (removalAccepts · == some true) = true := by
+  native_decide
+
+/-- `CRows`' `Y` is fillable: some accepted listed document fills it in a row, so its per-row generated rule
+is met there rather than skipped. -/
+example : (do
+    let modelText := include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/CRows.json"
+    let requestText := include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/request-CRows.json"
+    let rows ← agreed modelText requestText
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1-computed-samples-2026-11-13/artifact-CRows.json")
+    let documents ← requestDocuments requestText
+    pure ((rows.zip documents).any fun ((messageFree, _), document) =>
+      messageFree && (document.compress.splitOn "\"Y\"").length > 1)) == some true := by
   native_decide
 
 end A12Kernel.Dm.ComputedSampleControlLocks
