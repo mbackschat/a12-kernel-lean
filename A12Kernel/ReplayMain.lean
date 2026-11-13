@@ -228,6 +228,7 @@ import A12Kernel.Reference.Dm.ComputationErrorCodeLocks
 import A12Kernel.Reference.Dm.CapturedHavingScopeLocks
 import A12Kernel.Reference.Dm.ExplainedUnsatControlLocks
 import A12Kernel.Reference.Dm.FillabilityControlLocks
+import A12Kernel.Reference.Dm.RuleReachabilityControlLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 

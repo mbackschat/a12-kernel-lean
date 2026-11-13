@@ -1,0 +1,267 @@
+{
+ "header": {
+  "id": "QReach_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QReach_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/Dead",
+        "name": "Dead",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "Dead",
+         "errorCondition": "[N] > 5 And [N] < 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Dead"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/Live",
+        "name": "Live",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "Live",
+         "errorCondition": "[N] > 1 And [N] < 4",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Live"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/LiveWarning",
+        "name": "LiveWarning",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "LiveWarning",
+         "errorCondition": "[N] > 1 And [N] < 4",
+         "severity": "WARNING",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "LiveWarning"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/BoundDead",
+        "name": "BoundDead",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "BoundDead",
+         "errorCondition": "[N] > 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "BoundDead"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/BoundLive",
+        "name": "BoundLive",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "BoundLive",
+         "errorCondition": "[N] >= 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "BoundLive"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/Unbounded",
+        "name": "Unbounded",
+        "Rule": {
+         "errorEntityRelPath": "../M",
+         "errorCode": "Unbounded",
+         "errorCondition": "[M] > 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Unbounded"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/EmptyLive",
+        "name": "EmptyLive",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "EmptyLive",
+         "errorCondition": "FieldNotFilled(N) And FieldNotFilled(M)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EmptyLive"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/GateDead",
+        "name": "GateDead",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "GateDead",
+         "errorCondition": "[N] < 1 And FieldNotFilled(N) And FieldNotFilled(M)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GateDead"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Req",
+     "name": "Req",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Req/R",
+        "name": "R",
+        "Field": {
+         "fieldType": {
+          "type": "BooleanType",
+          "BooleanType": {}
+         },
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Req/RequiredDead",
+        "name": "RequiredDead",
+        "Rule": {
+         "errorEntityRelPath": "../R",
+         "errorCode": "RequiredDead",
+         "errorCondition": "FieldNotFilled(R)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RequiredDead"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Req/RequiredLive",
+        "name": "RequiredLive",
+        "Rule": {
+         "errorEntityRelPath": "../R",
+         "errorCode": "RequiredLive",
+         "errorCondition": "[R] == False",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RequiredLive"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
