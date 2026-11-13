@@ -1,0 +1,134 @@
+{
+ "header": {
+  "id": "COverlap_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "COverlap_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/U",
+        "name": "U",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/UComp",
+        "name": "UComp",
+        "Computation": {
+         "computedFieldRelPath": "../U",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "[A] > 0"
+          },
+          {
+           "operation": "2",
+           "precondition": "[A] > 4"
+          }
+         ],
+         "errorCode": "UComp",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UFilled",
+        "name": "UFilled",
+        "Rule": {
+         "errorEntityRelPath": "../U",
+         "errorCode": "UFilled",
+         "errorCondition": "FieldNotFilled(U)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ALarge",
+        "name": "ALarge",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "ALarge",
+         "errorCondition": "[A] < 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ALarge"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

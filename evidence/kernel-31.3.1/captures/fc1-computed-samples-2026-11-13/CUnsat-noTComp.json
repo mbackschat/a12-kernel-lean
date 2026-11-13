@@ -1,0 +1,126 @@
+{
+ "header": {
+  "id": "CUnsat_noTComp_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CUnsat_noTComp_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 20
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TFilled",
+        "name": "TFilled",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TFilled",
+         "errorCondition": "FieldNotFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ASmall",
+        "name": "ASmall",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "ASmall",
+         "errorCondition": "[A] > 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ASmall"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TLarge",
+        "name": "TLarge",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TLarge",
+         "errorCondition": "[T] < 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TLarge"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

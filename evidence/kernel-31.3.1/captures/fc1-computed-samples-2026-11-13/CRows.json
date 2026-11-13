@@ -1,0 +1,139 @@
+{
+ "header": {
+  "id": "CRows_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CRows_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 3
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 8
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/Rows/YComp",
+           "name": "YComp",
+           "Computation": {
+            "computedFieldRelPath": "../Y",
+            "computationAlternatives": [
+             {
+              "operation": "[X] * 2"
+             }
+            ],
+            "errorCode": "YComp",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "YComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Rows/YFilled",
+           "name": "YFilled",
+           "Rule": {
+            "errorEntityRelPath": "../Y",
+            "errorCode": "YFilled",
+            "errorCondition": "FieldFilled(X) And FieldNotFilled(Y)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "YFilled"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Rows/YNotFour",
+           "name": "YNotFour",
+           "Rule": {
+            "errorEntityRelPath": "../Y",
+            "errorCode": "YNotFour",
+            "errorCondition": "[Y] == 4",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "YNotFour"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

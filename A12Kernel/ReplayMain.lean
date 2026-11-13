@@ -231,6 +231,7 @@ import A12Kernel.Reference.Dm.FillabilityControlLocks
 import A12Kernel.Reference.Dm.RuleReachabilityControlLocks
 import A12Kernel.Reference.Dm.ComputationTableControlLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
+import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 

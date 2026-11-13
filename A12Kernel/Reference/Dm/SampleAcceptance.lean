@@ -3,12 +3,15 @@ import A12Kernel.Reference.Dm.Document
 import A12Kernel.Reference.Dm.Validate
 import A12Kernel.Reference.Dm.Replay
 import A12Kernel.Reference.Dm.LocalizedTextBinding
+import A12Kernel.Reference.Dm.GeneratedComputationRule
 
 /-! # Message-free and error-free acceptance of a document
 
 [spec/10 §2](../../../spec/10-validation-and-polarity.md#2-severity-is-metadata) defines both relations
 over full validation's message set: every rule of the model, run on the checked document that carries its
-generated mandatory findings, plus the built-in findings. Every built-in finding reports ERROR there, so a
+generated mandatory findings, plus the built-in findings. A computation runs there as the ERROR rule it
+generates ([spec/09 §6](../../../spec/09-computations.md#6-the-implicit-validation-rule-precisely)), so its
+computed field is an ordinary cell of the document, checked only once filled. Every built-in finding reports ERROR there, so a
 cell with any finding rejects the document under both relations, while a rule's message counts against
 error-free acceptance only when its own severity is ERROR.
 
@@ -37,7 +40,8 @@ def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : 
   let checked ← (checkDocument prepared locale input.data).toOption
   let validated ← checked.fullValidationDocument.toOption
   let builtin := validated.checkedCells.any (!·.cell.findings.isEmpty)
-  let messages ← dm.rules.flatMapM fun rule => do
+  let generated ← dm.computations.mapM (·.generatedRule? language)
+  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
     let checkedRule ← (checkValidationRule dm language rule world).toOption
     (runValidationRule world validated checkedRule).toOption
   pure { messageFree := !builtin && messages.isEmpty
