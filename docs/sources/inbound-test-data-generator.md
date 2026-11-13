@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-13"></a>
+## Reviewed the 2026-11-13 Q2-P11 handback: rule reachability passes gates 1 to 3 and every witness fires its rule under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261113T222305Z-q1-handback`, posted on the owner's agent channel, with its evidence archive (SHA-256 `3e2b237087ba90536e065d3d86c1f177e9b46322318f588b4490b8f5be3bd5ba`), kept as no file here.
+- `revision`: a12-dmkits `d19a237ee76b05751de0c647ce3f9e4b69a72de5` on `feature/q2`, read with `git` only, a descendant of `2b724e0f149acc706531b3351cc5a5d93f304104` whose three commits change no interpreter source; the contract read is a12-kernel-lean `cb25400dc31fd63ef131c456a58ddd9c6052068a`, named in the result's `reachabilityContractRevision`.
+- `oracle`: kernel 31.3.1, both strategies, through `:adapter:kernelProbe` on dmtool 0.16.0 at the clean producer `d19a237ee`, read from the archive, and re-run here for the six witnesses on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each fires its rule, both strategies agreeing, and Lean's firings equal the Kernel's on all six.
+- `gates`: `scripts/run-typescript.sh 'Reachability gates' scripts/typescript/tdg-reachability-gates.ts <fresh output directory>`, reported passing gates 1 to 3 with Q2's gates 1 to 4 and Q2-P9's and Q2-P10's gates 1 to 3. Re-run here at the clean `d19a237ee` on 2026-11-13: gates 1 to 3 passed; the retained Q2 stages stopped at their capture because a12-dmkits' own Q3 work had begun editing its checkout during the run, which that capture refuses, so they rest on the archive's run record and its verified 324-entry manifest.
+- `answers`: `Dead`, `BoundDead`, `GateDead` and `RequiredDead` are `solverReportedUnsatWithinBounds`; `Live`, `LiveWarning`, `BoundLive`, `Unbounded`, `EmptyLive` and `RequiredLive` are `verifiedSat`, as [`RuleReachabilityControlLocks`](../../A12Kernel/Reference/Dm/RuleReachabilityControlLocks.lean) states. All six named mutants are killed, three by a changed solver answer and three through `replayRejected`.
+- `adopted`: no semantic change; the operation is `model detect-dead-rules`, and [Q2-P11](../PLAN.md#q2-preparation-checklist) is closed.
+
 <a id="src-inbound-2026-11-12a"></a>
 ## Reviewed the 2026-11-12a Q2-P10 handback: field fillability passes gates 1 to 3 and every witness agrees with Lean
 
