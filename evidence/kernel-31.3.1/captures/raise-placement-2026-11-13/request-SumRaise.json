@@ -1,0 +1,100 @@
+{
+ "model": "SumRaise.json",
+ "clock": "2026-11-13T10:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "sum-raise",
+   "documentInline": {
+    "P": {
+     "Big": 999999999999999,
+     "E2": 1000,
+     "E3": 144,
+     "F1": 0,
+     "Rows": [
+      {
+       "X": 1000
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sum-mixed",
+   "documentInline": {
+    "P": {
+     "Big": 999999999999999,
+     "E2": 1000,
+     "E3": 144,
+     "F1": 0,
+     "Rows": [
+      {
+       "X": 0
+      },
+      {
+       "X": 1000
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sum-control",
+   "documentInline": {
+    "P": {
+     "Big": 999999999999999,
+     "E2": 1000,
+     "E3": 144,
+     "F1": 0,
+     "Rows": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "guard-raise",
+   "documentInline": {
+    "P": {
+     "Big": 999999999999999,
+     "E2": 1000,
+     "E3": 144,
+     "F1": 1000,
+     "Rows": [
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "guard-control",
+   "documentInline": {
+    "P": {
+     "Big": 999999999999999,
+     "E2": 1000,
+     "E3": 144,
+     "F1": 0,
+     "Rows": [
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

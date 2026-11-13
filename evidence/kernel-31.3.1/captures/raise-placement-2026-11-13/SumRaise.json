@@ -1,0 +1,403 @@
+{
+ "header": {
+  "id": "SumRaise_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SumRaise_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Big",
+        "name": "Big",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -999999999999999,
+           "maxValue": 999999999999999
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E2",
+        "name": "E2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -1000,
+           "maxValue": 1000
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E3",
+        "name": "E3",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -1000,
+           "maxValue": 1000
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F1",
+        "name": "F1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -1000,
+           "maxValue": 1000
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": -1000,
+              "maxValue": 1000
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/SumT",
+        "name": "SumT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 2,
+           "minValue": -9999999999999,
+           "maxValue": 9999999999999
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/SumComp",
+        "name": "SumComp",
+        "Computation": {
+         "computedFieldRelPath": "../SumT",
+         "computationAlternatives": [
+          {
+           "operation": "SumOfTerms(Rows*, { { [Big] ^ [Rows/X] } ^ [E2] } ^ [E3])",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SumComp"
+          }
+         ],
+         "roundingMode": "RoundDown"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/SumTS",
+        "name": "SumTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 2,
+           "minValue": -9999999999999,
+           "maxValue": 9999999999999
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/SumSComp",
+        "name": "SumSComp",
+        "Computation": {
+         "computedFieldRelPath": "../SumTS",
+         "computationAlternatives": [
+          {
+           "operation": "[SumT] + 1",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SumSComp"
+          }
+         ],
+         "roundingMode": "RoundDown"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GuardT",
+        "name": "GuardT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -1000,
+           "maxValue": 1000
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/GuardComp",
+        "name": "GuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GuardT",
+         "computationAlternatives": [
+          {
+           "precondition": "{ { [Big] ^ [F1] } ^ [E2] } ^ [E3] > 0",
+           "operation": "1"
+          },
+          {
+           "precondition": "[F1] > 0",
+           "operation": "2"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GuardTS",
+        "name": "GuardTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -1000,
+           "maxValue": 1000
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/GuardSComp",
+        "name": "GuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GuardTS",
+         "computationAlternatives": [
+          {
+           "operation": "[GuardT] + 1"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/HavT",
+        "name": "HavT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -9999999999999,
+           "maxValue": 9999999999999
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/HavComp",
+        "name": "HavComp",
+        "Computation": {
+         "computedFieldRelPath": "../HavT",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(Rows*/X Having { { [Big] ^ [Rows/X] } ^ [E2] } ^ [E3] > 0)"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "HavComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/HavTS",
+        "name": "HavTS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -9999999999999,
+           "maxValue": 9999999999999
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/HavSComp",
+        "name": "HavSComp",
+        "Computation": {
+         "computedFieldRelPath": "../HavTS",
+         "computationAlternatives": [
+          {
+           "operation": "[HavT] + 1"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "HavSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/ShortT",
+        "name": "ShortT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -1000,
+           "maxValue": 1000
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/ShortComp",
+        "name": "ShortComp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortT",
+         "computationAlternatives": [
+          {
+           "precondition": "[F1] < 0 And { { [Big] ^ [F1] } ^ [E2] } ^ [E3] > 0",
+           "operation": "1"
+          },
+          {
+           "precondition": "[F1] > 0",
+           "operation": "2"
+          }
+         ],
+         "errorCodesToSuppress": [
+          "MVK_INVALID_COMPARE_DEC_PLACES"
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

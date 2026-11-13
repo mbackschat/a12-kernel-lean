@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-13-01"></a>
+### SPEC-2026-11-13-01 — A power's scale-range raise ends a computation from a `SumOfTerms` term, a `Having` filter and a precondition too
+
+- `status`: pending
+- `canonical`: [spec/04 §3](../spec/04-numbers-and-decimals.md#3-arithmetic-domain-failures-are-consumer-sensitive)'s computation bullet.
+- `delta`: Extends SPEC-2026-11-12-01's computation consumer beyond the operation's own arithmetic: a raise reached in a `SumOfTerms` term, which a division by zero there does not do, in a `Having` filter of the operation, or in a precondition ends the computation with `berechnungsWertFehler` at its target and poisons its readers; in a precondition it aborts the scan instead of falling through to a later alternative that holds. A raise behind an `And` already decided is never reached.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, both strategies agreeing, [raise-placement checkpoint](sources/kernel-31-calibration-probes.md#src-raise-placement).
+- `acceptance`: a12-dmkits' interpreter reproduces the kernel's computed outcomes and formal-error channel on all 5 rows of the capture, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-10-01"></a>
 ### SPEC-2026-11-10-01 — A document may write a value as a native `true`, `false` or `null`, and a Boolean field reads native `true` and `false` as its tokens
 

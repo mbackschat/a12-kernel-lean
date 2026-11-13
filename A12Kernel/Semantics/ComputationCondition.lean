@@ -59,6 +59,9 @@ inductive ComputationConditionError where
   | binding (error : EnvBindingError)
   | fieldFill (error : ComputationFillError)
   | groupContextRequired
+  /-- A numeric comparison reached a power whose product's decimal scale leaves the host's range; the
+  computation reading the condition ends there ([spec/04 §3](../../spec/04-numbers-and-decimals.md#3-arithmetic-domain-failures-are-consumer-sensitive)). -/
+  | powerScaleRange
   deriving Repr, DecidableEq
 
 /-- Scalar Number reads and structural coordinates share the ordinary arithmetic tree in guards. -/
@@ -336,7 +339,7 @@ def evalCheckedWith (condition : ComputationConditionOf Atom Predicate) (context
     (evaluatePredicate : Predicate → Except Error ComputationConditionResult) :
     Except Error ComputationConditionResult :=
   condition.evalComputationExcept fun
-    | .numeric comparison => comparison.evalComputationWith read
+    | .numeric comparison => comparison.evalComputationWith (some (primitiveError .powerScaleRange)) read
     | .predicate source => evaluatePredicate source
     | .fieldFilled field => pure (ComputationCondition.evalFieldFilled context field)
     | .fieldNotFilled field => pure ((observeCell .computation (context.read field)).evalComputationNotFilled)

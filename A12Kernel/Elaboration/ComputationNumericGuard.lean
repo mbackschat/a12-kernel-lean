@@ -19,6 +19,7 @@ inductive CheckedComputationConditionError where
 def CheckedComputationConditionError.toNumericFault :
     CheckedComputationConditionError → NumericComputationFault
   | .predicate (.indexSelection error) => .indexSelection error
+  | .primitive .powerScaleRange => .powerScaleRange
   | .primitive error => .guardBinding error
   | .numeric error => error
   | .predicate (.stringExpression error) => .stringExpression error

@@ -153,13 +153,12 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
     (addressing : StarAddressingError → Error) : Except Error NumericComputationResult := do
   let topology ← (checked.source.path.resolveInCapacity document outer).mapError addressing
   let lowered := checked.term.lowerForEvaluation
-  -- One kept row: add a value, add nothing for a division by zero, stop on poison. A row beyond the
-  -- capacity is never consumed, though the filter reads it.
+  -- One kept row: add a value, add nothing for a division by zero, stop on poison. A power's raise ends
+  -- the computation instead (`SumT` of the raise-placement checkpoint). A row beyond the capacity is
+  -- never consumed, though the filter reads it.
   let step (total : Rat) (row : Env) : Except Error (Rat ⊕ NumericComputationResult) := do
     if !topology.environments.contains row then return .inl total
-    -- A term's power raise reads as the domain failure the sum skips; the Kernel's answer on a term
-    -- is unmeasured (SG5), while a division by zero there is measured as skipped.
-    match ← lowered.evalComputation none
+    match ← lowered.evalComputation (some termContext.powerScaleRangeFailure)
         (HavingNumericAtom.readComputationResolving termContext { innerEnv := row, outerEnv := outer }) with
     | .value amount => pure (.inl (NumericArithmeticOp.add.eval total amount))
     | .domainFailure => pure (.inl total)

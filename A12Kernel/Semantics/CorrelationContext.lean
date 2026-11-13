@@ -215,6 +215,9 @@ structure ResolvingCorrelationContext (Error : Type) where
   unsupportedDateCalendar : Error
   temporalValueFailure : Error
   patternValueFailure : Error := temporalValueFailure
+  /-- A numeric comparison or term reached a power's scale-range raise, a reached value failure that ends
+  the computation as a temporal one does (spec/04 §3). -/
+  powerScaleRangeFailure : Error := temporalValueFailure
   worldUnavailable : Error
   typeValidityValueFailure : Error
   groupUnavailable : GroupPath → Error

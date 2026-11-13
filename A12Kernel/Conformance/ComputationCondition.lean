@@ -315,7 +315,7 @@ example :
 example :
     let comparison : NumericComparisonOf ComputationNumericAtom :=
       { op := .ordinary .equal, left := .atom (.field numericSource), right := .atom coordinate }
-    comparison.evalComputationWith (ComputationNumericAtom.read
+    comparison.evalComputationWith none (ComputationNumericAtom.read
       (numberContext (.rejected .declaredConstraint))) = .ok (.poison .declaredConstraint) := by
   native_decide
 
@@ -323,9 +323,9 @@ example :
     let comparison : NumericComparisonOf ComputationNumericAtom :=
       { op := .ordinary .equal, left := .binary .divide (.literal { value := 1, authoredScale := 0 }) (.literal { value := 0, authoredScale := 0 })
         right := .atom (.field numericSource) }
-    comparison.evalComputationWith (ComputationNumericAtom.read
+    comparison.evalComputationWith none (ComputationNumericAtom.read
       (numberContext (.rejected .declaredConstraint))) = .ok (.poison .declaredConstraint) ∧
-    comparison.evalComputationWith (ComputationNumericAtom.read
+    comparison.evalComputationWith none (ComputationNumericAtom.read
       (numberContext .empty)) = .ok .notTrue := by
   native_decide
 

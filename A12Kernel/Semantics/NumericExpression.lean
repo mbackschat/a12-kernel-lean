@@ -877,16 +877,18 @@ def NumericComparisonOf.admittedWith (comparison : NumericComparisonOf Atom)
 
 /-- Compare complete numeric expressions in computation order. A reached poison stops the
 right side; arithmetic domain failure still reaches it and otherwise supplies clean non-holding. A
-power's scale-range raise has no channel here and reads as a domain failure; the Kernel's answer on a
-computation's condition is unmeasured (spec/04 §3). -/
+power's scale-range raise throws `raise`, ending the computation that reads this comparison as it ends
+one whose operation raises: measured in a precondition and a `Having` filter (`GuardT` and `HavT` of the
+[raise-placement checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-raise-placement)).
+A consumer without a channel for it passes `none` and reads the raise as a domain failure. -/
 def NumericComparisonOf.evalComputationWith (comparison : NumericComparisonOf Atom)
-    (read : Atom → Except Error NumericComputationResult) :
+    (raise : Option Error) (read : Atom → Except Error NumericComputationResult) :
     Except Error ComputationConditionResult := do
-  let left ← comparison.left.lowerForEvaluation.evalComputation none read
+  let left ← comparison.left.lowerForEvaluation.evalComputation raise read
   match left with
   | .poison cause => pure (.poison cause)
   | _ =>
-      let right ← comparison.right.lowerForEvaluation.evalComputation none read
+      let right ← comparison.right.lowerForEvaluation.evalComputation raise read
       match left, right with
       | _, .poison cause => pure (.poison cause)
       | .value left, .value right =>

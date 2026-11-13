@@ -447,7 +447,8 @@ def CorrelatedHavingLeaf.evalComputationInResolving
     (frame : CorrelationFrame) : CorrelatedHavingLeaf →
       Except Error ComputationConditionResult
   | .numeric comparison =>
-      comparison.evalComputationWith (HavingNumericAtom.readComputationResolving context frame)
+      comparison.evalComputationWith (some context.powerScaleRangeFailure)
+        (HavingNumericAtom.readComputationResolving context frame)
   | .stringExpression comparison => comparison.evalComputationRead context frame
   | .selectedComparison comparison => comparison.evalComputationRead context frame
   | .temporalExpression comparison => comparison.evalComputationRead context frame
@@ -494,7 +495,8 @@ def CorrelatedHavingLeaf.evalComputationInResolving
 /-- A pure cell reader does not eliminate calendar support failures. -/
 def CorrelatedHavingLeaf.evalComputationIn (context : CorrelationContext)
     (frame : CorrelationFrame) : CorrelatedHavingLeaf → Except CorrelationRuntimeFault ComputationConditionResult
-  | .numeric comparison => comparison.evalComputationWith (HavingNumericAtom.readComputationIn context frame)
+  | .numeric comparison =>
+      comparison.evalComputationWith (some .valueFailure) (HavingNumericAtom.readComputationIn context frame)
   | leaf => leaf.evalComputationInResolving context.asResolving frame
 
 /-- The shared effectful tree preserves support faults and computation short-circuiting. -/
