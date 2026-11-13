@@ -1539,6 +1539,237 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/ShortT",
+        "name": "ShortT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ShortGuard",
+        "name": "ShortGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ShortGuardS",
+        "name": "ShortGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortGuardSComp",
+        "name": "ShortGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[ShortGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortComp",
+        "name": "ShortComp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortT",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5 And [Src] > 100",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortGuardComp",
+        "name": "ShortGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ShortAlt1",
+        "name": "ShortAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortAlt1Comp",
+        "name": "ShortAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5 And [Src] > 100",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ShortAlt1S",
+        "name": "ShortAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortAlt1SComp",
+        "name": "ShortAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[ShortAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ShortAlt2",
+        "name": "ShortAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortAlt2Comp",
+        "name": "ShortAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ShortAlt2S",
+        "name": "ShortAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ShortAlt2SComp",
+        "name": "ShortAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ShortAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[ShortAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ShortAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/EmptyZeroT",
         "name": "EmptyZeroT",
         "Field": {

@@ -35,6 +35,7 @@ known-true, falling through or poisoned, is observable as a computed value.
 | `Unknown` | none | `[B] == True` → 1, `[B] == False` → 2 | gap where `B` is unfilled, the root missing included |
 | `Split` | `[A] > 0`, then `[A] > 3` | `[A] < 5` → 1, then `[A] > 3` → 2 | overlap at 4, where the first selects; no gap |
 | `PoisonRead` | `[A] > 0` | `[Src] > 100` → 1, `[A] > 0` → 2 | aborts at 3, leaving no value though the second holds; the first is never selected |
+| `Short` | none | `[A] > 5 And [Src] > 100` → 1, `[A] > 0` → 2 | no abort: up to 5 the `And` never reads `Src`; gap where `A` is not positive; the first is never selected |
 | `EmptyZero` | none | `[A] < 3` → 1, `[A] >= 3` → 2 | no gap: an unfilled `A`, the root missing included, reads as 0 and selects the first |
 | `PoisonDirect` | `[A] > 0` | `0 / {[A] - 3} > 100` → 1, `[A] > 0` → 2 | the division in the precondition falls through at 3, so the second selects |
 
@@ -44,7 +45,7 @@ account from validation's: a Number comparison in a precondition reads a clean e
 ([spec/09 §2](../../../spec/09-computations.md#2-separate-operations-and-the-three-outcomes)), so an
 encoding that reads it UNKNOWN reports a gap the table never has. `Split` separates the combined table from its declarations: its first declaration alone
 leaves 5 to 9 unselected under its guard, a gap the target never has. `PoisonRead` separates an abort from
-a fall-through, and `PoisonDirect` a poisoned operand read from a division by zero the precondition's own
+a fall-through, `Short` short-circuiting from eager evaluation, and `PoisonDirect` a poisoned operand read from a division by zero the precondition's own
 comparison reaches, which does not hold there
 ([spec/09 §2](../../../spec/09-computations.md#2-separate-operations-and-the-three-outcomes)).
 Every answer depends only on the listed cell classes, since `A`'s bounds make every other filled value a
@@ -143,7 +144,8 @@ private def statesAt (outcomes : List ComputedOutcome) (table : String) :
 
 /-- A table's answers over the listed documents, judged by Lean alone. -/
 structure Answers where
-  /-- Some document makes a common precondition known-true. -/
+  /-- Some document's scan of the declarations' common preconditions in table order, an absent one
+  being true, reaches a known-true one before any poisoned read: the `XGuard` probe's own scan. -/
   guarded : Bool
   /-- Per alternative, in table order: some document's scan selects it. -/
   selected : List Bool
@@ -188,7 +190,7 @@ private def capturedRequest : String :=
   include_str "../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/request-QTable.json"
 
 private def tables : List String :=
-  ["Disabled", "Gap", "Overlap", "Unknown", "Split", "PoisonRead", "EmptyZero", "PoisonDirect"]
+  ["Disabled", "Gap", "Overlap", "Unknown", "Split", "PoisonRead", "Short", "EmptyZero", "PoisonDirect"]
 
 /-- `QTable.json` agrees with the Kernel's computed outcomes and formal-error channel on every row. -/
 example : agreed capturedModel capturedRequest
@@ -206,6 +208,7 @@ example : tables.mapM (answers capturedModel capturedRequest) == some [
     answer true [true, true] false true false,
     answer true [true, true] true false false,
     answer true [false, true] false false true,
+    answer true [false, true] false true false,
     answer true [true, true] false false false,
     answer true [false, true] false false false] := by
   native_decide
