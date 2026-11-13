@@ -331,7 +331,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
 - `loop`: per item, (a) the contract here: verdict cells or domains closed in spec/ where a cell is `not stated`, controls measured on kernel 31.3.1 and locked in Lean; (b) a temporary upstream proposal, dry-run until clean, then sent; (c) the handback verified independently and accepted. Items whose contracts share a mechanism may share one request.
 - `fix-here`: by owner direction of 2026-11-13, every gap or defect an item exposes in this repository, in spec/, Lean, evidence or docs, is fixed here red/green within that item, not deferred; a12-dmkits' code stays a12-dmkits' and is changed only by request.
 - `order`: by excluded models and dependency, from Q2-P1's `count-excluded` at `580f2facd`; a later item does not start its contract before the earlier item's request is sent.
-- [ ] `FC0 gap triage`: every open gap-shard bullet (124 on 2026-11-13), every `not stated` cell of spec/14 (363 over 93 operators) and every `external evidence pending` item is assigned to the FC item whose constructs it touches, or to a semantic item of its own, and closed there by measurement and Lean red/green, or kept only as a host boundary with its reason; the [residual ownership table](#remaining-gap-routing) records each family's FC owner. Order within an item follows risk and the likelihood that a measurement finds something new.
+- [ ] `FC0 gap triage`: every open gap-shard bullet (124 on 2026-11-13), every `not stated` cell of spec/14 (363 over 93 operators) and every `external evidence pending` item is assigned to the FC item whose constructs it touches, or to FC13 when no Q2 answer reads it, and closed there by measurement and Lean red/green, or kept only as a host boundary with its reason; the [residual ownership table](#remaining-gap-routing) records each family's FC owner. Order within an item follows risk and the likelihood that a measurement finds something new.
 - [ ] `FC1 computations` (80 models): samples of models with computations, after the [Q3](#q2-preparation-checklist) computation-table statement of Q2-P8, which this item shares.
 - [ ] `FC2 dates and times` (56): Date, Time, DateTime and DateRange fields and constants, `Today`, `Now` and `BaseYear` under the fixed world, the constructors and shifts, under the model-zone calendar account.
 - [ ] `FC3 index fields` (26): the index role with its generated requiredness and `uniqueIndex`.
@@ -344,6 +344,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
 - [ ] `FC10 partial validation`: Q2's questions under `validatePart` for a relevant set.
 - [ ] `FC11 fillability entities`: Q2-P10's excluded groups and fields in a repeatable root group.
 - [ ] `FC12 corpus closure`: the `finish` measurement.
+- [ ] `FC13 gaps no Q2 answer reads`: the families the triage found outside every Q2 answer, which judges only message presence and severity: message construction and its parameter grammar (SG10, SG25), mandatory information (SG14), retained correspondence (SG12) and SG16's application and result-partition bullets; each closed here by measurement and Lean, or kept as a host boundary with its reason.
 
 <a id="interpreter-verification-checklist"></a>
 #### Interpreter verification checklist
@@ -414,20 +415,20 @@ Chosen by the owner on 2026-11-12 with the scope recommended the same day: a12-d
 
 The old D identifiers explain the C01–C22 boundary only. They no longer exclude a K task. Each SG family below has an executable-work destination; a residual not discharged there blocks K22 unless K19 establishes its explicit host/service boundary.
 
-| Gap family | Required K owners | Consumer-only continuation |
-|---|---|---|
-| SG4, SG18, SG16 | K02, K08–K12, K20 | U01 |
-| SG5, SG27 | K04, K06, K16 | U01 |
-| SG6, SG21, SG23 | K03, K11–K12, K19 | U01/U03 |
-| SG7, SG8 | K01, K09, K13–K14, K17 | U01 |
-| SG25, SG10 | K07, K14–K15 | U01 |
-| SG11 | K18 | U01/U03 |
-| SG9, SG29, SG19 | K04–K07, K17, K19 | U01 |
-| SG13, SG17, SG20 | K03, K06, K19 | U03 transformation/analysis only |
-| SG15 | K10–K12 | U01 |
-| SG14 | K19 service boundary | U03 mandatory-information analysis |
-| SG28 | K17, K19 | U01/U03 |
-| SG12 | K18, K20 | U01/U03 qualification |
+| Gap family | Required K owners | Consumer-only continuation | Full-coverage owner |
+|---|---|---|---|
+| SG4, SG18, SG16 | K02, K08–K12, K20 | U01 | FC1; SG16's application and result-partition bullets FC13 |
+| SG5, SG27 | K04, K06, K16 | U01 | FC1, FC7 |
+| SG6, SG21, SG23 | K03, K11–K12, K19 | U01/U03 | FC2 |
+| SG7, SG8 | K01, K09, K13–K14, K17 | U01 | FC7, FC8, FC9 |
+| SG25, SG10 | K07, K14–K15 | U01 | FC13 |
+| SG11 | K18 | U01/U03 | FC9 |
+| SG9, SG29, SG19 | K04–K07, K17, K19 | U01 | FC3, FC4, FC7 |
+| SG13, SG17, SG20 | K03, K06, K19 | U03 transformation/analysis only | FC4, FC7 |
+| SG15 | K10–K12 | U01 | FC1 |
+| SG14 | K19 service boundary | U03 mandatory-information analysis | FC13 |
+| SG28 | K17, K19 | U01/U03 | none: no open SG28 bullet, measured 2026-11-13 |
+| SG12 | K18, K20 | U01/U03 qualification | FC12, FC13 |
 
 | Former exclusion | Current disposition |
 |---|---|
