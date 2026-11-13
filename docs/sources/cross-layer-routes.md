@@ -138,6 +138,16 @@ The new mechanism note in the 2026-08-26 handback was independently inspected at
 - `limit`: the regression tests' red and green runs were not reproduced here; the corpus gate is what this repository re-judged.
 - `retained`: as for the baseline, the table and its evidence stay in the owner's exchange directory, outside both repositories; this repository keeps the hash above.
 
+<a id="src-interpreter-law-properties"></a>
+#### a12-dmkits' interpreter passes four Lean-proved laws as sampled properties, handed back 2026-11-13
+
+- `producer`: a12-dmkits `6e4e02e54618750811d40257e5b6f6be56686f9e` on `feature/q2`, test-only over `03ea6e3c6`, answering the [IV-P8](../PLAN.md#interpreter-verification-checklist) request at this repository's `20616a83ad827f3d2b16dd2444bb726b67525691`. The properties are `PartialCompletionLawPropertyTest` (P1, P2, N1, N2), `RuleMetadataLawPropertyTest` (P3) and `RequiredComputationLawPropertyTest` (P4) in `:interpreter`'s common property pack, over two curated flat models, seeds 0–59 and a fixed clock, through `DmInterpreter`'s `validate`, `validatePart` and `compute`.
+- `laws`: P1 is `partialRule_fired_implies_fullWithContent_fired_of_agreesOn` and P2 `partialSelected_agreesOn` ([partial validation](../implementation/validation-messages-and-custom.md#cap-partial-validation)); P3 is `flatRule_metadata_doesNotChangeVerdict`, and under `validatePart` holds by construction; P4 is `Required.lean`'s three computation-preservation theorems. N1 is the non-law that partial silence is not completion-stable (LF66), N2 that partial validation has no root content gate (IF54).
+- `result`: on JVM and JS, P1 over 600 document and relevant-set samples, 1,766 contentful completions and 2,830 firing obligations; P2 over 3,566 completion pairs; P3 over 4,800 paired calls with 3,202 WARNING firings; P4 over 180 pairs with 48 requiredness messages; each control reached on P1's samples. A scratch mutation turned each property red on the JVM: reading masked cells (P1 and P2), skipping WARNING rules (P3) and poisoning a required empty read (P4).
+- `checked`: here on 2026-11-13. The evidence manifest verifies all 26 entries, its `final.diff` equals `git diff 03ea6e3c6 6e4e02e54`, which touches only tests and a12-dmkits' docs, and the four test files were read against the request's hypotheses. The six properties were re-run here on JVM and JS with `--rerun-tasks`, all passing with the handback's sample counts, the a12-dmkits checkout clean before and after.
+- `limit`: sampled evidence, not a proof of the interpreter. The new scenarios leave Enumeration, Confirm, temporal-field and value-list leaves unsampled; the red runs were not reproduced here. a12-dmkits measured N2's all-fields sample contradicting its `validatePart` KDoc and left the sentence unchanged.
+- `retained`: the evidence stays in the owner's exchange directory beside the handback letter, outside both repositories; this repository keeps the manifest SHA-256 `71c8711c93d596031ec13ac99027f1dcd68795c8069731058f6b63bde789987c`.
+
 <a id="src-runtime-observation-route"></a>
 #### Runtime probe observation channels and claim limits
 
