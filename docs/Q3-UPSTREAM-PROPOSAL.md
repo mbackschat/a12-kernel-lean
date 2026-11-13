@@ -15,13 +15,13 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Item | Owner of the statement | Executable check |
 |---|---|---|
 | Which table | [Q2-P12 `table`](PLAN.md#q2-preparation-checklist) | `Split` in [`ComputationTableControlLocks.lean`](../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
-| The five questions | [Q2-P12 `question`](PLAN.md#q2-preparation-checklist) | `answers` in the same file, over the listed documents, which cover every cell class the search ranges over |
-| Whose truth | [Q2-P12 `level`](PLAN.md#q2-preparation-checklist) | `EmptyZero`, `Unknown`, `PoisonRead`, `Short`, `PoisonDirect` |
+| The five questions | [Q2-P12 `question`](PLAN.md#q2-preparation-checklist) | `judged` in the same file, over the listed documents, which cover every cell class the search ranges over |
+| Whose truth | [Q2-P12 `level`](PLAN.md#q2-preparation-checklist) | `EmptyZero`, `Unknown`, `PoisonRead`, `Short`, `Joined`, `PoisonDirect` |
 | What is admitted | [Q2-P12 `admitted`](PLAN.md#q2-preparation-checklist) | — |
 | What a result names | [Q2-P12 `result`](PLAN.md#q2-preparation-checklist) | — |
 | Separating controls | [Q2-P12 `controls`](PLAN.md#q2-preparation-checklist), [controls checkpoint](sources/kernel-31-calibration-probes.md#src-q3-computation-table-controls) | [`ComputationTableControlLocks.lean`](../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
 
-In short: a target's table concatenates the alternatives of every computation for it in model order, each alternative's precondition joined onto its declaration's common precondition ([spec/09 §5.3](../spec/09-computations.md#53-selection-across-alternatives-and-declarations)). The scan runs top to bottom: a known-true precondition selects, a false or UNKNOWN one falls through, and a poisoned read aborts. Preconditions follow computation's account, not validation's: a Number comparison reads a clean empty field as 0, a reached division-by-zero comparison does not hold, and `And` and `Or` short-circuit left to right ([spec/09 §2](../spec/09-computations.md#2-separate-operations-and-the-three-outcomes), [§3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons)). The pointers decide where this summary is shorter.
+In short: a target's table concatenates the alternatives of every computation for it in model order, each alternative's precondition joined onto its declaration's common precondition ([spec/09 §5.3](../spec/09-computations.md#53-selection-across-alternatives-and-declarations)). The scan runs top to bottom: a known-true precondition selects, a false or UNKNOWN one falls through, and a poisoned read aborts. Preconditions follow computation's account, not validation's: a Number comparison reads a clean empty field as 0, a Boolean one leaves it UNKNOWN, a reached division-by-zero comparison does not hold, `And` and `Or` short-circuit left to right, and a joined precondition reads the common precondition first ([spec/09 §2](../spec/09-computations.md#2-separate-operations-and-the-three-outcomes), [§3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons)). The pointers decide where this summary is shorter.
 
 ## The questions
 
@@ -30,21 +30,25 @@ Per admitted target, over the searched documents, alternatives numbered 1, 2, �
 | Answer | Holds when some searched document | The replay shows |
 |---|---|---|
 | `guarded` | has a scan of the declarations' common preconditions in table order, an absent one being true, that reaches a known-true one before any poisoned read | that guard scan selecting |
-| `selected(i)` | has a scan that selects alternative `i`; it is shadowed when an earlier alternative is known-true wherever it is | alternatives before `i` falling through cleanly, `i` known-true, the target holding `i`'s operation's outcome |
+| `selected(i)` | has a scan that selects alternative `i`; it is shadowed when an earlier alternative is known-true wherever it is | alternatives before `i` falling through cleanly and `i` known-true |
 | `overlap(i, j)`, every pair `i < j` | makes both joined preconditions known-true, each judged on its own | `i` and `j` known-true |
 | `gap` | is guarded while every alternative falls through cleanly | the guard scan selecting, every alternative falling through, the target a clean no value |
 | `aborts` | has a scan that reaches a poisoned read before selecting | the alternatives before it falling through, it poisoned, the target poisoned |
 
-A precondition's state is known-true, a clean fall-through or poisoned, judged on its own as the probes of `QTable` do, not only where the scan reaches it; `overlap(i, j)` needs `j`'s state where the scan stops at `i`. Within the admitted constructs a poisoned read arises only from a computed operand, since a searched document holds no formally invalid value; `PoisonRead`'s `Src` divides by zero. So the encoding carries each computed operand's full outcome in dependency order: its value, a clean no value read as empty, or poison ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty), [§3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons)).
+The target's outcome is known only as filled, a clean no value or poisoned; its value is not checked. A precondition's state is known-true, a clean fall-through or poisoned, judged on its own as the probes of `QTable` do, not only where the scan reaches it; `overlap(i, j)` needs `j`'s state where the scan stops at `i`.
+
+Within the admitted constructs a poisoned read arises only from a computed operand, since a searched document holds no formally invalid value; `PoisonRead`'s `Src` divides by zero. So the encoding carries each computed operand's full outcome in dependency order: its value, a clean no value read as empty, or poison, which a domain failure or a rejected attempt at its own target also is ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty), [§3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons), [§4.3](../spec/09-computations.md#43-number-string-enumeration-and-custom-targets), [spec/04 §3](../spec/04-numbers-and-decimals.md#3-arithmetic-domain-failures-are-consumer-sensitive)).
 
 ## The searched documents
 
-The searched documents are those the generator searches for Q2 under `test-data-v1`'s sample form, with no computed field's cell present: a compute call strips it and reads only the value computed in that call ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty)), and an absent cell keeps the kernel's change projection from hiding a computed value equal to a stored one. A witness holds no computed field. So `solverReportedUnsatWithinBounds` means that no searched document has the answer's property.
+The searched documents are Q2-P11's, those the generator searches for rule reachability under `test-data-v1`'s sample form with the model's rules constraining nothing, with two changes. No computed field's cell is present: a compute call strips it and reads only the value computed in that call ([spec/09 §3.1](../spec/09-computations.md#31-a-precondition-clear-cascades-as-empty)), and an absent cell keeps the kernel's change projection from hiding a computed value equal to a stored one. No computed field is held to its required role, since its cell is never filled by the document. A witness holds no computed field. So `solverReportedUnsatWithinBounds` means that no searched document has the answer's property.
 
 ## Responsibilities
 
-- **Admission is per target.** A target is admitted when [Q2-P12 `admitted`](PLAN.md#q2-preparation-checklist) admits it: a nonrepeatable Number target whose table and whose computed operands, transitively, use only the listed constructs, each in `test-data-v1`'s admitted fields and groups, the profile's refused shapes, such as the nested-power base, staying refused. Any other target is answered with a refusal naming the first construct outside the list. The model's validation rules constrain nothing. FC1, a later request, admits the rest, repeatable and non-Number targets among them, and Q2's own answers for models with computations.
-- **a12-dmkits** encodes each question over the computation account above and replays each decoded witness: the witness is `verifiedSat` only when the replay shows what the table's third column states. The interpreter's `compute` reports only targets, so the recommended replay runs a derived model: the input model plus, for the guard scan and for each alternative's joined precondition, a probe computation computing 1 under it alone, and for each probe and for the target a status probe `[P] + 1` that computes 2, 1 or no value for known-true, a clean fall-through and poison, as `QTable` does. That route needs no interpreter change; if a12-dmkits extends the interpreter instead, moving its pinned source is a12-dmkits' decision. A replay the interpreter does not support stays `replayRejected`.
+- **Admission.** The generator's model-level admission stays whole-model, as for Q2-P11, except that computations no longer refuse the model: a model the generator refuses for another reason answers every target with that refusal. Within an admitted model a target is admitted when [Q2-P12 `admitted`](PLAN.md#q2-preparation-checklist) admits it: a nonrepeatable Number target declared in one group whose table and computed operands, transitively, use only the listed constructs. Any other target is answered with a refusal naming a construct outside the list; a12-dmkits chooses and records which one, and the order in which the default asks every target. FC1, a later request, admits the rest, repeatable and non-Number targets among them, and Q2's own answers for models with computations.
+- **a12-dmkits** encodes each question over the computation account above and replays each decoded witness: the witness is `verifiedSat` only when the replay shows what the table's third column states. The interpreter's and the kernel's `compute` report a poisoned and a cleanly unselected target alike and no precondition at all, so the recommended replay runs a derived model: the input model plus a guard probe, one declaration per declaration of the table, each with a sole unconditional alternative under that declaration's common precondition, computing 1; a probe per alternative computing 1 under its joined precondition alone; for each probe a status probe `[P] + 1` that computes 2, 1 or no value for known-true, a clean fall-through and poison, as `QTable` does.
+- **Target probe.** For the target, whose value may be any Number, the derived model adds a status probe with the alternatives `FieldFilled(T)` → 2 and `FieldNotFilled(T)` → 1, which a poisoned `T` poisons ([spec/09 §3.2](../spec/09-computations.md#32-an-invalidity-clear-poisons)); `QTable` has no target probe, so that probe's kernel reading is first observed in gate 2.
+- **Replay route.** That derived model needs no interpreter change; if a12-dmkits extends the interpreter instead, moving its pinned source is a12-dmkits' decision. A replay the interpreter does not support stays `replayRejected`.
 - **This repository** owns the semantics in `spec/` and the contract in Q2-P12, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
 ## Public surface
@@ -57,7 +61,7 @@ Per target: its element path, each alternative by its declaration's element path
 
 ## Acceptance gates
 
-1. **Controls.** For the retained control model [`QTable.json`](../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/QTable.json), the nine tables `XT` answer as the `answers` lock states:
+1. **Controls.** For the retained control model [`QTable.json`](../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/QTable.json), the ten tables `XT` answer as the `judged` lock states:
 
    | Target | `guarded` | `selected(1)`, `selected(2)` | `overlap(1, 2)` | `gap` | `aborts` |
    |---|---|---|---|---|---|
@@ -68,6 +72,7 @@ Per target: its element path, each alternative by its declaration's element path
    | `SplitT` | yes | yes, yes | yes | no | no |
    | `PoisonReadT` | yes | no, yes | no | no | yes |
    | `ShortT` | yes | no, yes | no | yes | no |
+   | `JoinedT` | yes | no, yes | no | no | no |
    | `EmptyZeroT` | yes | yes, yes | no | no | no |
    | `PoisonDirectT` | yes | no, yes | no | no | no |
 
@@ -81,6 +86,7 @@ Per target: its element path, each alternative by its declaration's element path
    - Validation's account for an empty Number in a precondition, UNKNOWN instead of 0: killed by `EmptyZeroT`'s `gap`.
    - A poisoned read treated as a fall-through: killed by `PoisonReadT`'s `aborts`.
    - `And` evaluated eagerly, so a right side behind a false left is read: killed by `ShortT`'s `aborts`.
+   - A joined precondition reading its own precondition before the common one: killed by `JoinedT`'s `aborts`.
    - A division by zero inside a precondition treated as poison: killed by `PoisonDirectT`'s `aborts`.
    - A computed operand encoded by its poison alone, its value left free: killed by `PoisonReadT`'s `selected(1)`.
 
