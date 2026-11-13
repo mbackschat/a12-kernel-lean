@@ -1770,6 +1770,241 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/JoinedT",
+        "name": "JoinedT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/JoinedGuard",
+        "name": "JoinedGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/JoinedGuardS",
+        "name": "JoinedGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedGuardSComp",
+        "name": "JoinedGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[JoinedGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedComp",
+        "name": "JoinedComp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedT",
+         "computationAlternatives": [
+          {
+           "precondition": "[Src] > 100",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedComp"
+          }
+         ],
+         "commonPrecondition": "[A] > 5"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedGuardComp",
+        "name": "JoinedGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedGuardComp"
+          }
+         ],
+         "commonPrecondition": "[A] > 5"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/JoinedAlt1",
+        "name": "JoinedAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedAlt1Comp",
+        "name": "JoinedAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[Src] > 100",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "[A] > 5"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/JoinedAlt1S",
+        "name": "JoinedAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedAlt1SComp",
+        "name": "JoinedAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[JoinedAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/JoinedAlt2",
+        "name": "JoinedAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedAlt2Comp",
+        "name": "JoinedAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "[A] > 5"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/JoinedAlt2S",
+        "name": "JoinedAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/JoinedAlt2SComp",
+        "name": "JoinedAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../JoinedAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[JoinedAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "JoinedAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/EmptyZeroT",
         "name": "EmptyZeroT",
         "Field": {

@@ -36,6 +36,7 @@ known-true, falling through or poisoned, is observable as a computed value.
 | `Split` | `[A] > 0`, then `[A] > 3` | `[A] < 5` → 1, then `[A] > 3` → 2 | overlap at 4, where the first selects; no gap |
 | `PoisonRead` | `[A] > 0` | `[Src] > 100` → 1, `[A] > 0` → 2 | aborts at 3, leaving no value though the second holds; the first is never selected |
 | `Short` | none | `[A] > 5 And [Src] > 100` → 1, `[A] > 0` → 2 | no abort: up to 5 the `And` never reads `Src`; gap where `A` is not positive; the first is never selected |
+| `Joined` | `[A] > 5` | `[Src] > 100` → 1, `[A] > 5` → 2 | no abort: the common precondition is read first, so up to 5 `Src` is never read; the first is never selected |
 | `EmptyZero` | none | `[A] < 3` → 1, `[A] >= 3` → 2 | no gap: an unfilled `A`, the root missing included, reads as 0 and selects the first |
 | `PoisonDirect` | `[A] > 0` | `0 / {[A] - 3} > 100` → 1, `[A] > 0` → 2 | the division in the precondition falls through at 3, so the second selects |
 
@@ -45,7 +46,8 @@ account from validation's: a Number comparison in a precondition reads a clean e
 ([spec/09 §2](../../../spec/09-computations.md#2-separate-operations-and-the-three-outcomes)), so an
 encoding that reads it UNKNOWN reports a gap the table never has. `Split` separates the combined table from its declarations: its first declaration alone
 leaves 5 to 9 unselected under its guard, a gap the target never has. `PoisonRead` separates an abort from
-a fall-through, `Short` short-circuiting from eager evaluation, and `PoisonDirect` a poisoned operand read from a division by zero the precondition's own
+a fall-through, `Short` short-circuiting from eager evaluation, `Joined` a common precondition read before
+the alternative's own from the reverse order, and `PoisonDirect` a poisoned operand read from a division by zero the precondition's own
 comparison reaches, which does not hold there
 ([spec/09 §2](../../../spec/09-computations.md#2-separate-operations-and-the-three-outcomes)).
 Every answer depends only on the listed cell classes, since `A`'s bounds make every other filled value a
@@ -151,18 +153,16 @@ structure Answers where
   selected : List Bool
   /-- Some document makes both alternatives known-true. -/
   overlap : Bool
-  /-- Some document makes a common precondition known-true and its scan selects nothing. -/
+  /-- Some document is guarded while every alternative falls through cleanly, no poisoned read reached. -/
   gap : Bool
   /-- Some document's scan aborts. -/
   aborts : Bool
   deriving BEq, Repr
 
-/-- `table`'s answers over the request's documents; `none` when a document is not represented or a probe
-reports a status no probe yields. -/
-def answers (modelText requestText table : String) : Option Answers := do
-  let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
-  let documents ← requestDocuments requestText
-  let states ← documents.mapM fun doc => do statesAt (← leanOutcomes dm doc).1 table
+/-- `table`'s answers over the documents' computed outcomes; `none` when a probe reports a status no
+probe yields. -/
+def answersOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Answers := do
+  let states ← outcomes.mapM (statesAt · table)
   pure {
     guarded := states.any (·.1 == .knownTrue)
     selected := [1, 2].map fun i => states.any (scan ·.2 == .selects i)
@@ -170,18 +170,23 @@ def answers (modelText requestText table : String) : Option Answers := do
     gap := states.any fun (guard, alternatives) => guard == .knownTrue && scan alternatives == .noSelection
     aborts := states.any (scan ·.2 == .aborts) }
 
-/-- Whether each listed document's table target holds the scan's selected operation, the alternative's
-number in these controls, and no value when the scan aborts or selects nothing. -/
-def followsScan (modelText requestText table : String) : Option Bool := do
-  let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
-  let documents ← requestDocuments requestText
-  let checks ← documents.mapM fun doc => do
-    let outcomes := (← leanOutcomes dm doc).1
+/-- Whether each document's table target holds the scan's selected operation, the alternative's number in
+these controls, and no value when the scan aborts or selects nothing. -/
+def followsScanOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Bool := do
+  let checks ← outcomes.mapM fun outcomes => do
     let (_, alternatives) ← statesAt outcomes table
     pure <| computedValue outcomes s!"{table}T" == match scan alternatives with
       | .selects i => some s!"value {i}"
       | _ => none
   pure (checks.all id)
+
+/-- Each table's answers and whether its target follows its scan on every request document, judged by Lean
+alone; every document is computed once. -/
+def judged (modelText requestText : String) (tables : List String) : Option (List (Answers × Bool)) := do
+  let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
+  let documents ← requestDocuments requestText
+  let outcomes ← documents.mapM fun doc => (·.1) <$> leanOutcomes dm doc
+  tables.mapM fun table => do pure (← answersOver outcomes table, ← followsScanOver outcomes table)
 
 private def capturedModel : String :=
   include_str "../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/QTable.json"
@@ -190,7 +195,8 @@ private def capturedRequest : String :=
   include_str "../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/request-QTable.json"
 
 private def tables : List String :=
-  ["Disabled", "Gap", "Overlap", "Unknown", "Split", "PoisonRead", "Short", "EmptyZero", "PoisonDirect"]
+  ["Disabled", "Gap", "Overlap", "Unknown", "Split", "PoisonRead", "Short", "Joined", "EmptyZero",
+    "PoisonDirect"]
 
 /-- `QTable.json` agrees with the Kernel's computed outcomes and formal-error channel on every row. -/
 example : agreed capturedModel capturedRequest
@@ -200,8 +206,9 @@ example : agreed capturedModel capturedRequest
 private def answer (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
   { guarded, selected, overlap, gap, aborts }
 
-/-- Each table's answers, judged by Lean alone over the listed documents. -/
-example : tables.mapM (answers capturedModel capturedRequest) == some [
+/-- Each table's answers, judged by Lean alone over the listed documents, and its target following the scan
+its probes report on every one of them. -/
+example : judged capturedModel capturedRequest tables == some ([
     answer false [false, false] false false false,
     answer true [true, true] false true false,
     answer true [true, false] true false false,
@@ -209,12 +216,9 @@ example : tables.mapM (answers capturedModel capturedRequest) == some [
     answer true [true, true] true false false,
     answer true [false, true] false false true,
     answer true [false, true] false true false,
+    answer true [false, true] false false false,
     answer true [true, true] false false false,
-    answer true [false, true] false false false] := by
-  native_decide
-
-/-- Every table's target follows the scan its probes report, on every listed document. -/
-example : tables.mapM (followsScan capturedModel capturedRequest) == some (tables.map fun _ => true) := by
+    answer true [false, true] false false false].map (·, true)) := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableControlLocks
