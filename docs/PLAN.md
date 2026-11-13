@@ -12,7 +12,8 @@
 - `oracle`: [Inbound provenance](sources/inbound-handbacks.md#src-inbound-2026-10-12) and the owning family checkpoints supply evidence. The [legacy profile disposition](sources/custom-field-probes.md#src-custom-legacy-profile) leaves no outstanding peer request; modern-route implementation and its mode/target distinctions are owned by [custom-field coverage](implementation/validation-messages-and-custom.md#cap-custom-field-validation).
 - `calibration`: K18 owns the remaining uncalibrated CustomCondition validation cell. [Construct evidence](CONFORMANCE-CONSTRUCTS.tsv) owns calibration labels; this evidence need is distinct from K01 and peer receipts do not create replay gains.
 - `sequence`: K21 checks semantic transport, K22 accepts conformance, then U01 implements the Rust interpreter, U02 repeats it cold on the rewritten spec, and U03 builds the SMT consumer. Concrete repository, dependency and public-contract choices retain their existing decision boundaries.
-- `active`: [Q2-P11](#q2-preparation-checklist), Q1 rule reachability, from 2026-11-13 under the owner's consumer order of 2026-10-30, then Q2-P8's Q3; the [interpreter verification](#interpreter-verification-checklist) closed on 2026-11-13 with IV-P8's acceptance. The [kernel 31.3.1 migration](#kernel-313-migration), decided 2026-11-07, closed the same day; the theory asserts kernel 31.3.1. The [kernel 31.1.1 migration](#kernel-31-migration) and the [measured-divergence milestone](#measured-divergence-milestone) are closed; Q2 closed on 2026-11-11 with a12-dmkits' terminal handback ([Q2-P7](#q2-preparation-checklist)), and [Q2-P9 and Q2-P10](#q2-preparation-checklist) closed on 2026-11-12 with a12-dmkits' handbacks. The owner then chose the [interpreter verification](#interpreter-verification-checklist) as the active unit; on 2026-11-13 its last item, IV-P8, Lean-proved laws as interpreter properties, followed the owner's go-ahead on the recommendation.
+- `active`: [Q2-P11](#q2-preparation-checklist), Q1 rule reachability, from 2026-11-13 under the owner's consumer order of 2026-10-30, then Q2-P8's Q3 and the [Q2 full-coverage programme](#q2-full-coverage-programme) the owner directed the same day, starting with FC1; the [interpreter verification](#interpreter-verification-checklist) closed on 2026-11-13 with IV-P8's acceptance.
+  - `closed-before`: The [kernel 31.3.1 migration](#kernel-313-migration), decided 2026-11-07, closed the same day; the theory asserts kernel 31.3.1. The [kernel 31.1.1 migration](#kernel-31-migration) and the [measured-divergence milestone](#measured-divergence-milestone) are closed; Q2 closed on 2026-11-11 with a12-dmkits' terminal handback ([Q2-P7](#q2-preparation-checklist)), and [Q2-P9 and Q2-P10](#q2-preparation-checklist) closed on 2026-11-12 with a12-dmkits' handbacks. The owner then chose the [interpreter verification](#interpreter-verification-checklist) as the active unit; on 2026-11-13 its last item, IV-P8, Lean-proved laws as interpreter properties, followed the owner's go-ahead on the recommendation.
 - `stop`: Stop the conformance phase at K22 and select U01. A genuine blocker keeps its task unchecked. Do not append an automatic conformance-tail programme or require the consumer products before K22.
 
 <a id="single-track-breadth-queue"></a>
@@ -319,6 +320,28 @@ Each item closes with its named acceptance evidence. Items Q2-P1 to Q2-P6 are se
   - `controls`: one DM 29.8.0 model, `QReach`, answered on the 31.3.1 kernel: a Number `N` of scale 0 bounded 0 to 5, an unbounded Number `M` and, in a second root, an absolute-required Boolean `R`. Dead: `[N] > 5 And [N] < 3`, `[N] > 5` by its bound, `[N] < 1 And FieldNotFilled(N) And FieldNotFilled(M)` and `FieldNotFilled(R)` by its required role. Live: `[N] > 1 And [N] < 4` at ERROR and at WARNING, `[N] >= 5` at its bound only, `[M] > 5`, `[R] == False`, and `FieldNotFilled(N) And FieldNotFilled(M)`, which fires on a blank document.
   - `controls-state`: settled on 2026-11-13: the [capture](sources/kernel-31-calibration-probes.md#src-q1-reachability-controls) agrees with Lean on every row's firings, and [`RuleReachabilityControlLocks`](../A12Kernel/Reference/Dm/RuleReachabilityControlLocks.lean) locks each rule's answer.
   - `acceptance`: the controls' answers as executable cases against their kernel capture, and a temporary upstream proposal that passes an implementer's dry run and is handed off by the owner.
+
+<a id="q2-full-coverage-programme"></a>
+#### Q2 full-coverage programme
+
+Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`, `model detect-contradictions` and its `--field` option, cover the whole language kernel 31.3.1 admits, not only `test-data-v1`'s fragment. Q2-P1's `refused` list is the programme's denominator; each item removes one refusal.
+
+- `finish`: no Q2 operation answers `unsupported` for a model that builds on kernel 31.3.1, measured by running all three over every retained capture model, and every former refusal is admitted with kernel-captured controls and Lean locks. Answer strength is not coverage: an UNSAT answer stays a solver report within the searched row bounds, which may be set to a group's declared capacity, and contradiction detection keeps returning one explanation.
+- `send`: by the owner's standing authorization of 2026-11-13, for this programme only, each upstream request is posted to a12-dmkits once its implementer dry run passes without blockers, and recorded here and in the channel state. A push still needs an explicit request.
+- `loop`: per item, (a) the contract here: verdict cells or domains closed in spec/ where a cell is `not stated`, controls measured on kernel 31.3.1 and locked in Lean; (b) a temporary upstream proposal, dry-run until clean, then sent; (c) the handback verified independently and accepted. Items whose contracts share a mechanism may share one request.
+- `order`: by excluded models and dependency, from Q2-P1's `count-excluded` at `580f2facd`; a later item does not start its contract before the earlier item's request is sent.
+- [ ] `FC1 computations` (80 models): samples of models with computations, after the [Q3](#q2-preparation-checklist) computation-table statement of Q2-P8, which this item shares.
+- [ ] `FC2 dates and times` (56): Date, Time, DateTime and DateRange fields and constants, `Today`, `Now` and `BaseYear` under the fixed world, the constructors and shifts, under the model-zone calendar account.
+- [ ] `FC3 index fields` (26): the index role with its generated requiredness and `uniqueIndex`.
+- [ ] `FC4 nested repetition` (25): repeatable groups below repeatable groups.
+- [ ] `FC5 relative requiredness` (5).
+- [ ] `FC6 global role`: no retained model uses it, measured 2026-11-13, so its controls are authored.
+- [ ] `FC7 refused operator shapes`: Q2-P1's `not stated` shapes and the nested-power base, each closed in spec/ and Lean first where it is still open, the latter in [SG5](gaps/numeric-and-temporal.md#gap-sg5).
+- [ ] `FC8 patterns` (1): String fields with a pattern, under the host pattern compiler's account.
+- [ ] `FC9 custom conditions and validators` (2): the host callbacks a model names, under a declared registry.
+- [ ] `FC10 partial validation`: Q2's questions under `validatePart` for a relevant set.
+- [ ] `FC11 fillability entities`: Q2-P10's excluded groups and fields in a repeatable root group.
+- [ ] `FC12 corpus closure`: the `finish` measurement.
 
 <a id="interpreter-verification-checklist"></a>
 #### Interpreter verification checklist
