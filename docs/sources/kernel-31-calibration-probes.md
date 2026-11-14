@@ -263,23 +263,23 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 <a id="src-q3b-computation-table-classes"></a>
 #### On kernel 31.3.1 the computation table reads non-Number targets, banded rounding, rows and cross-group declarations as Lean does, measured 2026-11-14
 
-- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; three `:adapter:kernelProbe` requests, of 181, 49 and 8 rows, observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; three `:adapter:kernelProbe` requests, of 241, 61 and 8 rows, observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
 - `models`: `QTable2`, `QTable3` and `QValue`, authored by script for [FC1](../PLAN.md#q2-full-coverage-programme)'s second request in DM 29.8.0 format with [Q3's](#src-q3-computation-table-controls) probe tables.
-  - `reads`: computed String, Enumeration and Boolean targets set above `A` 5 and read with `==` and `!=`, and the String `S` read with `==`, `Length` and `NumberOfFilledFields`.
+  - `reads`: computed String, Enumeration and Boolean targets set above `A` 5 and read with `==` and `!=`, and the String `S`, absent, empty, `ab` or `x`, read with `==`, `!=`, `Length` and `NumberOfFilledFields`.
   - `rounding`: `A` halved into a one-digit field and copied into whole-number targets under `Exact`, `RoundUp` and `RoundDown` beside a tolerance band, and Q3's `Gap` beside a band.
   - `placement`: a table per row of a two-slot repeatable `R`, and a root target declared in a child group `G`, listed first, and in the root. A first draft without bands drew `MVK_INVALID_COMPARE_DEC_PLACES` on the two rounded copies.
   - `order`: `QTable3`'s `OT1` and `OT2`, root targets each declared in the root and in a child group, the walk and the declarations' names disagreeing: `OT1`'s root declaration is listed first but sorts last, `OT2`'s child group is listed first but sorts last.
-  - `rejected`: `QTable3`'s `SpRead` reads `Sp`, a one-character String copying a String `S` absent, empty, `a` or `ab`.
+  - `rejected`: `QTable3`'s `SpRead` reads `Sp`, a one-character String copying a String `S` absent, empty, `a`, `ab` or `b`.
   - `fields`: `QValue` reads a Number `N` absent, empty, 0, −1.5, 2.5 and −0.4 through the four `…Value` field forms in operations, in preconditions and in rules against 0, beside a filled String and on an instance without content.
 - `runtime`: `==` and `!=` hold neither way on an unfilled computed non-Number target or an unfilled `S`, leaving a gap, while `Length` of an unfilled `S` is 0 and the count skips it.
   - `rounding`: the banded copies floor under `Exact` and `RoundDown` and ceil under `RoundUp`, and the band changes no answer.
   - `placement`: each row's table is its own, and `G`'s declaration is scanned first, so `A` 4 to 9 compute its value.
   - `order`: from `A` 4, where both declarations hold, `OT1` takes the root's declaration and `OT2` the child group's, so the table follows the element walk, not the names and not child groups first.
-  - `rejected`: copying `ab` is a rejected attempt and `SpRead`'s scan aborts on it, while an unfilled `Sp` leaves a gap.
+  - `rejected`: copying `ab` is a rejected attempt and `SpRead`'s scan aborts on it, while an unfilled `Sp` leaves a gap and `b` selects its `!=`.
   - `fields`: every field form reads an absent or empty `N` as 0, storing 0, holding `== 0` and firing the `== 0` rules beside content, never on the instance without content; −0.4 rounds to 0 under `RoundUpValue` and `RoundAccountingValue` and to −1 under `RoundDownValue`.
 - `local`: Lean refused `QTable2`, applying the scale gate to a banded alternative; [`NumericComputation/Table`](../../A12Kernel/Elaboration/NumericComputation/Table.lean) now exempts a banded alternative, and every row's computed outcomes and formal-error channel agree, and `QValue`'s validation codes. [`ComputationTableClassLocks`](../../A12Kernel/Reference/Dm/ComputationTableClassLocks.lean) locks each table's answers.
 - `limits`: one band and Number targets of whole digits; Date targets and temporal reads, a declaration in a repeatable group for a target outside it, and a repeatable target read by another table are unmeasured.
-- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/MANIFEST.sha256) SHA-256 `1355595db88212588a2fd19a0e6193f5061bf69ee0435d5ea5044959f489e030`.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/MANIFEST.sha256) SHA-256 `731dc03b414d1c3937b49f7022abf51292db12850510dc512f9b122271893d21`.
 
 <a id="src-fc2-base-year-bounds"></a>
 #### On kernel 31.3.1 a Base Year below 1 faults each read completing a month-only year, and one above 9999 refuses a stored day and month, measured 2026-11-14

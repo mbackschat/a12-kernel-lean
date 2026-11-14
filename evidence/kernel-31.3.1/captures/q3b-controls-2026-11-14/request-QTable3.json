@@ -42,6 +42,14 @@
    }
   },
   {
+   "name": "A-absent.S-b",
+   "documentInline": {
+    "Probe": {
+     "S": "b"
+    }
+   }
+  },
+  {
    "name": "A-empty.S-absent",
    "documentInline": {
     "Probe": {
@@ -73,6 +81,15 @@
     "Probe": {
      "A": "",
      "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "b"
     }
    }
   },
@@ -112,6 +129,15 @@
    }
   },
   {
+   "name": "A-0.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "b"
+    }
+   }
+  },
+  {
    "name": "A-1.S-absent",
    "documentInline": {
     "Probe": {
@@ -143,6 +169,15 @@
     "Probe": {
      "A": 1,
      "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "A-1.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "b"
     }
    }
   },
@@ -182,6 +217,15 @@
    }
   },
   {
+   "name": "A-2.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "b"
+    }
+   }
+  },
+  {
    "name": "A-3.S-absent",
    "documentInline": {
     "Probe": {
@@ -213,6 +257,15 @@
     "Probe": {
      "A": 3,
      "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "A-3.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "b"
     }
    }
   },
@@ -252,6 +305,15 @@
    }
   },
   {
+   "name": "A-4.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "b"
+    }
+   }
+  },
+  {
    "name": "A-5.S-absent",
    "documentInline": {
     "Probe": {
@@ -283,6 +345,15 @@
     "Probe": {
      "A": 5,
      "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "A-5.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "b"
     }
    }
   },
@@ -322,6 +393,15 @@
    }
   },
   {
+   "name": "A-6.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "b"
+    }
+   }
+  },
+  {
    "name": "A-7.S-absent",
    "documentInline": {
     "Probe": {
@@ -353,6 +433,15 @@
     "Probe": {
      "A": 7,
      "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "A-7.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "b"
     }
    }
   },
@@ -392,6 +481,15 @@
    }
   },
   {
+   "name": "A-8.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "b"
+    }
+   }
+  },
+  {
    "name": "A-9.S-absent",
    "documentInline": {
     "Probe": {
@@ -423,6 +521,15 @@
     "Probe": {
      "A": 9,
      "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "A-9.S-b",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "b"
     }
    }
   }

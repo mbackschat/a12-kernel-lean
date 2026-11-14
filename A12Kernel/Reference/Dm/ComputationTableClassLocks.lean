@@ -7,7 +7,7 @@ import A12Kernel.Reference.Dm.TemporalDomainLocks
 [FC1](../../../docs/PLAN.md#q2-full-coverage-programme)'s second request widens Q3's analysis past
 `QTable`'s nonrepeatable Number targets and Number arithmetic. The
 [capture](../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/MANIFEST.sha256) holds three models.
-`QTable2` ranges over a Number `A` (0 to 9) absent, empty and at each value, a String `S` absent, empty and `ab`,
+`QTable2` ranges over a Number `A` (0 to 9) absent, empty and at each value, a String `S` absent, empty, `ab` and `x`,
 and a repeatable `R` of two slots absent, with one blank row, one row `X` 0, one row `X` 5 and two rows
 `X` 0 and 5, and the root missing. Its tables use `QTable`'s probes, each precondition's state read off a
 status probe:
@@ -15,20 +15,20 @@ status probe:
 | Table | Reads | Answer |
 |---|---|---|
 | `StrRead`, `EnRead`, `BoRead` | a computed String, Enumeration and Boolean, each set only above `A` 5, against its value with `==` and `!=` | gap wherever the target is unset: neither comparison holds on an unfilled non-Number operand |
-| `StrEq` | the String `S` against `ab` with `==` and `!=` | gap where `S` is unfilled |
+| `StrEq` | the String `S` against `ab` with `==` and `!=` | gap where `S` is unfilled, and `x` selects `!=` |
 | `ExactRead`, `UpRead`, `DownRead` | `A` halved into a one-digit field and copied into whole-number targets beside a tolerance band, `Exact`, `RoundUp` and `RoundDown` | `Exact` and `RoundDown` floor and `RoundUp` ceils, so odd `A` selects the second alternative |
 | `TolGap` | `QTable`'s `Gap` beside a tolerance band | `Gap`'s answers: a band changes no precondition |
 | `LenRead`, `CountRead` | `Length(S)` and `NumberOfFilledFields(A, S)` against 0 | no gap: an unfilled `S` has length 0 and adds no count |
 | `RowT` | `[X] > 0` and `[X] < 0` in each row of `R` | gap per row where `X` is 0 or unfilled, a blank row included |
 | `Cross` | one root target computed by a declaration in the child group `G`, `[A] > 3` → 2, and by one in the root, `[A] > 0` → 1 | the combined table takes `G`'s declaration first, as the model lists `G` first, so 4 to 9 compute 2 |
 
-`QTable3` ranges over the same `A`, and a String `S` absent, empty, `a` and `ab`:
+`QTable3` ranges over the same `A`, and a String `S` absent, empty, `a`, `ab` and `b`:
 
 | Table | Reads | Answer |
 |---|---|---|
 | `OT1` | a root declaration `[A] > 0`, listed first and named to sort last, then one in the child group `H`, `[A] > 3` | the root's is alternative 1, so the second is never selected |
 | `OT2` | a declaration in the child group `K`, `[A] > 3`, listed first and named to sort last, then one in the root, `[A] > 0` | `K`'s is alternative 1: the table follows the element walk, not the names or the nesting |
-| `SpRead` | `Sp`, a one-character String copying `S`, against `a` with `==` and `!=` | aborts at `ab`, a rejected attempt read as poison, and a gap where `S` is unfilled |
+| `SpRead` | `Sp`, a one-character String copying `S`, against `a` with `==` and `!=` | aborts at `ab`, a rejected attempt read as poison, a gap where `S` is unfilled, and `b` selects `!=` |
 
 `QValue` reads a Number `N` absent, empty, 0, −1.5, 2.5 and −0.4 through `AbsValue`, `RoundDownValue`,
 `RoundUpValue` and `RoundAccountingValue`, each in an operation, in preconditions against 0 and in rules against 0:
@@ -54,11 +54,14 @@ private def rowOutcomes (all : List (List ComputedOutcome)) (row : String) : Lis
 private def answer (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
   { guarded, selected, overlap, gap, aborts }
 
-/-- Only the first alternative is ever selected, with a gap: `!=` against a value never holds here. -/
+/-- Only the first alternative is ever selected, and some document falls through both. -/
 private def firstWithGap : Answers × Bool := (answer true [true, false] false true false, true)
 
 /-- Both alternatives are selected and nothing falls through. -/
 private def bothNoGap : Answers × Bool := (answer true [true, true] false false false, true)
+
+/-- Both alternatives are selected, and some document falls through both. -/
+private def bothWithGap : Answers × Bool := (answer true [true, true] false true false, true)
 
 private def tables : List String :=
   ["StrRead", "EnRead", "BoRead", "StrEq", "ExactRead", "UpRead", "DownRead", "TolGap", "LenRead", "CountRead"]
@@ -97,8 +100,8 @@ private def table2 : Option (List (Answers × Bool) × List (Answers × Bool) ×
 `RowT`'s second row only ever holds `X` 5, so it never falls through; and `Cross` takes the child group's
 declaration first, both alternatives selected and overlapping. -/
 example : table2 == some (
-    [firstWithGap, firstWithGap, firstWithGap, firstWithGap, bothNoGap, bothNoGap, bothNoGap,
-      (answer true [true, true] false true false, true), bothNoGap, bothNoGap],
+    [firstWithGap, firstWithGap, firstWithGap, bothWithGap, bothNoGap, bothNoGap, bothNoGap,
+      bothWithGap, bothNoGap, bothNoGap],
     [firstWithGap, (answer true [true, false] false false false, true)],
     answer true [true, true] true false false, true) := by
   native_decide
@@ -117,7 +120,7 @@ never select `OT2`'s. -/
 example : table3 == some [
     (answer true [true, false] true false false, true),
     (answer true [true, true] true false false, true),
-    (answer true [true, false] false true true, true)] := by
+    (answer true [true, true] false true true, true)] := by
   native_decide
 
 private def valueModel : String :=
