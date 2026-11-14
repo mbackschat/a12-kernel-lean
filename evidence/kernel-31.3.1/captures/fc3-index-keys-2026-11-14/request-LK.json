@@ -1,0 +1,101 @@
+{
+ "model": "LK.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "match",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "a",
+       "X": 7
+      },
+      {
+       "C": "b",
+       "X": 3
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "b",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "swap",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "a",
+       "X": 3
+      },
+      {
+       "C": "b",
+       "X": 7
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "b",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noMatch",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "c",
+       "X": 7
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyC",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "X": 0
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
