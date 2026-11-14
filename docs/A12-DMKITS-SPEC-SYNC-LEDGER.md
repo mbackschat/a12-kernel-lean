@@ -76,14 +76,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-14-13"></a>
 ### SPEC-2026-11-14-13 — A constructed Date whose midnight leaves the millisecond range fails at runtime
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §3.1](../spec/05-dates-and-time.md#31-date)'s reality paragraph, and the runtime-failure list of [spec/12 §3.1](../spec/10-validation-and-polarity.md#31-truth-testing-and-message-classification).
 - `delta`: The paragraph said a year beyond the host's range makes the Date unreal, with the range's end unmeasured. It now states that a constructed year starts at 1, that reality is judged first, and that a real label whose model-zone midnight leaves the signed 64-bit epoch-millisecond range is a runtime failure, a VALUE rule failure with empty reference sets under `<`, `Valid` and `Invalid` alike, with the UTC endpoint between August 17 and 18 of year 292278994; only a year above 999999999, which only the extensible String reaches, stays unreal, as the Kernel's conversion helper shows.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [constructor checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-constructor-boundaries), re-running a12-dmkits' own FC2 constructor probes.
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's ten rows, messages and empty reference sets included, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
+- `disposition`: Reconciled by peer fix `37c531bc9`: at that revision the interpreter agrees with the ten constructed-Date rows, empty reference sets included, where its baseline agreed on seven. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-12"></a>
 ### SPEC-2026-11-14-12 — A root field required only with its parent waits for root content
@@ -100,26 +100,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-14-11"></a>
 ### SPEC-2026-11-14-11 — A filtered overlap scan keeps its one-row lookahead in validation
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §8.6](../spec/05-dates-and-time.md#86-overlap-evaluation)'s lookahead paragraph.
 - `delta`: The paragraph named the computation iterator only; it now states that validation's scan prefetches the same kept successor and decides there, so a filter failure two rows past the deciding overlap stays unread and fails no rule, with the four-row witness for each operator.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [year-shift range checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-year-shift-range), re-running a12-dmkits' own FC2 boundary probes.
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's twelve `overlap-…` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
+- `disposition`: Reconciled by peer fix `a8afdecfc`: at that revision the interpreter agrees with the twelve overlap rows, keeping the deciding prefix and one kept successor in full validation, where its regression reproduced three disagreements. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-10"></a>
 ### SPEC-2026-11-14-10 — The runtime calendar runs through year 0 and below to the millisecond range, reading the year of era
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §2.7](../spec/05-dates-and-time.md#27-calendar-basis)'s year-0 paragraph, and the runtime-failure list of [spec/12 §3.1](../spec/10-validation-and-polarity.md#31-truth-testing-and-message-classification).
 - `delta`: Adds that shift landings at year 0 and below are ordinary proleptic dates for leap years, differences and comparisons; that `YearFromDate` reads the year of era; that a Date target renders and judges the year of era, storing year −2000 as `2001`; and that a landing outside the signed 64-bit epoch-millisecond range is a runtime failure, a VALUE rule failure in validation and a `berechnungsWertFehler` clear in computation.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [year-shift range checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-year-shift-range).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's six `shift…` rows and its `Era…` rows, computed outcomes, formal-error channel and validation codes, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
+- `disposition`: Reconciled by peer fix `65c004f3f`: at that revision the interpreter agrees with the six shift rows and the 48 era rows, where its baseline agreed on 19 of 54. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-09"></a>
 ### SPEC-2026-11-14-09 — The four `…Value` field forms read an empty field as 0
@@ -167,7 +167,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the Base Year bounds capture's 24 rows, validation codes and computation outcomes, or records per row why its account differs; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: open; FC2's handback replayed the 24 rows report-only at a12-dmkits `853d6eca7`: 17 agree and seven differ, `BY_big`'s `dayMonth` and the `seeded`, `unseeded` and `monthOnly` rows under `BY_m1` and `BY_z`, which FC2b carries ([FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b)).
 
 <a id="spec-2026-11-14-05"></a>
 ### SPEC-2026-11-14-05 — A temporal key matches only its own stored spelling, and a non-repeatable nomination's content is group presence's
@@ -208,26 +208,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-14-02"></a>
 ### SPEC-2026-11-14-02 — The stored-text domain of every temporal declaration: skipped wall times, blanks, year zero, extra range pieces, wrapping-pair order and the UTC Julian reading
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05's stored temporal text](../spec/05-dates-and-time.md#stored-temporal-text), [§8.1](../spec/05-dates-and-time.md#81-declaration-and-stored-text) and [§8.2](../spec/05-dates-and-time.md#82-the-two-stage-runtime-reading); [spec/06](../spec/06-strings-and-enumerations.md#stored-value-checking-and-normalization)'s blank-code scope.
 - `delta`: Corrects a skipped wall time from a format error to a value; adds that a blank around a valid temporal value draws the blank codes, that year `0000` is unreal, that range conversion ignores pieces after the second, that an uninterpreted wrapping day-and-month range under a Base Year asks reality before order, that a range's order check compares endpoints as read, a UTC Julian leap day as its instant's date, that under UTC a Julian leap Base Year admits a yearless `02-29` the floor then refuses, and that a stored skipped wall label is, for every reader, the stored label one gap later, its hour and its stored-text identity included, that an interpreted sharing class's effective format writes and reads its stored values, that Berlin's skipped midnight of 1893-04-01 is admitted as a stored Date and a range endpoint, and that a format-less declaration stores its kind's default spelling alone.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [stored-text domain](sources/kernel-31-calibration-probes.md#src-fc2-stored-text-domain), [controls](sources/kernel-31-calibration-probes.md#src-fc2-sample-controls), [effective-spelling](sources/kernel-31-calibration-probes.md#src-fc2-effective-spelling) and [format-less](sources/kernel-31-calibration-probes.md#src-fc2-format-less) checkpoints.
 - `acceptance`: a12-dmkits' interpreter accepts each of the domain capture's 1,614 rows in seven worlds exactly when the Kernel does and agrees with the controls capture's `Gap` rows and the effective-spelling capture's 44 rows and the format-less capture's 23 rows, and its test data generator emits only the effective format's renderings of stored values, the declared format but for an interpreted DateRange, or a12-dmkits records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
+- `disposition`: Reconciled by peer fixes `5b4741fc0` (range conversion), `19244d7b4` (placed endpoints), `2c7208270` (ingested DateTime normalization) and `0506715f5` (raw DateTime keys): at that revision the interpreter agrees with the domain capture's 1,614 rows in seven worlds, the four `Gap` rows, the effective-spelling capture's 44 rows and the format-less capture's 23, where its baseline disagreed on 52 calls, and FC2's gate 2 checks every witness's rendering. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-01"></a>
 ### SPEC-2026-11-14-01 — Temporal operand gates over every declaration class, starred temporal constructions and shifts, and stored-text `RepetitionNotUnique` keys
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §9.3](../spec/05-dates-and-time.md#93-operators-measured-over-every-declaration-class) and its §2.9 starred-operand paragraph; [spec/14](../spec/14-operator-reference.md)'s D cells and the constructors', validity checks' and shifts' T, F and X cells; [spec/07 §6](../spec/07-repetition-and-iteration.md#6-repetitionnotunique-precisely-)'s key kinds and participation; [spec/01 §1.2](../spec/01-data-model.md#12-model-consistency-rules)'s precision-format scope.
 - `delta`: Extends the account where spec/14 said `not stated`: per operator, which temporal declaration classes a rule check admits and which class it draws otherwise; no `Date`, `Time` or `DateTime` construction, validity check over `Date(...)` or shift takes a starred operand; a partial precision is admitted on the three complete-date formats alone; `RepetitionNotUnique` admits temporal, DateRange, Boolean and Confirm keys and fires on equal stored text.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC2 operand-gate checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates).
 - `acceptance`: a12-dmkits' interpreter agrees with the key capture's 80 runtime rows; the gate capture's 1,117 rule rows are static verdicts, which its test data generator takes from the 31.3.1 model check it runs before admission, so a12-dmkits' spec states them and no interpreter verdict judges them; or a12-dmkits records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
+- `disposition`: Reconciled without a peer fix: at that revision the interpreter agrees with the key capture's 80 runtime rows, both strategies, and a12-dmkits' FC2 record states that the 1,117 static operand-gate rows belong to the Kernel model check its generator runs before admission. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-13-01"></a>
 ### SPEC-2026-11-13-01 — A power's scale-range raise ends a computation from a `SumOfTerms` term, a `Having` filter and a precondition too
