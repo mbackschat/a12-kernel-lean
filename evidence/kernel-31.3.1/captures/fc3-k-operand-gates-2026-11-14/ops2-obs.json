@@ -1,0 +1,36 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "e01446b7bf5c75e476f9f0b8687c001d37553ec03b581bb2a4a843ae4f85e958",
+  "observations" : [ {
+    "id" : "sot-ctl",
+    "inputHash" : "635304a29b3917cc9771933d8e7fcdd03d0629b808edbb972f0b2f9491fc2fd5",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sot-idx",
+    "inputHash" : "22cfc2ba7cab91990f110a08ae24310bf7bfa4dc8441af77dd27b7ceb812a9fd",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_WILDCARD_AT_LOWEST_LEVEL_REQUIRED" ]
+  }, {
+    "id" : "sot-cat",
+    "inputHash" : "52c2d7137cb38b32680a0989c2c94ca409bd7e822f904d280e35d80579d78348",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_FIELDS_ALLOWED" ]
+  }, {
+    "id" : "sot-catctl",
+    "inputHash" : "f83f716466febb12ad7080a5c9f622f1d9d8c9a29559f5617436d5f341cef6f1",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_FIELDS_ALLOWED" ]
+  } ]
+}

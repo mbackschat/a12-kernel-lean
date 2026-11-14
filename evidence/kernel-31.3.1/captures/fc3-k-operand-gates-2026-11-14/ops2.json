@@ -1,0 +1,54 @@
+[
+ {
+  "id": "sot-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfTerms(Rows*, [Rows/Num]) > 0",
+   "--code",
+   "sotctl"
+  ]
+ },
+ {
+  "id": "sot-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfTerms(Rows For \"k\", [Rows/Num]) > 0",
+   "--code",
+   "sotidx"
+  ]
+ },
+ {
+  "id": "sot-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfTerms(Enu -> Band, [Rows/Num]) > 0",
+   "--code",
+   "sotcat"
+  ]
+ },
+ {
+  "id": "sot-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfTerms(Enu, [Rows/Num]) > 0",
+   "--code",
+   "sotcatctl"
+  ]
+ }
+]

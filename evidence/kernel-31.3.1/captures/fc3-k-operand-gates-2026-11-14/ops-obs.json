@@ -1,0 +1,1176 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "e01446b7bf5c75e476f9f0b8687c001d37553ec03b581bb2a4a843ae4f85e958",
+  "observations" : [ {
+    "id" : "motf-ctl",
+    "inputHash" : "b7c5b2d782fb87835a62358e4c1853fbaecb22f99a0b85e612bfad60b8bfb081",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "motf-idx",
+    "inputHash" : "f12e879071a7f2222cbbcb54062b40061c6b253d88077947cb7b6da4344aaabb",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "neof-ctl",
+    "inputHash" : "12723ed2f81e1fdf5d7219fffd8818271556bcf162714c1af73145ee01843ed2",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "neof-idx",
+    "inputHash" : "424296f401bdc3ddba998ae9d47183c1c108eedb6b95abdd9bd710b0a19d9319",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "fncf-ctl",
+    "inputHash" : "43a9bdf21274e26e1e51a394a2010d96f61973faa5a98091180104aad3094654",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "fncf-idx",
+    "inputHash" : "b800a7f4ad41008c6be9276b3175ce7fdb0b3d05c19055e2c222a76d677c94a6",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "allg-ctl",
+    "inputHash" : "5dcde9a5ea52e805b80e9b29f12c770534d8f767275b7a1c56fb70c7a5b84c62",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "allg-idx",
+    "inputHash" : "230c7163819327131d7f25c6576d3c15a69cbd8aed45becb021b2bde807319f1",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "nag-ctl",
+    "inputHash" : "1479426a7264e40295748e0a8424d515e96bf47d92bba6ba11d1d9a9436e05fc",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "nag-idx",
+    "inputHash" : "1e2bc11f9db9c313e51c913097b9457908643458ecce1a087c057c58bfefb8e5",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "gncf-ctl",
+    "inputHash" : "d0ad5c677ddfe4f8b9d45e11930a6b9d47ea837c9525f155ea8b7469191004da",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "gncf-idx",
+    "inputHash" : "95cd1a2ed3633d5e5db562d9206b553b4a919c70157b62632676d73c312a0ee5",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "absv-ctl",
+    "inputHash" : "a5f47dd8142bd6b2ec47fb75c2dab085de81363e8ab2a315eb7b4e03c1dadfaa",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "absv-idx",
+    "inputHash" : "1fc27e0df62520f54b1786d483d27fd2de4c9d61151eec20571daa51b40d926a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "absv-cat",
+    "inputHash" : "eb5f7bab98aeaccdf6f7e0293b2cf60586b93ffe2a3e9f5f54b319fa68a953dc",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "absv-catctl",
+    "inputHash" : "aacfcf1e93b57dab44f135fe5eb1b07f07c1bd3037d20975738e93e69b0042f6",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "rdv-ctl",
+    "inputHash" : "57f8d3a8029b994e2e1563310c25f9c28079abec6df7455365c100263e3dadfb",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "rdv-idx",
+    "inputHash" : "f28b51a00a2c1369c3f5dba41808bc5982981181a514e78281e78332ee9affba",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "rdv-cat",
+    "inputHash" : "f8ad3c3480cb44ef5604fd0f61869309fc6592f5c4169ded827a5ade92c2444e",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "rdv-catctl",
+    "inputHash" : "68fb821546606fe3a6b9c7bff5ea0245d701f3a80afd9f25aed2b8e30c9c0d4f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "ruv-ctl",
+    "inputHash" : "e73a3ed90f5ef4b4b62aa6c83690f36b2cd8cdd7e44745ac127dc4d841159c4e",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "ruv-idx",
+    "inputHash" : "c2b93933696468c1d77f29c1b659b47cb6e490b1cf1aa58d6ae28248c7de0f1c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "ruv-cat",
+    "inputHash" : "f74058fa199d0a47485cb4e4fafc8c20d2898cc89947fdec27da7e4e2d53cb94",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "ruv-catctl",
+    "inputHash" : "8aac18bcdf773041cd4db1611bc00607b7f69eb942675ca11a4ebba17c55ad46",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "rav-ctl",
+    "inputHash" : "301a98108ed6b551e0dbfe79520b3a04a60a5aa888f5814ef25f21008794f26b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "rav-idx",
+    "inputHash" : "a8dfa921e77d44afe788047f435c050aee3e39ecd7f129cc49103dd06560e2b4",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "rav-cat",
+    "inputHash" : "1f061b392cd230b63c80a8831b7818d5cee56d27330c7202ebcbe5bb40f35188",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "rav-catctl",
+    "inputHash" : "e190c60f501c0d8d94dd5fd37e3e3b4612cec72891b3e4d7d5d6b6aff166c5b6",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "sum-ctl",
+    "inputHash" : "aedcdea48296baf9f6ed248aef70c9859fc2eceab28cd18efaa3a49fefd4374c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sum-cat",
+    "inputHash" : "ea65f910d5d003b70346e6530e153031a94772e41a969321e7b8af4e78683136",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "sum-catctl",
+    "inputHash" : "9be700fbc59fd300606ff9b5b5e863ee553ae0bc515682e0ad0c81d86f734cab",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "minn-ctl",
+    "inputHash" : "7fef53c2eb7d5b0a9d6687024030678537b13fa92cf36cb31848a802282fe52d",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "minn-cat",
+    "inputHash" : "d8d2414a847faf313384d57c13d3867930cd55f23f550f8b438504026c1703dc",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "minn-catctl",
+    "inputHash" : "5c0f8478edbd81988f1389048c97fb6c23bc016f0b2c617b7f6184d40e02e6d0",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "maxn-ctl",
+    "inputHash" : "9a911a15f47520e73a182b7bf06d97b771bd0ab075a19f781bfa46bd3714e96d",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "maxn-cat",
+    "inputHash" : "f033ae571ab2d740cb05fb7e5750c1659390badbe343de46edca9c7dd34db77f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "maxn-catctl",
+    "inputHash" : "06aafdfcfff104dce10934ea89a849ffa2d74450d2d84662c020d1364b3896d7",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "mind-ctl",
+    "inputHash" : "eb7281ab3e880cffc3874a07b7500bf990b602ec58c539c47878af6aa527c8a4",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "mind-idx",
+    "inputHash" : "a23e3b9c2622492f640faf8654906ee6558a5f04b0995cbfd61577291b9bc7ef",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "mind-cat",
+    "inputHash" : "7a8d3fa9774c449ac68eafad8ff2bbd3db5ab456307defd224a7df138eef906c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "mind-catctl",
+    "inputHash" : "ee60f80412026bef4cd9621835334ee839b8374a36dfe6c44bef0835527986de",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "maxd-ctl",
+    "inputHash" : "254bf7739f365fd0389cabccf43f708ea39539b86a9188bbf108ae3b5551a43b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "maxd-idx",
+    "inputHash" : "b73d3b157549d5c2faf13f1b72ede128ac70f5aae1e14ad0fdc28980888976c3",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "maxd-cat",
+    "inputHash" : "4fe009fe6254bbf9d7414216fd9664da5a05afd979a1048adc36965a0b7c990f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "maxd-catctl",
+    "inputHash" : "abe9eaf15b2b04c11df0972ee485d5a5f48c70f40926663b32f667ecd2199578",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NOT_SORTABLE" ]
+  }, {
+    "id" : "sop-ctl",
+    "inputHash" : "1c2c72115d3d7e5278fb7bc9b1c5ca89e9556f78fb3a2f30a1a508d109b1dcc7",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sop-cat",
+    "inputHash" : "d8362dadec0ee60a681c18b4e01d2cfd668dc9af0bf014d2fe65e4c92a52c6eb",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "sop-catctl",
+    "inputHash" : "4ea354055de4329bdf4c606bf025ca26168c171da2e426b054a1566c47b689ae",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "nov-ctl",
+    "inputHash" : "27d6aaa79af874cc9cfb65fa2d42dfbb99e4645ad2bf47370b02f58812497901",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "nov-idx",
+    "inputHash" : "4466f66b45f9e11e5baa6c773fc8d1a8476cbe0725227e066f82512ca17849b0",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "nov-cat",
+    "inputHash" : "84898222ae1afd3ba6be6c1f4c64d5e6c23ba514b3a76019b6ba35b06a573356",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "nov-catctl",
+    "inputHash" : "d474892304fb376e02fadcfe5eafdfddfdee3d664cbe80907ab4ef99ab3e8480",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "dday-ctl",
+    "inputHash" : "7993e16a47e60439194e077be2f8336a216f85b4f6da8840aa2aa1f2d184940c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dday-idx",
+    "inputHash" : "66d553fb3f01b122173749f1db88c047bb08d399d25d888946b0149b05d7b269",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dday-cat",
+    "inputHash" : "139d88be76c6ff988706e08fd81ce1f5b792be7bafd281afe313f4620c5a8e2e",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "dday-catctl",
+    "inputHash" : "d1dba955a7ad2e01906f4b0a51c61c03e3fd84747ab677270553deacfc13d1f9",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_WRONG_DATE_FORMAT_FOR_OP" ]
+  }, {
+    "id" : "tday-ctl",
+    "inputHash" : "3801dd8b2fdb07de4f427d3c505db734136fc10fb035d828beede108715f0028",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tday-idx",
+    "inputHash" : "9e3afeaf4fe9c7f3b870737777f67dc374d7d16e81bfa4b4ac44d728e72638cd",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tday-cat",
+    "inputHash" : "72ec2aa45356073fdc35a0add0f060c7d6df64943d32c408faf37b56b474e402",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "tday-catctl",
+    "inputHash" : "345957528b73d3c84a689529ee1a9cefd85d6fecda360a3da6fe655b791fc9f7",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_WRONG_DATE_FORMAT_FOR_OP" ]
+  }, {
+    "id" : "dt-ctl",
+    "inputHash" : "78f2c8d98f6ce7cf69e8f3f30f042ab76ff00ff7bc900bd6d38025d6537ee8dd",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dt-idx",
+    "inputHash" : "fadd7e8989c89a91b1b137d65ffa6ab51e1539661f8f85432be185e18c7bd500",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dt-cat",
+    "inputHash" : "ce97e1433ab4399ded49cc95ca80bdc78ac74fcd47be1ef6a5c62503921b8e52",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "dt-catctl",
+    "inputHash" : "1e3f93e3450593fddb06673e837f0fe17abc8c13e31d422b68cf3fd8790cc2cb",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "dr-ctl",
+    "inputHash" : "b852144df458410b1e2b3a927dde577681200a118d30fac1faccaf33ccfc2664",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dr-idx",
+    "inputHash" : "9d580998ef6bfa9143f9ec6afbb2127c9a64b335e2ab5337f473dd73bf4a954a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dr-cat",
+    "inputHash" : "3611ce360d6284de4517c6171808258c174836b1cae581ac0fb290d5e92a75b0",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_WRONG_DATE_FORMAT_FOR_OP" ]
+  }, {
+    "id" : "dr-catctl",
+    "inputHash" : "717d551f1a19a1a3fe89fcd9bc2d1b977279a977f01f18c7f39cd3394871fef9",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_WRONG_DATE_FORMAT_FOR_OP" ]
+  }, {
+    "id" : "addd-ctl",
+    "inputHash" : "a100e2bb0a287a3977015fd888bb3c24ee9b271786ae39fda0224ba7c1099762",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addd-idx",
+    "inputHash" : "a293cd2e412fdfa39e552478673823ec1d45d96b557fa310afde47e570e97e30",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addd-cat",
+    "inputHash" : "e775c766d31669130451144dc8dcaa6ea5dc7fa8d61f0bf12fb2e2c9b9f5315e",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "addd-catctl",
+    "inputHash" : "02363f409854927b63a086e0d4cded32c0b43ebbed9a32eae4467856f071c3a2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "addm-ctl",
+    "inputHash" : "2c7471d7c8de959ab93e56cfe4efe2373cccc766ae8007bf25487a72c9d4f878",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addm-idx",
+    "inputHash" : "1b3e789f1523d6490f44be0102d4801cdc08f8ed229a0c95318eecd59bd682a8",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addm-cat",
+    "inputHash" : "4964f45a6a36b60742e5c3ae69172edf06f664122c673d852653787139babf7b",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "addm-catctl",
+    "inputHash" : "1f1b6876365a26b02cb7cb1850c9c91a5b364c7fcb6a52af2e0cff974f41fb6d",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "addy-ctl",
+    "inputHash" : "101fbe2196343ae854867ddf27271e1ec36f2143b8040b6309ae48c76b278d7a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addy-idx",
+    "inputHash" : "01ed4c4f74781a20682888ae5eafb1ff619ea21abec26d360bfff76b40c630e7",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addy-cat",
+    "inputHash" : "793ca293ea809b2dfa9ca4fa57f771736b5cebb0da4ddd672f67f68574e317bf",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "addy-catctl",
+    "inputHash" : "dffb07dc16db41273542aa95a2e3769544a842c0c939548315a6442bdfebf729",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "addh-ctl",
+    "inputHash" : "ba02c3d783f236f9cd6f5a1645d8d38dc2f963a004ed2df876b946530a597069",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addh-idx",
+    "inputHash" : "e2bc52f2e7093ed8a6a60ef942c68ce4842052e45ee944b1a31457dabc433d14",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addh-cat",
+    "inputHash" : "2ed1f614f7d1c7cd4cc1255bd1b79a125f7630291b5888512d02d2c8f41ca24c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "addh-catctl",
+    "inputHash" : "33bc477cbf518cab35e26f53de29c1b1b8f74fef9830d15fa5c14adb1675ac70",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "addmi-ctl",
+    "inputHash" : "08863718627655064566fd0320eaaff00051b13234a5a5eda0e2db4c3aa6878a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addmi-idx",
+    "inputHash" : "adb78ebd6f2464035d22ad65dd445ca66924c7f713f95aee3c8af865dde90357",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addmi-cat",
+    "inputHash" : "aa1d1841e5774392d67d311e79ec0e8504cfccb1438dd4d2da59cd0bef2c5be6",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "addmi-catctl",
+    "inputHash" : "f72d35646d6d4d7479e9eadc939aa019cf062551619468bee95dd8ae8302f296",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "adds-ctl",
+    "inputHash" : "2c990180074341663cf86e767d901ce678eb8b15187bd8601aa025f1d866b784",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "adds-idx",
+    "inputHash" : "e21e5a27adfbe05eca0d85f43a401d0816a81bd5075a636913da4d0835b66d38",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "adds-cat",
+    "inputHash" : "c8eae3ce98955883dcc4c3802a066608b1034abfb333d0cdb89c2faf3ec3f6a7",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "adds-catctl",
+    "inputHash" : "c554c4daccaed1e06d6593d21139e2eea9e1465081c8b3e1dca1883b032d35a4",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "difd-ctl",
+    "inputHash" : "f347aef505c19caa6c105b2d961f3fa3d540b5a4040150f079d4b5ca745b26d2",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difd-idx",
+    "inputHash" : "fdc5e2096f4d7be442e88dcd8a1f7fd76d561233749f2cf53c7e1d08e35c0a40",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difd-cat",
+    "inputHash" : "c0d8db4a16f9ed9f5793cd86f70875946e6e99f533c2ed9c16ba27c409c7ea60",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "difd-catctl",
+    "inputHash" : "b42171d7467ca9a5c6365211b9a8ec2e1e69a01051ea49ba00961f362c3c312a",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "difm-ctl",
+    "inputHash" : "202b4d8e254e27b20a9a46fafb901e3d30f2fee01ae45a7f5f13354492de612d",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difm-idx",
+    "inputHash" : "bc812318034f42abd4cba32884567053660b2d740aab03b97098ab5441256f5e",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difm-cat",
+    "inputHash" : "3a262996aec7e225a8b1aeccc02b8b2232036107415177410882af23ce27a61a",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "difm-catctl",
+    "inputHash" : "2de5d86423cf28b5ca8c5ada00ac72e55ad5a90fa2a0edaa17002da5e536e0d3",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "dify-ctl",
+    "inputHash" : "d00836d9eea5708e986cb3534306c13d39c161be7e0fb2e78122c8a620759a2c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dify-idx",
+    "inputHash" : "7adbc4f54a550763488ae34b7ed74ae14f58600138ed5463889a6fb7555a8443",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dify-cat",
+    "inputHash" : "c2048964cf6ae9b901d21ca9432e7a37be10f4c2f75d01aee0eba3442eca35d3",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "dify-catctl",
+    "inputHash" : "cef71b2dd3f478c72d63398698827f5f6f6f381af9be89ca159559b01625fb4c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "difh-ctl",
+    "inputHash" : "654be6735af47d0c29630be2e0d2cf8625e27062ded1e429ca047c27860b98f1",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difh-idx",
+    "inputHash" : "a09d24ba79b6db9017e000765bb85b284fe1b2e6a0fc7c059d9b34b5c222872d",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difh-cat",
+    "inputHash" : "4a70678fb49ac6b166c74575f7c380cd0d7e2c2d4ca4ef29dca535d0dbb5f890",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "difh-catctl",
+    "inputHash" : "1febf734c7b8055107badc39ef6b2e801e2bcfc5a4b54d3a8d4bfc6acc285612",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "difmi-ctl",
+    "inputHash" : "09d0f0c15ce0e536ac199284db81f7a4da5b31eaf74c1613546fa379e912b1bb",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difmi-idx",
+    "inputHash" : "40e2e32c8e19e6fa10051c8403ff0b233415f8803fdd8d8c75befbec5662a305",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difmi-cat",
+    "inputHash" : "42b2156d7f2067ea0807d38df552d67571c0b80641e6dcc1d85741cb161cebbb",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "difmi-catctl",
+    "inputHash" : "264789510a86e2c828bb3a151f770c8fa0b1c4caab7dc75e2d34b30e6c09af36",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "difs-ctl",
+    "inputHash" : "64ac50a04ca5734d9e705f24e17828d3a37c7a60d81490e9c81202c6d779ec72",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difs-idx",
+    "inputHash" : "b3f6c7521dde5814f6451c12c7fb09dab1a3bf7be73c57108c9d52d0f41ceda0",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "difs-cat",
+    "inputHash" : "c7fb013e0e1ab870b73d528e9f0a9959617035d2f6a7bd74f88b4afe9a9db409",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "difs-catctl",
+    "inputHash" : "159c373a14760a5a7edea71707a1c7f866b28f2b9134885ccd5721cae9ba727a",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "yfd-ctl",
+    "inputHash" : "0d98720d16647eba2732fbc6a124e84936fe3845c479c4df2d52f83fa949435b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "yfd-idx",
+    "inputHash" : "ee600e808817deda215880e0b80bd8e8854947ac25363f900cbff49f37968118",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "yfd-cat",
+    "inputHash" : "677fd3cb1f23ec646c9198a2527a7600f0702816933b8a9124657108ef7c0c98",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "yfd-catctl",
+    "inputHash" : "d4bebc77cceb9818313fc7d688f0a12c44a71713a10b88ab2f8822566a511c53",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "mfd-ctl",
+    "inputHash" : "17efa3c367d037bec032f756ca738983386f6889b621c797a2e889782804e431",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "mfd-idx",
+    "inputHash" : "b7a01a36db19fb0b98161c42b1e087caade51d6ac078db739d761abc71ff5ee5",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "mfd-cat",
+    "inputHash" : "93a335b4d842f7082722ca20403267382c93b6a1be144dc0be65d50a46a7c91f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "mfd-catctl",
+    "inputHash" : "8cf7af4a18e597aa58fd9ba710d0655353f0a30770037d779133df36fc150021",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "dfd-ctl",
+    "inputHash" : "2dc8e573a164700df3f99f30655bbf7a603c30c634f67746807996005cec9e87",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dfd-idx",
+    "inputHash" : "39f273432db8af96c356b919ee1e64c83d3e71a96a7f3626f13d3eedd0a6f414",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dfd-cat",
+    "inputHash" : "663f2df5c2b8ba28728496badfdcbe3c222a8190c2d76b9ceec900e69de14e68",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "dfd-catctl",
+    "inputHash" : "c33a2eb010b05bf7cb0bf8751dee0648829d61b50c4a8594a8b75709b7714d1f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "qfd-ctl",
+    "inputHash" : "650b68ffe36ab27fa54a1fb956d2f7e5d9a2c1f2f2c64a30b3fc4df3aa20f658",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "qfd-idx",
+    "inputHash" : "51d9da99678c98a055a49354f88333a0a340c4d4e338178659452e7213adbbc3",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "qfd-cat",
+    "inputHash" : "bad874bb6eb3b7620114ca35e091f818b61d418ad715cb766652f1226d6a15e0",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "qfd-catctl",
+    "inputHash" : "ac8ab20534909b41b513f1c00c89daddf47374fbc95fcfe57405d29ece8c36af",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "hft-ctl",
+    "inputHash" : "cdb3402d6488e000922b65fb3ad1aaff51be221b9f808b84dd1e6c8566fa73f8",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "hft-idx",
+    "inputHash" : "3005815e8a8edff9b08e7da30541756a47a0fa01abfba045610eea5db32b41d0",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "hft-cat",
+    "inputHash" : "7ff266f3c149a497d59157d2dd14d99f0a30ff173c8a710865361533ce310c7c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "hft-catctl",
+    "inputHash" : "7cf3bb30caf3c38cb2c935a3c52582b8df9a828a2f7ed3c69917a90de74b2c72",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "mft-ctl",
+    "inputHash" : "ad2bb13fae3a9c6900935f9b0ce90068d18bdbab260d0079d45d16bb8cbc6829",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "mft-idx",
+    "inputHash" : "79955b024debb537f079d5ac2e61d6dc315c8f082fefea46719eaff450d60827",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "mft-cat",
+    "inputHash" : "c959f1b618eb6c436090abc2a7489f3ee9cc2a1b7d3e5691b54ae93fc94239dc",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "mft-catctl",
+    "inputHash" : "32d2ec44179d8d6baf0b1be6117e0655dedde5d24ae6da7c0a4dcae54de2fd3f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "sft-ctl",
+    "inputHash" : "095e0ae26a33f4826963c691033dc5b011e4cdd54a37a5c79cebf67c67ac4822",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sft-idx",
+    "inputHash" : "06dc89dcb6e2d8566c0b4d68eb282b45f929d2a828ca8df5c6ad5c3a7e8e9630",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sft-cat",
+    "inputHash" : "3d680567fb27124b8aed880b4190127f355e4b4d2fb47781a1699d1adff23370",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "sft-catctl",
+    "inputHash" : "10b458bf883e59228b248e44559827c27e2dc19249b951475603817c1b18725f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "dfdt-ctl",
+    "inputHash" : "47eb803180794f640c3ef2b3627d59639d61d97b59ce5f9eb0a903aec55f6e4a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dfdt-idx",
+    "inputHash" : "ea7e87f8251367bd1b7165135d23a508f5f9d3767384da9d5ebb2571b491e35b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dfdt-cat",
+    "inputHash" : "b31b7b6daa80f146a9741e6187badddfd8dbe77d74a41c2733c9929bfb2dcade",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "dfdt-catctl",
+    "inputHash" : "1f4bd21a3ad60b6edc7812f5b95d78db533a17d12c71fa2a70ce8aac995d56c0",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "tfdt-ctl",
+    "inputHash" : "755d63aa63951098b66729da72bfa2693c1e0560130a76d6591e8354b8129983",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tfdt-idx",
+    "inputHash" : "a8cf74ee9b7947b13201e1ddce71d9d50d755d32c3488dc940f1aa89025db1ab",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tfdt-cat",
+    "inputHash" : "372d28bdab01869e7e767d88d71342115450cb3cdf91927c93c5553edc911f6c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "tfdt-catctl",
+    "inputHash" : "76aa3c346fff698d8192d7ba0870cc4b606c514f44ec6a5594ca0f9861906526",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE" ]
+  }, {
+    "id" : "sodr-ctl",
+    "inputHash" : "4bd1be73b36e0dd3255b4e2adcfb0c41b5709bbd78fbd4972a14e3887444463c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sodr-idx",
+    "inputHash" : "fbb052c1c757b7801f73e751bfc0fce54cb5f3952b4ab1e8e9c1e05289cb7636",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "sodr-cat",
+    "inputHash" : "9df25f4be1e8899e9cd63d1ac2bea8b05845515f009bce196de9e1fe98c65487",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "sodr-catctl",
+    "inputHash" : "3bec7b6bf3229526e99055e9b6cac8617ee6d39a0599222b0a9ee7259efd83b5",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE_RANGE" ]
+  }, {
+    "id" : "eodr-ctl",
+    "inputHash" : "553cf4e2717f7f83651f264e4b5d94ed75d911e0139a13e1d825c6e9b19903ae",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "eodr-idx",
+    "inputHash" : "5141dee6bf32ed0eb224afc88f3d7f4e14d4541922c77d872964baf7961c6818",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "eodr-cat",
+    "inputHash" : "1d0b6ae8a534aa31e5bed08ac059c1e756eb9999417198fe65c88bb45d9d5a0c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "eodr-catctl",
+    "inputHash" : "23de1451803276417dd7df1c0df6a86f1676e4a98bfc6be011cd5402c866ef0f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_DATE_RANGE" ]
+  }, {
+    "id" : "dro-ctl",
+    "inputHash" : "4d4d276cca8079f58624d8a65b7213518472df2fe8286c4ba87dca4392e89c8e",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dro-idx",
+    "inputHash" : "6bdb5d6b84c2bd5a655c0b671fe6220fe28d042cf3f865d21973124ded42d98b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "alodro-ctl",
+    "inputHash" : "d09e4cdb76b0bef1ef11b5adf6aabf5fd876a91a7270c0275ca7db1f3787a2f8",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "alodro-idx",
+    "inputHash" : "2056ab58e792b0e518ca493f9b50a4d056eef06b79a56bcbc0889c8477ee4f25",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "alodro-cat",
+    "inputHash" : "d0e3b06613b88ced11f8fbb4e4eec876abd29979056eeccf3f0ef0e6114bcd76",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_VARYING_TYPES_NOT_ALLOWED" ]
+  }, {
+    "id" : "alodro-catctl",
+    "inputHash" : "a175ddddcbc102d6259f140e9698c2a96d8f93f3eb0e6d52a8a8d8d627037137",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_VARYING_TYPES_NOT_ALLOWED" ]
+  }, {
+    "id" : "len-ctl",
+    "inputHash" : "e6eaa480ed17be1a2e29b4fb9d80732a74321aa1228833766163fb44876b21bb",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "len-idx",
+    "inputHash" : "ce7ad78e66e5f557d8b2e86c85f2971c84f25e03fe056f86e0bf744fa0afa89c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "len-cat",
+    "inputHash" : "a6ca4a6145f7fcdd5715f00c1adeed5fa255c98d054e8bb11c42a93df3de5534",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "len-catctl",
+    "inputHash" : "022e65494ceaf53ee86f9a498b8157b7f615c0cc6b4305bc13acea4d37679bb1",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_STRING" ]
+  }, {
+    "id" : "ras-ctl",
+    "inputHash" : "d0ca2b1f145e8343e39bb3315f54c2c8ebc014cacafad47318c93ad131a163bb",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "ras-idx",
+    "inputHash" : "b69c865c5a09c7599ed3eb64af563201da8efc58d97698c277d4413babaab639",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "ras-cat",
+    "inputHash" : "fa58168997842f10448edb7ddb7bf6f559228402eec5e60bade56a38c5ddeb0d",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "ras-catctl",
+    "inputHash" : "23af81d6c6608a84bb60ac6ffa15996c07148e62da6accdd70cbc51d2a0d514f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_TYPE" ]
+  }, {
+    "id" : "fvas-ctl",
+    "inputHash" : "f441fedec509c7418f79240b6fb5c1b291d9263a2b5889871217d6306491e1ff",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "fvas-idx",
+    "inputHash" : "003de8adcc089cf61a753823317c353d61c8317c531ee71d2d052db5b23be6a5",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "fvas-cat",
+    "inputHash" : "024cecec1cdcbbe7f38a17e9d2cc05680d80285f068121773b379da0ff724264",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "fvas-catctl",
+    "inputHash" : "31515b1ad615bcacd27f687d5faa5a2df041db179a63e72c05e01002d16c4812",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_NUMBER" ]
+  }, {
+    "id" : "ran-ctl",
+    "inputHash" : "4e0a7a5003cd6e1e93a67f9e63a3f20a46ad8a226f0639e6d655aa3de68ac35e",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "ran-idx",
+    "inputHash" : "4fb77b5e08123dfaaca73c09dc1170faa5f94c77e8b6f9136f7221540ee2d33f",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "ran-cat",
+    "inputHash" : "547c96da727a95727781838e93c1475f046e9c2856ab69f170a8359ca9badac2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "ran-catctl",
+    "inputHash" : "81f38353030043f8dc5d47ae24b90795392a481d8a645a696fda97c65b517bfc",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_TYPE" ]
+  }, {
+    "id" : "fvan-ctl",
+    "inputHash" : "3307de1475190b9288bc9eaadbf3fa47c4ed7f413adee0041c970565c34931b1",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "fvan-idx",
+    "inputHash" : "63ecafd93daf999d2da23a34edd0f14d4e44e348fcf815d10177a5e94d8e3256",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "fvan-cat",
+    "inputHash" : "a3db124fb049e11b86559a9f447484ee7983e71e11f84b0ae0541f1ef27ac702",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_CONVERT_IN_NUMBER" ]
+  }, {
+    "id" : "fvan-catctl",
+    "inputHash" : "162753adfb63f853802478bfce64f67abfbce0d9d2d7135dd72e3a62a0c6077d",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_CONVERT_IN_NUMBER" ]
+  }, {
+    "id" : "vad-ctl",
+    "inputHash" : "0d76e2b5098a07f3ffe61a631bd5d3af1f3c9cae8a451e03da447b225c3cbfed",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "vad-idx",
+    "inputHash" : "4df4e52c827337b23d587172567636563471893e290c09335f19f8fab1984f6c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "vad-cat",
+    "inputHash" : "fd4b06892dfe42c52349355b474ea1c3549f0bcdc704a9e60e1720dbb7b9ec7d",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_CATEGORY_NOT_ALLOWED" ]
+  }, {
+    "id" : "vad-catctl",
+    "inputHash" : "ff351763c65f0d74bce85cc364f1b33d331df6de5fdff21d82526e8c97336039",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_DATE_TYPE_FOR_OP" ]
+  }, {
+    "id" : "crep-ctl",
+    "inputHash" : "29418a82264728cdeffbe7ceb3c0f984da41402f346154b10e293f6eed06acc4",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "crep-idx",
+    "inputHash" : "b7b79896ee4a0041dc578567cb2908f41429e808716b825f38276a38f239fdc5",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_SEMANTIC_INDEX_NOT_ALLOWED" ]
+  }, {
+    "id" : "crep-cat",
+    "inputHash" : "2937f7c2f798726cfb1dfd52fedc6df6f3dc716ddee7287598d9fc3418201316",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_FIELDS_ALLOWED" ]
+  }, {
+    "id" : "crep-catctl",
+    "inputHash" : "6f37ed6857d450420a0401df381ef14d14364f77c581c3b2f692aa3641a26956",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_FIELDS_ALLOWED" ]
+  } ]
+}

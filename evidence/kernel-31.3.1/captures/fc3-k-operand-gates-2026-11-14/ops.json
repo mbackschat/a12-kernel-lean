@@ -1,0 +1,2524 @@
+[
+ {
+  "id": "motf-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MoreThanOneFieldFilled(Str, Str2)",
+   "--code",
+   "motfctl"
+  ]
+ },
+ {
+  "id": "motf-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MoreThanOneFieldFilled(Rows/Str For \"k\", Str2)",
+   "--code",
+   "motfidx"
+  ]
+ },
+ {
+  "id": "neof-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NotExactlyOneFieldFilled(Str, Str2)",
+   "--code",
+   "neofctl"
+  ]
+ },
+ {
+  "id": "neof-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NotExactlyOneFieldFilled(Rows/Str For \"k\", Str2)",
+   "--code",
+   "neofidx"
+  ]
+ },
+ {
+  "id": "fncf-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldsNotCollectivelyFilled(Str, Str2)",
+   "--code",
+   "fncfctl"
+  ]
+ },
+ {
+  "id": "fncf-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldsNotCollectivelyFilled(Rows/Str For \"k\", Str2)",
+   "--code",
+   "fncfidx"
+  ]
+ },
+ {
+  "id": "allg-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AllGroupsFilled(Fixed, Fixed2)",
+   "--code",
+   "allgctl"
+  ]
+ },
+ {
+  "id": "allg-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AllGroupsFilled(Rows/N For \"k\", Fixed2)",
+   "--code",
+   "allgidx"
+  ]
+ },
+ {
+  "id": "nag-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NotAllGroupsFilled(Fixed, Fixed2)",
+   "--code",
+   "nagctl"
+  ]
+ },
+ {
+  "id": "nag-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NotAllGroupsFilled(Rows/N For \"k\", Fixed2)",
+   "--code",
+   "nagidx"
+  ]
+ },
+ {
+  "id": "gncf-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And GroupsNotCollectivelyFilled(Fixed, Fixed2)",
+   "--code",
+   "gncfctl"
+  ]
+ },
+ {
+  "id": "gncf-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And GroupsNotCollectivelyFilled(Rows/N For \"k\", Fixed2)",
+   "--code",
+   "gncfidx"
+  ]
+ },
+ {
+  "id": "absv-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AbsValue(Num) > 0",
+   "--code",
+   "absvctl"
+  ]
+ },
+ {
+  "id": "absv-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AbsValue(Rows/Num For \"k\") > 0",
+   "--code",
+   "absvidx"
+  ]
+ },
+ {
+  "id": "absv-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AbsValue(Enu -> Band) > 0",
+   "--code",
+   "absvcat"
+  ]
+ },
+ {
+  "id": "absv-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AbsValue(Enu) > 0",
+   "--code",
+   "absvcatctl"
+  ]
+ },
+ {
+  "id": "rdv-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundDownValue(Num, 0) > 0",
+   "--code",
+   "rdvctl"
+  ]
+ },
+ {
+  "id": "rdv-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundDownValue(Rows/Num For \"k\", 0) > 0",
+   "--code",
+   "rdvidx"
+  ]
+ },
+ {
+  "id": "rdv-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundDownValue(Enu -> Band, 0) > 0",
+   "--code",
+   "rdvcat"
+  ]
+ },
+ {
+  "id": "rdv-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundDownValue(Enu, 0) > 0",
+   "--code",
+   "rdvcatctl"
+  ]
+ },
+ {
+  "id": "ruv-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundUpValue(Num, 0) > 0",
+   "--code",
+   "ruvctl"
+  ]
+ },
+ {
+  "id": "ruv-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundUpValue(Rows/Num For \"k\", 0) > 0",
+   "--code",
+   "ruvidx"
+  ]
+ },
+ {
+  "id": "ruv-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundUpValue(Enu -> Band, 0) > 0",
+   "--code",
+   "ruvcat"
+  ]
+ },
+ {
+  "id": "ruv-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundUpValue(Enu, 0) > 0",
+   "--code",
+   "ruvcatctl"
+  ]
+ },
+ {
+  "id": "rav-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundAccountingValue(Num, 0) > 0",
+   "--code",
+   "ravctl"
+  ]
+ },
+ {
+  "id": "rav-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundAccountingValue(Rows/Num For \"k\", 0) > 0",
+   "--code",
+   "ravidx"
+  ]
+ },
+ {
+  "id": "rav-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundAccountingValue(Enu -> Band, 0) > 0",
+   "--code",
+   "ravcat"
+  ]
+ },
+ {
+  "id": "rav-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RoundAccountingValue(Enu, 0) > 0",
+   "--code",
+   "ravcatctl"
+  ]
+ },
+ {
+  "id": "sum-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(Num, Num2) > 0",
+   "--code",
+   "sumctl"
+  ]
+ },
+ {
+  "id": "sum-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(Enu -> Band, Num2) > 0",
+   "--code",
+   "sumcat"
+  ]
+ },
+ {
+  "id": "sum-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(Enu, Num2) > 0",
+   "--code",
+   "sumcatctl"
+  ]
+ },
+ {
+  "id": "minn-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(Num, Num2) > 0",
+   "--code",
+   "minnctl"
+  ]
+ },
+ {
+  "id": "minn-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(Enu -> Band, Num2) > 0",
+   "--code",
+   "minncat"
+  ]
+ },
+ {
+  "id": "minn-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(Enu, Num2) > 0",
+   "--code",
+   "minncatctl"
+  ]
+ },
+ {
+  "id": "maxn-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(Num, Num2) > 0",
+   "--code",
+   "maxnctl"
+  ]
+ },
+ {
+  "id": "maxn-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(Enu -> Band, Num2) > 0",
+   "--code",
+   "maxncat"
+  ]
+ },
+ {
+  "id": "maxn-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(Enu, Num2) > 0",
+   "--code",
+   "maxncatctl"
+  ]
+ },
+ {
+  "id": "mind-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(DFull, DFull2) > Today",
+   "--code",
+   "mindctl"
+  ]
+ },
+ {
+  "id": "mind-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(Rows/DFull For \"k\", DFull2) > Today",
+   "--code",
+   "mindidx"
+  ]
+ },
+ {
+  "id": "mind-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(Enu -> Band, DFull2) > Today",
+   "--code",
+   "mindcat"
+  ]
+ },
+ {
+  "id": "mind-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinValue(Enu, DFull2) > Today",
+   "--code",
+   "mindcatctl"
+  ]
+ },
+ {
+  "id": "maxd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(DFull, DFull2) > Today",
+   "--code",
+   "maxdctl"
+  ]
+ },
+ {
+  "id": "maxd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(Rows/DFull For \"k\", DFull2) > Today",
+   "--code",
+   "maxdidx"
+  ]
+ },
+ {
+  "id": "maxd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(Enu -> Band, DFull2) > Today",
+   "--code",
+   "maxdcat"
+  ]
+ },
+ {
+  "id": "maxd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MaxValue(Enu, DFull2) > Today",
+   "--code",
+   "maxdcatctl"
+  ]
+ },
+ {
+  "id": "sop-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfProducts(Rows*/Num, Rows*/Num2) > 0",
+   "--code",
+   "sopctl"
+  ]
+ },
+ {
+  "id": "sop-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfProducts(Rows*/Enu -> Band, Rows*/Num2) > 0",
+   "--code",
+   "sopcat"
+  ]
+ },
+ {
+  "id": "sop-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SumOfProducts(Rows*/Enu, Rows*/Num2) > 0",
+   "--code",
+   "sopcatctl"
+  ]
+ },
+ {
+  "id": "nov-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NumberOfValueInFields(1 In Num, Num2) == 0",
+   "--code",
+   "novctl"
+  ]
+ },
+ {
+  "id": "nov-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NumberOfValueInFields(1 In Rows/Num For \"k\", Num2) == 0",
+   "--code",
+   "novidx"
+  ]
+ },
+ {
+  "id": "nov-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NumberOfValueInFields(1 In Enu -> Band, Num2) == 0",
+   "--code",
+   "novcat"
+  ]
+ },
+ {
+  "id": "nov-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And NumberOfValueInFields(1 In Enu, Num2) == 0",
+   "--code",
+   "novcatctl"
+  ]
+ },
+ {
+  "id": "dday-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Valid(Date(NumDay, \"01\", \"2024\"))",
+   "--code",
+   "ddayctl"
+  ]
+ },
+ {
+  "id": "dday-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Valid(Date(Rows/NumDay For \"k\", \"01\", \"2024\"))",
+   "--code",
+   "ddayidx"
+  ]
+ },
+ {
+  "id": "dday-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Valid(Date(Enu -> Band, \"01\", \"2024\"))",
+   "--code",
+   "ddaycat"
+  ]
+ },
+ {
+  "id": "dday-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Valid(Date(Enu, \"01\", \"2024\"))",
+   "--code",
+   "ddaycatctl"
+  ]
+ },
+ {
+  "id": "tday-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Time(NumHr) == Time(\"01\")",
+   "--code",
+   "tdayctl"
+  ]
+ },
+ {
+  "id": "tday-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Time(Rows/NumHr For \"k\") == Time(\"01\")",
+   "--code",
+   "tdayidx"
+  ]
+ },
+ {
+  "id": "tday-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Time(Enu -> Band) == Time(\"01\")",
+   "--code",
+   "tdaycat"
+  ]
+ },
+ {
+  "id": "tday-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Time(Enu) == Time(\"01\")",
+   "--code",
+   "tdaycatctl"
+  ]
+ },
+ {
+  "id": "dt-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(DFull, Tm2) == Now",
+   "--code",
+   "dtctl"
+  ]
+ },
+ {
+  "id": "dt-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(Rows/DFull For \"k\", Tm2) == Now",
+   "--code",
+   "dtidx"
+  ]
+ },
+ {
+  "id": "dt-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(Enu -> Band, Tm2) == Now",
+   "--code",
+   "dtcat"
+  ]
+ },
+ {
+  "id": "dt-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(Enu, Tm2) == Now",
+   "--code",
+   "dtcatctl"
+  ]
+ },
+ {
+  "id": "dr-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateRange(DFull, DFull2) == [Rng2]",
+   "--code",
+   "drctl"
+  ]
+ },
+ {
+  "id": "dr-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateRange(Rows/DFull For \"k\", DFull2) == [Rng2]",
+   "--code",
+   "dridx"
+  ]
+ },
+ {
+  "id": "dr-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateRange(Enu -> Band, DFull2) == [Rng2]",
+   "--code",
+   "drcat"
+  ]
+ },
+ {
+  "id": "dr-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateRange(Enu, DFull2) == [Rng2]",
+   "--code",
+   "drcatctl"
+  ]
+ },
+ {
+  "id": "addd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(DFull, 1) > Today",
+   "--code",
+   "adddctl"
+  ]
+ },
+ {
+  "id": "addd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(Rows/DFull For \"k\", 1) > Today",
+   "--code",
+   "adddidx"
+  ]
+ },
+ {
+  "id": "addd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(Enu -> Band, 1) > Today",
+   "--code",
+   "adddcat"
+  ]
+ },
+ {
+  "id": "addd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(Enu, 1) > Today",
+   "--code",
+   "adddcatctl"
+  ]
+ },
+ {
+  "id": "addm-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMonths(DFull, 1) > Today",
+   "--code",
+   "addmctl"
+  ]
+ },
+ {
+  "id": "addm-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMonths(Rows/DFull For \"k\", 1) > Today",
+   "--code",
+   "addmidx"
+  ]
+ },
+ {
+  "id": "addm-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMonths(Enu -> Band, 1) > Today",
+   "--code",
+   "addmcat"
+  ]
+ },
+ {
+  "id": "addm-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMonths(Enu, 1) > Today",
+   "--code",
+   "addmcatctl"
+  ]
+ },
+ {
+  "id": "addy-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddYears(DFull, 1) > Today",
+   "--code",
+   "addyctl"
+  ]
+ },
+ {
+  "id": "addy-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddYears(Rows/DFull For \"k\", 1) > Today",
+   "--code",
+   "addyidx"
+  ]
+ },
+ {
+  "id": "addy-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddYears(Enu -> Band, 1) > Today",
+   "--code",
+   "addycat"
+  ]
+ },
+ {
+  "id": "addy-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddYears(Enu, 1) > Today",
+   "--code",
+   "addycatctl"
+  ]
+ },
+ {
+  "id": "addh-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddHours(DTs, 1) > Now",
+   "--code",
+   "addhctl"
+  ]
+ },
+ {
+  "id": "addh-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddHours(Rows/DTs For \"k\", 1) > Now",
+   "--code",
+   "addhidx"
+  ]
+ },
+ {
+  "id": "addh-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddHours(Enu -> Band, 1) > Now",
+   "--code",
+   "addhcat"
+  ]
+ },
+ {
+  "id": "addh-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddHours(Enu, 1) > Now",
+   "--code",
+   "addhcatctl"
+  ]
+ },
+ {
+  "id": "addmi-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMinutes(DTs, 1) > Now",
+   "--code",
+   "addmictl"
+  ]
+ },
+ {
+  "id": "addmi-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMinutes(Rows/DTs For \"k\", 1) > Now",
+   "--code",
+   "addmiidx"
+  ]
+ },
+ {
+  "id": "addmi-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMinutes(Enu -> Band, 1) > Now",
+   "--code",
+   "addmicat"
+  ]
+ },
+ {
+  "id": "addmi-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMinutes(Enu, 1) > Now",
+   "--code",
+   "addmicatctl"
+  ]
+ },
+ {
+  "id": "adds-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddSeconds(DTs, 1) > Now",
+   "--code",
+   "addsctl"
+  ]
+ },
+ {
+  "id": "adds-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddSeconds(Rows/DTs For \"k\", 1) > Now",
+   "--code",
+   "addsidx"
+  ]
+ },
+ {
+  "id": "adds-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddSeconds(Enu -> Band, 1) > Now",
+   "--code",
+   "addscat"
+  ]
+ },
+ {
+  "id": "adds-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddSeconds(Enu, 1) > Now",
+   "--code",
+   "addscatctl"
+  ]
+ },
+ {
+  "id": "difd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInDays(DFull, DFull2) > 0",
+   "--code",
+   "difdctl"
+  ]
+ },
+ {
+  "id": "difd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInDays(Rows/DFull For \"k\", DFull2) > 0",
+   "--code",
+   "difdidx"
+  ]
+ },
+ {
+  "id": "difd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInDays(Enu -> Band, DFull2) > 0",
+   "--code",
+   "difdcat"
+  ]
+ },
+ {
+  "id": "difd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInDays(Enu, DFull2) > 0",
+   "--code",
+   "difdcatctl"
+  ]
+ },
+ {
+  "id": "difm-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMonths(DFull, DFull2) > 0",
+   "--code",
+   "difmctl"
+  ]
+ },
+ {
+  "id": "difm-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMonths(Rows/DFull For \"k\", DFull2) > 0",
+   "--code",
+   "difmidx"
+  ]
+ },
+ {
+  "id": "difm-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMonths(Enu -> Band, DFull2) > 0",
+   "--code",
+   "difmcat"
+  ]
+ },
+ {
+  "id": "difm-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMonths(Enu, DFull2) > 0",
+   "--code",
+   "difmcatctl"
+  ]
+ },
+ {
+  "id": "dify-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInYears(DFull, DFull2) > 0",
+   "--code",
+   "difyctl"
+  ]
+ },
+ {
+  "id": "dify-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInYears(Rows/DFull For \"k\", DFull2) > 0",
+   "--code",
+   "difyidx"
+  ]
+ },
+ {
+  "id": "dify-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInYears(Enu -> Band, DFull2) > 0",
+   "--code",
+   "difycat"
+  ]
+ },
+ {
+  "id": "dify-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInYears(Enu, DFull2) > 0",
+   "--code",
+   "difycatctl"
+  ]
+ },
+ {
+  "id": "difh-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInHours(DTs, DTs2) > 0",
+   "--code",
+   "difhctl"
+  ]
+ },
+ {
+  "id": "difh-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInHours(Rows/DTs For \"k\", DTs2) > 0",
+   "--code",
+   "difhidx"
+  ]
+ },
+ {
+  "id": "difh-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInHours(Enu -> Band, DTs2) > 0",
+   "--code",
+   "difhcat"
+  ]
+ },
+ {
+  "id": "difh-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInHours(Enu, DTs2) > 0",
+   "--code",
+   "difhcatctl"
+  ]
+ },
+ {
+  "id": "difmi-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMinutes(DTs, DTs2) > 0",
+   "--code",
+   "difmictl"
+  ]
+ },
+ {
+  "id": "difmi-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMinutes(Rows/DTs For \"k\", DTs2) > 0",
+   "--code",
+   "difmiidx"
+  ]
+ },
+ {
+  "id": "difmi-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMinutes(Enu -> Band, DTs2) > 0",
+   "--code",
+   "difmicat"
+  ]
+ },
+ {
+  "id": "difmi-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInMinutes(Enu, DTs2) > 0",
+   "--code",
+   "difmicatctl"
+  ]
+ },
+ {
+  "id": "difs-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInSeconds(DTs, DTs2) > 0",
+   "--code",
+   "difsctl"
+  ]
+ },
+ {
+  "id": "difs-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInSeconds(Rows/DTs For \"k\", DTs2) > 0",
+   "--code",
+   "difsidx"
+  ]
+ },
+ {
+  "id": "difs-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInSeconds(Enu -> Band, DTs2) > 0",
+   "--code",
+   "difscat"
+  ]
+ },
+ {
+  "id": "difs-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DifferenceInSeconds(Enu, DTs2) > 0",
+   "--code",
+   "difscatctl"
+  ]
+ },
+ {
+  "id": "yfd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And YearFromDate(DFull) > 0",
+   "--code",
+   "yfdctl"
+  ]
+ },
+ {
+  "id": "yfd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And YearFromDate(Rows/DFull For \"k\") > 0",
+   "--code",
+   "yfdidx"
+  ]
+ },
+ {
+  "id": "yfd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And YearFromDate(Enu -> Band) > 0",
+   "--code",
+   "yfdcat"
+  ]
+ },
+ {
+  "id": "yfd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And YearFromDate(Enu) > 0",
+   "--code",
+   "yfdcatctl"
+  ]
+ },
+ {
+  "id": "mfd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MonthFromDate(DFull) > 0",
+   "--code",
+   "mfdctl"
+  ]
+ },
+ {
+  "id": "mfd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MonthFromDate(Rows/DFull For \"k\") > 0",
+   "--code",
+   "mfdidx"
+  ]
+ },
+ {
+  "id": "mfd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MonthFromDate(Enu -> Band) > 0",
+   "--code",
+   "mfdcat"
+  ]
+ },
+ {
+  "id": "mfd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MonthFromDate(Enu) > 0",
+   "--code",
+   "mfdcatctl"
+  ]
+ },
+ {
+  "id": "dfd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DayFromDate(DFull) > 0",
+   "--code",
+   "dfdctl"
+  ]
+ },
+ {
+  "id": "dfd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DayFromDate(Rows/DFull For \"k\") > 0",
+   "--code",
+   "dfdidx"
+  ]
+ },
+ {
+  "id": "dfd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DayFromDate(Enu -> Band) > 0",
+   "--code",
+   "dfdcat"
+  ]
+ },
+ {
+  "id": "dfd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DayFromDate(Enu) > 0",
+   "--code",
+   "dfdcatctl"
+  ]
+ },
+ {
+  "id": "qfd-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And QuarterFromDate(DFull) > 0",
+   "--code",
+   "qfdctl"
+  ]
+ },
+ {
+  "id": "qfd-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And QuarterFromDate(Rows/DFull For \"k\") > 0",
+   "--code",
+   "qfdidx"
+  ]
+ },
+ {
+  "id": "qfd-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And QuarterFromDate(Enu -> Band) > 0",
+   "--code",
+   "qfdcat"
+  ]
+ },
+ {
+  "id": "qfd-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And QuarterFromDate(Enu) > 0",
+   "--code",
+   "qfdcatctl"
+  ]
+ },
+ {
+  "id": "hft-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And HoursFromTime(Tm) > 0",
+   "--code",
+   "hftctl"
+  ]
+ },
+ {
+  "id": "hft-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And HoursFromTime(Rows/Tm For \"k\") > 0",
+   "--code",
+   "hftidx"
+  ]
+ },
+ {
+  "id": "hft-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And HoursFromTime(Enu -> Band) > 0",
+   "--code",
+   "hftcat"
+  ]
+ },
+ {
+  "id": "hft-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And HoursFromTime(Enu) > 0",
+   "--code",
+   "hftcatctl"
+  ]
+ },
+ {
+  "id": "mft-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinutesFromTime(Tm) > 0",
+   "--code",
+   "mftctl"
+  ]
+ },
+ {
+  "id": "mft-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinutesFromTime(Rows/Tm For \"k\") > 0",
+   "--code",
+   "mftidx"
+  ]
+ },
+ {
+  "id": "mft-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinutesFromTime(Enu -> Band) > 0",
+   "--code",
+   "mftcat"
+  ]
+ },
+ {
+  "id": "mft-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And MinutesFromTime(Enu) > 0",
+   "--code",
+   "mftcatctl"
+  ]
+ },
+ {
+  "id": "sft-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SecondsFromTime(Tm) > 0",
+   "--code",
+   "sftctl"
+  ]
+ },
+ {
+  "id": "sft-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SecondsFromTime(Rows/Tm For \"k\") > 0",
+   "--code",
+   "sftidx"
+  ]
+ },
+ {
+  "id": "sft-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SecondsFromTime(Enu -> Band) > 0",
+   "--code",
+   "sftcat"
+  ]
+ },
+ {
+  "id": "sft-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And SecondsFromTime(Enu) > 0",
+   "--code",
+   "sftcatctl"
+  ]
+ },
+ {
+  "id": "dfdt-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateFromDateTime(DTs) == Today",
+   "--code",
+   "dfdtctl"
+  ]
+ },
+ {
+  "id": "dfdt-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateFromDateTime(Rows/DTs For \"k\") == Today",
+   "--code",
+   "dfdtidx"
+  ]
+ },
+ {
+  "id": "dfdt-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateFromDateTime(Enu -> Band) == Today",
+   "--code",
+   "dfdtcat"
+  ]
+ },
+ {
+  "id": "dfdt-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateFromDateTime(Enu) == Today",
+   "--code",
+   "dfdtcatctl"
+  ]
+ },
+ {
+  "id": "tfdt-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And TimeFromDateTime(DTs) == TimeFromDateTime(DTs2)",
+   "--code",
+   "tfdtctl"
+  ]
+ },
+ {
+  "id": "tfdt-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And TimeFromDateTime(Rows/DTs For \"k\") == TimeFromDateTime(DTs2)",
+   "--code",
+   "tfdtidx"
+  ]
+ },
+ {
+  "id": "tfdt-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And TimeFromDateTime(Enu -> Band) == TimeFromDateTime(DTs2)",
+   "--code",
+   "tfdtcat"
+  ]
+ },
+ {
+  "id": "tfdt-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And TimeFromDateTime(Enu) == TimeFromDateTime(DTs2)",
+   "--code",
+   "tfdtcatctl"
+  ]
+ },
+ {
+  "id": "sodr-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And StartOfDateRange(Rng) > Today",
+   "--code",
+   "sodrctl"
+  ]
+ },
+ {
+  "id": "sodr-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And StartOfDateRange(Rows/Rng For \"k\") > Today",
+   "--code",
+   "sodridx"
+  ]
+ },
+ {
+  "id": "sodr-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And StartOfDateRange(Enu -> Band) > Today",
+   "--code",
+   "sodrcat"
+  ]
+ },
+ {
+  "id": "sodr-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And StartOfDateRange(Enu) > Today",
+   "--code",
+   "sodrcatctl"
+  ]
+ },
+ {
+  "id": "eodr-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And EndOfDateRange(Rng) > Today",
+   "--code",
+   "eodrctl"
+  ]
+ },
+ {
+  "id": "eodr-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And EndOfDateRange(Rows/Rng For \"k\") > Today",
+   "--code",
+   "eodridx"
+  ]
+ },
+ {
+  "id": "eodr-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And EndOfDateRange(Enu -> Band) > Today",
+   "--code",
+   "eodrcat"
+  ]
+ },
+ {
+  "id": "eodr-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And EndOfDateRange(Enu) > Today",
+   "--code",
+   "eodrcatctl"
+  ]
+ },
+ {
+  "id": "dro-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateRangesOverlap(Rng, Rng2)",
+   "--code",
+   "droctl"
+  ]
+ },
+ {
+  "id": "dro-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateRangesOverlap(Rows/Rng For \"k\", Rng2)",
+   "--code",
+   "droidx"
+  ]
+ },
+ {
+  "id": "alodro-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AtLeastOneDateRangeOverlaps(Rng In Rng2)",
+   "--code",
+   "alodroctl"
+  ]
+ },
+ {
+  "id": "alodro-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AtLeastOneDateRangeOverlaps(Rows/Rng For \"k\" In Rng2)",
+   "--code",
+   "alodroidx"
+  ]
+ },
+ {
+  "id": "alodro-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AtLeastOneDateRangeOverlaps(Enu -> Band In Rng2)",
+   "--code",
+   "alodrocat"
+  ]
+ },
+ {
+  "id": "alodro-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AtLeastOneDateRangeOverlaps(Enu In Rng2)",
+   "--code",
+   "alodrocatctl"
+  ]
+ },
+ {
+  "id": "len-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Length(Str) > 0",
+   "--code",
+   "lenctl"
+  ]
+ },
+ {
+  "id": "len-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Length(Rows/Str For \"k\") > 0",
+   "--code",
+   "lenidx"
+  ]
+ },
+ {
+  "id": "len-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Length(Enu -> Band) > 0",
+   "--code",
+   "lencat"
+  ]
+ },
+ {
+  "id": "len-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Length(Enu) > 0",
+   "--code",
+   "lencatctl"
+  ]
+ },
+ {
+  "id": "ras-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsString(Str, 1, 2) == \"a\"",
+   "--code",
+   "rasctl"
+  ]
+ },
+ {
+  "id": "ras-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsString(Rows/Str For \"k\", 1, 2) == \"a\"",
+   "--code",
+   "rasidx"
+  ]
+ },
+ {
+  "id": "ras-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsString(Enu -> Band, 1, 2) == \"a\"",
+   "--code",
+   "rascat"
+  ]
+ },
+ {
+  "id": "ras-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsString(Enu, 1, 2) == \"a\"",
+   "--code",
+   "rascatctl"
+  ]
+ },
+ {
+  "id": "fvas-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsString(Num) == \"a\"",
+   "--code",
+   "fvasctl"
+  ]
+ },
+ {
+  "id": "fvas-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsString(Rows/Num For \"k\") == \"a\"",
+   "--code",
+   "fvasidx"
+  ]
+ },
+ {
+  "id": "fvas-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsString(Enu -> Band) == \"a\"",
+   "--code",
+   "fvascat"
+  ]
+ },
+ {
+  "id": "fvas-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsString(Enu) == \"a\"",
+   "--code",
+   "fvascatctl"
+  ]
+ },
+ {
+  "id": "ran-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsNumber(Str, 1, 2) > 0",
+   "--code",
+   "ranctl"
+  ]
+ },
+ {
+  "id": "ran-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsNumber(Rows/Str For \"k\", 1, 2) > 0",
+   "--code",
+   "ranidx"
+  ]
+ },
+ {
+  "id": "ran-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsNumber(Enu -> Band, 1, 2) > 0",
+   "--code",
+   "rancat"
+  ]
+ },
+ {
+  "id": "ran-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And RangeAsNumber(Enu, 1, 2) > 0",
+   "--code",
+   "rancatctl"
+  ]
+ },
+ {
+  "id": "fvan-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsNumber(StrD) > 0",
+   "--code",
+   "fvanctl"
+  ]
+ },
+ {
+  "id": "fvan-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsNumber(Rows/StrD For \"k\") > 0",
+   "--code",
+   "fvanidx"
+  ]
+ },
+ {
+  "id": "fvan-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsNumber(Enu -> Band) > 0",
+   "--code",
+   "fvancat"
+  ]
+ },
+ {
+  "id": "fvan-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And FieldValueAsNumber(Enu) > 0",
+   "--code",
+   "fvancatctl"
+  ]
+ },
+ {
+  "id": "vad-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And ValueAsDate(PDay, FirstDay) > Today",
+   "--code",
+   "vadctl"
+  ]
+ },
+ {
+  "id": "vad-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And ValueAsDate(Rows/PDay For \"k\", FirstDay) > Today",
+   "--code",
+   "vadidx"
+  ]
+ },
+ {
+  "id": "vad-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And ValueAsDate(Enu -> Band, FirstDay) > Today",
+   "--code",
+   "vadcat"
+  ]
+ },
+ {
+  "id": "vad-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And ValueAsDate(Enu, FirstDay) > Today",
+   "--code",
+   "vadcatctl"
+  ]
+ },
+ {
+  "id": "crep-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(/Kf/Rows*/Num Having CurrentRepetition(/Kf/Rows) > 0) > 0",
+   "--code",
+   "crepctl"
+  ]
+ },
+ {
+  "id": "crep-idx",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(/Kf/Rows*/Num Having CurrentRepetition(/Kf/Rows For \"k\") > 0) > 0",
+   "--code",
+   "crepidx"
+  ]
+ },
+ {
+  "id": "crep-cat",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(/Kf/Rows*/Num Having CurrentRepetition(Enu -> Band) > 0) > 0",
+   "--code",
+   "crepcat"
+  ]
+ },
+ {
+  "id": "crep-catctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Sum(/Kf/Rows*/Num Having CurrentRepetition(Enu) > 0) > 0",
+   "--code",
+   "crepcatctl"
+  ]
+ }
+]
