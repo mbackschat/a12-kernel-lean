@@ -9,7 +9,7 @@ clock `2026-11-14T23:30:00.700Z`, each rule an ERROR rule firing on the named co
 | Model | Zone, Base Year | Rules | Accepted |
 |---|---|---|---|
 | `TToday` | Berlin, 2020 | `D` and `N` filled, `[D] < Today`, `[D] > Today`, `[N] != BaseYear` | `D` 2026-11-15 and `N` 2020: an account taking `Today` in UTC accepts 14 November |
-| `TNow` | UTC | `T` filled, `[T] > Now`, `[T] <= AddSeconds(Now, -1)` | `T` 23:30:00: an account dropping `Now`'s milliseconds accepts none |
+| `TNow` | UTC | `T` filled, `[T] >= Now`, `[T] <= AddSeconds(Now, -1)` | `T` 23:30:00: an account dropping `Now`'s milliseconds, whose `Now` is 23:30:00, accepts none |
 | `TLeap23`, `TLeap24` | Berlin, 2023 and 2024 | `MM-dd` `D` filled, month 2, day 29 | none under 2023, whose stored domain lacks `02-29`; `02-29` under 2024 |
 | `TFloor` | Berlin | `D` filled, year at most 1583, month at most 10, day at most 15 | none: every such date is below the floor |
 | `TRange` | Berlin | `R` filled, start after end | none: an inverted range is no stored value |

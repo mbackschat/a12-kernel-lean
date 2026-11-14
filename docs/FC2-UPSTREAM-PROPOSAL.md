@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, removes the refusal of dates and times from the test data generator's operations, `model generate-test-data`, `model detect-contradictions` and its `--field` option, and `model detect-dead-rules`, under a new profile `test-data-v3`: `test-data-v2` with dates and times admitted. On 2026-11-08, 56 retained capture models were refused for a date alone ([Q2-P1 `count-excluded`](PLAN.md#q2-preparation-checklist)).
 
-The work reuses the generator as handed back for FC1 at `ea4aead297f61b9ed3249c9140b79a001cd1a586`: `test-data-v2`'s other admission and refusals, kernel 31.3.1, DM 29.8.0, the encoder, solver protocol, model check, row bounds, Q2-P3 domains, the acceptance relations, computations as their generated rules and the interpreter replay, unchanged in meaning. Q3's request, sent separately, also builds on that generator; whichever lands second rebases on the first. The work starts from `ea4aead29` or a successor.
+The work reuses the generator as handed back for FC1 at `ea4aead297f61b9ed3249c9140b79a001cd1a586`: `test-data-v2`'s other admission and refusals, kernel 31.3.1, DM 29.8.0, the encoder, solver protocol, model check, row bounds, Q2-P3 domains, the acceptance relations, computations as their generated rules, the interpreter replay and the model check's pinned judging zone (`JUDGING_ZONE` in `KernelModelPreparation`), unchanged in meaning. Q3's request, sent separately, also builds on that generator; whichever lands second rebases on the first, and Q3's results then read `test-data-v3`, while Q3's own admission ([Q2-P12 `admitted`](PLAN.md#q2-preparation-checklist)) and so its temporal refusals stay unchanged. The work starts from `ea4aead29` or a successor.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -27,11 +27,11 @@ In short: a temporal cell is unfilled or holds a text the Kernel stores for its 
 ## Responsibilities
 
 - **a12-dmkits** encodes temporal cells and operators so that the solver's model of a rule agrees with the interpreter's evaluation; how it represents instants, labels and ranges is its choice. Its interpreter already evaluates temporal rules; where its account differs from the captures below, it is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** A temporal declaration, constant, operator, constructor, shift, difference or extractor is admitted when the model passes the 31.3.1 model check and the profile's operator, shape and interpreter-support checks admit the condition, an authored or a generated one, as they admit others. The `temporal` refusal token retires. A construct the interpreter does not evaluate is refused under `interpreterSupport` with a detail naming it, and the handback lists every such construct. Zones other than UTC and `Europe/Berlin` follow the interpreter's zone rules; no control asks them.
-- **World.** Each operation takes its clock as an input instant; when none is given it uses one fixed instant, documented. The result records the clock it used. The model supplies zone and Base Year. Witness replay runs at that clock.
+- **Admission.** A temporal declaration, constant, operator, constructor, shift, difference or extractor is admitted when the model passes the 31.3.1 model check and the profile's operator, shape and interpreter-support checks admit the condition, an authored or a generated one, as they admit others. The `temporal` refusal token retires. A construct the interpreter does not evaluate is refused under `interpreterSupport` with a detail naming it, and the handback lists every such construct. A model whose zone the interpreter does not support (it supports UTC, GMT and `Europe/Berlin`) is refused under `interpreterSupport`, and the handback lists such zones. A stored Date or DateRange endpoint whose midnight the zone skips is outside this request's domain statement, which the controls do not ask; the generator emits none.
+- **World.** Each operation takes its clock as an input instant; when none is given it uses one fixed instant, documented, not the current time, so results stay reproducible. Every result of the four operations, over any model, records the clock it used. The model supplies zone and Base Year. Witness replay runs at that clock.
 - **Domains and spelling.** A generated temporal value is the canonical rendering of a value in its cell's domain, so that every document the model accepts on kernel 31.3.1 has an emittable spelling.
 - **Profile and bytes.** `test-data-v3` replaces `test-data-v2`, which retires.
-  - `changed`: results of Q2's operations, Q2-P9's explanation, Q2-P10's fillability and Q2-P11's reachability change only their `profile`, the generator result's and Q2-P9's explanation's `contractRevision`, the schema constants naming them, and a recorded clock: the profile reads `test-data-v3`, and both contract revisions read the a12-kernel-lean revision the sending message pins. Q2-P10's and Q2-P11's own contract-revision fields keep their pins. CLI help, the option list and schema descriptions follow.
+  - `changed`: results of Q2's operations, Q2-P9's explanation, Q2-P10's fillability and Q2-P11's reachability change only their `profile`, the generator result's and Q2-P9's explanation's `contractRevision`, the schema constants naming them, and the recorded clock every result gains: the profile reads `test-data-v3`, and both contract revisions read the a12-kernel-lean revision the sending message pins. Q2-P10's and Q2-P11's own contract-revision fields keep their pins, although their results gain the clock. CLI help, the option list and schema descriptions follow.
   - `unchanged`: apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version), every other byte, so the earlier gates pass with only those values updated.
   - `spec-delta`: the spec changes between FC1's pin `706bb33a758d20768854800c49691e5c79b5cfd1` and this pin are [SPEC-2026-11-14-01](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-01), the temporal operand gates and stored-text `RepetitionNotUnique` keys, and [SPEC-2026-11-14-02](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-02), the stored-text domain and the skipped wall label; both are this request's semantic basis, and the handback states per entry whether the interpreter agreed or was corrected.
   - `gate 4`: Q2's gate 4 drops its `temporal` row; its fixture (the `TEMPORAL` entry of `ProfileGateFixtures.kt`, one Date field and no rule) is admitted and joins gates 1 and 2 as a further control whose witness replays. The other rows stay.
@@ -39,7 +39,7 @@ In short: a temporal cell is unfilled or holds a text the Kernel stores for its 
 
 ## Public surface and result bytes
 
-One new input: the clock of each of the four operations, as an option taking an ISO-8601 UTC instant with an optional three-digit millisecond fraction; its name, and the fixed default, are a12-dmkits'. Each result carries the clock it used; the member's name and place are a12-dmkits'. Otherwise a result over a temporal model keeps Q2's, Q2-P9's, Q2-P10's and Q2-P11's layouts under `test-data-v3`.
+One new input: the clock of each of the four operations. Recommended: dmtool's existing `--clock` option and its syntax, an instant as `java.time.Instant.parse` reads it, its default for these operations being the fixed instant rather than the current time. Each result carries the clock it used, as a UTC instant with its milliseconds; the member's name and place are a12-dmkits'. Otherwise every result keeps Q2's, Q2-P9's, Q2-P10's and Q2-P11's layouts under `test-data-v3`.
 
 ## Acceptance gates
 
@@ -57,17 +57,20 @@ One new input: the clock of each of the four operations, as an option taking an 
    | `TDstB` | `solverReportedUnsatWithinBounds` | a verified explanation equal to `{/P/TFilled, /P/TYear, /P/TMonth, /P/TDay, /P/THour}` |
    | Q2's former gate-4 `TEMPORAL` fixture | `verifiedSat` | no contradiction |
 
-   And each captured single-removal model, `TLeap23`, `TFloor`, `TRange` and `TDstB` each without one of its rules, answers `verifiedSat` under `model generate-test-data`; each explanation's irreducibility is verified on the generator's own reduced models.
+   And each captured single-removal model, `TLeap23`, `TFloor`, `TRange` and `TDstB` each without one of its rules, answers `verifiedSat` under `model generate-test-data`; each explanation's irreducibility is verified on the generator's own reduced models. `model detect-contradictions --field /P/D` over `TLeap24` answers fillable with `D` `02-29`, and `model detect-dead-rules` over `TDstU` answers `verifiedSat` for `/P/THour`.
 
 2. **Witness agreement.** Every gate-1 witness is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route, under kernel 31.3.1 at the same clock, both strategies agreeing.
-3. **Domains and world.** The generator's temporal domains admit exactly the rows of the [domain capture](../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/) that carry no message, per world, all 1,614; and the interpreter's verdicts on the [fixed-world capture](../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/) and on the controls capture's `Gap` rows equal the Kernel's.
+3. **Domains, world and operand gates.**
+   - Domains: for every row of the [domain capture](../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/) whose text is nonempty and spelled canonically for its field's declared format (fixed-width ASCII digits with the format's separators), the generator would emit that text as the field's value in that row's world exactly when the row carries no message. Empty rows are unfilled cells, and rows spelled otherwise, gap labels and three-piece ranges among them, are outside this gate, since the generator emits no such spelling.
+   - World and readers: the interpreter's verdicts on the [fixed-world capture](../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/) and on the controls capture's `Gap` rows equal the Kernel's.
+   - Operand gates: the generator's admission and the interpreter agree with the [operand-gate capture](../evidence/kernel-31.3.1/captures/fc2-temporal-operand-gates-2026-11-14/)'s 1,117 rule rows, but for the four `PatternMatched` and `PatternViolated` rows over Strings, which FC8 owns, and the [key capture](../evidence/kernel-31.3.1/captures/fc2-rnu-key-kinds-2026-11-14/)'s 80 rows, as SPEC-2026-11-14-01 asks.
 4. **Seeded mutations.** One mutant at each named seam is killed by a control answer. A kill is any answer other than the expected one, `replayRejected` included.
    - `Today` taken in UTC: killed by `TToday`.
    - `Now` truncated to whole seconds: killed by `TNow`.
    - The yearless day bound taken without the Base Year: killed by `TLeap23`.
    - The Gregorian floor dropped from the domain: killed by `TFloor`.
    - An inverted range admitted to the domain: killed by `TRange`.
-   - A stored DateTime's components read from its wall label rather than its instant: killed by `TDstB`.
+   - A skipped wall label admitted as a value distinct from the label one gap later, keeping its authored hour: killed by `TDstB`.
 
 ## Handback
 

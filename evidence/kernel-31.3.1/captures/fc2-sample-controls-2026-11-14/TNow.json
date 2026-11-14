@@ -73,7 +73,7 @@
         "Rule": {
          "errorEntityRelPath": "../T",
          "errorCode": "TLate",
-         "errorCondition": "[T] > Now",
+         "errorCondition": "[T] >= Now",
          "severity": "ERROR",
          "errorMessage": [
           {
