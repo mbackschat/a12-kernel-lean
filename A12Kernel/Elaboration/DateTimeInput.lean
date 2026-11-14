@@ -120,8 +120,14 @@ def DateTimeTargetFormat.classifyStoredIn (format : DateTimeTargetFormat)
                           match profile.resolveLocal? wallLabel with
                           | none => throw (.unresolvableDateTime parts clock)
                           | some instant =>
-                              pure (.parsed (.temporal
-                                (.dateTime instant date.parts clock)))
+                              -- The value is the instant, so its components are the instant's own
+                              -- label: a skipped `2024-03-31T02:30:00` under Berlin reads as `03:30`
+                              -- (spec/05 §5, FC2 sample-controls capture).
+                              match profile.localDateTime? instant with
+                              | none => throw (.unresolvableDateTime parts clock)
+                              | some read =>
+                                  pure (.parsed (.temporal
+                                    (.dateTime instant read.date.civil.parts read.time)))
         | _, _ => pure (.rejected .dateFormat)
 
 /-- Classify stored DateTime text under its certified declaration and the model's zone. Formal text

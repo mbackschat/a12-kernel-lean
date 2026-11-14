@@ -1,0 +1,109 @@
+{
+ "header": {
+  "id": "TNow_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TNow_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TFilled",
+        "name": "TFilled",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TFilled",
+         "errorCondition": "FieldNotFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TLate",
+        "name": "TLate",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TLate",
+         "errorCondition": "[T] > Now",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TLate"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TEarly",
+        "name": "TEarly",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TEarly",
+         "errorCondition": "[T] <= AddSeconds(Now, -1)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TEarly"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

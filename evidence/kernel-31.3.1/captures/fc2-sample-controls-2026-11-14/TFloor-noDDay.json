@@ -1,0 +1,109 @@
+{
+ "header": {
+  "id": "TFloor_noDDay_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TFloor_noDDay_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/D",
+        "name": "D",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DFilled",
+        "name": "DFilled",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DFilled",
+         "errorCondition": "FieldNotFilled(D)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DYear",
+        "name": "DYear",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DYear",
+         "errorCondition": "YearFromDate(D) > 1583",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DYear"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DMonth",
+        "name": "DMonth",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DMonth",
+         "errorCondition": "MonthFromDate(D) > 10",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DMonth"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

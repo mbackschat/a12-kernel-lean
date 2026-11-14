@@ -210,6 +210,10 @@ def classifyStored (model : FlatModel) (declaration : FlatFieldDecl) (address : 
           | .error error => throw s!"date range text: {repr error}"
   | .temporal _ _ =>
       match CheckedDocument.canonicalTemporalCell? model declaration stored with
+      -- The deserializer stores a DateTime as its instant's rendering, so a skipped wall label is stored,
+      -- and compared by stored-text identity, as the label one gap later (FC2 sample-controls capture).
+      | some (some raw@(.parsed (.temporal (.dateTime _ date time)))) =>
+          pure { address, stored := DateTimeTargetFormat.yearMonthDayTime.renderPartsText date time, raw }
       | some (some raw) => pure (cell raw)
       | some none => throw "temporal text resolves to no instant"
       | none => throw "temporal format without a classifier"

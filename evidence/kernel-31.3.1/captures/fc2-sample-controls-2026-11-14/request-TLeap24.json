@@ -1,0 +1,26 @@
+{
+ "model": "TLeap24.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "leap",
+   "documentInline": {
+    "P": {
+     "D": "02-29"
+    }
+   }
+  },
+  {
+   "name": "feb28",
+   "documentInline": {
+    "P": {
+     "D": "02-28"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "header": {
+  "id": "TToday_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TToday_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "2020"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/D",
+        "name": "D",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DFilled",
+        "name": "DFilled",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DFilled",
+         "errorCondition": "FieldNotFilled(D)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DBefore",
+        "name": "DBefore",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DBefore",
+         "errorCondition": "[D] < Today",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DBefore"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DAfter",
+        "name": "DAfter",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DAfter",
+         "errorCondition": "[D] > Today",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DAfter"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NFilled",
+        "name": "NFilled",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "NFilled",
+         "errorCondition": "FieldNotFilled(N)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NBase",
+        "name": "NBase",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "NBase",
+         "errorCondition": "[N] != BaseYear",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NBase"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

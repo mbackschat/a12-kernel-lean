@@ -1,0 +1,126 @@
+{
+ "header": {
+  "id": "TDstB_noTHour_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TDstB_noTHour_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TFilled",
+        "name": "TFilled",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TFilled",
+         "errorCondition": "FieldNotFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TYear",
+        "name": "TYear",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TYear",
+         "errorCondition": "YearFromDate(T) != 2024",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TYear"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TMonth",
+        "name": "TMonth",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TMonth",
+         "errorCondition": "MonthFromDate(T) != 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TMonth"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TDay",
+        "name": "TDay",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "TDay",
+         "errorCondition": "DayFromDate(T) != 31",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TDay"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

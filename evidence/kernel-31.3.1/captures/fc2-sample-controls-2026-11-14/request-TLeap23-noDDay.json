@@ -1,0 +1,40 @@
+{
+ "model": "TLeap23-noDDay.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "leap",
+   "documentInline": {
+    "P": {
+     "D": "02-29"
+    }
+   }
+  },
+  {
+   "name": "feb28",
+   "documentInline": {
+    "P": {
+     "D": "02-28"
+    }
+   }
+  },
+  {
+   "name": "jan29",
+   "documentInline": {
+    "P": {
+     "D": "01-29"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

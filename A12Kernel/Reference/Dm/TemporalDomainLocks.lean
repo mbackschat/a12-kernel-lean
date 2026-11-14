@@ -25,8 +25,8 @@ namespace A12Kernel.Dm.TemporalDomainLocks
 
 open Lean
 
-/-- One world's captured model, request and artifact. -/
-private structure Capture where
+/-- One captured model, request and artifact, as their retained bytes. -/
+structure Capture where
   model : String
   request : String
   artifact : String
@@ -56,7 +56,7 @@ private def worlds : List Capture := [
 
 /-- The formal finding codes and then the authored rules' message codes of one document on the Lean
 document route, a blank as `blank`, as `sampleAcceptance` runs full validation. -/
-private def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
   let language ← Language.ofCode? dm.conditionLanguage
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
@@ -75,7 +75,7 @@ private def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List
 
 /-- The codes of one artifact row's first engine, both blank codes as `blank`; `none` when the engines
 disagree. -/
-private def kernelCodes (row : Json) : Option (List String) := do
+def kernelCodes (row : Json) : Option (List String) := do
   if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
   let engine ← (row.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
   let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
@@ -85,7 +85,7 @@ private def kernelCodes (row : Json) : Option (List String) := do
 
 /-- Per row: its name, its one stored value's text (empty for an empty row) and its Kernel and Lean codes,
 each sorted, in request order. -/
-private def rows (w : Capture) : Option (List (String × String × List String × List String)) := do
+def rows (w : Capture) : Option (List (String × String × List String × List String)) := do
   let dm ← ((parseModelJson w.model).bind (readModel ·)).toOption
   let request ← (Json.parse w.request).toOption
   let artifact ← (Json.parse w.artifact).toOption

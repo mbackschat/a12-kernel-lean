@@ -1,0 +1,37 @@
+{
+ "model": "TToday.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "berlin",
+   "documentInline": {
+    "P": {
+     "D": "2026-11-15",
+     "N": 2020
+    }
+   }
+  },
+  {
+   "name": "utc",
+   "documentInline": {
+    "P": {
+     "D": "2026-11-14",
+     "N": 2020
+    }
+   }
+  },
+  {
+   "name": "year",
+   "documentInline": {
+    "P": {
+     "D": "2026-11-15",
+     "N": 2026
+    }
+   }
+  }
+ ]
+}

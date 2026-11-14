@@ -270,3 +270,13 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) and the replay agree on every row and rule, 468 rule verdicts, with no Lean change.
 - `limits`: two zones, two clocks; no clock inside a Berlin transition.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/MANIFEST.sha256) SHA-256 `ded97daf4cecc91e8971d5e2130b31174e8a9e5be45f2311edda99755617a5ef`.
+
+<a id="src-fc2-sample-controls"></a>
+#### On kernel 31.3.1 eight temporal sample controls each turn on one mechanism, and a skipped wall label is the label one gap later to every reader, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 23 `:adapter:kernelProbe` requests observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for [FC2](../PLAN.md#q2-full-coverage-programme) in DM 29.8.0 format, each admitted by the 31.3.1 model check: `TToday`, `TNow`, `TLeap23`, `TLeap24`, `TFloor`, `TRange`, `TDstB` and `TDstU`, which [`TemporalSampleControlLocks`](../../A12Kernel/Reference/Dm/TemporalSampleControlLocks.lean) tabulates, the single-removal models of the four contradictory ones, and `Gap`, which pairs Berlin's skipped `2024-03-31T02:30:00` with itself, with `03:30:00` and with an overlap label under equality, `FieldValuesNotUnique`, `RepetitionNotUnique` and two extractors.
+- `runtime`: each control accepts exactly the listed document its table names and each contradictory one none, while each single removal accepts one; the gap label and `03:30:00` fire every identity rule and read hour `3`.
+- `local`: the lock agrees with every row's codes. Before this measurement Lean kept a stored DateTime's authored label as its components and its stored text, so the hour extractor read `2` and both stored-text identities separated the gap label from `03:30:00`.
+- `limits`: one clock; Berlin's 2024 spring gap only; no gap label in a computation's stored target.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-sample-controls-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-sample-controls-2026-11-14/MANIFEST.sha256) SHA-256 `2b5493c34b26804625331eb77cb7df4e69de926a439678fcf907c06237728092`.

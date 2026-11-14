@@ -1,0 +1,34 @@
+{
+ "model": "TNow.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "second",
+   "documentInline": {
+    "P": {
+     "T": "2026-11-14T23:30:00"
+    }
+   }
+  },
+  {
+   "name": "next",
+   "documentInline": {
+    "P": {
+     "T": "2026-11-14T23:30:01"
+    }
+   }
+  },
+  {
+   "name": "before",
+   "documentInline": {
+    "P": {
+     "T": "2026-11-14T23:29:59"
+    }
+   }
+  }
+ ]
+}

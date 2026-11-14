@@ -1,0 +1,179 @@
+{
+ "header": {
+  "id": "Gap_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "Gap_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/B",
+        "name": "B",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "yyyy-MM-dd'T'HH:mm:ss"
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Fvnu",
+        "name": "Fvnu",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "Fvnu",
+         "errorCondition": "FieldValuesNotUnique(A, B)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Fvnu"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Rnu",
+        "name": "Rnu",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/K",
+         "errorCode": "Rnu",
+         "errorCondition": "RepetitionNotUnique(Rows/K)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Rnu"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Eq",
+        "name": "Eq",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "Eq",
+         "errorCondition": "[A] == [B]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Eq"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Hour",
+        "name": "Hour",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "Hour",
+         "errorCondition": "HoursFromTime(A) == 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Hour"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Day",
+        "name": "Day",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "Day",
+         "errorCondition": "DayFromDate(A) == 31",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Day"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

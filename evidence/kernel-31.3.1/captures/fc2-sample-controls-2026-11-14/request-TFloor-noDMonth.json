@@ -1,0 +1,48 @@
+{
+ "model": "TFloor-noDMonth.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "floor",
+   "documentInline": {
+    "P": {
+     "D": "1583-10-15"
+    }
+   }
+  },
+  {
+   "name": "first",
+   "documentInline": {
+    "P": {
+     "D": "1583-10-16"
+    }
+   }
+  },
+  {
+   "name": "jan",
+   "documentInline": {
+    "P": {
+     "D": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "nov",
+   "documentInline": {
+    "P": {
+     "D": "1583-11-01"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

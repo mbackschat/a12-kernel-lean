@@ -1,0 +1,32 @@
+{
+ "model": "TRange-noRFilled.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "inverted",
+   "documentInline": {
+    "P": {
+     "R": "2024-12-31/2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "ordered",
+   "documentInline": {
+    "P": {
+     "R": "2024-01-01/2024-12-31"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}
