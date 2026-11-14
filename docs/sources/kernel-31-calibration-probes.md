@@ -342,6 +342,14 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one keyed field per list operator; a literal key; the category's place against the repeated-operand gate is not separated.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-k-operand-gates-2026-11-14/), [manifest](../../evidence/kernel-31.3.1/captures/fc3-k-operand-gates-2026-11-14/MANIFEST.sha256) SHA-256 `c37d57bb03988473969b860662840709f8d67e08503da555cd07dafc5a6f8a68`.
 
+<a id="src-fc3-index-rows"></a>
+#### On kernel 31.3.1 an empty outer row counts as filled while arming no inner index check, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; three `:adapter:kernelProbe` requests of 8 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: the [index-control](#src-fc3-index-controls) models `INonRep` and `IMand`, unchanged, and `INonRepV`, `INonRep` with its row count `Two` replaced by `TwoV`, `NumberOfFilledFields(/P/O*/N/V) < 2 Or FieldFilled(Z)`; a rule inside the row iteration reading `FieldNotFilled(V)` draws `MVK_NEG_CONDITION_IN_ITERATION`.
+- `runtime`: `INonRep` accepts two empty outer rows and one empty beside one keyed, so its row count does not force the key; `IMand`'s lone empty row draws `mandatoryField`; `INonRepV` accepts two rows each holding `V` and the key `A` and refuses empty rows, a lone row and an empty key.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+
 <a id="src-fc3-index-default"></a>
 #### On kernel 31.3.1 a non-repeatable index nomination's default replaces its mandatory check, read by validation and not by a computation, measured 2026-11-14
 

@@ -205,4 +205,32 @@ example : ComputeCapture.agreed
     (include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DComp.json") = true := by
   native_decide
 
+/-! ## Empty rows
+
+The [empty-row capture](../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/MANIFEST.sha256) reads
+created-but-empty rows: `INonRep` accepts two, since each counts as a filled outer row while its absent
+non-repeatable group arms no mandatory check, and `IMand`'s lone empty row draws the index's mandatory
+check. `INonRepV` counts filled `N/V` cells instead of rows, so only two rows each holding `V` and the key
+`A` are accepted. -/
+
+private def emptyRowCaptures : List Capture :=
+  [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/INonRepV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/request-INonRepV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/artifact-INonRepV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/INonRep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/request-INonRep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/artifact-INonRep.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/IMand.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/request-IMand.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/artifact-IMand.json" } ]
+
+example : emptyRowCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [[("emptyRows", ["TwoV"], true), ("sameKey", [], true), ("emptyK", ["mandatoryField"], true),
+        ("one", ["TwoV"], true), ("halfEmpty", ["TwoV"], true)],
+      [("emptyRows", [], true), ("halfEmpty", [], true)], [("emptyRow", ["mandatoryField"], true)]] := by
+  native_decide
+
+example : emptyRowCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

@@ -1,0 +1,36 @@
+{
+ "model": "INonRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "emptyRows",
+   "documentInline": {
+    "P": {
+     "O": [
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "halfEmpty",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "K": "A"
+       }
+      },
+      {}
+     ]
+    }
+   }
+  }
+ ]
+}
