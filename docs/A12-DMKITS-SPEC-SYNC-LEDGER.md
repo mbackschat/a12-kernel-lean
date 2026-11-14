@@ -179,19 +179,19 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the Base Year bounds capture's 24 rows, validation codes and computation outcomes, or records per row why its account differs; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open; FC2's handback replayed the 24 rows report-only at a12-dmkits `853d6eca7`: 17 agree and seven differ, `BY_big`'s `dayMonth` and the `seeded`, `unseeded` and `monthOnly` rows under `BY_m1` and `BY_z`, which FC2b carries ([FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b)).
+- `disposition`: open; FC2's handback replayed the 24 rows report-only at a12-dmkits `853d6eca7`: 17 agree and seven differ, `BY_big`'s `dayMonth` and the `seeded`, `unseeded` and `monthOnly` rows under `BY_m1` and `BY_z`, which FC2b carries ([FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b)). FC3's handback replayed the same 24 rows at `09a5d5d61` with the same seven differences.
 
 <a id="spec-2026-11-14-05"></a>
 ### SPEC-2026-11-14-05 — A temporal key matches only its own stored spelling, and a non-repeatable nomination's content is group presence's
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08](../spec/08-paths-and-references.md#key-identity-at-lookup)'s key identity at lookup and [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s non-repeatable nomination paragraph.
 - `delta`: Adds the runtime measurement that a temporal key selects only a row whose index stores its own spelling, a Date key of another format or a DateTime key naming the same instant reading the empty target, and that a non-repeatable nomination's mandatory check reads spec/07 §5.1's content, a repeatable child row, empty or filled, and a filled nested group arming it and an empty nested group not; its rows also show a field-valued key read in each row of a sibling repeatable group selecting the row its own key names and firing on that group's declared slots without rows, a rule inside the indexed group whose only reads of it are keyed running once rather than per row, and a Number index's literal keys `5`, `05`, `5.00` and `5.0` selecting one row.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [key checkpoint](sources/kernel-31-calibration-probes.md#src-fc3-index-keys).
 - `acceptance`: a12-dmkits' interpreter agrees with the key capture's 30 rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `09a5d5d615c2ed36642ba81963bc9c8f923c3ff5`, on its local `feature/q2` branch, its evidence at `c01a3b43eaf29f09730a5ae94e6cb9833aee2ac1`.
+- `disposition`: Reconciled by a12-dmkits' fix `77d2f842170a449166ee023308e936e67a806c52`, which keeps the selected iteration's content when it reconstructs a selected error address: at that revision the interpreter agrees with the key capture's 30 rows, both strategies. [FC3 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15).
 
 <a id="spec-2026-11-14-04"></a>
 ### SPEC-2026-11-14-04 — A non-repeatable index nomination's default replaces its mandatory check, read by validation and not by a computation
@@ -203,19 +203,19 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the index-default capture's 34 rows, validation codes and computation outcomes, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `disposition`: open; FC3's handback replayed the 34 rows report-only at a12-dmkits `09a5d5d61`: 31 agree and three differ, `DComp`'s `empty` in its computation outcome and `DNest`'s and `DRoot`'s `emptyN` in validation, which FC3b carries. [FC3 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15).
 
 <a id="spec-2026-11-14-03"></a>
 ### SPEC-2026-11-14-03 — An empty semantic-index key reads as no match, the keyed read's traversal and temporal gate, and the open K cells
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08 §4.1](../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields)'s validation-read table and [spec/14](../spec/14-operator-reference.md)'s T and D cells of `[F For key]` and its K cells with the `slot refused` class.
 - `delta`: Adds that an empty field-valued key over a clean column reads the target kind's empty value, as a key no row carries does, measured with and without a non-matching row, states the keyed read's traversal as the instantiated rows, since a declared slot beyond them carries no key and an empty key selects nothing, states its temporal gate as the plain read's, every class admitted and a partial precision refused, and states 54 open K cells: a keyed operand is selected in every slot measured but `CurrentRepetition`'s and `SumOfTerms`' group slots, and a category operand is refused by the category gate or, where the slot's kind or star gate refuses the Enumeration field itself, by that gate.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC3 index-control](sources/kernel-31-calibration-probes.md#src-fc3-index-controls) , [keyed-read gate](sources/kernel-31-calibration-probes.md#src-fc3-keyed-read-gates) and [keyed and category sweep](sources/kernel-31-calibration-probes.md#src-fc3-k-operand-gates) checkpoints.
 - `acceptance`: a12-dmkits' interpreter agrees with the index-control capture's 28 rows, and its static account with the keyed-read gate capture's 20 rows and the sweep's 198, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `09a5d5d615c2ed36642ba81963bc9c8f923c3ff5`, on its local `feature/q2` branch, its evidence at `c01a3b43eaf29f09730a5ae94e6cb9833aee2ac1`.
+- `disposition`: Reconciled without a peer fix: at that revision the interpreter agrees with the index-control capture's 28 rows, both strategies, and the portable checker's static account gives every one of the keyed-read gate's 20 and the sweep's 198 rows a recorded disposition: 61 matching refusals, 156 inconclusive and one other refusal class on `dday-cat`, which a12-dmkits' DG188 carries to FC3c. [FC3 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15).
 
 <a id="spec-2026-11-14-02"></a>
 ### SPEC-2026-11-14-02 — The stored-text domain of every temporal declaration: skipped wall times, blanks, year zero, extra range pieces, wrapping-pair order and the UTC Julian reading
