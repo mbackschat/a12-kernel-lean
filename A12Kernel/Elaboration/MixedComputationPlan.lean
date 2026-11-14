@@ -274,12 +274,17 @@ namespace CheckedMixedComputationPlan
 def targetFields (plan : CheckedMixedComputationPlan model compilePattern) : List FieldId :=
   plan.authored.map (·.targetField)
 
+/-- The input with the rows a filter in the plan may scan fixed: those of a repeatable group holding a field
+some step targets or reads. -/
+def filterInput (plan : CheckedMixedComputationPlan model compilePattern)
+    (input : CheckedDocument model) : CheckedDocument model :=
+  input.withComputationFilterRows fun field =>
+    plan.authored.any fun step => step.targetField == field || step.operandField field
+
 /-- The overlaid document every step reads. -/
 def documentFor (plan : CheckedMixedComputationPlan model compilePattern)
     (state : MixedComputationState) (input : CheckedDocument model) : CheckedDocument model :=
-  (input.withComputationFilterRows fun field =>
-    plan.authored.any fun step => step.targetField == field || step.operandField field)
-    |>.overlayCells plan.targetFields (state.fixed.map (·.placement) ++ state.rows)
+  (plan.filterInput input).overlayCells plan.targetFields (state.fixed.map (·.placement) ++ state.rows)
 
 /-- The document overlay owns both fixed and row-table completions, including fixed targets
 executed by row tables. Its String projection also preserves Number formal-read text (spec/09 §3.1). -/
@@ -348,11 +353,16 @@ def executeSteps (plan : CheckedMixedComputationPlan model compilePattern) (worl
   | step :: remaining, state => do
       plan.executeSteps world patterns input remaining (← plan.executeStep world patterns input state step)
 
-/-- Run the certified order and return execution-stage outcomes before diagnostic assembly, by row within a step. -/
+/-- Run the certified order and return execution-stage outcomes before diagnostic assembly, by row within a step.
+
+The filter rows are fixed once here, so each step's `documentFor` keeps them rather than rescanning every
+instantiated row against every field and step: left per step, that scan dominated a run, about 5 s per row of
+a 90-step model against 0.2 s for the whole run without rows (`QTable2`, measured 2026-11-14). Every step
+reads the same document either way, since `withComputationFilterRows` keeps rows already fixed. -/
 def execute (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model) :
     Except MixedComputationPlanFault (List MixedComputationOutcome) :=
-  (·.outcomes) <$> plan.executeSteps world patterns input plan.execution {}
+  (·.outcomes) <$> plan.executeSteps world patterns (plan.filterInput input) plan.execution {}
 
 /-- Select the expanded authored operand union, excluding every computed target from eager input reports. -/
 def formalInputPlan (plan : CheckedMixedComputationPlan model compilePattern) :
