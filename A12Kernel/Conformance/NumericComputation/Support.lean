@@ -421,8 +421,10 @@ def berlinDaylightFoldValue : Value :=
       (by native_decide) |>.shiftHours 1
   .temporal (.dateTime daylightInstant point.date.civil.parts point.time)
 
-/-- A clock reading one day before 0001-01-01, which decodes to no calendar date: the fixture's source of a structural calendar fault when `Today` reads it. -/
-def undecodableClock : World := { now := { epochMillis := -62135683200000 - 86400000 } }
+/-- A clock one millisecond below the runtime `Date`'s range: no runtime value, so it decodes to no
+    calendar date, the fixture's source of a structural calendar fault when `Today` reads it. Every
+    runtime instant decodes, in any era (spec/05 §2.7). -/
+def undecodableClock : World := { now := { epochMillis := -9223372036854775809 } }
 
 def dateValue (year : Int) (month day : Nat) : Value :=
   .temporal (.date { instant, parts := { year, month, day } })

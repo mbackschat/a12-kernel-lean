@@ -1,0 +1,265 @@
+{
+ "header": {
+  "id": "EraU_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "EraU_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Era",
+     "name": "Era",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Era/Day",
+        "name": "Day",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Era/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Era/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Era/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Era/D",
+        "name": "D",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Era/Diff",
+        "name": "Diff",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Era/DayDiff",
+        "name": "DayDiff",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Era/YComp",
+        "name": "YComp",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(AddYears(Day, [K]))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Era/MComp",
+        "name": "MComp",
+        "Computation": {
+         "computedFieldRelPath": "../M",
+         "computationAlternatives": [
+          {
+           "operation": "MonthFromDate(AddYears(Day, [K]))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Era/DComp",
+        "name": "DComp",
+        "Computation": {
+         "computedFieldRelPath": "../D",
+         "computationAlternatives": [
+          {
+           "operation": "DayFromDate(AddYears(Day, [K]))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Era/DiffComp",
+        "name": "DiffComp",
+        "Computation": {
+         "computedFieldRelPath": "../Diff",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInYears(AddYears(Day, [K]), Day)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DiffComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Era/DayDiffComp",
+        "name": "DayDiffComp",
+        "Computation": {
+         "computedFieldRelPath": "../DayDiff",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(AddYears(Day, [K]), Day)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DayDiffComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Era/BEFORE",
+        "name": "BEFORE",
+        "Rule": {
+         "errorEntityRelPath": "../Day",
+         "errorCode": "BEFORE",
+         "errorCondition": "FieldFilled(Day) And AddYears(Day, [K]) < [Day]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "BEFORE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Era/LEAP",
+        "name": "LEAP",
+        "Rule": {
+         "errorEntityRelPath": "../Day",
+         "errorCode": "LEAP",
+         "errorCondition": "FieldFilled(Day) And DayFromDate(AddYears(Day, [K])) == 29",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "LEAP"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

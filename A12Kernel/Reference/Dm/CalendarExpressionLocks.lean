@@ -52,14 +52,16 @@ example :
             [expected[0]!, expected[1]!, true]) = true := by
   native_decide
 
--- An unavailable calendar era is an implementation fault, not a measured kernel value error.
+-- A landing before year 1 is an ordinary proleptic date, year 2024 - 3000 = -976, not a structural
+-- fault ([year-shift range](../../../docs/sources/kernel-31-calibration-probes.md#src-fc2-year-shift-range)).
 example :
     (do
       let parsed ← (parseText .english "AddYears(\"01.01.2024\",-3000)").toOption
       let surface ← (lowerScalarTemporalExpression model ["Form"] parsed.body).toOption
       let checked ← (elaborateScalarTemporalExpression model ["Form"] surface).toOption
       pure (match checked.evalResult .computation { read := fun _ => malformedCheckedCell } with
-        | .error .calendarUnavailable => true | _ => false)) =
+        | .ok (.value (.date value) _) => value.parts == { year := -976, month := 1, day := 1 }
+        | _ => false)) =
       some true := by
   native_decide
 

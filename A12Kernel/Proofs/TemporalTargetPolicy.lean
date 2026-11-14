@@ -1,4 +1,5 @@
 import A12Kernel.Elaboration.TemporalTargetPolicy
+import A12Kernel.Proofs.FullDate
 
 /-! # Checked temporal-target policy law -/
 
@@ -17,7 +18,7 @@ theorem fullDateTarget_evaluateCivil_beforeGregorianFloor
       .errored (target.format.renderCivil date) .beforeGregorianFloor := by
   simp only [CivilDate.Before] at beforeFloor
   simp [CheckedDateFormatTarget.evaluateCivil, CheckedDateFormatTarget.evaluateParts,
-    FullDateTargetFormat.renderCivil, beforeFloor]
+    FullDateTargetFormat.renderCivil, beforeFloor, civilDate_eraParts]
 
 /-- Every executable computed-Date target carries the FULL-precision authoring certificate. -/
 @[simp] theorem checkedFullDateTarget_precisionFull

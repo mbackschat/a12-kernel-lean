@@ -262,7 +262,7 @@ def readNumericComputationAtomWith
       | .ok (leftOperand, rightOperand) =>
           match DateDifferenceOperand.evaluate profile unit leftOperand rightOperand with
           | .ok operand => pure operand.toComputationResult
-          | .error .constantHasNoInstant => throw (.temporalExpression .dateTimeLabelUnresolved)
+          | .error .constantHasNoInstant => throw (.temporalExpression .temporalValueFailure)
           | .error .unsupportedCalendar => throw .unsupportedDateCalendar
   | .dateTimeDifference unit left right => do
       let pair ← readTemporalPair .computation (context.readDateTimeDifferenceOperand)
@@ -279,7 +279,7 @@ def readNumericComputationAtomWith
       | .error cause => pure (.poison cause)
       | .ok (leftOperand, rightOperand) =>
           match CalendarDayDifferenceOperand.evaluate profile leftOperand rightOperand with
-          | .error .constantHasNoInstant => throw (.temporalExpression .dateTimeLabelUnresolved)
+          | .error .constantHasNoInstant => throw (.temporalExpression .temporalValueFailure)
           | .error .unsupportedCalendar => throw .unsupportedDateCalendar
           | .ok operand => pure operand.toComputationResult
   | .aggregate op source => readAggregate op source

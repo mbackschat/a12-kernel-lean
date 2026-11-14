@@ -1,0 +1,1 @@
+{"model":"overlap-any-1.json","locale":"en_US","clock":"2000-01-01T00:00:00Z","observe":["validateFull"],"rows":[{"name":"overlap-any-1","documentInline":{"Parcel":{"Anchor":7,"Reservation":"2024-06-01/2024-06-02","Legs":[{"Window":"2024-06-10/2024-06-20"},{"Window":"2024-06-10/2024-06-20"},{"Window":"2024-06-10/2024-06-20"},{"Window":"2024-06-10/2024-06-20"}]}}}]}

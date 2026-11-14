@@ -661,7 +661,7 @@ def evalWithTemporalResult (condition : ValidationCondition model)
         -- explicit. `CodeGenRuleDefinition.st` enters classification only after a true condition.
         condition.evalVerdictExcept fun leaf =>
           match readLeaf leaf with
-          | .error (.inr .dateTimeLabelUnresolved) | .error (.inr .componentNumberInvalid)
+          | .error (.inr .temporalValueFailure) | .error (.inr .componentNumberInvalid)
           | .error (.inr .powerScaleRange)
           | .error (.inr (.addressing .typeValidityValueFailure))
           | .error (.inr (.addressing (.stringExpression .emptyPattern))) => .ok .unknown
@@ -669,7 +669,7 @@ def evalWithTemporalResult (condition : ValidationCondition model)
   match result with
   | .ok verdict => .ok verdict
   | .error (.inl error) => .error error
-  | .error (.inr fault@(.dateTimeLabelUnresolved))
+  | .error (.inr fault@(.temporalValueFailure))
   | .error (.inr fault@(.componentNumberInvalid))
   | .error (.inr fault@(.powerScaleRange))
   | .error (.inr fault@(.addressing .typeValidityValueFailure))

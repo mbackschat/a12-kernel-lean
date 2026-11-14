@@ -511,7 +511,8 @@ private def calendarRefusal (result : Except String α) : Bool :=
 private def clockCondition (atom : HavingNumericAtom) : CorrelatedHaving := .leaf (.numeric {
   op := .ordinary .equal, left := .atom atom, right := .literal { value := 0, authoredScale := 0 } })
 
-example : [none, some { epochMillis := -100000000000000 }].all (fun clock =>
+-- A clock outside the runtime `Date` is no runtime value; every runtime instant decodes, in any era.
+example : [none, some { epochMillis := -9223372036854775809 }].all (fun clock =>
     clockAtoms.all fun atom =>
       (atom.readValidation (clockContext clock) clockFrame).toOption.isNone &&
       (atom.readComputation (clockContext clock) clockFrame).toOption.isNone &&

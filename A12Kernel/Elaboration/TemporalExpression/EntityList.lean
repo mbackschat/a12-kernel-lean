@@ -92,7 +92,7 @@ private def readStar (phase : Phase) (context : ScalarComputationContext)
     world := context.world
     stringExpressionUnavailable := .addressing (.addressing .stringExpressionUnavailable)
     unsupportedDateCalendar := .calendarUnavailable
-    temporalValueFailure := .dateTimeLabelUnresolved
+    temporalValueFailure := .temporalValueFailure
     worldUnavailable := .addressing .worldUnavailable
     typeValidityValueFailure := .addressing .typeValidityValueFailure
     storedTextUnavailable := fun field => .addressing (.addressing (.storedTextUnavailable field))

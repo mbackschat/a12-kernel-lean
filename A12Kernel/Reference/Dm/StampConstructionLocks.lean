@@ -101,7 +101,7 @@ example : ["Min", "Max"].all (fun op =>
 -- A successful absent/non-relevant first argument still reaches the failing second argument.
 example : ["", "0000-00-00"].all (fun partialText =>
     decide (observed "DateTime(ValueAsDate(P,FirstDay),TimeFromDateTime(\"29.02.1500T10:00:00\"))"
-      "2024-03-31" partialText "02:30:00" "2" = some (.inl .dateTimeLabelUnresolved))) := by native_decide
+      "2024-03-31" partialText "02:30:00" "2" = some (.inl .temporalValueFailure))) := by native_decide
 
 example : (do
     let expression ← expression? "DateTime(ValueAsDate(P,LastDay),Time(H))"

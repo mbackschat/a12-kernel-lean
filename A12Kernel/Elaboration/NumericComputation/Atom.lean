@@ -108,7 +108,7 @@ def NumericComputationFault.isReachedValueFailure : NumericComputationFault → 
   | .indexSelection error => error.isFilterValueFailure
   | .guardBinding (.fieldFill (.addressing error)) => error.isFilterValueFailure
   | .temporalExpression (.addressing error) => error.isFilterValueFailure
-  | .temporalExpression .dateTimeLabelUnresolved | .temporalExpression .componentNumberInvalid => true
+  | .temporalExpression .temporalValueFailure | .temporalExpression .componentNumberInvalid => true
   | .powerScaleRange => true
   | _ => false
 

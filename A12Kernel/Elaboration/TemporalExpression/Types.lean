@@ -98,7 +98,8 @@ def ScalarTemporalExpressionError.dateValidityDiagnostic? : ScalarTemporalExpres
 /-- Reached runtime faults a validation rule's handler sorts: value failures it catches, and context faults that stay structural. Besides the temporal faults it carries a numeric comparison's power raise (`powerScaleRange`, spec/04 §3) and addressing faults. -/
 inductive ScalarTemporalEvaluationFault where
   | indexedOperandNotSupported
-  | dateTimeLabelUnresolved
+  /-- A reached temporal value the runtime cannot produce, `ScalarTemporalPrimitiveFault.temporalValueFailure`'s. -/
+  | temporalValueFailure
   | componentNumberInvalid
   | calendarUnavailable
   | powerScaleRange
@@ -187,7 +188,7 @@ abbrev ScalarTemporalExpression (model : FlatModel) :=
 (spec/05 and the numeric-extractor branch of CheckDatumExtractOpImpl). -/
 def ScalarTemporalPrimitiveFault.toEvaluation : ScalarTemporalPrimitiveFault → ScalarTemporalEvaluationFault
   | .calendarUnavailable => .calendarUnavailable
-  | .dateTimeLabelUnresolved => .dateTimeLabelUnresolved
+  | .temporalValueFailure => .temporalValueFailure
 
 def TemporalNumericPart.projectScalar (part : TemporalNumericPart) (profile : ModelZone.ConcreteProfile)
     (value : ScalarTemporalValue) : Except ScalarTemporalEvaluationFault Rat :=

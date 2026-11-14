@@ -1,0 +1,137 @@
+{
+  "header" : {
+    "id" : "parcel-shifted-year",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "parcel-shifted-year",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "UTC",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Parcel",
+        "name" : "Parcel",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Parcel/Day",
+            "name" : "Day",
+            "Field" : {
+              "fieldType" : {
+                "type" : "DateType",
+                "DateType" : {
+                  "format" : "yyyy-MM-dd"
+                }
+              },
+              "requirednessConfig" : {
+                "mode" : "absoluteOrRelativeToNextRepAncestor"
+              }
+            }
+          }, {
+            "type" : "Field",
+            "id" : "/Parcel/ExtractedYear",
+            "name" : "ExtractedYear",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Parcel/ExtractYear",
+            "name" : "ExtractYear",
+            "Computation" : {
+              "computedFieldRelPath" : "../ExtractedYear",
+              "computationAlternatives" : [ {
+                "operation" : "YearFromDate(AddYears(Day, -2025))"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Read the shifted year."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/Year0",
+            "name" : "Year0",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "YEAR_0",
+              "errorCondition" : "FieldFilled(Day) And YearFromDate(AddYears(Day, -2025)) == 0",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Observe the shifted year."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/Year1",
+            "name" : "Year1",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "YEAR_1",
+              "errorCondition" : "FieldFilled(Day) And YearFromDate(AddYears(Day, -2025)) == 1",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Observe the shifted year."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/Year2",
+            "name" : "Year2",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "YEAR_2",
+              "errorCondition" : "FieldFilled(Day) And YearFromDate(AddYears(Day, -2025)) == 2",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Observe the shifted year."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/Year2024",
+            "name" : "Year2024",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "YEAR_2024",
+              "errorCondition" : "FieldFilled(Day) And YearFromDate(AddYears(Day, -2025)) == 2024",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Observe the shifted year."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

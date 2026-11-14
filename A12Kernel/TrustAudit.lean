@@ -61,6 +61,8 @@ run_cmd do
 #print axioms A12Kernel.computationComparisonExcept_pure
 #print axioms A12Kernel.evalTextLiteral_emptyLiteral_notFired
 
+#print axioms A12Kernel.civilDate_yearOfEra
+#print axioms A12Kernel.civilDate_eraParts
 #print axioms A12Kernel.dateParts_real_iff
 #print axioms A12Kernel.civilDate_ofParts_isSome_iff
 #print axioms A12Kernel.civilDate_is_real

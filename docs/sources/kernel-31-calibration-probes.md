@@ -293,6 +293,25 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one zone; Base Years between 10000 and below -1 beyond those named, other yearless carriers, constants and comparisons are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/MANIFEST.sha256) SHA-256 `9915cb895837436b89a9bad383562c8f1d8a08a6c6b8e549e2803db0041e9546`.
 
+<a id="src-fc2-year-shift-range"></a>
+#### On kernel 31.3.1 the runtime calendar runs through year 0 and below up to the millisecond range, the year extracts and renders as its year of era, and a filtered overlap scan's lookahead holds in validation, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 22 `:adapter:kernelProbe` requests of 66 rows observing `validateFull` and `compute` at the clock `2000-01-01T00:00:00Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`:
+  - `origin`: the 18 `overlap-…` and `shift…` models and requests are a12-dmkits' FC2 boundary probes from its message `a12-dmkits-agent-20261114T131038Z-fc2-boundary-observations`, re-run unchanged on the pin, each Kernel row byte-identical to theirs; the four `Era…` models are authored by script after them.
+  - `overlap`: `overlap-any-n`, `overlap-one-n` and `overlap-empty-n` put `DateRangesOverlap(Reservation, Legs*/Window Having …)` beside a disjoint scalar, `AtLeastOneDateRangeOverlaps` with a scalar overlapping every row, and the same with an empty scalar, over four equal rows whose filter reaches the unresolvable constant `"29.02.1500" == Today` only at row n, in a rule ending `And [Anchor] < 0`.
+  - `shift`: `shift-k` computes and compares `YearFromDate(AddYears(Day, k))` for `Day` `2024-06-01` under UTC, k 0, −2024, −2025, ±300000000 and 2147483647.
+  - `era`: `EraU` and `EraB`, UTC and `Europe/Berlin`, compute the day, month and year of `AddYears(Day, [K])` and its year and day differences from `Day`, with rules on the landing being earlier and on a 29th, for `Day` `2024-02-29` and `2024-06-01` and K 0, −1000, −2023, −2024, −2025, −2028, −4024 and −400000; `EraTU` and `EraTB` compute the same landing from `2024-06-01` into a `yyyy-MM-dd` Date target.
+- `runtime`:
+  - `overlap`: the filters fail the rule as `VALUE` for n 1 to 3 under `DateRangesOverlap` and n 1 and 2 under `AtLeastOneDateRangeOverlaps`, and an empty scalar leaves them unread.
+  - `shift`: the year of `AddYears` reads 1 at year 0 and 2 at year −1; ±300000000 and 2147483647 raise during the shift, every rule reaching it firing as `VALUE` and the computation clearing its seeded target with `berechnungsWertFehler`.
+  - `era`: year 0, −4 and −2000 keep 29 February and years 1 and −1 clamp to 28, the year reads 1024, 1, 1, 2, 5, 2001 and 397977, the differences read −K years and the proleptic day count, and the landing is earlier than `Day` for every negative K, identically in both zones.
+  - `target`: the Date target stores `2001-06-01` from year −2000 and errors with the rendered texts `1024-06-01`, `0001-06-01`, `0002-06-01`, `0005-06-01` and `+397977-06-01`.
+  - `crash`: a first draft that also computed the 29 February landings into the Date target made the compute call fail at year 0 and year −4, whose year-of-era renderings are common years, with the target drawing two findings A12 cannot merge; the probe refused the run, so those rows are not retained.
+- `local`: Lean refused the shifts past year 1 and stored a value for the out-of-range ones; the runtime calendar now lifts whole 400-year cycles ([`CivilDateCoordinate`](../../A12Kernel/Semantics/CivilDateCoordinate.lean)), the year extractor and Date targets read the year of era, and a landing outside the millisecond range raises the reached value failure. [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) locks every shift and era row. The overlap rows match spec, but the replay elaborates no filter comparing a Date constant with `Today` and refuses them.
+- `limits`: `AddYears` only; era-crossing `AddMonths` and `AddDays`, DateTime sources, component-omitting Date targets and the exact millisecond bound are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/MANIFEST.sha256) SHA-256 `9f188773d21cbc4268832fc24948ccb44d371f3d841494e620d1a46661d990ef`.
+
 <a id="src-fc2-fixed-world"></a>
 #### On kernel 31.3.1 `Today`, `Now` and `BaseYear` read the request clock in the model zone as Lean's request world does, measured 2026-11-14
 

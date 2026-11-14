@@ -23,12 +23,17 @@ private def isFebruary28 (parts : DateParts) : Bool :=
 /-- `ZonedDateTime.plusDays`/`plusMonths`/`plusYears`: shift the label's proleptic date, keep its clock and millisecond, and resolve preferring the source offset. A year shift is a twelve-month shift, because both keep the month and clamp the day to the target month's length. -/
 private def plusDate? (profile : ConcreteProfile) (unit : DateShiftUnit) (label : CalendarLabel)
     (offsetSeconds millisecond amount : Int) : Option Instant := do
-  let date ← CivilDate.ofParts? label.parts
+  -- Shift in a frame lifted by whole 400-year cycles so that both the source and the landing lie in the
+  -- positive era `CivilDate` covers; the cycle keeps every month length, so the landing lowers back exactly.
+  -- An amount of days, months or years moves the year by at most that amount.
+  let lift := DateParts.eraLift (label.parts.year - amount.natAbs)
+  let date ← CivilDate.ofParts? { label.parts with year := label.parts.year + 400 * lift }
   let target ← match unit with
     | .days => date.addDays? amount
     | .months => date.addMonths? amount
     | .years => date.addMonths? (12 * amount)
-  profile.resolveLabel? { label with parts := target.parts } millisecond (some offsetSeconds)
+  profile.resolveLabel? { label with parts := { target.parts with year := target.parts.year - 400 * lift } }
+    millisecond (some offsetSeconds)
 
 /-- Shift the calendar behind an exact instant as kernel 31.1.1 does (spec/05 §2.3). The date moves on the proleptic calendar with the clock kept, and the source offset is preferred where the target label is ambiguous. Month and year shifts add the kernel's two 28-February corrections: from a leap year's 28 February onto a common year's, the clock resets to the landing date's midnight; a year shift from a common year's 28 February onto a leap year's moves on one more day. -/
 def shiftCalendar? (profile : ConcreteProfile) (unit : DateShiftUnit)
@@ -38,7 +43,9 @@ def shiftCalendar? (profile : ConcreteProfile) (unit : DateShiftUnit)
   let sourceOffset ← profile.calendarOffset? instant
   let millisecond := instant.epochMillis % 1000
   let shifted ← profile.plusDate? unit source sourceOffset millisecond amount
-  let shiftedLabel ← profile.calendarLabel? shifted
+  -- Landings decode unbounded: one outside the runtime `Date` is the shift's value failure, which
+  -- its consumer raises, not a structural limit (spec/05 §2.7).
+  let shiftedLabel ← profile.calendarLabelUnbounded? shifted
   let sourceLeap := DateParts.isLeapYear source.parts.year
   let shiftedLeap := DateParts.isLeapYear shiftedLabel.parts.year
   let landing ←
@@ -50,7 +57,7 @@ def shiftCalendar? (profile : ConcreteProfile) (unit : DateShiftUnit)
       profile.plusDate? .days shiftedLabel (← profile.calendarOffset? shifted) millisecond 1
     else
       pure shifted
-  pure (← profile.calendarLabel? landing, landing)
+  pure (← profile.calendarLabelUnbounded? landing, landing)
 
 end ModelZone.ConcreteProfile
 end A12Kernel

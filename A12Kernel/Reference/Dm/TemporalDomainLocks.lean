@@ -370,4 +370,67 @@ example : baseYears.mapM baseYearRows =
       [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, false), ("monthOnly", some true, true)]] := by
   native_decide
 
+/-! ## Year shifts past the first year and past the millisecond range
+
+The [boundary capture](../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/MANIFEST.sha256)
+shifts the UTC Date `2024-06-01` by `AddYears` amounts 0, -2024, -2025, 300000000, -300000000 and
+2147483647, computes `YearFromDate` of the landing into a Number target seeded 99, and fires one rule per
+year 0, 1, 2 and 2024 it compares that extraction with. -/
+
+private def yearShifts : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/shift-0.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-shift-0.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-shift-0.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/shift--2024.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-shift--2024.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-shift--2024.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/shift--2025.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-shift--2025.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-shift--2025.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/shift-300000000.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-shift-300000000.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-shift-300000000.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/shift--300000000.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-shift--300000000.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-shift--300000000.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/shift-2147483647.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-shift-2147483647.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-shift-2147483647.json" }]
+
+/-- The year extractor reads the landing's year of era, so year 0 reads 1 and year -1 reads 2, and a landing
+outside the signed 64-bit millisecond range is an evaluation failure: every rule reaching it fires, and the
+computation clears its target with `berechnungsWertFehler`. -/
+example : yearShifts.mapM baseYearRows =
+    some [[("shift-0", some true, true)], [("shift--2024", some true, true)], [("shift--2025", some true, true)],
+      [("shift-300000000", some true, true)], [("shift--300000000", some true, true)],
+      [("shift-2147483647", some true, true)]] := by
+  native_decide
+
+/-! The same capture's era models shift `2024-02-29` and `2024-06-01` by `AddYears` amounts 0, -1000,
+-2023, -2024, -2025, -2028, -4024 and -400000 under UTC and `Europe/Berlin`, computing the day, month and
+year of the landing and its year and day differences from the source, with rules on the landing being
+earlier and on a 29th; and, in separate models, compute the landing into a `yyyy-MM-dd` Date target. -/
+
+private def eraShifts : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/EraU.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-EraU.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-EraU.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/EraB.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-EraB.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-EraB.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/EraTU.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-EraTU.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-EraTU.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/EraTB.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/request-EraTB.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/artifact-EraTB.json" }]
+
+/-- Year 0 and every fourth year below it are leap years, the year reads as its year of era, the
+differences count proleptic years and days, and a Date target renders and judges the year of era, so a
+landing at year -2000 stores `2001-06-01` and one at year 0 errors as year 1. -/
+example : (eraShifts.mapM baseYearRows).map (·.map fun rows => (rows.length, rows.all fun (_, codes, outcomes) =>
+      codes == some true && outcomes)) =
+    some [(16, true), (16, true), (8, true), (8, true)] := by
+  native_decide
+
 end A12Kernel.Dm.TemporalDomainLocks

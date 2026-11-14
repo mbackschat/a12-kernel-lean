@@ -272,7 +272,7 @@ private def evaluateCore (profile : ModelZone.ConcreteProfile) (baseYear : Optio
             { operands, hasUninstantiatedTail := false, hasHaving := false })
       let value ← result.mapError fun
         | .calendarUnavailable => .inr context.unsupportedDateCalendar
-        | .dateTimeLabelUnresolved => .inr context.temporalValueFailure
+        | .temporalValueFailure => .inr context.temporalValueFailure
       reached value)
   match result with
   | .ok value => .ok value

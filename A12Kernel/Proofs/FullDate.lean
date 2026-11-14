@@ -5,6 +5,19 @@ import A12Kernel.Semantics.TemporalFormat
 
 namespace A12Kernel
 
+/-- A civil date's year is positive, so its year of era is the year itself. -/
+@[simp] theorem civilDate_yearOfEra (date : CivilDate) :
+    DateParts.yearOfEra date.parts.year = date.parts.year := by
+  have real := date.real
+  simp only [DateParts.Real, DateParts.isReal, Bool.and_eq_true, decide_eq_true_eq] at real
+  simp [DateParts.yearOfEra, real.1]
+
+/-- Re-reading a civil date's parts with the year of era leaves them unchanged. -/
+@[simp] theorem civilDate_eraParts (date : CivilDate) :
+    ({ year := DateParts.yearOfEra date.parts.year, month := date.parts.month, day := date.parts.day } :
+      DateParts) = date.parts := by
+  rw [civilDate_yearOfEra]
+
 /-- Calendar reality is exactly positive year, a recognized month, and a positive day within that month's leap-aware bound. -/
 theorem dateParts_real_iff (parts : DateParts) :
     parts.Real ↔

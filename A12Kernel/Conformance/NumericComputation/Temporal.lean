@@ -31,12 +31,12 @@ example :
     let leapDay : SurfaceDateDifferenceOperand := .literal { year := some 1500, month := 2, day := 29 }
     let march : SurfaceDateDifferenceOperand := .literal { year := some 1500, month := 3, day := 10 }
     let berlin := { model with timeZoneId := "Europe/Berlin" }
-    faultIn berlin (surfaceDayDifference leapDay march) = some (.temporalExpression .dateTimeLabelUnresolved) ∧
-      faultIn berlin (surfaceDayDifference march leapDay) = some (.temporalExpression .dateTimeLabelUnresolved) ∧
+    faultIn berlin (surfaceDayDifference leapDay march) = some (.temporalExpression .temporalValueFailure) ∧
+      faultIn berlin (surfaceDayDifference march leapDay) = some (.temporalExpression .temporalValueFailure) ∧
       faultIn berlin (surfaceDateDifference .months leapDay march) =
-        some (.temporalExpression .dateTimeLabelUnresolved) ∧
+        some (.temporalExpression .temporalValueFailure) ∧
       faultIn berlin (surfaceDateDifference .years march leapDay) =
-        some (.temporalExpression .dateTimeLabelUnresolved) ∧
+        some (.temporalExpression .temporalValueFailure) ∧
       faultIn { model with timeZoneId := "UTC" } (surfaceDayDifference leapDay march) = none ∧
       checkedResultOfIn { model with timeZoneId := "UTC" } (surfaceDayDifference leapDay march) = some (.value 0) ∧
       checkedResultOfIn { model with timeZoneId := "UTC" } (surfaceDateDifference .months leapDay march) =
@@ -124,7 +124,7 @@ example :
           (.rejected .malformed))) = some (.poison .malformed) := by
   native_decide
 
-/- Month/year differences reject DateTime statically, and a `Today` whose clock decodes to no calendar date raises the structural calendar fault. Every present Date payload is proleptic, so a stored Date never does. Unmeasured on 31.1.1. -/
+/- Month/year differences reject DateTime statically, and a `Today` whose clock lies outside the runtime `Date`, and so decodes to no calendar date, raises the structural calendar fault. Every runtime instant decodes, so a stored Date never does. Unmeasured on 31.1.1. -/
 example :
     checkedErrorOf (surfaceDateDifference .years
       (surfaceDateOperand "DateTime") (.baseYear .direct)) =

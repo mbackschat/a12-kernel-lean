@@ -15,7 +15,8 @@ def DateParts.isJulianOnly (parts : DateParts) : Bool :=
   DateParts.LegacyHybrid.isReal parts && !parts.isReal
 
 /-- A proleptic calendar label before storage restrictions. Expression arithmetic may cross the stored-Date
-floor or the four-digit year boundary (calendar-expression grid, 2026-10-04). -/
+floor or the four-digit year boundary (calendar-expression grid, 2026-10-04), and reach year 0 and below,
+which `java.time` reads as ordinary proleptic years ([boundary capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc2-year-shift-range)). -/
 structure CalendarLabel where
   parts : DateParts
   time : TimeOfDay
@@ -32,15 +33,15 @@ def toLocal? (value : CalendarLabel) : Option LocalDateTime := do
 
 def atOffset? (instant : Instant) (offset : Int) : Option CalendarLabel := do
   let localSecond := instant.epochMillis / 1000 + offset
-  let date ← CivilDate.ofUnixEpochDay? (localSecond / 86400)
+  let parts ← DateParts.ofProlepticEpochDay? (localSecond / 86400)
   let second := (localSecond % 86400).toNat
   let time ← TimeOfDay.ofHms? (second / 3600) ((second % 3600) / 60) (second % 60)
-  pure { parts := date.parts, time }
+  pure { parts, time }
 
-/-- The label's wall clock in milliseconds, counted as if it were UTC; `none` when the label names no real proleptic date. -/
+/-- The label's wall clock in milliseconds, counted as if it were UTC; `none` when the label names no real proleptic date. Any year resolves, year 0 and below included. -/
 def wallMillis? (value : CalendarLabel) (millisecond : Int) : Option Int := do
-  let date ← CivilDate.ofParts? value.parts
-  pure ((date.unixEpochDay * 86400 + value.time.secondsSinceMidnight) * 1000 + millisecond)
+  let day ← value.parts.prolepticEpochDay?
+  pure ((day * 86400 + value.time.secondsSinceMidnight) * 1000 + millisecond)
 
 /-- The same date at local midnight. -/
 def midnight (parts : DateParts) : CalendarLabel :=
@@ -70,9 +71,16 @@ def calendarOffset? : ConcreteProfile → Instant → Option Int
   | .utc, _ => some 0
   | .europeBerlin, instant => EuropeBerlinProfile.offsetSecondsAt? instant
 
-/-- Decode the proleptic wall label at one exact instant. Millisecond identity remains in the input instant. -/
-def calendarLabel? (profile : ConcreteProfile) (instant : Instant) : Option CalendarLabel := do
+/-- Decode the proleptic wall label at any instant, a runtime value or not. Only calendar arithmetic
+uses it, to decode a landing before its range is judged. -/
+def calendarLabelUnbounded? (profile : ConcreteProfile) (instant : Instant) : Option CalendarLabel := do
   CalendarLabel.atOffset? instant (← profile.calendarOffset? instant)
+
+/-- Decode the proleptic wall label of a runtime instant, in any era. Millisecond identity remains in
+the input instant. An instant outside the runtime's millisecond `Date` is no runtime value and has
+none: a clock there is a structural limit, and a shift landing there a value failure the shift raises. -/
+def calendarLabel? (profile : ConcreteProfile) (instant : Instant) : Option CalendarLabel :=
+  if instant.fitsRuntimeDate then profile.calendarLabelUnbounded? instant else none
 
 /-- Resolve a label with a millisecond remainder, preferring one offset as `ZonedDateTime.ofLocal` does: a gap label lands one gap later, an overlap label at the preferred offset when valid there and otherwise at its earlier instant (spec/05 §5). -/
 def resolveLabel? (profile : ConcreteProfile) (label : CalendarLabel) (millisecond : Int)

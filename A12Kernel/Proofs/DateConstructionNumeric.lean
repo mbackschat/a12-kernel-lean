@@ -7,14 +7,15 @@ These laws characterize the cause-free numeric projection of an already-classifi
 
 namespace A12Kernel
 
-/-- The closed selector exposes exactly the supplied direct components, including the month-derived quarter. -/
+/-- The closed selector exposes exactly the supplied direct components, including the month-derived quarter
+    and the year as its year of era. -/
 theorem dateNumericPart_extracts_components (parts : DateParts) :
     DateNumericPart.day.extract parts = parts.day ∧
       DateNumericPart.month.extract parts = parts.month ∧
       DateNumericPart.quarter.extract parts =
         (if parts.month = 0 then 0
           else (((parts.month - 1) / 3 + 1 : Nat) : Rat)) ∧
-      DateNumericPart.year.extract parts = parts.year := by
+      DateNumericPart.year.extract parts = DateParts.yearOfEra parts.year := by
   simp [DateNumericPart.extract]
 
 /-- A calendar-resolved real construction projects the selected component with present provenance. -/

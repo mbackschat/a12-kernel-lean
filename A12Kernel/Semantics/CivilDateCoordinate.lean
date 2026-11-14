@@ -88,4 +88,31 @@ def unixEpochDay (date : FullDate) : Int :=
 
 end FullDate
 
+namespace DateParts
+
+/-- Whole 400-year cycles that lift `year` onto the positive era, where `CivilDate` lives.
+
+    The proleptic calendar repeats every 400 years, 146097 days, so a translation by whole cycles keeps
+    every month length, leap year and day difference. That lets the runtime calendar reach year zero and
+    below, which `java.time` reads as ordinary proleptic years, without widening `CivilDate`, whose
+    positive-era reality the stored-value route relies on to refuse a year `0000`. -/
+def eraLift (year : Int) : Int :=
+  if 0 < year then 0 else (-year) / 400 + 1
+
+/-- The day coordinate relative to 1970-01-01 of a real proleptic date in any year, `none` for an unreal
+month or day. -/
+def prolepticEpochDay? (parts : DateParts) : Option Int := do
+  let lift := eraLift parts.year
+  let date ← CivilDate.ofYmd? (parts.year + 400 * lift) parts.month parts.day
+  pure (date.unixEpochDay - lift * 146097)
+
+/-- The proleptic date at a day coordinate relative to 1970-01-01, in any year. -/
+def ofProlepticEpochDay? (epochDay : Int) : Option DateParts := do
+  let absoluteDay := epochDay + 719162
+  let lift := if 0 ≤ absoluteDay then 0 else (-absoluteDay) / 146097 + 1
+  let date ← CivilDate.ofUnixEpochDay? (epochDay + lift * 146097)
+  pure { date.parts with year := date.parts.year - 400 * lift }
+
+end DateParts
+
 end A12Kernel

@@ -132,13 +132,13 @@ private def recurringOffsetSecondsAt? (year epochSecond : Int) : Option Int := d
 /-- Offset in seconds at an exact UTC instant. The transition table applies through 1997; the recurring EU rule applies from 1998 onward. -/
 def offsetSecondsAt? (instant : Instant) : Option Int :=
   let epochSecond := instant.epochMillis / 1000
-  match CivilDate.ofUnixEpochDay? (epochSecond / 86400) with
+  match DateParts.ofProlepticEpochDay? (epochSecond / 86400) with
   | none => none
   | some utcDate =>
-      if utcDate.parts.year < 1998 then
+      if utcDate.year < 1998 then
         historicalOffsetSecondsAt? transitions epochSecond localMeanTimeOffsetSeconds
       else
-        recurringOffsetSecondsAt? utcDate.parts.year epochSecond
+        recurringOffsetSecondsAt? utcDate.year epochSecond
 
 /-- Every offset appearing in the pinned profile. -/
 def candidateOffsets : List Int := [localMeanTimeOffsetSeconds, 3600, 7200, 10800]

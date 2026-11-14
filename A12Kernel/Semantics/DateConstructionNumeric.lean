@@ -20,7 +20,8 @@ inductive DateNumericPart where
 
 namespace DateNumericPart
 
-/-- Select the named numeric component from calendar-resolved parts. -/
+/-- Select the named numeric component from calendar-resolved parts. The year is the year of era, which
+    differs from the proleptic year only where runtime arithmetic lands at year 0 or below (spec/05 §2.7). -/
 def extract (part : DateNumericPart) (parts : DateParts) : Rat :=
   match part with
   | .day => parts.day
@@ -28,7 +29,7 @@ def extract (part : DateNumericPart) (parts : DateParts) : Rat :=
   | .quarter =>
       if parts.month = 0 then 0
       else (((parts.month - 1) / 3 + 1 : Nat) : Rat)
-  | .year => parts.year
+  | .year => DateParts.yearOfEra parts.year
 
 end DateNumericPart
 

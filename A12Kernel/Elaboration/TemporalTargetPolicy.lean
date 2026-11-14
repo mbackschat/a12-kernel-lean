@@ -255,9 +255,10 @@ inductive FullDateTargetEvaluationFault where
 
 namespace CheckedDateFormatTarget
 
-/-- Render one real civil result before applying the target's ordered universal-floor and format-round-trip gates. The attempted text survives either rejection. -/
+/-- Render one real civil result before applying the target's ordered universal-floor and format-round-trip gates. The attempted text survives either rejection. The rendering has no era, so a landing at year 0 or below renders, and is judged, as its year of era: year -2000 stores as year 2001 (spec/05 §2.7). -/
 def evaluateParts (target : CheckedDateFormatTarget model)
-    (parts : DateParts) : FullDateTargetOutcome :=
+    (landing : DateParts) : FullDateTargetOutcome :=
+  let parts := { landing with year := DateParts.yearOfEra landing.year }
   let stored := target.format.renderParts parts
   if parts.Before CivilDate.gregorianFloor.parts then
     .errored stored .beforeGregorianFloor
@@ -366,10 +367,11 @@ def elaborateOmittedComponentDateTargetIn
 namespace CheckedOmittedComponentDateTarget
 
 /-- Render before formal checking: omitted components are completed from the stored format, not
-from the expression's intermediate date (calendar-expression fragment-limit grid, 2026-10-04). -/
+from the expression's intermediate date (calendar-expression fragment-limit grid, 2026-10-04). As for a
+complete target the rendering has no era, which no witness separates for this shape. -/
 def evaluateParts (target : CheckedOmittedComponentDateTarget model sourceCarriesYear)
-    (parts : DateParts) : FullDateTargetOutcome :=
-  let stored := target.format.renderParts parts
+    (landing : DateParts) : FullDateTargetOutcome :=
+  let stored := target.format.renderParts { landing with year := DateParts.yearOfEra landing.year }
   match target.format.classifyStored target.profile model.baseYear stored.text with
   | .ok _ => .accepted stored
   | .error cause => .errored stored cause

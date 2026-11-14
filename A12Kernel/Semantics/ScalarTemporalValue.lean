@@ -65,8 +65,11 @@ def TimeConstructionResult.asScalarTemporalOperand : TimeConstructionResult → 
   | .nonRelevant => .value .nonRelevant true
 
 inductive ScalarTemporalPrimitiveFault where
+  /-- The theory represents no calendar for this value: a structural limit, not a Kernel outcome. -/
   | calendarUnavailable
-  | dateTimeLabelUnresolved
+  /-- A reached value the runtime cannot produce: a label naming no instant in the model zone, or a
+      shift landing outside the millisecond `Date`. The Kernel raises it, so a rule reaching it fails. -/
+  | temporalValueFailure
   deriving Repr, DecidableEq
 
 private def liftScalarTemporal (wrap : α → ScalarTemporalValue) :
@@ -181,8 +184,8 @@ def applyScalarTemporalShift
 
 
 /-- Calendar units mutate the model-zone calendar; sub-day units translate the exact instant
-(spec/05 §2 and the calendar-expression checkpoint). No stored-value floor applies here. -/
-def shiftScalarTemporalValue (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
+(spec/05 §2 and the calendar-expression checkpoint). No stored-value floor or range applies here. -/
+private def shiftScalarTemporalValueUnbounded (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
     (value : ScalarTemporalValue) (amount : Rat) : Except ScalarTemporalPrimitiveFault ScalarTemporalValue := do
   match unit with
   | .hours | .minutes | .seconds =>
@@ -204,6 +207,17 @@ def shiftScalarTemporalValue (profile : ModelZone.ConcreteProfile) (unit : Tempo
           { month := label.parts.month, day := label.parts.day } (carry + (label.parts.year - source.parts.year)))
       | .instant _ => pure (.instant shifted)
       | _ => throw .calendarUnavailable
+
+/-- A shift whose landing leaves the runtime's millisecond `Date` is a reached value failure, as the Kernel's
+conversion of every shifted date-time back to one is (spec/05 §2.7). -/
+def shiftScalarTemporalValue (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
+    (value : ScalarTemporalValue) (amount : Rat) : Except ScalarTemporalPrimitiveFault ScalarTemporalValue := do
+  let shifted ← shiftScalarTemporalValueUnbounded profile unit value amount
+  let landing := match shifted with
+    | .date value | .yearless value _ _ => some value.instant
+    | .instant instant => some instant
+    | _ => none
+  if landing.all Instant.fitsRuntimeDate then pure shifted else throw .temporalValueFailure
 
 /-- Constructor projections preserve fillability and cause-free non-relevance before the
 Date or Time constructor selects its result domain (spec/05 §§3,6). -/
@@ -259,7 +273,7 @@ def ScalarTemporalConstructorOp.apply (operation : ScalarTemporalConstructorOp)
       | .value (.instant instant) given =>
           let some label := profile.calendarLabel? instant | throw .calendarUnavailable
           let midnight := { label with time := { hour := 0, minute := 0, second := 0, valid := by decide } }
-          let some instant := profile.resolveCalendarLabel? midnight | throw .dateTimeLabelUnresolved
+          let some instant := profile.resolveCalendarLabel? midnight | throw .temporalValueFailure
           pure (.value (.date { instant, parts := label.parts }) given)
       | .value .noValue given => pure (.value .noValue given)
       | .value .nonRelevant _ => pure (.value .nonRelevant true)

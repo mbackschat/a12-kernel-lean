@@ -82,7 +82,7 @@ private def differenceStops (phase : Phase) (unit : TemporalOperationUnit)
   | .ok checked =>
       match checked.evalResult phase { read := fun _ => cell } with
       | .ok (.error (.formal .malformed)) => phase == .computation
-      | .error .dateTimeLabelUnresolved => phase == .validation
+      | .error .temporalValueFailure => phase == .validation
       | _ => false
 
 example : [TemporalOperationUnit.days, .months, .years, .hours, .minutes, .seconds].all (fun unit =>

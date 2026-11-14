@@ -31,6 +31,11 @@ def daysInMonth? (year : Int) : Nat → Option Nat
   | 12 => some 31
   | _ => none
 
+/-- The year of era `java.time` reports for a proleptic year: the year itself from year 1, and `1 - year`
+before it, so year 0 is 1 BC and year -1 is 2 BC. -/
+def yearOfEra (year : Int) : Int :=
+  if 0 < year then year else 1 - year
+
 /-- Executable calendar reality for fully known positive-era parts. -/
 def isReal (parts : DateParts) : Bool :=
   decide (0 < parts.year) &&

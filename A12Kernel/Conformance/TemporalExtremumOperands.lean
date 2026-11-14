@@ -160,17 +160,17 @@ private def berlinTemporalResult (source : SurfaceScalarTemporalExpression) := d
     | .ok _ => none)
 
 example :
-    berlinTemporalResult (.dateTimeLiteral berlinNoInstant) = some (some .dateTimeLabelUnresolved) ∧
+    berlinTemporalResult (.dateTimeLiteral berlinNoInstant) = some (some .temporalValueFailure) ∧
     berlinTemporalResult
       (.subdayShift .seconds (.dateTimeLiteral berlinNoInstant)
-        (.literal { value := 1, authoredScale := 0 })) = some (some .dateTimeLabelUnresolved) ∧
+        (.literal { value := 1, authoredScale := 0 })) = some (some .temporalValueFailure) ∧
     berlinTemporalResult (.dateFromDateTime (.dateTimeLiteral berlinNoInstant)) =
-      some (some .dateTimeLabelUnresolved) ∧
+      some (some .temporalValueFailure) ∧
     berlinTemporalResult (.timeFromDateTime (.dateTimeLiteral berlinNoInstant)) =
-      some (some .dateTimeLabelUnresolved) ∧
+      some (some .temporalValueFailure) ∧
     berlinTemporalResult (.combine .minimum (.subdayShift .seconds .now (.literal { value := 0, authoredScale := 0 }))
         [.dateTimeLiteral berlinNoInstant]) =
-      some (some .dateTimeLabelUnresolved) := by native_decide
+      some (some .temporalValueFailure) := by native_decide
 
 private def berlinComparisonResult (left right : SurfaceScalarTemporalExpression)
     (badSource : Bool) (phase : Phase := .computation) : Option (Sum ScalarTemporalEvaluationFault Verdict) := do
@@ -187,11 +187,11 @@ example :
       { base := .relative 0, groups := [], field := "Stamp" }
     berlinComparisonResult field (.dateTimeLiteral berlinNoInstant) true = some (.inr .unknown) ∧
       berlinComparisonResult (.dateTimeLiteral berlinNoInstant) field true =
-        some (.inl .dateTimeLabelUnresolved) ∧
+        some (.inl .temporalValueFailure) ∧
       berlinComparisonResult field (.dateTimeLiteral berlinNoInstant) false =
-        some (.inl .dateTimeLabelUnresolved) ∧
+        some (.inl .temporalValueFailure) ∧
       berlinComparisonResult field (.dateTimeLiteral berlinNoInstant) true .validation =
-        some (.inl .dateTimeLabelUnresolved) := by native_decide
+        some (.inl .temporalValueFailure) := by native_decide
 
 /-- A repeatable row carrying a full-date field and a numeric guard, plus a **non**-repeatable `Sub`
     beneath it. `Sub` is what makes the starred-group *presence* form reachable from the surface:

@@ -1,4 +1,5 @@
 import A12Kernel.Elaboration.DateConstantTarget
+import A12Kernel.Proofs.FullDate
 
 namespace A12Kernel
 
@@ -25,7 +26,8 @@ theorem checkedDateConstantTarget_accepted_rendersInTargetFormat
   cases hTarget : target with
   | complete target _ =>
       simp only [hTarget, CheckedDateConstantTarget.evaluateCivil,
-        CheckedDateFormatTarget.evaluateCivil, CheckedDateFormatTarget.evaluateParts] at accepted
+        CheckedDateFormatTarget.evaluateCivil, CheckedDateFormatTarget.evaluateParts,
+        civilDate_eraParts] at accepted
       simp only [CheckedDateConstantTarget.renderCivil]
       split at accepted
       · exact absurd accepted (by simp)
@@ -34,7 +36,8 @@ theorem checkedDateConstantTarget_accepted_rendersInTargetFormat
         · exact (FullDateTargetOutcome.accepted.inj accepted).symm
   | omittedComponent target =>
       simp only [hTarget, CheckedDateConstantTarget.evaluateCivil,
-        CheckedOmittedComponentDateTarget.evaluateCivil, CheckedOmittedComponentDateTarget.evaluateParts] at accepted
+        CheckedOmittedComponentDateTarget.evaluateCivil, CheckedOmittedComponentDateTarget.evaluateParts,
+        civilDate_eraParts] at accepted
       simp only [CheckedDateConstantTarget.renderCivil]
       split at accepted
       · exact (FullDateTargetOutcome.accepted.inj accepted).symm

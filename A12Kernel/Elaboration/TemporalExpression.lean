@@ -448,12 +448,12 @@ private def readScalarTemporalAtom (model : FlatModel) (phase : Phase) (context 
   | .dateTimeLiteral profile value =>
       match profile.resolveStoredLabel? value with
       | some instant => pure (.value (.instant instant) true)
-      | none => throw .dateTimeLabelUnresolved
+      | none => throw .temporalValueFailure
   | .dateLiteral profile value yearPresent =>
       match profile.resolveConstantDateParts? value with
       | some value => pure (.value (if yearPresent || model.hasBaseYear then .date value else
           .yearless value { month := value.parts.month, day := value.parts.day } 0) true)
-      | none => throw .dateTimeLabelUnresolved
+      | none => throw .temporalValueFailure
   | .fixed value => pure (.value value true)
   | .baseYearBound profile year bound =>
       match profile.resolveCompletedDateParts? (baseYearRangeParts year bound) with
@@ -811,7 +811,7 @@ def evalAt (comparison : CheckedScalarTemporalComparison model) (phase : Phase)
     (filtered : FilteredShiftAmountReader model := .unavailable) : Verdict :=
   match comparison.evalResult phase context addressed row (filtered := filtered) with
   | .ok verdict => verdict
-  | .error .dateTimeLabelUnresolved | .error .componentNumberInvalid | .error .powerScaleRange => .fired .value
+  | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange => .fired .value
   | .error .calendarUnavailable | .error .indexedOperandNotSupported | .error (.addressing _) => .unknown
 
 def eval (comparison : CheckedScalarTemporalComparison model) (context : FlatContext) (addressed : Option ComputationFillContext := none) (row : Env := []) : Verdict :=

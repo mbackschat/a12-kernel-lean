@@ -441,7 +441,7 @@ example :
 The faulting table is second in supplied order, so its retained label separates
 the failing table's own target from the run's first target; reversing the order
 keeps that same label, which separates table identity from position in the other
-direction. The fault is a `Today` whose clock decodes to no calendar date; the
+direction. The fault is a `Today` whose clock lies outside the runtime `Date` and decodes to no calendar date; the
 decodable clock of 2020-01-31 is the positive control: the identical plan runs to completion, so
 neither fault row is a fixture that merely fails to compute. -/
 example :

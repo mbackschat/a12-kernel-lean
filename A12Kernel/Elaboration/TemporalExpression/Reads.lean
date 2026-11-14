@@ -57,7 +57,7 @@ def scalarAmountReadContext (context : ScalarComputationContext)
   bindingError := fun error => some (.addressing (.environment error))
   stringExpressionUnavailable := some (.addressing (.addressing .stringExpressionUnavailable))
   unsupportedDateCalendar := some .calendarUnavailable
-  temporalValueFailure := some .dateTimeLabelUnresolved
+  temporalValueFailure := some .temporalValueFailure
   worldUnavailable := some (.addressing .worldUnavailable)
   typeValidityValueFailure := some (.addressing .typeValidityValueFailure)
   groupUnavailable := fun path => some (.addressing (.checkedDocumentRequired path))

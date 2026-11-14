@@ -37,6 +37,30 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-11"></a>
+### SPEC-2026-11-14-11 — A filtered overlap scan keeps its one-row lookahead in validation
+
+- `status`: pending
+- `canonical`: [spec/05 §8.6](../spec/05-dates-and-time.md#86-overlap-evaluation)'s lookahead paragraph.
+- `delta`: The paragraph named the computation iterator only; it now states that validation's scan prefetches the same kept successor and decides there, so a filter failure two rows past the deciding overlap stays unread and fails no rule, with the four-row witness for each operator.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [year-shift range checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-year-shift-range), re-running a12-dmkits' own FC2 boundary probes.
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's twelve `overlap-…` rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
+<a id="spec-2026-11-14-10"></a>
+### SPEC-2026-11-14-10 — The runtime calendar runs through year 0 and below to the millisecond range, reading the year of era
+
+- `status`: pending
+- `canonical`: [spec/05 §2.7](../spec/05-dates-and-time.md#27-calendar-basis)'s year-0 paragraph, and the runtime-failure list of [spec/12 §3.1](../spec/10-validation-and-polarity.md#31-truth-testing-and-message-classification).
+- `delta`: Adds that shift landings at year 0 and below are ordinary proleptic dates for leap years, differences and comparisons; that `YearFromDate` reads the year of era; that a Date target renders and judges the year of era, storing year −2000 as `2001`; and that a landing outside the signed 64-bit epoch-millisecond range is a runtime failure, a VALUE rule failure in validation and a `berechnungsWertFehler` clear in computation.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [year-shift range checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-year-shift-range).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's six `shift…` rows and its `Era…` rows, computed outcomes, formal-error channel and validation codes, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-09"></a>
 ### SPEC-2026-11-14-09 — The four `…Value` field forms read an empty field as 0
 

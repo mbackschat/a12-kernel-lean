@@ -214,7 +214,7 @@ private def correlationError : CorrelationRuntimeFault → ComputationPredicateE
   | .groupUnavailable path => .addressing (.unsupportedGroupOperand path)
 
 private def temporalError : ScalarTemporalEvaluationFault → ComputationPredicateError
-  | .dateTimeLabelUnresolved | .componentNumberInvalid | .powerScaleRange => .valueFailure
+  | .temporalValueFailure | .componentNumberInvalid | .powerScaleRange => .valueFailure
   | .addressing .worldUnavailable => .contextRequired
   | .addressing (.addressing (.storedTextUnavailable field)) => .addressing (.storedTextUnavailable field)
   | .addressing error => if error.isFilterValueFailure then .valueFailure else .temporalUnavailable
@@ -601,7 +601,7 @@ def evalChecked (predicate : CheckedComputationPredicate model)
               |>.mapError (fun | .stringNotConvertible _ _ => .valueFailure | _ => .temporalUnavailable)
         | none => (source.evaluateScalarValidity .computation context
             (filtered := context.filteredAmountReader model)).mapError (fun
-            | .componentNumberInvalid | .dateTimeLabelUnresolved => .valueFailure
+            | .componentNumberInvalid | .temporalValueFailure => .valueFailure
             | .addressing (.addressing (.storedTextUnavailable field)) => .addressing (.storedTextUnavailable field)
             | _ => .temporalUnavailable)
       pure (match observation.validityVerdict operation with

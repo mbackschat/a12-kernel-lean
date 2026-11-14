@@ -84,6 +84,11 @@ end LocalDateTime
 
 namespace Instant
 
+/-- Whether an instant is a runtime value at all: the Kernel carries every temporal value as a
+`java.util.Date`, a signed 64-bit count of epoch milliseconds (spec/05 §2.7). -/
+def fitsRuntimeDate (instant : Instant) : Bool :=
+  decide (-9223372036854775808 ≤ instant.epochMillis ∧ instant.epochMillis ≤ 9223372036854775807)
+
 /-- Shift an instant by an already-truncated whole sub-day amount. This is the total runtime core after numeric conversion, not the complete authored operator. -/
 def shift (instant : Instant) (unit : DateTimeSubdayUnit)
     (amount : Int) : Instant :=

@@ -7,8 +7,12 @@ These laws characterize the resolved calendar labels used by direct date extract
 
 namespace A12Kernel
 
-/-- The direct Base-Year date source exposes January 1 and the expected four numeric components. -/
-theorem baseYearDateSource_components (year : Int) :
+/-- The direct Base-Year date source exposes January 1 and the expected four numeric components.
+
+    A Base Year below 1 is excluded: the extractor reads a year of era, and on the Kernel each read
+    completing such a year faults instead
+    ([Base Year bounds](../../docs/sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds)). -/
+theorem baseYearDateSource_components (year : Int) (positive : 0 < year) :
     baseYearDateParts year = { year, month := 1, day := 1 } ∧
       baseYearNumericPart year .day = 1 ∧
       baseYearNumericPart year .month = 1 ∧
@@ -16,7 +20,7 @@ theorem baseYearDateSource_components (year : Int) :
       baseYearNumericPart year .year = year := by
   simp [baseYearDateParts, baseYearNumericPart,
     BaseYearDateSource.parts, baseYearDateSourceNumericPart,
-    DateNumericPart.extract]
+    DateNumericPart.extract, DateParts.yearOfEra, positive]
 
 /-- Range extraction exposes the exact first and final calendar labels of the configured year. -/
 theorem baseYearRangeParts_endpoints (year : Int) :
@@ -36,13 +40,14 @@ theorem baseYearRangeNumericPart_start_eq_direct
       baseYearNumericPart year part := by
   rfl
 
-/-- The selected finish label exposes the final day, month, quarter, and configured year. -/
-theorem baseYearRangeFinish_numericParts (year : Int) :
+/-- The selected finish label exposes the final day, month, quarter, and configured year, for a Base
+    Year from 1 as above. -/
+theorem baseYearRangeFinish_numericParts (year : Int) (positive : 0 < year) :
     baseYearRangeNumericPart year .finish .day = 31 ∧
       baseYearRangeNumericPart year .finish .month = 12 ∧
       baseYearRangeNumericPart year .finish .quarter = 4 ∧
       baseYearRangeNumericPart year .finish .year = year := by
   simp [baseYearRangeNumericPart, baseYearDateSourceNumericPart,
-    BaseYearDateSource.parts, DateNumericPart.extract]
+    BaseYearDateSource.parts, DateNumericPart.extract, DateParts.yearOfEra, positive]
 
 end A12Kernel
