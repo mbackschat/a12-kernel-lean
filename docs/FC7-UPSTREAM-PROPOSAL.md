@@ -24,7 +24,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short:
 - `NoGroupFilled` and `AtLeastOneGroupFilled` whose list holds a starred field, filtered or not, are `NoFieldFilled` and `AtLeastOneFieldFilled` over that list, so a row the filter rejects or reads as unknown counts as unfilled. Every starred form of the other group predicates, and a filter on a starred group anywhere, is refused by the model check.
-- A filtered `SumOfTerms` adds its term over the instantiated rows the filter keeps, never over unoccupied declared slots, an empty read counting 0. `SumOfProducts` adds the instantiated rows' products, an absent factor reading 0.
+- A filtered `SumOfTerms` adds its term over the instantiated rows the filter keeps, never over unoccupied declared slots, below and above a reopened product of 100, an empty read counting 0. `SumOfProducts` adds the rows' products, an absent factor reading 0, so an unoccupied slot adds nothing whichever range it walks.
 - The starred category read under the value-list quantifiers and `FirstFilledValue` reads each row's category, an empty row unfilled.
 - The field forms round or take the absolute value of the field's value, an empty field reading 0. `FieldValueAsNumber` reads an Enumeration's stored or category token as a Number, an empty field reading 0.
 - An empty `DateRange` endpoint or `ValueAsDate` source leaves a comparison unevaluated. `ValueAsDate` resolves an omitted day to the month's first or last day.
@@ -40,8 +40,8 @@ The pointers decide where this summary is shorter.
   - A `FieldValueAsNumber` over a String source needs the pattern `[0-9]+`, so such a model stays refused under `patterns` (FC8).
   - `nestedPowerBase` keeps its refusal, place and bytes.
   - `interpreterSupport`: a construct the interpreter does not evaluate is refused under `interpreterSupport` with a detail naming it, and the handback lists every such construct.
-- **Carriers.** The shapes are admitted in authored rules and in the validation the generator generates from a computation, as `test-data-v2` admits every other admitted construct there. Q3's `model analyze-computations` keeps refusing them with the tokens `test-data-v6` gives them (FC7d).
-- **Reach.** The captures measure one root, capacities two and three, Number fields of at most two fraction digits, one categorized Enumeration, `yyyy-MM-dd` Dates and ranges and the zone `Europe/Berlin`. Other compositions the admission reaches rest on the pointers' general clauses.
+- **Carriers.** The shapes are admitted in authored rules and in the validation the generator generates from a computation, as `test-data-v2` admits every other admitted construct there. A computed `ValueAsDate` or `DateRange` target that FC2's sample-safety check does not cover may answer `unknown`, as FC2's sample-safety answer permits; the handback lists each such carrier. Q3's `model analyze-computations` keeps refusing them with the tokens `test-data-v6` gives them (FC7d).
+- **Reach.** The captures measure one root, capacities two, three and 150, Number fields of at most two fraction digits, one categorized Enumeration, `yyyy-MM-dd` Dates and ranges and the zone `Europe/Berlin`. Other compositions the admission reaches rest on the pointers' general clauses.
 - **Profile and bytes.** `test-data-v7` replaces `test-data-v6`, which retires.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v7`;
@@ -51,11 +51,11 @@ The pointers decide where this summary is shorter.
     - the token table of a12-dmkits' model-analysis specification, which loses the eleven tokens for the generator.
 
     Q2-P10's and Q2-P11's own contract-revision fields keep their pins, as does Q3's `computationContractRevision`. CLI help, the option list and schema descriptions follow.
-  - `unchanged`: for every input `test-data-v6` answers or refuses other than under the eleven tokens, every byte stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version). So the earlier gates and their contract checkers pass after those updates. A model `test-data-v6` refused under one of the eleven tokens is answered, or refused under the first token it still draws in v6's order.
-  - `spec-delta`: [SPEC-2026-11-14-14](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-14), [SPEC-2026-11-14-15](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-15) and [SPEC-2026-11-14-16](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-16) are this request's semantic basis. Gate 3 requires the interpreter's agreement on their rows, and the handback states per entry whether the interpreter agreed or was corrected.
-  - `fail-closed fixture`: Q2's fail-closed gate-4 fixtures for the eleven tokens in `ProfileGateOperatorFixtures.kt` and the temporal fixtures are removed with their tokens.
-    - A fixture the 31.3.1 model check admits joins gate 2 as a further control: the `…Value` form, `FieldValueAsNumber`, `SumOfProducts` and filtered `SumOfTerms` ones, which a12-dmkits' [KF692](../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf692) records as admitted, and either temporal one the check admits. It is answered under both relations, and a `verifiedSat` witness replays.
-    - A fixture the model check refuses keeps its `modelCheck` refusal as an ordinary kernel-admission row: the starred group presence, filtered group and starred-read ones, which KF692 records as refused.
+  - `unchanged`: for every input `test-data-v6` answers or refuses other than under the eleven tokens, every byte stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version) and apart from an input whose answer changes because an interpreter correction this request requires reaches it, such as the unfiltered pair over a starred field beside another operand, which `test-data-v6` already admits; the handback lists each such input with its correction. So the earlier gates and their contract checkers pass after those updates. A model `test-data-v6` refused under one of the eleven tokens is answered, or refused under the first token it still draws in v6's order.
+  - `spec-delta`: [SPEC-2026-11-14-14](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-14), [SPEC-2026-11-14-15](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-15) and [SPEC-2026-11-14-16](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-16) are this request's semantic basis. Gate 3 requires the interpreter's agreement on the rows of SPEC-2026-11-14-15 and SPEC-2026-11-14-16; SPEC-2026-11-14-14 has no rows here and is checked as a statement of a12-dmkits' specification. The handback states per entry whether the interpreter agreed or was corrected.
+  - `fail-closed fixture`: Q2's fail-closed gate-4 fixtures for the eleven tokens in `ProfileGateOperatorFixtures.kt` and `TemporalRefusalFixtures.kt` are removed with their tokens, `TemporalAdmissionTest`'s refusal assertion and the gate-4 name mapping of the model-analysis specification with them.
+    - A fixture the 31.3.1 model check admits joins gate 2 as a further control: the `…Value` form, `FieldValueAsNumber`, `SumOfProducts` and filtered `SumOfTerms` ones, which a12-dmkits' [KF692](../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf692) records as admitted, and the two temporal ones, which `TemporalAdmissionTest` records as admitted. It is answered under both relations, and a `verifiedSat` witness replays.
+    - A fixture the model check refuses, the starred group presence, filtered group and starred-read ones, which KF692 records as refused, leaves the gate: its model keeps the `modelCheck` refusal it already draws, and KF692 keeps the record.
     - The other rows stay.
 - **This repository** owns the semantics in `spec/` and the contract in FC7, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
@@ -75,7 +75,7 @@ The pointers decide where this summary is shorter.
    Each captured single-removal model answers `verifiedSat` under `model generate-test-data` under both relations, except `GqNo-noReqK` and `CatU-noReqK`. Those two stay `solverReportedUnsatWithinBounds`, since `ReqK` is no member of their explanations. Each explanation's irreducibility is verified on the generator's own reduced models.
 
 2. **Witness agreement.** Every witness gate 1 returns is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route, under kernel 31.3.1 at the same clock, both strategies agreeing. This includes the single-removal models' witnesses and those of the admitted fail-closed fixtures.
-3. **Evaluation.** Read the captures from this repository at the pinned revision. On every row of the [operator-shape capture](../evidence/kernel-31.3.1/captures/fc7-operator-shapes-2026-11-14/) (47) and the operator-control capture (374), the interpreter's message codes and multiplicity equal the Kernel's. On the control capture's eight `C_` models, its computed outcomes equal the Kernel's too.
+3. **Evaluation.** Read the captures from this repository at the pinned revision. On every row of the [operator-shape capture](../evidence/kernel-31.3.1/captures/fc7-operator-shapes-2026-11-14/) (47) and the operator-control capture (381), the interpreter's message codes and multiplicity equal the Kernel's. On the control capture's eight `C_` models, its computed outcomes equal the Kernel's too.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's encoding, is killed by a control answer. A kill is any answer other than the expected one, a changed witness value and `replayRejected` included.
    - The pair's filter on a starred field ignored: killed by `GqNo`.
    - A row whose filter verdict is unknown counted as kept: killed by `GqAlo`.
@@ -97,6 +97,7 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - per control, each answer and its witness or explanation;
 - the mutation kill table;
 - the list of constructs refused under `interpreterSupport`;
+- the inputs an interpreter correction changed from their `test-data-v6` answer, and the computed temporal carriers answering `unknown`;
 - per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
 - a public API change, as an observation;
 - any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
