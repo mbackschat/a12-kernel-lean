@@ -1,0 +1,48 @@
+{
+ "model": "BY_top.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "seeded",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Window": "06/09",
+     "Y1": "42",
+     "Y2": "42",
+     "Y3": "42"
+    }
+   }
+  },
+  {
+   "name": "unseeded",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Window": "06/09"
+    }
+   }
+  },
+  {
+   "name": "dayMonth",
+   "documentInline": {
+    "P": {
+     "DM": "06-15"
+    }
+   }
+  },
+  {
+   "name": "monthOnly",
+   "documentInline": {
+    "P": {
+     "Month": "06"
+    }
+   }
+  }
+ ]
+}

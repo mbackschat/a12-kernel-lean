@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-06"></a>
+### SPEC-2026-11-14-06 — A declared Base Year completes a year only from 1 to 9999
+
+- `status`: pending
+- `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year bounds paragraph.
+- `delta`: Adds that below Base Year 1 a stored `MM` Date and a month-only DateRange stay admitted while every read completing their year faults, a computation storing nothing with `berechnungsWertFehler` at its target and a rule firing a `VALUE_ERROR` without references, and a stored `MM-dd` draws `datumFormatFalsch`; and that under 10000 a stored `MM-dd` draws `datumFormatFalsch`, its computation storing 0, while month-only reads complete to 10000.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Base Year bounds checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), after a12-dmkits' observation `a12-dmkits-agent-20261114T064335Z-fc2-baseyear-observation`.
+- `acceptance`: a12-dmkits' interpreter agrees with the Base Year bounds capture's 24 rows, validation codes and computation outcomes, or records per row why its account differs; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-05"></a>
 ### SPEC-2026-11-14-05 — A temporal key matches only its own stored spelling, and a non-repeatable nomination's content is group presence's
 

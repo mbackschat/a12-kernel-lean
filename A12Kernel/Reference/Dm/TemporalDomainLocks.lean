@@ -1,5 +1,6 @@
 import Lean.Data.Json
 import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+import A12Kernel.Reference.Dm.ComputeCapture
 
 /-! # The stored-text domain of every temporal declaration, and the fixed world (FC2)
 
@@ -307,6 +308,66 @@ example : [pickFixed 0 ["D#1", "D#2", "DT#5"], pickFixed 2 ["D#1", "D#2", "DT#6"
       some [("2026-11-14T10:00:00", ["NwLt"]), ("2026-11-14T10:00:01", ["NwGe"]),
         ("2019-12-31", ["NwDate", "TdLt"]), ("2020-01-01", ["ByDate", "NwDate", "TdLt"]),
         ("2020", ["ByNum"]), ("2019", [])]] := by
+  native_decide
+
+/-! ## Base Year bounds
+
+The [Base Year bounds capture](../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/MANIFEST.sha256)
+declares under UTC a month-only Date `Month`, a month-only DateRange `Window`, a `MM-dd` Date `DM`, Number
+targets computed as the year of `Month`, of each `Window` endpoint and of `DM`, and the rule
+`YearFromDate(Month) > 5`, at the Base Years -1, 0, 1, 1500, 9999 and 10000. -/
+
+private def baseYears : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/BY_m1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/request-BY_m1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/artifact-BY_m1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/BY_z.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/request-BY_z.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/artifact-BY_z.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/BY_one.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/request-BY_one.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/artifact-BY_one.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/BY_y1500.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/request-BY_y1500.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/artifact-BY_y1500.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/BY_top.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/request-BY_top.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/artifact-BY_top.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/BY_big.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/request-BY_big.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/artifact-BY_big.json" }]
+
+/-- Per row: its name, whether the validation codes agree and whether the computed outcomes and the
+computation's formal-error channel agree; `none` where Lean does not represent the document. -/
+private def baseYearRows (c : Capture) : Option (List (String × Option Bool × Bool)) := do
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let request ← (Json.parse c.request).toOption
+  let artifact ← (Json.parse c.artifact).toOption
+  let world := SampleAcceptanceCapture.requestWorld request
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    let kernel ← kernelCodes kernelRow
+    pure (name, (leanCodes world dm doc).map (sort · == sort kernel),
+      ComputeCapture.leanOutcomes dm doc == ComputeCapture.kernelOutcomes kernelRow)
+
+/-- From Base Year 1 to 9999 every row agrees, codes and computations, and a stored `MM-dd` draws the
+format error under 10000 as under -1 and 0. Under a Base Year below 1 Lean does not represent a document
+filling `Month` or `Window`, which the Kernel admits while each read completing its year faults; and
+under 10000 a computation reading the formally invalid `DM` stores 0 on the Kernel and nothing in Lean.
+Both residuals are FC2b's. -/
+example : baseYears.mapM baseYearRows =
+    some [
+      [("seeded", none, false), ("unseeded", none, false), ("dayMonth", some true, true), ("monthOnly", none, false)],
+      [("seeded", none, false), ("unseeded", none, false), ("dayMonth", some true, true), ("monthOnly", none, false)],
+      [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)],
+      [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)],
+      [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)],
+      [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, false), ("monthOnly", some true, true)]] := by
   native_decide
 
 end A12Kernel.Dm.TemporalDomainLocks

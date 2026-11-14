@@ -105,6 +105,8 @@ Sources: [inbound 2026-10-21](../docs/sources/inbound-handbacks.md#src-inbound-2
 | DateRange month-only formal position checks | neither the completed year nor the Base Year | [§8.2](#82-the-two-stage-runtime-reading) |
 | partially known Date, earliest completion | its own known year; an unknown year is non-relevant | [§6.2](#62-partially-known-dates) |
 
+**A declared Base Year completes a year only from 1 to 9999.** Below 1 a stored `MM` Date and a month-only DateRange stay admitted, since neither formal check reads the Base Year, but every read completing their year with it fails at runtime: a computation reading one stores nothing, reports `berechnungsWertFehler` at its target and clears a seeded one, and a rule reading one fires a `VALUE_ERROR` with no references; a stored `MM-dd` draws `datumFormatFalsch` there. Under 10000 a stored `MM-dd` draws `datumFormatFalsch` too, and a computation reading it stores 0, while a stored `MM` and a month-only range complete to 10000. Measured under UTC at the Base Years -1, 0, 1, 1500, 9999 and 10000 on these carriers ([Base Year bounds checkpoint](../docs/sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds)); other carriers, zones and years are unmeasured.
+
 ---
 
 ## 1. Constant format and the string/date literal ambiguity ⚠

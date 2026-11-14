@@ -214,6 +214,10 @@ def OmittingDateFormat.classifyStored (format : OmittingDateFormat) (profile : M
     else do
       let value ← (format.parseYearlessComponents? text).getDM (throw formatError)
       let year := if format == .month then 1970 else baseYear.getD 2000
+      -- The completed check reads a year of at most four digits: under UTC a stored `06-15` is admitted
+      -- under Base Year 9999 and draws the format error under 10000, where a stored `MM` still completes
+      -- to 10000 at runtime (Base Year bounds capture); years above 10000 are unmeasured.
+      if year > 9999 then throw formatError
       pure (({ year, month := value.month, day := value.day } : DateParts), some value)
   if !profile.storedLabelReal parts then throw formatError
   if parts.Before CivilDate.gregorianFloor.parts then throw .beforeGregorianFloor
