@@ -124,19 +124,19 @@ Sources: [inbound 2026-09-25f field-value read](../docs/sources/inbound-handback
 
 **A field an operator names as a parameter asks the reader's classes and the group gate, but not the read's value gates; past them each operator asks its own gates.** So a raw String or a partially known Date meets the operator's own kind gate, not `MVK_INVALID_RAW_TYPE` or `MVK_INVALID_DATE_TYPE` by default. The measured outcomes:
 
-| Parameter | Fixed group | Unstarred repeatable group | Raw String | Partially known Date |
-|---|---|---|---|---|
-| `Length` | `MVK_NO_GROUPS_ALLOWED` | `MVK_NO_WILDCARD` | `MVK_INVALID_LENGTH_OF_RAW_TYPE` | `MVK_NO_STRING`, as a full Date and a Number draw |
-| `RangeAsNumber` | `MVK_NO_GROUPS_ALLOWED` | not stated | `MVK_INVALID_RAW_TYPE` | `MVK_INVALID_TYPE` |
-| `FieldValueAsNumber` | `MVK_NO_GROUPS_ALLOWED` | `MVK_NO_WILDCARD` | `MVK_NO_CONVERT_IN_NUMBER` | `MVK_NO_CONVERT_IN_NUMBER` |
-| `FieldValueAsString` | `MVK_NO_GROUPS_ALLOWED`, measured into a computation target only | `MVK_NO_WILDCARD` | `MVK_NO_NUMBER` | not stated |
-| a DateRange endpoint's date component | `MVK_NO_GROUPS_ALLOWED` | not stated | not stated | not stated |
+| Parameter | Fixed group | Unstarred repeatable group | Starred field | Raw String | Partially known Date |
+|---|---|---|---|---|---|
+| `Length` | `MVK_NO_GROUPS_ALLOWED` | `MVK_NO_WILDCARD` | `MVK_NO_WILDCARDS_ALLOWED` | `MVK_INVALID_LENGTH_OF_RAW_TYPE` | `MVK_NO_STRING`, as a full Date and a Number draw |
+| `RangeAsNumber` | `MVK_NO_GROUPS_ALLOWED` | not stated | refused ([§5 §4.5](04-numbers-and-decimals.md#45-number-valued-sources)), class not stated | `MVK_INVALID_RAW_TYPE` | `MVK_INVALID_TYPE` |
+| `FieldValueAsNumber` | `MVK_NO_GROUPS_ALLOWED` | `MVK_NO_WILDCARD` | not stated | `MVK_NO_CONVERT_IN_NUMBER` | `MVK_NO_CONVERT_IN_NUMBER` |
+| `FieldValueAsString` | `MVK_NO_GROUPS_ALLOWED`, measured into a computation target only | `MVK_NO_WILDCARD` | `MVK_NO_WILDCARDS_ALLOWED` | `MVK_NO_NUMBER` | not stated |
+| a DateRange endpoint's date component | `MVK_NO_GROUPS_ALLOWED` | not stated | not stated | not stated | not stated |
 
 An unstarred repeatable group also draws `MVK_NO_WILDCARD` ahead of the substring operators' own gates. A name resolving to nothing draws `MVK_INVALID_ENTITY`, as `Length(NoSuch)` does. Column W of [the operator reference](14-operator-reference.md#raw-string-operand) carries each operator's raw-String class.
 
-Measured scope: the group class on the rule side and into a nonrepeatable and a repeatable computation target, `FieldValueAsString` on the two targets alone; no row reads an unstarred repeatable group inside `RangeAsNumber` or a DateRange endpoint.
+Measured scope: the group class on the rule side and into a nonrepeatable and a repeatable computation target, `FieldValueAsString` on the two targets alone; the starred class for `Length` and `FieldValueAsString` on the rule side over a field of a repeatable group, on kernel 31.3.1; no row reads an unstarred repeatable group inside `RangeAsNumber` or a DateRange endpoint.
 
-Sources: [field-value read predictions](../docs/sources/field-value-read-probes.md#src-field-value-read-predictions) (with the peer's KF395 and KF405 chains).
+Sources: [field-value read predictions](../docs/sources/field-value-read-probes.md#src-field-value-read-predictions) (with the peer's KF395 and KF405 chains), [static-class batch](../docs/sources/group-count-topology.md#src-k22-static-classes) as [re-run on 31.3.1](../docs/sources/kernel-31-calibration-probes.md#src-kernel-313-recapture).
 
 ### 3.4 Category reads and category operands
 

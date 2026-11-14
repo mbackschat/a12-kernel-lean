@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-14"></a>
+### SPEC-2026-11-14-14 — `Length`, `FieldValueAsString` and the category read refuse a starred field
+
+- `status`: pending
+- `canonical`: [spec/08 §3.3](../spec/08-paths-and-references.md#33-a-field-named-as-an-operators-parameter)'s parameter table, the `n/a` basis of [spec/14's filter-effect column](../spec/14-operator-reference.md#having-filter-effect), and the possibly-causing groups' "Given" bullet of [spec/01](../spec/01-data-model.md#the-possibly-causing-groups).
+- `delta`: The parameter table gains a starred-field column: `Length` and `FieldValueAsString` draw `MVK_NO_WILDCARDS_ALLOWED`, as the bracketed category read `[F -> Category]` does under §3.2's star gate, so the three operators' F, X and T cells move from `not stated` to `n/a`. The "Given" bullet loses a contrast with a rule-level `NotAllGroupsFilled(G*)`, which the model check refuses.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, rows `s3-len-star`, `s3-fvs-rowsstar` and `s3-cat-rowstar` of the [static-class batch](sources/group-count-topology.md#src-k22-static-classes) as [re-run on 31.3.1](sources/kernel-31-calibration-probes.md#src-kernel-313-recapture).
+- `acceptance`: a12-dmkits' specification states the three refusals, or records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-13"></a>
 ### SPEC-2026-11-14-13 — A constructed Date whose midnight leaves the millisecond range fails at runtime
 
