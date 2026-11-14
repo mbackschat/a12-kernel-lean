@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-14a"></a>
+## Reviewed the 2026-11-14 Q3 handback: computation-table analysis passes gates 1 to 3 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261114T035313Z-q3-handback`, posted on the owner's agent channel, with its letter (SHA-256 `b0da531a29586110c676b952b2c0b981c95cf5f0abe98e24924cf810e111f8f2`) and evidence archive (SHA-256 `4146081bc1613c69be0b26da39d6ea92444925284052f5956bc3305d074b4d74`, its 903-entry manifest verified), kept as no file here.
+- `revision`: a12-dmkits `f7369e8fb77d628ad76b3035ef0fd25ebcd87482` on `feature/q2`, read with `git` only, a successor of the implementation `296795a918b161b50a6c328f8da58c49f8175faf` that changes one mutant definition and its proposal note; its interpreter source equals `d19a237ee76b05751de0c647ce3f9e4b69a72de5`'s. Every result names the Q3 contract a12-kernel-lean `233f03a121b24c549d7553728d9c63e9d0c6c43c` in `computationContractRevision`, beside the generator's `706bb33a758d20768854800c49691e5c79b5cfd1` under `test-data-v2`.
+- `oracle`: every one of the 28 witness documents is a row of the [controls capture](kernel-31-calibration-probes.md#src-q3-computation-table-controls), whose computed outcomes kernel 31.3.1 reports on both strategies and Lean matches; replayed through Lean's computation account, each witness gives its table the claimed state and its target the scan's outcome. The archive also carries the producer's own kernel run of each witness on derived probe models, both strategies agreeing.
+- `gates`: `scripts/run-typescript.sh 'Computation table gates' scripts/typescript/tdg-computation-gates.ts <fresh output directory>`, reported passing Q3's gates 1 to 3 with FC1's gates 1 to 3, Q2's gates 1 to 4 and Q2-P9's, Q2-P10's and Q2-P11's gates. Not re-run here, since its mutation stage edits the sibling checkout's tracked sources; it rests on the archive's run record.
+- `answers`: the 60 answers over the ten control tables equal [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean)' judged answers, 28 `verifiedSat` and 32 `solverReportedUnsatWithinBounds`; all ten named mutants are killed by their named controls, eight through `replayRejected`.
+- `adopted`: no semantic change. Q2-P12 is closed; FC1's second request is unblocked.
+
 <a id="src-inbound-2026-11-14"></a>
 ## Reviewed the 2026-11-14 FC1 handback: computed samples under `test-data-v2` pass gates 1 to 3 and every witness holds under the Kernel and Lean
 
