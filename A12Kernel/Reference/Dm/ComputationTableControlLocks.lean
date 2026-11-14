@@ -135,7 +135,8 @@ alone; every document is computed once. -/
 def judged (modelText requestText : String) (tables : List String) : Option (List (Answers × Bool)) := do
   let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
   let documents ← requestDocuments requestText
-  let outcomes ← documents.mapM fun doc => (·.1) <$> leanOutcomes dm doc
+  let lowered ← lowered? dm
+  let outcomes ← documents.mapM fun doc => (·.1) <$> leanOutcomesLowered dm lowered doc
   tables.mapM fun table => do pure (← answersOver outcomes table, ← followsScanOver outcomes table)
 
 private def capturedModel : String :=

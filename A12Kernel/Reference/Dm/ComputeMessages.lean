@@ -109,15 +109,23 @@ def computationMessages (model : FlatModel) (patterns : PreparedFlatStringPatter
     structural ++ valueless
   pure ((messages.filter (!instances.contains ·.pointer)).mergeSort (compare · · != .gt))
 
-/-- Run the complete model and return its outcomes beside its formal-error channel. -/
-def runModelComputationsWithMessages (model : DmModel) (language : Language) (world : World)
+/-- Run already lowered computations over one document and return their outcomes beside the
+formal-error channel. Lowering depends on the model alone, so a caller running many documents lowers
+once: it dominates a run's cost (a 90-computation capture model, 2026-11-14: 550 of about 700 ms). -/
+def runLoweredComputationsWithMessages (model : DmModel) (world : World)
     (prepared : PreparedFlatStringContext model.flat compilePattern)
-    (checked : CheckedDocument model.flat) : Lowering (List ComputedOutcome × List ComputedMessage) := do
-  let lowered ← lowerModelComputations model language
+    (checked : CheckedDocument model.flat) (lowered : List (LoweredComputation model.flat)) :
+    Lowering (List ComputedOutcome × List ComputedMessage) := do
   if lowered.isEmpty then return ([], [])
   let (plan, result) ← runCheckedComputations world prepared checked lowered
   let some messages := computationMessages model.flat prepared.patterns checked plan result
     | throw { construct := "ComputationRun", detail := "the plan's formal-input selection does not bind" }
   pure (projectOutcomes checked result, messages)
+
+/-- Run the complete model and return its outcomes beside its formal-error channel. -/
+def runModelComputationsWithMessages (model : DmModel) (language : Language) (world : World)
+    (prepared : PreparedFlatStringContext model.flat compilePattern)
+    (checked : CheckedDocument model.flat) : Lowering (List ComputedOutcome × List ComputedMessage) := do
+  runLoweredComputationsWithMessages model world prepared checked (← lowerModelComputations model language)
 
 end A12Kernel.Dm

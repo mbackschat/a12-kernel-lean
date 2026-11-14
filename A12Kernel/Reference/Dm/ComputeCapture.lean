@@ -18,16 +18,27 @@ private def world : World := { now := { epochMillis := 0 } }
 
 private def sorted [Ord α] (entries : List α) : List α := entries.mergeSort (compare · · != Ordering.gt)
 
-/-- The computed outcomes of `doc` and the call's formal-error channel, each sorted; `none` when the model
-or document is not represented. -/
-def leanOutcomes (dm : DmModel) (doc : Json) : Option (List ComputedOutcome × List ComputedMessage) := do
+/-- The model's computations lowered once, for running many documents; `none` when the model is not
+represented. -/
+def lowered? (dm : DmModel) : Option (List (LoweredComputation dm.flat)) := do
   if !dm.refusals.isEmpty then none
+  (lowerModelComputations dm .english).toOption
+
+/-- The computed outcomes of `doc` under already lowered computations and the call's formal-error channel,
+each sorted; `none` when the document is not represented. -/
+def leanOutcomesLowered (dm : DmModel) (lowered : List (LoweredComputation dm.flat)) (doc : Json) :
+    Option (List ComputedOutcome × List ComputedMessage) := do
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let checked ← (checkDocument prepared "en_US" input.data).toOption
-  let (outcomes, messages) ← (runModelComputationsWithMessages dm .english world prepared checked).toOption
+  let (outcomes, messages) ← (runLoweredComputationsWithMessages dm world prepared checked lowered).toOption
   pure (sorted outcomes, sorted messages)
+
+/-- The computed outcomes of `doc` and the call's formal-error channel, each sorted; `none` when the model
+or document is not represented. -/
+def leanOutcomes (dm : DmModel) (doc : Json) : Option (List ComputedOutcome × List ComputedMessage) := do
+  leanOutcomesLowered dm (← lowered? dm) doc
 
 /-- One artifact row's computed outcomes in `ComputedOutcome`'s spelling and its formal-error channel by
 pointer and code, each sorted; `none` when the engines disagree. -/
@@ -59,11 +70,12 @@ def agreedOutcomes (modelText requestText artifactText : String) : Option (List 
   let artifact ← (Json.parse artifactText).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let lowered ← lowered? dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    let lean ← leanOutcomes dm document
+    let lean ← leanOutcomesLowered dm lowered document
     if lean != (← kernelOutcomes kernelRow) then none
     pure lean.1
 
