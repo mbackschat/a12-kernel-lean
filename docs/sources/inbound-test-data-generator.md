@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-14"></a>
+## Reviewed the 2026-11-14 FC1 handback: computed samples under `test-data-v2` pass gates 1 to 3 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261114T010753Z-fc1-handback`, posted on the owner's agent channel, with its evidence archive (SHA-256 `2a52ea243c2e79fa850a2bc8eb5491da7f493fa1b0d237d1be4a84e1d013a3f8`, its 429-entry manifest verified), kept as no file here.
+- `revision`: a12-dmkits `ea4aead297f61b9ed3249c9140b79a001cd1a586` on `feature/q2`, read with `git` only, a descendant of `d19a237ee76b05751de0c647ce3f9e4b69a72de5` that changes no interpreter or core source; its successor `a611ec505ff85517884a691f222aec09ba392314` renames documents only. Every result names the contract a12-kernel-lean `706bb33a758d20768854800c49691e5c79b5cfd1` under profile `test-data-v2`, fillability keeping `8511d71d0` and reachability `cb25400dc`.
+- `oracle`: kernel 31.3.1, both strategies, through `:adapter:kernelProbe` on dmtool 0.16.0 at the clean producer, read from the archive, and re-run here for all 51 witness occurrences over the 20 models they bind on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each holds its relation or fires its rule, both strategies agreeing, and Lean's acceptance and firings agree on all 51. The twelve retained models equal the [controls capture](kernel-31-calibration-probes.md#src-fc1-computed-samples); the explanation's own reduced models keep only its members, as Q2-P9 verifies irreducibility.
+- `gates`: `scripts/run-typescript.sh 'Computed sample gates' scripts/typescript/tdg-computed-gates.ts <fresh output directory>`, reported passing FC1's gates 1 to 3 with Q2's gates 1 to 4 and Q2-P9's, Q2-P10's and Q2-P11's gates. Not re-run here, since its mutation stage edits the sibling checkout's tracked sources; it rests on the archive's run record.
+- `answers`: `CUnsat` and `COverlap` are `solverReportedUnsatWithinBounds` under both relations with the explanations `{TComp, TFilled, ASmall, TLarge}` and `{UComp, UFilled, ALarge}`, each `verifiedContradictionExplanation`; `CBand`, `CFirst`, `CRows`, the gate-4 `Allowance` fixture and the seven removal models are `verifiedSat`; `CRows`' `Y` is fillable; `TFilled`, `ASmall` and `TLarge` are reachable. All four named mutants are killed, two through `replayRejected`.
+- `adopted`: no semantic change; the explanation's computation member kind is `computation`. FC1's first request is closed; its second follows Q3.
+
 <a id="src-inbound-2026-11-13"></a>
 ## Reviewed the 2026-11-13 Q2-P11 handback: rule reachability passes gates 1 to 3 and every witness fires its rule under the Kernel and Lean
 
