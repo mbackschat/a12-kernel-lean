@@ -1,0 +1,423 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FvnCat.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "n1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "n12",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "n30",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqK",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            },
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqK",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            },
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ca",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "cb",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "kOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqNC",
+              "field" : "P/NC",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            },
+            {
+              "code" : "Twenty",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/NC",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/NC"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

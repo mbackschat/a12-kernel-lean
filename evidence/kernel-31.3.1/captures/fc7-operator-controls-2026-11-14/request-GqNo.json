@@ -1,0 +1,74 @@
+{
+ "model": "GqNo.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "xOnly",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": 1
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "xY1",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "xY0",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 0
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "tOnly",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}

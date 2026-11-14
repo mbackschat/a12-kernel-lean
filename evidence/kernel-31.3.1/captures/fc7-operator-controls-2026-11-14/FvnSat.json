@@ -1,0 +1,139 @@
+{
+ "header": {
+  "id": "FvnSat_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FvnSat_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NE",
+        "name": "NE",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "1"
+            },
+            {
+             "value": "12"
+            },
+            {
+             "value": "30"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqK",
+        "name": "ReqK",
+        "Rule": {
+         "errorEntityRelPath": "../K",
+         "errorCode": "ReqK",
+         "errorCondition": "FieldNotFilled(K)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqK"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqNE",
+        "name": "ReqNE",
+        "Rule": {
+         "errorEntityRelPath": "../NE",
+         "errorCode": "ReqNE",
+         "errorCondition": "FieldNotFilled(NE)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqNE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Twelve",
+        "name": "Twelve",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Twelve",
+         "errorCondition": "FieldValueAsNumber(NE) != 12 Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Twelve"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "model": "FvEmpty-noReqK.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "a1_5",
+   "documentInline": {
+    "P": {
+     "Amt": 1.5,
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "a1_99",
+   "documentInline": {
+    "P": {
+     "Amt": 1.99,
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "a1_49",
+   "documentInline": {
+    "P": {
+     "Amt": 1.49,
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "a1",
+   "documentInline": {
+    "P": {
+     "Amt": 1,
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "a2",
+   "documentInline": {
+    "P": {
+     "Amt": 2,
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "aNeg1_5",
+   "documentInline": {
+    "P": {
+     "Amt": -1.5,
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}

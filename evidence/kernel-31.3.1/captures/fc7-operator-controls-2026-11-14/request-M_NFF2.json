@@ -1,0 +1,80 @@
+{
+ "model": "M_NFF2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "xOnly",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xY1",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Lines": [
+      {
+       "Z": "z"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "zXY1",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Lines": [
+      {
+       "Z": "z"
+      },
+      {
+       "Z": "w"
+      }
+     ],
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

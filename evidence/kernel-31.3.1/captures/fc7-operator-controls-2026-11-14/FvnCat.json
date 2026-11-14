@@ -1,0 +1,149 @@
+{
+ "header": {
+  "id": "FvnCat_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FvnCat_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NC",
+        "name": "NC",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "a"
+            },
+            {
+             "value": "b"
+            },
+            {
+             "value": "c"
+            }
+           ],
+           "categories": [
+            {
+             "name": "Num",
+             "values": [
+              "10",
+              "20",
+              "30"
+             ]
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqK",
+        "name": "ReqK",
+        "Rule": {
+         "errorEntityRelPath": "../K",
+         "errorCode": "ReqK",
+         "errorCondition": "FieldNotFilled(K)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqK"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqNC",
+        "name": "ReqNC",
+        "Rule": {
+         "errorEntityRelPath": "../NC",
+         "errorCode": "ReqNC",
+         "errorCondition": "FieldNotFilled(NC)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqNC"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Twenty",
+        "name": "Twenty",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Twenty",
+         "errorCondition": "FieldValueAsNumber(NC -> Num) != 20 Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Twenty"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

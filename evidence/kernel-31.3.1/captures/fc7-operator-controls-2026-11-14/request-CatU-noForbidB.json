@@ -1,0 +1,111 @@
+{
+ "model": "CatU-noForbidB.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Grade": "a"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "b",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Grade": "b"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "c",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Grade": "c"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "cb",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Grade": "c"
+      },
+      {
+       "Grade": "b"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "bc",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Grade": "b"
+      },
+      {
+       "Grade": "c"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "zb",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Z": "z"
+      },
+      {
+       "Grade": "b"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}

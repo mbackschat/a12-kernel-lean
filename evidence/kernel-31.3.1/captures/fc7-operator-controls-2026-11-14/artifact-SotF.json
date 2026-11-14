@@ -1,0 +1,329 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "SotF.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqK",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqK",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "y0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "y0y0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "zOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "yNeg",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NonNeg",
+              "field" : "P/Lines/Y",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Lines/Y"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NonNeg",
+              "field" : "P/Lines/Y",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Lines/Y"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xY0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ForbidX",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ForbidX",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "kOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "SumNe",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/Lines[0]/X",
+                "/P[1]/Lines[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

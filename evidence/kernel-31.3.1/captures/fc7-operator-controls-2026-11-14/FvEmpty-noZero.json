@@ -1,0 +1,112 @@
+{
+ "header": {
+  "id": "FvEmpty-noZero_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FvEmpty-noZero_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Amt",
+        "name": "Amt",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 2
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqK",
+        "name": "ReqK",
+        "Rule": {
+         "errorEntityRelPath": "../K",
+         "errorCode": "ReqK",
+         "errorCondition": "FieldNotFilled(K)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqK"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ForbidAmt",
+        "name": "ForbidAmt",
+        "Rule": {
+         "errorEntityRelPath": "../Amt",
+         "errorCode": "ForbidAmt",
+         "errorCondition": "FieldFilled(Amt)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ForbidAmt"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

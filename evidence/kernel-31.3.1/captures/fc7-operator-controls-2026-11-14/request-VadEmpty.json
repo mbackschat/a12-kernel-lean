@@ -1,0 +1,63 @@
+{
+ "model": "VadEmpty.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "partialFirst",
+   "documentInline": {
+    "P": {
+     "PD": "2024-06-00",
+     "Ref": "2024-06-01",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "partialLast",
+   "documentInline": {
+    "P": {
+     "PD": "2024-06-00",
+     "Ref": "2024-06-30",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "full",
+   "documentInline": {
+    "P": {
+     "PD": "2024-06-01",
+     "Ref": "2024-06-01",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "pdEmpty",
+   "documentInline": {
+    "P": {
+     "Ref": "2024-06-01",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}

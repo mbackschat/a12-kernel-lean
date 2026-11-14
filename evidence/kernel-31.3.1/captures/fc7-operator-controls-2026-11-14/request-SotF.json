@@ -1,0 +1,93 @@
+{
+ "model": "SotF.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "y0",
+   "documentInline": {
+    "P": {
+     "Lines": [
+      {
+       "Y": 0
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "y0y0",
+   "documentInline": {
+    "P": {
+     "Lines": [
+      {
+       "Y": 0
+      },
+      {
+       "Y": 0
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Lines": [
+      {
+       "Z": "z"
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "yNeg",
+   "documentInline": {
+    "P": {
+     "Lines": [
+      {
+       "Y": -1
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "xY0",
+   "documentInline": {
+    "P": {
+     "Lines": [
+      {
+       "X": 1,
+       "Y": 0
+      }
+     ],
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}

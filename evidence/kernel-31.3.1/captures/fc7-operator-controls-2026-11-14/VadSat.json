@@ -1,0 +1,177 @@
+{
+ "header": {
+  "id": "VadSat_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "VadSat_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/PD",
+        "name": "PD",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Ref",
+        "name": "Ref",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqK",
+        "name": "ReqK",
+        "Rule": {
+         "errorEntityRelPath": "../K",
+         "errorCode": "ReqK",
+         "errorCondition": "FieldNotFilled(K)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqK"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqPD",
+        "name": "ReqPD",
+        "Rule": {
+         "errorEntityRelPath": "../PD",
+         "errorCode": "ReqPD",
+         "errorCondition": "FieldNotFilled(PD)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqPD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqRef",
+        "name": "ReqRef",
+        "Rule": {
+         "errorEntityRelPath": "../Ref",
+         "errorCode": "ReqRef",
+         "errorCondition": "FieldNotFilled(Ref)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqRef"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/First",
+        "name": "First",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "First",
+         "errorCondition": "ValueAsDate(PD, FirstDay) != [Ref] Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "First"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Last",
+        "name": "Last",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Last",
+         "errorCondition": "ValueAsDate(PD, LastDay) == [Ref] Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Last"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "model": "M_NGFmixU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "xOnly",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "yOnly",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Y": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xY1",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xY0",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "fx",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Fx": {
+      "FxF": "f"
+     }
+    }
+   }
+  },
+  {
+   "name": "fxXY1",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Fx": {
+      "FxF": "f"
+     },
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "model": "DrSat.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "match",
+   "documentInline": {
+    "P": {
+     "S": "2024-01-01",
+     "E": "2024-12-31",
+     "R": "2024-01-01/2024-12-31",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "shifted",
+   "documentInline": {
+    "P": {
+     "S": "2024-01-01",
+     "E": "2024-12-31",
+     "R": "2024-01-02/2024-12-31",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "sEmpty",
+   "documentInline": {
+    "P": {
+     "E": "2024-12-31",
+     "R": "2024-01-01/2024-12-31",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "reversed",
+   "documentInline": {
+    "P": {
+     "S": "2024-12-31",
+     "E": "2024-01-01",
+     "R": "2024-01-01/2024-12-31",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}

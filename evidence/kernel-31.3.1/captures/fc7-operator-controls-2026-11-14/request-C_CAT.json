@@ -1,0 +1,127 @@
+{
+ "model": "C_CAT.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "oneEmpty",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Amt": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "y0",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xY1",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xOnly",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoY0",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Y": 0
+      },
+      {
+       "Y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a2q3",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Amt": 2,
+       "Qty": 3
+      },
+      {
+       "Amt": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "cb",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Grade": "c"
+      },
+      {
+       "Grade": "b"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "gEmptyB",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Amt": 1
+      },
+      {
+       "Grade": "b"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

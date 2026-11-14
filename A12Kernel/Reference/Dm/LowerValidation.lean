@@ -76,16 +76,17 @@ private def starredFieldOperand (model : FlatModel) (rowGroup : GroupPath) : Arg
         | none => false
   | _ => false
 
-/-- `NoGroupFilled` and `AtLeastOneGroupFilled` over starred fields alone read as the field-fill quantifier
-of the same polarity, in codes, types and both pointer lists, filtered or not (FC7 group-list pair
-capture, 2026-11-14); a list holding a group or an unstarred operand keeps the group-list reading. -/
-private def starredFieldFillTwin? (model : FlatModel) (rowGroup : GroupPath) (id : String)
+/-- `NoGroupFilled` and `AtLeastOneGroupFilled` whose list holds a starred field, filtered or not, read as
+the field-fill quantifier of the same polarity over the whole list, groups and starred groups included, in
+codes, types and both pointer lists, in a rule and in a computation guard alike (FC7 group-list pair and
+control captures, 2026-11-14); a list holding no starred field keeps the group-list reading. -/
+def starredFieldFillTwin? (model : FlatModel) (rowGroup : GroupPath) (id : String)
     (arguments : List Argument) : Option FieldFillQuantifier := do
   let twin ← match id with
     | "NoGroupFilled" => some FieldFillQuantifier.noFieldFilled
     | "AtLeastOneGroupFilled" => some .atLeastOneFieldFilled
     | _ => none
-  if !arguments.isEmpty && arguments.all (starredFieldOperand model rowGroup) then some twin else none
+  if arguments.any (starredFieldOperand model rowGroup) then some twin else none
 
 /-- Whether `expression` is a bracketed read whose path only climbs, so that it names the ancestor
 group the climb reaches. -/

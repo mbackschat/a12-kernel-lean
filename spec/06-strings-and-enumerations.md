@@ -323,6 +323,8 @@ Sources: [inbound 2026-09-25e value-list base type](../docs/sources/inbound-hand
 
 **The subject and the members admit only the String, Enumeration and Number families, and the member list is nonempty.** A Custom declaration carries the String kind, so it takes the String family's rules here, measured on the scalar forms as on the quantifiers' Custom slot: a Custom subject of `FieldValueIncludedInValueList` is admitted against a String literal and refused `MVK_INVALID_TYPES_FOR_COMPARISON` against a number literal, and a Custom field-valued member matches a String subject's base type.
 
+**A starred subject is refused `MVK_NO_WILDCARDS_ALLOWED`**, a category projection such as `Rows*/Grade -> Tier` included, so the scalar forms never iterate. Measured on kernel 31.3.1 for both forms.
+
 - **Literal members** must match the subject family: String literals are unrestricted decoded strings, Enumeration literals must belong to the selected stored or category projection's domain, and Number literals are grammar-level integers with an optional leading minus.
 - **A field-valued member list** has the same base type as the subject and refuses an exact reference repeated anywhere across the subject plus the members.
 - **A member is a string literal, a number literal or a bracketed read:** a bare name or a keyword such as `True` there draws `MVK_UNEXPECTED_TOKEN`.
@@ -340,7 +342,7 @@ Sources: [inbound 2026-09-25e value-list base type](../docs/sources/inbound-hand
 
 > **Non-normative implementation note.** For validation, reuse the resolved value-list quantifiers: `Included → AtLeastOne`, `NotIncluded → NotAll`. Do not introduce Boolean negation or a second membership evaluator; those shortcuts lose the empty-subject and UNKNOWN-member asymmetries.
 
-Sources: [inbound 2026-09-25f field-value read](../docs/sources/inbound-handbacks.md#inbound-2026-09-25f-field-value-read), [field-value read grid](../docs/sources/field-value-read-probes.md#src-field-value-read-grid), [remaining read sites](../docs/sources/field-value-read-probes.md#src-field-value-read-remaining-sites), [field-value read predictions](../docs/sources/field-value-read-probes.md#src-field-value-read-predictions), [K22 join, count and membership](../docs/sources/group-count-topology.md#src-k22-join-count-membership), [K22 static classes](../docs/sources/group-count-topology.md#src-k22-static-classes), [inbound 2026-10-27](../docs/sources/inbound-handbacks.md#src-inbound-2026-10-27).
+Sources: [inbound 2026-09-25f field-value read](../docs/sources/inbound-handbacks.md#inbound-2026-09-25f-field-value-read), [field-value read grid](../docs/sources/field-value-read-probes.md#src-field-value-read-grid), [remaining read sites](../docs/sources/field-value-read-probes.md#src-field-value-read-remaining-sites), [field-value read predictions](../docs/sources/field-value-read-probes.md#src-field-value-read-predictions), [K22 join, count and membership](../docs/sources/group-count-topology.md#src-k22-join-count-membership), [K22 static classes](../docs/sources/group-count-topology.md#src-k22-static-classes), [inbound 2026-10-27](../docs/sources/inbound-handbacks.md#src-inbound-2026-10-27), [operator-control capture](../docs/sources/kernel-31-calibration-probes.md#src-fc7-operator-controls).
 
 ### B.5 Computation preconditions preserve reached errors and traversal order
 

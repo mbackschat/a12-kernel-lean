@@ -147,7 +147,7 @@ partial def lowerGuard (model : FlatModel) (group : GroupPath) (suppress : Bool 
           quantifier, fields, values := ← lowerEntitySource model group values filterBinding? suppress }))
   | .call id arguments none none => match scalarMembershipOp? id with
       | some operator => .predicate <$> lowerScalarMembership operator arguments
-      | none => match fieldFillOp? id with
+      | none => match fieldFillOp? id <|> starredFieldFillTwin? model group id arguments with
           | some operator => .fieldFill operator <$> lowerEntitySource model group arguments filterBinding? suppress
           | none => match groupQuantifier? id with
               | some operator => .groupFill operator <$> lowerEntitySource model group arguments filterBinding? suppress

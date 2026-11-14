@@ -1,0 +1,163 @@
+{
+ "header": {
+  "id": "FvRound_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FvRound_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Amt",
+        "name": "Amt",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 2
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqK",
+        "name": "ReqK",
+        "Rule": {
+         "errorEntityRelPath": "../K",
+         "errorCode": "ReqK",
+         "errorCondition": "FieldNotFilled(K)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqK"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqAmt",
+        "name": "ReqAmt",
+        "Rule": {
+         "errorEntityRelPath": "../Amt",
+         "errorCode": "ReqAmt",
+         "errorCondition": "FieldNotFilled(Amt)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqAmt"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Up",
+        "name": "Up",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Up",
+         "errorCondition": "RoundUpValue(Amt, 0) != 2 Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Up"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Down",
+        "name": "Down",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Down",
+         "errorCondition": "RoundDownValue(Amt, 0) != 1 Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Down"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Acc",
+        "name": "Acc",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "Acc",
+         "errorCondition": "RoundAccountingValue(Amt, 0) != 2 Or FieldFilled(T)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Acc"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

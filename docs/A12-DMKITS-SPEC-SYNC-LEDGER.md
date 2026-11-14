@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-16"></a>
+### SPEC-2026-11-14-16 — The group-list pair over any starred field is the field-fill quantifier; further refusals and resolved reads
+
+- `status`: pending
+- `canonical`: [spec/02 §1 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands)'s table and pair paragraph, [spec/06 §8 B.4](../spec/06-strings-and-enumerations.md#b4-scalar-membership-is-a-singleton-specialization-not-boolean-negation-), [spec/05 §6.3 and §8.4](../spec/05-dates-and-time.md#84-construction-and-equality), [spec/04 §4.5](../spec/04-numbers-and-decimals.md#45-number-valued-sources) and [spec/07 §3.10](../spec/07-repetition-and-iteration.md#310-sumofterms).
+- `delta`: `NoGroupFilled` and `AtLeastOneGroupFilled` whose list holds a starred field beside any other operand give exactly what `NoFieldFilled` and `AtLeastOneFieldFilled` give over that list, in rules and computation preconditions; a `Having` filter on a starred group is refused `MVK_NO_GROUPS_ALLOWED`, a fixed group below a star in the trio `MVK_NO_WILDCARDS_G_ALLOWED`, and a starred subject of the scalar value-list forms `MVK_NO_WILDCARDS_ALLOWED`; `ValueAsDate` resolves a stored omitted day to the month's first or last day, `DateRange` and `FieldValueAsNumber` compute as their rule reads predict.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [operator-control checkpoint](sources/kernel-31-calibration-probes.md#src-fc7-operator-controls).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 374 rows, computed outcomes included, and its specification states the refusals, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-15"></a>
 ### SPEC-2026-11-14-15 — The group-list pair over starred fields is the field-fill quantifier; further star refusals and empty reads
 

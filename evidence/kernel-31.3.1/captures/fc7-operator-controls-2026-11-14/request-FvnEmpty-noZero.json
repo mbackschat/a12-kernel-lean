@@ -1,0 +1,69 @@
+{
+ "model": "FvnEmpty-noZero.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "n1",
+   "documentInline": {
+    "P": {
+     "NE": "1",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "n12",
+   "documentInline": {
+    "P": {
+     "NE": "12",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "n30",
+   "documentInline": {
+    "P": {
+     "NE": "30",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "ca",
+   "documentInline": {
+    "P": {
+     "NC": "a",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "cb",
+   "documentInline": {
+    "P": {
+     "NC": "b",
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "kOnly",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  }
+ ]
+}
