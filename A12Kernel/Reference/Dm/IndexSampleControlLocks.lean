@@ -240,7 +240,9 @@ The [key capture](../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-1
 a format-less Time key and a DateTime key, all naming one instant (`TK`); and gives a non-repeatable
 nomination content only through a repeatable child row or a nested group (`NC`); `DEmpty` declares an empty
 `sValue` on a non-repeatable and on a repeatable nomination; `LK` keys a read of the indexed `R` by
-each row of a sibling repeatable `L`. -/
+each row of a sibling repeatable `L`; `KIn` declares keyed reads inside `R` itself, by a literal and by a
+root field; `LC` declares them in `L`, by `L`'s field and by a literal, over documents with no `L` row; `NK` keys a
+Number index by the literals `5`, `05`, `5.00` and `5.0`. -/
 
 private def keyCaptures : List Capture :=
   [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/TK.json"
@@ -254,21 +256,41 @@ private def keyCaptures : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-DEmpty.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/LK.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/request-LK.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-LK.json" } ]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-LK.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/KIn.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/request-KIn.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-KIn.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/LC.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/request-LC.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-LC.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/NK.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/request-NK.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-NK.json" } ]
 
 /-- A temporal key selects only the row whose stored index text equals its own: the same-format Date key
 and the format-less Time key match, while a Date key of another format and a DateTime key naming the same
 instant read the empty target. The nomination's mandatory check counts a repeatable child row, an empty
 one included, and a filled nested group as content, and an empty nested group not. An empty `sValue` supplies
 no default on either arm, so both empty keys draw the mandatory check. Each `L` row reads the `R` row its
-own key names, and its empty key reads the empty target. -/
+own key names, and its empty key reads the empty target. A rule inside `R` whose only reads of `R` are
+keyed runs once, not per row, firing on a missing key, `R` absent included, and on the selected row's value;
+over an absent root only its `FieldNotFilled` fires. A keyed comparison in `L` fires on each declared `L`
+slot of a document whose root holds content, `L` without rows included, its empty key reading the empty
+target. Each literal spelling of five selects the row keyed `5` and no other. -/
 example : keyCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
     some [[("match", ["RI", "RN", "RT", "SS"], true), ("other", ["RD", "RI", "RN", "RT", "SH", "SS"], true)],
       [("direct", ["mandatoryField"], true), ("emptySRow", ["mandatoryField"], true),
         ("filledSRow", ["mandatoryField"], true), ("nestedM", ["mandatoryField"], true), ("emptyM", [], true),
         ("keyed", [], true)],
       [("nonRep", ["mandatoryField"], true), ("rep", ["mandatoryField"], true), ("filled", ["KF"], true)],
-      [("match", [], true), ("swap", ["Look", "Look"], true), ("noMatch", ["Look"], true), ("emptyC", [], true)]] := by
+      [("match", [], true), ("swap", ["Look", "Look"], true), ("noMatch", ["Look"], true), ("emptyC", [], true)],
+      [("noR", ["InLit", "InNF", "InQ"], true), ("rowA", [], true), ("rowB", ["InLit", "InNF", "InQ"], true),
+        ("rowsAB", [], true), ("rowA3", ["InLit", "InQ"], true), ("empty", ["InNF"], true)],
+      [("noL7", ["LFld", "LFld", "LLit", "LLit"], true), ("noL3", ["LFld", "LFld", "LLit", "LLit"], true),
+        ("lA", ["LFld", "LLit", "LLit"], true), ("lB", ["LFld", "LFld", "LLit", "LLit"], true),
+        ("lX", ["LFld", "LFld", "LLit", "LLit"], true), ("empty", [], true)],
+      [("five", [], true), ("fiveFrac", ["K05", "K5", "K50", "K500"], true),
+        ("six", ["K05", "K5", "K50", "K500"], true)]] := by
   native_decide
 
 example : keyCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by

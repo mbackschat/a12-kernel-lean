@@ -1,0 +1,49 @@
+{
+ "model": "NK.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "five",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 5,
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "fiveFrac",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 5.5,
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "six",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 6,
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

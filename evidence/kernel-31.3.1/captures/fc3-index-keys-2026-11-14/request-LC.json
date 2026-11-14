@@ -1,0 +1,96 @@
+{
+ "model": "LC.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "noL7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noL3",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lA",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "a"
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lB",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "b"
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lX",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "X": 1
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}
