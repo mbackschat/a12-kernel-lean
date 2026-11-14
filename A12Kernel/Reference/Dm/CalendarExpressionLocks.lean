@@ -197,10 +197,15 @@ example : extensibleComponents true ["2", "x"] = some (
      "Form/Rows/N:value 2", "Form/Rows[2]/N:cleared", "Form/Rows/H:value 2", "Form/Rows[2]/H:cleared"],
     [["Form/Rows/C:VALUE_ERROR"], ["Form/Rows/C:VALUE_ERROR"]]) := by native_decide
 
-example : ["3e8", "2e9"].all (fun year =>
-    extensibleComponents false ["+1"] 3 year == some (
+/-- Year 2e9 lies above the constructor calendar's largest year, so the Date is unreal; year 3e8 is a real
+label whose midnight leaves the millisecond range, so constructing it fails as a non-numeric component does
+(spec/05 §3.1). -/
+example : extensibleComponents false ["+1"] 3 "2e9" = some (
       ["Form/D:cleared", "Form/T:value 01:00:00", "Form/N:value 0", "Form/H:value 1"],
-      [[], ["Form/C:VALUE_ERROR"]])) := by native_decide
+      [[], ["Form/C:VALUE_ERROR"]]) ∧
+    extensibleComponents false ["+1"] 3 "3e8" = some (
+      ["Form/D:cleared", "Form/T:value 01:00:00", "Form/N:cleared", "Form/H:value 1"],
+      [["Form/C:VALUE_ERROR"], ["Form/C:VALUE_ERROR"]]) := by native_decide
 
 example : extensibleComponents false ["+1"] 3 "2e8" = some (
     ["Form/D:errored +200000000-02-01", "Form/T:value 01:00:00", "Form/N:cleared", "Form/H:value 1"],

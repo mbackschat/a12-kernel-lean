@@ -314,9 +314,10 @@ def ResolvedConstructedDateComponents.evaluateComponentsWith [Monad m] (checked 
                 (availableAmount? year))
 
 /-- The constructor calendar's largest year. That calendar refuses a later one before forming any
-instant, so it reads as unreal rather than failing; a host calendar source reading, unmeasured on the
-Kernel since only the extensible String alternative reaches it (spec/05 §3.1). -/
-def constructedDateMaxYear : Int := 292278994
+instant, so it reads as unreal, while every earlier real label past the millisecond range fails; measured
+on the Kernel's conversion helper, not through a model, since only the extensible String alternative
+reaches it (spec/05 §3.1). -/
+def constructedDateMaxYear : Int := 999999999
 
 /-- Resolve a real label at local midnight in the selected profile: `none` when the zone skips that
 midnight or the year exceeds `constructedDateMaxYear`, either leaving the Date unreal, and a runtime
