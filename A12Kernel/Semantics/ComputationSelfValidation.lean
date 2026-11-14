@@ -19,7 +19,9 @@ Measured at the [message-polarity checkpoint](../../docs/sources/group-and-itera
 over ten documents on both Kernel codegen strategies, and the direction separately afterwards on the
 document none of those ten supplies: headroom is necessary but not sufficient, since a quantity whose
 computed value already exceeds its seed types VALUE despite having room to grow. Growth itself was
-exercised only through row count and cell fill.
+exercised only through row count and cell fill. A `Sum`'s fall was measured later
+([shrink checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-self-validation-sum-shrink)):
+an all-empty one, or a signed one with a contributor missing, types OMISSION above its seed.
 -/
 
 namespace A12Kernel
@@ -43,8 +45,11 @@ inductive ComputationOperandGrowth where
   | fixedGroup (present : Bool)
   /-- A starred group operand counted by rows, at `instantiated` of `capacity` declared rows. -/
   | starredGroupCount (instantiated capacity : Nat)
-  /-- An operand reading cells inside starred rows, which a new row or a new value can move. -/
-  | starredRowValues (instantiated capacity : Nat) (everyRowCellFilled : Bool)
+  /-- A `Sum` reading cells inside starred rows, which a new row or a new value can raise. While a
+      contributor is missing it can also fall: before any present value enters it, as the
+      both-directional zero identity ([spec/03 A.3](../../spec/03-empty-and-required.md#a3-what-an-all-empty-selection-folds-to-the-aggregate-identities)),
+      and afterwards when the field is signed, a missing value then being able to be negative. -/
+  | starredRowValues (instantiated capacity : Nat) (everyRowCellFilled anyRowCellFilled signed : Bool)
   /-- A fixed group below a starred level, with `present` of its `extent` instances holding
       content, one instance per environment the star can reopen. An instantiated but empty instance
       leaves it open even at full row capacity. -/
@@ -53,22 +58,30 @@ inductive ComputationOperandGrowth where
 
 namespace ComputationOperandGrowth
 
-/-- Whether a legal move can still change this operand's contribution.
-
-    Emptying a cell is not a fill, so no channel here shrinks; every quantity these operands feed
-    is grow-only. -/
+/-- Whether a legal fill can still raise this operand's contribution. -/
 def canGrow : ComputationOperandGrowth → Bool
   | .fixedGroup present => !present
   | .starredGroupCount instantiated capacity => instantiated < capacity
-  | .starredRowValues instantiated capacity everyRowCellFilled =>
+  | .starredRowValues instantiated capacity everyRowCellFilled _ _ =>
       instantiated < capacity || !everyRowCellFilled
   | .fixedGroupInstances present extent => present < extent
+
+/-- Whether a legal fill can still lower this operand's contribution.
+
+    Emptying a cell is not a fill, so a count never falls; only a `Sum` with a missing contributor
+    does, in the two cases its constructor names, the evaluator's own `Sum` fill
+    (`evalDeclaredNumericSumAggregate`). -/
+def canShrink : ComputationOperandGrowth → Bool
+  | operand@(.starredRowValues _ _ _ anyRowCellFilled signed) =>
+      operand.canGrow && (!anyRowCellFilled || signed)
+  | _ => false
 
 end ComputationOperandGrowth
 
 /-- The computed side's directional fillability, from the operand list the computation reads. -/
 def computedNumberFillability (operands : List ComputationOperandGrowth) : NumericFillability :=
-  { canGrow := operands.any ComputationOperandGrowth.canGrow, canShrink := false }
+  { canGrow := operands.any ComputationOperandGrowth.canGrow,
+    canShrink := operands.any ComputationOperandGrowth.canShrink }
 
 /-- The implicit self-validation verdict of a computed Number target.
 

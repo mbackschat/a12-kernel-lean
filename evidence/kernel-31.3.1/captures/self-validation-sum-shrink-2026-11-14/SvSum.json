@@ -1,0 +1,246 @@
+{
+ "header": {
+  "id": "SvSum_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SvSum_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/S",
+     "name": "S",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/S/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/S/Rows/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/S/Rows/U",
+           "name": "U",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "positivesOnly": true
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/S/Mix",
+        "name": "Mix",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/S/Lone",
+        "name": "Lone",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -99,
+           "maxValue": 99
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/S/Count",
+        "name": "Count",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/S/MixU",
+        "name": "MixU",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/S/LoneU",
+        "name": "LoneU",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": -99,
+           "maxValue": 99
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/S/MixUComp",
+        "name": "MixUComp",
+        "Computation": {
+         "computedFieldRelPath": "../MixU",
+         "computationAlternatives": [
+          {
+           "operation": "NumberOfFilledGroups(Rows*) + Sum(Rows*/U)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MixUComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/S/LoneUComp",
+        "name": "LoneUComp",
+        "Computation": {
+         "computedFieldRelPath": "../LoneU",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(Rows*/U)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "LoneUComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/S/MixComp",
+        "name": "MixComp",
+        "Computation": {
+         "computedFieldRelPath": "../Mix",
+         "computationAlternatives": [
+          {
+           "operation": "NumberOfFilledGroups(Rows*) + Sum(Rows*/V)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MixComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/S/LoneComp",
+        "name": "LoneComp",
+        "Computation": {
+         "computedFieldRelPath": "../Lone",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(Rows*/V)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "LoneComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/S/CountComp",
+        "name": "CountComp",
+        "Computation": {
+         "computedFieldRelPath": "../Count",
+         "computationAlternatives": [
+          {
+           "operation": "NumberOfFilledGroups(Rows*)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CountComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

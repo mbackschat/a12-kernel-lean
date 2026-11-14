@@ -86,14 +86,14 @@ def plainStarSumGrowth? (checked : CheckedNumberEntitySource model)
     Except CheckedAddressingError (Option ComputationOperandGrowth) :=
   match checked.plainStarSumCarrier? with
   | none => pure none
-  | some (_, capacity) => do
+  | some (source, capacity) => do
       let resolved ← checked.first.resolveCheckedValidationOperand document outer
       let side := resolved.inCapacityValueListSideAt .computation
       match side.available with
       | .error _ => pure none
       | .ok _ =>
           pure (some (.starredRowValues side.cells.length capacity
-            (!side.hasEmpty)))
+            (!side.hasEmpty) side.hasPresent source.field.info.signed))
 
 end CheckedNumberEntitySource
 

@@ -18,6 +18,14 @@ private def boundedModel : FlatModel :=
       repeatableGroups := model.repeatableGroups.map fun group =>
         if group.level == 10 then { group with repeatability := some 5 } else group }
 
+/-- The same bounded model with the summed field declared `positivesOnly`, so no cell can fall. -/
+private def unsignedModel : FlatModel :=
+  { boundedModel with
+      fields := boundedModel.fields.map fun field =>
+        if field.id == repeatedId then
+          { field with policy := { kind := .number { numberInfo with signed := false } } }
+        else field }
+
 private def plainSum :
     AuthoredNumericExpr (SurfaceNumericAtom SurfaceNumberEntitySource) :=
   .atom (.aggregate .sum {
@@ -89,6 +97,9 @@ private def growthIn (sourceModel : FlatModel)
 private def growth (data : DocumentData) : Option (Option ComputationOperandGrowth) :=
   growthIn boundedModel plainSum data
 
+private def unsignedGrowth (data : DocumentData) : Option (Option ComputationOperandGrowth) :=
+  growthIn unsignedModel plainSum data
+
 private def referencedIn (sourceModel : FlatModel)
     (expression : AuthoredNumericExpr (SurfaceNumericAtom SurfaceNumberEntitySource)) :
     Option (Option (List MessagePointer)) :=
@@ -103,25 +114,28 @@ private def referencedFieldsIn (sourceModel : FlatModel)
   (referencedIn sourceModel expression).map fun pointers? =>
     pointers?.map fun pointers => pointers.map (·.field)
 
-private def verdict (stored computed : Rat) (data : DocumentData) : Option Verdict :=
-  match growth data with
+private def verdictBy (channelOf : DocumentData → Option (Option ComputationOperandGrowth))
+    (stored computed : Rat) (data : DocumentData) : Option Verdict :=
+  match channelOf data with
   | some (some channel) => some (computedNumberSelfValidation stored computed [channel])
   | _ => none
 
+private def verdict := verdictBy growth
+
 /- One row of remaining capacity keeps an all-filled sum open; exhausting that row closes it. -/
 example :
-    growth (documentData 4 4) = some (some (.starredRowValues 4 5 true)) ∧
-      growth (documentData 5 5) = some (some (.starredRowValues 5 5 true)) := by
+    growth (documentData 4 4) = some (some (.starredRowValues 4 5 true true true)) ∧
+      growth (documentData 5 5) = some (some (.starredRowValues 5 5 true true true)) := by
   native_decide
 
 /- At capacity, an empty reached value keeps `Sum` open although no row can be added. -/
 example :
-    growth (documentData 5 4) = some (some (.starredRowValues 5 5 false)) := by
+    growth (documentData 5 4) = some (some (.starredRowValues 5 5 false true true)) := by
   native_decide
 
 /- Over-limit rows stay in physical topology but not in the sum's operand extent or growth count. -/
 example :
-    growth (documentData 7 7) = some (some (.starredRowValues 5 5 true)) := by
+    growth (documentData 7 7) = some (some (.starredRowValues 5 5 true true true)) := by
   native_decide
 
 /- The checked producer reaches the ordinary directional message rule end to end. -/
@@ -129,8 +143,19 @@ example :
     verdict 99 4 (documentData 4 4) = some (.fired .omission) ∧
       verdict 99 5 (documentData 5 5) = some (.fired .value) ∧
       verdict 99 4 (documentData 5 4) = some (.fired .omission) ∧
-      verdict 1 3 (documentData 3 3) = some (.fired .value) ∧
+      verdict 1 3 (documentData 3 3) = some (.fired .omission) ∧
       verdict 3 3 (documentData 3 3) = some .notFired := by
+  native_decide
+
+/- Above its seed the field's sign decides: a signed sum with a row still to add can fall back and
+   types OMISSION, an unsigned one only climbs further and types VALUE until no contributor holds a
+   value ([shrink checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-self-validation-sum-shrink)). -/
+example :
+    unsignedGrowth (documentData 3 3) = some (some (.starredRowValues 3 5 true true false)) ∧
+      verdictBy unsignedGrowth 1 3 (documentData 3 3) = some (.fired .value) ∧
+      verdictBy unsignedGrowth (-1) 0 (documentData 2 0) = some (.fired .omission) ∧
+      verdictBy unsignedGrowth (-1) 0 (documentData 0 0) = some (.fired .omission) ∧
+      verdictBy unsignedGrowth 0 1 (documentData 5 1) = some (.fired .value) := by
   native_decide
 
 /- A reached formal cause suppresses the growth channel instead of masquerading as an empty cell. -/

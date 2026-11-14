@@ -30,6 +30,16 @@ theorem computedNumberSelfValidation_notFired_iff
     simp only [fires, ite_eq_left]
     split <;> simp [equal]
 
+/-- An operand that cannot rise cannot fall either: every fall needs a missing contributor, which
+    can also be filled upwards. -/
+theorem computedNumber_noShrink_of_closed (operands : List ComputationOperandGrowth)
+    (closed : operands.any ComputationOperandGrowth.canGrow = false) :
+    operands.any ComputationOperandGrowth.canShrink = false := by
+  simp only [List.any_eq_false] at closed ⊢
+  intro operand member
+  have := closed operand member
+  cases operand <;> simp_all [ComputationOperandGrowth.canShrink]
+
 /-- A computation whose every operand is closed types VALUE.
 
     This is the half that does not depend on direction: with the computed side unable to move and
@@ -40,9 +50,11 @@ theorem computedNumberSelfValidation_closed_value
     (closed : operands.any ComputationOperandGrowth.canGrow = false)
     (differs : ¬ normalizedComparisonValue computed = normalizedComparisonValue stored) :
     computedNumberSelfValidation stored computed operands = .fired .value := by
+  have noShrink : operands.any ComputationOperandGrowth.canShrink = false :=
+    computedNumber_noShrink_of_closed operands closed
   simp only [computedNumberSelfValidation, NumericComparisonOp.eval,
     NumericComparisonOp.holds, NumericComparisonOp.fillCanBreak,
-    numericDifferenceFillCanClose, computedNumberFillability, closed,
+    numericDifferenceFillCanClose, computedNumberFillability, closed, noShrink,
     NumericFillability.fixed]
   simp [differs]
 
@@ -63,15 +75,34 @@ theorem computedNumberSelfValidation_below_omission_iff
   by_cases growth : operands.any ComputationOperandGrowth.canGrow = true <;>
     simp [differs, below, growth]
 
-/-- Above its seed, the message types VALUE whatever headroom the operands have.
+/-- Above its seed, the message types OMISSION exactly when some operand can still fall.
 
     This is the half the directional reading adds over a coarser "can the quantity move at all"
-    one, and it is the half that had never been measured on either estate — every retained document
-    sat below its seed, where the two readings agree. It holds because these operands are grow-only
-    and the stored side is fixed, so nothing can close a gap that growth widens. -/
-theorem computedNumberSelfValidation_above_value
+    one: growth only widens the gap, so headroom to grow decides nothing here, and only a `Sum` with
+    a missing contributor, all-empty or signed, can close it. -/
+theorem computedNumberSelfValidation_above_omission_iff
     (stored computed : Rat) (operands : List ComputationOperandGrowth)
     (above : normalizedComparisonValue stored < normalizedComparisonValue computed) :
+    computedNumberSelfValidation stored computed operands = .fired .omission ↔
+      operands.any ComputationOperandGrowth.canShrink = true := by
+  have differs : ¬ normalizedComparisonValue computed = normalizedComparisonValue stored :=
+    fun equal => absurd above (by simp [equal])
+  have notBelow : ¬ normalizedComparisonValue computed < normalizedComparisonValue stored :=
+    Std.not_gt_of_lt above
+  simp only [computedNumberSelfValidation, NumericComparisonOp.eval,
+    NumericComparisonOp.holds, NumericComparisonOp.fillCanBreak,
+    numericDifferenceFillCanClose, computedNumberFillability, NumericFillability.fixed]
+  by_cases shrink : operands.any ComputationOperandGrowth.canShrink = true <;>
+    simp [differs, notBelow, shrink]
+
+/-- Above its seed, an operand list that cannot fall types VALUE whatever its headroom to grow.
+
+    Every retained document before the shrink capture sat below its seed or had no fall; this is
+    the case the direction discriminator measured, a grow-only count three of five rows deep. -/
+theorem computedNumberSelfValidation_above_value
+    (stored computed : Rat) (operands : List ComputationOperandGrowth)
+    (above : normalizedComparisonValue stored < normalizedComparisonValue computed)
+    (fixedDown : operands.any ComputationOperandGrowth.canShrink = false) :
     computedNumberSelfValidation stored computed operands = .fired .value := by
   have differs : ¬ normalizedComparisonValue computed = normalizedComparisonValue stored :=
     fun equal => absurd above (by simp [equal])
@@ -80,7 +111,7 @@ theorem computedNumberSelfValidation_above_value
   simp only [computedNumberSelfValidation, NumericComparisonOp.eval,
     NumericComparisonOp.holds, NumericComparisonOp.fillCanBreak,
     numericDifferenceFillCanClose, computedNumberFillability, NumericFillability.fixed]
-  simp [differs, notBelow]
+  simp [differs, notBelow, fixedDown]
 
 /-- The two starred channels are independent, at every declared capacity.
 
@@ -88,9 +119,9 @@ theorem computedNumberSelfValidation_above_value
     The nearest false generalization is that one starred operand has one headroom: the at-capacity
     empty-row document refutes it, and this states the refutation for any capacity rather than for
     the measured five. -/
-theorem starredChannels_separate_at_capacity (rows : Nat) :
+theorem starredChannels_separate_at_capacity (rows : Nat) (anyRowCellFilled signed : Bool) :
     (ComputationOperandGrowth.starredGroupCount rows rows).canGrow = false ∧
-      (ComputationOperandGrowth.starredRowValues rows rows false).canGrow = true := by
+      (ComputationOperandGrowth.starredRowValues rows rows false anyRowCellFilled signed).canGrow = true := by
   simp [ComputationOperandGrowth.canGrow]
 
 /-- The starred channel is the validation arm's declared-extent movement, not a second rule.

@@ -1,0 +1,2331 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "SvSum.json",
+    "locale" : "en_US",
+    "clock" : "2000-01-01T00:00:00Z"
+  },
+  "rows" : [
+    {
+      "name" : "empty2.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "empty2.above",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "zero1.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "one1.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "empty3.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "zero3.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "norows.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "zero3e.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "one3e.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "5"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "5"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "5"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "5"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "full2.below",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "4"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "4"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CountComp",
+              "field" : "S/Count",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Count"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "LoneComp",
+              "field" : "S/Lone",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/V",
+                "S/Lone"
+              ]
+            },
+            {
+              "code" : "LoneUComp",
+              "field" : "S/LoneU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "S/LoneU"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MixComp",
+              "field" : "S/Mix",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ],
+              "fillToFix" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/Mix"
+              ]
+            },
+            {
+              "code" : "MixUComp",
+              "field" : "S/MixU",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/S[1]/Rows[0]/U",
+                "/S[1]/Rows[0]/V",
+                "S/MixU"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "S/Count",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Lone",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/LoneU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "S/Mix",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "4"
+              },
+              {
+                "field" : "S/MixU",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "4"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

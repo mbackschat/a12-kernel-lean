@@ -36,9 +36,10 @@ private def starCount (rows : Nat) : List ComputationOperandGrowth :=
 private def mixedCount (flat : Bool) (rows : Nat) : List ComputationOperandGrowth :=
   [.fixedGroup flat, .starredGroupCount rows capacity]
 
-/-- `Sum(Rows*/RowValue)`. -/
+/-- `Sum(Rows*/RowValue)`. Every document's computed value lies below its seed, where a fall
+    cannot close the gap, so the field's sign is immaterial and fixed unsigned here. -/
 private def starSum (rows : Nat) (everyRowCellFilled : Bool) : List ComputationOperandGrowth :=
-  [.starredRowValues rows capacity everyRowCellFilled]
+  [.starredRowValues rows capacity everyRowCellFilled (everyRowCellFilled && 0 < rows) false]
 
 private def typeOf (stored computed : Rat) (operands : List ComputationOperandGrowth) : Verdict :=
   computedNumberSelfValidation stored computed operands
@@ -101,6 +102,43 @@ example :
       typeOf 9 2 (starCount 2), typeOf 9 3 (mixedCount true 2),
       typeOf 9 2 (starCount 2), typeOf 9 2 (mixedCount false 2)] =
       List.replicate 6 (.fired .omission) := by
+  native_decide
+
+/-! ## The fall of a `Sum`
+
+The ten documents of the [shrink checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-self-validation-sum-shrink)
+use a `max 3` group whose rows carry a signed `V` and a `positivesOnly` `U`, and seed every target
+except one below its computed value, the region the earlier documents never reached. The list is
+`(rows, every instantiated cell filled, some cell filled)` per document; the five targets are
+`Sum` over each field alone, the row count plus each `Sum`, and the count alone. -/
+
+/-- One document's five verdicts, in the order `Sum(V)`, `Sum(U)`, count plus `Sum(V)`,
+    count plus `Sum(U)`, count. -/
+private def shrinkVerdicts (rows : Nat) (everyFilled anyFilled : Bool)
+    (storedSum computedSum storedMix computedMix storedCount : Rat) : List Verdict :=
+  let sumOf (signed : Bool) := ComputationOperandGrowth.starredRowValues rows 3 everyFilled anyFilled signed
+  let count := ComputationOperandGrowth.starredGroupCount rows 3
+  [typeOf storedSum computedSum [sumOf true], typeOf storedSum computedSum [sumOf false],
+    typeOf storedMix computedMix [count, sumOf true], typeOf storedMix computedMix [count, sumOf false],
+    typeOf storedCount rows [count]]
+
+/- A signed `Sum` falls whenever a contributor is missing; an unsigned one only while no
+   contributor holds a value, a present `0` included. The count never falls, so above its seed it
+   types VALUE in every document, and at capacity with every cell filled nothing moves at all. -/
+example :
+    [shrinkVerdicts 2 false false (-1) 0 1 2 1, shrinkVerdicts 2 false true (-1) 0 1 2 1,
+      shrinkVerdicts 2 false true 0 1 2 3 1, shrinkVerdicts 3 false false (-1) 0 2 3 2,
+      shrinkVerdicts 3 true true (-1) 0 2 3 2, shrinkVerdicts 0 true false (-1) 0 (-1) 0 (-1),
+      shrinkVerdicts 3 false true (-1) 0 2 3 2, shrinkVerdicts 3 false true 1 2 4 5 2,
+      shrinkVerdicts 2 true true 1 2 3 4 1] =
+    let o : Verdict := .fired .omission
+    let v : Verdict := .fired .value
+    [[o, o, o, o, v], [o, v, o, v, v], [o, v, o, v, v], [o, o, o, o, v], [v, v, v, v, v],
+      [o, o, o, o, v], [o, v, o, v, v], [o, v, o, v, v], [o, v, o, v, v]] := by
+  native_decide
+
+/- The one document seeded above its computed values, where every target can still rise. -/
+example : shrinkVerdicts 2 false false 1 0 3 2 3 = List.replicate 5 (.fired .omission) := by
   native_decide
 
 /- **The control.** A seed already equal to its computed value produces no message at all, which is

@@ -312,6 +312,18 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: `AddYears` only; era-crossing `AddMonths` and `AddDays`, DateTime sources, component-omitting Date targets and the exact millisecond bound are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/MANIFEST.sha256) SHA-256 `9f188773d21cbc4268832fc24948ccb44d371f3d841494e620d1a46661d990ef`.
 
+<a id="src-self-validation-sum-shrink"></a>
+#### On kernel 31.3.1 a computed `Sum` above its seed types OMISSION exactly when it can still fall, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; one `:adapter:kernelProbe` request of ten rows observing `validateFull` and `compute` at the clock `2000-01-01T00:00:00Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `question`: every document of the [message-polarity checkpoint](group-and-iteration-probes.md#src-starred-operand-message-polarity) seeded its target above the computed value, where a fall cannot close the gap; a cold dry run of the interpreter request found that the grow-only operand model predicts VALUE for an all-empty `Sum` seeded below its value, where spec/03 A.3 predicts OMISSION.
+- `models`: `SvSum`, authored by script in DM 29.8.0 format: a `max 3` group `Rows` with a signed `V` and a `positivesOnly` `U`, and five root computations, `Sum` over each field, `NumberOfFilledGroups(Rows*)` plus each `Sum`, and the count alone.
+- `rows`: nine documents seed every target one below its computed value, over two or three rows all empty, one holding `0` or `1` beside an empty cell, three rows filled with `0`, three rows with one empty cell, two rows filled, and no rows; one seeds every target above it.
+- `runtime`: below the computed value the count types VALUE everywhere; a `Sum` over `V` types OMISSION unless three rows are filled, and one over `U` types OMISSION only while no row holds a value, a present `0` included, and VALUE otherwise; each mixed target types as its `Sum` does. Above it every target types OMISSION.
+- `local`: Lean's replay agreed on every value and message, while the law's operand model had no fall; `ComputationOperandGrowth.starredRowValues` now carries whether some cell holds a value and the field's sign, and [the self-validation cases](../../A12Kernel/Conformance/ComputationSelfValidation.lean) replay all ten documents at the clause.
+- `limits`: one capacity, `Sum` only; `MaxValue`, `MinValue`, filtered and nested stars and a sum over fields of mixed sign are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/self-validation-sum-shrink-2026-11-14/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/self-validation-sum-shrink-2026-11-14/MANIFEST.sha256) SHA-256 `644325534186c02fbdcc027a73fc57813cbe5b0f1320f710bf425ba79e5248da`.
+
 <a id="src-fc2-fixed-world"></a>
 #### On kernel 31.3.1 `Today`, `Now` and `BaseYear` read the request clock in the model zone as Lean's request world does, measured 2026-11-14
 

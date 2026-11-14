@@ -1,0 +1,205 @@
+{
+ "model": "SvSum.json",
+ "clock": "2000-01-01T00:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "empty2.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {},
+      {}
+     ],
+     "Mix": 1,
+     "Lone": -1,
+     "Count": 1,
+     "MixU": 1,
+     "LoneU": -1
+    }
+   }
+  },
+  {
+   "name": "empty2.above",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {},
+      {}
+     ],
+     "Mix": 3,
+     "Lone": 1,
+     "Count": 3,
+     "MixU": 3,
+     "LoneU": 1
+    }
+   }
+  },
+  {
+   "name": "zero1.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {
+       "V": 0,
+       "U": 0
+      },
+      {}
+     ],
+     "Mix": 1,
+     "Lone": -1,
+     "Count": 1,
+     "MixU": 1,
+     "LoneU": -1
+    }
+   }
+  },
+  {
+   "name": "one1.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {
+       "V": 1,
+       "U": 1
+      },
+      {}
+     ],
+     "Mix": 2,
+     "Lone": 0,
+     "Count": 1,
+     "MixU": 2,
+     "LoneU": 0
+    }
+   }
+  },
+  {
+   "name": "empty3.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {},
+      {},
+      {}
+     ],
+     "Mix": 2,
+     "Lone": -1,
+     "Count": 2,
+     "MixU": 2,
+     "LoneU": -1
+    }
+   }
+  },
+  {
+   "name": "zero3.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {
+       "V": 0,
+       "U": 0
+      },
+      {
+       "V": 0,
+       "U": 0
+      },
+      {
+       "V": 0,
+       "U": 0
+      }
+     ],
+     "Mix": 2,
+     "Lone": -1,
+     "Count": 2,
+     "MixU": 2,
+     "LoneU": -1
+    }
+   }
+  },
+  {
+   "name": "norows.below",
+   "documentInline": {
+    "S": {
+     "Rows": [],
+     "Mix": -1,
+     "Lone": -1,
+     "Count": -1,
+     "MixU": -1,
+     "LoneU": -1
+    }
+   }
+  },
+  {
+   "name": "zero3e.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {
+       "V": 0,
+       "U": 0
+      },
+      {
+       "V": 0,
+       "U": 0
+      },
+      {}
+     ],
+     "Mix": 2,
+     "Lone": -1,
+     "Count": 2,
+     "MixU": 2,
+     "LoneU": -1
+    }
+   }
+  },
+  {
+   "name": "one3e.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {
+       "V": 1,
+       "U": 1
+      },
+      {
+       "V": 1,
+       "U": 1
+      },
+      {}
+     ],
+     "Mix": 4,
+     "Lone": 1,
+     "Count": 2,
+     "MixU": 4,
+     "LoneU": 1
+    }
+   }
+  },
+  {
+   "name": "full2.below",
+   "documentInline": {
+    "S": {
+     "Rows": [
+      {
+       "V": 1,
+       "U": 1
+      },
+      {
+       "V": 1,
+       "U": 1
+      }
+     ],
+     "Mix": 3,
+     "Lone": 1,
+     "Count": 1,
+     "MixU": 3,
+     "LoneU": 1
+    }
+   }
+  }
+ ]
+}
