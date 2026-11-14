@@ -66,6 +66,27 @@ private def groupListOperand? (model : FlatModel) (rowGroup : GroupPath) :
   | .constant "RuleGroup" => some (.group (.ruleGroup false))
   | _ => none
 
+/-- Whether an operand is a starred field, filtered or not: a path below a star whose last segment names
+a declared field, with neither index nor category. -/
+private def starredFieldOperand (model : FlatModel) (rowGroup : GroupPath) : Argument → Bool
+  | .mk (.entity { path, index := none, category := none, .. }) none =>
+      !path.correlated && path.segments.any (·.star) &&
+        match ({ path with segments := path.segments.map fun (segment : Segment) => { segment with star := false } } : Path).toFieldPath? with
+        | some field => (model.resolveFieldDeclarationUnchecked rowGroup field).toOption.isSome
+        | none => false
+  | _ => false
+
+/-- `NoGroupFilled` and `AtLeastOneGroupFilled` over starred fields alone read as the field-fill quantifier
+of the same polarity, in codes, types and both pointer lists, filtered or not (FC7 group-list pair
+capture, 2026-11-14); a list holding a group or an unstarred operand keeps the group-list reading. -/
+private def starredFieldFillTwin? (model : FlatModel) (rowGroup : GroupPath) (id : String)
+    (arguments : List Argument) : Option FieldFillQuantifier := do
+  let twin ← match id with
+    | "NoGroupFilled" => some FieldFillQuantifier.noFieldFilled
+    | "AtLeastOneGroupFilled" => some .atLeastOneFieldFilled
+    | _ => none
+  if !arguments.isEmpty && arguments.all (starredFieldOperand model rowGroup) then some twin else none
+
 /-- Whether `expression` is a bracketed read whose path only climbs, so that it names the ancestor
 group the climb reaches. -/
 private def climbingGroupRead (rowGroup : GroupPath) : Expr → Bool
@@ -320,7 +341,7 @@ private def leafCarriers (model : FlatModel) (rowGroup : GroupPath) (world : Wor
               elaborated id (CheckedValidationCondition.fromValueList bindingGroup (.token source) rowGroup)]
     | none => []
   let fieldFill := match leaf with
-    | .call id arguments none none => match fieldFillOp? id with
+    | .call id arguments none none => match fieldFillOp? id <|> starredFieldFillTwin? model rowGroup id arguments with
         | some operator => [do
             let source ← lowerEntitySource model rowGroup arguments filterBinding? suppress
             elaborated id (CheckedValidationCondition.fromFieldFill model rowGroup operator source bindingGroup)]

@@ -1,0 +1,78 @@
+{
+ "model": "R_SOT.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "oneEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "RStr": "r"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneY0",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "RStr": "r",
+       "Y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoY0",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "RStr": "r",
+       "Y": 0
+      },
+      {
+       "RStr": "r",
+       "Y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneXY0",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "RStr": "r",
+       "X": 1,
+       "Y": 0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "model": "R_SOP.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "one23",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Amt": 2,
+       "Qty": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "two23_10",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Amt": 2,
+       "Qty": 3
+      },
+      {
+       "Amt": 1,
+       "Qty": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "one2empty",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Amt": 2
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

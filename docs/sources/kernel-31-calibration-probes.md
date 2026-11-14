@@ -327,6 +327,21 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: UTC only; the computation arm, other zones and years below 1 other than 0 are unmeasured through a model, and years above 292278994 are reachable by no model the probe can author.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/MANIFEST.sha256) SHA-256 `5f1e3ddf66d86d83a1f06f89b15cd4ae355f44541b91a1b71b672cf1d20f89f1`.
 
+<a id="src-fc7-operator-shapes"></a>
+#### On kernel 31.3.1 the shapes Q2 left `not stated` are refused or read as their neighbours, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 14 `:adapter:kernelProbe` requests observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, nine giving 47 rows with both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for [FC7](../PLAN.md#q2-full-coverage-programme) in DM 29.8.0 format under `Europe/Berlin`: a root `P` with Dates `S`, `E` and `Ref`, a `yyyy-MM-dd` range `R` at `/`, a day-optional Date `PD`, and a capacity-three `Rows` with Numbers `Amt`, `Qty`, `X` and `Y`, an Enumeration `Grade` whose category `Tier` maps `a` and `b` to `High` and `c` to `Low`, a String `RStr` and a fixed group `Seal`; every condition opens with `FieldFilled(T)`, the error field, which a first draft lacked and the model check refused `MVK_ERROR_FIELD_NOT_REFERENCED`.
+- `static`: `GroupNotFilled(Rows*)`, `GroupFilled(Rows*/Seal)`, `GroupNotFilled(Rows*/Seal)`, `FieldValueAsNumber(Rows*/RStr) > 1` and `RoundUpValue(Rows*/Amt, 2) > 0` are each refused `MVK_NO_WILDCARDS_ALLOWED`, no runtime observation being made; their models and requests are retained.
+- `runtime`:
+  - `pair`: `NoGroupFilled` and `AtLeastOneGroupFilled` over `Rows*/X`, filtered by `[Rows/Y] > 0` and not, are admitted and give on seven documents the codes, types and both pointer lists `NoFieldFilled` and `AtLeastOneFieldFilled` give over the same operand (`E_filt`, `E_plain`, `S_NGFfilt`, `S_ALOfilt`).
+  - `sums`: `SumOfTerms(Rows* Having FieldNotFilled(Rows/X), [Rows/Y] + 1) > 1` and its unfiltered twin stay silent over one row with `Y` 0 and fire over two; `SumOfProducts(Rows*/Amt, Rows*/Qty)` is 6 over one row `2`, `3` and over that row beside `1`, `0`.
+  - `category`: the starred `Rows*/Grade -> Tier In "High"` under the three value-list quantifiers and `FirstFilledValue(Rows*/Grade -> Tier) == "High"` read each row's category, an empty row unfilled.
+  - `empty`: `DateRange(S, E)` against `[R]` fires in neither polarity when an endpoint or `R` is empty; `ValueAsDate(PD, FirstDay)` over an empty `PD` fires neither `<` nor `>=`, while `DifferenceInDays` over it reads a fillable zero.
+- `local`: Lean refused the pair over a starred field, filtered or not, reading the star as a starred group; it now lowers that list to the field-fill quantifier ([`LowerValidation`](../../A12Kernel/Reference/Dm/LowerValidation.lean)) and agrees with every row; every other row already agreed, and Lean's rule check refuses the five starred forms. [`OperatorShapeLocks`](../../A12Kernel/Reference/Dm/OperatorShapeLocks.lean) locks both.
+- `limits`: one zone and capacity three, so no scan above a reopened product of 100; a pair over a mixed list or a starred group, the other three field forms' star, and a stored partially known `PD` are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7-operator-shapes-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc7-operator-shapes-2026-11-14/MANIFEST.sha256) SHA-256 `a53a44b4d49470a6998f3bc8f88124ccd037d38b3ed76bad19aa7b1ddd37dc10`.
+
 <a id="src-fc6-global-role"></a>
 #### On kernel 31.3.1 the global role leaves full validation unchanged, measured 2026-11-14
 

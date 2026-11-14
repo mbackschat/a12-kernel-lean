@@ -1,0 +1,47 @@
+{
+ "model": "R_VAD.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "pdEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Ref": "2024-06-01"
+    }
+   }
+  },
+  {
+   "name": "bothEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "equal",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "PD": "2024-06-01",
+     "Ref": "2024-06-01"
+    }
+   }
+  },
+  {
+   "name": "before",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "PD": "2024-05-01",
+     "Ref": "2024-06-01"
+    }
+   }
+  }
+ ]
+}

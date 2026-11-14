@@ -1,0 +1,79 @@
+{
+ "model": "R_CAT.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "emptyHighLow",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "RStr": "r"
+      },
+      {
+       "Grade": "a"
+      },
+      {
+       "Grade": "c"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lowHigh",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Grade": "c"
+      },
+      {
+       "Grade": "b"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lowOnly",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Grade": "c"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "highOnly",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Grade": "a"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

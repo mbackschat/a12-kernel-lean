@@ -1,0 +1,59 @@
+{
+ "model": "R_DR.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "sEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "E": "2024-12-31",
+     "R": "2024-01-01/2024-12-31"
+    }
+   }
+  },
+  {
+   "name": "allEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "equal",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "S": "2024-01-01",
+     "E": "2024-12-31",
+     "R": "2024-01-01/2024-12-31"
+    }
+   }
+  },
+  {
+   "name": "rEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "S": "2024-01-01",
+     "E": "2024-12-31"
+    }
+   }
+  },
+  {
+   "name": "eEmpty",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "S": "2024-01-01",
+     "R": "2024-01-01/2024-12-31"
+    }
+   }
+  }
+ ]
+}

@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-15"></a>
+### SPEC-2026-11-14-15 — The group-list pair over starred fields is the field-fill quantifier; further star refusals and empty reads
+
+- `status`: pending
+- `canonical`: [spec/02 §1 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands)'s table and pair paragraph, [spec/08 §3.2 and §3.3](../spec/08-paths-and-references.md#33-a-field-named-as-an-operators-parameter), [spec/07 §3.10](../spec/07-repetition-and-iteration.md#310-sumofterms), [spec/05 §6.3 and §8.4](../spec/05-dates-and-time.md#84-construction-and-equality), and the F, T and N cells of [spec/14](../spec/14-operator-reference.md#having-filter-effect) they decide.
+- `delta`: `NoGroupFilled` and `AtLeastOneGroupFilled` over starred fields, filtered or not, give exactly what `NoFieldFilled` and `AtLeastOneFieldFilled` give; `GroupFilled` and `GroupNotFilled` refuse a fixed group below a star, and `FieldValueAsNumber` and the field forms a starred field, each `MVK_NO_WILDCARDS_ALLOWED`; a filtered `SumOfTerms` reopens no declared slot; an empty `ValueAsDate` source and an empty `DateRange` endpoint leave a comparison unevaluated.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [operator-shape checkpoint](sources/kernel-31-calibration-probes.md#src-fc7-operator-shapes).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 47 rows and its specification states the refusals, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-14"></a>
 ### SPEC-2026-11-14-14 — `Length`, `FieldValueAsString` and the category read refuse a starred field
 

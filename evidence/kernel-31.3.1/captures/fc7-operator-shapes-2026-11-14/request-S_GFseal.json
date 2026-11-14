@@ -1,0 +1,89 @@
+{
+ "model": "S_GFseal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "T": "t"
+    }
+   }
+  },
+  {
+   "name": "sealRow1of2",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "RStr": "r",
+       "Seal": {
+        "SealF": "s"
+       }
+      },
+      {
+       "RStr": "r"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sealBoth",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "Seal": {
+        "SealF": "s"
+       }
+      },
+      {
+       "Seal": {
+        "SealF": "s"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xY1",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 1,
+       "Amt": 1,
+       "RStr": "2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xY0",
+   "documentInline": {
+    "P": {
+     "T": "t",
+     "Rows": [
+      {
+       "X": 1,
+       "Y": 0,
+       "Amt": 1,
+       "RStr": "0"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

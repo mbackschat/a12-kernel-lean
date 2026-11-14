@@ -821,7 +821,9 @@ Sources: [reviewed extent matrix](../docs/sources/inbound-handbacks.md#inbound-2
 
 Measured scope: one model family, rules iterating the root and rules iterating the entity's group, and one computation, on kernel 31.1.1, with both runtime strategies agreeing. A second capture measures a rule over the two-star entity `Claims*/Parts*`, which adds every part of every claim (parts 2, 4 and 1 sum to 7), and a non-repeatable divisor `[Div]`: 0 or empty leaves every row without a term value, so the sum is 0, and 2 gives each row its quotient. A term over Date, Time or Enumeration reads, keyed or category entity operands, the term's static scale, and a raw String are unmeasured.
 
-Sources: [inbound 2026-11-03d](../docs/sources/inbound-handbacks.md#src-inbound-2026-11-03d), [derived-row capture](../docs/sources/kernel-31-calibration-probes.md#src-kernel-31-derived-rows), [first kernel 31.1.1 capture](../docs/sources/kernel-31-calibration-probes.md#src-first-kernel-31-capture).
+**A filter does not reopen the declared slots.** A filter whose condition an absent row would satisfy, `SumOfTerms(Rows* Having FieldNotFilled(Rows/X), [Rows/Y] + 1)`, sums 1 over a capacity-three `Rows` holding one row with `Y` 0 and 2 over two such rows, exactly as the unfiltered sum does, so `> 1` stays silent for the first and fires for the second. Measured on kernel 31.3.1; the scan above a reopened product of 100 is unmeasured.
+
+Sources: [inbound 2026-11-03d](../docs/sources/inbound-handbacks.md#src-inbound-2026-11-03d), [derived-row capture](../docs/sources/kernel-31-calibration-probes.md#src-kernel-31-derived-rows), [first kernel 31.1.1 capture](../docs/sources/kernel-31-calibration-probes.md#src-first-kernel-31-capture), [operator-shape capture](../docs/sources/kernel-31-calibration-probes.md#src-fc7-operator-shapes).
 
 ---
 
