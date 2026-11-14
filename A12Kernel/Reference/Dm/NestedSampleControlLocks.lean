@@ -3,14 +3,15 @@ import A12Kernel.Reference.Dm.TemporalDomainLocks
 /-! # Separating controls for samples of nested repeatable models (FC4)
 
 The [nested-control capture](../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/MANIFEST.sha256)
-holds five models over a non-repeatable root `P` with a repeatable `O` of two rows holding a repeatable `I`,
+holds seven models over a non-repeatable root `P` with a repeatable `O` of two rows holding a repeatable `I`,
 each accepted document turning on one mechanism of two repetition levels, every rule an ERROR rule:
 
 | Model | Mechanism | Accepted |
 |---|---|---|
 | `NBind` | an inner row's unstarred read of `O/K` binds its own outer row | only inner values equal to their own parent's distinct `K`: an account binding every inner row to the first outer row accepts none |
 | `NUniqueRoot`, `NUniqueOuter` | `RepetitionNotUnique(/P/O/I/K)` declared at the root compares every inner row of the document, declared in `O` the rows of one outer row | none at the root, where two outer rows each need an inner `K` of a one-value Enumeration; one inner row per outer row in `O` |
-| `NDense`, `NSparse` | an unguarded `[N] < 1` iterates the declared slot product `1 × 2 × 2 = 4` densely, `1 × 2 × 3 = 6` by occupied prefixes | none when dense, since every slot, an absent outer row's included, needs a row while at most one inner row is allowed; that one row when sparse |
+| `NDense`, `NSparse` | an unguarded `[N] < 1` iterates the declared slot product `1 × 2 × 2 = 4` densely, `1 × 2 × 3 = 6` by occupied prefixes | none when dense, since every slot, an absent outer row's included, needs a row while at most two inner rows are allowed; the first outer row's one inner row when sparse |
+| `NOcc` | the occupied prefix includes the outer coordinate | three inner rows split two and one over two outer rows: an account opening an inner slot under every outer row once any outer row holds that many rows accepts none |
 | `NCount` | `NumberOfFilledGroups(/P/O*/I*)` counts inner rows across outer rows | none: two outer rows of two inner rows each exceed three |
 
 A rule iterating an outer level carries a positive read of that level, `FieldFilled(T)`, since an unguarded
@@ -89,6 +90,10 @@ private def controls : List (String × Capture) := [
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/NDense-noQFill.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/request-NDense-noQFill.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/artifact-NDense-noQFill.json" }),
+  ("NOcc",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/NOcc.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/request-NOcc.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/artifact-NOcc.json" }),
   ("NCount",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/NCount.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/request-NCount.json"
@@ -109,9 +114,9 @@ private def controls : List (String × Capture) := [
 private def allRows : Option (List (String × List (String × String × List String × List String))) :=
   controls.mapM fun (name, capture) => (rows capture).map (name, ·)
 
-/-- Every row of the 20 models has the Kernel's codes on the Lean document route. -/
+/-- Every row of the 21 models has the Kernel's codes on the Lean document route. -/
 example : (allRows.map fun ms => (ms.length, ms.all (·.2.all fun (_, _, k, l) => k == l))) =
-    some (20, true) := by
+    some (21, true) := by
   native_decide
 
 /-- The names of each model's accepted rows, those with no message. -/
@@ -135,9 +140,10 @@ example : accepted = some [
     ("NUniqueRoot-noUniq", ["across", "within"]),
     ("NDense", []),
     ("NSparse", ["one"]),
-    ("NDense-noLow", ["one", "qOnly", "secondOuter"]),
+    ("NDense-noLow", ["one", "oneFull", "qOnly", "secondOuter"]),
     ("NDense-noCap", ["full"]),
     ("NDense-noQFill", ["none"]),
+    ("NOcc", ["split21", "split12"]),
     ("NCount", []),
     ("NCount-noTwo", ["oneOuter"]),
     ("NCount-noHave2", ["three"]),

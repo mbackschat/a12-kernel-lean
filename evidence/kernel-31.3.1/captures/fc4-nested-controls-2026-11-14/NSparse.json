@@ -140,7 +140,7 @@
         "Rule": {
          "errorEntityRelPath": "../W",
          "errorCode": "Cap",
-         "errorCondition": "NumberOfFilledGroups(/P/O*/I*) > 1 Or FieldFilled(W)",
+         "errorCondition": "NumberOfFilledGroups(/P/O*/I*) > 2 Or FieldFilled(W)",
          "severity": "ERROR",
          "errorMessage": [
           {

@@ -119,18 +119,6 @@
           "engine" : "kernel-groovy-dynamic",
           "messages" : [
             {
-              "code" : "Cap",
-              "field" : "P/W",
-              "severity" : "ERROR",
-              "type" : "VALUE_ERROR",
-              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
-              "referenced" : [
-                "/P[1]/O[0]/I[0]/N",
-                "P/W"
-              ],
-              "fillToFix" : [ ]
-            },
-            {
               "code" : "Low",
               "field" : "P/O[2]/I/N",
               "severity" : "ERROR",
@@ -161,18 +149,6 @@
         {
           "engine" : "kernel-java-static",
           "messages" : [
-            {
-              "code" : "Cap",
-              "field" : "P/W",
-              "severity" : "ERROR",
-              "type" : "VALUE_ERROR",
-              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
-              "referenced" : [
-                "/P[1]/O[0]/I[0]/N",
-                "P/W"
-              ],
-              "fillToFix" : [ ]
-            },
             {
               "code" : "Low",
               "field" : "P/O[2]/I/N",
