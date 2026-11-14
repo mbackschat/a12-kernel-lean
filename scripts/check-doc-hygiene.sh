@@ -59,7 +59,7 @@ ratchet_base="${ratchet_range%%..*}"
 if ! git rev-parse --verify --quiet "${ratchet_base}^{commit}" >/dev/null; then
   echo "documentation hygiene guard: range base ${ratchet_base} is unresolvable, so the plan line ratchet did NOT run; deepen the checkout or set A12_REVISION_RANGE" >&2
 else
-  for document in docs/PLAN.md docs/*-UPSTREAM-PROPOSAL.md; do
+  for document in docs/PLAN.md docs/upstream/*-UPSTREAM-PROPOSAL.md; do
     [[ -f "$document" ]] || continue
     while IFS=$'\t' read -r line_number line_length; do
       [[ -z "$line_number" ]] && continue

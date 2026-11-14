@@ -1,6 +1,6 @@
 # FC8: patterns in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the request of item FC8 of the [Q2 full-coverage programme](PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the request of item FC8 of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -14,13 +14,13 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 | Item | Owner of the statement | Executable check |
 |---|---|---|
-| A declared pattern as a clause of the formal check, after the line-break check and CR LF normalization, before the length bounds; empty input bypassing it | [spec/06 §7](../spec/06-strings-and-enumerations.md#stored-value-checking-and-normalization)'s declared-format table | [`PatternControlLocks`](../A12Kernel/Reference/Dm/PatternControlLocks.lean) |
-| Whole-value matching under Java's default flags | [spec/06 §7 pattern execution](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution) | the sweep lock of `PatternControlLocks` |
-| `PatternMatched` and `PatternViolated`, the empty read, and an empty authored pattern failing when reached | the same section; [spec/14](../spec/14-operator-reference.md)'s two rows | the control locks |
-| The fragment's grammar and meaning | [`JavaPatternParse`](../A12Kernel/Elaboration/JavaPatternParse.lean)'s module comment, [`JavaPattern`](../A12Kernel/Semantics/JavaPattern.lean) | the built-in compiler cases in [`StringPatternElaboration`](../A12Kernel/Conformance/StringPatternElaboration.lean) |
-| A supplementary character in a declared pattern | [spec/01 §1.1](../spec/01-data-model.md#the-models-own-texts-meet-the-default-charset) | the admission lock of `PatternControlLocks` |
-| `FieldValueAsNumber` over a String declared `[0-9]+` | [spec/04 §4.5](../spec/04-numbers-and-decimals.md#45-number-valued-sources) | `PatFvn` |
-| Separating controls | [pattern sweep](sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) and [pattern control](sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls) checkpoints | `PatternControlLocks` |
+| A declared pattern as a clause of the formal check, after the line-break check and CR LF normalization, before the length bounds; empty input bypassing it | [spec/06 §7](../../spec/06-strings-and-enumerations.md#stored-value-checking-and-normalization)'s declared-format table | [`PatternControlLocks`](../../A12Kernel/Reference/Dm/PatternControlLocks.lean) |
+| Whole-value matching under Java's default flags | [spec/06 §7 pattern execution](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution) | the sweep lock of `PatternControlLocks` |
+| `PatternMatched` and `PatternViolated`, the empty read, and an empty authored pattern failing when reached | the same section; [spec/14](../../spec/14-operator-reference.md)'s two rows | the control locks |
+| The fragment's grammar and meaning | [`JavaPatternParse`](../../A12Kernel/Elaboration/JavaPatternParse.lean)'s module comment, [`JavaPattern`](../../A12Kernel/Semantics/JavaPattern.lean) | the built-in compiler cases in [`StringPatternElaboration`](../../A12Kernel/Conformance/StringPatternElaboration.lean) |
+| A supplementary character in a declared pattern | [spec/01 §1.1](../../spec/01-data-model.md#the-models-own-texts-meet-the-default-charset) | the admission lock of `PatternControlLocks` |
+| `FieldValueAsNumber` over a String declared `[0-9]+` | [spec/04 §4.5](../../spec/04-numbers-and-decimals.md#45-number-valued-sources) | `PatFvn` |
+| Separating controls | [pattern sweep](../sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) and [pattern control](../sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls) checkpoints | `PatternControlLocks` |
 
 In short:
 - A nonempty value of a value-validating String field with a declared pattern is formally valid only when its normalized text, every CR LF read as LF, matches the whole pattern. A raw-type String has no pattern, which the model check enforces.
@@ -61,13 +61,13 @@ A source lies in the fragment when it parses completely by this grammar; every o
 
     Q2-P10's and Q2-P11's own contract-revision fields keep their pins, as does Q3's `computationContractRevision`. CLI help, the option list and schema descriptions follow.
   - `unchanged`: for every input `test-data-v7` answers or refuses other than under `patterns`, every byte stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version) and apart from an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction. A model `test-data-v7` refused under `patterns` is answered, or refused under `patternOutsideFragment` or the first token it still draws in v7's order.
-  - `spec-delta`: [SPEC-2026-11-14-17](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-17) is this request's semantic basis. Gate 3 requires the interpreter's agreement on its rows; the handback states whether the interpreter agreed or was corrected.
+  - `spec-delta`: [SPEC-2026-11-14-17](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-17) is this request's semantic basis. Gate 3 requires the interpreter's agreement on its rows; the handback states whether the interpreter agreed or was corrected.
   - `fail-closed fixture`: Q2's fail-closed gate-4 fixture for `patterns` keeps its place under `patternOutsideFragment`, its source replaced by one outside the fragment where its own lies inside; the handback names it.
 - **This repository** owns the semantics in `spec/` and the contract in FC8, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
 ## Acceptance gates
 
-1. **Controls.** Run the models of the [pattern-control capture](../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/) the table names, at the clock `2026-11-14T23:30:00.700Z`, through the table's two operations under both acceptance relations:
+1. **Controls.** Run the models of the [pattern-control capture](../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14) the table names, at the clock `2026-11-14T23:30:00.700Z`, through the table's two operations under both acceptance relations:
 
    | Model | `model generate-test-data` | `model detect-contradictions` |
    |---|---|---|
@@ -81,7 +81,7 @@ A source lies in the fragment when it parses completely by this grammar; every o
    Each captured single-removal model answers `verifiedSat` under `model generate-test-data` under both relations, and each explanation's irreducibility is verified on the generator's own reduced models. `PatDotU`'s witness holds NEL, LS or PS between `a` and `b`; `PatComp`'s holds a `V` not starting with `x`, its computed `Flag` staying empty; `PatFvn`'s `S` is `012`.
 
 2. **Witness agreement.** Every witness gate 1 returns is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route, under kernel 31.3.1 at the same clock, both strategies agreeing, `PatComp`'s after the computation runs. This includes the single-removal models' witnesses.
-3. **Evaluation.** Read the captures from this repository at the pinned revision. On every row of the [pattern sweep](../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/) (10, compared per field) and of the pattern-control capture (86), the interpreter's message codes and multiplicity equal the Kernel's, and on `PatComp` its computed outcomes too. On each admission model the interpreter's model check gives the notifications the [pattern-control checkpoint](sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls) names.
+3. **Evaluation.** Read the captures from this repository at the pinned revision. On every row of the [pattern sweep](../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14) (10, compared per field) and of the pattern-control capture (86), the interpreter's message codes and multiplicity equal the Kernel's, and on `PatComp` its computed outcomes too. On each admission model the interpreter's model check gives the notifications the [pattern-control checkpoint](../sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls) names.
 4. **Encoding.** For each of the sweep's 48 patterns and each candidate the default charset admits, the generator's encoding of the field's declared pattern, asked whether that exact value satisfies it, answers the Kernel's verdict.
 5. **Fragment.** The generator's classification places every pattern of the sweep and the controls inside the fragment and each of `a(?=b)`, `(a)\1`, `\bA`, `(?i)a`, `\P{L}`, `[a-z&&b]`, `a{1001}`, `a$b` and `(^a)` outside it.
 6. **Seeded mutations** (this request's gate 6, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's encoding, is killed by a control answer. A kill is any answer other than the expected one, a changed witness value and `replayRejected` included.
