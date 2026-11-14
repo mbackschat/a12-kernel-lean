@@ -1,0 +1,67 @@
+{
+ "model": "IPad.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "explicitA",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "explicitB",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "B",
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "typedPad",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": " A",
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "noN",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

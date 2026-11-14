@@ -1,0 +1,69 @@
+{
+ "model": "IPadRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "explicitA",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoRows",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "explicitB",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "B",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

@@ -55,8 +55,8 @@ private def worlds : List Capture := [
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU1500.json" }]
 
 /-- The formal finding codes and then the message codes of the authored rules and of each computation's
-generated rule for one document on the Lean document route, a blank as `blank`, as `sampleAcceptance`
-runs full validation. -/
+generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
+as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
 def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
   let language ← Language.ofCode? dm.conditionLanguage
   let input ← (readDocument dm doc).toOption
@@ -68,6 +68,7 @@ def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String)
   let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
     match finding with
     | .leadingOrTrailingSpace => some "blank"
+    | .required => some "mandatoryField"
     | other => other.fixedFormalErrorCode?
   let generated ← dm.computations.mapM (·.generatedRule? language)
   let messages ← (dm.rules ++ generated).flatMapM fun rule => do

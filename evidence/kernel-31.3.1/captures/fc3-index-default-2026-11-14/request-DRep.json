@@ -1,0 +1,49 @@
+{
+ "model": "DRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "oneEmpty",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoEmpty",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneB",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "B"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

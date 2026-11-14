@@ -1,5 +1,6 @@
 import Lean.Data.Json
 import A12Kernel.Reference.Dm.TemporalDomainLocks
+import A12Kernel.Reference.Dm.ComputeCapture
 
 /-! # FC3's index controls
 
@@ -130,6 +131,78 @@ UNKNOWN over a compromised column, as is a duplicated selected key. -/
 example : (codeRows keyedRuntime).map (·.map fun (n, k, l) => (n, k == l, k.length)) =
     some [("match", true, 8), ("noMatch", true, 3), ("dupMatch", true, 10), ("dupNoMatch", true, 2),
       ("emptyKeyMatch", true, 9), ("emptyKeyNoMatch", true, 1), ("dupSelected", true, 2)] := by
+  native_decide
+
+/-! ## The index default of a non-repeatable nomination
+
+The [index-default capture](../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/MANIFEST.sha256) gives an Enumeration index of
+values `A` and `B` the `sValue` `A` and fires `KisA` on `[K] == "A"`, in a repeatable group (`DRep`), in a
+non-repeatable group inside a repeatable one (`DNest`) and in a non-repeatable root child (`DRoot`). -/
+
+private def defaultCaptures : List Capture :=
+  [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DRep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DRep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DRep.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DNest.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DNest.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DNest.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DRoot.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DRoot.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DRoot.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DRootMand.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DRootMand.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DRootMand.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DRootPad.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DRootPad.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DRootPad.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DRootBlank.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DRootBlank.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DRootBlank.json" } ]
+
+/-- A non-repeatable nomination stages its default wherever its generated mandatory check would fire, in
+every instance of its group, each outer row's included, so its empty index fires `KisA` instead; an absent
+group instance (`noN`) or one holding nothing (`emptyN`) stages nothing, beside other content. The
+repeatable control stages it only for a lone row. An explicitly mandatory nomination stages nothing and keeps
+its one mandatory finding; a padded `sValue` ` A` and a blank one are staged as written, filled (`KF`) and
+equal to no entry. Lean's codes equal the Kernel's on every row. -/
+example : defaultCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [[("oneEmpty", ["KisA"], true), ("twoEmpty", ["mandatoryField", "mandatoryField"], true), ("oneB", [], true)],
+      [("oneEmpty", ["KisA"], true), ("twoEmpty", ["KisA", "KisA"], true), ("oneB", [], true), ("noN", [], true),
+        ("emptyN", [], true)],
+      [("empty", ["KisA"], true), ("oneB", [], true), ("noN", [], true), ("emptyN", [], true)],
+      [("empty", ["mandatoryField"], true), ("filledB", ["KF"], true)],
+      [("empty", ["KF"], true), ("filledB", ["KF"], true)], [("empty", ["KF"], true), ("filledB", ["KF"], true)]] := by
+  native_decide
+
+private def padControls : List Capture :=
+  [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/IPad.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-IPad.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-IPad.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/IPadRep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-IPadRep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-IPadRep.json" } ]
+
+/-- FC3's default controls: with the `sValue` ` A` and rules refusing `A`, `B` and an empty key, only an
+eligible index left to its default is accepted, in a non-repeatable nomination (`IPad`) and in a repeatable
+group's lone row (`IPadRep`); typing ` A` draws its leading-blank finding instead, and two empty rows lose
+eligibility to the mandatory check. Codes and acceptance agree on every row. -/
+example : padControls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [[("witness", [], true), ("explicitA", ["NotA"], true), ("explicitB", ["NotB"], true),
+        ("typedPad", ["blank"], true), ("noN", ["KEmpty", "VFill"], true), ("none", ["KEmpty", "VFill"], true)],
+      [("witness", [], true), ("explicitA", ["NotA"], true), ("twoRows", ["mandatoryField", "mandatoryField"], true),
+        ("explicitB", ["NotB"], true), ("none", ["One"], true)]] := by
+  native_decide
+
+example : padControls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+/-- A computation reading the empty key of a non-repeatable nomination with a default reads a clean empty:
+it stores nothing and reports no operand error, where the repeatable control's lone row computes the
+default `A` and two empty rows report their mandatory findings among the operand errors. -/
+example : ComputeCapture.agreed
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/DComp.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/request-DComp.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DComp.json") = true := by
   native_decide
 
 end A12Kernel.Dm.IndexSampleControlLocks

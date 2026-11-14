@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-04"></a>
+### SPEC-2026-11-14-04 — A non-repeatable index nomination's default replaces its mandatory check, read by validation and not by a computation
+
+- `status`: pending
+- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s non-repeatable nomination paragraph, pointed to from [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s index-default staging.
+- `delta`: Adds that a non-repeatable nomination whose Enumeration declares an `sValue` draws no `mandatoryField` wherever that check would fire, in every instance of its group, each outer row's included; full validation reads the `sValue` there, while a computation reads the field as a clean empty, storing nothing and reporting no operand error; an absent or empty group instance is unaffected, an explicitly mandatory nomination receives no default, and a padded or blank `sValue` is staged as written, filled and equal to no value.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [index-default checkpoint](sources/kernel-31-calibration-probes.md#src-fc3-index-default).
+- `acceptance`: a12-dmkits' interpreter agrees with the index-default capture's 34 rows, validation codes and computation outcomes, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-03"></a>
 ### SPEC-2026-11-14-03 — An empty semantic-index key reads as no match, the keyed read's traversal and temporal gate, and the open K cells
 

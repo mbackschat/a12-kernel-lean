@@ -364,29 +364,41 @@ private def withoutIndexFindings (checked : CheckedDocument model) : CheckedDocu
 
 private def applyIndexPreliminaryForGroups
     (checked : CheckedDocument model)
-    (selected : FieldId → Bool) :
+    (selected : FieldId → Bool) (stageNonrepeatable : Bool) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
   let checked := checked.withoutIndexFindings
-  let defaulted := checked.indexDefaults model.repeatableGroups
   let groups := model.repeatableGroups.filter fun group => group.indexField.any selected
+  -- A non-repeatable nomination with an S-value draws no generated mandatory finding where that check
+  -- would fire, in every instance of its group; an absent or empty group instance is unaffected. Full
+  -- validation reads the S-value there, while a computation reads the key as a clean empty, neither the
+  -- S-value nor poison, unlike a repeatable default (fc3-index-default-2026-11-14, `DNest`, `DRoot` and
+  -- `DComp`). Every nomination is affected whether or not this call checks it.
+  let nonrepeatable ← checked.nonrepeatableIndexFindings .full checked.source.instantiatedRows
+    checked.checkedCells
+  let staged := nonrepeatable.filterMap fun finding => do
+    let declaration ← (model.lookupUniqueId finding.address.field).toOption
+    let stored ← declaration.indexDefaultStored?
+    pure ({ address := finding.address, stored } : CheckedIndexDefault)
+  let defaulted := checked.indexDefaults model.repeatableGroups ++
+    if stageNonrepeatable then staged else []
   pure {
     base := checked
     defaulted
     findings := (← checked.indexFindings defaulted [] .full groups) ++
-      (← checked.nonrepeatableIndexFindings .full checked.source.instantiatedRows checked.checkedCells
-        selected)
+      nonrepeatable.filter fun finding =>
+        selected finding.address.field && !staged.any (·.address == finding.address)
   }
 
 /-- Run every model-declared index mandatory/uniqueness preliminary rule over the immutable base checked document without mutating it. -/
 def applyFullIndexPreliminary (checked : CheckedDocument model) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
-  checked.applyIndexPreliminaryForGroups fun _ => true
+  checked.applyIndexPreliminaryForGroups (fun _ => true) (stageNonrepeatable := true)
 
-/-- Stage the full-call index defaults while deriving preliminary findings only for groups whose index field is selected. This is the computation prepass boundary: unused indexes keep their transient defaults but do not run mandatory or uniqueness checks. -/
+/-- Stage the full-call index defaults while deriving preliminary findings only for groups whose index field is selected. This is the computation prepass boundary: unused indexes keep their transient defaults but do not run mandatory or uniqueness checks, and a non-repeatable nomination's S-value only withholds its mandatory finding. -/
 def applySelectedFullIndexPreliminary (checked : CheckedDocument model)
     (selectedIndexFields : List FieldId) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
-  checked.applyIndexPreliminaryForGroups selectedIndexFields.contains
+  checked.applyIndexPreliminaryForGroups selectedIndexFields.contains (stageNonrepeatable := false)
 
 end CheckedDocument
 

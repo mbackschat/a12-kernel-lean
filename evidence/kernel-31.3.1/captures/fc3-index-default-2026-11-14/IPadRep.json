@@ -1,0 +1,165 @@
+{
+ "header": {
+  "id": "IPadRep_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "IPadRep_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "sValue": " A"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/NotA",
+           "name": "NotA",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NotA",
+            "errorCondition": "[K] == \"A\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotA"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/NotB",
+           "name": "NotB",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NotB",
+            "errorCondition": "[K] == \"B\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotB"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/KEmpty",
+           "name": "KEmpty",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "KEmpty",
+            "errorCondition": "FieldNotFilled(K) And FieldFilled(V)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "KEmpty"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/One",
+        "name": "One",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "One",
+         "errorCondition": "NumberOfFilledGroups(/P/R*) < 1 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "One"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

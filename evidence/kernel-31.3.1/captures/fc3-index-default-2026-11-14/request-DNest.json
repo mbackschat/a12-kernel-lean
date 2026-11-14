@@ -1,0 +1,82 @@
+{
+ "model": "DNest.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "oneEmpty",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "V": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoEmpty",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "V": "x"
+       }
+      },
+      {
+       "N": {
+        "V": "y"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneB",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "K": "B"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noN",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "W": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyN",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {},
+       "W": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
