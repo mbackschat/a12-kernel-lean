@@ -15,8 +15,10 @@ computed field is an ordinary cell of the document, checked only once filled. Ev
 cell with any finding rejects the document under both relations, while a rule's message counts against
 error-free acceptance only when its own severity is ERROR.
 
-The cell findings stand for the built-in messages; spec/10 §2 grounds that substitution in the fact that
-every producer of a not-check-relevant cell reports a built-in finding. The relations are `none` when the
+The cell findings and the index preliminary's findings stand for the built-in messages: an index field's
+generated `mandatoryField` and `uniqueIndex` are derived from the same validated document authored rules
+read, and they mark no cell of it. spec/10 §2 grounds the substitution in the fact that every producer of
+a not-check-relevant cell reports a built-in finding. The relations are `none` when the
 document does not read, a declaration or rule is refused, or the condition language is unknown, so a
 caller cannot mistake an unrepresented model for an accepting one. -/
 
@@ -39,7 +41,8 @@ def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : 
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let checked ← (checkDocument prepared locale input.data).toOption
   let validated ← checked.fullValidationDocument.toOption
-  let builtin := validated.checkedCells.any (!·.cell.findings.isEmpty)
+  let preliminary ← validated.applyFullIndexPreliminary.toOption
+  let builtin := validated.checkedCells.any (!·.cell.findings.isEmpty) || !preliminary.findings.isEmpty
   let generated ← dm.computations.mapM (·.generatedRule? language)
   let messages ← (dm.rules ++ generated).flatMapM fun rule => do
     let checkedRule ← (checkValidationRule dm language rule world).toOption
