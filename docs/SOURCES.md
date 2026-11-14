@@ -84,7 +84,10 @@ The main reusable roots are:
 - codegen backing beans: [`kernel-tool/kernel-core-codegen/.../backingbeans/`](../../a12-kernel/kernel-tool/kernel-core-codegen/src/main/java/com/mgmtp/a12/kernel/core/codegen/internal/generator/backingbeans/);
 - immutable DocumentV2 API: [`kernel-md-document-v2`](../../a12-kernel/kernel-md-document-v2/src/main/java/com/mgmtp/a12/kernel/md/document/apiV2/immutable/);
 - runtime service/result assembly: [`kernel-md-facade`](../../a12-kernel/kernel-md-facade/src/main/java/com/mgmtp/a12/kernel/md/rt/);
-- model API and codegen parameters: [`kernel-md-documentmodel`](../../a12-kernel/kernel-md-documentmodel/src/main/java/com/mgmtp/a12/kernel/md/model/api/) and [`kernel-md-model`](../../a12-kernel/kernel-md/kernel-md-model/src/main/java/com/mgmtp/a12/kernel/md/model/).
+- model API and codegen parameters: [`kernel-md-documentmodel`](../../a12-kernel/kernel-md-documentmodel/src/main/java/com/mgmtp/a12/kernel/md/model/api/) and [`kernel-md-model`](../../a12-kernel/kernel-md/kernel-md-model/src/main/java/com/mgmtp/a12/kernel/md/model/);
+- shared conversion utilities, Date construction among them: [`kernel-conversion-java/.../a12internal/util/`](../../a12-kernel/kernel-conversion-java/src/main/java/com/mgmtp/a12/utils/conversion/a12internal/util/).
+
+Read only `src/main` trees. A sibling `build/generated/` tree can hold delombok copies of an older runtime package such as `_30_8`, which differ from 31.3.1: one gave a wrong Date-constructor year ceiling on 2026-11-14 ([constructor checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-constructor-boundaries)).
 
 ## Clause-to-source drill map
 
