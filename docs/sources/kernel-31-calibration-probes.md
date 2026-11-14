@@ -341,3 +341,14 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `local`: the rule-check replay agrees with all 198 rows through [`RuleCheckProjection`](../../A12Kernel/Evidence/RuleCheckProjection.lean), with no Lean change.
 - `limits`: one keyed field per list operator; a literal key; the category's place against the repeated-operand gate is not separated.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-k-operand-gates-2026-11-14/), [manifest](../../evidence/kernel-31.3.1/captures/fc3-k-operand-gates-2026-11-14/MANIFEST.sha256) SHA-256 `c37d57bb03988473969b860662840709f8d67e08503da555cd07dafc5a6f8a68`.
+
+<a id="src-fc3-keyed-runtime"></a>
+#### On kernel 31.3.1 a keyed read in each consumer family reads a match through a compromised column and an unmatched key as empty or UNKNOWN, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; one `:adapter:kernelProbe` request of 7 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, and one `batch` of 2 `rule check` rows, `source.state: CLEAN`.
+- `models`: `KR`, a root key `Q` and a repeatable `R` indexed by `K` holding a Number, Date, Time, DateTime, String and DateRange, with eleven rules reading `[R/… For Q]` through `Sum`, `AddDays`, `Length`, `DayFromDate`, `HoursFromTime`, `DateFromDateTime`, `StartOfDateRange`, `FieldNotFilled` over the Time, DateTime and DateRange targets, and a bracketed Time read.
+- `runtime`: a matched key reads its row's values, also beside a duplicated or an empty index elsewhere in the column; a key no row carries reads every target empty over a clean column, so only the three presence rules fire, and reads UNKNOWN over a compromised column, as a duplicated selected key does, so no rule fires.
+- `static`: a keyed read inside a `Having` body over `R*` draws `MVK_SEMANTIC_INDEX_NOT_ALLOWED`, its unkeyed control being admitted.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with all 7 runtime rows' codes, the index findings included, and the rule-check replay with both static rows, with no Lean change.
+- `limits`: one index level under a nonrepeatable root; a field-valued key; no row the selected group lacks below the key.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-keyed-runtime-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3-keyed-runtime-2026-11-14/MANIFEST.sha256) SHA-256 `e57417c1bb1f4d79638ae6e85fcd5a7327a71cd3e85ddc931833e2ce598c1ab2`.

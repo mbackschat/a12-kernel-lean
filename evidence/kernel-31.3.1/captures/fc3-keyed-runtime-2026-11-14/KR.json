@@ -1,0 +1,368 @@
+{
+ "header": {
+  "id": "KR_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KR_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Q",
+        "name": "Q",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Num2",
+        "name": "Num2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D2",
+        "name": "D2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "K",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/Num",
+           "name": "Num",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/D",
+           "name": "D",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "TimeType",
+             "TimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/DT",
+           "name": "DT",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "yyyy-MM-dd'T'HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/S",
+           "name": "S",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/Rg",
+           "name": "Rg",
+           "Field": {
+            "fieldType": {
+             "type": "DateRangeType",
+             "DateRangeType": {
+              "format": "yyyy-MM-dd",
+              "rangeSeparator": "/"
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sumR",
+        "name": "sumR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "sumR",
+         "errorCondition": "Sum(R/Num For Q, Num2) == 12",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sumR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/addR",
+        "name": "addR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "addR",
+         "errorCondition": "AddDays(R/D For Q, 1) == [D2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "addR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/lenR",
+        "name": "lenR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "lenR",
+         "errorCondition": "Length(R/S For Q) == 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "lenR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/dayR",
+        "name": "dayR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "dayR",
+         "errorCondition": "DayFromDate(R/D For Q) == 14",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "dayR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/hrR",
+        "name": "hrR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "hrR",
+         "errorCondition": "HoursFromTime(R/T For Q) == 10",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "hrR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/dtR",
+        "name": "dtR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "dtR",
+         "errorCondition": "DateFromDateTime(R/DT For Q) == [D2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "dtR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/sodrR",
+        "name": "sodrR",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "sodrR",
+         "errorCondition": "StartOfDateRange(R/Rg For Q) == [D2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "sodrR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fnT",
+        "name": "fnT",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "fnT",
+         "errorCondition": "FieldNotFilled(R/T For Q)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fnT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fnDT",
+        "name": "fnDT",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "fnDT",
+         "errorCondition": "FieldNotFilled(R/DT For Q)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fnDT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/fnRg",
+        "name": "fnRg",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "fnRg",
+         "errorCondition": "FieldNotFilled(R/Rg For Q)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "fnRg"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/readT",
+        "name": "readT",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "readT",
+         "errorCondition": "[R/T For Q] == \"10:00:00\"",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "readT"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

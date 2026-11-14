@@ -1,0 +1,24 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "37a085eae204c44009dcba932c514344e57f70e93edf58833a450f4107c9c79b",
+  "observations" : [ {
+    "id" : "hav-key",
+    "inputHash" : "c08c4f42eae996ccfeffa21400de8d2944fd3799c0202ef0bb919ae2eb92e08f",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_SEMANTIC_INDEX_NOT_ALLOWED" ]
+  }, {
+    "id" : "hav-ctl",
+    "inputHash" : "f15bcc5863a39968e4f0425ebced76f551d568c0a59c49b50c657e78274e55b9",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  } ]
+}

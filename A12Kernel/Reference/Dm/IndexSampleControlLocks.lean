@@ -113,4 +113,23 @@ example : [pick 8 ["witness", "swapped", "firstOnly", "noMatch", "dupKey"], pick
       some [["ReadQ", "ZeroQ"], ["ReadQ", "ZeroQ"], []]] := by
   native_decide
 
+/-! ## Keyed reads in each consumer family
+
+The [keyed-runtime capture](../../../evidence/kernel-31.3.1/captures/fc3-keyed-runtime-2026-11-14/MANIFEST.sha256) reads a keyed field through a sum, a shift, `Length`,
+the Date and Time extractors, the DateTime split, the range start, `FieldNotFilled` and a bracketed read,
+under a match, a key no row carries, and each over a column a duplicate or an empty index compromises. -/
+
+private def keyedRuntime : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-keyed-runtime-2026-11-14/KR.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-keyed-runtime-2026-11-14/request-KR.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-keyed-runtime-2026-11-14/artifact-KR.json" }
+
+/-- A matched key reads its row whatever compromises the column elsewhere; a key no row carries reads the
+empty target over a clean column, so the presence rules fire on Time, DateTime and DateRange targets, and is
+UNKNOWN over a compromised column, as is a duplicated selected key. -/
+example : (codeRows keyedRuntime).map (·.map fun (n, k, l) => (n, k == l, k.length)) =
+    some [("match", true, 8), ("noMatch", true, 3), ("dupMatch", true, 10), ("dupNoMatch", true, 2),
+      ("emptyKeyMatch", true, 9), ("emptyKeyNoMatch", true, 1), ("dupSelected", true, 2)] := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

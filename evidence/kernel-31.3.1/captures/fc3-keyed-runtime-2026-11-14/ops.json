@@ -1,0 +1,28 @@
+[
+ {
+  "id": "hav-key",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/P/Q",
+   "--condition",
+   "FieldFilled(Q) And Sum(R*/Num Having [R/Num For Q] > 0) > 0",
+   "--code",
+   "havKey"
+  ]
+ },
+ {
+  "id": "hav-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/P/Q",
+   "--condition",
+   "FieldFilled(Q) And Sum(R*/Num Having [R/Num] > 0) > 0",
+   "--code",
+   "havCtl"
+  ]
+ }
+]
