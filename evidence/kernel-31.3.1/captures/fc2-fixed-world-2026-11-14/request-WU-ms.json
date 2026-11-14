@@ -1,0 +1,112 @@
+{
+ "model": "WU.json",
+ "clock": "2026-11-14T10:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "D#0",
+   "documentInline": {
+    "P": {
+     "D": "2026-11-13"
+    }
+   }
+  },
+  {
+   "name": "D#1",
+   "documentInline": {
+    "P": {
+     "D": "2026-11-14"
+    }
+   }
+  },
+  {
+   "name": "D#2",
+   "documentInline": {
+    "P": {
+     "D": "2026-11-15"
+    }
+   }
+  },
+  {
+   "name": "D#3",
+   "documentInline": {
+    "P": {
+     "D": "2019-12-31"
+    }
+   }
+  },
+  {
+   "name": "D#4",
+   "documentInline": {
+    "P": {
+     "D": "2020-01-01"
+    }
+   }
+  },
+  {
+   "name": "DT#5",
+   "documentInline": {
+    "P": {
+     "DT": "2026-11-15T00:30:00"
+    }
+   }
+  },
+  {
+   "name": "DT#6",
+   "documentInline": {
+    "P": {
+     "DT": "2026-11-14T23:30:00"
+    }
+   }
+  },
+  {
+   "name": "DT#7",
+   "documentInline": {
+    "P": {
+     "DT": "2026-11-14T11:00:00"
+    }
+   }
+  },
+  {
+   "name": "DT#8",
+   "documentInline": {
+    "P": {
+     "DT": "2026-11-14T10:00:00"
+    }
+   }
+  },
+  {
+   "name": "DT#9",
+   "documentInline": {
+    "P": {
+     "DT": "2026-11-14T10:00:01"
+    }
+   }
+  },
+  {
+   "name": "N#10",
+   "documentInline": {
+    "P": {
+     "N": 2020
+    }
+   }
+  },
+  {
+   "name": "N#11",
+   "documentInline": {
+    "P": {
+     "N": 2019
+    }
+   }
+  }
+ ]
+}

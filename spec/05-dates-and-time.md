@@ -724,7 +724,9 @@ Sources: [`ValueAsDate` locus](../docs/sources/temporal-and-message-probes.md#sr
 - **Both read their date on the proleptic calendar**: an instant pinned at `1500-03-10T12:00Z` reads 10 March 1500, and one at `1582-10-14T12:00Z` reads 14 October.
 - **`BaseYear` is polymorphic by its typed use.** An explicitly date-typed source receives the Base Year's start (`2020-01-01`); a numeric comparison, an ordinary arithmetic expression or a Number computation receives the fixed scale-0 year number (`2020`); and `StartOfDateRange(BaseYear)` and `EndOfDateRange(BaseYear)` are `01.01` and `31.12` of that year. Its polarity is VALUE. How `BaseYear` meets the comparison walk is [§1](#cross-kind-comparison-classes)'s.
 
-Sources: [inbound 2026-10-21](../docs/sources/inbound-handbacks.md#src-inbound-2026-10-21), [inbound 2026-09-26d constant typing](../docs/sources/inbound-handbacks.md#inbound-2026-09-26d-constant-typing).
+Measured on kernel 31.3.1 at a request clock of `2026-11-14T23:30:00Z` under `Europe/Berlin` and UTC, where `Today` is 15 and 14 November, and at `2026-11-14T10:00:00.700Z`, where `Now` lies after a stored `10:00:00` and before `10:00:01`; `BaseYear` 2020 meets a Date as `2020-01-01` and a Number as `2020`.
+
+Sources: [fixed-world capture](../docs/sources/kernel-31-calibration-probes.md#src-fc2-fixed-world), [inbound 2026-10-21](../docs/sources/inbound-handbacks.md#src-inbound-2026-10-21), [inbound 2026-09-26d constant typing](../docs/sources/inbound-handbacks.md#inbound-2026-09-26d-constant-typing).
 
 > **Non-normative implementation note.** Inject `Today` and `Now` as an explicit point-in-time parameter ([`01-data-model.md`](01-data-model.md)); `BaseYear` is a typed dispatch on model configuration, not a clock read.
 

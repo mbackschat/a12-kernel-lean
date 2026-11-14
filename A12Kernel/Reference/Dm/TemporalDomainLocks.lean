@@ -1,7 +1,7 @@
 import Lean.Data.Json
 import A12Kernel.Reference.Dm.SampleAcceptanceCapture
 
-/-! # The stored-text domain of every temporal declaration (FC2)
+/-! # The stored-text domain of every temporal declaration, and the fixed world (FC2)
 
 The [domain capture](../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/MANIFEST.sha256)
 declares one field per admitted Date format, per Time and DateTime carrier of the clock, complete-date
@@ -11,6 +11,12 @@ in seven worlds: `Europe/Berlin` without a Base Year and with 2023, 2024, 1583 a
 one and with 1500. Each row's Kernel codes are compared with the formal findings of the Lean document
 route, which reads the same model through the DM reader and converts each DateRange as the Kernel's
 document deserializer does.
+
+The [fixed-world capture](../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/MANIFEST.sha256)
+runs `Today`, `Now` and `BaseYear` rules under `Europe/Berlin` and UTC, each at a request clock half an
+hour before UTC midnight, which is after Berlin midnight, and at one carrying a millisecond remainder.
+Its rows add the rules' codes on both sides, the Lean world being the request's clock and the model
+zone's rules ([`requestWorld`](SampleAcceptanceCapture.lean)).
 
 Lean names one cause for a leading or a trailing blank where the Kernel names `fuehrendesBlank` or
 `nachfolgendesBlank`; the comparison folds both into that cause, which decides no acceptance. -/
@@ -48,18 +54,24 @@ private def worlds : List Capture := [
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomU1500.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU1500.json" }]
 
-/-- The formal finding codes of one document on the Lean document route, a blank as `blank`. -/
+/-- The formal finding codes and then the authored rules' message codes of one document on the Lean
+document route, a blank as `blank`, as `sampleAcceptance` runs full validation. -/
 private def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+  let language ← Language.ofCode? dm.conditionLanguage
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
   let locale ← (localeKey "en_US").toOption
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let checked ← (checkDocument prepared locale input.data).toOption
   let validated ← checked.fullValidationDocument.toOption
-  validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
+  let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
     match finding with
     | .leadingOrTrailingSpace => some "blank"
     | other => other.fixedFormalErrorCode?
+  let messages ← dm.rules.flatMapM fun rule => do
+    let checkedRule ← (checkValidationRule dm language rule world).toOption
+    (runValidationRule world validated checkedRule).toOption
+  pure (findings ++ messages.map (·.errorCode))
 
 /-- The codes of one artifact row's first engine, both blank codes as `blank`; `none` when the engines
 disagree. -/
@@ -71,7 +83,8 @@ private def kernelCodes (row : Json) : Option (List String) := do
     let code ← (message.getObjValAs? String "code").toOption
     pure (if code == "fuehrendesBlank" || code == "nachfolgendesBlank" then "blank" else code)
 
-/-- Per row: its name, its stored text and its Kernel and Lean codes, in request order. -/
+/-- Per row: its name, its one stored value's text (empty for an empty row) and its Kernel and Lean codes,
+each sorted, in request order. -/
 private def rows (w : Capture) : Option (List (String × String × List String × List String)) := do
   let dm ← ((parseModelJson w.model).bind (readModel ·)).toOption
   let request ← (Json.parse w.request).toOption
@@ -83,9 +96,13 @@ private def rows (w : Capture) : Option (List (String × String × List String �
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let .obj cells ← (doc.getObjVal? "P").toOption | none
-    let [(_, .str text)] := cells.toList | none
+    let text := match cells.toList with
+      | [(_, .str text)] => text
+      | [(_, value)] => value.compress
+      | _ => ""
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (name, text, ← kernelCodes kernelRow, ← leanCodes world dm doc)
+    let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+    pure (name, text, sort (← kernelCodes kernelRow), sort (← leanCodes world dm doc))
 
 private def allRows : Option (List (List (String × String × List String × List String))) :=
   worlds.mapM rows
@@ -146,6 +163,51 @@ example : [pick 0 ["D_iso#6", "R_dot_s#13"], pick 5 ["D_iso#6", "R_dot_s#13"],
         ("01.03-29.02", ["datumBereichFormatFalsch"])],
       some [("02-29", ["datumFalsch"]), ("29.02-01.03", ["datumBereichNichtGueltig"]),
         ("01.03-29.02", ["datumBereichDatumFalsch"])]] := by
+  native_decide
+
+/-! ## The fixed world -/
+
+private def fixedWorlds : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/WB.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/request-WB-mid.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/artifact-WB-mid.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/WB.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/request-WB-ms.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/artifact-WB-ms.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/WU.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/request-WU-mid.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/artifact-WU-mid.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/WU.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/request-WU-ms.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-fixed-world-2026-11-14/artifact-WU-ms.json" }]
+
+private def fixedRows : Option (List (List (String × String × List String × List String))) :=
+  fixedWorlds.mapM rows
+
+/-- Every row of the four (zone, clock) requests has the Kernel's codes on the Lean document route. -/
+example : (fixedRows.map fun ws => (ws.map List.length, ws.all (·.all fun (_, _, k, l) => k == l))) =
+    some ([13, 13, 13, 13], true) := by
+  native_decide
+
+/-- The codes of the named rows in the fixed-world request at `index`. -/
+private def pickFixed (index : Nat) (names : List String) : Option (List (String × List String)) := do
+  let rs ← (← fixedRows)[index]?
+  names.mapM fun name => do
+    let (_, text, codes, _) ← rs.find? (·.1 == name)
+    pure (text, codes)
+
+/-- At 23:30 UTC `Today` is the next day under Berlin and the same day under UTC, and `Now` equals the
+wall label of its own zone. With a 700-millisecond remainder `Now` lies after a whole second's label and
+before the next one. `BaseYear` against a Date reads as its first day, against a Number as the year. -/
+example : [pickFixed 0 ["D#1", "D#2", "DT#5"], pickFixed 2 ["D#1", "D#2", "DT#6"],
+      pickFixed 3 ["DT#8", "DT#9", "D#3", "D#4", "N#10", "N#11"]] =
+    [some [("2026-11-14", ["ByDate", "NwDate", "TdDiff", "TdLt"]), ("2026-11-15", ["ByDate", "NwDate", "TdEq"]),
+        ("2026-11-15T00:30:00", ["NwEq", "NwGe"])],
+      some [("2026-11-14", ["ByDate", "NwDate", "TdEq"]), ("2026-11-15", ["ByDate"]),
+        ("2026-11-14T23:30:00", ["NwEq", "NwGe"])],
+      some [("2026-11-14T10:00:00", ["NwLt"]), ("2026-11-14T10:00:01", ["NwGe"]),
+        ("2019-12-31", ["NwDate", "TdLt"]), ("2020-01-01", ["ByDate", "NwDate", "TdLt"]),
+        ("2020", ["ByNum"]), ("2019", [])]] := by
   native_decide
 
 end A12Kernel.Dm.TemporalDomainLocks
