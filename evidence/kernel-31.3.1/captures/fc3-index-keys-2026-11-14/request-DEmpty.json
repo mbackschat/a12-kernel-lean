@@ -1,0 +1,43 @@
+{
+ "model": "DEmpty.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "nonRep",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "rep",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "filled",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "B",
+      "V": "x"
+     }
+    }
+   }
+  }
+ ]
+}

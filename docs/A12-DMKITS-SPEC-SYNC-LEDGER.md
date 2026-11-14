@@ -44,7 +44,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `canonical`: [spec/08](../spec/08-paths-and-references.md#key-identity-at-lookup)'s key identity at lookup and [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s non-repeatable nomination paragraph.
 - `delta`: Adds the runtime measurement that a temporal key selects only a row whose index stores its own spelling, a Date key of another format or a DateTime key naming the same instant reading the empty target, and that a non-repeatable nomination's mandatory check reads spec/07 §5.1's content, a repeatable child row, empty or filled, and a filled nested group arming it and an empty nested group not.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [key checkpoint](sources/kernel-31-calibration-probes.md#src-fc3-index-keys).
-- `acceptance`: a12-dmkits' interpreter agrees with the key capture's 8 rows, or records per row why its account differs.
+- `acceptance`: a12-dmkits' interpreter agrees with the key capture's 11 rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.
