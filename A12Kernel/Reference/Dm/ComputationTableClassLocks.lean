@@ -6,7 +6,7 @@ import A12Kernel.Reference.Dm.TemporalDomainLocks
 
 [FC1](../../../docs/PLAN.md#q2-full-coverage-programme)'s second request widens Q3's analysis past
 `QTable`'s nonrepeatable Number targets and Number arithmetic. The
-[capture](../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/MANIFEST.sha256) holds three models.
+[capture](../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/MANIFEST.sha256) holds four models.
 `QTable2` ranges over a Number `A` (0 to 9) absent, empty and at each value, a String `S` absent, empty, `ab` and `x`,
 and a repeatable `R` of two slots absent, with one blank row, one row `X` 0, one row `X` 5 and two rows
 `X` 0 and 5, and the root missing. Its tables use `QTable`'s probes, each precondition's state read off a
@@ -33,6 +33,10 @@ status probe:
 `QValue` reads a Number `N` absent, empty, 0, −1.5, 2.5 and −0.4 through `AbsValue`, `RoundDownValue`,
 `RoundUpValue` and `RoundAccountingValue`, each in an operation, in preconditions against 0 and in rules against 0:
 every form reads an empty `N` as 0, and a rule over an instance without content stays silent.
+
+`QAnd` puts an unfilled String or Boolean comparison on the left of `And` and of `Or`, beside a right operand reading
+`QTable`'s `Src`, poisoned at `A` 3: a left operand that does not hold, false or unfilled, leaves `And`'s right
+operand unread, so its alternative falls through, and makes `Or` read it, so its scan aborts.
 
 Every row agrees with the Kernel's computed outcomes and formal-error channel on both strategies, after
 Lean stopped applying the scale gate to a banded alternative, and `QValue`'s with its validation codes; each
@@ -152,6 +156,14 @@ validation codes on each of its 8 rows: an empty field reads as 0 in every field
 rules fire on an empty `N` only beside content. -/
 example : agreed valueModel valueRequest valueArtifact &&
     (valueCodes.map fun rows => (rows.length, rows.all fun (k, l) => k == l)) == some (8, true) := by
+  native_decide
+
+/-- `QAnd.json` agrees with the Kernel's computed outcomes and formal-error channel on every row, its status probes
+included, so Lean reads `And`'s and `Or`'s right operand after an unfilled left one exactly where the Kernel does. -/
+example : ComputeCapture.agreed
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/QAnd.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/request-QAnd.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/artifact-QAnd.json") = true := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableClassLocks

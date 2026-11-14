@@ -54,9 +54,9 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 - `status`: pending
 - `canonical`: [spec/09 §2](../spec/09-computations.md#2-separate-operations-and-the-three-outcomes)'s non-Number precondition bullet.
-- `delta`: Adds that `==` and `!=` of a String, Enumeration or Boolean in a computation precondition both fall through on an unfilled operand, a computed target's included, while `Length` reads `0` and `NumberOfFilledFields` skips it; the clause before stated the Number rule only.
+- `delta`: Adds that `==` and `!=` of a String, Enumeration or Boolean in a computation precondition both fall through on an unfilled operand, a computed target's included, while `Length` reads `0` and `NumberOfFilledFields` skips it, and that such a left operand leaves `And`'s right operand unread and makes `Or` read it; the clause before stated the Number rule only.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Q3 target-class checkpoint](sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes).
-- `acceptance`: a12-dmkits' interpreter agrees with the Q3 target-class capture's `StrRead`, `EnRead`, `BoRead`, `StrEq`, `LenRead` and `CountRead` rows, or records per row why its account differs.
+- `acceptance`: a12-dmkits' interpreter agrees with the Q3 target-class capture's `StrRead`, `EnRead`, `BoRead`, `StrEq`, `LenRead` and `CountRead` rows and its `QAnd` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.
