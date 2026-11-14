@@ -1,0 +1,109 @@
+{
+ "header": {
+  "id": "TSpell_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TSpell_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/L",
+        "name": "L",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM",
+           "rangeSeparator": "/",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/MFilled",
+        "name": "MFilled",
+        "Rule": {
+         "errorEntityRelPath": "../M",
+         "errorCode": "MFilled",
+         "errorCondition": "FieldNotFilled(M)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/MDay",
+        "name": "MDay",
+        "Rule": {
+         "errorEntityRelPath": "../M",
+         "errorCode": "MDay",
+         "errorCondition": "DayFromDate(EndOfDateRange(M)) != 20",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MDay"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

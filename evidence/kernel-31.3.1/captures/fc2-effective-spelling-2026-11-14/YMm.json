@@ -1,0 +1,124 @@
+{
+ "header": {
+  "id": "YMm_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "YMm_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/L",
+        "name": "L",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM",
+           "rangeSeparator": "/",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/B",
+        "name": "B",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SDiff",
+        "name": "SDiff",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "SDiff",
+         "errorCondition": "StartOfDateRange(A) != StartOfDateRange(B)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SDiff"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EDiff",
+        "name": "EDiff",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "EDiff",
+         "errorCondition": "EndOfDateRange(A) != EndOfDateRange(B)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EDiff"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

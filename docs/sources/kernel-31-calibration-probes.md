@@ -280,3 +280,13 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `local`: the lock agrees with every row's codes. Before this measurement Lean kept a stored DateTime's authored label as its components and its stored text, so the hour extractor read `2` and both stored-text identities separated the gap label from `03:30:00`.
 - `limits`: one clock; Berlin's 2024 spring gap only; no gap label in a computation's stored target.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-sample-controls-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-sample-controls-2026-11-14/MANIFEST.sha256) SHA-256 `bd4109ef987b9eb520d1c3fd3a9e0bde17ea30006159c66dd76f3cd008c1b7e0`.
+
+<a id="src-fc2-effective-spelling"></a>
+#### On kernel 31.3.1 an interpreted range's effective format writes its stored value, and Berlin's skipped 1893-04-01 midnight is a stored Date and a range endpoint, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 5 `:adapter:kernelProbe` requests observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC2's third dry run under `Europe/Berlin` in DM 29.8.0 format: `XDot` and `XMm` declare a dotted and a month-only `FROM` range in both orders, `XDot` adding a `yyyy-MM-dd` Date and range; `YDot` and `YMm` hold two fields of one sharing class with rules firing when their start or end reads differ; `TSpell`, FC2's control, requires a month-only field behind a dotted leader to end on day 20.
+- `runtime`: behind a dotted leader the month-only field admits `15.03-20.10` and `01.03-01.10`, and its `03/10` reads as `01.03-01.10`; behind a month-only leader the dotted field's `15.03-20.10` and `01.03-01.10` read as `03/10`; the stored Date `1893-04-01` and both ranges with it as an endpoint are admitted. `TSpell` accepts `15.03-20.10` and fires its day rule on the field's own `03/10`.
+- `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) agrees with all 44 rows, rule messages included, with no Lean change.
+- `limits`: two interpreted classes; the skipped endpoint's reads are not observed.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/MANIFEST.sha256) SHA-256 `64f87b4e3affa8b92c34a245c77abed162e88045ddfd47af1a910974dca4f6c9`.

@@ -1,0 +1,154 @@
+{
+ "model": "XDot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "R_from#0",
+   "documentInline": {
+    "P": {
+     "R_from": "15.03-20.10"
+    }
+   }
+  },
+  {
+   "name": "R_from#1",
+   "documentInline": {
+    "P": {
+     "R_from": "03/10"
+    }
+   }
+  },
+  {
+   "name": "R_from#2",
+   "documentInline": {
+    "P": {
+     "R_from": "15.03/20.10"
+    }
+   }
+  },
+  {
+   "name": "R_from#3",
+   "documentInline": {
+    "P": {
+     "R_from": "03-10"
+    }
+   }
+  },
+  {
+   "name": "R_from#4",
+   "documentInline": {
+    "P": {
+     "R_from": "01.03-01.10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#0",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "15.03-20.10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#1",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "03/10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#2",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "15.03/20.10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#3",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "03-10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#4",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "01.03-01.10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#5",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "03.10"
+    }
+   }
+  },
+  {
+   "name": "D#0",
+   "documentInline": {
+    "P": {
+     "D": "1893-04-01"
+    }
+   }
+  },
+  {
+   "name": "D#1",
+   "documentInline": {
+    "P": {
+     "D": "1893-03-31"
+    }
+   }
+  },
+  {
+   "name": "D#2",
+   "documentInline": {
+    "P": {
+     "D": "1893-04-02"
+    }
+   }
+  },
+  {
+   "name": "R#0",
+   "documentInline": {
+    "P": {
+     "R": "1893-04-01/1893-04-05"
+    }
+   }
+  },
+  {
+   "name": "R#1",
+   "documentInline": {
+    "P": {
+     "R": "1893-03-25/1893-04-01"
+    }
+   }
+  },
+  {
+   "name": "R#2",
+   "documentInline": {
+    "P": {
+     "R": "1893-04-01/1893-04-01"
+    }
+   }
+  },
+  {
+   "name": "R#3",
+   "documentInline": {
+    "P": {
+     "R": "1893-03-25/1893-04-05"
+    }
+   }
+  }
+ ]
+}

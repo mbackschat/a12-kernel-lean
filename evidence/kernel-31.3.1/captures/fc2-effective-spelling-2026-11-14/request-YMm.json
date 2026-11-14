@@ -1,0 +1,46 @@
+{
+ "model": "YMm.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "p0",
+   "documentInline": {
+    "P": {
+     "A": "15.03-20.10",
+     "B": "03/10"
+    }
+   }
+  },
+  {
+   "name": "p1",
+   "documentInline": {
+    "P": {
+     "A": "01.03-01.10",
+     "B": "03/10"
+    }
+   }
+  },
+  {
+   "name": "p2",
+   "documentInline": {
+    "P": {
+     "A": "15.03-20.10",
+     "B": "15.03-20.10"
+    }
+   }
+  },
+  {
+   "name": "p3",
+   "documentInline": {
+    "P": {
+     "A": "01.11-28.02",
+     "B": "11/02"
+    }
+   }
+  }
+ ]
+}

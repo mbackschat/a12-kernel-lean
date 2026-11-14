@@ -165,6 +165,57 @@ example : [pick 0 ["D_iso#6", "R_dot_s#13"], pick 5 ["D_iso#6", "R_dot_s#13"],
         ("01.03-29.02", ["datumBereichDatumFalsch"])]] := by
   native_decide
 
+/-! ## The effective spelling of an interpreted range
+
+The [effective-spelling capture](../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/MANIFEST.sha256)
+declares a dotted and a month-only `FROM` range in both orders under `Europe/Berlin` (`XDot`, `XMm`), with
+a Date and a complete-date range holding Berlin's skipped midnight of 1893-04-01, and two same-class fields
+whose endpoint rules fire when two spellings read differently (`YDot`, `YMm`). FC2's control `TSpell` asks
+for a month-only field behind a dotted leader whose end day is 20, which only the leader's spelling writes. -/
+
+private def spellingCaptures : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/XDot.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/request-XDot.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/artifact-XDot.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/XMm.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/request-XMm.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/artifact-XMm.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/YDot.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/request-YDot.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/artifact-YDot.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/YMm.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/request-YMm.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/artifact-YMm.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/TSpell.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/request-TSpell.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/artifact-TSpell.json" }]
+
+private def spellingRows : Option (List (List (String × String × List String × List String))) :=
+  spellingCaptures.mapM rows
+
+/-- Every row of the five models, rule messages included, has the Kernel's codes on the Lean route. -/
+example : (spellingRows.map fun ws => (ws.map List.length, ws.all (·.all fun (_, _, k, l) => k == l))) =
+    some ([18, 11, 5, 4, 6], true) := by
+  native_decide
+
+/-- The codes of the named rows in the spelling model at `index`. -/
+private def pickSpelling (index : Nat) (names : List String) : Option (List (List String)) := do
+  let rs ← (← spellingRows)[index]?
+  names.mapM fun name => do
+    let (_, _, codes, _) ← rs.find? (·.1 == name)
+    pure codes
+
+/-- A month-only field behind a dotted leader accepts the leader's spelling `15.03-20.10`, which carries
+days its own format cannot write, and refuses it as leader. Its own `03/10` reads the endpoints of the
+leader's rendering `01.03-01.10` and not those of `01.03-31.10`; behind a month-only leader a dotted
+`15.03-20.10` reads as `03/10`. Berlin's skipped midnight is a stored Date and a range endpoint. `TSpell`
+accepts the leader's spelling and refuses the field's own `03/10`, whose end day is 1. -/
+example : [pickSpelling 0 ["R_mfrom#0", "D#0", "R#0", "R#1"], pickSpelling 1 ["R_mfrom#0"],
+      pickSpelling 2 ["p0", "p3"], pickSpelling 3 ["p0"], pickSpelling 4 ["leader", "own", "empty"]] =
+    [some [[], [], [], []], some [["datumBereichTrennerFehlt"]], some [[], ["EDiff"]], some [[]],
+      some [[], ["MDay"], ["MFilled"]]] := by
+  native_decide
+
 /-! ## The fixed world -/
 
 private def fixedWorlds : List Capture := [

@@ -1,0 +1,57 @@
+{
+ "model": "TSpell.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "leader",
+   "documentInline": {
+    "P": {
+     "M": "15.03-20.10"
+    }
+   }
+  },
+  {
+   "name": "own",
+   "documentInline": {
+    "P": {
+     "M": "03/10"
+    }
+   }
+  },
+  {
+   "name": "own20",
+   "documentInline": {
+    "P": {
+     "M": "01.03-20.10"
+    }
+   }
+  },
+  {
+   "name": "day1",
+   "documentInline": {
+    "P": {
+     "M": "01.03-01.10"
+    }
+   }
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "P": {
+     "L": "15.03-20.10",
+     "M": "15.03-20.10"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}
