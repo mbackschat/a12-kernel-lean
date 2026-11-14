@@ -159,19 +159,21 @@ refuses as such, once, and its own reads of the target go unreported, while ever
 guard or operation reading the target refuses as that read. A common precondition is no alternative's
 guard: it is joined onto each only once they certify, and its own reads of the target are asked once,
 at the first alternative judged. Warning suppression is the whole computation's and lifts only the
-scale gate. -/
+scale gate, which a banded alternative never meets: its band replaces the `!=` comparison the gate
+judges, so kernel 31.3.1 admits a finer operation beside a band and refuses it without one (spec/09 §6,
+[Q3 target-class checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes)). -/
 private def elaborateNumericTargetComputationTableWith (model : FlatModel) (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives : List (Except CheckedComputationConditionElabError (Option (CheckedComputationCondition model)) ×
       AuthoredNumericExpr SurfaceNumericComputationAtom))
     (suppressExactScaleWarning : Bool) (targetScope : ComputationTargetScope)
-    (commonPrecondition : Option (CheckedComputationCondition model)) :
+    (commonPrecondition : Option (CheckedComputationCondition model)) (banded : List Bool) :
     Except NumericComputationTableElabError (CheckedNumericComputationTable model) :=
   let join := CheckedComputationCondition.withCommon commonPrecondition
-  let elaborated := alternatives.map fun (guard, expression) =>
+  let elaborated := alternatives.zipIdx.map fun ((guard, expression), index) =>
     (guard,
       elaborateCompleteNumericTargetComputationOperation model declaringGroup target expression
-        suppressExactScaleWarning targetScope)
+        (suppressExactScaleWarning || banded.getD index false) targetScope)
   let refusal? := ComputationAlternative.admissionRefusal? elaborated
     (fun own => (join own).all (·.rowBoundBool (model.fieldRepeatableScope target)))
     (·.forbidsTarget target)
@@ -200,18 +202,20 @@ private def AuthoredNumericExpr.asComplete (expression : AuthoredNumericExpr Sur
 /-- Elaborate a whole Number computation over the complete computation surface, `FirstFilledValue`
 and the value counts included, whose guards the caller has already resolved. A guard that names no
 model field meets it as an unadmitted guard, asked in its alternative's place. `targetScope` names the
-targets the caller's executor addresses: a row table only for the repeatable plan. -/
+targets the caller's executor addresses: a row table only for the repeatable plan. `banded` marks, in
+authored order, the alternatives declaring a tolerance band, which meet no scale gate. -/
 def elaborateCompleteNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives :
       List (Option (CheckedComputationCondition model) × AuthoredNumericExpr SurfaceNumericComputationAtom))
     (suppressExactScaleWarning : Bool := false)
     (targetScope : ComputationTargetScope := .fixed)
-    (commonPrecondition : Option (CheckedComputationCondition model) := none) :
+    (commonPrecondition : Option (CheckedComputationCondition model) := none)
+    (banded : List Bool := []) :
     Except NumericComputationTableElabError (CheckedNumericComputationTable model) :=
   elaborateNumericTargetComputationTableWith model declaringGroup target
     (alternatives.map fun (precondition, expression) => (.ok precondition, expression))
-    suppressExactScaleWarning targetScope commonPrecondition
+    suppressExactScaleWarning targetScope commonPrecondition banded
 
 /-- Elaborate a whole Number computation over ordinary numeric atoms, whose guards the caller has
 already resolved. -/
@@ -244,7 +248,7 @@ def elaborateNumericTargetComputationTableFromSurface (model : FlatModel) (decla
         let condition ← (model.elaborateComputationCondition declaringGroup targetGroup authored).mapError .primitive
         CheckedComputationCondition.ofLegacy model condition,
         expression.asComplete))
-    suppressExactScaleWarning targetScope none
+    suppressExactScaleWarning targetScope none []
 
 namespace CheckedNumericComputationTable
 

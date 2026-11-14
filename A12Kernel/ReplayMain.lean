@@ -233,6 +233,7 @@ import A12Kernel.Reference.Dm.ExplainedUnsatControlLocks
 import A12Kernel.Reference.Dm.FillabilityControlLocks
 import A12Kernel.Reference.Dm.RuleReachabilityControlLocks
 import A12Kernel.Reference.Dm.ComputationTableControlLocks
+import A12Kernel.Reference.Dm.ComputationTableClassLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks

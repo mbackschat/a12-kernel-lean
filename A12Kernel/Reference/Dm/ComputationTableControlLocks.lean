@@ -75,7 +75,7 @@ private def computedValue (outcomes : List ComputedOutcome) (field : String) : O
   (outcomes.find? (·.pointer == s!"Probe/{field}")).map (·.outcome)
 
 /-- The state of the precondition the probe `field` computes under; `none` for a status no probe yields. -/
-private def stateOf (outcomes : List ComputedOutcome) (field : String) : Option PreconditionState :=
+def stateOf (outcomes : List ComputedOutcome) (field : String) : Option PreconditionState :=
   match computedValue outcomes s!"{field}S" with
   | some "value 2" => some .knownTrue
   | some "value 1" => some .fallsThrough

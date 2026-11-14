@@ -37,6 +37,42 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-09"></a>
+### SPEC-2026-11-14-09 — The four `…Value` field forms read an empty field as 0
+
+- `status`: pending
+- `canonical`: [spec/04 §2](../spec/04-numbers-and-decimals.md#2-rounding)'s field-form sentence and the four field forms' empty-read cells of [spec/14](../spec/14-operator-reference.md#empty-read).
+- `delta`: Settles the cells that were `not stated`: `AbsValue`, `RoundDownValue`, `RoundUpValue` and `RoundAccountingValue` read an absent or empty field as the fillable 0 in rules, operations and computation preconditions, a rule over an instance without content staying silent.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Q3 target-class checkpoint](sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's `QValue` rows, computed outcomes, formal-error channel and validation codes, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
+<a id="spec-2026-11-14-08"></a>
+### SPEC-2026-11-14-08 — A non-Number comparison in a computation precondition holds neither way on an unfilled operand
+
+- `status`: pending
+- `canonical`: [spec/09 §2](../spec/09-computations.md#2-separate-operations-and-the-three-outcomes)'s non-Number precondition bullet.
+- `delta`: Adds that `==` and `!=` of a String, Enumeration or Boolean in a computation precondition both fall through on an unfilled operand, a computed target's included, while `Length` reads `0` and `NumberOfFilledFields` skips it; the clause before stated the Number rule only.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Q3 target-class checkpoint](sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes).
+- `acceptance`: a12-dmkits' interpreter agrees with the Q3 target-class capture's `StrRead`, `EnRead`, `BoRead`, `StrEq`, `LenRead` and `CountRead` rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
+<a id="spec-2026-11-14-07"></a>
+### SPEC-2026-11-14-07 — Declarations for one target concatenate in the model's element walk, across groups
+
+- `status`: pending
+- `canonical`: [spec/09 §5.3](../spec/09-computations.md#53-selection-across-alternatives-and-declarations)'s combined-table paragraph.
+- `delta`: Adds that the order of the combined table is the model's element walk, so a declaration in a child group listed before the root's own declaration for a root target is scanned first and one listed after it later, whatever the names.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Q3 target-class checkpoint](sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes).
+- `acceptance`: a12-dmkits' interpreter agrees with the Q3 target-class capture's `QTable2` and `QTable3` rows, computed outcomes and formal-error channel, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-06"></a>
 ### SPEC-2026-11-14-06 — A declared Base Year completes a year only from 1 to 9999
 

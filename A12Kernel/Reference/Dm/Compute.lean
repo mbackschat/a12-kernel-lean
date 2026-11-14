@@ -628,7 +628,8 @@ private def lowerComputationWith (allowParallelGuards : Bool)
       let expressions ← numericExpressions
       match elaborated "NumberComputation"
           (elaborateCompleteNumericTargetComputationTable model computation.group target.id
-            (guards.zip expressions) suppress (if row then .row else .fixed) common) with
+            (guards.zip expressions) suppress (if row then .row else .fixed) common
+            (outputModes.map Option.isSome)) with
       | .ok table => do
           let table ← (table.withBandedRounding? outputModes).getDM (refuse "NumberComputation" "output policy arity")
           pure (target, .number table row)

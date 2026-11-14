@@ -50,17 +50,25 @@ def kernelOutcomes (row : Json) : Option (List ComputedOutcome × List ComputedM
       else s!"value {value}" } : ComputedOutcome)
   pure (sorted spelled, sorted channel)
 
-/-- Whether Lean's computed outcomes and formal-error channel equal the Kernel's on every request row. -/
-def agreed (modelText requestText artifactText : String) : Bool := Option.isSome do
+/-- Lean's computed outcomes per request row, in request order, when they and the formal-error channel equal
+the Kernel's on every row, and `none` otherwise. A lock judging answers over these outcomes reuses this one
+run of the model rather than running it again per check, which dominates such a module's build. -/
+def agreedOutcomes (modelText requestText artifactText : String) : Option (List (List ComputedOutcome)) := do
   let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
   let request ← (Json.parse requestText).toOption
   let artifact ← (Json.parse artifactText).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  requested.toList.forM fun row => do
+  requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    if (← leanOutcomes dm document) != (← kernelOutcomes kernelRow) then none
+    let lean ← leanOutcomes dm document
+    if lean != (← kernelOutcomes kernelRow) then none
+    pure lean.1
+
+/-- Whether Lean's computed outcomes and formal-error channel equal the Kernel's on every request row. -/
+def agreed (modelText requestText artifactText : String) : Bool :=
+  (agreedOutcomes modelText requestText artifactText).isSome
 
 end A12Kernel.Dm.ComputeCapture

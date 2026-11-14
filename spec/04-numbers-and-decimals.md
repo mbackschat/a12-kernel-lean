@@ -124,7 +124,7 @@ Sources: [String integer-source scale](../docs/sources/computation-placement-and
 
 ## 2. Rounding
 
-**Three rounding modes, each with an operation form and a field form taking a Number field; both forms accept an optional `DecimalPlaces` argument and have the same arithmetic.** `n` is an integer **0..14 inclusive**, and omission is exactly `0` decimal places. `AbsValue(F)` is likewise the field form of `Abs([F])`.
+**Three rounding modes, each with an operation form and a field form taking a Number field; both forms accept an optional `DecimalPlaces` argument and have the same arithmetic.** `n` is an integer **0..14 inclusive**, and omission is exactly `0` decimal places. `AbsValue(F)` is likewise the field form of `Abs([F])`. A field form reads an absent or empty field as its kind default, the fillable `0`, as the operation form reads `[F]`: in a rule, beside sibling content, `RoundDownValue(N) == 0` fires on an empty `N`; in a computation the operation stores `0` and the precondition holds. Measured on kernel 31.3.1 for all four field forms without `DecimalPlaces` ([Q3 target-class checkpoint](../docs/sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes)).
 
 | Operation form | Field form | Target-scale mode |
 |---|---|---|

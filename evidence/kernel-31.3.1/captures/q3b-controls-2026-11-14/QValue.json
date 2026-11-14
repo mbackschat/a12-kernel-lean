@@ -1,0 +1,852 @@
+{
+ "header": {
+  "id": "QValue_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QValue_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 1
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsV",
+        "name": "AbsV",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 1
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsVComp",
+        "name": "AbsVComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsV",
+         "computationAlternatives": [
+          {
+           "operation": "AbsValue(N)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsVComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsEq",
+        "name": "AbsEq",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsEqComp",
+        "name": "AbsEqComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsEq",
+         "computationAlternatives": [
+          {
+           "precondition": "AbsValue(N) == 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsEqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsEqS",
+        "name": "AbsEqS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsEqSComp",
+        "name": "AbsEqSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsEqS",
+         "computationAlternatives": [
+          {
+           "operation": "[AbsEq] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsEqSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/AbsEqRule",
+        "name": "AbsEqRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "AbsEqRule",
+         "errorCondition": "AbsValue(N) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsNe",
+        "name": "AbsNe",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsNeComp",
+        "name": "AbsNeComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsNe",
+         "computationAlternatives": [
+          {
+           "precondition": "AbsValue(N) != 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsNeComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsNeS",
+        "name": "AbsNeS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsNeSComp",
+        "name": "AbsNeSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsNeS",
+         "computationAlternatives": [
+          {
+           "operation": "[AbsNe] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsNeSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/AbsNeRule",
+        "name": "AbsNeRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "AbsNeRule",
+         "errorCondition": "AbsValue(N) != 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DownV",
+        "name": "DownV",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DownVComp",
+        "name": "DownVComp",
+        "Computation": {
+         "computedFieldRelPath": "../DownV",
+         "computationAlternatives": [
+          {
+           "operation": "RoundDownValue(N)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DownVComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DownEq",
+        "name": "DownEq",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DownEqComp",
+        "name": "DownEqComp",
+        "Computation": {
+         "computedFieldRelPath": "../DownEq",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundDownValue(N) == 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DownEqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DownEqS",
+        "name": "DownEqS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DownEqSComp",
+        "name": "DownEqSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DownEqS",
+         "computationAlternatives": [
+          {
+           "operation": "[DownEq] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DownEqSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/DownEqRule",
+        "name": "DownEqRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "DownEqRule",
+         "errorCondition": "RoundDownValue(N) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DownNe",
+        "name": "DownNe",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DownNeComp",
+        "name": "DownNeComp",
+        "Computation": {
+         "computedFieldRelPath": "../DownNe",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundDownValue(N) != 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DownNeComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DownNeS",
+        "name": "DownNeS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DownNeSComp",
+        "name": "DownNeSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DownNeS",
+         "computationAlternatives": [
+          {
+           "operation": "[DownNe] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DownNeSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/DownNeRule",
+        "name": "DownNeRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "DownNeRule",
+         "errorCondition": "RoundDownValue(N) != 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpV",
+        "name": "UpV",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpVComp",
+        "name": "UpVComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpV",
+         "computationAlternatives": [
+          {
+           "operation": "RoundUpValue(N)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpVComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpEq",
+        "name": "UpEq",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpEqComp",
+        "name": "UpEqComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpEq",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundUpValue(N) == 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpEqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpEqS",
+        "name": "UpEqS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpEqSComp",
+        "name": "UpEqSComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpEqS",
+         "computationAlternatives": [
+          {
+           "operation": "[UpEq] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpEqSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/UpEqRule",
+        "name": "UpEqRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "UpEqRule",
+         "errorCondition": "RoundUpValue(N) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNe",
+        "name": "UpNe",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNeComp",
+        "name": "UpNeComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNe",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundUpValue(N) != 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNeComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNeS",
+        "name": "UpNeS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNeSComp",
+        "name": "UpNeSComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNeS",
+         "computationAlternatives": [
+          {
+           "operation": "[UpNe] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNeSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/UpNeRule",
+        "name": "UpNeRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "UpNeRule",
+         "errorCondition": "RoundUpValue(N) != 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AccV",
+        "name": "AccV",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AccVComp",
+        "name": "AccVComp",
+        "Computation": {
+         "computedFieldRelPath": "../AccV",
+         "computationAlternatives": [
+          {
+           "operation": "RoundAccountingValue(N)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AccVComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AccEq",
+        "name": "AccEq",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AccEqComp",
+        "name": "AccEqComp",
+        "Computation": {
+         "computedFieldRelPath": "../AccEq",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundAccountingValue(N) == 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AccEqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AccEqS",
+        "name": "AccEqS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AccEqSComp",
+        "name": "AccEqSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AccEqS",
+         "computationAlternatives": [
+          {
+           "operation": "[AccEq] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AccEqSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/AccEqRule",
+        "name": "AccEqRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "AccEqRule",
+         "errorCondition": "RoundAccountingValue(N) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AccNe",
+        "name": "AccNe",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AccNeComp",
+        "name": "AccNeComp",
+        "Computation": {
+         "computedFieldRelPath": "../AccNe",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundAccountingValue(N) != 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AccNeComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AccNeS",
+        "name": "AccNeS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AccNeSComp",
+        "name": "AccNeSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AccNeS",
+         "computationAlternatives": [
+          {
+           "operation": "[AccNe] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AccNeSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Probe/AccNeRule",
+        "name": "AccNeRule",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "AccNeRule",
+         "errorCondition": "RoundAccountingValue(N) != 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "m"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
