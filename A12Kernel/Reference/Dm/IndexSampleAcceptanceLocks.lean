@@ -23,27 +23,27 @@ private structure Capture where
   artifact : String
 
 private def captures : List Capture := [
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/peer-ba-computations-2026-10-03/staffing_DM.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/peer-ba-computations-2026-10-03/request-staffing.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/peer-ba-computations-2026-10-03/artifact-staffing.json" },
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/indexed-time-components-2026-10-06/IndexedTime_DM.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/indexed-time-components-2026-10-06/request.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/indexed-time-components-2026-10-06/artifact.json" },
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/message-cache-collision-2026-10-10/CacheCollision_DM.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/message-cache-collision-2026-10-10/request.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/message-cache-collision-2026-10-10/artifact.json" },
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/runtime-open-cells-2026-10-28/R28_DM.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/runtime-open-cells-2026-10-28/request.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/runtime-open-cells-2026-10-28/artifact.json" },
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/k22-joined-computations-2026-10-24/K22j_DM.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/k22-joined-computations-2026-10-24/request-k22j.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/k22-joined-computations-2026-10-24/artifact-k22j.json" },
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/peer-adapter-diagnostics-2026-10-03/model.dm.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/peer-adapter-diagnostics-2026-10-03/request.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/peer-adapter-diagnostics-2026-10-03/artifact.json" },
-  { model := include_str "../../../evidence/kernel-31.3.1/local/captures/over-limit-computation-target/model.dm.json"
-    request := include_str "../../../evidence/kernel-31.3.1/local/captures/over-limit-computation-target/request.three-level.json"
-    artifact := include_str "../../../evidence/kernel-31.3.1/local/captures/over-limit-computation-target/artifact.three-level.json" }]
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/peer-ba-computations-2026-10-03/staffing_DM.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/peer-ba-computations-2026-10-03/request-staffing.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/peer-ba-computations-2026-10-03/artifact-staffing.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/indexed-time-components-2026-10-06/IndexedTime_DM.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/indexed-time-components-2026-10-06/request.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/indexed-time-components-2026-10-06/artifact.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/message-cache-collision-2026-10-10/CacheCollision_DM.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/message-cache-collision-2026-10-10/request.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/message-cache-collision-2026-10-10/artifact.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/runtime-open-cells-2026-10-28/R28_DM.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/runtime-open-cells-2026-10-28/request.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/runtime-open-cells-2026-10-28/artifact.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/k22-joined-computations-2026-10-24/K22j_DM.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/k22-joined-computations-2026-10-24/request-k22j.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/k22-joined-computations-2026-10-24/artifact-k22j.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/peer-adapter-diagnostics-2026-10-03/model.dm.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/peer-adapter-diagnostics-2026-10-03/request.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/peer-adapter-diagnostics-2026-10-03/artifact.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/over-limit-computation-target/model.dm.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/over-limit-computation-target/request.three-level.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/over-limit-computation-target/artifact.three-level.json" }]
 
 /-- Per capture: the rows both sides decide, and whether Lean's acceptance equals the Kernel's on each. -/
 private def decided (c : Capture) : Option (Nat × Bool) := do
