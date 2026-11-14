@@ -1,0 +1,259 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "NUniqueOuter.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "across",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "within",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Uniq",
+              "field" : "P/O/I/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O/I/K",
+                "P/O/I[2]/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "Uniq",
+              "field" : "P/O/I[2]/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O/I/K",
+                "P/O/I[2]/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Uniq",
+              "field" : "P/O/I/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O/I/K",
+                "P/O/I[2]/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "Uniq",
+              "field" : "P/O/I[2]/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O/I/K",
+                "P/O/I[2]/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "oneOuter",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Two",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[0]/T",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[0]/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Two",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[0]/T",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[0]/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "emptyInner",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Have",
+              "field" : "P/O/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/K",
+                "P/O/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/K"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Have",
+              "field" : "P/O/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/K",
+                "P/O/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/K"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "noInner",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Have",
+              "field" : "P/O/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/K",
+                "P/O/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/K"
+              ]
+            },
+            {
+              "code" : "Have",
+              "field" : "P/O[2]/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[2]/I[0]/K",
+                "P/O[2]/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[2]/I[0]/K"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Have",
+              "field" : "P/O/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/K",
+                "P/O/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/K"
+              ]
+            },
+            {
+              "code" : "Have",
+              "field" : "P/O[2]/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[2]/I[0]/K",
+                "P/O[2]/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[2]/I[0]/K"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

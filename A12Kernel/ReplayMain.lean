@@ -239,6 +239,7 @@ import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks
 import A12Kernel.Reference.Dm.TemporalDomainLocks
 import A12Kernel.Reference.Dm.TemporalSampleControlLocks
+import A12Kernel.Reference.Dm.NestedSampleControlLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 

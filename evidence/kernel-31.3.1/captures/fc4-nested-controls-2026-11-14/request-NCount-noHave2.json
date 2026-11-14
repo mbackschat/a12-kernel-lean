@@ -1,0 +1,112 @@
+{
+ "model": "NCount-noHave2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "four",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "three",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyRows",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {},
+        {}
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {},
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneOuter",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

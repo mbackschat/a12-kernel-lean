@@ -312,6 +312,21 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: `AddYears` only; era-crossing `AddMonths` and `AddDays`, DateTime sources, component-omitting Date targets and the exact millisecond bound are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/MANIFEST.sha256) SHA-256 `9f188773d21cbc4268832fc24948ccb44d371f3d841494e620d1a46661d990ef`.
 
+<a id="src-fc4-nested-controls"></a>
+#### On kernel 31.3.1 two repetition levels bind, scope uniqueness, iterate and count as spec/07 states, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 20 `:adapter:kernelProbe` requests of 107 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for [FC4](../PLAN.md#q2-full-coverage-programme) in DM 29.8.0 format, a non-repeatable root `P` holding a repeatable `O` of two rows that holds a repeatable `I`: `NBind`, `NUniqueRoot`, `NUniqueOuter`, `NDense`, `NSparse` and `NCount`, which [`NestedSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedSampleControlLocks.lean) tabulates, and the single-removal models of the four contradictory ones.
+- `runtime`:
+  - `binding`: an inner row's `[/P/O/I/X] != [/P/O/K]` reads its own outer row's `K`, firing at the second outer row's inner row when that row's `X` matches only the first outer row's `K`.
+  - `uniqueness`: `RepetitionNotUnique(/P/O/I/K)` declared at the root fires on equal keys under two different outer rows, and declared in `O` only on equal keys under one outer row, as [spec/07 §6.2](../../spec/07-repetition-and-iteration.md#62-the-duplicate-relation) states.
+  - `domain`: an unguarded `[/P/O/I/N] < 1` over an empty Number fires at all four slots of `1 × 2 × 2`, those of an absent second outer row included, and over `1 × 2 × 3` only at the first slot and instantiated rows, as [spec/07 §1.3](../../spec/07-repetition-and-iteration.md#13-evaluation-domains) states; it dispatches nothing under a root holding no content.
+  - `count`: `NumberOfFilledGroups(/P/O*/I*)` counts the inner rows of every outer row, empty ones included.
+- `gate`: first drafts were refused `MVK_NEG_CONDITION_IN_ITERATION` for an unguarded `FieldNotFilled`, a small-side `NumberOfFilledGroups` and a negative presence at an outer level, and for `FieldFilled(/P/O/T) And FieldNotFilled(F)`, `[N] == 0` and `NoFieldFilled` at the inner one, while `[N] < 1` is admitted guarded and unguarded; the refused drafts are not retained. The retained rules guard each outer level with `FieldFilled(T)`.
+- `local`: Lean's replay and [`NestedSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedSampleControlLocks.lean) agree with every row's codes, with no Lean change.
+- `limits`: two levels below a non-repeatable root, each a direct child, capacity 2 or 3; no fixed group between levels, filter, correlation, computation or index over the inner level.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4-nested-controls-2026-11-14/MANIFEST.sha256) SHA-256 `ce67743de5144ef54b536323714337ec9f52f069fc97c761ba4cd481d27e3ed5`.
+
 <a id="src-self-validation-sum-shrink"></a>
 #### On kernel 31.3.1 a computed `Sum` above its seed types OMISSION exactly when it can still fall, measured 2026-11-14
 

@@ -1,0 +1,118 @@
+{
+ "model": "NUniqueRoot-noUniq.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "across",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "within",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A"
+        },
+        {
+         "K": "A"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneOuter",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyInner",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {}
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noInner",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t"
+      },
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

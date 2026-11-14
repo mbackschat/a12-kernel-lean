@@ -52,6 +52,7 @@ The following names and locations form the intentional reader-facing surface. Th
 - [`FC1-TABLES-UPSTREAM-PROPOSAL.md`](FC1-TABLES-UPSTREAM-PROPOSAL.md) — the temporary second FC1 request to a12-dmkits for Q3's computation-table analysis past its first fragment, deleted once its handback is accepted.
 - [`FC2-UPSTREAM-PROPOSAL.md`](FC2-UPSTREAM-PROPOSAL.md) — the temporary FC2 request to a12-dmkits for Q2 over models with dates and times, deleted once its handback is accepted.
 - [`FC3-UPSTREAM-PROPOSAL.md`](FC3-UPSTREAM-PROPOSAL.md) — the temporary FC3 request to a12-dmkits for Q2 over models with index nominations, deleted once its handback is accepted.
+- [`FC4-UPSTREAM-PROPOSAL.md`](FC4-UPSTREAM-PROPOSAL.md) — the temporary FC4 request to a12-dmkits for Q2 over models with two repetition levels, deleted once its handback is accepted.
 
 The remaining documents are public technical or maintainer surfaces. They may be consolidated, split, or reorganized when doing so makes their single ownership clearer, provided links and stable reader paths remain intact.
 
@@ -69,6 +70,7 @@ The remaining documents are public technical or maintainer surfaces. They may be
 | [`FC1-TABLES-UPSTREAM-PROPOSAL.md`](FC1-TABLES-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC1 `tables` request: Q3's widened admission by pointer to FC1, replay, witness rows, result bytes, gates and handback |
 | [`FC2-UPSTREAM-PROPOSAL.md`](FC2-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC2 request: dates and times by pointer to FC2, admission, the world input, domains and spelling, profile bytes, gates and handback |
 | [`FC3-UPSTREAM-PROPOSAL.md`](FC3-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC3 request: index nominations by pointer to FC3, admission, the index constraint, profile bytes, gates and handback |
+| [`FC4-UPSTREAM-PROPOSAL.md`](FC4-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC4 request: two repetition levels by pointer to FC4, admission, rows and samples, profile bytes, gates and mutants |
 | [`USE-CASES.md`](USE-CASES.md) | General users and probe designers | Stable reader guide | Reader-facing consumer-probe catalog, possible later products, and Lean's concrete contribution and limits across the general task categories |
 | [`ARTIFACTS.md`](ARTIFACTS.md) | Users and reviewers | Stable lifecycle guide | Contents, authority, generation, retention, immutability, and drift policy for scenario questions, `evidence/`, `reference/`, `examples/`, and retained historical qualification records |
 | [`PRODUCTION-RELEASE.md`](PRODUCTION-RELEASE.md) | Release maintainers | Evolving engineering contract and measured experiment record | Artifact qualification, platform support, reproducibility, packaging, dependencies, signing, size experiments, publication, and rollback |
