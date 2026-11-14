@@ -1,0 +1,739 @@
+{
+ "header": {
+  "id": "DomU1500_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "DomU1500_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "1500"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/D_iso",
+        "name": "D_iso",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_dot",
+        "name": "D_dot",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_cmp",
+        "name": "D_cmp",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_y",
+        "name": "D_y",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_ym",
+        "name": "D_ym",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_ymc",
+        "name": "D_ymc",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_m",
+        "name": "D_m",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_md",
+        "name": "D_md",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_mdc",
+        "name": "D_mdc",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MMdd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_dm",
+        "name": "D_dm",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "ddMM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_dmdot",
+        "name": "D_dmdot",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM."
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_clock",
+        "name": "D_clock",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_stamp",
+        "name": "D_stamp",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D_chk",
+        "name": "D_chk",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "youngerThan1900Check": true
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/T_clock",
+        "name": "T_clock",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/T_iso",
+        "name": "T_iso",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/T_stamp",
+        "name": "T_stamp",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DT_stamp",
+        "name": "DT_stamp",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DT_iso",
+        "name": "DT_iso",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DT_clock",
+        "name": "DT_clock",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F_iso",
+        "name": "F_iso",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F_y",
+        "name": "F_y",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F_ym",
+        "name": "F_ym",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "yyyy-MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F_m",
+        "name": "F_m",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F_md",
+        "name": "F_md",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F_dmdot",
+        "name": "F_dmdot",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "dd.MM."
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_iso_day",
+        "name": "P_iso_day",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_iso_mon",
+        "name": "P_iso_mon",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "MONTH_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_iso_year",
+        "name": "P_iso_year",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_dot_day",
+        "name": "P_dot_day",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_dot_mon",
+        "name": "P_dot_mon",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy",
+           "datePrecision": "MONTH_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_dot_year",
+        "name": "P_dot_year",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_cmp_day",
+        "name": "P_cmp_day",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_cmp_mon",
+        "name": "P_cmp_mon",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd",
+           "datePrecision": "MONTH_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/P_cmp_year",
+        "name": "P_cmp_year",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_dot_s",
+        "name": "R_dot_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM.yyyy",
+           "rangeSeparator": "-"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_dd_s",
+        "name": "R_dd_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_iso_s",
+        "name": "R_iso_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy-MM-dd",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_y_s",
+        "name": "R_y_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_ym_s",
+        "name": "R_ym_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy-MM",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_m_s",
+        "name": "R_m_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_md_s",
+        "name": "R_md_s",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM-dd",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_iso_e",
+        "name": "R_iso_e",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy-MM-dd",
+           "rangeSeparator": ""
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_y_e",
+        "name": "R_y_e",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy",
+           "rangeSeparator": ""
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_ym_e",
+        "name": "R_ym_e",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy-MM",
+           "rangeSeparator": ""
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_m_e",
+        "name": "R_m_e",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM",
+           "rangeSeparator": ""
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_md_e",
+        "name": "R_md_e",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM-dd",
+           "rangeSeparator": ""
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_chk",
+        "name": "R_chk",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM.yyyy",
+           "rangeSeparator": "-",
+           "youngerThan1900Check": true
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_from",
+        "name": "R_from",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_to",
+        "name": "R_to",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-",
+           "interpretationOfYear": "TO"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/R_mfrom",
+        "name": "R_mfrom",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM",
+           "rangeSeparator": "/",
+           "interpretationOfYear": "FROM"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

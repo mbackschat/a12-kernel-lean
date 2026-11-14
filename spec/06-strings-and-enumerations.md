@@ -23,7 +23,7 @@ Empty behaviour (`== ""` never holds; `Length(empty) = 0`; a nonempty authored p
 
 - **Steps 2–5 are input gates of the full check only.** The technical length counts the text as authored, before line-break normalization, so a supplementary character and a CRLF pair each count two; it is distinct from a declared maximum length, which a String field still meets later. A failure stops the sequence: an unsupported character preempts a pattern or custom-validator finding, and a custom validator receives the original text only after these gates succeed.
 - **A computed result meets the reduced check.** Checking a computed target omits steps 2–5; a String target still meets its type's own maximum ([§11 §4](09-computations.md#4-the-stored-form--a-computed-value-lands-as-a-string-in-the-targets-shape)).
-- **Measured scope.** `wertZuLang` and the order of steps 3–5 rest on source reading, with no local capture; the charset, leading-blank and trailing-blank codes are measured, the two blank codes on String, Number and Date values, where each answers ahead of the type's own format check.
+- **Measured scope.** `wertZuLang` and the order of steps 3–5 rest on source reading, with no local capture; the charset, leading-blank and trailing-blank codes are measured, the two blank codes on String, Number and Date values, and on kernel 31.3.1 on Time, DateTime and DateFragment values and every Date format family, where each answers ahead of the type's own format check.
 
 **A nonempty String or Enumeration value then meets its declared-format clauses, first failure first:**
 

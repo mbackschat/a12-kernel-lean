@@ -135,6 +135,16 @@ private def splitDateRange (separator text : String) :
   | [startText, finishText] => pure (startText, finishText)
   | _ => throw .dateRangeFormat
 
+/-- Split a range token for document conversion, which reads the first two pieces and ignores any
+further ones, so `01.01.2024-31.12.2024-x` converts and is stored as its two-endpoint rendering. The
+formal check's own split stays exact; an empty first or second piece fails conversion, leaving the raw
+text to that check (FC2 domain capture, kernel 31.3.1). -/
+private def splitConvertedDateRange (separator text : String) :
+    Except BaseFormalCause (String × String) :=
+  match text.splitOn separator with
+  | startText :: finishText :: _ => pure (startText, finishText)
+  | _ => throw .dateRangeSeparator
+
 private def requireDateRangeFormat : Option α → Except BaseFormalCause α
   | some value => pure value
   | none => throw .dateRangeFormat
@@ -161,6 +171,9 @@ private def parseCivilRange (format : DateRangeFormat) (profile : ModelZone.Conc
   let finish ← match format.parseEndpoint? profile finishText with
     | some finish => pure finish
     | none => throw .dateRangeFormat
+  -- Order and floor compare the endpoints as read: under UTC a Julian leap day reads as its Julian
+  -- instant's proleptic label, so `29.02.1500-01.03.1500` is inverted (FC2 domain capture).
+  let (start, finish) := (profile.readStoredParts start, profile.readStoredParts finish)
   if decide (finish.Before start) then
     throw .dateRangeInvalid
   else if decide (start.Before CivilDate.gregorianFloor.parts) then
@@ -254,10 +267,11 @@ private def parseDayMonth? (text : String) : Option MonthDayValue :=
       pure { month, day }
   | _ => none
 
-/-- Decode one yearless range's endpoint labels without manufacturing a calendar year and without deciding their order. February 29 is admitted because it denotes a real month/day label in the Gregorian calendar. The stored presentation selects the split and the endpoint spelling; the retained component pair is shared, so the order rule can be applied once by the caller that knows whether a wrap is legal. -/
-private def parseYearlessEndpoints (format : DateRangeInputFormat) (separator text : String) :
-    Except BaseFormalCause DateRangeCellValue := do
-  let (startText, finishText) ← splitDateRange separator text
+/-- Decode one yearless range's endpoint labels without manufacturing a calendar year and without deciding their order. February 29 is admitted because it denotes a real month/day label in the Gregorian calendar. The stored presentation selects the split and the endpoint spelling; the retained component pair is shared, so the order rule can be applied once by the caller that knows whether a wrap is legal. Document conversion passes `converting` and reads the first two pieces only. -/
+private def parseYearlessEndpoints (format : DateRangeInputFormat) (separator text : String)
+    (converting : Bool := false) : Except BaseFormalCause DateRangeCellValue := do
+  let (startText, finishText) ← if converting then splitConvertedDateRange separator text
+    else splitDateRange separator text
   match format with
   | .yearFragment | .yearMonthFragment => throw .dateRangeFormat
   | .yearlessMonth =>
@@ -274,9 +288,10 @@ private def parseYearlessEndpoints (format : DateRangeInputFormat) (separator te
       pure (.yearlessMonthDay start finish)
   | .exact _ => throw .dateRangeFormat
 
-/-- Complete endpoint labels in their placed years. The formal-check year remains separate;
-month-only endpoints can precede the storage floor (KF276). -/
-private def completedParts (startYear finishYear : Int) :
+/-- Complete endpoint labels in their placed years, a day-and-month label judged real by the model zone's
+stored-label reality. The formal-check year remains separate; month-only endpoints can precede the
+storage floor (KF276). -/
+private def completedParts (profile : ModelZone.ConcreteProfile) (startYear finishYear : Int) :
     DateRangeCellValue → Except BaseFormalCause (DateParts × DateParts)
   | .yearlessMonth start finish => do
       let lastDay ← requireDateRangeFormat (DateParts.daysInMonth? finishYear finish)
@@ -285,7 +300,7 @@ private def completedParts (startYear finishYear : Int) :
   | .yearlessMonthDay start finish => do
       let left : DateParts := { year := startYear, month := start.month, day := start.day }
       let right : DateParts := { year := finishYear, month := finish.month, day := finish.day }
-      if left.isReal && right.isReal then
+      if profile.storedLabelReal left && profile.storedLabelReal right then
         pure (left, right)
       else throw .dateRangeFormat
   | .exact _ => throw .dateRangeFormat
@@ -327,21 +342,21 @@ def DateRangeInputFormat.parseBasicEndpoints (format : DateRangeInputFormat)
         -- zone without a concrete profile cannot judge it, so conversion fails like any unreadable
         -- text and the raw text reaches the classifier, which refuses that zone.
         let some profile := profile? | throw .dateRangeFormat
-        let (left, right) ← splitDateRange policy.runtimeSeparator text
+        let (left, right) ← splitConvertedDateRange policy.runtimeSeparator text
         pure (← requireDateRangeFormat (exactFormat.parseEndpoint? profile left),
           ← requireDateRangeFormat (exactFormat.parseEndpoint? profile right))
     | .yearFragment => do
-        let (left, right) ← splitDateRange policy.runtimeSeparator text
+        let (left, right) ← splitConvertedDateRange policy.runtimeSeparator text
         pure ({ year := ← requireDateRangeFormat (DateRangeInputFormat.parseYear? left), month := 1, day := 1 },
           { year := ← requireDateRangeFormat (DateRangeInputFormat.parseYear? right), month := 1, day := 1 })
     | .yearMonthFragment => do
-        let (left, right) ← splitDateRange policy.runtimeSeparator text
+        let (left, right) ← splitConvertedDateRange policy.runtimeSeparator text
         let (leftYear, leftMonth) ← requireDateRangeFormat (DateRangeInputFormat.parseYearMonth? left)
         let (rightYear, rightMonth) ← requireDateRangeFormat (DateRangeInputFormat.parseYearMonth? right)
         pure ({ year := leftYear, month := leftMonth, day := 1 },
           { year := rightYear, month := rightMonth, day := 1 })
     | .yearlessMonth | .yearlessMonthDay | .yearlessDayMonthDotted => do
-        let labels ← format.parseYearlessEndpoints policy.runtimeSeparator text
+        let labels ← format.parseYearlessEndpoints policy.runtimeSeparator text (converting := true)
         match labels with
         | .yearlessMonth left right =>
             pure ({ year := baseYear, month := left, day := 1 },
@@ -358,7 +373,7 @@ def DateRangeInputFormat.parseBasicEndpoints (format : DateRangeInputFormat)
 
 /-- Place a decoded yearless pair under the model's Base Year and declared year interpretation.
 
-Without a Base Year there is no anchor year to complete against, so the pair keeps its ordered component identity and a wrapping pair stays outside this field-local route under every interpretation. The Kernel's measured unconfigured result also depends on model declaration order through shared generated formats, a distinction this function does not receive. Under a Base Year the placement comes from `completionYears`, and an unplaceable wrapping pair is `dateRangeInvalid`. The model zone is consulted only where a completion actually happens, so an unsupported zone is not refused on the uncompleted route.
+Without a Base Year there is no anchor year to complete against, so the pair keeps its ordered component identity and a wrapping pair stays outside this field-local route under every interpretation. The Kernel's measured unconfigured result also depends on model declaration order through shared generated formats, a distinction this function does not receive. Under a Base Year the placement comes from `completionYears`, an uninterpreted wrapping pair staying in the Base Year, and the completed pair is checked as an exact range is: reality, order on the read labels, then the floor. The model zone is consulted only where a completion actually happens, so an unsupported zone is not refused on the uncompleted route.
 -/
 def resolveYearlessForModel (zoneId : String) (baseYear : Option Int)
     (interpretation : Option DateRangeYearInterpretation)
@@ -367,31 +382,36 @@ def resolveYearlessForModel (zoneId : String) (baseYear : Option Int)
   | none =>
       if yearless.wrapsYearBoundary then .ok (.rejected .dateRangeInvalid)
       else .ok (.parsed (.dateRange yearless))
-  | some year =>
-      match completionYears interpretation year yearless with
-      | none => .ok (.rejected .dateRangeInvalid)
-      | some (startYear, finishYear) => do
-          let profile ← match ModelZone.ConcreteProfile.ofId? zoneId with
-            | some profile => pure profile
-            | none => throw (.unsupportedZone zoneId)
-          match DateRangeInputFormat.completedParts startYear finishYear yearless with
-          | .error cause => pure (.rejected cause)
-          | .ok (start, finish) =>
-              -- KF276: only day/month formal parsing takes Base Year; month-only
-              -- endpoint completion must not introduce a formal date-position failure.
-              let checksPosition := match yearless with
-                | .yearlessMonth _ _ => false
-                | _ => true
-              if checksPosition && decide (start.Before CivilDate.gregorianFloor.parts) then
-                pure (.rejected .dateRangeTooEarly)
-              else
-                let startValue ← match profile.resolveCompletedDateParts? start with
-                  | some value => pure value
-                  | none => throw (.unresolvableEndpoint start)
-                let finishValue ← match profile.resolveCompletedDateParts? finish with
-                  | some value => pure value
-                  | none => throw (.unresolvableEndpoint finish)
-                pure (.parsed (.dateRange (.exact { start := startValue, finish := finishValue })))
+  | some year => do
+      let profile ← match ModelZone.ConcreteProfile.ofId? zoneId with
+        | some profile => pure profile
+        | none => throw (.unsupportedZone zoneId)
+      -- An uninterpreted wrapping pair stays in the Base Year, where the order check refuses it.
+      let (startYear, finishYear) := (completionYears interpretation year yearless).getD (year, year)
+      match DateRangeInputFormat.completedParts profile startYear finishYear yearless with
+      | .error cause => pure (.rejected cause)
+      | .ok (start, finish) =>
+          -- Reality, then order on the read labels, then the floor, as an exact range is checked: under
+          -- 2023 `01.03-29.02` is a format failure, and under UTC and 1500 `29.02-01.03` reads its
+          -- Julian end as 10 March and is inverted (FC2 domain capture).
+          let (start, finish) := (profile.readStoredParts start, profile.readStoredParts finish)
+          -- KF276: only day/month formal parsing takes Base Year; month-only
+          -- endpoint completion must not introduce a formal date-position failure.
+          let checksPosition := match yearless with
+            | .yearlessMonth _ _ => false
+            | _ => true
+          if decide (finish.Before start) then
+            pure (.rejected .dateRangeInvalid)
+          else if checksPosition && decide (start.Before CivilDate.gregorianFloor.parts) then
+            pure (.rejected .dateRangeTooEarly)
+          else
+            let startValue ← match profile.resolveCompletedDateParts? start with
+              | some value => pure value
+              | none => throw (.unresolvableEndpoint start)
+            let finishValue ← match profile.resolveCompletedDateParts? finish with
+              | some value => pure value
+              | none => throw (.unresolvableEndpoint finish)
+            pure (.parsed (.dateRange (.exact { start := startValue, finish := finishValue })))
 
 /-- Classify one physical DateRange token under a declaration and model zone. Formal text failures are successful classifications carrying their exact cause; only unsupported semantic capability returns `Except.error`. -/
 def classifyStoredDateRange (zoneId : String)

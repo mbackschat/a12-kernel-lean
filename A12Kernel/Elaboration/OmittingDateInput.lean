@@ -75,30 +75,18 @@ def parseYearComponents? (format : OmittingDateFormat) (text : String) :
   | .month | .monthDay | .monthDayConcatenated | .dayMonthConcatenated
   | .dayMonthDotted => none
 
-/-- The day bound a yearless value is checked against.
-
-    **A declared Base Year tightens it.** Without one no year is available to decide leapness, so the
-    bound is the month's greatest possible day and February reaches 29; with one, the bound is that
-    month's length *in that year*, so a February 29 is admitted under a leap Base Year and refused
-    under a common one ([checkpoint](../../docs/sources/temporal-constant-and-base-year-probes.md#src-yearless-day-bound-reads-the-base-year)).
-    February is the only month whose two answers differ, which is why one witness settles the whole
-    rule rather than one month of it. -/
-def yearlessDayBound (baseYear : Option Int) (month : Nat) : Nat :=
-  match baseYear with
-  | none => YearlessInterval.yearlessLastDay month
-  | some anchorYear => (DateParts.daysInMonth? anchorYear month).getD 0
-
 /-- Split stored text into the yearless month and day a yearless format carries, with `MM` supplying day
 one so both formats produce the same shape.
 
-The day bound is `yearlessDayBound`, so it reads the model's Base Year when one is declared. `MM` is
-bounded too even though it authors no day: its implied day one is still checked against a real month,
-which is what refuses month `00` and month `13`. -/
-def parseYearlessComponents? (format : OmittingDateFormat) (baseYear : Option Int)
+The day bound is the month's greatest possible day, so February reaches 29; a declared Base Year
+tightens it only through the completed date's reality in `classifyStored`. `MM` is bounded too even
+though it authors no day: its implied day one is still checked against a real month, which is what
+refuses month `00` and month `13`. -/
+def parseYearlessComponents? (format : OmittingDateFormat)
     (text : String) : Option MonthDayValue :=
   let accept (month day : Nat) : Option MonthDayValue :=
     if 1 ≤ month && month ≤ 12 && 1 ≤ day &&
-        day ≤ yearlessDayBound baseYear month then
+        day ≤ YearlessInterval.yearlessLastDay month then
       some { month, day }
     else none
   match format with
@@ -209,7 +197,13 @@ inductive OmittingDateInputCell where
 /-- Classify the rendered or authored text, including the format-specific formal completion before
 position checks. Kernel `DateUtil.completeDateAndFormat` appends the Base Year only when both day and
 month are present; the fragment-limit grid (2026-10-04) separates that from runtime completion. The
-model zone's profile decides calendar reality, which is zone-dependent for a Julian leap day (spec/05 §4). -/
+model zone's profile decides calendar reality, which is zone-dependent for a Julian leap day (spec/05 §4).
+
+**A declared Base Year tightens the yearless day bound through that reality.** Without one the
+completion year 2000 is a leap year, so February 29 passes; with one, the completed date must be real
+in that year, so February 29 is admitted under a leap Base Year and refused under a common one
+([checkpoint](../../docs/sources/temporal-constant-and-base-year-probes.md#src-yearless-day-bound-reads-the-base-year)),
+and under UTC a Julian leap Base Year such as 1500 admits it and then fails the floor (FC2 domain capture). -/
 def OmittingDateFormat.classifyStored (format : OmittingDateFormat) (profile : ModelZone.ConcreteProfile)
     (baseYear : Option Int) (text : String) :
     Except FullDateTargetError OmittingDateStoredValue := do
@@ -218,7 +212,7 @@ def OmittingDateFormat.classifyStored (format : OmittingDateFormat) (profile : M
       let (parsedYear, parsedMonth) ← (format.parseYearComponents? text).getDM (throw formatError)
       pure (({ year := parsedYear, month := parsedMonth.getD 1, day := 1 } : DateParts), none)
     else do
-      let value ← (format.parseYearlessComponents? baseYear text).getDM (throw formatError)
+      let value ← (format.parseYearlessComponents? text).getDM (throw formatError)
       let year := if format == .month then 1970 else baseYear.getD 2000
       pure (({ year, month := value.month, day := value.day } : DateParts), some value)
   if !profile.storedLabelReal parts then throw formatError

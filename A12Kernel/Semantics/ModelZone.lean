@@ -100,6 +100,15 @@ def resolveStoredLabel? (profile : ConcreteProfile) (label : CalendarLabel) : Op
           { epochMillis := (day * 86400 + label.time.secondsSinceMidnight) * 1000 }
       else none
 
+/-- A stored label's date as the runtime reads it: the label itself, except that a Julian leap day the
+proleptic calendar lacks reads outside Europe/Berlin as the proleptic date of its Julian instant
+(1500-02-29 as 1500-03-10), the reading a stored range's order check compares (spec/05 §4). -/
+def readStoredParts (profile : ConcreteProfile) (parts : DateParts) : DateParts :=
+  if parts.isJulianOnly then
+    (((profile.resolveStoredLabel? (CalendarLabel.midnight parts)).bind profile.calendarLabel?).map
+      (·.parts)).getD parts
+  else parts
+
 /-- `Today` as its calendar date and that date's resolved midnight. The date is read at the evaluation instant's offset, the midnight under its own offset. -/
 def todayLabel? (profile : ConcreteProfile) (instant : Instant) : Option (DateParts × Instant) := do
   let label ← profile.calendarLabel? instant

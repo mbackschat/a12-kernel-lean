@@ -356,7 +356,7 @@ private def roundTrips (format : OmittingDateFormat) (month day : Nat) : Bool :=
   match CivilDate.ofParts? { year := 2024, month, day } with
   | none => false
   | some date =>
-      OmittingDateFormat.parseYearlessComponents? format none
+      OmittingDateFormat.parseYearlessComponents? format
           (OmittingDateFormat.renderCivilText format date) ==
         some { month, day := if format == .month then 1 else day }
 

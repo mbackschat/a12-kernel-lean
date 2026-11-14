@@ -32,12 +32,6 @@ private theorem completionYears_ignores_interpretation_off_wrap
     completionYears interpretation baseYear yearless = some (baseYear, baseYear) := by
   simp [completionYears, ordered]
 
-private theorem completionYears_none_of_wrap
-    (baseYear : Int) (yearless : DateRangeCellValue)
-    (wraps : yearless.wrapsYearBoundary = true) :
-    completionYears none baseYear yearless = none := by
-  simp [completionYears, wraps]
-
 /-- Declaring a year interpretation cannot move an ordered range's endpoints. Adding, changing, or removing the key leaves every non-wrapping yearless pair with the identical classification under every Base Year state, so the key widens admission rather than reinterpreting an already valid range. -/
 theorem resolveYearlessForModel_ignores_interpretation_off_wrap
     (zoneId : String) (baseYear : Option Int)
@@ -52,14 +46,15 @@ theorem resolveYearlessForModel_ignores_interpretation_off_wrap
       simp [resolveYearlessForModel,
         completionYears_ignores_interpretation_off_wrap _ _ _ ordered]
 
-/-- An absent interpretation is sufficient to refuse every wrapping yearless pair with the inverted-order cause, whether or not a Base Year is declared. -/
-theorem resolveYearlessForModel_wrap_rejected_without_interpretation
-    (zoneId : String) (baseYear : Option Int) (yearless : DateRangeCellValue)
+/-- Without a Base Year an absent interpretation refuses every wrapping yearless pair with the
+inverted-order cause. Under a declared Base Year this is a non-law: the pair is checked as an exact range
+in that year, so an endpoint unreal there is a format failure and under UTC a Julian leap end can read as
+ordered and meet the floor instead ([`TemporalDomainLocks`](../Reference/Dm/TemporalDomainLocks.lean)). -/
+theorem resolveYearlessForModel_wrap_rejected_without_interpretation_or_base_year
+    (zoneId : String) (yearless : DateRangeCellValue)
     (wraps : yearless.wrapsYearBoundary = true) :
-    resolveYearlessForModel zoneId baseYear none yearless =
+    resolveYearlessForModel zoneId none none yearless =
       .ok (.rejected .dateRangeInvalid) := by
-  cases baseYear with
-  | none => simp [resolveYearlessForModel, wraps]
-  | some year => simp [resolveYearlessForModel, completionYears_none_of_wrap _ _ wraps]
+  simp [resolveYearlessForModel, wraps]
 
 end A12Kernel

@@ -1,0 +1,1106 @@
+{
+ "model": "DomB23.json",
+ "clock": "2026-11-14T10:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "D_m#0",
+   "documentInline": {
+    "P": {
+     "D_m": "01"
+    }
+   }
+  },
+  {
+   "name": "D_m#1",
+   "documentInline": {
+    "P": {
+     "D_m": "12"
+    }
+   }
+  },
+  {
+   "name": "D_m#2",
+   "documentInline": {
+    "P": {
+     "D_m": "13"
+    }
+   }
+  },
+  {
+   "name": "D_m#3",
+   "documentInline": {
+    "P": {
+     "D_m": "00"
+    }
+   }
+  },
+  {
+   "name": "D_m#4",
+   "documentInline": {
+    "P": {
+     "D_m": "1"
+    }
+   }
+  },
+  {
+   "name": "D_m#5",
+   "documentInline": {
+    "P": {
+     "D_m": "001"
+    }
+   }
+  },
+  {
+   "name": "D_m#6",
+   "documentInline": {
+    "P": {
+     "D_m": "０１"
+    }
+   }
+  },
+  {
+   "name": "D_m#7",
+   "documentInline": {
+    "P": {
+     "D_m": ""
+    }
+   }
+  },
+  {
+   "name": "D_md#0",
+   "documentInline": {
+    "P": {
+     "D_md": "02-29"
+    }
+   }
+  },
+  {
+   "name": "D_md#1",
+   "documentInline": {
+    "P": {
+     "D_md": "02-28"
+    }
+   }
+  },
+  {
+   "name": "D_md#2",
+   "documentInline": {
+    "P": {
+     "D_md": "04-30"
+    }
+   }
+  },
+  {
+   "name": "D_md#3",
+   "documentInline": {
+    "P": {
+     "D_md": "04-31"
+    }
+   }
+  },
+  {
+   "name": "D_md#4",
+   "documentInline": {
+    "P": {
+     "D_md": "13-01"
+    }
+   }
+  },
+  {
+   "name": "D_md#5",
+   "documentInline": {
+    "P": {
+     "D_md": "00-01"
+    }
+   }
+  },
+  {
+   "name": "D_md#6",
+   "documentInline": {
+    "P": {
+     "D_md": "01-00"
+    }
+   }
+  },
+  {
+   "name": "D_md#7",
+   "documentInline": {
+    "P": {
+     "D_md": "01-01"
+    }
+   }
+  },
+  {
+   "name": "D_md#8",
+   "documentInline": {
+    "P": {
+     "D_md": "2-29"
+    }
+   }
+  },
+  {
+   "name": "D_md#9",
+   "documentInline": {
+    "P": {
+     "D_md": "0229"
+    }
+   }
+  },
+  {
+   "name": "D_md#10",
+   "documentInline": {
+    "P": {
+     "D_md": ""
+    }
+   }
+  },
+  {
+   "name": "D_mdc#0",
+   "documentInline": {
+    "P": {
+     "D_mdc": "0229"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#1",
+   "documentInline": {
+    "P": {
+     "D_mdc": "0431"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#2",
+   "documentInline": {
+    "P": {
+     "D_mdc": "0430"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#3",
+   "documentInline": {
+    "P": {
+     "D_mdc": "1301"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#4",
+   "documentInline": {
+    "P": {
+     "D_mdc": "0100"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#5",
+   "documentInline": {
+    "P": {
+     "D_mdc": "0611"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#6",
+   "documentInline": {
+    "P": {
+     "D_mdc": "02-29"
+    }
+   }
+  },
+  {
+   "name": "D_mdc#7",
+   "documentInline": {
+    "P": {
+     "D_mdc": ""
+    }
+   }
+  },
+  {
+   "name": "D_dm#0",
+   "documentInline": {
+    "P": {
+     "D_dm": "2902"
+    }
+   }
+  },
+  {
+   "name": "D_dm#1",
+   "documentInline": {
+    "P": {
+     "D_dm": "3104"
+    }
+   }
+  },
+  {
+   "name": "D_dm#2",
+   "documentInline": {
+    "P": {
+     "D_dm": "3004"
+    }
+   }
+  },
+  {
+   "name": "D_dm#3",
+   "documentInline": {
+    "P": {
+     "D_dm": "0113"
+    }
+   }
+  },
+  {
+   "name": "D_dm#4",
+   "documentInline": {
+    "P": {
+     "D_dm": "0001"
+    }
+   }
+  },
+  {
+   "name": "D_dm#5",
+   "documentInline": {
+    "P": {
+     "D_dm": "0611"
+    }
+   }
+  },
+  {
+   "name": "D_dm#6",
+   "documentInline": {
+    "P": {
+     "D_dm": "29-02"
+    }
+   }
+  },
+  {
+   "name": "D_dm#7",
+   "documentInline": {
+    "P": {
+     "D_dm": ""
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#0",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "29.02."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#1",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "31.04."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#2",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "30.04."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#3",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "01.13."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#4",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "00.01."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#5",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "01.01."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#6",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "29.02"
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#7",
+   "documentInline": {
+    "P": {
+     "D_dmdot": "1.1."
+    }
+   }
+  },
+  {
+   "name": "D_dmdot#8",
+   "documentInline": {
+    "P": {
+     "D_dmdot": ""
+    }
+   }
+  },
+  {
+   "name": "F_m#0",
+   "documentInline": {
+    "P": {
+     "F_m": "01"
+    }
+   }
+  },
+  {
+   "name": "F_m#1",
+   "documentInline": {
+    "P": {
+     "F_m": "12"
+    }
+   }
+  },
+  {
+   "name": "F_m#2",
+   "documentInline": {
+    "P": {
+     "F_m": "13"
+    }
+   }
+  },
+  {
+   "name": "F_m#3",
+   "documentInline": {
+    "P": {
+     "F_m": "00"
+    }
+   }
+  },
+  {
+   "name": "F_m#4",
+   "documentInline": {
+    "P": {
+     "F_m": "1"
+    }
+   }
+  },
+  {
+   "name": "F_m#5",
+   "documentInline": {
+    "P": {
+     "F_m": "001"
+    }
+   }
+  },
+  {
+   "name": "F_m#6",
+   "documentInline": {
+    "P": {
+     "F_m": "０１"
+    }
+   }
+  },
+  {
+   "name": "F_m#7",
+   "documentInline": {
+    "P": {
+     "F_m": ""
+    }
+   }
+  },
+  {
+   "name": "F_md#0",
+   "documentInline": {
+    "P": {
+     "F_md": "02-29"
+    }
+   }
+  },
+  {
+   "name": "F_md#1",
+   "documentInline": {
+    "P": {
+     "F_md": "02-28"
+    }
+   }
+  },
+  {
+   "name": "F_md#2",
+   "documentInline": {
+    "P": {
+     "F_md": "04-30"
+    }
+   }
+  },
+  {
+   "name": "F_md#3",
+   "documentInline": {
+    "P": {
+     "F_md": "04-31"
+    }
+   }
+  },
+  {
+   "name": "F_md#4",
+   "documentInline": {
+    "P": {
+     "F_md": "13-01"
+    }
+   }
+  },
+  {
+   "name": "F_md#5",
+   "documentInline": {
+    "P": {
+     "F_md": "00-01"
+    }
+   }
+  },
+  {
+   "name": "F_md#6",
+   "documentInline": {
+    "P": {
+     "F_md": "01-00"
+    }
+   }
+  },
+  {
+   "name": "F_md#7",
+   "documentInline": {
+    "P": {
+     "F_md": "01-01"
+    }
+   }
+  },
+  {
+   "name": "F_md#8",
+   "documentInline": {
+    "P": {
+     "F_md": "2-29"
+    }
+   }
+  },
+  {
+   "name": "F_md#9",
+   "documentInline": {
+    "P": {
+     "F_md": "0229"
+    }
+   }
+  },
+  {
+   "name": "F_md#10",
+   "documentInline": {
+    "P": {
+     "F_md": ""
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#0",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "29.02."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#1",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "31.04."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#2",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "30.04."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#3",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "01.13."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#4",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "00.01."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#5",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "01.01."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#6",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "29.02"
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#7",
+   "documentInline": {
+    "P": {
+     "F_dmdot": "1.1."
+    }
+   }
+  },
+  {
+   "name": "F_dmdot#8",
+   "documentInline": {
+    "P": {
+     "F_dmdot": ""
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#0",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.01-31.12"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#1",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "31.12-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#2",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "29.02-01.03"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#3",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.03-29.02"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#4",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.13-01.12"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#5",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "0101-3112"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#6",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.01"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#7",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "1.1-31.12"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#8",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.01-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#9",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.01-31.12-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#10",
+   "documentInline": {
+    "P": {
+     "R_dd_s": "01.01-31.12x"
+    }
+   }
+  },
+  {
+   "name": "R_dd_s#11",
+   "documentInline": {
+    "P": {
+     "R_dd_s": ""
+    }
+   }
+  },
+  {
+   "name": "R_m_s#0",
+   "documentInline": {
+    "P": {
+     "R_m_s": "06/09"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#1",
+   "documentInline": {
+    "P": {
+     "R_m_s": "09/06"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#2",
+   "documentInline": {
+    "P": {
+     "R_m_s": "13/09"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#3",
+   "documentInline": {
+    "P": {
+     "R_m_s": "0609"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#4",
+   "documentInline": {
+    "P": {
+     "R_m_s": "6/9"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#5",
+   "documentInline": {
+    "P": {
+     "R_m_s": "00/09"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#6",
+   "documentInline": {
+    "P": {
+     "R_m_s": "06/06"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#7",
+   "documentInline": {
+    "P": {
+     "R_m_s": "06/09/10"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#8",
+   "documentInline": {
+    "P": {
+     "R_m_s": "06/09x"
+    }
+   }
+  },
+  {
+   "name": "R_m_s#9",
+   "documentInline": {
+    "P": {
+     "R_m_s": ""
+    }
+   }
+  },
+  {
+   "name": "R_md_s#0",
+   "documentInline": {
+    "P": {
+     "R_md_s": "01-01/12-31"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#1",
+   "documentInline": {
+    "P": {
+     "R_md_s": "12-31/01-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#2",
+   "documentInline": {
+    "P": {
+     "R_md_s": "02-29/03-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#3",
+   "documentInline": {
+    "P": {
+     "R_md_s": "03-01/02-29"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#4",
+   "documentInline": {
+    "P": {
+     "R_md_s": "04-31/05-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#5",
+   "documentInline": {
+    "P": {
+     "R_md_s": "01-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#6",
+   "documentInline": {
+    "P": {
+     "R_md_s": "01-01/12-31/01-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_s#7",
+   "documentInline": {
+    "P": {
+     "R_md_s": ""
+    }
+   }
+  },
+  {
+   "name": "R_m_e#0",
+   "documentInline": {
+    "P": {
+     "R_m_e": "06/09"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#1",
+   "documentInline": {
+    "P": {
+     "R_m_e": "09/06"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#2",
+   "documentInline": {
+    "P": {
+     "R_m_e": "13/09"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#3",
+   "documentInline": {
+    "P": {
+     "R_m_e": "0609"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#4",
+   "documentInline": {
+    "P": {
+     "R_m_e": "6/9"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#5",
+   "documentInline": {
+    "P": {
+     "R_m_e": "00/09"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#6",
+   "documentInline": {
+    "P": {
+     "R_m_e": "06/06"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#7",
+   "documentInline": {
+    "P": {
+     "R_m_e": "06/09/10"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#8",
+   "documentInline": {
+    "P": {
+     "R_m_e": "06/09x"
+    }
+   }
+  },
+  {
+   "name": "R_m_e#9",
+   "documentInline": {
+    "P": {
+     "R_m_e": ""
+    }
+   }
+  },
+  {
+   "name": "R_md_e#0",
+   "documentInline": {
+    "P": {
+     "R_md_e": "01-01/12-31"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#1",
+   "documentInline": {
+    "P": {
+     "R_md_e": "12-31/01-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#2",
+   "documentInline": {
+    "P": {
+     "R_md_e": "02-29/03-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#3",
+   "documentInline": {
+    "P": {
+     "R_md_e": "03-01/02-29"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#4",
+   "documentInline": {
+    "P": {
+     "R_md_e": "04-31/05-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#5",
+   "documentInline": {
+    "P": {
+     "R_md_e": "01-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#6",
+   "documentInline": {
+    "P": {
+     "R_md_e": "01-01/12-31/01-01"
+    }
+   }
+  },
+  {
+   "name": "R_md_e#7",
+   "documentInline": {
+    "P": {
+     "R_md_e": ""
+    }
+   }
+  },
+  {
+   "name": "R_from#0",
+   "documentInline": {
+    "P": {
+     "R_from": "01.11-29.02"
+    }
+   }
+  },
+  {
+   "name": "R_from#1",
+   "documentInline": {
+    "P": {
+     "R_from": "01.03-31.10"
+    }
+   }
+  },
+  {
+   "name": "R_from#2",
+   "documentInline": {
+    "P": {
+     "R_from": "01.11-28.02"
+    }
+   }
+  },
+  {
+   "name": "R_from#3",
+   "documentInline": {
+    "P": {
+     "R_from": "31.12-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_from#4",
+   "documentInline": {
+    "P": {
+     "R_from": "01.13-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_from#5",
+   "documentInline": {
+    "P": {
+     "R_from": ""
+    }
+   }
+  },
+  {
+   "name": "R_to#0",
+   "documentInline": {
+    "P": {
+     "R_to": "01.11-29.02"
+    }
+   }
+  },
+  {
+   "name": "R_to#1",
+   "documentInline": {
+    "P": {
+     "R_to": "01.03-31.10"
+    }
+   }
+  },
+  {
+   "name": "R_to#2",
+   "documentInline": {
+    "P": {
+     "R_to": "01.11-28.02"
+    }
+   }
+  },
+  {
+   "name": "R_to#3",
+   "documentInline": {
+    "P": {
+     "R_to": "31.12-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_to#4",
+   "documentInline": {
+    "P": {
+     "R_to": "01.13-01.01"
+    }
+   }
+  },
+  {
+   "name": "R_to#5",
+   "documentInline": {
+    "P": {
+     "R_to": ""
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#0",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "03/10"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#1",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "11/02"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#2",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "13/02"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#3",
+   "documentInline": {
+    "P": {
+     "R_mfrom": "0310"
+    }
+   }
+  },
+  {
+   "name": "R_mfrom#4",
+   "documentInline": {
+    "P": {
+     "R_mfrom": ""
+    }
+   }
+  }
+ ]
+}

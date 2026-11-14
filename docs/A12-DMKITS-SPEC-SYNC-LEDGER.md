@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-02"></a>
+### SPEC-2026-11-14-02 — The stored-text domain of every temporal declaration: skipped wall times, blanks, year zero, extra range pieces, wrapping-pair order and the UTC Julian reading
+
+- `status`: pending
+- `canonical`: [spec/05's stored temporal text](../spec/05-dates-and-time.md#stored-temporal-text), [§8.1](../spec/05-dates-and-time.md#81-declaration-and-stored-text) and [§8.2](../spec/05-dates-and-time.md#82-the-two-stage-runtime-reading); [spec/06](../spec/06-strings-and-enumerations.md#stored-value-checking-and-normalization)'s blank-code scope.
+- `delta`: Corrects a skipped wall time from a format error to a value; adds that a blank around a valid temporal value draws the blank codes, that year `0000` is unreal, that range conversion ignores pieces after the second, that an uninterpreted wrapping day-and-month range under a Base Year asks reality before order, that a range's order check compares endpoints as read, a UTC Julian leap day as its instant's date, and that under UTC a Julian leap Base Year admits a yearless `02-29` the floor then refuses.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [stored-text domain checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-stored-text-domain).
+- `acceptance`: a12-dmkits' interpreter and its test data generator's temporal domains agree with the capture's 1,614 rows in seven worlds, or record per row why their account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-01"></a>
 ### SPEC-2026-11-14-01 — Temporal operand gates over every declaration class, starred temporal constructions and shifts, and stored-text `RepetitionNotUnique` keys
 

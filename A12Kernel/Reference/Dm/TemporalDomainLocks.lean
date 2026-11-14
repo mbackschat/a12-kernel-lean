@@ -1,0 +1,151 @@
+import Lean.Data.Json
+import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+
+/-! # The stored-text domain of every temporal declaration (FC2)
+
+The [domain capture](../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/MANIFEST.sha256)
+declares one field per admitted Date format, per Time and DateTime carrier of the clock, complete-date
+and date-time formats, per DateFragment format, per partial precision on each complete-date format, per
+admitted DateRange pair and for three interpreted ranges, and stores one boundary text per row. It runs
+in seven worlds: `Europe/Berlin` without a Base Year and with 2023, 2024, 1583 and 1500, and UTC without
+one and with 1500. Each row's Kernel codes are compared with the formal findings of the Lean document
+route, which reads the same model through the DM reader and converts each DateRange as the Kernel's
+document deserializer does.
+
+Lean names one cause for a leading or a trailing blank where the Kernel names `fuehrendesBlank` or
+`nachfolgendesBlank`; the comparison folds both into that cause, which decides no acceptance. -/
+
+namespace A12Kernel.Dm.TemporalDomainLocks
+
+open Lean
+
+/-- One world's captured model, request and artifact. -/
+private structure Capture where
+  model : String
+  request : String
+  artifact : String
+
+private def worlds : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomB.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomB.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomB.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomB23.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomB23.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomB23.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomB24.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomB24.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomB24.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomB1583.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomB1583.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomB1583.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomB1500.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomB1500.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomB1500.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomU.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomU.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomU1500.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomU1500.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU1500.json" }]
+
+/-- The formal finding codes of one document on the Lean document route, a blank as `blank`. -/
+private def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let locale ← (localeKey "en_US").toOption
+  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
+  let checked ← (checkDocument prepared locale input.data).toOption
+  let validated ← checked.fullValidationDocument.toOption
+  validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
+    match finding with
+    | .leadingOrTrailingSpace => some "blank"
+    | other => other.fixedFormalErrorCode?
+
+/-- The codes of one artifact row's first engine, both blank codes as `blank`; `none` when the engines
+disagree. -/
+private def kernelCodes (row : Json) : Option (List String) := do
+  if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
+  let engine ← (row.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
+  let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
+  messages.toList.mapM fun message => do
+    let code ← (message.getObjValAs? String "code").toOption
+    pure (if code == "fuehrendesBlank" || code == "nachfolgendesBlank" then "blank" else code)
+
+/-- Per row: its name, its stored text and its Kernel and Lean codes, in request order. -/
+private def rows (w : Capture) : Option (List (String × String × List String × List String)) := do
+  let dm ← ((parseModelJson w.model).bind (readModel ·)).toOption
+  let request ← (Json.parse w.request).toOption
+  let artifact ← (Json.parse w.artifact).toOption
+  let world := SampleAcceptanceCapture.requestWorld request
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let .obj cells ← (doc.getObjVal? "P").toOption | none
+    let [(_, .str text)] := cells.toList | none
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    pure (name, text, ← kernelCodes kernelRow, ← leanCodes world dm doc)
+
+private def allRows : Option (List (List (String × String × List String × List String))) :=
+  worlds.mapM rows
+
+/-- Every one of the 1,614 rows in the seven worlds has the Kernel's codes on the Lean document route. -/
+example : (allRows.map fun ws => (ws.map List.length, ws.all (·.all fun (_, _, k, l) => k == l))) =
+    some ([681, 137, 137, 137, 137, 248, 137], true) := by
+  native_decide
+
+/-- Every row's acceptance agrees with the Kernel's under both relations too. -/
+example : worlds.all (fun w => (SampleAcceptanceCapture.agreed w.model w.request w.artifact).isSome) := by
+  native_decide
+
+/-- The codes of the named rows in the world at `index`, as `(text, codes)`. -/
+private def pick (index : Nat) (names : List String) : Option (List (String × List String)) := do
+  let ws ← allRows
+  let rs ← ws[index]?
+  names.mapM fun name => do
+    let (_, text, codes, _) ← rs.find? (·.1 == name)
+    pure (text, codes)
+
+/-- Separating rows, each against the neighbour that differs in one respect. A blank around a valid Date
+or clock is the universal blank check, not a format failure. A wall time Berlin skips is admitted. A
+range whose first two pieces convert is stored as their rendering, so a third piece is ignored and an
+inverted first pair stays inverted, while a malformed second piece fails. -/
+example : pick 0 ["D_iso#22", "D_iso#23", "T_clock#9", "DT_stamp#0", "DT_stamp#2",
+      "R_dot_s#6", "R_dot_s#15", "R_dot_s#20", "R_dot_s#16", "R_dot_s#19", "R_iso_s#9", "R_y_s#7",
+      "R_m_s#7", "R_md_s#6"] =
+    some [(" 2024-03-05", ["blank"]), ("2024-03-05 ", ["blank"]), (" 12:30:00", ["blank"]),
+      ("2024-03-31T02:30:00", []), ("2024-03-31T01:59:59", []),
+      ("01.01.2024-31.12.2024-01.01.2025", []), ("01.01.2024-31.12.2024-x", []),
+      ("31.12.2024-01.01.2024-01.01.2025", ["datumBereichNichtGueltig"]),
+      ("01.01.2024-31.12.2024x", ["datumBereichFormatFalsch"]),
+      ("01.01.2024--31.12.2024", ["datumBereichFormatFalsch"]),
+      ("2024-01-01/2024-12-31/2025-01-01", []), ("2024/2025/2026", []), ("06/09/10", []),
+      ("01-01/12-31/01-01", [])] := by
+  native_decide
+
+/-- An uninterpreted wrapping day-and-month range stays in the Base Year, where its reality is asked
+before its order: under 2023 an end of 29 February is a format failure, under 2024 the pair is inverted. -/
+example : [pick 1 ["R_dd_s#3", "R_md_s#3", "R_dd_s#2"], pick 2 ["R_dd_s#3", "R_md_s#3", "R_dd_s#2"]] =
+    [some [("01.03-29.02", ["datumBereichFormatFalsch"]), ("03-01/02-29", ["datumBereichFormatFalsch"]),
+        ("29.02-01.03", ["datumBereichFormatFalsch"])],
+      some [("01.03-29.02", ["datumBereichNichtGueltig"]), ("03-01/02-29", ["datumBereichNichtGueltig"]),
+        ("29.02-01.03", [])]] := by
+  native_decide
+
+/-- Under UTC a Julian leap day is real and reads as its Julian instant's proleptic date, under Berlin it
+is unreal. So a stored 29 February 1500 is below the floor under UTC and a format failure under Berlin;
+the range `29.02.1500-01.03.1500` reads as 10 March to 1 March and is inverted under UTC; and under Base
+Year 1500 a yearless `02-29` is below the floor under UTC and a format failure under Berlin, while the
+ordered pair `29.02-01.03` is inverted under UTC and the wrapping `01.03-29.02` ordered, so floored. -/
+example : [pick 0 ["D_iso#6", "R_dot_s#13"], pick 5 ["D_iso#6", "R_dot_s#13"],
+      pick 4 ["D_md#0", "R_dd_s#2", "R_dd_s#3"], pick 6 ["D_md#0", "R_dd_s#2", "R_dd_s#3"]] =
+    [some [("1500-02-29", ["datumFormatFalsch"]), ("29.02.1500-01.03.1500", ["datumBereichFormatFalsch"])],
+      some [("1500-02-29", ["datumFalsch"]), ("29.02.1500-01.03.1500", ["datumBereichNichtGueltig"])],
+      some [("02-29", ["datumFormatFalsch"]), ("29.02-01.03", ["datumBereichFormatFalsch"]),
+        ("01.03-29.02", ["datumBereichFormatFalsch"])],
+      some [("02-29", ["datumFalsch"]), ("29.02-01.03", ["datumBereichNichtGueltig"]),
+        ("01.03-29.02", ["datumBereichDatumFalsch"])]] := by
+  native_decide
+
+end A12Kernel.Dm.TemporalDomainLocks
