@@ -1,0 +1,158 @@
+{
+ "header": {
+  "id": "TDateComp_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TDateComp_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/D",
+        "name": "D",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E",
+        "name": "E",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/EComp",
+        "name": "EComp",
+        "Computation": {
+         "computedFieldRelPath": "../E",
+         "computationAlternatives": [
+          {
+           "operation": "AddDays(D, 1)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/DFilled",
+        "name": "DFilled",
+        "Rule": {
+         "errorEntityRelPath": "../D",
+         "errorCode": "DFilled",
+         "errorCondition": "FieldNotFilled(D)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DFilled"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EDay",
+        "name": "EDay",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "EDay",
+         "errorCondition": "DayFromDate(E) != 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EDay"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EMonth",
+        "name": "EMonth",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "EMonth",
+         "errorCondition": "MonthFromDate(E) != 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EMonth"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EYear",
+        "name": "EYear",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "EYear",
+         "errorCondition": "YearFromDate(E) != 2024",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EYear"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

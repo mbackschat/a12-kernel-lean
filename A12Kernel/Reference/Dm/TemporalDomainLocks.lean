@@ -54,8 +54,9 @@ private def worlds : List Capture := [
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomU1500.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU1500.json" }]
 
-/-- The formal finding codes and then the authored rules' message codes of one document on the Lean
-document route, a blank as `blank`, as `sampleAcceptance` runs full validation. -/
+/-- The formal finding codes and then the message codes of the authored rules and of each computation's
+generated rule for one document on the Lean document route, a blank as `blank`, as `sampleAcceptance`
+runs full validation. -/
 def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
   let language ← Language.ofCode? dm.conditionLanguage
   let input ← (readDocument dm doc).toOption
@@ -68,7 +69,8 @@ def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String)
     match finding with
     | .leadingOrTrailingSpace => some "blank"
     | other => other.fixedFormalErrorCode?
-  let messages ← dm.rules.flatMapM fun rule => do
+  let generated ← dm.computations.mapM (·.generatedRule? language)
+  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
     let checkedRule ← (checkValidationRule dm language rule world).toOption
     (runValidationRule world validated checkedRule).toOption
   pure (findings ++ messages.map (·.errorCode))
@@ -214,6 +216,51 @@ example : [pickSpelling 0 ["R_mfrom#0", "D#0", "R#0", "R#1"], pickSpelling 1 ["R
       pickSpelling 2 ["p0", "p3"], pickSpelling 3 ["p0"], pickSpelling 4 ["leader", "own", "empty"]] =
     [some [[], [], [], []], some [["datumBereichTrennerFehlt"]], some [[], ["EDiff"]], some [[]],
       some [[], ["MDay"], ["MFilled"]]] := by
+  native_decide
+
+/-! ## A format-less declaration and a Date-valued computation
+
+The [format-less capture](../../../evidence/kernel-31.3.1/captures/fc2-format-less-2026-11-14/MANIFEST.sha256) stores texts in a DATE, TIME and
+DATE_TIME declared without a format, each beside its twin declared with the kind's default and a rule
+firing when the two read differently. FC2's control `TDateComp` in the
+[Date-computation capture](../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/MANIFEST.sha256) computes `E` as
+`AddDays(D, 1)` and asks `E` to be 1 March 2024, which leaves `D` only the leap day; its twin drops the
+computation. -/
+
+private def defaultCaptures : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-format-less-2026-11-14/FLess.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-format-less-2026-11-14/request-FLess.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-format-less-2026-11-14/artifact-FLess.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/TDateComp.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/request-TDateComp.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/artifact-TDateComp.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/TDateComp-noEComp.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/request-TDateComp-noEComp.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/artifact-TDateComp-noEComp.json" }]
+
+private def defaultRows : Option (List (List (String × String × List String × List String))) :=
+  defaultCaptures.mapM rows
+
+/-- Every row of the three requests, generated computation messages included, has the Kernel's codes on
+the Lean route. -/
+example : (defaultRows.map fun ws => (ws.map List.length, ws.all (·.all fun (_, _, k, l) => k == l))) =
+    some ([23, 6, 6], true) := by
+  native_decide
+
+/-- The codes of the named rows in the request at `index`. -/
+private def pickDefault (index : Nat) (names : List String) : Option (List (List String)) := do
+  let rs ← (← defaultRows)[index]?
+  names.mapM fun name => do
+    let (_, _, codes, _) ← rs.find? (·.1 == name)
+    pure codes
+
+/-- A format-less field stores its kind's default spelling alone and reads as its default-format twin,
+a skipped wall label one gap later included; `05.03.2024` and `12:30` are format failures. The
+computation refuses a stored `E` that is not `D` plus one day, and without it `2024-02-28` is accepted. -/
+example : [pickDefault 0 ["FD 2024-03-05", "FD 05.03.2024", "FT 12:30", "FS 2024-03-31T02:30:00",
+      "FD!=D", "FSgap"], pickDefault 1 ["leap", "feb28"], pickDefault 2 ["feb28"]] =
+    [some [[], ["datumFormatFalsch"], ["datumFormatFalsch"], [], ["DDiff"], []],
+      some [[], ["EComp"]], some [[]]] := by
   native_decide
 
 /-! ## The fixed world -/

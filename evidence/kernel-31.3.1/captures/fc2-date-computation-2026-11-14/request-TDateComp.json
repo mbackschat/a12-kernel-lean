@@ -1,0 +1,60 @@
+{
+ "model": "TDateComp.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "leap",
+   "documentInline": {
+    "P": {
+     "D": "2024-02-29",
+     "E": "2024-03-01"
+    }
+   }
+  },
+  {
+   "name": "feb28",
+   "documentInline": {
+    "P": {
+     "D": "2024-02-28",
+     "E": "2024-03-01"
+    }
+   }
+  },
+  {
+   "name": "feb28next",
+   "documentInline": {
+    "P": {
+     "D": "2024-02-28",
+     "E": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "y23",
+   "documentInline": {
+    "P": {
+     "D": "2023-02-28",
+     "E": "2023-03-01"
+    }
+   }
+  },
+  {
+   "name": "noE",
+   "documentInline": {
+    "P": {
+     "D": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

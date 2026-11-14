@@ -290,3 +290,23 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) agrees with all 44 rows, rule messages included, with no Lean change.
 - `limits`: two interpreted classes; the skipped endpoint's reads are not observed.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-effective-spelling-2026-11-14/MANIFEST.sha256) SHA-256 `64f87b4e3affa8b92c34a245c77abed162e88045ddfd47af1a910974dca4f6c9`.
+
+<a id="src-fc2-format-less"></a>
+#### On kernel 31.3.1 a format-less DATE, TIME and DATE_TIME store their kind's default spelling alone, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; one `:adapter:kernelProbe` request of 23 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC2's fourth dry run under `Europe/Berlin` in DM 29.8.0 format: `FLess` declares a format-less DATE, TIME and DATE_TIME, each beside its twin declared with the kind's default and a rule firing when the two differ.
+- `runtime`: each format-less field accepts `2024-03-05`, `12:30:00` and `2024-03-05T12:30:00` respectively and refuses the other spellings tried, `05.03.2024`, `12:30`, a space for the `T` and a missing second among them, with `datumFormatFalsch`; equal texts read equal to the twin and differing ones fire, and Berlin's skipped `2024-03-31T02:30:00` reads as the twin's `03:30:00`.
+- `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) agrees with all 23 rows, with no Lean change.
+- `limits`: one zone; the default spellings only, not every format a declaration could carry.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-format-less-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-format-less-2026-11-14/MANIFEST.sha256) SHA-256 `2014004ade62a0c6106bbcb8bef7c88836a11d01c08fa03b74389d370a71b9f6`.
+
+<a id="src-fc2-date-computation"></a>
+#### On kernel 31.3.1 a Date-valued computation's generated rule refuses a stored target other than its shifted source, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 2 `:adapter:kernelProbe` requests of 6 rows each observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC2 under `Europe/Berlin` in DM 29.8.0 format: `TDateComp` computes the Date `E` as `AddDays(D, 1)` and has rules asking `D` filled and `E` to be 1 March 2024; `TDateComp-noEComp` drops the computation.
+- `runtime`: `TDateComp` accepts `D` `2024-02-29` with `E` `2024-03-01` and fires the computation's code on `D` `2024-02-28` with the same `E`, which its twin accepts; a missing `E` fires the three `E` rules and no computation code.
+- `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean), whose Lean route now runs each computation's generated rule, agrees with all 12 rows, with no Lean semantics change.
+- `limits`: one shift operator, one zone, a SAT control only.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/MANIFEST.sha256) SHA-256 `297ba46fee75b1c7422b5c0b5bfffedfc3f5737b280e16a9538dd7fcb432dfa4`.
