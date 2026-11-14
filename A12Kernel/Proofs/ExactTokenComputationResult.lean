@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ExactTokenComputationResult
-import A12Kernel.Proofs.StringComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.ExactTokenComputationResult
+public import A12Kernel.Proofs.StringComputationApplicationFold
+import all A12Kernel.Elaboration.ExactTokenComputationResult
+import all A12Kernel.Proofs.StringComputationApplicationFold
+
+@[expose] public section
 
 /-! # Exact-token computation target projection laws -/
 

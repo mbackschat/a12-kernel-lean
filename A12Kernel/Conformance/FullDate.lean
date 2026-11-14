@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.FullDate
+module
+
+public import A12Kernel.Semantics.FullDate
+public meta import A12Kernel.Semantics.FullDate
+
+@[expose] public section
 
 /-! # Full Date conformance
 

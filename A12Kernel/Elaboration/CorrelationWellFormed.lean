@@ -1,21 +1,25 @@
-import A12Kernel.Elaboration.HavingStringExpression
-import A12Kernel.Elaboration.HavingNumericAtom
-import A12Kernel.Elaboration.HavingSelectedComparison
-import A12Kernel.Elaboration.HavingGroupCount
-import A12Kernel.Elaboration.HavingNumericProduct
-import A12Kernel.Elaboration.HavingCollectionCount
-import A12Kernel.Elaboration.HavingNumberAggregate
-import A12Kernel.Elaboration.HavingTemporalExpression
-import A12Kernel.Elaboration.HavingDateValidity
-import A12Kernel.Elaboration.HavingDateRange
-import A12Kernel.Elaboration.HavingUniqueness
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.DateRangeBoundComponent
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Elaboration.ComparisonEntry
+module
+
+public import A12Kernel.Elaboration.HavingStringExpression
+public import A12Kernel.Elaboration.HavingNumericAtom
+public import A12Kernel.Elaboration.HavingSelectedComparison
+public import A12Kernel.Elaboration.HavingGroupCount
+public import A12Kernel.Elaboration.HavingNumericProduct
+public import A12Kernel.Elaboration.HavingCollectionCount
+public import A12Kernel.Elaboration.HavingNumberAggregate
+public import A12Kernel.Elaboration.HavingTemporalExpression
+public import A12Kernel.Elaboration.HavingDateValidity
+public import A12Kernel.Elaboration.HavingDateRange
+public import A12Kernel.Elaboration.HavingUniqueness
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+public import A12Kernel.Semantics.Correlation
+public import A12Kernel.Elaboration.ComparisonEntry
+
+@[expose] public section
 
 /-! # Static well-formedness of a resolved filter tree
 
@@ -122,14 +126,14 @@ private def FlatTemporalOperand.havingSourceAdmitted (model : FlatModel) : FlatT
   | .grouped source => source.havingSourceAdmitted model
   | .fieldValue _ | .timeValue _ | .nowValue => true
 
-def FlatModel.admitsHavingTemporalOperands (model : FlatModel) (op : TemporalComparisonOp)
+@[no_expose] def FlatModel.admitsHavingTemporalOperands (model : FlatModel) (op : TemporalComparisonOp)
     (left right : FlatTemporalOperand) : Bool :=
   comparisonConstantPairAllowed left.havingEntry right.havingEntry &&
     left.havingSourceAdmitted model && right.havingSourceAdmitted model &&
     op.admitsFormats model.hasBaseYear left.havingComponents right.havingComponents
 
 /-- Each side is checked in its own environment; comparability and Boolean/Confirm restrictions retain their ordinary rules. -/
-def FlatModel.admitsHavingSimpleComparison (model : FlatModel)
+@[no_expose] def FlatModel.admitsHavingSimpleComparison (model : FlatModel)
     (leftScope rightScope : List RepeatableLevel) : FlatComparison → Bool
   | .textFields _ left right =>
       model.admitsTextOperandIn leftScope left && model.admitsTextOperandIn rightScope right
@@ -193,7 +197,7 @@ def HavingNumericAtom.wellFormedForEnvironments (model : FlatModel)
     (fun part source => source.wellFormed model candidateLevels outerLevels &&
       source.admittedSourceSlot && source.components?.any (fun components => part.admitsComponents components model.hasBaseYear))
 
-def CorrelatedHavingLeaf.wellFormedForEnvironments (model : FlatModel)
+@[no_expose] def CorrelatedHavingLeaf.wellFormedForEnvironments (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) :
     CorrelatedHavingLeaf → Bool
   | .numeric comparison => comparison.havingAdmitted
@@ -287,7 +291,7 @@ private def HavingStringRef.reachesReopenedLevel (reference : HavingStringRef)
 /-- Whether one resolved numeric filter atom reads, through its candidate origin, a declaration whose
 repeatable scope holds one of `reopenedLevels`. A filter's numeric leaves and a `SumOfTerms` term ask
 the same question. -/
-def HavingNumericAtom.reachesReopenedLevel (model : FlatModel)
+@[no_expose] def HavingNumericAtom.reachesReopenedLevel (model : FlatModel)
     (reopenedLevels : List RepeatableLevel) : HavingNumericAtom → Bool
   | .groupCount operands => operands.any fun operand =>
       operand.origin == .inner && operand.bindingScope.any reopenedLevels.contains
@@ -326,7 +330,7 @@ def HavingNumericAtom.reachesReopenedLevel (model : FlatModel)
   | .repetition reference => reference.origin == .inner &&
       (reference.scope? model).any (·.any reopenedLevels.contains)
 
-def CorrelatedHavingLeaf.reachesReopenedLevel (model : FlatModel)
+@[no_expose] def CorrelatedHavingLeaf.reachesReopenedLevel (model : FlatModel)
     (reopenedLevels : List RepeatableLevel) : CorrelatedHavingLeaf → Bool
   | .numeric comparison =>
       (comparison.left.atoms ++ comparison.right.atoms).any

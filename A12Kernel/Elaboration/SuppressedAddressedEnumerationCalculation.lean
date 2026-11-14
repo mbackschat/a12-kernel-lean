@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.SuppressedEnumerationCalculation
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.SuppressedEnumerationCalculation
+
+@[expose] public section
 
 /-! # A suppressed Enumeration calculation on a repeatable target
 

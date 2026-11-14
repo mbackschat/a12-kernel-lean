@@ -1,7 +1,13 @@
-import A12Kernel.Elaboration.BooleanValueCount
-import A12Kernel.Elaboration.NumericScale
-import A12Kernel.Elaboration.TokenEntityList
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.BooleanValueCount
+public import A12Kernel.Elaboration.NumericScale
+public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Semantics.NumericAggregate
+import all A12Kernel.Elaboration.FieldEntityList
+import all A12Kernel.Elaboration.TokenEntityList
+
+@[expose] public section
 
 /-! # Checked textual value counts
 
@@ -164,7 +170,7 @@ private def finishTokenValueCountSource (expected : String)
     | none => throw .incoherentCore
 
 /-- Resolve the projection-bearing entity-list shape, certify String/Enumeration membership, and reject the first selected-domain mismatch in authored order. -/
-def elaborateTokenValueCountSource (model : FlatModel)
+@[no_expose] def elaborateTokenValueCountSource (model : FlatModel)
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenValueCountSource) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :
@@ -177,7 +183,7 @@ def elaborateTokenValueCountSource (model : FlatModel)
 /-- Resolve a token count over the shared entity-list shape, the form whose slots include a group, so
     it meets every gate that shape asks, the group's own among them, before the String/Enumeration
     certification and literal check the projection-bearing form shares. -/
-def elaborateTokenEntityValueCountSource (model : FlatModel)
+@[no_expose] def elaborateTokenEntityValueCountSource (model : FlatModel)
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenEntitySource) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :
@@ -217,7 +223,7 @@ def elaborateTokenValueCountStarredGroupSource (model : FlatModel)
     which the Kernel admits here
     ([checkpoint](../../docs/sources/path-resolution-class-probes.md#src-starred-group-value-count-classes))
     as the computation carrier above does. -/
-def elaborateTokenValueCountStarredGroupValidationSource (model : FlatModel)
+@[no_expose] def elaborateTokenValueCountStarredGroupValidationSource (model : FlatModel)
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenValueCountStarredGroupValidationSource) (writtenGroup : GroupPath := declaringGroup) :
     Except TokenValueCountElabError (CheckedTokenValueCountSource model) := do
@@ -228,7 +234,7 @@ def elaborateTokenValueCountStarredGroupValidationSource (model : FlatModel)
   finishTokenValueCountSource expected source
 
 /-- Resolve the measured full-validation-only form with one fixed nonrepeatable path group through the common token entity-list gates. -/
-def elaborateTokenValueCountFixedGroupValidationSource (model : FlatModel)
+@[no_expose] def elaborateTokenValueCountFixedGroupValidationSource (model : FlatModel)
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenValueCountFixedGroupValidationSource) (writtenGroup : GroupPath := declaringGroup) :
     Except TokenValueCountElabError (CheckedTokenValueCountSource model) := do

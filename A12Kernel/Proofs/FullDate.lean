@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.FullDate
-import A12Kernel.Semantics.TemporalFormat
+module
+
+public import A12Kernel.Semantics.FullDate
+public import A12Kernel.Semantics.TemporalFormat
+import all A12Kernel.Semantics.FullDate
+import all A12Kernel.Semantics.TemporalFormat
+
+@[expose] public section
 
 /-! # Full Date laws -/
 

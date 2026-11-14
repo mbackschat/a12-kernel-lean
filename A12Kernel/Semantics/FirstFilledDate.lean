@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.PartialDateInput
+module
+
+public import A12Kernel.Semantics.PartialDateInput
+
+@[expose] public section
 
 namespace A12Kernel
 

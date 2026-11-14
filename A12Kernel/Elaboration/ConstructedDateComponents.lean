@@ -1,10 +1,14 @@
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Semantics.BaseYearDateSource
-import A12Kernel.Semantics.DateNumeric
-import A12Kernel.Semantics.ModelZone
-import A12Kernel.Semantics.String
-import A12Kernel.Semantics.ConstructedDateInputs
-import A12Kernel.Elaboration.TemporalNumericInput
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.DateNumeric
+public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.String
+public import A12Kernel.Semantics.ConstructedDateInputs
+public import A12Kernel.Elaboration.TemporalNumericInput
+
+@[expose] public section
 
 /-! # Checked direct constructed Dates
 

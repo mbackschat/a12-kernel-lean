@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.Table
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Table
+public meta import A12Kernel.Elaboration.NumericComputation.Table
+
+@[expose] public section
 
 /-! # Number computation operation typing locks
 

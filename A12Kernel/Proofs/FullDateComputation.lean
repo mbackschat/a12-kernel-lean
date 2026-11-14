@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FullDateComputation
+module
+
+public import A12Kernel.Elaboration.FullDateComputation
+import all A12Kernel.Elaboration.FullDateComputation
+
+@[expose] public section
 
 /-! # Checked full-Date computation laws -/
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ErrorTextParameterModelKind
+module
+
+public import A12Kernel.Elaboration.ErrorTextParameterModelKind
+
+@[expose] public section
 
 /-! # What a message parameter may say about *where* its value comes from
 

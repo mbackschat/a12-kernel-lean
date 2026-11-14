@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Elaboration.StarPath
+public meta import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.FilterTraversal
 open A12Kernel

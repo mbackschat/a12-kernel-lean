@@ -1,6 +1,10 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
-import A12Kernel.Reference.Dm.ComputeMessages
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public import A12Kernel.Reference.Dm.ComputeMessages
+
+@[expose] public section
 
 /-! # Comparing a model's computations with a retained `compute` capture
 
@@ -26,7 +30,7 @@ def lowered? (dm : DmModel) : Option (List (LoweredComputation dm.flat)) := do
 
 /-- The computed outcomes of `doc` under already lowered computations and the call's formal-error channel,
 each sorted; `none` when the document is not represented. -/
-def leanOutcomesLowered (dm : DmModel) (lowered : List (LoweredComputation dm.flat)) (doc : Json) :
+@[no_expose] def leanOutcomesLowered (dm : DmModel) (lowered : List (LoweredComputation dm.flat)) (doc : Json) :
     Option (List ComputedOutcome × List ComputedMessage) := do
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
@@ -42,7 +46,7 @@ def leanOutcomes (dm : DmModel) (doc : Json) : Option (List ComputedOutcome × L
 
 /-- One artifact row's computed outcomes in `ComputedOutcome`'s spelling and its formal-error channel by
 pointer and code, each sorted; `none` when the engines disagree. -/
-def kernelOutcomes (row : Json) : Option (List ComputedOutcome × List ComputedMessage) := do
+@[no_expose] def kernelOutcomes (row : Json) : Option (List ComputedOutcome × List ComputedMessage) := do
   if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
   let engines ← (row.getObjValAs? (Array Json) "engines").toOption
   let engine ← engines[0]?

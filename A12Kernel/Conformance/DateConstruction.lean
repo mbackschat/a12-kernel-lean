@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateConstruction
+module
+
+public import A12Kernel.Semantics.DateConstruction
+public meta import A12Kernel.Semantics.DateConstruction
+
+@[expose] public section
 
 /-! # Resolved three-part Date classification executable locks
 

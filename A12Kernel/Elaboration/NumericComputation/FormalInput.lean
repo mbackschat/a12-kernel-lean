@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
-import A12Kernel.Elaboration.NumericComputation.RunResult
+module
+
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+
+public section
 
 /-! # Checked numeric-computation formal inputs -/
 

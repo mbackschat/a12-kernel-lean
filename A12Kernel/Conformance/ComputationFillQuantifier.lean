@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.FieldFillList
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+public meta import A12Kernel.Elaboration.FieldFillList
+import all A12Kernel.Semantics.ComputationFillQuantifier
+
+@[expose] public section
 
 /-! # Computation field-fill quantifier locks
 

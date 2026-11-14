@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Condition.Surface
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+
+@[expose] public section
 
 namespace A12Kernel
 namespace BoundTextComparison
@@ -36,7 +40,7 @@ private def literal (model : FlatModel) (declaringGroup bindingGroup : GroupPath
 
 /-- Reuse direct text comparison operands and literal-domain checks with ordinary row-bound reads.
 The fixed comparison account in spec/06 and spec/10 also owns empty/formally-invalid observations. -/
-def elaborate (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
+@[no_expose] def elaborate (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
     SurfaceCondition → Except ElabError FlatConditionLeaf
   | .compare operator reference (.string expected) =>
       literal model declaringGroup bindingGroup operator (.direct reference) expected

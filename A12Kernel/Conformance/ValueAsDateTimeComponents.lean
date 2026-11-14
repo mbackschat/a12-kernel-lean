@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+module
+
+public import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+public meta import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+
+@[expose] public section
 
 /-! # Partial-Date and checked `Time(...)` component locks -/
 

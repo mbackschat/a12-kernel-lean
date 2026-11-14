@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TemporalTargetPolicy
+module
+
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+
+@[expose] public section
 
 namespace A12Kernel
 

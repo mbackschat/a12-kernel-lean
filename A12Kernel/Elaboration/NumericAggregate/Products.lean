@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericAggregate.Fields
-import A12Kernel.Elaboration.PartialSemanticIndex
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Fields
+public import A12Kernel.Elaboration.PartialSemanticIndex
+
+public section
 
 namespace A12Kernel
 

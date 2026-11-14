@@ -1,1 +1,3 @@
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication

@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.NumericAggregateElaboration.Support
+module
+
+public import A12Kernel.Conformance.NumericAggregateElaboration.Support
+public meta import A12Kernel.Conformance.NumericAggregateElaboration.Support
+
+@[expose] public section
 
 /-! # Checked row-paired product aggregate locks -/
 

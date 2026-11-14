@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
+import all A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
+
+@[expose] public section
 
 /-! # Aggregate-seeded mixed scalar-run laws -/
 

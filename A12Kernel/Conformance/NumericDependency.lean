@@ -1,6 +1,15 @@
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Semantics.NumericApplication
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Elaboration.NumericComputation
+public meta import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Semantics.NumericApplication
+public meta import A12Kernel.Semantics.NumericApplication
+public import A12Kernel.Semantics.NumericDependency
+public meta import A12Kernel.Semantics.NumericDependency
+import all A12Kernel.Elaboration.NumericComputation.Evaluation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Numeric dependency-observation locks -/
 

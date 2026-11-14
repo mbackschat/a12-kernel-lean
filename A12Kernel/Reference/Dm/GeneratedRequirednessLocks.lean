@@ -1,9 +1,19 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ModelComputation
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ModelComputation
+public meta import A12Kernel.Reference.Dm.ModelComputation
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public meta import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Reader-to-finding locks for generated requiredness
 

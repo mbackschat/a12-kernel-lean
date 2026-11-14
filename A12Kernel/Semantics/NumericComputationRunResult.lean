@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericApplication
-import A12Kernel.Semantics.ComputationMessage
+module
+
+public import A12Kernel.Semantics.NumericApplication
+public import A12Kernel.Semantics.ComputationMessage
+
+public section
 
 /-! # Number-specific V2 computation result projection
 

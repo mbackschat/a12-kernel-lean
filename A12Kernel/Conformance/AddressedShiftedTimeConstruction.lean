@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedWorldTimeConstruction
+module
+
+public import A12Kernel.Elaboration.AddressedWorldTimeConstruction
+public meta import A12Kernel.Elaboration.AddressedWorldTimeConstruction
+
+@[expose] public section
 
 /-! # Repeatable field-shifted `Time(...)` construction locks -/
 

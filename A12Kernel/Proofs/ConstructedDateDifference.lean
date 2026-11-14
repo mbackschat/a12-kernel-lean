@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateConstructionNumeric
+module
+
+public import A12Kernel.Semantics.DateConstructionNumeric
+import all A12Kernel.Semantics.DateConstructionNumeric
+
+@[expose] public section
 
 /-! # Constructed-Date difference laws
 

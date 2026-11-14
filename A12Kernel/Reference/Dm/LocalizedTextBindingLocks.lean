@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Reference.Dm.ModelConsistencyRead
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # How the DM-JSON readers bind a localized-text member
 

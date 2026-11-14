@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+import all A12Kernel.Elaboration.ValidationCondition.Evaluation
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.PartialGroupList
 

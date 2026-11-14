@@ -1,5 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ExplainedUnsatControlLocks
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ExplainedUnsatControlLocks
+public meta import A12Kernel.Reference.Dm.ExplainedUnsatControlLocks
+
+@[expose] public section
 
 /-! # The fillability controls (Q2-P10) against retained Kernel rows
 

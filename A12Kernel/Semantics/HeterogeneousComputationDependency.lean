@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericDependency
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Semantics.NumericDependency
+public import A12Kernel.Semantics.StringCascade
+
+@[expose] public section
 
 /-! # Cross-family computation dependency projections
 

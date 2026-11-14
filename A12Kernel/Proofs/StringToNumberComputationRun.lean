@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.StringToNumberComputationRun
-import A12Kernel.Proofs.ComputationCondition
-import A12Kernel.Proofs.NumericComputation
-import A12Kernel.Proofs.StringCascade
+module
+
+public import A12Kernel.Elaboration.StringToNumberComputationRun
+public import A12Kernel.Proofs.ComputationCondition
+public import A12Kernel.Proofs.NumericComputation
+public import A12Kernel.Proofs.StringCascade
+import all A12Kernel.Elaboration.StringToNumberComputationRun
+import all A12Kernel.Proofs.ComputationCondition
+import all A12Kernel.Proofs.NumericComputation
+import all A12Kernel.Proofs.StringCascade
+
+@[expose] public section
 
 /-! # String-to-Number computation-run laws
 

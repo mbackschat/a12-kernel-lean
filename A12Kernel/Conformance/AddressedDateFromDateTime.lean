@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedDateFromDateTime
-import A12Kernel.Elaboration.FullDateComputationApplication
+module
+
+public import A12Kernel.Elaboration.AddressedDateFromDateTime
+public meta import A12Kernel.Elaboration.AddressedDateFromDateTime
+public import A12Kernel.Elaboration.FullDateComputationApplication
+public meta import A12Kernel.Elaboration.FullDateComputationApplication
+
+@[expose] public section
 
 /-! # Repeatable `DateFromDateTime` locks
 

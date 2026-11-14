@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Proofs.FullDate
+module
+
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Proofs.FullDate
+import all A12Kernel.Elaboration.TemporalTargetPolicy
+import all A12Kernel.Proofs.FullDate
+
+@[expose] public section
 
 /-! # Checked temporal-target policy law -/
 

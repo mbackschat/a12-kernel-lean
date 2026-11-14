@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.Correlation
+module
+
+public import A12Kernel.Elaboration.Correlation
+public meta import A12Kernel.Elaboration.Correlation
+
+@[expose] public section
 
 /-! # Numeric expressions inside `Having` filters
 

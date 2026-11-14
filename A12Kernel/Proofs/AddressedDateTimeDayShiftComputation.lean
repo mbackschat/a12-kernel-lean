@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+import all A12Kernel.Proofs.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Exact-address repeatable DateTime calendar-day shift laws -/
 

@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.StarAddressing
+module
+
+public import A12Kernel.Semantics.StarAddressing
+import all A12Kernel.Semantics.StarAddressing
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 namespace A12Kernel
 

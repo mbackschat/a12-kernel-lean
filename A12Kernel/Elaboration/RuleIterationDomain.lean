@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.RuleIterationDomain
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.RuleIterationDomain
+
+@[expose] public section
 
 namespace A12Kernel
 

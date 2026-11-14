@@ -1,6 +1,10 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.ModelConsistency
-import A12Kernel.Reference.Dm.LocaleSpelling
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Elaboration.ModelConsistency
+public import A12Kernel.Reference.Dm.LocaleSpelling
+
+@[expose] public section
 
 /-! # How the Kernel binds a DM-JSON model's frame
 
@@ -134,7 +138,7 @@ checkpoint for "zz" and the empty code). -/
 private def supportedConditionLanguages : List String := ["en_US", "de_DE"]
 
 /-- Bind a model's frame, failing on the first member the Kernel cannot bind. -/
-def bindModelFrame (json : Json) : Except String ModelFrame := do
+@[no_expose] def bindModelFrame (json : Json) : Except String ModelFrame := do
   let some header ← frameObject json "header" | throw "model has no header"
   let some content ← frameObject json "content" | throw "model has no content"
   for key in ["modelType", "description"] do discard <| frameText header key

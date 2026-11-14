@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationRule
+import all A12Kernel.Elaboration.ValidationRule
+import all A12Kernel.Elaboration.ValidationRule.Execution
+
+@[expose] public section
 
 /-! # Whole-rule and checked-assembly laws -/
 

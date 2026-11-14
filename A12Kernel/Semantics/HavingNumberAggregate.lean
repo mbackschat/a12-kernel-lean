@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.HavingEntityList
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Semantics.HavingEntityList
+public import A12Kernel.Semantics.NumericAggregate
+
+@[expose] public section
 
 namespace A12Kernel.HavingNumberAggregate
 

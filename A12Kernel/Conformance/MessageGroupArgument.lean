@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationMessageTypes
-import A12Kernel.Elaboration.MessageGroupArgument
+module
+
+public import A12Kernel.Elaboration.ValidationMessageTypes
+public meta import A12Kernel.Elaboration.ValidationMessageTypes
+public import A12Kernel.Elaboration.MessageGroupArgument
+public meta import A12Kernel.Elaboration.MessageGroupArgument
+
+@[expose] public section
 
 /-! # Message group argument syntax conformance locks
 

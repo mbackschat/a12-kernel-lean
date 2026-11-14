@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # The requiredness field-message producer
 
 A required field's own message (`requirednessConfig.errorMessage`) is a third field-owned producer,

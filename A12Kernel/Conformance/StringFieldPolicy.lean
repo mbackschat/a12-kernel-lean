@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StringComputation
+module
+
+public import A12Kernel.Elaboration.SingleGroup
+public meta import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+
+@[expose] public section
 
 /-! # Declaration-owned String formal-policy conformance locks -/
 

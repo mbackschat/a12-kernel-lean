@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.StarGroup
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.WhollyRelevantGroups
+module
+
+public import A12Kernel.Elaboration.StarGroup
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.WhollyRelevantGroups
+
+@[expose] public section
 
 /-! # `NumberOfFilledGroups` under partial validation
 
@@ -78,7 +82,7 @@ private def walkGroupCount (model : FlatModel) (scope : ValidationRelevanceScope
   visit true 0 coordinates
 
 /-- A fixed group's count under partial validation: the group is its own first instance. -/
-def partialFixedGroupCount (model : FlatModel) (scope : ValidationRelevanceScope)
+@[no_expose] def partialFixedGroupCount (model : FlatModel) (scope : ValidationRelevanceScope)
     (resolveGroup : PartialGroupResolver) (groupPath : GroupPath) (boundScope : List RepeatableLevel)
     (outer : Env) : Except CheckedAddressingError (Option Nat) := do
   let bound ← boundScope.mapM fun level => do
@@ -86,7 +90,7 @@ def partialFixedGroupCount (model : FlatModel) (scope : ValidationRelevanceScope
   walkGroupCount model scope resolveGroup groupPath bound [] [bound] outer
 
 /-- A starred group's count under partial validation, walking the levels its path reopens. -/
-def partialStarredGroupCount (model : FlatModel) (scope : ValidationRelevanceScope)
+@[no_expose] def partialStarredGroupCount (model : FlatModel) (scope : ValidationRelevanceScope)
     (resolveGroup : PartialGroupResolver) (document : Document) (groupPath : GroupPath) (path : StarPath)
     (outer : Env) : Except CheckedAddressingError (Option Nat) := do
   let bound ← (path.boundEnvironment outer).mapError .addressing

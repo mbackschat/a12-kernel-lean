@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Elaboration.TimeInput
+module
+
+public import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Elaboration.TimeInput
+
+public section
 
 /-! # Checked DateTime stored input
 

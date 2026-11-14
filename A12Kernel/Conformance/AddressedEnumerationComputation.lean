@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationComputation
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public meta import A12Kernel.Elaboration.AddressedEnumerationComputation
+
+@[expose] public section
 
 /-! # Repeatable Enumeration computation locks -/
 

@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
+module
+
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
+import all A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
+import all A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable Number `FirstFilledValue` laws -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateDifference
+module
+
+public import A12Kernel.Semantics.DateDifference
+public meta import A12Kernel.Semantics.DateDifference
+
+@[expose] public section
 
 /-! # Completed-period Date difference locks
 

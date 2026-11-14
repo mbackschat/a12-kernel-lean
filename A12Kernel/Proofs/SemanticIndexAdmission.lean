@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.SemanticIndexAdmission
-import A12Kernel.Proofs.IndexGroupResolution
+module
+
+public import A12Kernel.Elaboration.SemanticIndexAdmission
+public import A12Kernel.Proofs.IndexGroupResolution
+import all A12Kernel.Elaboration.SemanticIndexAdmission
+import all A12Kernel.Proofs.IndexGroupResolution
+
+@[expose] public section
 
 /-! # Laws of the semantic-index admission cascade
 

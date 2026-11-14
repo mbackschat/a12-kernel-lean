@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! # Selections and the parallel error-field binding against the retained binding capture
 

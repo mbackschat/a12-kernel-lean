@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.TemporalApplication
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.TemporalApplication
+
+public section
 
 /-! # Temporal V2 computation result projection
 

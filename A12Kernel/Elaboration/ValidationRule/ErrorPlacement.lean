@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationRule.AssemblyError
-import A12Kernel.Semantics.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationRule.AssemblyError
+public import A12Kernel.Semantics.ValidationRule
+
+@[expose] public section
 
 /-! # The placement of a rule's error entity
 

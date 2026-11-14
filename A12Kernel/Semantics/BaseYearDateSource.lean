@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.DateConstructionNumeric
+module
+
+public import A12Kernel.Semantics.DateConstructionNumeric
+
+@[expose] public section
 
 /-! # Base-Year Date source projection
 

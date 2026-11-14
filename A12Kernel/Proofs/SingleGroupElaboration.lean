@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.SingleGroup
+module
+
+public import A12Kernel.Elaboration.SingleGroup
+import all A12Kernel.Elaboration.SingleGroup
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.SingleGroupElaboration — shared checked one-group invariants -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.LegalCharset
+module
+
+public import A12Kernel.Elaboration.LegalCharset
+import all A12Kernel.Elaboration.LegalCharset
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.LegalCharsetElaboration — definition-admission laws -/
 

@@ -1,9 +1,19 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Elaboration.BooleanComputationResult
-import A12Kernel.Semantics.NumericComputationApplicationFold
-import A12Kernel.Semantics.StringComputationApplicationFold
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Elaboration.BooleanComputationResult
+public meta import A12Kernel.Elaboration.BooleanComputationResult
+public import A12Kernel.Semantics.NumericComputationApplicationFold
+public meta import A12Kernel.Semantics.NumericComputationApplicationFold
+public import A12Kernel.Semantics.StringComputationApplicationFold
+public meta import A12Kernel.Semantics.StringComputationApplicationFold
+
+@[expose] public section
 
 namespace A12Kernel.Dm.ApplicationKindLocks
 

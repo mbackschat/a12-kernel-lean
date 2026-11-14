@@ -1,9 +1,19 @@
-import A12Kernel.Proofs.ConditionNegation
-import A12Kernel.Semantics.NumericComparison
-import A12Kernel.Semantics.ScalarEquality
-import A12Kernel.Semantics.ValidationFillQuantifier
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Proofs.ConditionNegation
+public import A12Kernel.Semantics.NumericComparison
+public import A12Kernel.Semantics.ScalarEquality
+public import A12Kernel.Semantics.ValidationFillQuantifier
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Proofs.ConditionNegation
+import all A12Kernel.Semantics.NumericComparison
+import all A12Kernel.Semantics.ScalarEquality
+import all A12Kernel.Semantics.ValidationFillQuantifier
+import all A12Kernel.Semantics.GroupPresence
+import all A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # Firing regions of the complement pairs
 
@@ -103,7 +113,7 @@ end GroupPresenceState
 
 namespace FieldFillQuantifier
 
-private abbrev fires (op : FieldFillQuantifier) (tally : ValidationFillTally) : Bool :=
+abbrev fires (op : FieldFillQuantifier) (tally : ValidationFillTally) : Bool :=
   (op.evalValidation tally).asConservativeVerdict.fires
 
 /-- `AllFieldsFilled` and `NotAllFieldsFilled` never both fire, and both are silent exactly when
@@ -139,7 +149,7 @@ end FieldFillQuantifier
 
 namespace GroupFillQuantifier
 
-private abbrev fires (op : GroupFillQuantifier) (tally : GroupListPresenceTally) : Bool :=
+abbrev fires (op : GroupFillQuantifier) (tally : GroupListPresenceTally) : Bool :=
   (op.evalTally tally).asConservativeVerdict.fires
 
 theorem allGroupsFilled_complement_regions (tally : GroupListPresenceTally) :

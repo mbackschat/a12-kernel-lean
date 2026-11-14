@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.CalendarExpression
-import A12Kernel.Elaboration.ConstructedDateComponents
-import A12Kernel.Semantics.BaseYearDateSource
-import A12Kernel.Semantics.ConstructedDateDay
-import A12Kernel.Semantics.DateTimeComparison
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.CalendarExpression
+public import A12Kernel.Elaboration.ConstructedDateComponents
+public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.ConstructedDateDay
+public import A12Kernel.Semantics.DateTimeComparison
+
+@[expose] public section
 
 /-! # Checked constructed-Date component execution
 

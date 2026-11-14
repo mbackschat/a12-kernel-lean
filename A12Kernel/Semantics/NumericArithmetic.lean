@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericRounding
+module
+
+public import A12Kernel.Semantics.NumericRounding
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.NumericArithmetic — precision-50 decimal arithmetic -/
 
@@ -55,7 +59,7 @@ def decimalPower : Int → Rat
   | .negSucc exponent => 1 / (decimalFactor (exponent + 1) : Nat)
 
 /-- Base-ten order of magnitude of a nonzero rational; zero is assigned zero for totality. -/
-def decimalMagnitude (value : Rat) : Int :=
+@[no_expose] def decimalMagnitude (value : Rat) : Int :=
   if value = 0 then
     0
   else
@@ -191,7 +195,7 @@ def toRat (decimal : HostDecimal) : Rat :=
     mkRat decimal.unscaled (decimalFactor decimal.scale.toNat)
 
 /-- The shortest decimal form of a finite decimal, `none` for another rational. -/
-def ofFiniteDecimal? (value : Rat) : Option HostDecimal :=
+@[no_expose] def ofFiniteDecimal? (value : Rat) : Option HostDecimal :=
   if value.num = 0 then some ⟨0, 0⟩
   else if value.den = 1 then
     let zeros := trailingDecimalZeros value.num.natAbs
@@ -218,7 +222,7 @@ private def dropDigitsHalfUp (unscaled : Int) (drop : Nat) : Int :=
   if unscaled < 0 then -(rounded : Int) else rounded
 
 /-- Round to `precision` significant digits as the host does: each dropped digit lowers the scale, a rounding carry drops one more, and a scale falling below the range raises. The value is `roundSignificantHalfUp precision` of the input's value. -/
-def roundToPrecision (precision : Nat) (decimal : HostDecimal) :
+@[no_expose] def roundToPrecision (precision : Nat) (decimal : HostDecimal) :
     Except HostScaleRangeFailure HostDecimal :=
   let digits := decimalDigits decimal.unscaled.natAbs
   if digits ≤ precision then .ok decimal else
@@ -240,7 +244,7 @@ def multiplyRounded (precision : Nat) (left right : HostDecimal) :
   else .error .outOfRange
 
 /-- OpenJDK 21's X3.274 `BigDecimal.pow` at precision 50, `HALF_UP`, for an exponent in `1..1000`: from the top bit down, multiply by the base when the bit is set and square before every lower bit, each at `50 + d + 1` digits with `d` the exponent's digit count, then round to 50. -/
-def power (base : HostDecimal) (exponent : Nat) : Except HostScaleRangeFailure HostDecimal := do
+@[no_expose] def power (base : HostDecimal) (exponent : Nat) : Except HostScaleRangeFailure HostDecimal := do
   let workPrecision := arithmeticPrecision + decimalDigits exponent + 1
   let top := Nat.log2 exponent
   let mut accumulator : HostDecimal := ⟨1, 0⟩

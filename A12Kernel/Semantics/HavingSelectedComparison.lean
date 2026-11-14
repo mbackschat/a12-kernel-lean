@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.HavingFirstFilled
-import A12Kernel.Semantics.DateRangeComparison
+module
+
+public import A12Kernel.Semantics.HavingFirstFilled
+public import A12Kernel.Semantics.DateRangeComparison
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -53,7 +57,7 @@ def presenceSlots (operand : HavingSelectedOperand) : List (HavingFieldListSlot 
 
 /-- Selection uses the ordinary prefix state, including false-valued Boolean payloads; text
 literals retain the selected-token comparison's empty suppression (spec/07 §5, spec/06). -/
-def evaluate (operand : HavingSelectedOperand) (phase : Phase)
+@[no_expose] def evaluate (operand : HavingSelectedOperand) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
     Except Error (SimpleComparisonOperand Value) := do
   match operand with
@@ -88,13 +92,13 @@ private def sameValue : Value → Value → Bool
   | .dateRange left, .dateRange right => left.sameIdentity right
   | _, _ => false
 
-def evalValidationRead (source : HavingSelectedComparison)
+@[no_expose] def evalValidationRead (source : HavingSelectedComparison)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error Verdict := do
   let left ← source.left.evaluate .validation context frame
   let right ← source.right.evaluate .validation context frame
   pure (source.operator.evalSymmetric sameValue left right)
 
-def evalComputationRead (source : HavingSelectedComparison)
+@[no_expose] def evalComputationRead (source : HavingSelectedComparison)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error ComputationConditionResult :=
   evalComputationComparisonExcept (fun left right => source.operator.holds (sameValue left right))
     (source.left.evaluate .computation context frame) (fun _ => source.right.evaluate .computation context frame)

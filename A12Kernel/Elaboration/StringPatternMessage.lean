@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationMessageAuthoring
+module
+
+public import A12Kernel.Elaboration.ValidationMessageAuthoring
+
+@[expose] public section
 
 /-! # The measured String-pattern field-message producer
 
@@ -69,7 +73,7 @@ private def parseStringPatternSegments (tokens : StringPatternMessageTokens) :
         (← parseStringPatternSegments tokens rest))
 
 /-- Check a field's pattern message against the tokens of the model's condition language. -/
-def elaborateStringPatternMessageTemplate (tokens : StringPatternMessageTokens) (source : String) :
+@[no_expose] def elaborateStringPatternMessageTemplate (tokens : StringPatternMessageTokens) (source : String) :
     Except ValidationMessageTemplateError
       CheckedStringPatternMessageTemplate :=
   withMessageRepertoire source do

@@ -1,7 +1,15 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptance
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Reference.Dm.ComputeMessages
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptance
+public meta import A12Kernel.Reference.Dm.SampleAcceptance
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Reference.Dm.ComputeMessages
+public meta import A12Kernel.Reference.Dm.ComputeMessages
+
+@[expose] public section
 
 /-! # A power whose scale leaves the host's range fails its rule and ends its computation, through the reader
 

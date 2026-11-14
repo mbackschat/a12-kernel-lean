@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
-import A12Kernel.Proofs.CalendarArithmetic
+module
+
+public import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+public import A12Kernel.Proofs.CalendarArithmetic
+import all A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+import all A12Kernel.Proofs.CalendarArithmetic
+
+@[expose] public section
 
 /-! # Checked DateTime calendar-day shift laws -/
 

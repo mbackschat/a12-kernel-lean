@@ -1,7 +1,15 @@
-import A12Kernel.Proofs.Observation
-import A12Kernel.Proofs.StringComputation
-import A12Kernel.Semantics.StringApplication
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Proofs.Observation
+public import A12Kernel.Proofs.StringComputation
+public import A12Kernel.Semantics.StringApplication
+public import A12Kernel.Semantics.StringCascade
+import all A12Kernel.Proofs.Observation
+import all A12Kernel.Proofs.StringComputation
+import all A12Kernel.Semantics.StringApplication
+import all A12Kernel.Semantics.StringCascade
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.StringCascade — direct dependency-edge laws
 

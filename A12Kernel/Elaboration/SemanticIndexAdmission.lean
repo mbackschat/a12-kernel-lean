@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.IndexGroupResolution
+module
+
+public import A12Kernel.Elaboration.IndexGroupResolution
+
+@[expose] public section
 
 /-! # In what order the Kernel refuses a semantic-index operand
 

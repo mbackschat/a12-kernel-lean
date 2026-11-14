@@ -1,5 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+
+@[expose] public section
 
 /-! # The explained-UNSAT controls (Q2-P9) against retained Kernel rows
 
@@ -63,7 +69,7 @@ private partial def deep (change : Array Json → Array Json) (elements : Array 
     else element
 
 /-- The model without one constraint, which every control names uniquely. -/
-def remove (model : Json) : Constraint → Json
+@[no_expose] def remove (model : Json) : Constraint → Json
   | .rule name => mapElements (deep (·.filter fun element => !named element "Rule" name)) model
   | .required field => mapElements (deep (·.map fun element =>
       if named element "Field" field then modify element "Field" (withoutKey · "requirednessConfig") else element)) model
@@ -94,7 +100,7 @@ private def subsets : List α → List (List α)
 
 /-- Every irreducible conflicting subset of `all`: kept alone it accepts no document, and without any one
 member it accepts one. -/
-def explanations (model : Json) (all : List Constraint) (documents : List Json) (strict : Bool) :
+@[no_expose] def explanations (model : Json) (all : List Constraint) (documents : List Json) (strict : Bool) :
     Option (List (List Constraint)) := do
   let verdicts ← (subsets all).mapM fun kept => do pure (kept, ← satisfiable (keeping model all kept) documents strict)
   let satisfied := fun kept => (verdicts.lookup kept).getD false

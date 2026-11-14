@@ -1,7 +1,13 @@
-import A12Kernel.Semantics.ModelZone
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Semantics.Observation
+import all Init.Data.Repr
+import all Init.Data.Int.Repr
+
+@[expose] public section
 
 /-! # Bounded temporal computation targets
 

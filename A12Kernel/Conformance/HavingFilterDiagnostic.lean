@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TokenDistinctCount
+module
+
+public import A12Kernel.Elaboration.Correlation
+public meta import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.HavingFilterDiagnostic — the `Having` filter's refusal classes
 

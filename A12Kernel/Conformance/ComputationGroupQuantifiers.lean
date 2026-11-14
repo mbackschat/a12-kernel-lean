@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.ComputationCondition
+public meta import A12Kernel.Elaboration.ComputationCondition
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.ComputationGroupQuantifiers
 

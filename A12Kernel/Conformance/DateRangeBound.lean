@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeBound
+module
+
+public import A12Kernel.Elaboration.DateRangeBound
+public meta import A12Kernel.Elaboration.DateRangeBound
+
+@[expose] public section
 
 /-! # Checked direct DateRange bound, comparison, and numeric-component locks -/
 

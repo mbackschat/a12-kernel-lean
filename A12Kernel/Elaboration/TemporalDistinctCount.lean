@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.TemporalDistinctCount
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Elaboration.PartialSemanticIndex
+module
+
+public import A12Kernel.Semantics.TemporalDistinctCount
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Elaboration.PartialSemanticIndex
+
+public section
 
 /-! # Checked temporal `NumberOfDifferentValues`
 

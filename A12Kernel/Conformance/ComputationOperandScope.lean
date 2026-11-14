@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.FormalInput
-import A12Kernel.Elaboration.MixedComputationPlan
+module
+
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+public meta import A12Kernel.Elaboration.NumericComputation.FormalInput
+public import A12Kernel.Elaboration.MixedComputationPlan
+public meta import A12Kernel.Elaboration.MixedComputationPlan
+
+@[expose] public section
 
 /-! # Guard-derived computation operand scope
 

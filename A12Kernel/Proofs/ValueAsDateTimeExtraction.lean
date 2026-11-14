@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
-import A12Kernel.Proofs.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+public import A12Kernel.Proofs.ValueAsDate
+import all A12Kernel.Elaboration.ValueAsDateTimeExtraction
+import all A12Kernel.Proofs.ValueAsDate
+
+@[expose] public section
 
 /-! # Checked `TimeFromDateTime` laws -/
 

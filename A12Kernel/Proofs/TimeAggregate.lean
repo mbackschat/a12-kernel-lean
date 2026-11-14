@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.DateAggregate
-import A12Kernel.Proofs.TimeComparison
-import A12Kernel.Semantics.TimeAggregate
+module
+
+public import A12Kernel.Proofs.DateAggregate
+public import A12Kernel.Proofs.TimeComparison
+public import A12Kernel.Semantics.TimeAggregate
+import all A12Kernel.Proofs.DateAggregate
+import all A12Kernel.Proofs.TimeComparison
+import all A12Kernel.Semantics.TimeAggregate
+
+@[expose] public section
 
 /-! # Resolved time-of-day extremum laws -/
 

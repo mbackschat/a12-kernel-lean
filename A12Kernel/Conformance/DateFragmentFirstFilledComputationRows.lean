@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Elaboration.OmittingDateInput
+module
+
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public meta import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public import A12Kernel.Elaboration.FullDateInput
+public meta import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Elaboration.OmittingDateInput
+public meta import A12Kernel.Elaboration.OmittingDateInput
+
+@[expose] public section
 
 /-! # Exact-address repeatable component-omitting Date `FirstFilledValue` locks -/
 

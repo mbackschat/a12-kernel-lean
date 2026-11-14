@@ -189,7 +189,7 @@ check_umbrella() {
       if (code ~ /^[[:space:]]*$/) {
         next
       }
-      if (code ~ /^[[:space:]]*(public[[:space:]]+)?import[[:space:]]+[A-Za-z_][A-Za-z0-9_.]*[[:space:]]*$/) {
+      if (code ~ /^[[:space:]]*module[[:space:]]*$/ || code ~ /^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?[A-Za-z_][A-Za-z0-9_.]*[[:space:]]*$/) {
         next
       }
       print NR
@@ -440,7 +440,7 @@ fi
 # lakefile root, or no build compiles it and its locks assert nothing: a lock module shipped
 # uncompiled on 2026-10-22 for want of one import line. The trust script compiles `A12Kernel/Trust/`
 # and `TrustAudit.lean` directly, so they are exempt.
-imported_modules=$'\n'"$(awk '/^[[:space:]]*(public[[:space:]]+)?import[[:space:]]+[A-Za-z_][A-Za-z0-9_.]*[[:space:]]*$/ { print $NF }' "${tracked_files[@]}" | sort -u)"$'\n'
+imported_modules=$'\n'"$(awk '/^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?[A-Za-z_][A-Za-z0-9_.]*[[:space:]]*$/ { print $NF }' "${tracked_files[@]}" | sort -u)"$'\n'
 if [[ -f lakefile.toml ]]; then
   imported_modules+="$(sed -n 's/^root = "\(.*\)"$/\1/p' lakefile.toml)"$'\n'
 fi

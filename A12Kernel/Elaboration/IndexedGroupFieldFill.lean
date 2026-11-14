@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.FieldEntityList
+module
+
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.FieldEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 

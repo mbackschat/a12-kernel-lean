@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressFormalLegality
+module
+
+public import A12Kernel.Elaboration.AddressFormalLegality
+import all A12Kernel.Elaboration.AddressFormalLegality
+
+@[expose] public section
 
 /-! # The address gate's positional and staging laws
 

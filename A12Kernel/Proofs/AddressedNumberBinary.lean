@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumberField
-import A12Kernel.Elaboration.AddressedNumberBinary
+module
+
+public import A12Kernel.Proofs.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedNumberBinary
+import all A12Kernel.Proofs.AddressedNumberField
+import all A12Kernel.Elaboration.AddressedNumberBinary
+
+@[expose] public section
 
 /-! # Repeatable direct-Number binary arithmetic certificate -/
 

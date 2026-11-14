@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Semantics.FirstFilledValue
+public meta import A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Resolved Number `FirstFilledValue` executable locks
 

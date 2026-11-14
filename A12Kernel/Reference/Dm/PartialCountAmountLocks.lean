@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Count shift amounts under partial validation and typed direct lists at the rule's row
 

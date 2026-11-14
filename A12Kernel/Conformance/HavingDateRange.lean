@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.HavingDateRange
+module
+
+public import A12Kernel.Elaboration.HavingDateRange
+public meta import A12Kernel.Elaboration.HavingDateRange
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingDateRange
 

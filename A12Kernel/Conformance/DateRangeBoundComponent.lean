@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.Evaluation
-import A12Kernel.Elaboration.NumericValidation.Evaluation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Evaluation
+public meta import A12Kernel.Elaboration.NumericComputation.Evaluation
+public import A12Kernel.Elaboration.NumericValidation.Evaluation
+public meta import A12Kernel.Elaboration.NumericValidation.Evaluation
+
+@[expose] public section
 
 /-! # DateRange-endpoint numeric component locks
 

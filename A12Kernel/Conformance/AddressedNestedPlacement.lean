@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberField
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+public meta import A12Kernel.Elaboration.AddressedNumberField
+
+@[expose] public section
 
 /-! # Addressed placement over a nested repeatable target
 

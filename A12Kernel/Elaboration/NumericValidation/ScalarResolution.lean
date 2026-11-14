@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumericValidation.Core
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Core
+
+@[expose] public section
 
 /-! # Numeric-validation source resolution
 
@@ -408,7 +412,7 @@ private def resolveAddressedNumericAtom (model : FlatModel) (rowGroup : GroupPat
   resolveAddressedNumericAtomIn model rowGroup rowGroup
 
 /-- Resolve one ordinary same-group numeric atom through the established validation source boundary. -/
-def resolveNumericValidationAtom
+@[no_expose] def resolveNumericValidationAtom
     (model : FlatModel) (rowGroup : GroupPath)
     (surface : SurfaceNumericAtom) (writtenGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError NumericValidationAtom :=
@@ -416,7 +420,7 @@ def resolveNumericValidationAtom
 
 /-- Resolve one ordinary operand of an addressed comparison, the reading
 `elaborateRepeatableNumericComparison` gives each of its atoms. -/
-def resolveAddressedNumericValidationAtom
+@[no_expose] def resolveAddressedNumericValidationAtom
     (model : FlatModel) (rowGroup : GroupPath) (surface : SurfaceNumericAtom)
     (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError NumericValidationAtom :=
@@ -459,7 +463,7 @@ private def elaborateNumericValidationExpressionWith
         throw .incoherentCore
 
 /-- Resolve and certify one standalone same-group numeric operation. Comparison-only data-dependency and cross-side scale rules do not apply to an operation-valued consumer. -/
-def elaborateNumericValidationExpression
+@[no_expose] def elaborateNumericValidationExpression
     (model : FlatModel) (rowGroup : GroupPath)
     (surface : AuthoredNumericExpr SurfaceNumericAtom) :
     Except NumericValidationElabError
@@ -468,7 +472,7 @@ def elaborateNumericValidationExpression
     (resolveNumericValidationAtom model rowGroup) surface
 
 /-- Resolve one standalone numeric operation at a repeatable authoring group. Each direct field may live at that group or an outer scope, while runtime addressing remains a consumer responsibility. -/
-def elaborateRepeatableNumericValidationExpression
+@[no_expose] def elaborateRepeatableNumericValidationExpression
     (model : FlatModel) (rowGroup : GroupPath)
     (surface : AuthoredNumericExpr SurfaceNumericAtom) (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError
@@ -530,14 +534,14 @@ private def elaborateNumericComparisonWith
         throw .incoherentCore
 
 /-- Resolve and check both nonrepeatable operands before performing their one-pass lowering at evaluation time. -/
-def elaborateNumericComparison (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def elaborateNumericComparison (model : FlatModel) (rowGroup : GroupPath)
     (surface : SurfaceNumericComparison) (writtenGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError (CheckedNumericComparison model) :=
   elaborateNumericComparisonWith model rowGroup .sameGroup
     (resolveNumericAtom model rowGroup writtenGroup) surface
 
 /-- Resolve the scalar numeric core at a bound scope before an addressed consumer chooses its leaf carrier. -/
-def elaborateAddressedNumericComparisonCore
+@[no_expose] def elaborateAddressedNumericComparisonCore
     (model : FlatModel) (rowGroup : GroupPath)
     (surface : SurfaceNumericComparison) (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError (CheckedNumericComparison model) :=

@@ -1,6 +1,10 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.LoneSurrogate
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.LoneSurrogate
+
+@[expose] public section
 
 /-! # Retained Number formal observations through the reader
 
@@ -66,7 +70,7 @@ private def profileRefusal : String := "exceeds the represented decimal conversi
 the number of field codes they compared, faulted observations contributing none. Requests, models and
 documents are read under "inputs", artifacts under "observed": a later kernel's re-capture runs the frozen
 requests unchanged. -/
-def checkArtifacts (inputs observed : System.FilePath) : IO (Nat × Nat) := do
+@[no_expose] def checkArtifacts (inputs observed : System.FilePath) : IO (Nat × Nat) := do
   let mut agreeing := 0
   let mut compared := 0
   let mut failures : Array String := #[]

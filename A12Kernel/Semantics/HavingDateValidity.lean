@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CorrelationContext
-import A12Kernel.Semantics.ConstructedDateInputs
+module
+
+public import A12Kernel.Semantics.CorrelationContext
+public import A12Kernel.Semantics.ConstructedDateInputs
+
+@[expose] public section
 
 namespace A12Kernel
 

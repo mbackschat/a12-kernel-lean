@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.AddressFormalLegality
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.ValidationRelevance
+module
+
+public import A12Kernel.Elaboration.AddressFormalLegality
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.ValidationRelevance
+
+@[expose] public section
 
 /-! # The over-repetition structural finding set and its validation and computation channels
 

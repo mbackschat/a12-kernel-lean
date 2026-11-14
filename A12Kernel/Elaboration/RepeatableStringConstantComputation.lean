@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.StringFirstFilledComputation
-import A12Kernel.Elaboration.StringComputationRunApplication
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+public section
 
 /-! # Ordinary String constant computation into a repeatable target
 

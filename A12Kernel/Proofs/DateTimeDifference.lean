@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.DateTimeDifference
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.DateTimeDifference
+public import A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.DateTimeDifference
+import all A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.DateTimeDifference — resolved instant-difference laws
 

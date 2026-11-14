@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.StringComputationRunRelation
-import A12Kernel.Proofs.ComputationRunPlan
-import A12Kernel.Proofs.ComputationGroupDependency
-import A12Kernel.Proofs.StringComputationRun
-import A12Kernel.Proofs.FieldId
+module
+
+public import A12Kernel.Elaboration.StringComputationRunRelation
+public import A12Kernel.Proofs.ComputationRunPlan
+public import A12Kernel.Proofs.ComputationGroupDependency
+public import A12Kernel.Proofs.StringComputationRun
+public import A12Kernel.Proofs.FieldId
+import all A12Kernel.Elaboration.StringComputationRunRelation
+import all A12Kernel.Proofs.ComputationRunPlan
+import all A12Kernel.Proofs.ComputationGroupDependency
+import all A12Kernel.Proofs.StringComputationRun
+import all A12Kernel.Proofs.FieldId
+
+@[expose] public section
 
 /-! # Checked String-run relation laws
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.TimeFirstFilledComputation
+public meta import A12Kernel.Elaboration.TimeFirstFilledComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable Time `FirstFilledValue` locks -/
 

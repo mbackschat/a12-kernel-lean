@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.NumericTarget
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.NumericTarget
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 /-! # Stored Number input and formal-read selection
 

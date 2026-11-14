@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.NumericStar
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.NumericStar
+public import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Semantics.NumericAggregate
+
+@[expose] public section
 
 /-! # Checked Number aggregate lowering
 
@@ -218,7 +222,7 @@ the filter and before the repeatable level are measured separately
 ([inbound](../../../docs/sources/inbound-handbacks.md#inbound-2026-09-21-corrections)). Where the filter stands against
 the repeatable-level gate is not measured, since only a filtered operand on no repeatable level would
 separate them. -/
-def elaborateRowNumericProductAggregate (model : FlatModel)
+@[no_expose] def elaborateRowNumericProductAggregate (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceNumericProductAggregate)
     (writtenGroup : GroupPath := declaringGroup) :
     Except NumericProductAggregateElabError
@@ -291,7 +295,7 @@ private def checkedDocumentValueListCellAt
   pure (source.checkedValueListCell phase addressed.cell environment)
 
 /-- Resolve the in-capacity extent of the product's one certified topology against the immutable checked input, then read each left/right pair in kernel encounter order. -/
-def evaluateCheckedDocumentAt (checked : CheckedRowNumericProductAggregate model)
+@[no_expose] def evaluateCheckedDocumentAt (checked : CheckedRowNumericProductAggregate model)
     (phase : Phase) (document : CheckedDocument model) (outer : Env) :
     Except CheckedAddressingError NumericOperand := do
   let resolved ←
@@ -322,7 +326,7 @@ private def checkedRawCell (checked : CheckedRowNumericProductAggregate model)
     malformedCheckedCell
 
 /-- Full validation checks raw cells through the two certified declarations and uses the validation face of formal invalidity. -/
-def evaluateValidation (checked : CheckedRowNumericProductAggregate model)
+@[no_expose] def evaluateValidation (checked : CheckedRowNumericProductAggregate model)
     (document : Document) (outer : Env)
     (read : Env → FieldId → RawCell) :
     Except StarAddressingError NumericOperand :=
@@ -330,7 +334,7 @@ def evaluateValidation (checked : CheckedRowNumericProductAggregate model)
 
 /-- Partial products share the declared-capacity gate with independently selected products;
 the numeric fold still consumes only instantiated rows (spec/07 §3.8). -/
-def evaluatePartial (checked : CheckedRowNumericProductAggregate model)
+@[no_expose] def evaluatePartial (checked : CheckedRowNumericProductAggregate model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → RawCell) :
     Except StarAddressingError PartialValidationNumberAggregateResult := do
@@ -373,14 +377,14 @@ private def classifyObservation : CellObservation → ValueListCell .number
   | .unknown cause | .poison cause => .unknown cause
 
 /-- Construct the common resolved subset from one phase-specific cell observer, preserving authored field order. -/
-def resolvedValueSide (source : ResolvedNumericAggregateFields)
+@[no_expose] def resolvedValueSide (source : ResolvedNumericAggregateFields)
     (observe : FieldId → CellObservation) : ResolvedValueListSide .number :=
   { cells := source.fields.map fun field => classifyObservation (observe field.id)
     hasUninstantiatedTail := false
     hasHaving := false }
 
 /-- Retain every source declaration's signedness over the same phase-specific observations. -/
-def resolvedSumSide (source : ResolvedNumericAggregateFields)
+@[no_expose] def resolvedSumSide (source : ResolvedNumericAggregateFields)
     (observe : FieldId → CellObservation) : ResolvedNumericSumSide :=
   { cells := source.fields.map fun field =>
       { cell := classifyObservation (observe field.id)
@@ -432,7 +436,7 @@ private def numericAggregateFields :
         (← numericAggregateFields remaining))
 
 /-- Validate the model once, require at least two direct fields, resolve every source in authored order, and certify the complete Number list. -/
-def elaborateNumericAggregateFields (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateNumericAggregateFields (model : FlatModel) (declaringGroup : GroupPath)
     (authored : SurfaceNumericAggregateFields) (writtenGroup : GroupPath) :
     Except NumericAggregateElabError (CheckedNumericAggregateFields model) :=
   match hModel : model.validate with

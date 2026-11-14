@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.StringComputationRunRelation
-import A12Kernel.Elaboration.StringComputationRunResult
-import A12Kernel.Elaboration.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.StringComputationRunRelation
+public meta import A12Kernel.Elaboration.StringComputationRunRelation
+public import A12Kernel.Elaboration.StringComputationRunResult
+public meta import A12Kernel.Elaboration.StringComputationRunResult
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public meta import A12Kernel.Elaboration.StringComputationRunApplication
+
+@[expose] public section
 
 /-! # Checked nonrepeatable String-run locks
 

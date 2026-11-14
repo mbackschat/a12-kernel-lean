@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericInput
+module
+
+public import A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 /-! # Number declaration bounds through binary64
 
@@ -46,11 +50,11 @@ structure Double where
   exponent : Int
   deriving Repr, DecidableEq
 
-def Double.value (double : Double) : Rat := double.mantissa * pow2 double.exponent
+@[no_expose] def Double.value (double : Double) : Rat := double.mantissa * pow2 double.exponent
 
 /-- The double nearest a positive rational, ties to an even mantissa, or `none` when the result would
 be subnormal or overflow; neither case is represented. -/
-def nearestPositive? (q : Rat) : Option Double :=
+@[no_expose] def nearestPositive? (q : Rat) : Option Double :=
   let exponent := floorLog2 q - 52
   let scaled := q / pow2 exponent
   let floor := scaled.floor.toNat
@@ -61,7 +65,7 @@ def nearestPositive? (q : Rat) : Option Double :=
 
 /-- Java `BigDecimal.doubleValue`, as the exact value of the double: correctly rounded, the sign
 carried through. Zero stays zero; a `BigDecimal` has no negative zero to carry. -/
-def nearest? (q : Rat) : Option Rat :=
+@[no_expose] def nearest? (q : Rat) : Option Rat :=
   if q = 0 then some 0
   else (nearestPositive? (magnitude q)).map fun double => if q < 0 then -double.value else double.value
 
@@ -71,7 +75,7 @@ of those, and the one with an even last digit on a tie. The rounding interval's 
 exactly when the mantissa is even, because a tie reads back to the even neighbour. The JDK's extra
 two-digit candidates for a one-digit result change nothing for a normal double, whose interval is
 narrower than one unit of a second significant digit. -/
-def shortestPositive (double : Double) : Int × Int := Id.run do
+@[no_expose] def shortestPositive (double : Double) : Int × Int := Id.run do
   let value := double.value
   let ulp := pow2 double.exponent
   let below := if double.mantissa = 2 ^ 52 then ulp / 2 else ulp
@@ -120,7 +124,7 @@ declaration fixing its fraction digits, `minFractionalDigits = maxFractionalDigi
 with Java's `%.nf`, which rounds the shortest decimal's digits half up, so `0.125` prints `0.13` and a
 small negative prints `-0.00`; any other declaration prints the shortest decimal plainly, without
 trailing zeros ([checkpoint](../../docs/sources/domain-ingestion-probes.md#src-number-declaration-bounds-k17)). -/
-def printed? (authored : Rat) (minFractionalDigits maxFractionalDigits : Int) : Option String := do
+@[no_expose] def printed? (authored : Rat) (minFractionalDigits maxFractionalDigits : Int) : Option String := do
   let value ← nearest? authored
   let negative := value < 0
   let (coefficient, exponent) ← if value = 0 then pure ((0 : Int), (0 : Int)) else

@@ -1,5 +1,13 @@
-import A12Kernel.Proofs.NumericComparison
-import A12Kernel.Semantics.SemanticIndex
+module
+
+public import A12Kernel.Proofs.NumericComparison
+public import A12Kernel.Semantics.SemanticIndex
+import all A12Kernel.Proofs.NumericComparison
+import all A12Kernel.Semantics.SemanticIndex
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Semantics.ComputationFillQuantifier
+
+@[expose] public section
 
 /-! # Resolved semantic-index consumer laws -/
 
@@ -17,7 +25,7 @@ theorem semanticIndexSelected_validation_match {α β : Type}
     semanticIndexSelected .validation unavailable (some selected) observe = observe selected := by
   rfl
 
-private def resolvedIndexEntry (token : String) (target : CheckedCell) :
+def resolvedIndexEntry (token : String) (target : CheckedCell) :
     ResolvedSemanticIndexEntry :=
   { token, target }
 

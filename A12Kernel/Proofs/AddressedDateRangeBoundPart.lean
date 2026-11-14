@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+module
+
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+import all A12Kernel.Elaboration.AddressedDateRangeBoundPart
+
+@[expose] public section
 
 /-! # Addressed DateRange endpoint-component laws -/
 

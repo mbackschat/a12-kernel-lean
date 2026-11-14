@@ -1,5 +1,15 @@
-import A12Kernel.Elaboration.StringFirstFilledComputation
-import A12Kernel.Proofs.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public import A12Kernel.Proofs.StringComputationRunApplication
+import all A12Kernel.Elaboration.StringFirstFilledComputation
+import all A12Kernel.Proofs.StringComputationRunApplication
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Ordinary String `FirstFilledValue` laws at a fixed or a repeatable target -/
 

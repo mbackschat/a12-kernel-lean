@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Negate
-import A12Kernel.Reference.Dm.NonOperation
-import A12Kernel.Reference.Dm.Parser
+module
+
+public import A12Kernel.Reference.Dm.Negate
+public meta import A12Kernel.Reference.Dm.Negate
+public import A12Kernel.Reference.Dm.NonOperation
+public meta import A12Kernel.Reference.Dm.NonOperation
+public import A12Kernel.Reference.Dm.Parser
+public meta import A12Kernel.Reference.Dm.Parser
+
+@[expose] public section
 
 /-! # Locks for printing and negating conditions
 

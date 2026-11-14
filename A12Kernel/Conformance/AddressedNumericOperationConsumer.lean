@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumericOperationConsumer
+module
+
+public import A12Kernel.Elaboration.AddressedNumericOperationConsumer
+public meta import A12Kernel.Elaboration.AddressedNumericOperationConsumer
+
+@[expose] public section
 
 /-! # Addressed numeric-operation Analyze/Transform probe
 

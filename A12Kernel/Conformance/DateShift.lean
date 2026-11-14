@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateShift
+module
+
+public import A12Kernel.Semantics.DateShift
+public meta import A12Kernel.Semantics.DateShift
+
+@[expose] public section
 
 /-! # Admitted full-Date day/month/year shift locks -/
 

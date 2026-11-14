@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.PatternAdmission
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Proofs.PatternAdmission
+public import A12Kernel.Elaboration.StringContext
+import all A12Kernel.Proofs.PatternAdmission
+import all A12Kernel.Elaboration.StringContext
+
+@[expose] public section
 
 /-! # Checked authored String-pattern laws -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.OmittingDateInput
+module
+
+public import A12Kernel.Elaboration.OmittingDateInput
+public meta import A12Kernel.Elaboration.OmittingDateInput
+
+@[expose] public section
 
 /-! # Component-omitting Date declaration locks
 

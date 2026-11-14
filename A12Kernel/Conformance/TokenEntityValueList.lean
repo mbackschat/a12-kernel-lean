@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.TokenEntityValueList
-import A12Kernel.Elaboration.TokenDistinctCount
+module
+
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+
+@[expose] public section
 
 /-! # Checked mixed String entity-list value-list locks -/
 
@@ -371,7 +377,7 @@ inductive ConsumerResult where
   deriving Repr, DecidableEq
 
 /-- Same-context Execute/Transform/Explain probe for the stored-projection route: execute the public checked route, traverse source-preserving operands, and explain topology, exact stored payload, and declaration-owned evaluated tokens. -/
-def inspectForConsumer : ConsumerQuery → ConsumerResult
+@[no_expose] def inspectForConsumer : ConsumerQuery → ConsumerResult
   | .storedString surface source =>
       match elaborateTokenEntityValueListSource model ["Form"] surface with
       | .error _ => .rejected
@@ -389,7 +395,7 @@ def inspectForConsumer : ConsumerQuery → ConsumerResult
                     verdict := resolved.evaluate }
 
 /-- Canonical stored String query used by the independent consumer-probe lock. -/
-def storedConsumerQuery : ConsumerQuery :=
+@[no_expose] def storedConsumerQuery : ConsumerQuery :=
   .storedString
     (authored .atLeastOne
       (entitySource nestedAllStar [star]) values)

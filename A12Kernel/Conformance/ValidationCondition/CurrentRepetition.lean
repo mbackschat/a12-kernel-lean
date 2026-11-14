@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 /-! # Checked CurrentRepetition condition locks -/
 

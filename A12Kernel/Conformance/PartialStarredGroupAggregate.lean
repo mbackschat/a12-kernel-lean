@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # A starred group operand's partial-validation extent
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.AddressedNumericLeaf
+module
+
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+
+public section
 
 namespace A12Kernel
 
@@ -116,12 +120,12 @@ def CheckedAddressedNumericTarget.admitsRepetitionOperand
 abbrev AddressedRepetitionOperand (target : CheckedAddressedNumericTarget model) :=
   { atom : NumericComputationAtom // target.admitsRepetitionOperand atom = true }
 
-private def hasRepetition (expression : AuthoredNumericExpr (AddressedRepetitionOperand target)) : Bool :=
+def hasRepetition (expression : AuthoredNumericExpr (AddressedRepetitionOperand target)) : Bool :=
   expression.anyAtom fun atom => match atom.val with
     | .fixedCurrentRepetition _ | .boundCurrentRepetition _ => true
     | _ => false
 
-private def repetitionOperandSummary (atom : AddressedRepetitionOperand target) : NumericScaleSummary :=
+def repetitionOperandSummary (atom : AddressedRepetitionOperand target) : NumericScaleSummary :=
   atom.val.summary FlatFieldDecl.numericScaleSummary
 
 inductive AddressedRepetitionComputationElabError where

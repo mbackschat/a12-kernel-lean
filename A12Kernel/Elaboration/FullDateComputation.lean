@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.FullDateComputationApplication
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+module
+
+public import A12Kernel.Elaboration.FullDateComputationApplication
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+
+@[expose] public section
 
 /-! # Checked nonrepeatable full-Date computations
 

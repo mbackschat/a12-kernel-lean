@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.PartialSemanticIndex
+module
+
+public import A12Kernel.Elaboration.PartialSemanticIndex
+
+@[expose] public section
 
 namespace A12Kernel
 

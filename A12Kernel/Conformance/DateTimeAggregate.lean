@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateTimeAggregate
+module
+
+public import A12Kernel.Semantics.DateTimeAggregate
+public meta import A12Kernel.Semantics.DateTimeAggregate
+
+@[expose] public section
 
 /-! # Resolved DateTime instant-extremum locks -/
 

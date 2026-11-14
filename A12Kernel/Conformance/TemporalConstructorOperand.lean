@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalConstructorOperand
+module
+
+public import A12Kernel.Elaboration.TemporalConstructorOperand
+public meta import A12Kernel.Elaboration.TemporalConstructorOperand
+
+@[expose] public section
 
 /-! # Locks on the temporal constructor's per-position operand gate
 

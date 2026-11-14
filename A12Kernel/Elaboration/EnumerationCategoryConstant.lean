@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # A literal compared against an enumeration, and the category that changes what it must be
 

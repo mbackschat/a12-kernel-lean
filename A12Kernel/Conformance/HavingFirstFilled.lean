@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.HavingFirstFilled
+module
+
+public import A12Kernel.Semantics.HavingFirstFilled
+public meta import A12Kernel.Semantics.HavingFirstFilled
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingFirstFilled
 open A12Kernel

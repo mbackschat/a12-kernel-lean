@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.EntryFrameFixture
-import A12Kernel.Reference.Dm.ModelConsistencyRead
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.ModelVerdictFixture
+module
+
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.ModelVerdictFixture
+public meta import A12Kernel.Reference.Dm.ModelVerdictFixture
+
+@[expose] public section
 
 /-! # What kernel 31.3.1 makes of a group's ordering members
 

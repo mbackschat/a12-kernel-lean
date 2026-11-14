@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.SemanticIndexAdmission
+module
+
+public import A12Kernel.Elaboration.SemanticIndexAdmission
+public meta import A12Kernel.Elaboration.SemanticIndexAdmission
+
+@[expose] public section
 
 /-! # Locks on the semantic-index admission cascade
 

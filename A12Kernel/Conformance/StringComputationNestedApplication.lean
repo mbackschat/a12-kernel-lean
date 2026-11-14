@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public meta import A12Kernel.Elaboration.StringComputationRunApplication
+
+@[expose] public section
 
 /-! # Finite two-level String result application locks -/
 

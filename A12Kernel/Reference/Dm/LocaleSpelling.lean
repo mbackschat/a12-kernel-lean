@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.DeclaredLocale
+module
+
+public import A12Kernel.Elaboration.DeclaredLocale
+
+@[expose] public section
 
 /-! # The Kernel's locale spelling parser
 

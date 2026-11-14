@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.LegalCharset
+module
+
+public import A12Kernel.Semantics.LegalCharset
+public meta import A12Kernel.Semantics.LegalCharset
+import all A12Kernel.Semantics.LegalCharset
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.LegalCharset — admitted supported-character scan locks
 

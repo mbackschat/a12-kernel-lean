@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.ComputationCheck
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+
+@[expose] public section
 
 /-! # The suppression pragma of a computation or rule
 

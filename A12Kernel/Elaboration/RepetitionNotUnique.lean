@@ -1,10 +1,14 @@
-import A12Kernel.Elaboration.RepetitionNotUniqueAdmission
-import A12Kernel.Elaboration.StarNumber
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Semantics.EnumerationRepetitionNotUnique
-import A12Kernel.Semantics.RepetitionNotUnique
+module
+
+public import A12Kernel.Elaboration.RepetitionNotUniqueAdmission
+public import A12Kernel.Elaboration.StarNumber
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Semantics.EnumerationRepetitionNotUnique
+public import A12Kernel.Semantics.RepetitionNotUnique
+
+@[expose] public section
 
 /-! # Checked nested heterogeneous `RepetitionNotUnique` construction
 
@@ -438,7 +442,7 @@ private def certifyRepetitionKeys (model : FlatModel)
         (← certifyRepetitionKeys model modelWellFormed referenceGroup remaining))
 
 /-- Resolve one typed-key branch, select its kernel-defined reference group, and derive the deepest-row topology whose bound prefix is supplied by the caller's selected outer scope. The Kernel's gates answer in their order: every key and the scope read, the key list's gates each over the whole list, then one branch ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-26f-gate-order)). `writtenGroup` is the rule's error field's group, which places every level a read leaves unbound; the rule group cannot stand in for it, since a rule at the root iterates the error field's repetition. -/
-def elaborateRepetitionNotUniqueSource (model : FlatModel)
+@[no_expose] def elaborateRepetitionNotUniqueSource (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceRepetitionNotUniqueSource)
     (writtenGroup : GroupPath) :
     Except RepetitionNotUniqueElabError

@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumberToStringComputationRun
-import A12Kernel.Proofs.StringAlternatives
-import A12Kernel.Proofs.StringCascade
+module
+
+public import A12Kernel.Elaboration.NumberToStringComputationRun
+public import A12Kernel.Proofs.StringAlternatives
+public import A12Kernel.Proofs.StringCascade
+import all A12Kernel.Elaboration.NumberToStringComputationRun
+import all A12Kernel.Proofs.StringAlternatives
+import all A12Kernel.Proofs.StringCascade
+
+@[expose] public section
 
 /-! # Number-to-String computation-run laws
 

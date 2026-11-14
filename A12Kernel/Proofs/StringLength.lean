@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.NumericComparison
-import A12Kernel.Proofs.Observation
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Proofs.NumericComparison
+public import A12Kernel.Proofs.Observation
+public import A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Proofs.NumericComparison
+import all A12Kernel.Proofs.Observation
+import all A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.StringLength — exact operator-sensitive empty-String laws -/
 

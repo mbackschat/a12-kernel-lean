@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.SuppressedAddressedEnumerationCalculation
-import A12Kernel.Elaboration.StringExpression
+module
+
+public import A12Kernel.Elaboration.SuppressedAddressedEnumerationCalculation
+public import A12Kernel.Elaboration.StringExpression
+
+public section
 
 /-! # A suppressed Enumeration calculation from a String expression
 

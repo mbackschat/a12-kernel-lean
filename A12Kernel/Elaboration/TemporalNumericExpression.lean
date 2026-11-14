@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.TemporalExpression
-import A12Kernel.Semantics.ScalarTemporalDifference
+module
+
+public import A12Kernel.Elaboration.TemporalExpression
+public import A12Kernel.Semantics.ScalarTemporalDifference
+
+public section
 
 /-! # Numeric consumers of checked temporal expressions
 

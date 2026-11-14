@@ -1,11 +1,15 @@
-import A12Kernel.Semantics.TimeConstruction
-import A12Kernel.Semantics.ConstructedDateInputs
-import A12Kernel.Semantics.DateAggregate
-import A12Kernel.Semantics.DateTimeAggregate
-import A12Kernel.Semantics.TimeAggregate
-import A12Kernel.Semantics.CalendarExpression
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.NumericExpression
+module
+
+public import A12Kernel.Semantics.TimeConstruction
+public import A12Kernel.Semantics.ConstructedDateInputs
+public import A12Kernel.Semantics.DateAggregate
+public import A12Kernel.Semantics.DateTimeAggregate
+public import A12Kernel.Semantics.TimeAggregate
+public import A12Kernel.Semantics.CalendarExpression
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -80,7 +84,7 @@ private def liftScalarTemporal (wrap : α → ScalarTemporalValue) :
 
 /-- Preserve each declaration's precision before model Base Year completion (LF163). Both direct
 and expanded operands use this projection, so a row-set cannot borrow another field's components. -/
-def projectScalarTemporalObservationWith (baseYear : Option Int) (profile : Option ModelZone.ConcreteProfile)
+@[no_expose] def projectScalarTemporalObservationWith (baseYear : Option Int) (profile : Option ModelZone.ConcreteProfile)
     (field : FlatTemporalField)
     (observation : CellObservation) : SimpleComparisonOperand ScalarTemporalValue :=
   let components := if field.components.hasDate then field.components.withBaseYear baseYear.isSome else field.components
@@ -210,7 +214,7 @@ private def shiftScalarTemporalValueUnbounded (profile : ModelZone.ConcreteProfi
 
 /-- A shift whose landing leaves the runtime's millisecond `Date` is a reached value failure, as the Kernel's
 conversion of every shifted date-time back to one is (spec/05 §2.7). -/
-def shiftScalarTemporalValue (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
+@[no_expose] def shiftScalarTemporalValue (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
     (value : ScalarTemporalValue) (amount : Rat) : Except ScalarTemporalPrimitiveFault ScalarTemporalValue := do
   let shifted ← shiftScalarTemporalValueUnbounded profile unit value amount
   let landing := match shifted with

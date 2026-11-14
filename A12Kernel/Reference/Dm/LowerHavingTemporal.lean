@@ -1,11 +1,15 @@
-import A12Kernel.Reference.Dm.LowerHavingNumeric
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Elaboration.CorrelationSurface
+module
+
+public import A12Kernel.Reference.Dm.LowerHavingNumeric
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Elaboration.CorrelationSurface
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 
 mutual
-private partial def lowerHavingDateComponent : Expr → Lowering (SurfaceHavingDateComponent SurfaceHavingTemporalExpression)
+@[no_expose] private partial def lowerHavingDateComponent : Expr → Lowering (SurfaceHavingDateComponent SurfaceHavingTemporalExpression)
   | .string text => pure (.constant text)
   | .entity { path, index := none, category := none, filter := none } => do
       let some (origin, field) := path.havingField? | refuse "Date" "component path"
@@ -27,7 +31,7 @@ private partial def lowerHavingDateComponent : Expr → Lowering (SurfaceHavingD
       | source => .expression part <$> lowerHavingTemporalExpression true source
   | _ => refuse "Date" "direct component"
 
-partial def lowerHavingDateComponents (arguments : List Argument) : Lowering SurfaceHavingDateComponents := do
+@[no_expose] partial def lowerHavingDateComponents (arguments : List Argument) : Lowering SurfaceHavingDateComponents := do
   let components ← arguments.mapM fun
     | .mk expression none => lowerHavingDateComponent expression
     | _ => refuse "Date" "component modifier"
@@ -37,7 +41,7 @@ partial def lowerHavingDateComponents (arguments : List Argument) : Lowering Sur
   | [day, month, century, shortYear] => pure { day, month, year := .centuryAndShortYear century shortYear }
   | _ => refuse "Date" "component arity"
 
-private partial def lowerHavingTimeComponent : Expr → Lowering (SurfaceHavingTimeComponent SurfaceHavingTemporalExpression)
+@[no_expose] private partial def lowerHavingTimeComponent : Expr → Lowering (SurfaceHavingTimeComponent SurfaceHavingTemporalExpression)
   | .string text => pure (.constant text)
   | .entity { path, index := none, category := none, filter := none } => do
       let some (origin, field) := path.havingField? | refuse "Time" "component path"
@@ -52,7 +56,7 @@ private partial def lowerHavingTimeComponent : Expr → Lowering (SurfaceHavingT
       | source => .expression part <$> lowerHavingTemporalExpression true source
   | _ => refuse "Time" "direct component"
 
-private partial def lowerHavingTimeComponents (arguments : List Argument) : Lowering SurfaceHavingTimeComponents := do
+@[no_expose] private partial def lowerHavingTimeComponents (arguments : List Argument) : Lowering SurfaceHavingTimeComponents := do
   let components ← arguments.mapM fun
     | .mk expression none => lowerHavingTimeComponent expression
     | _ => refuse "Time" "component modifier"
@@ -65,7 +69,7 @@ private partial def lowerHavingTimeComponents (arguments : List Argument) : Lowe
 
 /-- Source slots use unbracketed entities and reject grouping, like ordinary temporal lowering
 (spec/12 §3). Every field keeps its own captured/candidate origin. -/
-partial def lowerHavingTemporalExpression (sourceSlot : Bool) : Expr → Lowering SurfaceHavingTemporalExpression
+@[no_expose] partial def lowerHavingTemporalExpression (sourceSlot : Bool) : Expr → Lowering SurfaceHavingTemporalExpression
   | .call "ValueAsDate" [.mk (.entity { path, index := none, category := none, filter := none }) none, .mk (.constant endpoint) none] none none => do
       let some (origin, field) := path.havingField? | refuse "ValueAsDate" "partial Date entity"
       let endpoint ← match endpoint with
@@ -142,7 +146,7 @@ partial def lowerHavingTemporalExpression (sourceSlot : Bool) : Expr → Lowerin
       | _, _, _ => refuse "Having" "temporal literal"
   | other => refuse "Having" other.construct
 
-private partial def lowerHavingTemporalAmount (expression : Expr) : Lowering SurfaceHavingTemporalAmount :=
+@[no_expose] private partial def lowerHavingTemporalAmount (expression : Expr) : Lowering SurfaceHavingTemporalAmount :=
   let atom := lowerHavingNumericAtomWith (lowerHavingTemporalExpression true)
   lowerNumericExpr atom (fun source => do atom (.value (← numericFieldFormReference source))) expression
 

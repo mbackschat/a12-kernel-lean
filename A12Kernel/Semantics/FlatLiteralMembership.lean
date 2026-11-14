@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.ComputationValueList
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.ComputationValueList
+
+@[expose] public section
 
 namespace A12Kernel
 

@@ -1,9 +1,13 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.NumericLiteral
-import A12Kernel.Semantics.NumericArithmetic
-import A12Kernel.Semantics.NumericTolerance
-import A12Kernel.Semantics.NumericComputationResult
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.NumericLiteral
+public import A12Kernel.Semantics.NumericArithmetic
+public import A12Kernel.Semantics.NumericTolerance
+public import A12Kernel.Semantics.NumericComputationResult
+
+@[expose] public section
 
 /-! # Shared numeric expressions and phase-specific evaluation
 
@@ -363,7 +367,7 @@ a power are each walked afresh, operand by operand, and then end the whole walk,
 had not reached yet is never counted
 ([checkpoint](../../docs/sources/computation-placement-and-constant-probes.md#src-number-operation-division-walk)):
 `[a] / Max({[b]}, [b] / [a])` passes while `[a] / Max([b] / [a], {[b]})` does not. -/
-def divisionWalk (seen : Bool) : AuthoredNumericExpr Atom → DivisionWalk
+@[no_expose] def divisionWalk (seen : Bool) : AuthoredNumericExpr Atom → DivisionWalk
   | .atom _ | .literal _ => .open seen
   | .group body => (body.divisionWalk false).close
   | .binary .add left right | .binary .subtract left right | .power left right =>
@@ -425,7 +429,7 @@ def authoringCheck (expression : AuthoredNumericExpr Atom) : NumericAuthoringChe
 mutual
 
   /-- Complete numeric operations after source-level Min/Max calls have retained their call boundaries. The raw `extremum` constructor is only an internal list fold and is never admitted without its enclosing call marker. -/
-  def isNumericOperation : AuthoredNumericExpr Atom → Bool
+  @[no_expose] def isNumericOperation : AuthoredNumericExpr Atom → Bool
     | .atom _ | .literal _ => true
     | .group body => body.isNumericOperation
     | .binary _ left right | .power left right =>
@@ -435,7 +439,7 @@ mutual
     | .extremum _ _ _ => false
 
   /-- Classify one immediate Min/Max operand as a direct/grouped literal or a complete nonconstant numeric operation. -/
-  private def extremumOperandConstant? :
+  @[no_expose] private def extremumOperandConstant? :
       AuthoredNumericExpr Atom → Option Bool
     | .atom _ => some false
     | .literal _ => some true
@@ -452,7 +456,7 @@ mutual
     | .extremum _ _ _ => none
 
   /-- Validate the left-associated internal fold of one authored Min/Max call and report whether that call—not any nested call—uses its single permitted immediate/grouped constant. -/
-  private def extremumFoldConstantUse? (expected : NumericExtremumOp) :
+  @[no_expose] private def extremumFoldConstantUse? (expected : NumericExtremumOp) :
       AuthoredNumericExpr Atom → Option Bool
     | .atom _ => some false
     | .literal _ => some true
@@ -476,7 +480,7 @@ mutual
 end
 
 /-- Recognize one authored numeric operand-list call and report whether that call—not its nested calls—uses its single permitted immediate/grouped constant. -/
-def extremumCallConstantUse? (expected : NumericExtremumOp) :
+@[no_expose] def extremumCallConstantUse? (expected : NumericExtremumOp) :
     AuthoredNumericExpr Atom → Option Bool
   | .group body => body.extremumCallConstantUse? expected
   | .extremumCall actual body =>
@@ -551,7 +555,7 @@ private def evalBinary (op : NumericScaleBinaryOp)
   | _, _ => .notEvaluated
 
 /-- Evaluate only the admitted numeric-value fragment. A field reader or arithmetic child may return `notEvaluated`, which absorbs the enclosing expression. -/
-def evalValue (read : Atom → NumericArithmeticResult) :
+@[no_expose] def evalValue (read : Atom → NumericArithmeticResult) :
     LoweredNumericExpr Atom → NumericArithmeticResult
   | .atom sourceAtom => read sourceAtom
   | .literal amount => .value amount

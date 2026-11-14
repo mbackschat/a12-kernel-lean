@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.PartialSemanticIndex
-import A12Kernel.Elaboration.NumericAggregate.Products
-import A12Kernel.Elaboration.NumericAggregate.Groups
+module
+
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public import A12Kernel.Elaboration.NumericAggregate.Products
+public import A12Kernel.Elaboration.NumericAggregate.Groups
+
+@[expose] public section
 
 /-! # Checked mixed entity-list numeric aggregates and value counts -/
 
@@ -267,7 +271,7 @@ def resolvedCheckedDocumentValidationAggregateSide
 Filtered stars visit cache-bounded virtual coordinates (KF528); plain stars retain physical topology.
 Both domains exclude over-capacity rows before filter or payload evaluation
 ([capacity checkpoint](../../../docs/sources/group-and-iteration-probes.md#src-filtered-star-capacity-both-arms)). -/
-def resolvedCheckedDocumentComputationAggregateSide
+@[no_expose] def resolvedCheckedDocumentComputationAggregateSide
     (checked : CheckedNumberEntityOperand model)
     (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) (traversalMode : FilterTraversalMode := .sparse) :
@@ -303,7 +307,7 @@ def resolvedCheckedDocumentComputationAggregateSide
       pure (.inl (resolved.inCapacityValueListSideAt .computation))
 
 /-- Resolve one unfiltered partial-validation slot from the checked document. Direct nonrelevance precedes its cell query; star topology precedes the established all-rows gate; a local filter remains a rule-level skip. -/
-def resolvedCheckedDocumentPartialAggregateSide
+@[no_expose] def resolvedCheckedDocumentPartialAggregateSide
     (checked : CheckedNumberEntityOperand model)
     (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) :
@@ -392,7 +396,7 @@ private def resolvedPartialViewAggregateSide
         pure (.inr .nonRelevant)
 
 /-- Resolve one partial `NumberOfValueInFields` slot through the local existential value-list account matching the measured outcome pattern. -/
-def resolvedCheckedDocumentPartialValueCountSide
+@[no_expose] def resolvedCheckedDocumentPartialValueCountSide
     (checked : CheckedNumberEntityOperand model)
     (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) :
@@ -495,7 +499,7 @@ private def evaluateAggregateWith (checked : CheckedNumberEntitySource model)
   | .inr result => pure result
 
 /-- Evaluate a checked ordinary Number entity-list aggregate in authored slot order. Each wildcard occurrence resolves independently. A formally unavailable reached cell returns immediately, so no later star topology, filter, or target reader is sampled. -/
-def evaluateAggregate (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluateAggregate (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : Document) (outer : Env)
     (directRead : RawFlatContext)
     (filterRead : Env → FieldId → CheckedCell)
@@ -509,7 +513,7 @@ def evaluateAggregate (checked : CheckedNumberEntitySource model)
       (fun selected => .error (.unsupportedGroupOperand selected.groupPath))
 
 /-- Evaluate the same full-validation fold over one caller-prepared checked scalar/repeatable view. Every slot preserves authored order, validation-phase UNKNOWN, declaration-specific missing polarity, and structural address failure. -/
-def evaluateValidationAggregateIn (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluateValidationAggregateIn (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : Document) (outer : Env)
     (direct : FlatContext) (read : Env → FieldId → CheckedCell) :
     Except StarAddressingError NumericOperand := do
@@ -520,7 +524,7 @@ def evaluateValidationAggregateIn (checked : CheckedNumberEntitySource model)
       (fun selected => .error (.unsupportedGroupOperand selected.groupPath))
 
 /-- Evaluate a checked ordinary Number entity-list aggregate at computation phase. Operand slots remain authored-order lazy, and each filtered star delegates to the shared one-kept-successor iterator rather than selecting its complete row set eagerly. -/
-def evaluateComputationAggregate (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluateComputationAggregate (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : Document) (outer : Env)
     (directRead : FieldId → CheckedCell)
     (filterRead starRead : Env → FieldId → CheckedCell)
@@ -539,7 +543,7 @@ def evaluateComputationAggregate (checked : CheckedNumberEntitySource model)
       (fun selected => .inl <$> selectedRead selected)
 
 /-- Evaluate validation-phase aggregate accumulation from one immutable model-certified checked document. Every operator resolves through the one capacity-aware side, so `Sum` cannot drift away from the extrema and the distinct count on the extent they share. -/
-def evaluateCheckedDocumentValidationAggregate
+@[no_expose] def evaluateCheckedDocumentValidationAggregate
     (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : CheckedDocument model)
     (outer : Env)
@@ -555,7 +559,7 @@ def evaluateCheckedDocumentValidationAggregate
       (fun selected => .inl <$> selected.aggregateSidesIn .validation document outer (missingStarIsOmitted := true))
 
 /-- Evaluate computation-phase aggregate accumulation from the same checked document without changing filter or poison timing. -/
-def evaluateCheckedDocumentComputationAggregate
+@[no_expose] def evaluateCheckedDocumentComputationAggregate
     (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : CheckedDocument model)
     (outer : Env)
@@ -602,7 +606,7 @@ def evaluatePartialAggregate (checked : CheckedNumberEntitySource model)
       (fun selected => .error (.unsupportedGroupOperand selected.groupPath))
 
 /-- Evaluate partial aggregate accumulation from the immutable checked document with the same filter-skip and relevance gates. -/
-def evaluateCheckedDocumentPartialAggregate
+@[no_expose] def evaluateCheckedDocumentPartialAggregate
     (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : CheckedDocument model)
     (outer : Env) (scope : ValidationRelevanceScope) :
@@ -623,7 +627,7 @@ def evaluateCheckedDocumentPartialAggregate
         | .error .silentlyUnavailable => pure (.inr .nonRelevant))
 
 /-- Evaluate partial aggregate accumulation through one call-local checked-cell projection while retaining the immutable document only for model-certified topology. -/
-def evaluatePartialViewAggregate
+@[no_expose] def evaluatePartialViewAggregate
     (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : CheckedDocument model)
     (outer : Env) (scope : ValidationRelevanceScope)
@@ -678,7 +682,7 @@ private def evaluateValueCountWith (checked : CheckedNumberEntitySource model)
   | .inr result => pure result
 
 /-- Evaluate numeric `NumberOfValueInFields` in full validation from one already-prepared checked scalar/repeatable view. -/
-def evaluateValueCountValidationIn (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluateValueCountValidationIn (checked : CheckedNumberEntitySource model)
     (expected : Rat) (document : Document) (outer : Env)
     (direct : FlatContext) (read : Env → FieldId → CheckedCell) :
     Except StarAddressingError NumericOperand :=
@@ -687,7 +691,7 @@ def evaluateValueCountValidationIn (checked : CheckedNumberEntitySource model)
       document outer direct read))
 
 /-- Evaluate numeric `NumberOfValueInFields` at computation phase. Filtered slots retain the existing one-kept-successor scan and propagate the first reached filter or target cause. -/
-def evaluateValueCountComputation (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluateValueCountComputation (checked : CheckedNumberEntitySource model)
     (expected : Rat) (document : Document) (outer : Env)
     (directRead : FieldId → CheckedCell)
     (filterRead starRead : Env → FieldId → CheckedCell)
@@ -702,7 +706,7 @@ def evaluateValueCountComputation (checked : CheckedNumberEntitySource model)
       filterRead starRead selectedRead filterStoredText filterNumberText
 
 /-- Evaluate validation-phase numeric value count through the checked-document aggregate resolver, retaining per-selected-cell filter provenance. -/
-def evaluateCheckedDocumentValueCountValidation
+@[no_expose] def evaluateCheckedDocumentValueCountValidation
     (checked : CheckedNumberEntitySource model)
     (expected : Rat) (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) :
@@ -711,7 +715,7 @@ def evaluateCheckedDocumentValueCountValidation
     operand.resolvedCheckedDocumentValidationAggregateSide (traversalMode := .dense) document outer world
 
 /-- Evaluate computation-phase numeric value count through the shared capacity-aware computation resolver and the established one-kept-successor filter traversal. -/
-def evaluateCheckedDocumentValueCountComputation
+@[no_expose] def evaluateCheckedDocumentValueCountComputation
     (checked : CheckedNumberEntitySource model)
     (expected : Rat) (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) :

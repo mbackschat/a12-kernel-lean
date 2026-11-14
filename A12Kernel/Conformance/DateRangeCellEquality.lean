@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateRangeComparison
+module
+
+public import A12Kernel.Semantics.DateRangeComparison
+public meta import A12Kernel.Semantics.DateRangeComparison
+
+@[expose] public section
 
 /-! # Exact-or-yearless DateRange identity locks -/
 

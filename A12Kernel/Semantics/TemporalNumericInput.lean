@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.FullDateInputFormat
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.FullDateInputFormat
+
+@[expose] public section
 
 /-! # Numeric extraction from complete and partially known temporal fields -/
 

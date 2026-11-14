@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComputationNormalForm
+module
+
+public import A12Kernel.Elaboration.ComputationNormalForm
+import all A12Kernel.Elaboration.ComputationNormalForm
+
+@[expose] public section
 
 /-! # The joiner satisfies the checker
 

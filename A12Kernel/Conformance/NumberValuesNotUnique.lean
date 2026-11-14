@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumberValuesNotUnique
+module
+
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+
+@[expose] public section
 
 /-! # `FieldValuesNotUnique` conformance locks over the Number overload
 

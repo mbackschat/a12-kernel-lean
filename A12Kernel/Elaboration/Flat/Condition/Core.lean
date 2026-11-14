@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Elaboration.DateRangeInput
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Elaboration.DateRangeInput
+
+@[expose] public section
 
 /-! # Checked flat-condition core admission -/
 

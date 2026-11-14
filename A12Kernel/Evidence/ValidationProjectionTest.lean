@@ -1,4 +1,9 @@
-import A12Kernel.Evidence.ValidationProjection
+module
+
+public import A12Kernel.Evidence.ValidationProjection
+public meta import A12Kernel.Evidence.ValidationProjection
+
+@[expose] public section
 
 /-! # Compact validation-observation locks
 

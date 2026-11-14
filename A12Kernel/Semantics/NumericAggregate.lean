@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # Resolved Number aggregates
 
@@ -422,7 +426,7 @@ structure ResolvedNumberEntityAggregateSides where
 
 namespace ResolvedNumberEntityAggregateSides
 
-def appendResolved (left right : ResolvedNumberEntityAggregateSides) :
+@[no_expose] def appendResolved (left right : ResolvedNumberEntityAggregateSides) :
     ResolvedNumberEntityAggregateSides :=
   { values := left.values.append right.values
     sum := appendNumericSumSide left.sum right.sum }

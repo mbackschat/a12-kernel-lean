@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberAbs
+module
+
+public import A12Kernel.Elaboration.AddressedNumberAbs
+public meta import A12Kernel.Elaboration.AddressedNumberAbs
+
+@[expose] public section
 
 /-! # Addressed Number `Abs` locks
 

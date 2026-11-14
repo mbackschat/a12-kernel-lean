@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.ModelComputation
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.ComputeMessages
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.ModelComputation
+public meta import A12Kernel.Reference.Dm.ModelComputation
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.ComputeMessages
+public meta import A12Kernel.Reference.Dm.ComputeMessages
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # A suppressed Enumeration calculation on a repeatable target and from `FirstFilledValue`
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.HavingEntityList
-import A12Kernel.Elaboration.DateRangeConstructionComparison
-import A12Kernel.Semantics.DateRangeOverlapOperators
+module
+
+public import A12Kernel.Elaboration.HavingEntityList
+public import A12Kernel.Elaboration.DateRangeConstructionComparison
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -56,7 +60,7 @@ private def overlapProfilesAdmitted (model : FlatModel)
     references.all (fun ref => (rangeFormat model ref).isSome) &&
     (checkHavingOverlapDeclarations model expansions).isOk
 
-def HavingDateRangePredicate.wellFormedForEnvironments (source : HavingDateRangePredicate)
+@[no_expose] def HavingDateRangePredicate.wellFormedForEnvironments (source : HavingDateRangePredicate)
     (model : FlatModel) (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   match source with
   | .compare _ left right =>
@@ -69,7 +73,7 @@ def HavingDateRangePredicate.wellFormedForEnvironments (source : HavingDateRange
 
 /-- Endpoint format/profile certification is shared with ordinary construction. Each authored
 reference resolves in its own environment before the cross-operand component gate (spec/05 §8). -/
-def elaborateHavingDateRange (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingDateRange (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel)
     (resolve : SurfaceHavingPresenceRef → Except CorrelationElabError FlatFieldDecl)
     (source : SurfaceHavingDateRangePredicate) : Except CorrelationElabError HavingDateRangePredicate := do

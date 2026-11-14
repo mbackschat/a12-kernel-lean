@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.NumericComparison
+public meta import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Decimal-rounding separating cases -/
 

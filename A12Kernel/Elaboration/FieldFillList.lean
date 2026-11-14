@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.PartialSemanticIndex
-import A12Kernel.Semantics.ComputationFillQuantifier
-import A12Kernel.Elaboration.FilledFieldGroupCount
-import A12Kernel.Elaboration.FilledFieldStarCount
+module
+
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public import A12Kernel.Semantics.ComputationFillQuantifier
+public import A12Kernel.Elaboration.FilledFieldGroupCount
+public import A12Kernel.Elaboration.FilledFieldStarCount
+
+@[expose] public section
 
 /-! # The field-fill operand list
 
@@ -109,7 +113,7 @@ private def keyedValidationSelection (source : CheckedKeyedEntityExtent model)
   source.selectWith document.source.toDocument .validation (document.resolveSemanticIndexColumnWith document.read) outer
     (document.computationContextAt outer).read (document.computationContextAt outer).storedText
 
-def observations (document : CheckedDocument model) (outer : Env)
+@[no_expose] def observations (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) (traversalMode : FilterTraversalMode := .requireSmall) :
     CheckedFieldFillOperand model → Except CheckedAddressingError (List CellObservation)
   | .indexed source => List.singleton <$> source.observeDocument document outer .validation
@@ -139,7 +143,7 @@ def fillCapacity? : CheckedFieldFillOperand model → Option Nat
 undecided by a duplicated key reads as its one unknown observation: no declared extent
 is left to be missing, so `NotAllFieldsFilled` stays silent over it (spec/08 §4.1, `q04` and `w02` of the
 [semantic-index capture](../../docs/sources/model-structure-and-declaration-probes.md#src-semantic-index-reads)). -/
-def validationFillCapacity? (document : CheckedDocument model) (outer : Env) :
+@[no_expose] def validationFillCapacity? (document : CheckedDocument model) (outer : Env) :
     CheckedFieldFillOperand model → Except CheckedAddressingError (Option Nat)
   | .keyed source => do
       match ← keyedValidationSelection source document outer with
@@ -163,7 +167,7 @@ private def computationCoreSlots (core : ResolvedCheckedEntityOperandCore) :
 /-- Preserve each field's missing tail before visiting the next declaration, as separated by
 [the guard grid](../../docs/sources/computation-scheduling-probes.md#src-field-fill-computation-guards);
 the validation tally's total tail cannot preserve this order. -/
-def computationSlots (document : CheckedDocument model) (outer : Env) :
+@[no_expose] def computationSlots (document : CheckedDocument model) (outer : Env) :
     CheckedFieldFillOperand model → Except CheckedAddressingError (List ComputationFillSlot)
   | .indexed source => do
       pure [(← source.observeDocument document outer .computation).asComputationFillSlot]
@@ -288,7 +292,7 @@ def supportsPartialCount (list : CheckedFieldFillList model) : Bool :=
 /-- Partial counts preserve each operand's complete declared extent and read the call-local
 preliminary view, including the selected extent's complete-coverage gate (spec/10 §5).
 Filtered rules retain their rule-owned skip. A reached unavailable operand stops the authored suffix. -/
-def evaluatePartialCount (list : CheckedFieldFillList model) (document : CheckedDocument model)
+@[no_expose] def evaluatePartialCount (list : CheckedFieldFillList model) (document : CheckedDocument model)
     (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError (Option PartialValidationFilledFieldCountResult) :=
@@ -441,7 +445,7 @@ This is not a projection of the count: the count is unavailable as soon as one c
 invalid, while `AtLeastOneFieldFilled` still fires on a filled sibling, so the two disagree on a
 document holding both, deliberately. `none` when a declared-range quantifier needs a maximum the
 model does not retain. -/
-def evaluateFill? (list : CheckedFieldFillList model) (operator : FieldFillQuantifier)
+@[no_expose] def evaluateFill? (list : CheckedFieldFillList model) (operator : FieldFillQuantifier)
     (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) :
     Except CheckedAddressingError (Option ValidationFillOutcome) := do

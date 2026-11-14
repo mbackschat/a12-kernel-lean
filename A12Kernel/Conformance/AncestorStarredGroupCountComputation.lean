@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Semantics.ComputationSelfValidation
+module
+
+public import A12Kernel.Elaboration.NumericComputation
+public meta import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Semantics.ComputationSelfValidation
+public meta import A12Kernel.Semantics.ComputationSelfValidation
+
+@[expose] public section
 
 /-! # A fixed group below a starred level on the computation arm of `NumberOfFilledGroups`
 

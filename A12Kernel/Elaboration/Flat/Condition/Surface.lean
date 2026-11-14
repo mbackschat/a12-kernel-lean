@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.FlatLiteralMembership
-import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
-import A12Kernel.Elaboration.Flat.FieldValueRead
+module
+
+public import A12Kernel.Semantics.FlatLiteralMembership
+public import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+
+@[expose] public section
 
 /-! # Flat-condition surface lowering -/
 
@@ -173,7 +177,7 @@ private def duplicateExactValueListOperand? {operand : Type} [BEq operand] :
 
 /-- Literal membership shares its declaration-owned kind, projection and nonempty-list gates
 between ordinary conditions and correlated filters (spec/06 §B.4). -/
-def elaborateLiteralMembershipCore (declaration : FlatFieldDecl)
+@[no_expose] def elaborateLiteralMembershipCore (declaration : FlatFieldDecl)
     (projectionRef : EnumerationProjectionRef) (values : Sum (List Int) (List String)) :
     Except ElabError FlatLiteralMembership := do
   if projectionRef != .stored then
@@ -639,7 +643,7 @@ private def elaborateCore (model : FlatModel) (declaringGroup writtenGroup : Gro
 
 /-- Checked surface-to-core lowering. Later consumers receive the proof-bearing wrapper,
     not a caller-asserted field/policy pairing. -/
-def elaborate (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborate (model : FlatModel) (declaringGroup : GroupPath)
     (condition : SurfaceCondition) (writtenGroup : GroupPath := declaringGroup) :
     Except ElabError (CheckedFlatCondition model) :=
   match hModel : model.validate with

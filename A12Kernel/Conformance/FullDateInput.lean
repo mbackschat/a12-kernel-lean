@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FullDateInput
+module
+
+public import A12Kernel.Elaboration.FullDateInput
+public meta import A12Kernel.Elaboration.FullDateInput
+
+@[expose] public section
 
 /-! # Full-Date stored-input conformance locks -/
 

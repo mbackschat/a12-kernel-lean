@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TokenEntityValueList
+module
+
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.ValueListQuantifierKindGate — which field kinds a String-literal value list admits
 

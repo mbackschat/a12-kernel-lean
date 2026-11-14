@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.RuntimeFormalMessageKey
+module
+
+public import A12Kernel.Semantics.RuntimeFormalMessageKey
+public meta import A12Kernel.Semantics.RuntimeFormalMessageKey
+
+@[expose] public section
 
 /-! # Runtime formal message-key locks
 

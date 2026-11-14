@@ -1,6 +1,13 @@
-import A12Kernel.Semantics.StarCompleteness
-import A12Kernel.Semantics.NumericAggregate
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Semantics.StarCompleteness
+public meta import A12Kernel.Semantics.StarCompleteness
+public import A12Kernel.Semantics.NumericAggregate
+public meta import A12Kernel.Semantics.NumericAggregate
+public import A12Kernel.Semantics.FirstFilledValue
+public meta import A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Reopened-star completeness executable locks
 

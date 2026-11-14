@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.CalendarArithmetic
-import A12Kernel.Semantics.DateDifference
+module
+
+public import A12Kernel.Proofs.CalendarArithmetic
+public import A12Kernel.Semantics.DateDifference
+import all A12Kernel.Proofs.CalendarArithmetic
+import all A12Kernel.Semantics.DateDifference
+
+@[expose] public section
 
 /-! # Checked calendar-difference laws -/
 

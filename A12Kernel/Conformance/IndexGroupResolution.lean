@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexGroupResolution
+module
+
+public import A12Kernel.Elaboration.IndexGroupResolution
+public meta import A12Kernel.Elaboration.IndexGroupResolution
+
+@[expose] public section
 
 /-! # Locks on the index-group walk
 

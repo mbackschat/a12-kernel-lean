@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.NumericApplication
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.NumericApplication
+
+@[expose] public section
 
 /-! # Checked Number source targets
 

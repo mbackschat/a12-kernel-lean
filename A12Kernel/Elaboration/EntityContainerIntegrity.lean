@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # The per-entity integrity cascade, whose first four stages hide the whole subtree beneath them
 
 Before generating code the Kernel walks the flattened entity container and checks each entity against

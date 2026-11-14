@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.RuleIterationDomain
-import A12Kernel.Semantics.DateComparison
-import A12Kernel.Semantics.DateNumeric
-import A12Kernel.Semantics.DateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.RuleIterationDomain
+public import A12Kernel.Semantics.DateComparison
+public import A12Kernel.Semantics.DateNumeric
+public import A12Kernel.Semantics.DateRangeOverlap
+
+public section
 
 /-! # Checked direct DateRange reads, bound extraction, fixed-Date comparison, and numeric components -/
 

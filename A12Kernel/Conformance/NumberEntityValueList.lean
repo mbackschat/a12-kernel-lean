@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumberEntityValueList
-import A12Kernel.Elaboration.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.NumberEntityValueList
+public meta import A12Kernel.Elaboration.NumberEntityValueList
+public import A12Kernel.Elaboration.NumericAggregate
+public meta import A12Kernel.Elaboration.NumericAggregate
+
+@[expose] public section
 
 /-! # Checked mixed Number entity-list value-list locks -/
 

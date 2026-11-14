@@ -1,11 +1,15 @@
-import A12Kernel.Semantics.ScalarTemporalValue
-import A12Kernel.Elaboration.ConstructedDateEvaluation
-import A12Kernel.Semantics.TemporalExpression
-import A12Kernel.Elaboration.TemporalExtremumStream
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
-import A12Kernel.Elaboration.SemanticIndexDateRange
-import A12Kernel.Elaboration.TemporalExpression.FilteredAmount
+module
+
+public import A12Kernel.Semantics.ScalarTemporalValue
+public import A12Kernel.Elaboration.ConstructedDateEvaluation
+public import A12Kernel.Semantics.TemporalExpression
+public import A12Kernel.Elaboration.TemporalExtremumStream
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+public import A12Kernel.Elaboration.SemanticIndexDateRange
+public import A12Kernel.Elaboration.TemporalExpression.FilteredAmount
+
+@[expose] public section
 
 /-! # Scalar temporal expression types
 

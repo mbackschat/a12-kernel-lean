@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.TemporalDistinctCount
-import A12Kernel.Elaboration.TokenEntityValueList
-import A12Kernel.Elaboration.NumberEntityValueList
-import A12Kernel.Elaboration.NumericAggregate.Entities
+module
+
+public import A12Kernel.Elaboration.FirstFilledValue
+public meta import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.TemporalDistinctCount
+public meta import A12Kernel.Elaboration.TemporalDistinctCount
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+public import A12Kernel.Elaboration.NumberEntityValueList
+public meta import A12Kernel.Elaboration.NumberEntityValueList
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+
+@[expose] public section
 
 /-! # Group operands and a filtered star leave an over-limit row out
 

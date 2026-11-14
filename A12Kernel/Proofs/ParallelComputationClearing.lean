@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ParallelComputationClearing
+module
+
+public import A12Kernel.Semantics.ParallelComputationClearing
+import all A12Kernel.Semantics.ParallelComputationClearing
+
+@[expose] public section
 
 /-! # Parallel-computation clearing laws -/
 

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DeclarationAdmission
-import A12Kernel.Elaboration.Flat.Model
+module
+
+public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # A repeatable group's index field and sort fields, and the one property that disqualifies both
 

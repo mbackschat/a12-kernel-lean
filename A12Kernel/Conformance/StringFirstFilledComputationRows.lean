@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public meta import A12Kernel.Elaboration.StringFirstFilledComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable ordinary String `FirstFilledValue` locks -/
 

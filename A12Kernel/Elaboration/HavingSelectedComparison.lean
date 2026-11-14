@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.HavingEntityList
-import A12Kernel.Elaboration.DateRangeBound
+module
+
+public import A12Kernel.Elaboration.HavingEntityList
+public import A12Kernel.Elaboration.DateRangeBound
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -32,7 +36,7 @@ private def HavingSelectedOperand.profile? (operand : HavingSelectedOperand) (mo
       let profile ← first.profile? model
       if rest.all (fun reference => reference.profile? model == some profile) then some profile else none
 
-def HavingSelectedOperand.wellFormed (operand : HavingSelectedOperand) (model : FlatModel)
+@[no_expose] def HavingSelectedOperand.wellFormed (operand : HavingSelectedOperand) (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   (operand.profile? model).isSome &&
     operand.presenceSlots.all (·.wellFormedForEnvironments model candidateLevels outerLevels) &&
@@ -48,7 +52,7 @@ def HavingSelectedOperand.wellFormed (operand : HavingSelectedOperand) (model : 
             | _, _ => true
     | _ => true
 
-def HavingSelectedComparison.wellFormed (source : HavingSelectedComparison) (model : FlatModel)
+@[no_expose] def HavingSelectedComparison.wellFormed (source : HavingSelectedComparison) (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   source.left.wellFormed model candidateLevels outerLevels &&
     source.right.wellFormed model candidateLevels outerLevels &&
@@ -71,7 +75,7 @@ def resolveHavingSelectedReference (reference : ResolvedHavingDirectFieldOperand
   let some operand := profile | throw .numericExpressionUnsupported
   pure (.text { origin := reference.origin, operand })
 
-def elaborateHavingSelectedComparison (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingSelectedComparison (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel)
     (resolve : SurfaceHavingStringRef → Except CorrelationElabError FlatFieldDecl)
     (operator : SurfaceComparisonOp) (left right : SurfaceHavingSelectedOperand) :

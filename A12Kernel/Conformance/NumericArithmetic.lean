@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.NumericArithmetic
-import A12Kernel.Semantics.NumericComputationResult
+module
+
+public import A12Kernel.Semantics.NumericArithmetic
+public meta import A12Kernel.Semantics.NumericArithmetic
+public import A12Kernel.Semantics.NumericComputationResult
+public meta import A12Kernel.Semantics.NumericComputationResult
+
+@[expose] public section
 
 /-! # Precision-50 numeric-arithmetic separating cases -/
 

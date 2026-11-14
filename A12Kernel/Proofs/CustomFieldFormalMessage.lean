@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.CustomFieldFormalMessage
-import A12Kernel.Proofs.CustomFieldType
+module
+
+public import A12Kernel.Semantics.CustomFieldFormalMessage
+public import A12Kernel.Proofs.CustomFieldType
+import all A12Kernel.Semantics.CustomFieldFormalMessage
+import all A12Kernel.Proofs.CustomFieldType
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldFormalMessage — registered formal-message laws -/
 

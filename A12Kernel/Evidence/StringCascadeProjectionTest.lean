@@ -1,4 +1,9 @@
-import A12Kernel.Evidence.StringCascadeProjection
+module
+
+public import A12Kernel.Evidence.StringCascadeProjection
+public meta import A12Kernel.Evidence.StringCascadeProjection
+
+@[expose] public section
 
 /-! # Compact direct-cascade family locks
 

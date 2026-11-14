@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+module
+
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+
+@[expose] public section
 
 /-! # Checked DateTime sub-day computations
 

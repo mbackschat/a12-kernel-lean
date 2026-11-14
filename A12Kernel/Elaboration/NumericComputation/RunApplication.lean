@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.NumericComputation.SourceTarget
-import A12Kernel.Semantics.NumericComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.NumericComputation.SourceTarget
+public import A12Kernel.Semantics.NumericComputationApplicationFold
+
+public section
 
 /-! # Number-specific whole-run application
 

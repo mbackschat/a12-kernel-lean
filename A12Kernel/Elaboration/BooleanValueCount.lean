@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.ValueCountAdmission
-import A12Kernel.Semantics.ValueCountInputs
-import A12Kernel.Elaboration.NumericScale
-import A12Kernel.Elaboration.TokenEntityList
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.ValueCountAdmission
+public import A12Kernel.Semantics.ValueCountInputs
+public import A12Kernel.Elaboration.NumericScale
+public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Semantics.NumericAggregate
+
+public section
 /-! # Checked Boolean/Confirm value counts
 
 This consumer applies the common checked field-entity list to Boolean/Confirm `NumberOfValueInFields`. It reuses the generic value-count fold only after its distinct static family gate: `True` admits Boolean and Confirm, while `False` admits Boolean only. Direct, plain-star, and filtered-star operands project already-checked scalar values to fixed canonical tokens and never re-read stored text or model-declared display tokens.

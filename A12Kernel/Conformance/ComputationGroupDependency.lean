@@ -1,8 +1,17 @@
-import A12Kernel.Semantics.ComputationGroupDependency
-import A12Kernel.Elaboration.ComputationRunPlan
-import A12Kernel.Elaboration.ComputationGroupDependency
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.ComputationCondition
+module
+
+public import A12Kernel.Semantics.ComputationGroupDependency
+public meta import A12Kernel.Semantics.ComputationGroupDependency
+public import A12Kernel.Elaboration.ComputationRunPlan
+public meta import A12Kernel.Elaboration.ComputationRunPlan
+public import A12Kernel.Elaboration.ComputationGroupDependency
+public meta import A12Kernel.Elaboration.ComputationGroupDependency
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public meta import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.ComputationCondition
+public meta import A12Kernel.Elaboration.ComputationCondition
+
+@[expose] public section
 
 /-! # Conditional dependency separators
 

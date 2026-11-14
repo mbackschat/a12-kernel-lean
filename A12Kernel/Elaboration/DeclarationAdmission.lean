@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.LegalCharset
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.LegalCharset
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 /-! # Executable declaration metadata admission
 
@@ -76,7 +80,7 @@ private def asciiDigit (char : Char) : Bool := '0' ≤ char && char ≤ '9'
 
 /-- The rule-name field admits an ASCII letter followed by ASCII letters, digits or underscores,
 up to 100 characters. The metamodel's formal check precedes its reserved-namespace rule. -/
-def nameAdmitted (name : String) : Bool :=
+@[no_expose] def nameAdmitted (name : String) : Bool :=
   name.length ≤ 100 && match name.toList with
     | [] => false
     | first :: rest => asciiLetter first && rest.all (fun c => asciiLetter c || asciiDigit c || c == '_')
@@ -95,7 +99,7 @@ the rule's empty-code notification, which belongs to the rule element (a12-dmkit
 Both alphabets judge the text after Java's `trim`, and a slot holding a supplementary scalar draws the
 repertoire notification instead of its own classes, once per declaration. The sequence is a stable
 local projection, not a claim about Kernel notification order or unrelated consistency checks. -/
-def notifications (declaration : ExecutableDeclaration) : List DeclarationNotification := Id.run do
+@[no_expose] def notifications (declaration : ExecutableDeclaration) : List DeclarationNotification := Id.run do
   let mut findings := []
   let add := fun kind => ({ declaration := declaration.path, kind } : DeclarationNotification)
   let code? := match declaration.kind with

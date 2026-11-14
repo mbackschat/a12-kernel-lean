@@ -1,4 +1,8 @@
-import A12Kernel.Proofs.RepeatableNumberAggregateCascadeRelation
+module
+
+public import A12Kernel.Proofs.RepeatableNumberAggregateCascadeRelation
+
+@[expose] public section
 
 /-! # Repeatable Number aggregate transition locks -/
 

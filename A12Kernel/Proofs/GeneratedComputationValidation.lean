@@ -1,6 +1,16 @@
-import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
-import A12Kernel.Elaboration.GeneratedComputationFormalInput
-import A12Kernel.Proofs.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public import A12Kernel.Elaboration.GeneratedComputationFormalInput
+public import A12Kernel.Proofs.ComputationCondition
+import all A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+import all A12Kernel.Elaboration.GeneratedComputationFormalInput
+import all A12Kernel.Proofs.ComputationCondition
+import all A12Kernel.Elaboration.ComputationFormalInput
+import all A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+import all A12Kernel.Elaboration.GeneratedComputationValidation.Execution
+
+@[expose] public section
 
 /-! # Generated-computation validation laws
 

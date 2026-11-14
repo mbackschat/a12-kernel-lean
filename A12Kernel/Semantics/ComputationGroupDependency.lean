@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.Condition
+module
+
+public import A12Kernel.Semantics.Condition
+
+@[expose] public section
 
 /-! # Conditional computation dependency algebra
 

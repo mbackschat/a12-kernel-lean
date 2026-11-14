@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Semantics.FieldFillQuantifier
-import A12Kernel.Semantics.ValidationFillQuantifier
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Semantics.FieldFillQuantifier
+public import A12Kernel.Semantics.ValidationFillQuantifier
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Checked group-scope filled-field counts
 

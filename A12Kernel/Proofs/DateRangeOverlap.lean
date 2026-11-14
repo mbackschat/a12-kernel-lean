@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateRangeOverlap
+module
+
+public import A12Kernel.Semantics.DateRangeOverlap
+import all A12Kernel.Semantics.DateRangeOverlap
+
+@[expose] public section
 
 /-! # Resolved Date-range overlap laws
 

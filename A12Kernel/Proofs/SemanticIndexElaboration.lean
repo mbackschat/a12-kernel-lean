@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.IndexedGroupFieldFill
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.IndexedStringNumeric
-import A12Kernel.Proofs.SemanticIndex
+module
+
+public import A12Kernel.Elaboration.IndexedGroupFieldFill
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.IndexedStringNumeric
+public import A12Kernel.Proofs.SemanticIndex
+import all A12Kernel.Elaboration.IndexedGroupFieldFill
+import all A12Kernel.Elaboration.SemanticIndex
+import all A12Kernel.Elaboration.IndexedStringNumeric
+import all A12Kernel.Proofs.SemanticIndex
+
+@[expose] public section
 
 /-! # Checked semantic-index construction laws -/
 

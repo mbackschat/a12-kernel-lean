@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.ScalarEquality
+module
+
+public import A12Kernel.Semantics.ScalarEquality
+
+@[expose] public section
 
 /-! # Resolved Enumeration and category comparison
 

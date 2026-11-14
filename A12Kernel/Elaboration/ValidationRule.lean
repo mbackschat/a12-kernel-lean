@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationRule.Execution
+module
+
+public import A12Kernel.Elaboration.ValidationRule.Execution
+
+@[expose] public section
 
 /-! # Checked assembly for resolved validation rules
 
@@ -72,7 +76,7 @@ private def assembleResolvedRule (allowRepeatableOnce : Bool)
             .error (.groupErrorTarget path (.scopeMismatch expected placement.repeatableScope))
 
 /-- Assemble the metadata boundary after condition elaboration. A repeatable error field is rejected before reference membership because this capsule has no row address. -/
-def assembleResolvedFlatRule (model : FlatModel)
+@[no_expose] def assembleResolvedFlatRule (model : FlatModel)
     (condition : CheckedFlatCondition model)
     (errorField : FieldId) (errorCode : String)
     (severity : ValidationSeverity)
@@ -103,7 +107,7 @@ def RuleErrorEntity.selectionBound (condition : ValidationCondition model) :
   | .group _, _ => false
 
 /-- Assemble the existing message/error-entity boundary around a checked mixed condition. -/
-def assembleResolvedValidationRuleFor (model : FlatModel)
+@[no_expose] def assembleResolvedValidationRuleFor (model : FlatModel)
     (condition : CheckedValidationCondition model)
     (errorEntity : RuleErrorEntity) (errorCode : String)
     (severity : ValidationSeverity)

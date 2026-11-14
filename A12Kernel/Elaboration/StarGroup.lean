@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Checked group-star consumers
 
@@ -147,7 +151,7 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
   else throw (.invalidGroupReference reference)
 
 /-- Resolve one legal terminal-repeatable starred group through the same model-derived star planner used by checked field stars. -/
-def elaborateStarredGroupSource (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateStarredGroupSource (model : FlatModel) (declaringGroup : GroupPath)
     (source : SurfaceStarGroupPath) :
     Except StarredGroupElabError (CheckedStarredGroupSource model) :=
   match hModel : model.validate with
@@ -194,7 +198,7 @@ def elaborateStarredGroupSource (model : FlatModel) (declaringGroup : GroupPath)
                 .error (.groupHasNoFields group.path)
 
 /-- Resolve one starred group operand and retain whether its terminal is a structural repeatable row or an ordinary descendant-derived group product. -/
-def elaborateStarredGroupOperandSource (model : FlatModel)
+@[no_expose] def elaborateStarredGroupOperandSource (model : FlatModel)
     (declaringGroup : GroupPath) (source : SurfaceStarGroupPath) :
     Except StarredGroupElabError (CheckedStarredGroupOperandSource model) :=
   match hModel : model.validate with
@@ -312,7 +316,7 @@ def numberOfFilledGroups (checked : CheckedStarredGroupSource model)
 /-- Compare the in-capacity structural row count against the product of reopened declared capacities when that extent
     is retained by the checked model. A model without a finite retained extent yields `none` rather
     than acquiring an unmeasured movement rule. -/
-def numberOfFilledGroupsOperand? (checked : CheckedStarredGroupSource model)
+@[no_expose] def numberOfFilledGroupsOperand? (checked : CheckedStarredGroupSource model)
     (document : Document) (outer : Env) :
     Except StarAddressingError (Option NumericOperand) := do
   let count ← checked.numberOfFilledGroups document outer
@@ -388,7 +392,7 @@ def isRoot (operand : CheckedGroupCountOperand model) : Bool :=
   | .starred _ | .starredPresence _ => operand.groupPath.length == 1
 
 /-- One slot for a fixed group, and the product of reopened capacities for either starred terminal form (spec/10 §4.1). An absent finite capacity leaves the count without a known extent; it does not invent a bound. -/
-def declaredExtent? (operand : CheckedGroupCountOperand model) : Option Nat :=
+@[no_expose] def declaredExtent? (operand : CheckedGroupCountOperand model) : Option Nat :=
   match operand with
   | .fixed _ => some 1
   | .starred source => groupCountDeclaredExtent? source.path

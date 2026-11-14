@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.TemporalApplication
+module
+
+public import A12Kernel.Semantics.TemporalApplication
+
+@[expose] public section
 
 /-! # Full-Date delta and one-target application locks
 

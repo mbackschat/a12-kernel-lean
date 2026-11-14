@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.ComputationRunPlan
-import A12Kernel.Elaboration.NumericComputation.RunPlan
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.ComputationRunPlan
+public import A12Kernel.Elaboration.NumericComputation.RunPlan
+
+public section
 
 /-! # Authored repeatable Number computation plans
 

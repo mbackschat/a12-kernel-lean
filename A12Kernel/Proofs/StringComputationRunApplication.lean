@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringComputationRunApplication
-import A12Kernel.Proofs.StringComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public import A12Kernel.Proofs.StringComputationApplicationFold
+import all A12Kernel.Elaboration.StringComputationRunApplication
+import all A12Kernel.Proofs.StringComputationApplicationFold
+
+@[expose] public section
 
 /-! # String whole-run application laws
 

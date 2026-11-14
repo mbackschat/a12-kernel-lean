@@ -1,11 +1,15 @@
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.HavingGroupCount
-import A12Kernel.Elaboration.HavingNumericProduct
-import A12Kernel.Elaboration.HavingCollectionCount
-import A12Kernel.Elaboration.DateRangeBoundComponent
-import A12Kernel.Elaboration.TemporalNumericInput
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.ConstructedDateComponents
+module
+
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.HavingGroupCount
+public import A12Kernel.Elaboration.HavingNumericProduct
+public import A12Kernel.Elaboration.HavingCollectionCount
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+public import A12Kernel.Elaboration.TemporalNumericInput
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.ConstructedDateComponents
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -125,7 +129,7 @@ private def calendarSourceAdmitted (model : FlatModel)
       declaration.toTemporalField? == some reference.field &&
         repeatableScopeAvailable declaration.repeatableScope (reference.origin.availableLevels candidateLevels outerLevels)
 
-def HavingNumericAtomOf.wellFormedWith (model : FlatModel) (candidateLevels outerLevels : List RepeatableLevel)
+@[no_expose] def HavingNumericAtomOf.wellFormedWith (model : FlatModel) (candidateLevels outerLevels : List RepeatableLevel)
     (difference : TemporalOperationUnit → Temporal → Temporal → Bool)
     (projection : TemporalNumericPart → Temporal → Bool) : HavingNumericAtomOf Temporal → Bool
   | .groupCount operands => HavingGroupCount.wellFormed operands model candidateLevels outerLevels

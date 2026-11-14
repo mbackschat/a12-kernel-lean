@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericValidation.EntityComparison
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport
+module
+
+public import A12Kernel.Elaboration.NumericValidation.EntityComparison
+public meta import A12Kernel.Elaboration.NumericValidation.EntityComparison
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport
+
+@[expose] public section
 
 /-! # Rule comparisons over entity lists, elaborated from their surface
 

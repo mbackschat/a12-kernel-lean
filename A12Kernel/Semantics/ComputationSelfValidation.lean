@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.ComputationMessage
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.ComputationMessage
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # A computed Number target's implicit self-validation message
 

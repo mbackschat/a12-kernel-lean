@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StarNumber
-import A12Kernel.Proofs.Correlation
+module
+
+public import A12Kernel.Elaboration.StarNumber
+public import A12Kernel.Proofs.Correlation
+import all A12Kernel.Elaboration.StarNumber
+import all A12Kernel.Proofs.Correlation
+
+@[expose] public section
 
 namespace A12Kernel
 

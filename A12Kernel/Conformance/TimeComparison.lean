@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.TimeComparison
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.TimeComparison
+public meta import A12Kernel.Semantics.TimeComparison
+public import A12Kernel.Semantics.Observation
+public meta import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Resolved time-of-day comparison locks -/
 

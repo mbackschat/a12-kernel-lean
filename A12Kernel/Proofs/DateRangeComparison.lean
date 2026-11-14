@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.DateRangeConstructionComparison
-import A12Kernel.Proofs.ScalarEquality
+module
+
+public import A12Kernel.Elaboration.DateRangeConstructionComparison
+public import A12Kernel.Proofs.ScalarEquality
+import all A12Kernel.Elaboration.DateRangeConstructionComparison
+import all A12Kernel.Proofs.ScalarEquality
+import all A12Kernel.Semantics.DateRangeComparison
+
+@[expose] public section
 
 /-! # Resolved and checked DateRange construction-equality laws -/
 

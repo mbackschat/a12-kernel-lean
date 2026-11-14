@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TemporalValueComputationApplication
+module
+
+public import A12Kernel.Elaboration.TemporalValueComputationApplication
+
+@[expose] public section
 
 /-! # Error-bearing temporal whole-result application
 
@@ -106,7 +110,7 @@ def applyTo {Target : Type} [DecidableEq Target]
 private def acceptsActionKind : FieldKind → Bool :=
   TemporalComputationApplicationTarget.acceptsDeclaredComponents TemporalComponents.fullDate
 
-def validateActionTargets (model : FlatModel) (targets : List FieldId) :
+@[no_expose] def validateActionTargets (model : FlatModel) (targets : List FieldId) :
     Except FullDateComputationRunApplicationError Unit :=
   TemporalComputationApplicationTarget.validateAllNonrepeatable
     model acceptsActionKind FullDateComputationRunApplicationError.targetField

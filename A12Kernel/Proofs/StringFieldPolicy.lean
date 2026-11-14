@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.StringFieldPolicy
+module
+
+public import A12Kernel.Semantics.StringFieldPolicy
+import all A12Kernel.Semantics.StringFieldPolicy
+
+@[expose] public section
 
 /-! # Declaration-owned String formal-policy laws -/
 

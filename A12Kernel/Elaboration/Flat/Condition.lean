@@ -1,4 +1,6 @@
-import A12Kernel.Elaboration.Flat.Condition.Surface
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.Surface
 
 /-! # Flat condition admission and lowering
 

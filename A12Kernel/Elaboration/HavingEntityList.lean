@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.FieldEntityList
+module
+
+public import A12Kernel.Elaboration.FieldEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -32,7 +36,7 @@ end ResolvedHavingEntityOperand
 
 /-- Ordinary entity-list shape and category gates are applied before the enclosing filter's
 candidate-scope gate. Captured references retain their immediate host-scope check (spec/07 §3). -/
-def resolveHavingEntityListOperands (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def resolveHavingEntityListOperands (model : FlatModel) (declaringGroup : GroupPath)
     (_candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List (ResolvedHavingEntityOperand model)) := do
   model.validate |>.mapError .resolve

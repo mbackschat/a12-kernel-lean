@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.CustomFieldType
+module
+
+public import A12Kernel.Semantics.CustomFieldType
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.CustomFieldValidity — explicit validity predicates over a partial registry
 

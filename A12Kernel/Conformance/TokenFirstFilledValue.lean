@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TokenComparison
+module
+
+public import A12Kernel.Elaboration.TokenComparison
+public meta import A12Kernel.Elaboration.TokenComparison
+
+@[expose] public section
 
 /-! # Token `FirstFilledValue` conformance locks -/
 

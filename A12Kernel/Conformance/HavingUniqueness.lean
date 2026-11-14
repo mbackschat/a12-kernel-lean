@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Conformance.HavingUniquenessExtent
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+public import A12Kernel.Conformance.HavingUniquenessExtent
+public meta import A12Kernel.Conformance.HavingUniquenessExtent
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingUniqueness
 open A12Kernel

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CustomField
-import A12Kernel.Elaboration.StringPattern
+module
+
+public import A12Kernel.Elaboration.CustomField
+public import A12Kernel.Elaboration.StringPattern
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.StringContext — shared prepared flat String context
 

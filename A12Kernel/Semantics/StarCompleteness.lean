@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # Reopened-star structural completeness
 

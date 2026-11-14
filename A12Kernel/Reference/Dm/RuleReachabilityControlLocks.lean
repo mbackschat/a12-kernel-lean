@@ -1,5 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+
+@[expose] public section
 
 /-! # The rule-firing reachability controls (Q1) against retained Kernel rows
 
@@ -43,7 +49,7 @@ private def world : World := { now := { epochMillis := 0 } }
 
 /-- The names of the authored rules `doc` fires under full validation, in declaration order; `none` when the
 model or document is not represented. -/
-def leanFirings (dm : DmModel) (doc : Json) (locale : String := "en_US") : Option (List String) := do
+@[no_expose] def leanFirings (dm : DmModel) (doc : Json) (locale : String := "en_US") : Option (List String) := do
   if !dm.refusals.isEmpty then none
   let language ← Language.ofCode? dm.conditionLanguage
   let input ← (readDocument dm doc).toOption

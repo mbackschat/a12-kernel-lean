@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberRound
+module
+
+public import A12Kernel.Elaboration.AddressedNumberRound
+public meta import A12Kernel.Elaboration.AddressedNumberRound
+
+@[expose] public section
 
 /-! # Addressed direct-Number rounding locks
 

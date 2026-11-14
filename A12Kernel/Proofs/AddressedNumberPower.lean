@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumberField
-import A12Kernel.Elaboration.AddressedNumberPower
+module
+
+public import A12Kernel.Proofs.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedNumberPower
+import all A12Kernel.Proofs.AddressedNumberField
+import all A12Kernel.Elaboration.AddressedNumberPower
+
+@[expose] public section
 
 /-! # Repeatable direct-Number power certificate -/
 

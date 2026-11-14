@@ -1,6 +1,12 @@
-import A12Kernel.Elaboration.TemporalFirstFilledShape
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.TimeComputation
+module
+
+public import A12Kernel.Elaboration.TemporalFirstFilledShape
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.TimeComputation
+import all A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.TemporalFirstFilledShape
+
+public section
 
 /-! # Time `FirstFilledValue` at a fixed or a repeatable target
 

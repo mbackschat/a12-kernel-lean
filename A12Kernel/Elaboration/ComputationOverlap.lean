@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.IteratedDateRangeCondition
-import A12Kernel.Semantics.ComputationOverlap
+module
+
+public import A12Kernel.Elaboration.IteratedDateRangeCondition
+public import A12Kernel.Semantics.ComputationOverlap
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -199,7 +203,7 @@ private def scanYearless (context : ScalarComputationContext) (filterRead : Env 
       scanGroup yearlessRange YearlessInterval.overlaps context source.source
         ((source.first :: source.rest).map (fun (field : CheckedYearlessDateRangeOverlapField model) => field.declaration)) state
 
-def evalChecked (source : CheckedComputationOverlap model) (context : ScalarComputationContext)
+@[no_expose] def evalChecked (source : CheckedComputationOverlap model) (context : ScalarComputationContext)
     (filterRead : Env → FieldId → CheckedCell)
     (filterStoredText : Env → FieldId → Option String := fun _ _ => none)
     (filterNumberText : Env → FieldId → Option String := fun _ _ => none) : Except ComputationOverlapError ComputationConditionResult :=

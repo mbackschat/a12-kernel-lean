@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.EnumerationComputation
-import A12Kernel.Elaboration.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.EnumerationComputation
+public import A12Kernel.Elaboration.StringComputationRunApplication
+
+public section
 
 /-! # Repeatable Enumeration computation
 

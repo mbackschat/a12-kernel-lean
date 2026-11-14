@@ -1,6 +1,15 @@
-import A12Kernel.Elaboration.ParallelPresenceRule
-import A12Kernel.Elaboration.PartialParallelFieldRule
-import A12Kernel.Proofs.CheckedIndexColumn
+module
+
+public import A12Kernel.Elaboration.ParallelPresenceRule
+public import A12Kernel.Elaboration.PartialParallelFieldRule
+public import A12Kernel.Proofs.CheckedIndexColumn
+import all A12Kernel.Elaboration.ParallelPresenceRule
+import all A12Kernel.Elaboration.PartialParallelFieldRule
+import all A12Kernel.Proofs.CheckedIndexColumn
+import all A12Kernel.Elaboration.ParallelFieldRule
+import all A12Kernel.Elaboration.ValidationCondition.Core
+
+@[expose] public section
 
 /-! # Bounded checked parallel presence-rule laws -/
 

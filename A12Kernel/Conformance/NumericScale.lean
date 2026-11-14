@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericScale
+module
+
+public import A12Kernel.Elaboration.NumericScale
+public meta import A12Kernel.Elaboration.NumericScale
+
+@[expose] public section
 
 /-! # Checked numeric-scale summary separating cases -/
 

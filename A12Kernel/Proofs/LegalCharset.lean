@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.LegalCharset
+module
+
+public import A12Kernel.Semantics.LegalCharset
+import all A12Kernel.Semantics.LegalCharset
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.LegalCharset — supported-character laws
 

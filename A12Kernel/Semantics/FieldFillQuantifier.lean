@@ -1,5 +1,9 @@
-import A12Kernel.Cell
-import A12Kernel.Semantics.NumericFillability
+module
+
+public import A12Kernel.Cell
+public import A12Kernel.Semantics.NumericFillability
+
+@[expose] public section
 
 /-! # Field-fill quantifier vocabulary and the filled-field count
 

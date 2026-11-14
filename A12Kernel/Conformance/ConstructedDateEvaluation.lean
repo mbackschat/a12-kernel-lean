@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+module
+
+public import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+public meta import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+
+@[expose] public section
 
 /-! # Checked constructed-Date execution locks -/
 

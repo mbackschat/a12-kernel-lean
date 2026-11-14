@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+public meta import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.FixedRepetitionHaving
 

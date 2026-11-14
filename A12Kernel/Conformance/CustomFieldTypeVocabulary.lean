@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomFieldTypeVocabulary
+module
+
+public import A12Kernel.Semantics.CustomFieldTypeVocabulary
+public meta import A12Kernel.Semantics.CustomFieldTypeVocabulary
+
+@[expose] public section
 
 /-! # Locks on the custom field type refusal vocabulary
 

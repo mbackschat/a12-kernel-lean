@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomFieldFormalMessage
+module
+
+public import A12Kernel.Semantics.CustomFieldFormalMessage
+public meta import A12Kernel.Semantics.CustomFieldFormalMessage
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CustomFieldFormalMessage — registered formal-message locks -/
 

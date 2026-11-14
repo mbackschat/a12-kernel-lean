@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.FieldEntityList
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.FieldEntityList
+import all A12Kernel.Elaboration.Correlation
+import all A12Kernel.Elaboration.FieldEntityList
+import all A12Kernel.Elaboration.FieldEntityAdmission
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CorrelationElaboration — checked repeatable-binding invariants -/
 

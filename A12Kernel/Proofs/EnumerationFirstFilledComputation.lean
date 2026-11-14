@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+import all A12Kernel.Elaboration.EnumerationFirstFilledComputation
+
+@[expose] public section
 
 /-! # Checked Enumeration-target `FirstFilledValue` laws -/
 

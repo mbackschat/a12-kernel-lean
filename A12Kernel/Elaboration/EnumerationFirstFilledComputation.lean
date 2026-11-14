@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.EnumerationComputationResult
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.SelectedTokenEntity
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Elaboration.StarEnumerationValueList
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.EnumerationComputationResult
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.SelectedTokenEntity
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Elaboration.StarEnumerationValueList
+public import A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Checked Enumeration-target `FirstFilledValue`
 
@@ -216,7 +220,7 @@ def allowedFor (source : CheckedEnumerationFirstFilledSource model scope)
 was measured whatever the other entry's domain (rows `uf13`–`uf15` of the
 [row-target batch](../../evidence/kernel-30.8.1/captures/k22-static-s3-2026-10-24/)); unlike the
 fixed target's denominator below, an incompatible partner is inside it. -/
-def isStoredDirectPair
+@[no_expose] def isStoredDirectPair
     (source : CheckedEnumerationFirstFilledSource model scope) : Bool :=
   source.operands.length == 2 && source.operands.all (·.isStoredDirect)
 
@@ -372,7 +376,7 @@ private def certifyEnumerationFirstFilledOperands
 
 /-- `targetGroup` places source refusals; `bindingGroup` supplies captured filter rows.
 The addressed carrier keeps its diagnostic-placement boundary separate from actual target scope (spec/07 §3). -/
-def elaborateEnumerationFirstFilledSource
+@[no_expose] def elaborateEnumerationFirstFilledSource
     (model : FlatModel) (declaringGroup : GroupPath)
     (scope : List RepeatableLevel)
     (authored : SurfaceEnumerationFirstFilledSource) (targetGroup : GroupPath)
@@ -409,7 +413,7 @@ structure CheckedEnumerationFirstFilledComputationOperation
   targetNotReferenced : source.referencesWith target.field (·.forbidsTarget target.field) = false
 
 /-- Check shape and exact Enumeration/category compatibility before runtime. -/
-def elaborateEnumerationFirstFilledComputation
+@[no_expose] def elaborateEnumerationFirstFilledComputation
     (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceEnumerationFirstFilledSource) (arity : EntityListArity := .manyRequired) :
     Except EnumerationFirstFilledComputationElabError
@@ -519,7 +523,7 @@ private def scanEnumerationFirstFilledOperands
 namespace CheckedEnumerationFirstFilledSource
 
 /-- Lazily resolve and scan checked operands in authored order at computation phase. -/
-def evaluate (source : CheckedEnumerationFirstFilledSource model [])
+@[no_expose] def evaluate (source : CheckedEnumerationFirstFilledSource model [])
     (document : Document) (outer : Env) (directRead : RawFlatContext)
     (filterRead : Env → FieldId → CheckedCell)
     (starRead : Env → FieldId → RawCell)
@@ -602,7 +606,7 @@ private def scanCheckedDocumentOperands
       | .inr result => pure result
 
 /-- Evaluate the checked Enumeration/category source through one exact-address read view. Exact reads and resolving filters share the view while topology remains owned by the immutable checked document. -/
-def evaluateCheckedDocumentWithRead
+@[no_expose] def evaluateCheckedDocumentWithRead
     (source : CheckedEnumerationFirstFilledSource model scope)
     (document : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env)

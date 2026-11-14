@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StarPath
+module
+
+public import A12Kernel.Elaboration.StarPath
+public meta import A12Kernel.Elaboration.StarPath
+
+@[expose] public section
 
 /-! # Checked general star-path lowering locks -/
 

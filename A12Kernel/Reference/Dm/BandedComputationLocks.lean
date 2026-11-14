@@ -1,9 +1,19 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.LowerValidation
-import A12Kernel.Elaboration.GeneratedComputationValidation
-import A12Kernel.Reference.Dm.EntryFrameFixture
-import A12Kernel.Reference.Dm.ComputationCheck
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.LowerValidation
+public meta import A12Kernel.Reference.Dm.LowerValidation
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+
+@[expose] public section
 
 namespace A12Kernel.Dm.BandedComputationLocks
 open A12Kernel

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationCondition.Iteration
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Iteration
+
+@[expose] public section
 
 /-! # Checked validation-condition assembly -/
 
@@ -328,7 +332,7 @@ private def resolveIteratedFieldValueRead (model : FlatModel) (rowGroup : GroupP
     (model.ruleGroupRead rowGroup rowGroup reference)).mapError .fieldReference
 
 /-- One stored-versus-stored DateRange equality read at the rule's own row. -/
-def fromIteratedDateRangeEquality (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def fromIteratedDateRangeEquality (model : FlatModel) (rowGroup : GroupPath)
     (comparison : EqualityOp) (left right : SurfaceFieldPath) :
     Except ValidationConditionAssemblyError
       (CheckedValidationCondition model) := do
@@ -339,7 +343,7 @@ def fromIteratedDateRangeEquality (model : FlatModel) (rowGroup : GroupPath)
       rightDeclaration.id comparison
 
 /-- One selected DateRange endpoint compared with a fixed complete date at the rule's own row. -/
-def fromIteratedDateRangeBoundAgainstFixed (model : FlatModel)
+@[no_expose] def fromIteratedDateRangeBoundAgainstFixed (model : FlatModel)
     (rowGroup : GroupPath) (source : SurfaceFieldPath)
     (bound : DateRangeBound) (position : DateRangeBoundComparisonPosition)
     (comparison : TemporalComparisonOp) (expected : FullDate) :
@@ -351,7 +355,7 @@ def fromIteratedDateRangeBoundAgainstFixed (model : FlatModel)
       position comparison expected
 
 /-- Two selected DateRange endpoints compared with each other at the rule's own row. -/
-def fromIteratedDateRangeBoundPair (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def fromIteratedDateRangeBoundPair (model : FlatModel) (rowGroup : GroupPath)
     (left : SurfaceFieldPath) (leftBound : DateRangeBound)
     (right : SurfaceFieldPath) (rightBound : DateRangeBound)
     (comparison : TemporalComparisonOp) :
@@ -364,7 +368,7 @@ def fromIteratedDateRangeBoundPair (model : FlatModel) (rowGroup : GroupPath)
       rightDeclaration.id rightBound comparison
 
 /-- One unconfigured yearless plural DateRange overlap predicate read at the rule's own row. -/
-def fromIteratedYearlessDateRangePluralOverlap (model : FlatModel)
+@[no_expose] def fromIteratedYearlessDateRangePluralOverlap (model : FlatModel)
     (rowGroup : GroupPath)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
@@ -374,7 +378,7 @@ def fromIteratedYearlessDateRangePluralOverlap (model : FlatModel)
     elaborateIteratedYearlessPluralOverlap model rowGroup scope authored writtenGroup bindingGroup?
 
 /-- One unconfigured yearless DateRange overlap predicate read at the rule's own row. -/
-def fromIteratedYearlessDateRangeOverlap (model : FlatModel)
+@[no_expose] def fromIteratedYearlessDateRangeOverlap (model : FlatModel)
     (rowGroup : GroupPath) (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
     Except ValidationConditionAssemblyError
@@ -383,7 +387,7 @@ def fromIteratedYearlessDateRangeOverlap (model : FlatModel)
     elaborateIteratedYearlessOverlap model rowGroup scope authored writtenGroup bindingGroup?
 
 /-- One plural DateRange overlap predicate read at the rule's own row. -/
-def fromIteratedDateRangePluralOverlap (model : FlatModel)
+@[no_expose] def fromIteratedDateRangePluralOverlap (model : FlatModel)
     (rowGroup : GroupPath)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
@@ -393,7 +397,7 @@ def fromIteratedDateRangePluralOverlap (model : FlatModel)
     elaborateIteratedPluralOverlap model rowGroup scope authored writtenGroup bindingGroup?
 
 /-- One constructed range compared with another at the rule's own row. -/
-def fromIteratedDateRangeConstructionPair (model : FlatModel)
+@[no_expose] def fromIteratedDateRangeConstructionPair (model : FlatModel)
     (rowGroup : GroupPath)
     (leftStart leftFinish rightStart rightFinish : SurfaceFieldPath)
     (comparison : EqualityOp) :
@@ -409,7 +413,7 @@ def fromIteratedDateRangeConstructionPair (model : FlatModel)
       rightFinishDeclaration.id comparison
 
 /-- One constructed range compared with one stored range at the rule's own row. -/
-def fromIteratedDateRangeConstructionAgainstStored (model : FlatModel)
+@[no_expose] def fromIteratedDateRangeConstructionAgainstStored (model : FlatModel)
     (rowGroup : GroupPath) (start finish stored : SurfaceFieldPath)
     (position : DateRangeConstructionPosition) (comparison : EqualityOp) :
     Except ValidationConditionAssemblyError
@@ -423,7 +427,7 @@ def fromIteratedDateRangeConstructionAgainstStored (model : FlatModel)
       comparison
 
 /-- One singular DateRange overlap predicate read at the rule's own row. -/
-def fromIteratedDateRangeOverlap (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def fromIteratedDateRangeOverlap (model : FlatModel) (rowGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
     Except ValidationConditionAssemblyError
@@ -467,7 +471,7 @@ def fromGuardedRootCurrentRepetition
         (by rw [hModel]; rfl)
 
 /-- Resolve the maintained same-group repeatable `CurrentRepetition` condition. The direct filled guard supplies the iteration scope; the group declaration supplies the exact coordinate identity. -/
-def fromGuardedRepeatableCurrentRepetition
+@[no_expose] def fromGuardedRepeatableCurrentRepetition
     (model : FlatModel) (rowGroup : GroupPath)
     (guard : SurfaceFieldPath) (group : SurfaceGroupPath)
     (comparison : RepeatableCurrentRepetitionComparison) :
@@ -573,7 +577,7 @@ private def singletonGroupListCondition? (operator : GroupFillQuantifier) :
   | .starredGroup _ | .starredGroupPresence _ => none
 
 /-- Resolve one field/group entity list and enforce the kernel's shared duplicate/overlap checks plus its operator-specific arity, root-group, and wildcard gates. The two count-zero/count-positive members retain checked starred-group topology beside plain operands. -/
-def fromGroupList (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def fromGroupList (model : FlatModel) (rowGroup : GroupPath)
     (operator : GroupFillQuantifier)
     (operands : List SurfaceGroupListOperand) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup : GroupPath := rowGroup) :
@@ -631,11 +635,11 @@ private def combine (constructor : ValidationCondition model →
     checkCore model left.rowGroup (constructor left.core right.core)
       left.modelWellFormed left.declaringGroup
 
-def and (left right : CheckedValidationCondition model) :
+@[no_expose] def and (left right : CheckedValidationCondition model) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
   combine .and left right
 
-def or (left right : CheckedValidationCondition model) :
+@[no_expose] def or (left right : CheckedValidationCondition model) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
   combine .or left right
 

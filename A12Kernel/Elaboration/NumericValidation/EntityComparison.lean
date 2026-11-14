@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericValidation.Resolution
-import A12Kernel.Elaboration.NumericComputation.Atom
-import A12Kernel.Elaboration.BooleanValueCount
-import A12Kernel.Elaboration.NumericValidation.Ordered
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Resolution
+public import A12Kernel.Elaboration.NumericComputation.Atom
+public import A12Kernel.Elaboration.BooleanValueCount
+public import A12Kernel.Elaboration.NumericValidation.Ordered
+
+@[expose] public section
 
 /-! # Validation comparisons over entity-list operands
 
@@ -126,7 +130,7 @@ private def resolveEntityAtom (model : FlatModel) (rowGroup bindingGroup : Group
       (elaborateSumOfTerms model rowGroup source bindingGroup).map .sumOfTerms |>.mapError .sumOfTermsSource
 
 /-- Elaborate a rule comparison whose operations read entity lists, at the rule group. -/
-def elaborateEntityNumericComparison (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def elaborateEntityNumericComparison (model : FlatModel) (rowGroup : GroupPath)
     (op : NumericValidationOp) (left right : AuthoredNumericExpr SurfaceNumericComputationAtom)
     (suppressExactScaleWarning : Bool := false) (bindingGroup : GroupPath := rowGroup) :
     Except EntityNumericComparisonElabError (CheckedOrderedNumericComparison model) :=

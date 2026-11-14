@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.DateRangeBoundComparison
-import A12Kernel.Elaboration.DateRangeBoundComponent
-import A12Kernel.Elaboration.DateRangeOverlap
-import A12Kernel.Elaboration.DateRangeStoredComparison
-import A12Kernel.Elaboration.SemanticIndex
+module
+
+public import A12Kernel.Elaboration.DateRangeBoundComparison
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+public import A12Kernel.Elaboration.DateRangeOverlap
+public import A12Kernel.Elaboration.DateRangeStoredComparison
+public import A12Kernel.Elaboration.SemanticIndex
+
+@[expose] public section
 
 /-! # A keyed DateRange operand
 

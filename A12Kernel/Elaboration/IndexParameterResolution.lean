@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Resolving an `index(...)` message parameter, and the repeatability it must agree with
 

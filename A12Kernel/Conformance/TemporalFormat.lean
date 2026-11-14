@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.Flat.Model
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+public meta import A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # Temporal format-admission executable locks
 

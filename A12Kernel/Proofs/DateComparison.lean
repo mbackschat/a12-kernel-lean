@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.FullDate
-import A12Kernel.Proofs.ScalarEquality
-import A12Kernel.Semantics.DateComparison
+module
+
+public import A12Kernel.Proofs.FullDate
+public import A12Kernel.Proofs.ScalarEquality
+public import A12Kernel.Semantics.DateComparison
+import all A12Kernel.Proofs.FullDate
+import all A12Kernel.Proofs.ScalarEquality
+import all A12Kernel.Semantics.DateComparison
+
+@[expose] public section
 
 /-! # Resolved full-Date comparison laws -/
 

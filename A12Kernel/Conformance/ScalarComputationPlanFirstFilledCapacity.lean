@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ScalarComputationRunResult
-import A12Kernel.Elaboration.RepeatableNumberPlan
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+public meta import A12Kernel.Elaboration.ScalarComputationRunResult
+public import A12Kernel.Elaboration.RepeatableNumberPlan
+public meta import A12Kernel.Elaboration.RepeatableNumberPlan
+
+@[expose] public section
 
 /-! # Authored scalar plan locks: a typed `FirstFilledValue` star leaves an over-limit row out
 

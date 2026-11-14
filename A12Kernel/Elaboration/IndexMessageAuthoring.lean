@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.MessageAuthoringContext
-import A12Kernel.Elaboration.MessageParameterSyntax
-import A12Kernel.Elaboration.IndexParameterResolution
-import A12Kernel.Elaboration.IndexParameterSuffix
+module
+
+public import A12Kernel.Elaboration.MessageAuthoringContext
+public import A12Kernel.Elaboration.MessageParameterSyntax
+public import A12Kernel.Elaboration.IndexParameterResolution
+public import A12Kernel.Elaboration.IndexParameterSuffix
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -68,7 +72,7 @@ The candidates are visited in full-name order, not declaration order (row `o01` 
 `String` order here compares code points where the Kernel's Java strings compare UTF-16 units; the
 two can differ only on a name holding a character beyond the Basic Multilingual Plane, where this
 order is unmeasured. -/
-def messageReferencedIndices (condition : ValidationMessageCondition model) (name : String) :
+@[no_expose] def messageReferencedIndices (condition : ValidationMessageCondition model) (name : String) :
     Except IndexMessageAuthoringError (List (MessageIndexBinding × ReferencedIndexField)) := do
   let candidates := (messageIndexBindings model name).mergeSort fun left right =>
     String.intercalate "/" left.declaration.path ≤ String.intercalate "/" right.declaration.path
@@ -92,7 +96,7 @@ private def parameterSuffix : MessageFieldSuffix → ParameterSuffix
   | .value => .value
   | .category _ => .category
 
-def messageIndexReferenceRefusal (condition : ValidationMessageCondition model)
+@[no_expose] def messageIndexReferenceRefusal (condition : ValidationMessageCondition model)
     (binding : MessageIndexBinding) (name : String) (suffix : MessageFieldSuffix) :
     Except IndexMessageAuthoringError Unit := do
   let references ← messageReferencedIndices condition name

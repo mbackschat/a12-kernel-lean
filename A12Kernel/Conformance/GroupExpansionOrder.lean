@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TemporalExtremumOperands
+module
+
+public import A12Kernel.Elaboration.NumberEntityList
+public meta import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TemporalExtremumOperands
+public meta import A12Kernel.Elaboration.TemporalExtremumOperands
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.GroupExpansionOrder — which expanded field a group operand leads with
 

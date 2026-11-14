@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.StarAddressing
+module
+
+public import A12Kernel.Semantics.StarAddressing
+public meta import A12Kernel.Semantics.StarAddressing
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.StarAddressing
 

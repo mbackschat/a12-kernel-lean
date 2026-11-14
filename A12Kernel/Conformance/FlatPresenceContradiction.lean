@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.Flat.PresenceContradiction
-import A12Kernel.Conformance.Elaboration.Support
+module
+
+public import A12Kernel.Elaboration.Flat.PresenceContradiction
+public meta import A12Kernel.Elaboration.Flat.PresenceContradiction
+public import A12Kernel.Conformance.Elaboration.Support
+public meta import A12Kernel.Conformance.Elaboration.Support
+
+@[expose] public section
 
 /-! # Solver-free flat presence-contradiction locks -/
 

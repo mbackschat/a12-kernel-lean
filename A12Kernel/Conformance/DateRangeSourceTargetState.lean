@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalComputationResult
+module
+
+public import A12Kernel.Elaboration.TemporalComputationResult
+public meta import A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # DateRange source target-state locks -/
 

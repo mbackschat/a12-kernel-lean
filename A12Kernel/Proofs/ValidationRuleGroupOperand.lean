@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValidationRuleGroupOperand
+module
+
+public import A12Kernel.Elaboration.ValidationRuleGroupOperand
+import all A12Kernel.Elaboration.ValidationRuleGroupOperand
+
+@[expose] public section
 
 /-! # Laws for the rule-owned one-level unstarred group decision table -/
 

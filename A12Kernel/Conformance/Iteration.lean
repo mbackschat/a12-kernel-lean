@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Iteration
+module
+
+public import A12Kernel.Semantics.Iteration
+public meta import A12Kernel.Semantics.Iteration
+
+@[expose] public section
 
 /-! # Single-level iteration conformance locks
 

@@ -1,336 +1,338 @@
-import A12Kernel.Proofs.HavingDateRange
-import A12Kernel.Proofs.HavingFirstFilled
-import A12Kernel.Proofs.HavingCollectionCount
-import A12Kernel.Proofs.HavingUniqueness
-import A12Kernel.Proofs.CorrelationReferences
-import A12Kernel.Proofs.CalendarExpression
-import A12Kernel.Proofs.AddressedDateFromDateTime
-import A12Kernel.Proofs.AddressedDateFromDateTimeFormalInput
-import A12Kernel.Proofs.AddressedDateRangeBoundPart
-import A12Kernel.Proofs.AddressedDateRangeBoundPartFormalInput
-import A12Kernel.Proofs.AddressedDateTimeDayShiftComputation
-import A12Kernel.Proofs.AddressedDateTimeSubdayShiftComputation
-import A12Kernel.Proofs.AddressedEnumerationCascade
-import A12Kernel.Proofs.AddressedEnumerationComputation
-import A12Kernel.Proofs.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Proofs.AddressedEnumerationFirstFilledJoin
-import A12Kernel.Proofs.AddressedEnumerationFormalInput
-import A12Kernel.Proofs.AddressedEnumerationNumberHavingJoin
-import A12Kernel.Proofs.AddressedFieldValueAsNumber
-import A12Kernel.Proofs.AddressedFieldValueAsString
-import A12Kernel.Proofs.AddressedNumberAbs
-import A12Kernel.Proofs.AddressedNumberBinary
-import A12Kernel.Proofs.AddressedNumberDateTimeShiftCascade
-import A12Kernel.Proofs.AddressedNumberDivision
-import A12Kernel.Proofs.AddressedNumberEnumerationHavingCascade
-import A12Kernel.Proofs.AddressedNumberExtremum
-import A12Kernel.Proofs.AddressedNumberField
-import A12Kernel.Proofs.AddressedNumberFirstFilledComputation
-import A12Kernel.Proofs.AddressedNumberPower
-import A12Kernel.Proofs.AddressedNumberRound
-import A12Kernel.Proofs.AddressedNumericLeaf
-import A12Kernel.Proofs.AddressedNumericOperationConsumer
-import A12Kernel.Proofs.AddressedRangeAsNumber
-import A12Kernel.Proofs.AddressedRepetitionComputation
-import A12Kernel.Proofs.AddressedStringLength
-import A12Kernel.Proofs.AddressedTimeConstructionFormalInput
-import A12Kernel.Proofs.AddressedTimeFromDateTime
-import A12Kernel.Proofs.AddressedTimeFromDateTimeFormalInput
-import A12Kernel.Proofs.BaseYearDateSource
-import A12Kernel.Proofs.CalendarArithmetic
-import A12Kernel.Proofs.BerlinTimeZone
-import A12Kernel.Proofs.BooleanConstantComputation
-import A12Kernel.Proofs.RepeatableDateConstantComputation
-import A12Kernel.Proofs.DateConstantTarget
-import A12Kernel.Proofs.RepeatableDateTimeConstantComputation
-import A12Kernel.Proofs.RepeatableTimeConstantComputation
-import A12Kernel.Proofs.RepeatableNumberConstantComputation
-import A12Kernel.Proofs.RepeatableStringConstantComputation
-import A12Kernel.Proofs.BooleanFirstFilledComputation
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Proofs.CheckedEnumeration
-import A12Kernel.Proofs.CheckedIndexColumn
-import A12Kernel.Proofs.CheckedIndexPreliminary
-import A12Kernel.Proofs.CheckedStarDocument
-import A12Kernel.Proofs.ComputationCondition
-import A12Kernel.Proofs.ComputationGroupDependency
-import A12Kernel.Proofs.ComputationFillQuantifier
-import A12Kernel.Proofs.ComputationFormalInput
-import A12Kernel.Proofs.ComputationMessage
-import A12Kernel.Proofs.ComputationRunPlan
-import A12Kernel.Proofs.ComputationSelfValidation
-import A12Kernel.Proofs.ConditionTree
-import A12Kernel.Proofs.ConditionNegation
-import A12Kernel.Proofs.NegationPairs
-import A12Kernel.Proofs.DynamicEnumerationLegality
-import A12Kernel.Proofs.IterationLegality
-import A12Kernel.Proofs.TableEnumeration
-import A12Kernel.Proofs.ComputationNormalForm
-import A12Kernel.Proofs.IndexAndSortDeclaration
-import A12Kernel.Proofs.DeclarationReport
-import A12Kernel.Proofs.AddressFormalLegality
-import A12Kernel.Proofs.TemporalConstructorOperand
-import A12Kernel.Proofs.RootGroupConditionLegality
-import A12Kernel.Proofs.GeneratedRuleIdentity
-import A12Kernel.Proofs.EntityContainerIntegrity
-import A12Kernel.Proofs.ErrorTargetDeclaration
-import A12Kernel.Proofs.IndexGroupResolution
-import A12Kernel.Proofs.RuleChangePropagation
-import A12Kernel.Proofs.RepeatabilityRestriction
-import A12Kernel.Proofs.ErrorTextRowParameter
-import A12Kernel.Proofs.IndexParameterResolution
-import A12Kernel.Proofs.IndexParameterSuffix
-import A12Kernel.Proofs.ErrorTextParameterModelKind
-import A12Kernel.Proofs.ErrorTextParameterAddressing
-import A12Kernel.Proofs.ArithmeticShape
-import A12Kernel.Proofs.OperandAddressingScope
-import A12Kernel.Proofs.CharsetSpec
-import A12Kernel.Proofs.SemanticIndexAdmission
-import A12Kernel.Proofs.EnumerationCategoryConstant
-import A12Kernel.Proofs.ConstructedDateComponents
-import A12Kernel.Proofs.ConstructedDateDay
-import A12Kernel.Proofs.ConstructedDateDifference
-import A12Kernel.Proofs.ConstructedDateEvaluation
-import A12Kernel.Proofs.Correlation
-import A12Kernel.Proofs.CorrelationEnvironment
-import A12Kernel.Proofs.CorrelationElaboration
-import A12Kernel.Proofs.CurrentRepetitionAlternatingChain
-import A12Kernel.Proofs.CurrentRepetitionAlternatingChainRelation
-import A12Kernel.Proofs.CurrentRepetitionAlternatingEnumerationHaving
-import A12Kernel.Proofs.CurrentRepetitionComputation
-import A12Kernel.Proofs.FixedCurrentRepetitionNumeric
-import A12Kernel.Proofs.BoundCurrentRepetitionNumeric
-import A12Kernel.Proofs.CurrentRepetitionNumberToString
-import A12Kernel.Proofs.CurrentRepetitionNumberToStringRelation
-import A12Kernel.Proofs.CurrentRepetitionStringToNumber
-import A12Kernel.Proofs.CurrentRepetitionStringToNumberRelation
-import A12Kernel.Proofs.CustomCondition
-import A12Kernel.Proofs.CustomConditionElaboration
-import A12Kernel.Proofs.CustomFieldCause
-import A12Kernel.Proofs.CustomFieldContext
-import A12Kernel.Proofs.CustomFieldElaboration
-import A12Kernel.Proofs.CustomFieldEvaluation
-import A12Kernel.Proofs.CustomFieldFormalMessage
-import A12Kernel.Proofs.CustomFieldMessage
-import A12Kernel.Proofs.CustomFieldType
-import A12Kernel.Proofs.CustomFieldValidity
-import A12Kernel.Proofs.CustomFirstFilledComputation
-import A12Kernel.Proofs.DateAggregate
-import A12Kernel.Proofs.DateComparison
-import A12Kernel.Proofs.DateConstruction
-import A12Kernel.Proofs.DateConstructionNumeric
-import A12Kernel.Proofs.DateDifference
-import A12Kernel.Proofs.FirstFilledPlacement
-import A12Kernel.Proofs.DateFromDateTime
-import A12Kernel.Proofs.DateNumeric
-import A12Kernel.Proofs.DateRangeBound
-import A12Kernel.Proofs.DateRangeBoundComponent
-import A12Kernel.Proofs.DateRangeComparison
-import A12Kernel.Proofs.DateRangeConstructionComputation
-import A12Kernel.Proofs.DateRangeFirstFilledComputation
-import A12Kernel.Proofs.DateRangeInput
-import A12Kernel.Proofs.DateRangeOverlap
-import A12Kernel.Proofs.DateRangeOverlapAdmission
-import A12Kernel.Proofs.DateRangeOverlapOperators
-import A12Kernel.Proofs.DateShift
-import A12Kernel.Proofs.DateTime
-import A12Kernel.Proofs.DateTimeAggregate
-import A12Kernel.Proofs.DateTimeApplication
-import A12Kernel.Proofs.DateTimeComparison
-import A12Kernel.Proofs.DateTimeComputation
-import A12Kernel.Proofs.DateTimeComputationApplication
-import A12Kernel.Proofs.DateTimeComputationResult
-import A12Kernel.Proofs.DateTimeDayDifference
-import A12Kernel.Proofs.DateTimeDayShiftComputation
-import A12Kernel.Proofs.DateTimeDayShiftDifferenceEvaluation
-import A12Kernel.Proofs.DateTimeDayShiftEvaluation
-import A12Kernel.Proofs.DateTimeDayThenSubdayShiftEvaluation
-import A12Kernel.Proofs.DateTimeDifference
-import A12Kernel.Proofs.DateTimeFirstFilledComputation
-import A12Kernel.Proofs.DateTimeInput
-import A12Kernel.Proofs.DateTimeMixedShiftComputation
-import A12Kernel.Proofs.DateTimeSubdayShiftComputation
-import A12Kernel.Proofs.DateTimeSubdayShiftDifferenceEvaluation
-import A12Kernel.Proofs.DateTimeSubdayThenDayShiftEvaluation
-import A12Kernel.Proofs.Elaboration
-import A12Kernel.Proofs.Enumeration
-import A12Kernel.Proofs.EnumerationComputation
-import A12Kernel.Proofs.EnumerationComputationResult
-import A12Kernel.Proofs.EnumerationDeclarationNotification
-import A12Kernel.Proofs.EnumerationElaboration
-import A12Kernel.Proofs.EnumerationFirstFilledComputation
-import A12Kernel.Proofs.EnumerationRepetitionNotUnique
-import A12Kernel.Proofs.EnumerationValueList
-import A12Kernel.Proofs.ExactTokenComputationResult
-import A12Kernel.Proofs.FieldId
-import A12Kernel.Proofs.FilledFieldGroupCount
-import A12Kernel.Proofs.MixedFilledGroupCount
-import A12Kernel.Proofs.FirstFilledValue
-import A12Kernel.Proofs.FlatNumberValueList
-import A12Kernel.Proofs.FlatPresenceContradiction
-import A12Kernel.Proofs.FullDate
-import A12Kernel.Proofs.FullDateApplication
-import A12Kernel.Proofs.FullDateComputation
-import A12Kernel.Proofs.FullDateComputationApplication
-import A12Kernel.Proofs.FullDateComputationResult
-import A12Kernel.Proofs.FullDateFirstFilledComputation
-import A12Kernel.Proofs.GeneratedComputationValidation
-import A12Kernel.Proofs.GroupPresence
-import A12Kernel.Proofs.IndexedDateRangeConstructionComputation
-import A12Kernel.Proofs.Information
-import A12Kernel.Proofs.Iteration
-import A12Kernel.Proofs.LegalCharset
-import A12Kernel.Proofs.LegalCharsetElaboration
-import A12Kernel.Proofs.MessagePointer
-import A12Kernel.Proofs.MessageIndex
-import A12Kernel.Proofs.MandatoryInformation
-import A12Kernel.Proofs.ModelZone
-import A12Kernel.Proofs.NumberEntityList
-import A12Kernel.Proofs.NumberEntityValueList
-import A12Kernel.Proofs.NumberToStringComputationRun
-import A12Kernel.Proofs.NumericAggregate
-import A12Kernel.Proofs.NumericAggregateElaboration
-import A12Kernel.Proofs.NumericApplication
-import A12Kernel.Proofs.NumericArithmetic
-import A12Kernel.Proofs.NumericComparison
-import A12Kernel.Proofs.NumericComputation
-import A12Kernel.Proofs.NumericComputationGroupCount
-import A12Kernel.Proofs.NumericComputationFormalInput
-import A12Kernel.Proofs.NumericComputationLaterValidation
-import A12Kernel.Proofs.NumericComputationRun
-import A12Kernel.Proofs.NumericComputationApplicationFold
-import A12Kernel.Proofs.NumericComputationRunApplication
-import A12Kernel.Proofs.NumericComputationRunPlan
-import A12Kernel.Proofs.NumericComputationRunRelation
-import A12Kernel.Proofs.NumericComputationRunResult
-import A12Kernel.Proofs.NumericComputationTable
-import A12Kernel.Proofs.NumericDependency
-import A12Kernel.Proofs.NumericExpression
-import A12Kernel.Proofs.TemporalExpression
-import A12Kernel.Proofs.ComputationValueList
-import A12Kernel.Proofs.ComputationOverlap
-import A12Kernel.Proofs.NumericFillability
-import A12Kernel.Proofs.NumericInput
-import A12Kernel.Proofs.NumericRounding
-import A12Kernel.Proofs.NumericScale
-import A12Kernel.Proofs.NumericStarElaboration
-import A12Kernel.Proofs.NumericStoredNumber
-import A12Kernel.Proofs.NumericTarget
-import A12Kernel.Proofs.NumericTolerance
-import A12Kernel.Proofs.NumericValidation
-import A12Kernel.Proofs.NumericValidation.Lowering
-import A12Kernel.Proofs.NumericValidation.Runtime
-import A12Kernel.Proofs.Observation
-import A12Kernel.Proofs.ParallelComputationClearing
-import A12Kernel.Proofs.ParallelComputationClearingApplication
-import A12Kernel.Proofs.ParallelComputationClearingPlan
-import A12Kernel.Proofs.ParallelNumericAlternativeTable
-import A12Kernel.Proofs.ParallelNumericDirectRun
-import A12Kernel.Proofs.ParallelNumericDirectRunResult
-import A12Kernel.Proofs.ParallelNumericStep
-import A12Kernel.Proofs.ParallelNumericRun
-import A12Kernel.Proofs.ParallelNumericRunRelation
-import A12Kernel.Proofs.ParallelPresenceRule
-import A12Kernel.Proofs.PartialDateInput
-import A12Kernel.Proofs.PartialValidation
-import A12Kernel.Proofs.PatternAdmission
-import A12Kernel.Proofs.RawString
-import A12Kernel.Proofs.RepeatableNumberAggregateCascade
-import A12Kernel.Proofs.RepeatableNumberAggregateCascadeRelation
-import A12Kernel.Proofs.RepeatableNumberAggregateMixedRun
-import A12Kernel.Proofs.RepeatableNumberAggregateMixedRunRelation
-import A12Kernel.Proofs.RepeatableNumberAggregateNumberToStringRelation
-import A12Kernel.Proofs.RepeatableNumberAggregateRowCascade
-import A12Kernel.Proofs.RepeatableNumberAggregateRowChainRelation
-import A12Kernel.Proofs.RepeatableNumberAggregateRowRelation
-import A12Kernel.Proofs.RepeatableNumberAggregateStringRowCascade
-import A12Kernel.Proofs.RepeatableNumberPlan
-import A12Kernel.Proofs.RepeatableNumberAggregateStringRowRelation
-import A12Kernel.Proofs.RepetitionNotUnique
-import A12Kernel.Proofs.RepetitionNotUniqueElaboration
-import A12Kernel.Proofs.Required
-import A12Kernel.Proofs.ScalarComputationFormalInput
-import A12Kernel.Proofs.ScalarComputationRun
-import A12Kernel.Proofs.ScalarComputationRunRelation
-import A12Kernel.Proofs.ScalarComputationRunResult
-import A12Kernel.Proofs.ScalarEquality
-import A12Kernel.Proofs.ScalarText
-import A12Kernel.Proofs.SemanticIndex
-import A12Kernel.Proofs.SemanticIndexDateRange
-import A12Kernel.Proofs.SemanticIndexElaboration
-import A12Kernel.Proofs.SingleGroupElaboration
-import A12Kernel.Proofs.StarAddressing
-import A12Kernel.Proofs.RuleIterationDomain
-import A12Kernel.Proofs.StarCompleteness
-import A12Kernel.Proofs.StarEnumerationValueList
-import A12Kernel.Proofs.StarGroupElaboration
-import A12Kernel.Proofs.StarNumberElaboration
-import A12Kernel.Proofs.StarNumberValueList
-import A12Kernel.Proofs.StarPathElaboration
-import A12Kernel.Proofs.StarStringValueList
-import A12Kernel.Proofs.StaticDiagnostic
-import A12Kernel.Proofs.StringAlternatives
-import A12Kernel.Proofs.StringApplication
-import A12Kernel.Proofs.StringCascade
-import A12Kernel.Proofs.StringComputation
-import A12Kernel.Proofs.StringComputationElaboration
-import A12Kernel.Proofs.StringComputationLaterValidation
-import A12Kernel.Proofs.StringComputationRun
-import A12Kernel.Proofs.StringComputationApplicationFold
-import A12Kernel.Proofs.StringComputationRunApplication
-import A12Kernel.Proofs.StringComputationRunPlan
-import A12Kernel.Proofs.StringComputationRunRelation
-import A12Kernel.Proofs.StringComputationRunResult
-import A12Kernel.Proofs.StringNumberComputationRunApplication
-import A12Kernel.Proofs.StringNumberComputationRunView
-import A12Kernel.Proofs.StringComputationTable
-import A12Kernel.Proofs.StringFieldPolicy
-import A12Kernel.Proofs.StringFirstFilledComputation
-import A12Kernel.Proofs.StringIngestion
-import A12Kernel.Proofs.StringLength
-import A12Kernel.Proofs.StringPattern
-import A12Kernel.Proofs.StringPatternElaboration
-import A12Kernel.Proofs.StringPatternMessage
-import A12Kernel.Proofs.StringToNumberComputationRun
-import A12Kernel.Proofs.TemporalComputationResult
-import A12Kernel.Proofs.TemporalErroredComputationApplication
-import A12Kernel.Proofs.TemporalFormat
-import A12Kernel.Proofs.TemporalSourceTargetState
-import A12Kernel.Proofs.TemporalTargetPolicy
-import A12Kernel.Proofs.TemporalValue
-import A12Kernel.Proofs.TimeAggregate
-import A12Kernel.Proofs.TimeComparison
-import A12Kernel.Proofs.TimeComputation
-import A12Kernel.Proofs.TimeConstruction
-import A12Kernel.Proofs.TimeFirstFilledComputation
-import A12Kernel.Proofs.TimeFromDateTimeComputation
-import A12Kernel.Proofs.TimeInput
-import A12Kernel.Proofs.TimeLiteral
-import A12Kernel.Proofs.TimeNumeric
-import A12Kernel.Proofs.TokenDistinctCount
-import A12Kernel.Proofs.LiteralComparisonDiagnostic
-import A12Kernel.Proofs.ComparisonEntry
-import A12Kernel.Proofs.TemporalExtractorEntry
-import A12Kernel.Proofs.RoundingArgument
-import A12Kernel.Proofs.TokenEntityValueList
-import A12Kernel.Proofs.TokenFirstFilledValue
-import A12Kernel.Proofs.TokenValueCount
-import A12Kernel.Proofs.ValidationCondition
-import A12Kernel.Proofs.ValidationCondition.CurrentRepetition
-import A12Kernel.Proofs.ValidationCondition.CustomFieldValidity
-import A12Kernel.Proofs.ValidationCondition.GroupList
-import A12Kernel.Proofs.ValidationCondition.Reference
-import A12Kernel.Proofs.ValidationFillQuantifier
-import A12Kernel.Proofs.ValidationMessageAuthoring
-import A12Kernel.Proofs.ValidationRule
-import A12Kernel.Proofs.ValidationRuleGroupOperand
-import A12Kernel.Proofs.ValueAsDate
-import A12Kernel.Proofs.ValueAsDateTimeComponents
-import A12Kernel.Proofs.ValueAsDateTimeExtraction
-import A12Kernel.Proofs.ValueList
-import A12Kernel.Proofs.FieldValueAsNumberSource
-import A12Kernel.Proofs.ValuesNotUnique
-import A12Kernel.Proofs.Verdict
-import A12Kernel.Proofs.TemporalNumericInput
+module
+
+public import A12Kernel.Proofs.HavingDateRange
+public import A12Kernel.Proofs.HavingFirstFilled
+public import A12Kernel.Proofs.HavingCollectionCount
+public import A12Kernel.Proofs.HavingUniqueness
+public import A12Kernel.Proofs.CorrelationReferences
+public import A12Kernel.Proofs.CalendarExpression
+public import A12Kernel.Proofs.AddressedDateFromDateTime
+public import A12Kernel.Proofs.AddressedDateFromDateTimeFormalInput
+public import A12Kernel.Proofs.AddressedDateRangeBoundPart
+public import A12Kernel.Proofs.AddressedDateRangeBoundPartFormalInput
+public import A12Kernel.Proofs.AddressedDateTimeDayShiftComputation
+public import A12Kernel.Proofs.AddressedDateTimeSubdayShiftComputation
+public import A12Kernel.Proofs.AddressedEnumerationCascade
+public import A12Kernel.Proofs.AddressedEnumerationComputation
+public import A12Kernel.Proofs.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Proofs.AddressedEnumerationFirstFilledJoin
+public import A12Kernel.Proofs.AddressedEnumerationFormalInput
+public import A12Kernel.Proofs.AddressedEnumerationNumberHavingJoin
+public import A12Kernel.Proofs.AddressedFieldValueAsNumber
+public import A12Kernel.Proofs.AddressedFieldValueAsString
+public import A12Kernel.Proofs.AddressedNumberAbs
+public import A12Kernel.Proofs.AddressedNumberBinary
+public import A12Kernel.Proofs.AddressedNumberDateTimeShiftCascade
+public import A12Kernel.Proofs.AddressedNumberDivision
+public import A12Kernel.Proofs.AddressedNumberEnumerationHavingCascade
+public import A12Kernel.Proofs.AddressedNumberExtremum
+public import A12Kernel.Proofs.AddressedNumberField
+public import A12Kernel.Proofs.AddressedNumberFirstFilledComputation
+public import A12Kernel.Proofs.AddressedNumberPower
+public import A12Kernel.Proofs.AddressedNumberRound
+public import A12Kernel.Proofs.AddressedNumericLeaf
+public import A12Kernel.Proofs.AddressedNumericOperationConsumer
+public import A12Kernel.Proofs.AddressedRangeAsNumber
+public import A12Kernel.Proofs.AddressedRepetitionComputation
+public import A12Kernel.Proofs.AddressedStringLength
+public import A12Kernel.Proofs.AddressedTimeConstructionFormalInput
+public import A12Kernel.Proofs.AddressedTimeFromDateTime
+public import A12Kernel.Proofs.AddressedTimeFromDateTimeFormalInput
+public import A12Kernel.Proofs.BaseYearDateSource
+public import A12Kernel.Proofs.CalendarArithmetic
+public import A12Kernel.Proofs.BerlinTimeZone
+public import A12Kernel.Proofs.BooleanConstantComputation
+public import A12Kernel.Proofs.RepeatableDateConstantComputation
+public import A12Kernel.Proofs.DateConstantTarget
+public import A12Kernel.Proofs.RepeatableDateTimeConstantComputation
+public import A12Kernel.Proofs.RepeatableTimeConstantComputation
+public import A12Kernel.Proofs.RepeatableNumberConstantComputation
+public import A12Kernel.Proofs.RepeatableStringConstantComputation
+public import A12Kernel.Proofs.BooleanFirstFilledComputation
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Proofs.CheckedEnumeration
+public import A12Kernel.Proofs.CheckedIndexColumn
+public import A12Kernel.Proofs.CheckedIndexPreliminary
+public import A12Kernel.Proofs.CheckedStarDocument
+public import A12Kernel.Proofs.ComputationCondition
+public import A12Kernel.Proofs.ComputationGroupDependency
+public import A12Kernel.Proofs.ComputationFillQuantifier
+public import A12Kernel.Proofs.ComputationFormalInput
+public import A12Kernel.Proofs.ComputationMessage
+public import A12Kernel.Proofs.ComputationRunPlan
+public import A12Kernel.Proofs.ComputationSelfValidation
+public import A12Kernel.Proofs.ConditionTree
+public import A12Kernel.Proofs.ConditionNegation
+public import A12Kernel.Proofs.NegationPairs
+public import A12Kernel.Proofs.DynamicEnumerationLegality
+public import A12Kernel.Proofs.IterationLegality
+public import A12Kernel.Proofs.TableEnumeration
+public import A12Kernel.Proofs.ComputationNormalForm
+public import A12Kernel.Proofs.IndexAndSortDeclaration
+public import A12Kernel.Proofs.DeclarationReport
+public import A12Kernel.Proofs.AddressFormalLegality
+public import A12Kernel.Proofs.TemporalConstructorOperand
+public import A12Kernel.Proofs.RootGroupConditionLegality
+public import A12Kernel.Proofs.GeneratedRuleIdentity
+public import A12Kernel.Proofs.EntityContainerIntegrity
+public import A12Kernel.Proofs.ErrorTargetDeclaration
+public import A12Kernel.Proofs.IndexGroupResolution
+public import A12Kernel.Proofs.RuleChangePropagation
+public import A12Kernel.Proofs.RepeatabilityRestriction
+public import A12Kernel.Proofs.ErrorTextRowParameter
+public import A12Kernel.Proofs.IndexParameterResolution
+public import A12Kernel.Proofs.IndexParameterSuffix
+public import A12Kernel.Proofs.ErrorTextParameterModelKind
+public import A12Kernel.Proofs.ErrorTextParameterAddressing
+public import A12Kernel.Proofs.ArithmeticShape
+public import A12Kernel.Proofs.OperandAddressingScope
+public import A12Kernel.Proofs.CharsetSpec
+public import A12Kernel.Proofs.SemanticIndexAdmission
+public import A12Kernel.Proofs.EnumerationCategoryConstant
+public import A12Kernel.Proofs.ConstructedDateComponents
+public import A12Kernel.Proofs.ConstructedDateDay
+public import A12Kernel.Proofs.ConstructedDateDifference
+public import A12Kernel.Proofs.ConstructedDateEvaluation
+public import A12Kernel.Proofs.Correlation
+public import A12Kernel.Proofs.CorrelationEnvironment
+public import A12Kernel.Proofs.CorrelationElaboration
+public import A12Kernel.Proofs.CurrentRepetitionAlternatingChain
+public import A12Kernel.Proofs.CurrentRepetitionAlternatingChainRelation
+public import A12Kernel.Proofs.CurrentRepetitionAlternatingEnumerationHaving
+public import A12Kernel.Proofs.CurrentRepetitionComputation
+public import A12Kernel.Proofs.FixedCurrentRepetitionNumeric
+public import A12Kernel.Proofs.BoundCurrentRepetitionNumeric
+public import A12Kernel.Proofs.CurrentRepetitionNumberToString
+public import A12Kernel.Proofs.CurrentRepetitionNumberToStringRelation
+public import A12Kernel.Proofs.CurrentRepetitionStringToNumber
+public import A12Kernel.Proofs.CurrentRepetitionStringToNumberRelation
+public import A12Kernel.Proofs.CustomCondition
+public import A12Kernel.Proofs.CustomConditionElaboration
+public import A12Kernel.Proofs.CustomFieldCause
+public import A12Kernel.Proofs.CustomFieldContext
+public import A12Kernel.Proofs.CustomFieldElaboration
+public import A12Kernel.Proofs.CustomFieldEvaluation
+public import A12Kernel.Proofs.CustomFieldFormalMessage
+public import A12Kernel.Proofs.CustomFieldMessage
+public import A12Kernel.Proofs.CustomFieldType
+public import A12Kernel.Proofs.CustomFieldValidity
+public import A12Kernel.Proofs.CustomFirstFilledComputation
+public import A12Kernel.Proofs.DateAggregate
+public import A12Kernel.Proofs.DateComparison
+public import A12Kernel.Proofs.DateConstruction
+public import A12Kernel.Proofs.DateConstructionNumeric
+public import A12Kernel.Proofs.DateDifference
+public import A12Kernel.Proofs.FirstFilledPlacement
+public import A12Kernel.Proofs.DateFromDateTime
+public import A12Kernel.Proofs.DateNumeric
+public import A12Kernel.Proofs.DateRangeBound
+public import A12Kernel.Proofs.DateRangeBoundComponent
+public import A12Kernel.Proofs.DateRangeComparison
+public import A12Kernel.Proofs.DateRangeConstructionComputation
+public import A12Kernel.Proofs.DateRangeFirstFilledComputation
+public import A12Kernel.Proofs.DateRangeInput
+public import A12Kernel.Proofs.DateRangeOverlap
+public import A12Kernel.Proofs.DateRangeOverlapAdmission
+public import A12Kernel.Proofs.DateRangeOverlapOperators
+public import A12Kernel.Proofs.DateShift
+public import A12Kernel.Proofs.DateTime
+public import A12Kernel.Proofs.DateTimeAggregate
+public import A12Kernel.Proofs.DateTimeApplication
+public import A12Kernel.Proofs.DateTimeComparison
+public import A12Kernel.Proofs.DateTimeComputation
+public import A12Kernel.Proofs.DateTimeComputationApplication
+public import A12Kernel.Proofs.DateTimeComputationResult
+public import A12Kernel.Proofs.DateTimeDayDifference
+public import A12Kernel.Proofs.DateTimeDayShiftComputation
+public import A12Kernel.Proofs.DateTimeDayShiftDifferenceEvaluation
+public import A12Kernel.Proofs.DateTimeDayShiftEvaluation
+public import A12Kernel.Proofs.DateTimeDayThenSubdayShiftEvaluation
+public import A12Kernel.Proofs.DateTimeDifference
+public import A12Kernel.Proofs.DateTimeFirstFilledComputation
+public import A12Kernel.Proofs.DateTimeInput
+public import A12Kernel.Proofs.DateTimeMixedShiftComputation
+public import A12Kernel.Proofs.DateTimeSubdayShiftComputation
+public import A12Kernel.Proofs.DateTimeSubdayShiftDifferenceEvaluation
+public import A12Kernel.Proofs.DateTimeSubdayThenDayShiftEvaluation
+public import A12Kernel.Proofs.Elaboration
+public import A12Kernel.Proofs.Enumeration
+public import A12Kernel.Proofs.EnumerationComputation
+public import A12Kernel.Proofs.EnumerationComputationResult
+public import A12Kernel.Proofs.EnumerationDeclarationNotification
+public import A12Kernel.Proofs.EnumerationElaboration
+public import A12Kernel.Proofs.EnumerationFirstFilledComputation
+public import A12Kernel.Proofs.EnumerationRepetitionNotUnique
+public import A12Kernel.Proofs.EnumerationValueList
+public import A12Kernel.Proofs.ExactTokenComputationResult
+public import A12Kernel.Proofs.FieldId
+public import A12Kernel.Proofs.FilledFieldGroupCount
+public import A12Kernel.Proofs.MixedFilledGroupCount
+public import A12Kernel.Proofs.FirstFilledValue
+public import A12Kernel.Proofs.FlatNumberValueList
+public import A12Kernel.Proofs.FlatPresenceContradiction
+public import A12Kernel.Proofs.FullDate
+public import A12Kernel.Proofs.FullDateApplication
+public import A12Kernel.Proofs.FullDateComputation
+public import A12Kernel.Proofs.FullDateComputationApplication
+public import A12Kernel.Proofs.FullDateComputationResult
+public import A12Kernel.Proofs.FullDateFirstFilledComputation
+public import A12Kernel.Proofs.GeneratedComputationValidation
+public import A12Kernel.Proofs.GroupPresence
+public import A12Kernel.Proofs.IndexedDateRangeConstructionComputation
+public import A12Kernel.Proofs.Information
+public import A12Kernel.Proofs.Iteration
+public import A12Kernel.Proofs.LegalCharset
+public import A12Kernel.Proofs.LegalCharsetElaboration
+public import A12Kernel.Proofs.MessagePointer
+public import A12Kernel.Proofs.MessageIndex
+public import A12Kernel.Proofs.MandatoryInformation
+public import A12Kernel.Proofs.ModelZone
+public import A12Kernel.Proofs.NumberEntityList
+public import A12Kernel.Proofs.NumberEntityValueList
+public import A12Kernel.Proofs.NumberToStringComputationRun
+public import A12Kernel.Proofs.NumericAggregate
+public import A12Kernel.Proofs.NumericAggregateElaboration
+public import A12Kernel.Proofs.NumericApplication
+public import A12Kernel.Proofs.NumericArithmetic
+public import A12Kernel.Proofs.NumericComparison
+public import A12Kernel.Proofs.NumericComputation
+public import A12Kernel.Proofs.NumericComputationGroupCount
+public import A12Kernel.Proofs.NumericComputationFormalInput
+public import A12Kernel.Proofs.NumericComputationLaterValidation
+public import A12Kernel.Proofs.NumericComputationRun
+public import A12Kernel.Proofs.NumericComputationApplicationFold
+public import A12Kernel.Proofs.NumericComputationRunApplication
+public import A12Kernel.Proofs.NumericComputationRunPlan
+public import A12Kernel.Proofs.NumericComputationRunRelation
+public import A12Kernel.Proofs.NumericComputationRunResult
+public import A12Kernel.Proofs.NumericComputationTable
+public import A12Kernel.Proofs.NumericDependency
+public import A12Kernel.Proofs.NumericExpression
+public import A12Kernel.Proofs.TemporalExpression
+public import A12Kernel.Proofs.ComputationValueList
+public import A12Kernel.Proofs.ComputationOverlap
+public import A12Kernel.Proofs.NumericFillability
+public import A12Kernel.Proofs.NumericInput
+public import A12Kernel.Proofs.NumericRounding
+public import A12Kernel.Proofs.NumericScale
+public import A12Kernel.Proofs.NumericStarElaboration
+public import A12Kernel.Proofs.NumericStoredNumber
+public import A12Kernel.Proofs.NumericTarget
+public import A12Kernel.Proofs.NumericTolerance
+public import A12Kernel.Proofs.NumericValidation
+public import A12Kernel.Proofs.NumericValidation.Lowering
+public import A12Kernel.Proofs.NumericValidation.Runtime
+public import A12Kernel.Proofs.Observation
+public import A12Kernel.Proofs.ParallelComputationClearing
+public import A12Kernel.Proofs.ParallelComputationClearingApplication
+public import A12Kernel.Proofs.ParallelComputationClearingPlan
+public import A12Kernel.Proofs.ParallelNumericAlternativeTable
+public import A12Kernel.Proofs.ParallelNumericDirectRun
+public import A12Kernel.Proofs.ParallelNumericDirectRunResult
+public import A12Kernel.Proofs.ParallelNumericStep
+public import A12Kernel.Proofs.ParallelNumericRun
+public import A12Kernel.Proofs.ParallelNumericRunRelation
+public import A12Kernel.Proofs.ParallelPresenceRule
+public import A12Kernel.Proofs.PartialDateInput
+public import A12Kernel.Proofs.PartialValidation
+public import A12Kernel.Proofs.PatternAdmission
+public import A12Kernel.Proofs.RawString
+public import A12Kernel.Proofs.RepeatableNumberAggregateCascade
+public import A12Kernel.Proofs.RepeatableNumberAggregateCascadeRelation
+public import A12Kernel.Proofs.RepeatableNumberAggregateMixedRun
+public import A12Kernel.Proofs.RepeatableNumberAggregateMixedRunRelation
+public import A12Kernel.Proofs.RepeatableNumberAggregateNumberToStringRelation
+public import A12Kernel.Proofs.RepeatableNumberAggregateRowCascade
+public import A12Kernel.Proofs.RepeatableNumberAggregateRowChainRelation
+public import A12Kernel.Proofs.RepeatableNumberAggregateRowRelation
+public import A12Kernel.Proofs.RepeatableNumberAggregateStringRowCascade
+public import A12Kernel.Proofs.RepeatableNumberPlan
+public import A12Kernel.Proofs.RepeatableNumberAggregateStringRowRelation
+public import A12Kernel.Proofs.RepetitionNotUnique
+public import A12Kernel.Proofs.RepetitionNotUniqueElaboration
+public import A12Kernel.Proofs.Required
+public import A12Kernel.Proofs.ScalarComputationFormalInput
+public import A12Kernel.Proofs.ScalarComputationRun
+public import A12Kernel.Proofs.ScalarComputationRunRelation
+public import A12Kernel.Proofs.ScalarComputationRunResult
+public import A12Kernel.Proofs.ScalarEquality
+public import A12Kernel.Proofs.ScalarText
+public import A12Kernel.Proofs.SemanticIndex
+public import A12Kernel.Proofs.SemanticIndexDateRange
+public import A12Kernel.Proofs.SemanticIndexElaboration
+public import A12Kernel.Proofs.SingleGroupElaboration
+public import A12Kernel.Proofs.StarAddressing
+public import A12Kernel.Proofs.RuleIterationDomain
+public import A12Kernel.Proofs.StarCompleteness
+public import A12Kernel.Proofs.StarEnumerationValueList
+public import A12Kernel.Proofs.StarGroupElaboration
+public import A12Kernel.Proofs.StarNumberElaboration
+public import A12Kernel.Proofs.StarNumberValueList
+public import A12Kernel.Proofs.StarPathElaboration
+public import A12Kernel.Proofs.StarStringValueList
+public import A12Kernel.Proofs.StaticDiagnostic
+public import A12Kernel.Proofs.StringAlternatives
+public import A12Kernel.Proofs.StringApplication
+public import A12Kernel.Proofs.StringCascade
+public import A12Kernel.Proofs.StringComputation
+public import A12Kernel.Proofs.StringComputationElaboration
+public import A12Kernel.Proofs.StringComputationLaterValidation
+public import A12Kernel.Proofs.StringComputationRun
+public import A12Kernel.Proofs.StringComputationApplicationFold
+public import A12Kernel.Proofs.StringComputationRunApplication
+public import A12Kernel.Proofs.StringComputationRunPlan
+public import A12Kernel.Proofs.StringComputationRunRelation
+public import A12Kernel.Proofs.StringComputationRunResult
+public import A12Kernel.Proofs.StringNumberComputationRunApplication
+public import A12Kernel.Proofs.StringNumberComputationRunView
+public import A12Kernel.Proofs.StringComputationTable
+public import A12Kernel.Proofs.StringFieldPolicy
+public import A12Kernel.Proofs.StringFirstFilledComputation
+public import A12Kernel.Proofs.StringIngestion
+public import A12Kernel.Proofs.StringLength
+public import A12Kernel.Proofs.StringPattern
+public import A12Kernel.Proofs.StringPatternElaboration
+public import A12Kernel.Proofs.StringPatternMessage
+public import A12Kernel.Proofs.StringToNumberComputationRun
+public import A12Kernel.Proofs.TemporalComputationResult
+public import A12Kernel.Proofs.TemporalErroredComputationApplication
+public import A12Kernel.Proofs.TemporalFormat
+public import A12Kernel.Proofs.TemporalSourceTargetState
+public import A12Kernel.Proofs.TemporalTargetPolicy
+public import A12Kernel.Proofs.TemporalValue
+public import A12Kernel.Proofs.TimeAggregate
+public import A12Kernel.Proofs.TimeComparison
+public import A12Kernel.Proofs.TimeComputation
+public import A12Kernel.Proofs.TimeConstruction
+public import A12Kernel.Proofs.TimeFirstFilledComputation
+public import A12Kernel.Proofs.TimeFromDateTimeComputation
+public import A12Kernel.Proofs.TimeInput
+public import A12Kernel.Proofs.TimeLiteral
+public import A12Kernel.Proofs.TimeNumeric
+public import A12Kernel.Proofs.TokenDistinctCount
+public import A12Kernel.Proofs.LiteralComparisonDiagnostic
+public import A12Kernel.Proofs.ComparisonEntry
+public import A12Kernel.Proofs.TemporalExtractorEntry
+public import A12Kernel.Proofs.RoundingArgument
+public import A12Kernel.Proofs.TokenEntityValueList
+public import A12Kernel.Proofs.TokenFirstFilledValue
+public import A12Kernel.Proofs.TokenValueCount
+public import A12Kernel.Proofs.ValidationCondition
+public import A12Kernel.Proofs.ValidationCondition.CurrentRepetition
+public import A12Kernel.Proofs.ValidationCondition.CustomFieldValidity
+public import A12Kernel.Proofs.ValidationCondition.GroupList
+public import A12Kernel.Proofs.ValidationCondition.Reference
+public import A12Kernel.Proofs.ValidationFillQuantifier
+public import A12Kernel.Proofs.ValidationMessageAuthoring
+public import A12Kernel.Proofs.ValidationRule
+public import A12Kernel.Proofs.ValidationRuleGroupOperand
+public import A12Kernel.Proofs.ValueAsDate
+public import A12Kernel.Proofs.ValueAsDateTimeComponents
+public import A12Kernel.Proofs.ValueAsDateTimeExtraction
+public import A12Kernel.Proofs.ValueList
+public import A12Kernel.Proofs.FieldValueAsNumberSource
+public import A12Kernel.Proofs.ValuesNotUnique
+public import A12Kernel.Proofs.Verdict
+public import A12Kernel.Proofs.TemporalNumericInput
 
 /-! Trusted theorem root for the currently supported semantic fragment. -/

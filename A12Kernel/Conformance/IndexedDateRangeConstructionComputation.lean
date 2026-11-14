@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
+public meta import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+public meta import A12Kernel.Elaboration.TemporalErroredComputationApplication
+
+@[expose] public section
 
 /-! # String-keyed DateRange construction computation locks -/
 

@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 namespace A12Kernel.Dm.ParallelGroupRuleLocks
 open Lean

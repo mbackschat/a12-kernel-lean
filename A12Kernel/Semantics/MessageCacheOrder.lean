@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.MessageIndex
+module
+
+public import A12Kernel.Semantics.MessageIndex
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -13,7 +17,7 @@ private def polynomial31 (words : List UInt32) : UInt32 :=
   words.foldl (fun total word => total * 31 + word) 0
 
 /-- Hash the ordinary non-USB identifier profile. Coordinates include fixed groups and the field's own unit coordinate. The weighted-word encoding is independently derived from the identifier contract at the [whole-cache checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-cache-population-order). -/
-def messageIdentifierHash (name : String) (coordinates : List Nat) : UInt32 :=
+@[no_expose] def messageIdentifierHash (name : String) (coordinates : List Nat) : UInt32 :=
   let coordinateWords := coordinates.map fun coordinate =>
     let word := UInt64.ofNat coordinate
     (word ^^^ (word >>> 32)).toUInt32
@@ -59,7 +63,7 @@ private def peakOccupancy (population : List MessageCachePopulationEntry) (capac
   population.foldl (fun peak entry => max peak (bucketOccupancy population capacity entry.hash)) 0
 
 /-- Capacity possibilities for the observed compute-if-absent profile. Eight colliding insertions force the first growth; nine in one 32-bucket bin force the second. With exactly eight in that bin, insertion timing may distinguish 32 from 64. This envelope never assumes an order among unrelated fields. -/
-def messageCacheCapacities (population : List MessageCachePopulationEntry) : List Nat :=
+@[no_expose] def messageCacheCapacities (population : List MessageCachePopulationEntry) : List Nat :=
   let load := messageCacheLoadCapacity population.length
   if load ≥ 64 || peakOccupancy population 16 < 8 then [load]
   else
@@ -94,7 +98,7 @@ private def cacheAtCapacity (population : List MessageCachePopulationEntry)
   return { insertions := chosen }
 
 /-- Derive only associations that agree across the capacity envelope. A unique highest-bucket candidate needs no row-order premise. A tied list bin can use established physical insertion order only when its entire history excludes treeification; other ties require host context. -/
-def deriveMessageIndexCache (population : List MessageCachePopulationEntry)
+@[no_expose] def deriveMessageIndexCache (population : List MessageCachePopulationEntry)
     (rowOrder : MessageCacheRowOrder := .unknown) :
     Except MessageCacheOrderError MessageIndexCache := do
   let indexed := population.filterMap fun entry => entry.association.map (entry.hash, ·)

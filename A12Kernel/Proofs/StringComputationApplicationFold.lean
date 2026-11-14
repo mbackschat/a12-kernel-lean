@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.StringComputationApplicationFold
-import A12Kernel.Proofs.StringApplication
+module
+
+public import A12Kernel.Semantics.StringComputationApplicationFold
+public import A12Kernel.Proofs.StringApplication
+import all A12Kernel.Semantics.StringComputationApplicationFold
+import all A12Kernel.Proofs.StringApplication
+import all A12Kernel.Semantics.StringComputationRunResult
+
+@[expose] public section
 
 /-! # String application-fold laws -/
 

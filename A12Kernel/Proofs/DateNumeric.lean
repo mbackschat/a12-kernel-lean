@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateNumeric
+module
+
+public import A12Kernel.Semantics.DateNumeric
+import all A12Kernel.Semantics.DateNumeric
+
+@[expose] public section
 
 /-! # Typed Date and DateTime numeric-component laws -/
 

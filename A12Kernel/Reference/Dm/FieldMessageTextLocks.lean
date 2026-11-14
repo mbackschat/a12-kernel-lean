@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.FieldMessageText
+module
+
+public import A12Kernel.Reference.Dm.FieldMessageText
+public meta import A12Kernel.Reference.Dm.FieldMessageText
+
+@[expose] public section
 
 /-! # Field-owned message texts
 

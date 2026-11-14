@@ -1,5 +1,9 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.StringApplication
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.StringApplication
+
+public section
 
 /-! # String result classification from supplied outcomes and source state -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomFieldMessage
+module
+
+public import A12Kernel.Semantics.CustomFieldMessage
+public meta import A12Kernel.Semantics.CustomFieldMessage
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CustomFieldMessage — registered rejection message locks -/
 

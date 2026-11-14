@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumberEntityList
+module
+
+public import A12Kernel.Elaboration.NumberEntityList
+
+@[expose] public section
 
 /-! # Checked mixed Number entity-list value lists
 
@@ -121,7 +125,7 @@ private def resolveFullValues
     operand.resolveCheckedValidationOperand (world := world) document outer
 
 /-- Construct both rich sides in the kernel's operator-specific side order, without flattening authored operand boundaries. -/
-def resolveFull (checked : CheckedNumberEntityValueListSource model)
+@[no_expose] def resolveFull (checked : CheckedNumberEntityValueListSource model)
     (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) :
     Except CheckedAddressingError
@@ -155,7 +159,7 @@ private def resolvePartialValues
     operand.resolveCheckedPartialValidationOperand document outer scope
 
 /-- Partial validation skips a rule containing any filter before topology, relevance, or target reads; otherwise it constructs the same rich ordered operands with positional nonrelevance. -/
-def evaluatePartial (checked : CheckedNumberEntityValueListSource model)
+@[no_expose] def evaluatePartial (checked : CheckedNumberEntityValueListSource model)
     (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) :
     Except CheckedAddressingError PartialHavingValueListResult :=

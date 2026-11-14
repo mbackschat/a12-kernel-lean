@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Proofs.ScalarEquality
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Proofs.ScalarEquality
+import all A12Kernel.Elaboration.Flat.Context
+import all A12Kernel.Proofs.ScalarEquality
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CheckedEnumeration — checked observation laws -/
 

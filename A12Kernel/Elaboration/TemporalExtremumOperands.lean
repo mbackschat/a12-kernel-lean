@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Elaboration.FieldEntityList
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Elaboration.FieldEntityList
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.TemporalExtremumOperands — admission for `MinValue`/`MaxValue` over temporal operands
 
@@ -225,7 +229,7 @@ private def certifyAgainst (model : FlatModel) (expected : TemporalComponents) :
     Structure delegates to the shared entity-list checker, so arity, the wildcard gate, and both duplicate arms behave here exactly as they do for the sibling carriers and a group or starred operand is expressible. What this capsule owns is the component-set gate on top of it, applied to every declaration each operand contributes — for a group, its whole recursive expansion, which is the extent the Kernel's own gate reads.
 
     The **first** contributed declaration fixes the expected set. That is a reporting choice rather than a semantic one: every later declaration must equal it, so the admitted lists are the same whichever member is read first, and only the path named in a refusal depends on the order. -/
-def elaborate (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborate (model : FlatModel) (declaringGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := declaringGroup)
     (boundScope : List RepeatableLevel := []) :
     Except TemporalExtremumOperandElabError

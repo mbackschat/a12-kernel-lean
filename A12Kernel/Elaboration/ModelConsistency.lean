@@ -1,10 +1,14 @@
-import A12Kernel.Elaboration.CharsetSpec
-import A12Kernel.Elaboration.DeclaredLocale
-import A12Kernel.Elaboration.IndexAndSortDeclaration
-import A12Kernel.Elaboration.JavaHashMapOrder
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Elaboration.ValidationMessageTypes
-import A12Kernel.Semantics.NumberBound
+module
+
+public import A12Kernel.Elaboration.CharsetSpec
+public import A12Kernel.Elaboration.DeclaredLocale
+public import A12Kernel.Elaboration.IndexAndSortDeclaration
+public import A12Kernel.Elaboration.JavaHashMapOrder
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Elaboration.ValidationMessageTypes
+public import A12Kernel.Semantics.NumberBound
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.ModelConsistency — the notifications a model's consistency check raises
 
@@ -447,7 +451,7 @@ def orderedTypeDefinitions (model : ConsistencyModel) : List ConsistencyTypeDefi
   else model.typeDefinitions
 
 /-- Check 1. Every occurrence of an identifier shared with another element is reported. -/
-def idUniquenessNotifications (model : ConsistencyModel) : List ModelConsistencyNotification :=
+@[no_expose] def idUniquenessNotifications (model : ConsistencyModel) : List ModelConsistencyNotification :=
   let ids := model.entries.map (·.2.id)
   model.entries.flatMap fun (path, element) =>
     raiseIf (1 < ids.count element.id) path .idNotUnique
@@ -476,7 +480,7 @@ def attachmentRequiredConditions : String → Option (List String)
 /-- Check 3 for one attachment group: the missing-field class, then the missing-rule class, then the
 `content` configuration. The configuration is read from the first direct child named `content`, of any
 kind, and from its declared type, so a type definition or a Number `content` draws nothing. -/
-def attachmentNotifications (language : String) (path : List String)
+@[no_expose] def attachmentNotifications (language : String) (path : List String)
     (children : List ConsistencyElement) : Except String (List ModelConsistencyNotification) := do
   let some requiredConditions := attachmentRequiredConditions language
     | throw s!"attachment rule texts of condition language {language} are not measured"
@@ -512,7 +516,7 @@ private def isSelectableType : Option ConsistencyFieldType → Bool
 /-- Check 4 for one multi-select group. Exactly one direct field child is required; its requiredness,
 its use as the group's index field and its type are judged only then. Nested groups and computations
 are judged whatever the field count, a combination the captures leave unmeasured. -/
-def multiSelectNotifications (path : List String) (repeatability : Nat)
+@[no_expose] def multiSelectNotifications (path : List String) (repeatability : Nat)
     (indexFieldName : Option String) (children : List ConsistencyElement) :
     List ModelConsistencyNotification :=
   let fields := children.filterMap (·.asField?)
@@ -599,7 +603,7 @@ criterion carrying it, then each criterion's own refusals in authored order (a12
 iteration order of the map the Kernel groups the criteria into, one call per criterion, which places
 `PolicyKey` before an earlier-authored `ProductKey` on the measured pair. The empty name is judged for
 duplicates like any other, unmeasured. -/
-def uniquenessCriterionNotifications (model : ConsistencyModel) :
+@[no_expose] def uniquenessCriterionNotifications (model : ConsistencyModel) :
     Except String (List ModelConsistencyNotification) := do
   let names := model.uniquenessCriteria.map (·.name)
   let shared := (JavaHashMap.iterationOrder (names.map some)).filterMap id |>.filter fun name =>
@@ -629,7 +633,7 @@ private def boundClass? (bound : Option Rat) (minFractionalDigits maxFractionalD
 
 /-- Check 5: the maximum's class, then the minimum's, the second dropped when it equals the first at the
 same field. -/
-def boundFormalNotifications (model : ConsistencyModel) :
+@[no_expose] def boundFormalNotifications (model : ConsistencyModel) :
     Except String (List ModelConsistencyNotification) :=
   model.fieldEntries.foldlM (init := []) fun notifications (path, field) =>
     match field.effective with
@@ -644,7 +648,7 @@ by the class its kind adds. A rule's missing error code and an Enumeration's dup
 other owners. Emptiness is `isEmpty`, so a one-space name draws nothing, while the converter states its own
 sentence for every blank name; a group's index field is judged alike, a blank spelling that is not empty
 drawing no class here (peer KF653). The order of one element's classes is unmeasured. -/
-def emptinessNotifications (model : ConsistencyModel) : List ModelConsistencyNotification :=
+@[no_expose] def emptinessNotifications (model : ConsistencyModel) : List ModelConsistencyNotification :=
   (orderedTypeDefinitions model).flatMap (fun definition =>
     raiseIf definition.id.isEmpty (typeDefinitionPath definition) .idEmpty ++
       raiseIf definition.name.isEmpty (typeDefinitionPath definition) .typeDefinitionNameEmpty) ++

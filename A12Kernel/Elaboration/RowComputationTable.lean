@@ -1,13 +1,17 @@
-import A12Kernel.Elaboration.RepeatableStringConstantComputation
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.SuppressedAddressedEnumerationCalculation
-import A12Kernel.Elaboration.SuppressedEnumerationStringExpression
-import A12Kernel.Elaboration.FirstFilledAlternative
-import A12Kernel.Elaboration.ScalarCopyComputation
-import A12Kernel.Elaboration.ComputationNumericGuard
-import A12Kernel.Elaboration.BooleanConstantComputation
-import A12Kernel.Elaboration.DateLiteralComputation
-import A12Kernel.Elaboration.StringComputationTable
+module
+
+public import A12Kernel.Elaboration.RepeatableStringConstantComputation
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.SuppressedAddressedEnumerationCalculation
+public import A12Kernel.Elaboration.SuppressedEnumerationStringExpression
+public import A12Kernel.Elaboration.FirstFilledAlternative
+public import A12Kernel.Elaboration.ScalarCopyComputation
+public import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Elaboration.BooleanConstantComputation
+public import A12Kernel.Elaboration.DateLiteralComputation
+public import A12Kernel.Elaboration.StringComputationTable
+
+@[expose] public section
 
 /-! # Checked alternatives at non-Number target instances
 
@@ -164,7 +168,7 @@ private def certifyAlternative (target : FieldId) (scope : List RepeatableLevel)
 
 /-- Check own guardedness before combining the common condition, as the existing String and Number
 source tables do. Target-row binding and the target-read exemption use the shared guard owner. -/
-def certifyRowComputationTable
+@[no_expose] def certifyRowComputationTable
     (alternatives : List (CheckedComputationAlternative model (CheckedRowComputationOperation model)))
     (common : Option (CheckedComputationCondition model) := none) :
     Except RowComputationTableError (CheckedRowComputationTable model) := do
@@ -208,7 +212,7 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
   (.boolean outcome, DocumentComputationReadBack.booleanConstant operation outcome)
 
 /-- Evaluate only a selected operation; target checking cannot influence which alternative wins. -/
-def evaluateAt (operation : CheckedRowComputationOperation model) (world : World)
+@[no_expose] def evaluateAt (operation : CheckedRowComputationOperation model) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
     (environment : Env) : Except RowComputationTableFault (DocumentTargetOutcome × CheckedCell) := do
   match operation with

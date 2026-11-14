@@ -1,10 +1,14 @@
-import A12Kernel.Semantics.SemanticIndexColumn
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Semantics.ComputationFillQuantifier
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.NumericComparison
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.ValidationFillQuantifier
+module
+
+public import A12Kernel.Semantics.SemanticIndexColumn
+public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Semantics.ComputationFillQuantifier
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.NumericComparison
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.ValidationFillQuantifier
+
+@[expose] public section
 
 /-! # Resolved semantic-index lookup
 
@@ -85,7 +89,7 @@ private def unavailableObservedKey (phase : Phase)
   | .computation => .poison cause
 
 /-- Resolve one phase-indexed exact-text key observation through the same canonical column. Empty text has the same clean no-match behavior as an absent key; column unavailability retains the phase-specific policy. -/
-def lookupTextObservation (column : ResolvedSemanticIndexColumn)
+@[no_expose] def lookupTextObservation (column : ResolvedSemanticIndexColumn)
     (phase : Phase) (key : CellObservation String) : CellObservation :=
   match key with
   | .empty => column.noMatch phase
@@ -100,7 +104,7 @@ def lookupNumberValue (column : ResolvedSemanticIndexColumn)
   column.lookupKey phase (.number value)
 
 /-- Resolve one phase-indexed Number key observation through the same canonical column. Empty means a genuine no-match, not an unavailable key; the column's match/no-match phase policy still applies. -/
-def lookupNumberObservation (column : ResolvedSemanticIndexColumn)
+@[no_expose] def lookupNumberObservation (column : ResolvedSemanticIndexColumn)
     (phase : Phase) (key : CellObservation) : CellObservation :=
   match key with
   | .empty => column.noMatch phase
@@ -111,7 +115,7 @@ def lookupNumberObservation (column : ResolvedSemanticIndexColumn)
 /-- Read one phase-indexed key observation under the identity its **declared index field** uses:
 numeric value for a Number index, normalized cache text for every other kind. This is the sole dispatch
 between the two key domains, so no consumer chooses one by hand. -/
-def lookupObservationForIndex (column : ResolvedSemanticIndexColumn)
+@[no_expose] def lookupObservationForIndex (column : ResolvedSemanticIndexColumn)
     (phase : Phase) (numericIndex : Bool) (key : CellObservation) :
     CellObservation :=
   semanticIndexObserved phase numericIndex key (column.lookupKey phase) (column.noMatch phase)

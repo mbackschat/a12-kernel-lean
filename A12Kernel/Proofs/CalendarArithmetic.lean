@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.CalendarArithmetic
+module
+
+public import A12Kernel.Semantics.CalendarArithmetic
+import all A12Kernel.Semantics.CalendarArithmetic
+import all A12Kernel.Semantics.CalendarExpression
+
+@[expose] public section
 
 /-! # Model-zone completed-period laws
 

@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.DateRangeStoredComparison
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
-import A12Kernel.Elaboration.DateRangeBoundComparison
-import A12Kernel.Elaboration.YearlessDateRangeOverlap
-import A12Kernel.Elaboration.DateRangeConstructionComparison
+module
+
+public import A12Kernel.Elaboration.DateRangeStoredComparison
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public import A12Kernel.Elaboration.DateRangeBoundComparison
+public import A12Kernel.Elaboration.YearlessDateRangeOverlap
+public import A12Kernel.Elaboration.DateRangeConstructionComparison
+
+public section
 
 /-! # DateRange conditions read at a rule's iterating row
 

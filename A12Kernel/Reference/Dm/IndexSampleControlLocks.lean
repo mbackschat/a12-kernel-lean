@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.TemporalDomainLocks
-import A12Kernel.Reference.Dm.ComputeCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.TemporalDomainLocks
+public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.ComputeCapture
+public meta import A12Kernel.Reference.Dm.ComputeCapture
+
+@[expose] public section
 
 /-! # FC3's index controls
 

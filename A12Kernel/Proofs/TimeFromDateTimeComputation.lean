@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.TimeFromDateTimeComputation
-import A12Kernel.Proofs.TimeComputation
-import A12Kernel.Proofs.ValueAsDateTimeExtraction
+module
+
+public import A12Kernel.Elaboration.TimeFromDateTimeComputation
+public import A12Kernel.Proofs.TimeComputation
+public import A12Kernel.Proofs.ValueAsDateTimeExtraction
+import all A12Kernel.Elaboration.TimeFromDateTimeComputation
+import all A12Kernel.Proofs.TimeComputation
+import all A12Kernel.Proofs.ValueAsDateTimeExtraction
+
+@[expose] public section
 
 /-! # Checked scalar `TimeFromDateTime` computation laws -/
 

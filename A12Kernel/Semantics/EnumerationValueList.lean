@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CheckedEnumeration
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.CheckedEnumeration
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.EnumerationValueList — checked token-side bridge
 

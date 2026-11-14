@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.StringPattern — resolved whole-value pattern conditions
 
@@ -104,7 +108,7 @@ private def containsNestedClassOpen (source : List Char) : Bool :=
   scan false false source
 
 /-- The documented post-compilation source gate. It is a bounded exclusion predicate, not an invented complete regex grammar. -/
-def kernelPatternSourceAllowed (source : String) : Bool :=
+@[no_expose] def kernelPatternSourceAllowed (source : String) : Bool :=
   !containsForbiddenPatternSequence source.toList &&
     !containsNestedClassOpen source.toList
 

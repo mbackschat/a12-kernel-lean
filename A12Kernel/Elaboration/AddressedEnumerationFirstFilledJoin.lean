@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationCascade
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationCascade
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+
+public section
 
 /-! # Two-producer Enumeration `FirstFilledValue` join
 

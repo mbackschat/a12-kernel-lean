@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumericComputation.Run
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Run
+
+@[expose] public section
 
 /-! # Dependency-enabled checked Number-run relation
 

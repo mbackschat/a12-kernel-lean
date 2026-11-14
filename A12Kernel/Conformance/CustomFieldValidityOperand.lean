@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.CustomFieldValidity
-import A12Kernel.Elaboration.ValidationCondition.Iteration
-import A12Kernel.Elaboration.ValidationCondition.Assembly
+module
+
+public import A12Kernel.Elaboration.CustomFieldValidity
+public meta import A12Kernel.Elaboration.CustomFieldValidity
+public import A12Kernel.Elaboration.ValidationCondition.Iteration
+public meta import A12Kernel.Elaboration.ValidationCondition.Iteration
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public meta import A12Kernel.Elaboration.ValidationCondition.Assembly
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CustomFieldValidityOperand — the value-validation operand slot
 

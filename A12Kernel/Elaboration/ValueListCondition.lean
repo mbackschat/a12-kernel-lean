@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumberEntityValueList
-import A12Kernel.Elaboration.TokenEntityValueList
+module
+
+public import A12Kernel.Elaboration.NumberEntityValueList
+public import A12Kernel.Elaboration.TokenEntityValueList
+
+@[expose] public section
 
 /-! # Checked value-list sources for compositional conditions
 

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Proofs.AddressedEnumerationComputation
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Proofs.AddressedEnumerationComputation
+import all A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+import all A12Kernel.Proofs.AddressedEnumerationComputation
+
+@[expose] public section
 
 /-! # Repeatable Enumeration `FirstFilledValue` laws -/
 

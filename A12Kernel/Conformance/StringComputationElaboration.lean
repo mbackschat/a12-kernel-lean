@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+
+@[expose] public section
 
 /-! # Checked String-computation expression lowering locks -/
 

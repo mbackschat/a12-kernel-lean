@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.ComputationMessage
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.ComputationMessage
+
+public section
 
 /-! # DateTime constant computation into a repeatable target
 

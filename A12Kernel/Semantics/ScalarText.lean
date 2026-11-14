@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Canonical stored Boolean and Confirm text
 

@@ -1,4 +1,11 @@
-import A12Kernel.Elaboration.TokenEntityValueList
+module
+
+public import A12Kernel.Elaboration.TokenEntityValueList
+import all A12Kernel.Elaboration.TokenEntityValueList
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Elaboration.CheckedIndexPreliminary
+
+@[expose] public section
 
 /-! # Checked mixed token entity-list value-list laws -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable DateRange `FirstFilledValue` locks -/
 

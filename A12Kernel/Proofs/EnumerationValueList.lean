@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.EnumerationValueList — checked token-side laws -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ErrorTextParameterAddressing
+module
+
+public import A12Kernel.Elaboration.ErrorTextParameterAddressing
+import all A12Kernel.Elaboration.ErrorTextParameterAddressing
+
+@[expose] public section
 
 /-! # Laws of the message parameter's addressing gates
 

@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.DateTimeDifference
-import A12Kernel.Semantics.BerlinTimeZone
+module
+
+public import A12Kernel.Semantics.DateTimeDifference
+public meta import A12Kernel.Semantics.DateTimeDifference
+public import A12Kernel.Semantics.BerlinTimeZone
+public meta import A12Kernel.Semantics.BerlinTimeZone
+
+@[expose] public section
 
 /-! # Resolved DateTime-difference executable locks
 

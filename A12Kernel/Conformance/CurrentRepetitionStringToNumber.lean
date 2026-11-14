@@ -1,5 +1,19 @@
-import A12Kernel.Elaboration.CurrentRepetitionStringToNumberRelation
-import A12Kernel.Elaboration.NumericComputation.RunApplication
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionStringToNumberRelation
+public meta import A12Kernel.Elaboration.CurrentRepetitionStringToNumberRelation
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public meta import A12Kernel.Elaboration.NumericComputation.RunApplication
+import all A12Kernel.Elaboration.CurrentRepetitionStringToNumber
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Elaboration.AddressedFieldValueAsNumber
+import all A12Kernel.Elaboration.AddressedFieldValueAsString
+import all A12Kernel.Elaboration.AddressedNumericLeaf
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.CurrentRepetition
+import all A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # CurrentRepetition String-to-Number cascade locks -/
 

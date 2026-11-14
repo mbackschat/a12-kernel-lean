@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public meta import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # The declared-capacity extent reaches the last four operand-stream consumers
 

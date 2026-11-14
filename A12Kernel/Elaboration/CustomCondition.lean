@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.CustomCondition
+module
+
+public import A12Kernel.Semantics.CustomCondition
+
+public section
 
 /-! # Checked `CustomCondition` names
 

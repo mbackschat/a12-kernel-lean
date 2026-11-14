@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Proofs.StarAddressing
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Proofs.StarAddressing
+import all A12Kernel.Elaboration.CheckedStarDocument
+import all A12Kernel.Proofs.StarAddressing
+
+@[expose] public section
 
 namespace A12Kernel
 

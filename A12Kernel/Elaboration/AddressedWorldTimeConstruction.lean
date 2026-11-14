@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TimeComputation
+module
+
+public import A12Kernel.Elaboration.TimeComputation
+
+public section
 
 /-! # World-backed repeatable `Time(...)` construction
 

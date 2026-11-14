@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.CurrentRepetitionComputation
-import A12Kernel.Elaboration.AddressedFieldValueAsString
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.StringToNumberComputationRun
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionComputation
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.StringToNumberComputationRun
+public import A12Kernel.Semantics.StringCascade
+
+public section
 
 /-! # CurrentRepetition String-to-Number cascade -/
 

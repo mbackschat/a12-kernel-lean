@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedTimeFromDateTime
+module
+
+public import A12Kernel.Elaboration.AddressedTimeFromDateTime
+public meta import A12Kernel.Elaboration.AddressedTimeFromDateTime
+
+@[expose] public section
 
 /-! # Exact-address repeatable `TimeFromDateTime` result and application locks -/
 

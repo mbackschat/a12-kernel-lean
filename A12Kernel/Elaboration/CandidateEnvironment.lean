@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.HavingNumericAtom
-import A12Kernel.Elaboration.FieldEntityAdmission
+module
+
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.HavingNumericAtom
+public import A12Kernel.Elaboration.FieldEntityAdmission
+
+@[expose] public section
 
 /-! # The candidate-environment gate of unmarked filter reads
 
@@ -39,7 +43,7 @@ private def candidateGroupRefusal? (model : FlatModel) (declaringGroup : GroupPa
   pure (.repetitionOutsideEnvironment .inner resolved.path candidateLevels missing)
 
 /-- The refusal for one numeric filter atom reading a level its candidate environment does not hold. -/
-def SurfaceHavingNumericAtom.candidateEnvironmentRefusal? (model : FlatModel)
+@[no_expose] def SurfaceHavingNumericAtom.candidateEnvironmentRefusal? (model : FlatModel)
     (declaringGroup : GroupPath) (candidateLevels : List RepeatableLevel) :
     SurfaceHavingNumericAtom → Option CorrelationElabError :=
   let entity := candidateEntityRefusal? model declaringGroup candidateLevels
@@ -67,7 +71,7 @@ def SurfaceHavingNumericAtom.candidateEnvironmentRefusal? (model : FlatModel)
     passed its comparison's kind and scale gates, because the Kernel names a body's refused
     comparison ahead of the filter's iteration class, on a repetition the filter does not iterate
     too ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-25c-filter-body)). -/
-def SurfaceCorrelatedHaving.candidateEnvironmentRefusal? (model : FlatModel)
+@[no_expose] def SurfaceCorrelatedHaving.candidateEnvironmentRefusal? (model : FlatModel)
     (declaringGroup : GroupPath) (candidateLevels : List RepeatableLevel) :
     SurfaceCorrelatedHaving → Option CorrelationElabError
   | .customCondition _ => none

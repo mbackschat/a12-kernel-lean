@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValueAsDate
-import A12Kernel.Elaboration.DateFromDateTime
+module
+
+public import A12Kernel.Elaboration.ValueAsDate
+public import A12Kernel.Elaboration.DateFromDateTime
+
+@[expose] public section
 
 /-! # Partial-Date and checked `TimeFromDateTime`
 
@@ -292,7 +296,7 @@ private def evaluateAtUsing
   pure { sourceField, result }
 
 /-- Evaluate the immutable source before an amount read through one caller-supplied addressed view. The read can expose completed computation targets without making them source cells or applied document state. -/
-def evaluateAtWithAmountRead
+@[no_expose] def evaluateAtWithAmountRead
     (checked : CheckedAddressedDateTimeShift model declaringGroup readingScope)
     (input : CheckedDocument model) (environment : Env)
     (amountRead : Env → FieldId →
@@ -301,7 +305,7 @@ def evaluateAtWithAmountRead
   checked.evaluateAtUsing input environment (.partialView input amountRead)
 
 /-- Evaluate the source before the addressed amount at one exact repeatable environment. -/
-def evaluateAt
+@[no_expose] def evaluateAt
     (checked : CheckedAddressedDateTimeShift model declaringGroup readingScope)
     (input : CheckedDocument model) (environment : Env) :
     Except AddressedDateTimeShiftFault AddressedDateTimeShiftEvaluation :=

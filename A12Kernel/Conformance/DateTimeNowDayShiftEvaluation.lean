@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+public meta import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+
+@[expose] public section
 
 /-! # Dynamic `Now` calendar-day shift locks -/
 

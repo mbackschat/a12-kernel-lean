@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.AddressedFirstFilledStar
-import A12Kernel.Elaboration.FirstFilledFieldSource
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedFirstFilledStar
+public import A12Kernel.Elaboration.FirstFilledFieldSource
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+public section
 
 /-! # Placement and reached reads for carrier-owned `FirstFilledValue`
 

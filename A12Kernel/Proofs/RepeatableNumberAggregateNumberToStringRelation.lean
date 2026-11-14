@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateNumberToStringRelation
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateNumberToStringRelation
+import all A12Kernel.Elaboration.RepeatableNumberAggregateNumberToStringRelation
+import all A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+
+@[expose] public section
 
 /-! # Aggregate-to-fixed repeatable Number-to-String transition law -/
 

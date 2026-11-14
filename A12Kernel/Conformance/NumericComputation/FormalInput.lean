@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.FormalInput
-import A12Kernel.Conformance.NumericComputation.Support
+module
+
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+public meta import A12Kernel.Elaboration.NumericComputation.FormalInput
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+
+@[expose] public section
 
 /-! # Checked numeric-computation formal-input locks -/
 
@@ -202,10 +208,10 @@ private def failureWith? (cells : List ClassifiedCellInput) :
   | .error cause => some cause
   | .ok _ => none
 
-def failure? : Option NumericComputationFormalInputRunFault :=
+@[no_expose] def failure? : Option NumericComputationFormalInputRunFault :=
   failureWith? [malformedSource, storedDate]
 
-def cleanFailure? : Option NumericComputationFormalInputRunFault :=
+@[no_expose] def cleanFailure? : Option NumericComputationFormalInputRunFault :=
   failureWith? [storedDate]
 
 end FailedExecution

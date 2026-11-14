@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.LegalCharset — supported-character definitions and scanning
 
@@ -72,7 +76,7 @@ def restrictedAllows (ranges : List LegalCharRange) (character : Char) : Bool :=
   ranges.any (·.contains character)
 
 /-- A fuel-bounded left-to-right scan. Checked atomic constructors consume two or three characters, while the fallback consumes exactly one, so input length is sufficient fuel and every successful step advances. -/
-def scanRestricted (ranges : List LegalCharRange)
+@[no_expose] def scanRestricted (ranges : List LegalCharRange)
     (atoms : List LegalCharAtom) : Nat → List Char → Bool
   | 0, [] => true
   | 0, _ :: _ => false
@@ -98,7 +102,7 @@ def rejectedUnits (ranges : List LegalCharRange) (character : Char) : List Nat :
   | units => units
 
 /-- The continuing counterpart of `scanRestricted`: it follows the identical atom-then-singleton steps but records the rejected UTF-16 units of each rejected character and resumes after it instead of stopping. Input length is sufficient fuel, so the stranded-character arm of exhausted fuel is unreachable; it reports that character so that emptiness agrees with `scanRestricted` for every fuel. -/
-def scanRestrictedRejected (ranges : List LegalCharRange)
+@[no_expose] def scanRestrictedRejected (ranges : List LegalCharRange)
     (atoms : List LegalCharAtom) : Nat → List Char → List Nat
   | 0, [] => []
   | 0, character :: _ => utf16CodeUnits character

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputationLaterValidation
+module
+
+public import A12Kernel.Elaboration.StringComputationLaterValidation
+public meta import A12Kernel.Elaboration.StringComputationLaterValidation
+
+@[expose] public section
 
 /-! # Finite one-level String result application locks -/
 

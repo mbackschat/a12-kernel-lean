@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
-import A12Kernel.Elaboration.CurrentRepetitionComputation
-import A12Kernel.Elaboration.CurrentRepetitionNumberToString
-import A12Kernel.Elaboration.AddressedNumberBinary
-import A12Kernel.Elaboration.AddressedNumberDivision
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+public import A12Kernel.Elaboration.CurrentRepetitionComputation
+public import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+public import A12Kernel.Elaboration.AddressedNumberBinary
+public import A12Kernel.Elaboration.AddressedNumberDivision
+
+public section
 
 /-! # Aggregate completion into bounded repeatable scalar consumers -/
 
@@ -165,7 +169,7 @@ inductive RepeatableNumberAggregateRowChainElabError where
   | incoherentChain
   deriving Repr, DecidableEq
 
-private def aggregateRowChainTargets
+def aggregateRowChainTargets
     (suffix : CheckedCurrentRepetitionNumberCascade model) : List FieldId :=
   [suffix.first.placement.targetField, suffix.second.placement.targetField]
 

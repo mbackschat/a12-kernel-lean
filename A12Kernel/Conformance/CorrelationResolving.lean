@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Elaboration.NumericComputation.Evaluation
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+public import A12Kernel.Elaboration.NumericComputation.Evaluation
+public meta import A12Kernel.Elaboration.NumericComputation.Evaluation
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.CorrelationResolving
 open A12Kernel

@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.ComputationGroupDependency
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.ComputationGroupDependency
+public import A12Kernel.Semantics.ComputationCondition
+
+@[expose] public section
 
 /-! # Model-bound computation group dependencies
 

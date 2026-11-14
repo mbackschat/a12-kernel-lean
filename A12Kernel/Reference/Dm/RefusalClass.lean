@@ -1,19 +1,23 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Elaboration.FieldEntityAdmission
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.FilledFieldGroupCount
-import A12Kernel.Elaboration.NumericValidation.EntityComparison
-import A12Kernel.Elaboration.ValidationCondition.Assembly
-import A12Kernel.Elaboration.ValidationRule.AssemblyError
-import A12Kernel.Elaboration.NumericComputation.Table
-import A12Kernel.Elaboration.StringFirstFilledComputation
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Elaboration.StringExpression
-import A12Kernel.Elaboration.SuppressedEnumerationStringExpression
-import A12Kernel.Elaboration.SuppressedEnumerationFirstFilledComputation
-import A12Kernel.Elaboration.ScalarCopyComputation
-import A12Kernel.Elaboration.CustomFirstFilledComputation
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Elaboration.FieldEntityAdmission
+public import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.FilledFieldGroupCount
+public import A12Kernel.Elaboration.NumericValidation.EntityComparison
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public import A12Kernel.Elaboration.ValidationRule.AssemblyError
+public import A12Kernel.Elaboration.NumericComputation.Table
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.StringExpression
+public import A12Kernel.Elaboration.SuppressedEnumerationStringExpression
+public import A12Kernel.Elaboration.SuppressedEnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.ScalarCopyComputation
+public import A12Kernel.Elaboration.CustomFirstFilledComputation
+
+@[expose] public section
 
 /-! # The Kernel class of a reader refusal
 

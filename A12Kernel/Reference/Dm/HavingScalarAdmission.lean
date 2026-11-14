@@ -1,7 +1,11 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.NumericComputation.OperationTyping
-import A12Kernel.Elaboration.ScalarComparisonAdmission
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.NumericComputation.OperationTyping
+public import A12Kernel.Elaboration.ScalarComparisonAdmission
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 
@@ -34,7 +38,7 @@ private def Expr.isBaseYearOperation : Expr → Bool
   | .call "Abs" [.mk body none] none none => body.isBaseYearOperation
   | _ => false
 
-def rawTemporalComparisonComponents? (type : NumericOperandType) (source : Expr) :
+@[no_expose] def rawTemporalComparisonComponents? (type : NumericOperandType) (source : Expr) :
     Option TemporalComponents :=
   match type with
   | .temporal _ components => some components
@@ -44,7 +48,7 @@ def rawTemporalComparisonComponents? (type : NumericOperandType) (source : Expr)
 
 /-- Compare admitted operation results without requiring an executable filter certificate.
 The same gates judge authored comparisons and generated computation mismatches (spec/09 §6). -/
-def checkRawComparisonOperands (model : FlatModel) (op : CompareOp) (leftSource rightSource : Expr)
+@[no_expose] def checkRawComparisonOperands (model : FlatModel) (op : CompareOp) (leftSource rightSource : Expr)
     (left right : AuthoredNumericExpr NumericOperandType) (suppressExactScaleWarning : Bool) : Lowering Unit := do
   let some numericOp := op.toNumeric? | refuse "Having" "nested comparison operator"
   let leftType ← rawNumericType model.hasBaseYear left
@@ -99,14 +103,14 @@ private def Expr.isWrapperLiteral : Expr → Bool
 
 /-- Absolute-value and rounding operations reject constants before checking the operand kind;
 rounding precision follows both gates (CheckFeldOperOpImpl; CheckRundenOperOpImpl). -/
-def checkRawNumericWrapper (hasBaseYear : Bool) (source : Expr) (body : AuthoredNumericExpr NumericOperandType) : Lowering Unit := do
+@[no_expose] def checkRawNumericWrapper (hasBaseYear : Bool) (source : Expr) (body : AuthoredNumericExpr NumericOperandType) : Lowering Unit := do
   if source.isWrapperLiteral then refuse "Having" KernelStaticDiagnostic.noConst.kernelCode
   if (← rawNumericType hasBaseYear body).surfaceKind != .number then
     refuse "Having" KernelStaticDiagnostic.noNumber.kernelCode
 
 /-- Authored constantness precedes result-kind checks at a completed operation. Extrema count
 all constant kinds only after every operand finishes (CheckFeldListenOperOpImpl). -/
-def checkRawNumericOperation (hasBaseYear : Bool) (source : Expr) (tree : AuthoredNumericExpr NumericOperandType) : Lowering Unit := do
+@[no_expose] def checkRawNumericOperation (hasBaseYear : Bool) (source : Expr) (tree : AuthoredNumericExpr NumericOperandType) : Lowering Unit := do
   match source, tree with
   | .call "Abs" [.mk operand none] none none, .abs body => checkRawNumericWrapper hasBaseYear operand body
   | .call name arguments none none, _ =>

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition.ErrorReferences
-import A12Kernel.Elaboration.IterationGuard
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.ErrorReferences
+public import A12Kernel.Elaboration.IterationGuard
+
+@[expose] public section
 
 namespace A12Kernel.ValidationCondition
 
@@ -21,7 +25,7 @@ private def groupGuards (group : GroupPath) (key : CheckedSemanticIndexKey) :
 
 /-- A matching reference licenses lookup, but only positive presence guards license a keyed row
 parameter. The all/any distinction is the entity-list rule of RuleErrorTextIterationParamVisitor. -/
-def keyedMessageLeafGuard (group : GroupPath) (key : CheckedSemanticIndexKey) :
+@[no_expose] def keyedMessageLeafGuard (group : GroupPath) (key : CheckedSemanticIndexKey) :
     ValidationConditionLeaf model → Bool
   | .indexedFieldPresence .filled source => selectionGuards group key source
   | .keyedGroupPresence .filled source => selectionGuards group key source.selection.indexSource

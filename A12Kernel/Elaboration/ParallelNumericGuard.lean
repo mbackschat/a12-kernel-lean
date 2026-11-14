@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ParallelInstanceView
-import A12Kernel.Elaboration.ComputationNumericGuard
-import A12Kernel.Elaboration.CheckedGroupPresence
+module
+
+public import A12Kernel.Elaboration.ParallelInstanceView
+public import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Elaboration.CheckedGroupPresence
+
+@[expose] public section
 
 /-! # Guards of a key-joined Number computation
 
@@ -185,7 +189,7 @@ def requiresProducer (guard : ParallelNumericGuard model) (consumer producer : F
     (producerProtected : ResolvedGroupReference → Bool) : Bool :=
   guard.condition.anyLeaf (·.requiresProducer consumer producer producerProtected)
 
-def protectionView (guard : ParallelNumericGuard model) : ComputationProtectionView :=
+@[no_expose] def protectionView (guard : ParallelNumericGuard model) : ComputationProtectionView :=
   graftProtection guard.condition
 
 def readsField (guard : ParallelNumericGuard model) (field : FieldId) : Bool :=

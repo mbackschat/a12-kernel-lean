@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.ParallelComputationClearingPlan
-import A12Kernel.Elaboration.ParallelNumericDirectRun
+module
+
+public import A12Kernel.Conformance.ParallelComputationClearingPlan
+public meta import A12Kernel.Conformance.ParallelComputationClearingPlan
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+public meta import A12Kernel.Elaboration.ParallelNumericDirectRun
+
+@[expose] public section
 
 /-! # An over-limit row on the indexed-parallel carrier
 

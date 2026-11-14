@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomFieldValidity
+module
+
+public import A12Kernel.Semantics.CustomFieldValidity
+import all A12Kernel.Semantics.CustomFieldValidity
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldValidity — explicit validity laws over a partial registry
 

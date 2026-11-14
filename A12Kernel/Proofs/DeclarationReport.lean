@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DeclarationReport
+module
+
+public import A12Kernel.Elaboration.DeclarationReport
+import all A12Kernel.Elaboration.DeclarationReport
+
+@[expose] public section
 
 /-! # Declaration-report withholding laws
 

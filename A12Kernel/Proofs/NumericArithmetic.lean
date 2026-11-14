@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericArithmetic
+module
+
+public import A12Kernel.Semantics.NumericArithmetic
+import all A12Kernel.Semantics.NumericArithmetic
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.NumericArithmetic — laws that survive per-node decimal rounding -/
 

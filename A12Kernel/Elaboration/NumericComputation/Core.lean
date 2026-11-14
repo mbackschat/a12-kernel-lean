@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.Atom
-import A12Kernel.Elaboration.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Atom
+public import A12Kernel.Elaboration.ComputationCondition
+
+@[expose] public section
 
 /-! # Numeric computation-expression outcomes
 
@@ -41,7 +45,7 @@ private def FlatModel.admitsTemporalComputationOperand
   model.admitsDeclarationIn scope source.id fun declaration =>
     declaration.toTemporalField? == some source && accepts
 
-def FlatModel.admitsNumericComputationOperand
+@[no_expose] def FlatModel.admitsNumericComputationOperand
     (model : FlatModel) (scope : List RepeatableLevel) : CheckedNumericComputationAtom model → Bool
   | .indexed source => source.toCheckedSemanticIndexSource.bindingScopes.all (·.isPrefixOf scope)
   | .indexedString source => source.selection.bindingScopes.all (·.isPrefixOf scope)
@@ -349,7 +353,7 @@ def FlatModel.requireOperandLevelsBound (model : FlatModel)
   | none => pure ()
   | some unbound => throw (.unboundOperandLevel unbound)
 
-def FlatModel.elaborateNumericComputationAtom
+@[no_expose] def FlatModel.elaborateNumericComputationAtom
     (model : FlatModel) (declaringGroup targetGroup : GroupPath) :
     SurfaceNumericComputationAtom →
       Except NumericComputationElabError (CheckedNumericComputationAtom model)
@@ -685,7 +689,7 @@ private def FlatModel.checkNumericCopyComparison (model : FlatModel) (declaringG
   | _ => pure ()
 
 /-- Resolve and check the complete numeric computation surface, including checked entity-list atoms and the distinct row-aligned `SumOfProducts` source, through the one shared numeric expression tree. -/
-def elaborateCompleteNumericComputationOperation
+@[no_expose] def elaborateCompleteNumericComputationOperation
     (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
     (expression : AuthoredNumericExpr SurfaceNumericComputationAtom)
     (suppressExactScaleWarning : Bool := false)

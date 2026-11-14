@@ -1,6 +1,13 @@
-import A12Kernel.Semantics.HavingFieldValueList
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Semantics.ScalarEquality
+module
+
+public import A12Kernel.Semantics.HavingFieldValueList
+public meta import A12Kernel.Semantics.HavingFieldValueList
+public import A12Kernel.Elaboration.Correlation
+public meta import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Semantics.ScalarEquality
+public meta import A12Kernel.Semantics.ScalarEquality
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.CorrelatedComparisonInputs
 open A12Kernel

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.HavingCollectionCount
+module
+
+public import A12Kernel.Semantics.HavingCollectionCount
+import all A12Kernel.Semantics.HavingCollectionCount
+
+@[expose] public section
 
 namespace A12Kernel
 

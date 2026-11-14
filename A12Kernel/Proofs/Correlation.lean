@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.CorrelationReferences
-import A12Kernel.Proofs.CorrelationEnvironment
-import A12Kernel.Elaboration.Correlation
+module
+
+public import A12Kernel.Proofs.CorrelationReferences
+public import A12Kernel.Proofs.CorrelationEnvironment
+public import A12Kernel.Elaboration.Correlation
+import all A12Kernel.Proofs.CorrelationReferences
+import all A12Kernel.Proofs.CorrelationEnvironment
+import all A12Kernel.Elaboration.Correlation
+
+@[expose] public section
 
 /-! # Proofs for explicit inner/outer Having correlation -/
 

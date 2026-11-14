@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Semantics.Correlation
+import all A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 /-! Exact named-environment laws used by correlated-filter readers. -/
 

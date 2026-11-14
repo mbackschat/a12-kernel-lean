@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Support.Diagnostics
-import Lean.Data.Json.FromToJson.Basic
+module
+
+public import A12Kernel.Reference.Support.Diagnostics
+public import Lean.Data.Json.FromToJson.Basic
+
+@[expose] public section
 
 /-! # Generated public support manifest -/
 
@@ -131,7 +135,7 @@ private def operationManifest : Operation → Json
         ("recognizedButUnsupportedComparisonOperators",
           tagArray ComparisonOperator.correlationUnsupported ComparisonOperator.tag)]
 
-def supportManifest : Json :=
+@[no_expose] def supportManifest : Json :=
   Json.mkObj [
     ("manifestSchemaVersion", toJson manifestSchemaVersion),
     ("referenceSemanticsVersion", toJson referenceSemanticsVersion),

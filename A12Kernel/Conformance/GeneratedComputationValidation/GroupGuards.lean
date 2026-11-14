@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.Core
+module
+
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.Core
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.Core
+
+@[expose] public section
 
 /-! # Group guard phase preservation
 

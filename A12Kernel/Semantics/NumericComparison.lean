@@ -1,5 +1,9 @@
-import A12Kernel.Cell
-import A12Kernel.Semantics.NumericFillability
+module
+
+public import A12Kernel.Cell
+public import A12Kernel.Semantics.NumericFillability
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.NumericComparison — numeric truth and directional polarity
 

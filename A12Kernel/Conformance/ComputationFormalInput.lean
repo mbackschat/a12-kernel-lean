@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.StringComputation
+module
+
+public import A12Kernel.Elaboration.ComputationFormalInput
+public meta import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+
+@[expose] public section
 
 /-! # Checked direct-field computation formal-input inventory locks -/
 

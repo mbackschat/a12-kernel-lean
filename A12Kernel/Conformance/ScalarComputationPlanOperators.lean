@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ScalarComputationRun
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRun
+public meta import A12Kernel.Elaboration.ScalarComputationRun
+
+@[expose] public section
 
 /-! # Authored scalar plan locks: operators and guards at a join
 

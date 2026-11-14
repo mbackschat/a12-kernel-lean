@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.BooleanFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.BooleanFirstFilledComputation
+import all A12Kernel.Elaboration.BooleanFirstFilledComputation
+import all A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Boolean `FirstFilledValue` laws at a fixed or a repeatable target -/
 

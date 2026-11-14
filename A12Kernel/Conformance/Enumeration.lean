@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Enumeration
+module
+
+public import A12Kernel.Semantics.Enumeration
+public meta import A12Kernel.Semantics.Enumeration
+
+@[expose] public section
 
 /-! # Resolved Enumeration/category comparison conformance
 

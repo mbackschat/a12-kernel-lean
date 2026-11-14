@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # When an entity is renamed or moved, what happens to the rules that name it
 

@@ -1,11 +1,23 @@
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.ValidationRuleGroupOperand
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.NumericAggregate.Products
-import A12Kernel.Elaboration.NumericComputation.Core
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.ValidationCondition
+public meta import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.ValidationRuleGroupOperand
+public meta import A12Kernel.Elaboration.ValidationRuleGroupOperand
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.NumericAggregate.Products
+public meta import A12Kernel.Elaboration.NumericAggregate.Products
+public import A12Kernel.Elaboration.NumericComputation.Core
+public meta import A12Kernel.Elaboration.NumericComputation.Core
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+public meta import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+
+@[expose] public section
 
 /-! # What binds a read's repeatable levels
 

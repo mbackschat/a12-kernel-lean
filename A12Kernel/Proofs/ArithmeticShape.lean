@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ArithmeticShape
+module
+
+public import A12Kernel.Elaboration.ArithmeticShape
+import all A12Kernel.Elaboration.ArithmeticShape
+
+@[expose] public section
 
 /-! # Laws of the arithmetic shape gates
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.CorrelationSurface
+module
+
+public import A12Kernel.Elaboration.CorrelationSurface
+
+@[expose] public section
 
 namespace A12Kernel
 

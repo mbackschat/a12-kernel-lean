@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.AddressedEnumerationCascade
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationCascade
+public meta import A12Kernel.Elaboration.AddressedEnumerationCascade
+import all A12Kernel.Elaboration.AddressedEnumerationCascade
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.AddressedEnumerationCascade
 

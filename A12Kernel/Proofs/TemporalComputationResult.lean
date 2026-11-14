@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalComputationResult
+module
+
+public import A12Kernel.Elaboration.TemporalComputationResult
+import all A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Error-bearing temporal result laws -/
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Context
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.CustomField — checked flat custom declarations
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TokenValuesNotUnique
+module
+
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public meta import A12Kernel.Elaboration.TokenValuesNotUnique
+
+@[expose] public section
 
 /-! # `FieldValuesNotUnique` conformance locks over the String overload -/
 

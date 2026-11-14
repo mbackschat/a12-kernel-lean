@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ParallelFieldRule
-import A12Kernel.Elaboration.ParallelNumericDirectRun
+module
+
+public import A12Kernel.Elaboration.ParallelFieldRule
+public meta import A12Kernel.Elaboration.ParallelFieldRule
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+public meta import A12Kernel.Elaboration.ParallelNumericDirectRun
+
+@[expose] public section
 
 /-! # Numeric parallel iteration tokens and lookup identity
 

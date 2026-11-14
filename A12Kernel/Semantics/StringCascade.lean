@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Semantics.StringComputation
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.StringCascade — one explicit String dependency edge
 

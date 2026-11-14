@@ -1,6 +1,17 @@
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Proofs.GroupPresence
-import A12Kernel.Proofs.ConditionTree
+module
+
+public import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Proofs.GroupPresence
+public import A12Kernel.Proofs.ConditionTree
+import all A12Kernel.Elaboration.ValidationCondition
+import all A12Kernel.Proofs.GroupPresence
+import all A12Kernel.Proofs.ConditionTree
+import all A12Kernel.Elaboration.ValidationCondition.Evaluation
+import all A12Kernel.Elaboration.ValidationCondition.Iteration
+import all A12Kernel.Elaboration.ValidationCondition.StaticIteration
+import all A12Kernel.Semantics.NumericLiteral
+
+@[expose] public section
 
 /-! # Shared validation-condition laws
 

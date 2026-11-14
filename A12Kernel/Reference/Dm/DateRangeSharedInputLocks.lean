@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.LowerValidation
-import A12Kernel.Elaboration.SemanticIndexDateRange
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.LowerValidation
+public meta import A12Kernel.Reference.Dm.LowerValidation
+public import A12Kernel.Elaboration.SemanticIndexDateRange
+public meta import A12Kernel.Elaboration.SemanticIndexDateRange
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 namespace A12Kernel.Dm.DateRangeSharedInputLocks
 open Lean A12Kernel

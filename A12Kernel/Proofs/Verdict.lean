@@ -1,4 +1,9 @@
-import A12Kernel.Core
+module
+
+public import A12Kernel.Core
+import all A12Kernel.Core
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.Verdict — laws of the truth and verdict algebras
 

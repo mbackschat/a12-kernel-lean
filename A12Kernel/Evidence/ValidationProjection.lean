@@ -1,9 +1,13 @@
-import A12Kernel.Evidence.ObservationBundle
-import A12Kernel.Process.Sha256
-import A12Kernel.Reference.Evaluator
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Semantics.Iteration
-import A12Kernel.Semantics.Required
+module
+
+public import A12Kernel.Evidence.ObservationBundle
+public import A12Kernel.Process.Sha256
+public import A12Kernel.Reference.Evaluator
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Semantics.Iteration
+public import A12Kernel.Semantics.Required
+
+@[expose] public section
 
 /-! # Compact retained validation observations
 
@@ -50,7 +54,7 @@ private def firstDuplicate? [BEq α] : List α → Option α
   | value :: rest =>
       if rest.contains value then some value else firstDuplicate? rest
 
-def validateShape (bundle : ObservationBundle.Bundle) : Except String Unit := do
+@[no_expose] def validateShape (bundle : ObservationBundle.Bundle) : Except String Unit := do
   if bundle.families.map familyKey != expectedFamilyKeys then
     throw "validation observation families differ from the closed identity and order"
   let publicFamilies := bundle.families.filter (publicFamilyIds.contains ·.id)
@@ -84,7 +88,7 @@ private def polarityTag : Polarity → String
   | .value => "value"
   | .omission => "omission"
 
-def verdictObservation : Verdict → Json
+@[no_expose] def verdictObservation : Verdict → Json
   | .fired polarity =>
       Json.mkObj [("verdict", Json.mkObj [
         ("tag", toJson "fired"),
@@ -147,7 +151,7 @@ private def requiredRaw (input : Json) : Except String RawCell := do
   | "rejected" => pure (.rejected .malformed)
   | state => throw s!"unsupported absolute-required state '{state}'"
 
-def replayRequired (input : Json) : Except String Json := do
+@[no_expose] def replayRequired (input : Json) : Except String Json := do
   let policy : FieldPolicy := { kind := .number { scale := 2, signed := false } }
   let field : FlatField := .number { id := 0, info := { scale := 2, signed := false } }
   let raw ← requiredRaw input
@@ -243,7 +247,7 @@ private def replayRules (model : FlatModel) (raw : RawFlatContext)
     | .ok .notFired | .ok .unknown => pure ()
   pure (Json.mkObj [("messages", toJson messages)])
 
-def replayOperator (input : Json) : Except String Json := do
+@[no_expose] def replayOperator (input : Json) : Except String Json := do
   requireObject input ["model", "value", "hasContent"] "operator compact input"
   let modelTag : String ← required input "model" "operator compact input"
   let value ← requiredJson input "value" "operator compact input"
@@ -301,7 +305,7 @@ private def authoredObservation : K → Json
   | .tru => Json.mkObj [("authored", Json.mkObj [("polarity", toJson "omission")])]
   | .fls | .unknown => Json.mkObj [("authored", Json.null)]
 
-def replayIteration (input : Json) : Except String Json := do
+@[no_expose] def replayIteration (input : Json) : Except String Json := do
   requireObject input ["filterEquals", "sumEquals", "rows"] "iteration compact input"
   let filterJson ← requiredJson input "filterEquals" "iteration compact input"
   let filterEquals ← match filterJson with
@@ -341,7 +345,7 @@ private def replayPrivateCase (family : ObservationBundle.Family)
   | "single-group-iteration-private-v1" => replayIteration case.input
   | other => throw s!"unsupported private validation family '{other}'"
 
-def mismatchIds (bundle : ObservationBundle.Bundle) : Except String (List String) := do
+@[no_expose] def mismatchIds (bundle : ObservationBundle.Bundle) : Except String (List String) := do
   validateShape bundle
   let mut mismatches := []
   for family in bundle.families.filter (privateFamilyIds.contains ·.id) do
@@ -350,7 +354,7 @@ def mismatchIds (bundle : ObservationBundle.Bundle) : Except String (List String
       if actual != case.observed then mismatches := case.id :: mismatches
   pure mismatches.reverse
 
-def selectPublicCase (bundle : ObservationBundle.Bundle)
+@[no_expose] def selectPublicCase (bundle : ObservationBundle.Bundle)
     (caseId : String) : Except String ObservationBundle.ObservationCase := do
   validateShape bundle
   let found := bundle.families.filter (publicFamilyIds.contains ·.id)
@@ -361,7 +365,7 @@ def selectPublicCase (bundle : ObservationBundle.Bundle)
   | [] => throw s!"public validation evidence case '{caseId}' is absent"
   | _ => throw s!"public validation evidence case '{caseId}' is duplicated"
 
-def publicObservationView (observed : Json) : Except String Json := do
+@[no_expose] def publicObservationView (observed : Json) : Except String Json := do
   let hasKernelCode := (observed.getObjVal? "kernelCode").isOk
   let hasRejectionClass := (observed.getObjVal? "rejectionClass").isOk
   if hasKernelCode != hasRejectionClass then

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateRangeStoredComparison
-import A12Kernel.Elaboration.Flat.FieldValueRead
+module
+
+public import A12Kernel.Elaboration.DateRangeStoredComparison
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+
+public section
 
 namespace A12Kernel
 

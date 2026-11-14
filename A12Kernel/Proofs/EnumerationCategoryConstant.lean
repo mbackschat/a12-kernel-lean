@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.EnumerationCategoryConstant
+module
+
+public import A12Kernel.Elaboration.EnumerationCategoryConstant
+import all A12Kernel.Elaboration.EnumerationCategoryConstant
+
+@[expose] public section
 
 /-! # Laws of the enumeration-category constant gate
 

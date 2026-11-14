@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.ParallelComputationClearingApplication
-import A12Kernel.Elaboration.NumericComputation.RunApplication
-import A12Kernel.Elaboration.ParallelNumericDirectRun
-import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+module
+
+public import A12Kernel.Elaboration.ParallelComputationClearingApplication
+public meta import A12Kernel.Elaboration.ParallelComputationClearingApplication
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public meta import A12Kernel.Elaboration.NumericComputation.RunApplication
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+public meta import A12Kernel.Elaboration.ParallelNumericDirectRun
+public import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+public meta import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+
+@[expose] public section
 
 /-! # Checked parallel-computation clearing-plan locks -/
 
@@ -49,7 +57,7 @@ private def operandGroup : RepeatableGroupDecl := {
 }
 
 /-- Shared checked-route fixture used by the focused parallel Number conformance modules. -/
-def model : FlatModel := {
+@[no_expose] def model : FlatModel := {
   fields := [
     indexDeclaration 1 targetGroup.path [50, 60],
     numberDeclaration 2 targetGroup.path "Result" [50, 60],
@@ -70,7 +78,7 @@ private def scaleMismatchModel : FlatModel := {
 }
 
 /-- Exact ordinary operand path selected by the shared parallel route fixture. -/
-def operandPath : SurfaceFieldPath := {
+@[no_expose] def operandPath : SurfaceFieldPath := {
   base := .absolute
   groups := operandGroup.path
   field := "Input"
@@ -165,7 +173,7 @@ private def stringValuedNumericCell (path : List Nat)
 }
 
 /-- Complete clean exact-text index columns for the shared target rows. -/
-def cleanIndexCells : List ClassifiedCellInput := [
+@[no_expose] def cleanIndexCells : List ClassifiedCellInput := [
   indexCell 1 [1, 1] "Alpha",
   indexCell 1 [1, 2] "Beta",
   indexCell 1 [2, 1] "Gamma",
@@ -183,7 +191,7 @@ private def checkedDocument? : Option (CheckedDocument model) := do
   (checkDocument prepared "en_US" (sourceWith [])).toOption
 
 /-- Build the one checked preliminary consumed by every route crossing in these fixtures. -/
-def preliminaryFor (cells : List ClassifiedCellInput) :
+@[no_expose] def preliminaryFor (cells : List ClassifiedCellInput) :
     Option (CheckedIndexPreliminary model) := do
   let prepared ←
     (prepareFlatStringContext

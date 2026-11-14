@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeConstructionComputation
+module
+
+public import A12Kernel.Elaboration.DateRangeConstructionComputation
+import all A12Kernel.Elaboration.DateRangeConstructionComputation
+
+@[expose] public section
 
 /-! # Checked DateRange construction computation laws -/
 
@@ -152,14 +157,14 @@ theorem dateRangeConstructionObservation_asComputationResult_exact
     (start finish : DateValue) :
     (DateRangeConstructionObservation.mk
       (.value (.exact start)) (.value (.exact finish))).asComputationResult =
-      .value (.exact { start, finish }) := rfl
+      .value (.exact { start, finish }) := by rfl
 
 /-- Two present month endpoints retain their ordered yearless component identity for target evaluation. -/
 theorem dateRangeConstructionObservation_asComputationResult_yearlessMonth
     (start finish : Nat) :
     (DateRangeConstructionObservation.mk
       (.value (.month start)) (.value (.month finish))).asComputationResult =
-      .value (.yearlessMonth start finish) := rfl
+      .value (.yearlessMonth start finish) := by rfl
 
 /-- Two present month/day endpoints retain their ordered yearless component identity for target evaluation. -/
 theorem dateRangeConstructionObservation_asComputationResult_yearlessMonthDay
@@ -167,7 +172,7 @@ theorem dateRangeConstructionObservation_asComputationResult_yearlessMonthDay
     (DateRangeConstructionObservation.mk
       (.value (.monthDay start))
       (.value (.monthDay finish))).asComputationResult =
-      .value (.yearlessMonthDay start finish) := rfl
+      .value (.yearlessMonthDay start finish) := by rfl
 
 /-- The checked operation retains a representable declaring group and its construction-profile certificate. Placement is deliberately absent: a construction reads nonrepeatable endpoints, so the Kernel constrains where it is declared not at all — only that the declaring group is a group. -/
 theorem checkedDateRangeConstructionComputation_target_admitted

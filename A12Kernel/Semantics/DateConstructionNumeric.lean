@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateConstruction
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.DateConstruction
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Constructed-Date numeric component projection
 

@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.ComputationCondition
-import A12Kernel.Semantics.StringAlternatives
+module
+
+public import A12Kernel.Proofs.ComputationCondition
+public import A12Kernel.Semantics.StringAlternatives
+import all A12Kernel.Proofs.ComputationCondition
+import all A12Kernel.Semantics.StringAlternatives
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.StringAlternatives — terminal selected-operation laws
 

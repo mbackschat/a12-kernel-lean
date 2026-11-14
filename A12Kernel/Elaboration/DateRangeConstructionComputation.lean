@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.DateRangeConstructionComparison
-import A12Kernel.Elaboration.DateRangeTargetPresentation
-import A12Kernel.Elaboration.TemporalComputationResult
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.DateRangeConstructionComparison
+public import A12Kernel.Elaboration.DateRangeTargetPresentation
+public import A12Kernel.Elaboration.TemporalComputationResult
+
+public section
 
 /-! # Checked direct DateRange construction computation -/
 

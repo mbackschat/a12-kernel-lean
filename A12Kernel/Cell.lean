@@ -1,3 +1,5 @@
+module
+
 /- # A12Kernel.Cell — the phase-sensitive cell model
 
 Implements the phase-sensitive cell boundary of `docs/LEAN-ENCODING-GUIDE.md` §1 as two levels: an invariant
@@ -8,7 +10,9 @@ surfaces as `unknown` in validation but `poison` in computation.
 Crucially, **empty-substitution does not happen in the read** — the consuming operator
 decides what an empty operand means (number→`0` in `<`, but skipped by `Max`/`Min`;
 string→`""` in concat, but ignored by `==`). See [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md). -/
-import A12Kernel.Core
+public import A12Kernel.Core
+
+@[expose] public section
 
 namespace A12Kernel
 

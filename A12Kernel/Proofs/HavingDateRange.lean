@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.HavingDateRange
+module
+
+public import A12Kernel.Semantics.HavingDateRange
+import all A12Kernel.Semantics.HavingDateRange
+
+@[expose] public section
 
 namespace A12Kernel.HavingDateRangePredicate
 

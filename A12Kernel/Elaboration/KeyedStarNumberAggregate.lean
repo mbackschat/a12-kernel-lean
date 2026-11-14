@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.CheckedIndexColumn
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.CheckedIndexColumn
+
+@[expose] public section
 
 /-! # A Number aggregate over a star below a keyed row
 

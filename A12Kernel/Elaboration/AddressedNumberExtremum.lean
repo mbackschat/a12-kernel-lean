@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.NumericExpression
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.NumericExpression
+
+public section
 
 /-! # Repeatable bounded Number extrema
 

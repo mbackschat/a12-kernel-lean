@@ -1,8 +1,12 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.Enumeration
-import A12Kernel.Elaboration.ErrorTargetDeclaration
-import A12Kernel.Reference.Dm.MemberBinding
-import A12Kernel.Reference.Dm.ModelFrame
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public import A12Kernel.Reference.Dm.MemberBinding
+public import A12Kernel.Reference.Dm.ModelFrame
+
+@[expose] public section
 
 /-! # How the Kernel binds a model's elements, type bodies and rule members
 
@@ -145,7 +149,7 @@ private def requireFieldType (field : Json) : Except String Json := do
 
 /-- Bind a `fieldType` object: its `type` names the one body that is read, and a body that is absent is
 the empty body, which binds nothing. -/
-def bindFieldType (fieldType : Json) : Except String Unit := do
+@[no_expose] def bindFieldType (fieldType : Json) : Except String Unit := do
   let some typeName := (fieldType.getObjValAs? String "type").toOption | pure ()
   if typeName == "UnspecifiedType" then throw "UnspecifiedType is no field type the Kernel reads"
   let .ok body@(.obj _) := fieldType.getObjVal? typeName | pure ()
@@ -211,7 +215,7 @@ absent or `null`, else both lists, an absent list empty. A filter that is no obj
 list, `null` included, and an unreadable entry leave no model, and so does an absolute path or a leading
 `..` run climbing above the technical model root from the rule's group, `depth` levels below that root.
 An unknown key and an extra member of an entry are read past. -/
-def readPossibleCauseFilter (depth : Nat) (body : Json) : Except String (Option CustomErrorEntityDeclaration) := do
+@[no_expose] def readPossibleCauseFilter (depth : Nat) (body : Json) : Except String (Option CustomErrorEntityDeclaration) := do
   let filter ← match body.getObjVal? possibleCauseFilterKey with
     | .error _ | .ok .null => return none
     | .ok filter@(.obj _) => pure filter
@@ -256,7 +260,7 @@ private def bindElement : Nat → Nat → Json → Except String Unit
 
 /-- Bind every member of a framed model that a DM reader reads before it judges anything, failing on the
 first the Kernel cannot bind. Run it once, right after the localized-text members. -/
-def bindModelMembers (frame : ModelFrame) : Except String Unit := do
+@[no_expose] def bindModelMembers (frame : ModelFrame) : Except String Unit := do
   for key in ["immutable", "metaData"] do discard <| booleanMember? frame.info key
   discard <| intMember? frame.info "baseYear"
   discard <| booleanMember? frame.config "fieldRefByShortNameAllowed"

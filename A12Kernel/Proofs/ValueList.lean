@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.ValueList
+import all A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.ValueList — resolved value-list laws
 

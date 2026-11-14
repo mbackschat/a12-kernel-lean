@@ -1,7 +1,15 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Replay
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+
+@[expose] public section
 
 /-! # The cell states of the scalar kinds and the leaf verdicts over them
 

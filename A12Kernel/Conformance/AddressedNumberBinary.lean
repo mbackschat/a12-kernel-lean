@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberBinary
+module
+
+public import A12Kernel.Elaboration.AddressedNumberBinary
+public meta import A12Kernel.Elaboration.AddressedNumberBinary
+
+@[expose] public section
 
 /-! # Repeatable direct-Number binary arithmetic locks, including one outer-scope operand -/
 

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.FormalInput
-import A12Kernel.Elaboration.ParallelNumericDirectRun
+module
+
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+
+@[expose] public section
 
 /-! # Isolated direct parallel Number result
 

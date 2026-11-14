@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CharsetSpec
+module
+
+public import A12Kernel.Elaboration.CharsetSpec
+import all A12Kernel.Elaboration.CharsetSpec
+
+@[expose] public section
 
 /-! # Laws of the declared-charset gates
 

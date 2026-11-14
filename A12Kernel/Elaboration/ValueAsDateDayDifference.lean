@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.ValueAsDate
+
+@[expose] public section
 
 /-! # Partial-Date calendar-day difference
 
@@ -51,7 +55,7 @@ private def evaluateAvailable
       | .error .unsupportedCalendar => throw .unsupportedCalendar
 
 /-- Evaluate both authored reads before helper-level non-relevance or empty substitution, then delegate the concrete case to the existing calendar-day core. A formally unavailable first operand in computation stops the evaluation before a constant without an instant in second position is reached, while validation still reaches it (spec/05 §2.8). -/
-def evaluate (checked : CheckedValueAsDateDayDifference model)
+@[no_expose] def evaluate (checked : CheckedValueAsDateDayDifference model)
     (phase : Phase)
     (cell : CheckedCell
       (AdmittedPartiallyKnownDate checked.source.policy.partialMode))

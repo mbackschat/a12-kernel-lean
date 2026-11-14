@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeDayThenSubdayShiftEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeDayThenSubdayShiftEvaluation
+public meta import A12Kernel.Elaboration.DateTimeDayThenSubdayShiftEvaluation
+
+@[expose] public section
 
 /-! # Calendar-day then elapsed-sub-day DateTime locks -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+module
+
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+
+@[expose] public section
 
 /-! # Generated-computation repeatable-source locks -/
 

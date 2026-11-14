@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.Validate
+module
+
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+
+@[expose] public section
 
 /-! # Rules reporting on a group against the retained group-target capture
 

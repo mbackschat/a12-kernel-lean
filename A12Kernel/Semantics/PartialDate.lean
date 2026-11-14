@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.FullDate
-import A12Kernel.Semantics.TemporalFormat
+module
+
+public import A12Kernel.Semantics.FullDate
+public import A12Kernel.Semantics.TemporalFormat
+
+public section
 
 /-! # The partially known Date value domain
 

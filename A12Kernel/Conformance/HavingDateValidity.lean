@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CorrelationWellFormed
+module
+
+public import A12Kernel.Elaboration.CorrelationWellFormed
+public meta import A12Kernel.Elaboration.CorrelationWellFormed
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingDateValidity
 

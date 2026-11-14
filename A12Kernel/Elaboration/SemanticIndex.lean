@@ -1,10 +1,14 @@
-import A12Kernel.Elaboration.CheckedIndexColumn
-import A12Kernel.Elaboration.SemanticIndexAdmission
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Semantics.RepetitionNotUnique
-import A12Kernel.Semantics.SemanticIndex
-import A12Kernel.Semantics.NumericInput
+module
+
+public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.SemanticIndexAdmission
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Semantics.RepetitionNotUnique
+public import A12Kernel.Semantics.SemanticIndex
+public import A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 /-! # Checked one-group semantic-index construction
 
@@ -454,7 +458,7 @@ private def elaborateSemanticIndexSelectionWithValidatedModel
     throw .incoherentCore
 
 /-- Certify the shared selection before an extent consumer binds the chosen row. -/
-def elaborateSemanticIndexSelection (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateSemanticIndexSelection (model : FlatModel) (declaringGroup : GroupPath)
     (group : SemanticIndexGroup) (key : SurfaceSemanticIndexKey)
     (boundScope? : Option (List RepeatableLevel) := none) :
     Except SemanticIndexElabError (CheckedSemanticIndexSelection model) :=
@@ -497,7 +501,7 @@ private def elaborateTextSemanticIndexGroupSelectionWithValidatedModel
 
 /-- Resolve and certify one literal text-indexed group. Carrier-specific acceptance, refusal, and
 runtime behavior remain with the caller. -/
-def elaborateTextSemanticIndexGroupSelection (model : FlatModel)
+@[no_expose] def elaborateTextSemanticIndexGroupSelection (model : FlatModel)
     (declaringGroup : GroupPath) (authoredGroup : SurfaceGroupPath) (token : String) :
     Except SemanticIndexElabError (CheckedTextSemanticIndexGroupSelection model) :=
   match hModel : model.validate with
@@ -511,7 +515,7 @@ def elaborateTextSemanticIndexGroupSelection (model : FlatModel)
 without an index reaches the same missing-index class as an unindexed repeatable group, one nominating
 an index is refused without a class, and an unknown group still fails as a resolution error
 ([checkpoint](../../docs/sources/inbound-group-operand-batches.md#src-pr2-rulegroup-semantic-index)). -/
-def elaborateRuleGroupSemanticIndexSource (model : FlatModel)
+@[no_expose] def elaborateRuleGroupSemanticIndexSource (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceRuleGroupSemanticIndex) :
     Except SemanticIndexElabError (CheckedRuleGroupSemanticIndexSource model) :=
   match hModel : model.validate with
@@ -526,7 +530,7 @@ def elaborateRuleGroupSemanticIndexSource (model : FlatModel)
 
 /-- Resolve the target before its nearest indexed ancestor. The caller binds the ancestor's
 parent scope and any key field; selection supplies only the indexed coordinate (spec/08 §4). -/
-def elaborateSemanticIndexSource (model : FlatModel)
+@[no_expose] def elaborateSemanticIndexSource (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceSemanticIndex)
     (boundScope? : Option (List RepeatableLevel) := none) :
     Except SemanticIndexElabError (CheckedSemanticIndexSource model) :=
@@ -816,7 +820,7 @@ end CheckedSemanticIndexSource
 namespace CheckedNumberSemanticIndexSource
 
 /-- Validate row topology, apply declaration-owned key and target checks, remove every duplicate-key participant, and retain one unavailable-column cause. -/
-def resolveColumn (checked : CheckedNumberSemanticIndexSource model)
+@[no_expose] def resolveColumn (checked : CheckedNumberSemanticIndexSource model)
     (raw : RawSingleGroupContext) :
     Except SemanticIndexContextError ResolvedSemanticIndexColumn := do
   raw.validate |>.mapError .topology

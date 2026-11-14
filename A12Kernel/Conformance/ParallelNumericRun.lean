@@ -1,6 +1,20 @@
-import A12Kernel.Elaboration.ParallelNumericRun
-import A12Kernel.Elaboration.ParallelNumericRunRelation
-import A12Kernel.Conformance.ParallelNumericAlternativeTable
+module
+
+public import A12Kernel.Elaboration.ParallelNumericRun
+public meta import A12Kernel.Elaboration.ParallelNumericRun
+public import A12Kernel.Elaboration.ParallelNumericRunRelation
+public meta import A12Kernel.Elaboration.ParallelNumericRunRelation
+public import A12Kernel.Conformance.ParallelNumericAlternativeTable
+public meta import A12Kernel.Conformance.ParallelNumericAlternativeTable
+import all A12Kernel.Conformance.ParallelNumericThreeGroupOperands
+import all A12Kernel.Elaboration.CheckedIndexColumn
+import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.ParallelComputationClearing
+import all A12Kernel.Elaboration.ParallelNumericAlternativeTable
+import all A12Kernel.Elaboration.ParallelNumericDirectRun
+import all A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 /-! # Parallel Number run-plan and overlay locks -/
 

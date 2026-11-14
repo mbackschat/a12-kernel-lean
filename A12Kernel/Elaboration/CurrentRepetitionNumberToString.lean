@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.CurrentRepetitionComputation
-import A12Kernel.Elaboration.AddressedFieldValueAsString
-import A12Kernel.Elaboration.NumberToStringComputationRun
-import A12Kernel.Semantics.HeterogeneousComputationDependency
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionComputation
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+public import A12Kernel.Elaboration.NumberToStringComputationRun
+public import A12Kernel.Semantics.HeterogeneousComputationDependency
+
+public section
 
 /-! # CurrentRepetition Number-to-String cascade -/
 

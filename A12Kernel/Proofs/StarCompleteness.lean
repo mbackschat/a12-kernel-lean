@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.StarCompleteness
+module
+
+public import A12Kernel.Semantics.StarCompleteness
+import all A12Kernel.Semantics.StarCompleteness
+
+@[expose] public section
 
 /-! # Reopened-star completeness laws
 

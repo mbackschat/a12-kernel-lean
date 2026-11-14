@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexAndSortDeclaration
+module
+
+public import A12Kernel.Elaboration.IndexAndSortDeclaration
+public meta import A12Kernel.Elaboration.IndexAndSortDeclaration
+
+@[expose] public section
 
 /-! # Locks on the index- and sort-field declaration cascade
 

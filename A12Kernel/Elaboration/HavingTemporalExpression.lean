@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.HavingNumericAtom
-import A12Kernel.Elaboration.TimeComponentAdmission
-import A12Kernel.Elaboration.HavingDateValidity
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Elaboration.HavingTemporalSelection
+module
+
+public import A12Kernel.Elaboration.HavingNumericAtom
+public import A12Kernel.Elaboration.TimeComponentAdmission
+public import A12Kernel.Elaboration.HavingDateValidity
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Elaboration.HavingTemporalSelection
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -113,7 +117,7 @@ private def timeComponentsWellFormed (source : HavingTimeComponents) (model : Fl
     | .direct origin source => havingTimeComponentWellFormed model candidateLevels outerLevels position origin source
     | .expression part source => position.extractor == part && projectionAdmitted model (.time part) source
 
-def wellFormed (source : HavingTemporalExpression) (model : FlatModel)
+@[no_expose] def wellFormed (source : HavingTemporalExpression) (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   source.baseYear == model.baseYear && ModelZone.ConcreteProfile.ofId? model.timeZoneId == some source.profile &&
     source.components?.isSome && source.references.all (·.matchesModel model) &&
@@ -288,7 +292,7 @@ private def directNumericResolvers (model : FlatModel)
       pure { declaration, core := { origin, field := number } }
     baseYear := match model.baseYear with | some year => pure year | none => throw .numericExpressionUnsupported }
 
-def elaborate (model : FlatModel)
+@[no_expose] def elaborate (model : FlatModel)
     (resolve : SurfaceHavingPresenceRef → Except CorrelationElabError FlatFieldDecl)
     (source : SurfaceHavingTemporalExpression)
     (resolveSelection : HavingTemporalSelection → SurfaceHavingEntitySource →
@@ -317,7 +321,7 @@ def isNow (source : HavingTemporalExpression) : Bool :=
 private def ungroupedClock (source : HavingTemporalExpression) : Bool :=
   !source.grouped && match source.core with | .atom .now | .atom .today => true | _ => false
 
-def comparisonAdmitted (operator : TemporalComparisonOp) (left right : HavingTemporalExpression) : Bool :=
+@[no_expose] def comparisonAdmitted (operator : TemporalComparisonOp) (left right : HavingTemporalExpression) : Bool :=
   !(left.isConstant && right.isConstant && left.ungroupedClock == right.ungroupedClock) &&
     (left.components?).any fun first => (right.components?).any fun second =>
       operator.admitsFormats left.baseYear.isSome first second &&
@@ -335,7 +339,7 @@ def HavingConstructedDate.wellFormedForEnvironments (source : HavingConstructedD
       | .direct _ (.numberField _) | .direct _ (.stringField _) | .direct _ (.dateYearField _) => true
       | _ => false)
 
-def elaborateHavingDateComponents (model : FlatModel)
+@[no_expose] def elaborateHavingDateComponents (model : FlatModel)
     (resolve : SurfaceHavingPresenceRef → Except CorrelationElabError FlatFieldDecl)
     (source : SurfaceHavingDateComponents) (requireEntity : Bool := true)
     (numeric? : Option HavingNumericResolvers := none) : Except CorrelationElabError HavingConstructedDate := do

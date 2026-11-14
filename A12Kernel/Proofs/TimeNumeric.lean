@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.NumericComparison
-import A12Kernel.Semantics.TimeNumeric
+module
+
+public import A12Kernel.Proofs.NumericComparison
+public import A12Kernel.Semantics.TimeNumeric
+import all A12Kernel.Proofs.NumericComparison
+import all A12Kernel.Semantics.TimeNumeric
+
+@[expose] public section
 
 /-! # Typed Time and DateTime numeric-component laws -/
 

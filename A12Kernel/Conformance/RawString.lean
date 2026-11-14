@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.RawString
-import A12Kernel.Elaboration.RepetitionNotUnique
-import A12Kernel.Elaboration.StarStringValueList
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.TokenEntityList
+module
+
+public import A12Kernel.Elaboration.RawString
+public meta import A12Kernel.Elaboration.RawString
+public import A12Kernel.Elaboration.RepetitionNotUnique
+public meta import A12Kernel.Elaboration.RepetitionNotUnique
+public import A12Kernel.Elaboration.StarStringValueList
+public meta import A12Kernel.Elaboration.StarStringValueList
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.TokenEntityList
+public meta import A12Kernel.Elaboration.TokenEntityList
+
+@[expose] public section
 
 /-! # Raw-String checked-authoring conformance locks -/
 

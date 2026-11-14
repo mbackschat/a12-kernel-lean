@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.PartialValidation
-import A12Kernel.Semantics.MessagePointer
-import A12Kernel.Semantics.GroupReference
+module
+
+public import A12Kernel.Semantics.PartialValidation
+public import A12Kernel.Semantics.MessagePointer
+public import A12Kernel.Semantics.GroupReference
+
+@[expose] public section
 
 /-! # One flat validation-rule emission boundary
 

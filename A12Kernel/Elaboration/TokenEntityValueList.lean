@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TokenEntityList
+module
+
+public import A12Kernel.Elaboration.TokenEntityList
+
+@[expose] public section
 
 /-! # Checked mixed String/Enumeration entity-list value lists
 
@@ -256,7 +260,7 @@ private def numberListPath? :
 /-- Check the measured plural String-literal form in operator order: the base-type gate, then the
     kind-set gate, then the literal comparison. Both gates are projected before token certification
     erases the rejected expansion's kind; no shared group error is reclassified. -/
-def elaborateTokenEntityStringLiteralValueListSource (model : FlatModel)
+@[no_expose] def elaborateTokenEntityStringLiteralValueListSource (model : FlatModel)
     (declaringGroup : GroupPath)
     (authored : SurfaceTokenEntityStringLiteralValueListSource) (writtenGroup : GroupPath := declaringGroup)
     (targetGroup? : Option GroupPath := none) (bindingGroup? : Option GroupPath := none) :
@@ -411,7 +415,7 @@ private def FieldEntityShapeElabError.isOperandRead : FieldEntityShapeElabError 
 
     Each side admits a sole field: the construct does not share the entity-list arity gate
     ([checkpoint](../../docs/sources/static-admission-and-class-probes.md#src-entity-list-sole-operand-arity)). -/
-def elaborateTokenEntityValueListSource (model : FlatModel)
+@[no_expose] def elaborateTokenEntityValueListSource (model : FlatModel)
     (declaringGroup : GroupPath)
     (authored : SurfaceTokenEntityValueListSource) (writtenGroup : GroupPath := declaringGroup)
     (targetGroup? : Option GroupPath := none) (bindingGroup? : Option GroupPath := none) :
@@ -540,7 +544,7 @@ private def resolveFullValues
     operand.resolveCheckedValidationOperand (world := world) document outer
 
 /-- Construct both rich sides in the kernel's operator-specific side order without flattening authored operand boundaries or projection certificates. -/
-def resolveFull (checked : CheckedTokenEntityValueListSource model)
+@[no_expose] def resolveFull (checked : CheckedTokenEntityValueListSource model)
     (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) :
     Except CheckedAddressingError
@@ -578,7 +582,7 @@ private def resolvePartialValues
     operand.resolveCheckedPartialValidationOperand document outer scope
 
 /-- Partial validation skips a rule containing any filter before topology, relevance, or target reads; otherwise it constructs the same rich ordered operands with positional nonrelevance. -/
-def evaluatePartial (checked : CheckedTokenEntityValueListSource model)
+@[no_expose] def evaluatePartial (checked : CheckedTokenEntityValueListSource model)
     (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) :
     Except CheckedAddressingError PartialHavingValueListResult :=

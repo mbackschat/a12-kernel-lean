@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.TemporalExpression.Types
-import A12Kernel.Elaboration.PartialSemanticIndex
-import A12Kernel.Elaboration.PartialGroupCount
+module
+
+public import A12Kernel.Elaboration.TemporalExpression.Types
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public import A12Kernel.Elaboration.PartialGroupCount
+
+@[expose] public section
 
 namespace A12Kernel
 

@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.FirstFilledPlacement
-import A12Kernel.Elaboration.BooleanComputationResult
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.FirstFilledPlacement
+public import A12Kernel.Elaboration.BooleanComputationResult
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Semantics.FirstFilledValue
+
+public section
 
 /-! # Boolean `FirstFilledValue` at a fixed or a repeatable target
 

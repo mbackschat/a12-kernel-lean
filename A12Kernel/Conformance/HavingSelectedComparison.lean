@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.HavingSelectedComparison
+module
+
+public import A12Kernel.Elaboration.HavingSelectedComparison
+public meta import A12Kernel.Elaboration.HavingSelectedComparison
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingSelectedComparison
 open A12Kernel

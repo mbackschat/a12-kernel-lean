@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RuleChangePropagation
+module
+
+public import A12Kernel.Elaboration.RuleChangePropagation
+import all A12Kernel.Elaboration.RuleChangePropagation
+
+@[expose] public section
 
 /-! # Laws of the rule-change service
 

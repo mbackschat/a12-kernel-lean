@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingGroupPresence
 open A12Kernel

@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.HavingFixture
-import A12Kernel.Reference.Dm.FilterReferenceInventory
-import A12Kernel.Reference.Dm.HavingAdmissionEntry
+module
+
+public import A12Kernel.Reference.Dm.HavingFixture
+public meta import A12Kernel.Reference.Dm.HavingFixture
+public import A12Kernel.Reference.Dm.FilterReferenceInventory
+public meta import A12Kernel.Reference.Dm.FilterReferenceInventory
+public import A12Kernel.Reference.Dm.HavingAdmissionEntry
+public meta import A12Kernel.Reference.Dm.HavingAdmissionEntry
+
+@[expose] public section
 
 /- The matrices separate the post-read walk, ordered body admission and the wired validation/
 computation readers. Nested-filter exit and the late indexed-read gate retain separate failure boundaries. -/

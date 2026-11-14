@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CheckedIndexPreliminary
+module
+
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public meta import A12Kernel.Elaboration.CheckedIndexPreliminary
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.GroupRelevance
 

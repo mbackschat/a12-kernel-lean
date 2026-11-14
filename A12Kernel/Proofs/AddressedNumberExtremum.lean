@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumberField
-import A12Kernel.Elaboration.AddressedNumberExtremum
+module
+
+public import A12Kernel.Proofs.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedNumberExtremum
+import all A12Kernel.Proofs.AddressedNumberField
+import all A12Kernel.Elaboration.AddressedNumberExtremum
+
+@[expose] public section
 
 /-! # Repeatable bounded Number extrema certificate -/
 

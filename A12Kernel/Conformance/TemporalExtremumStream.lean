@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalExtremumStream
+module
+
+public import A12Kernel.Elaboration.TemporalExtremumStream
+public meta import A12Kernel.Elaboration.TemporalExtremumStream
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.TemporalExtremumStream — the extrema's folds, read from a model
 

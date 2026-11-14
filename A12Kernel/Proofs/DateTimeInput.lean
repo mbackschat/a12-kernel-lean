@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeInput
+module
+
+public import A12Kernel.Elaboration.DateTimeInput
+import all A12Kernel.Elaboration.DateTimeInput
+
+@[expose] public section
 
 /-! # DateTime stored-input laws
 

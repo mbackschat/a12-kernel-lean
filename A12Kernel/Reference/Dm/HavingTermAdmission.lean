@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.HavingListAdmission
-import A12Kernel.Reference.Dm.HavingScalarAdmission
-import A12Kernel.Reference.Dm.FilterReferenceInventory
+module
+
+public import A12Kernel.Reference.Dm.HavingListAdmission
+public import A12Kernel.Reference.Dm.HavingScalarAdmission
+public import A12Kernel.Reference.Dm.FilterReferenceInventory
+
+@[expose] public section
 
 /-! # The gates of `SumOfTerms` around its entity and term reads
 

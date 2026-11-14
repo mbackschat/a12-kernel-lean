@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StarPath
+module
+
+public import A12Kernel.Elaboration.StarPath
+
+@[expose] public section
 
 /-! # Shared checked starred source shapes -/
 

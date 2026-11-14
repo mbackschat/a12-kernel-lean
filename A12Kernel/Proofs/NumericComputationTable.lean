@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.Table
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Table
+import all A12Kernel.Elaboration.NumericComputation.Table
+
+@[expose] public section
 
 /-! # Checked Number computation-table laws -/
 

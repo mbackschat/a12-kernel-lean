@@ -1,4 +1,8 @@
-import A12Kernel.Core
+module
+
+public import A12Kernel.Core
+
+@[expose] public section
 
 /-! # Decoded numeric literals and host-integer conversion
 
@@ -72,7 +76,7 @@ private def narrowSignedInt32 (value : Int) : Int :=
   if residue < 2147483648 then residue else residue - 4294967296
 
 /-- Reproduce the measured host conversion for one checked finite-decimal literal. Exact rational value plus authored scale is sufficient because the grammar admits no exponent and preserves every fractional digit; values outside that checked decimal shape remain explicit insufficiency. -/
-def javaRoundedInt32? (literal : DecodedNumericLiteral) : Option Int :=
+@[no_expose] def javaRoundedInt32? (literal : DecodedNumericLiteral) : Option Int :=
   if literal.authoredScale < 0 then
     none
   else if (literal.value *

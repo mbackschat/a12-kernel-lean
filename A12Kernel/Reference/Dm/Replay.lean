@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.GeneratedComputationRule
-import A12Kernel.Elaboration.ValidationCondition.Omission
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public meta import A12Kernel.Reference.Dm.GeneratedComputationRule
+public import A12Kernel.Elaboration.ValidationCondition.Omission
+public meta import A12Kernel.Elaboration.ValidationCondition.Omission
+
+@[expose] public section
 
 /-! # Replaying one retained observation row through Lean
 
@@ -108,7 +116,7 @@ private def compareReferences (lean kernel : List ObservedReferences) : RuleStat
 
 /-- Project every fired message's reference channels at the environment it fired at, with the
 message-cache inputs of full validation for selected operands, and compare them as sets. -/
-def replayReferences (model : FlatModel) (document : CheckedDocument model)
+@[no_expose] def replayReferences (model : FlatModel) (document : CheckedDocument model)
     (rule : CheckedResolvedValidationRule model) (fired : List (Env × FlatRuleMessage))
     (kernel : List ObservedReferences) : RuleStatus :=
   let repetitionAt := (rule.fullRowsAndRepetitionResults document).toOption.map
@@ -123,7 +131,7 @@ def replayReferences (model : FlatModel) (document : CheckedDocument model)
 
 /-- The parallel counterpart: each fired row projects its reference channels at its own resolved join
 row, so a duplicate side or an unmatched side is pointed at as the error pointer is. -/
-def replayParallelReferences (model : FlatModel) (document : CheckedDocument model)
+@[no_expose] def replayParallelReferences (model : FlatModel) (document : CheckedDocument model)
     (rule : CheckedParallelFieldRule model) (kernel : List ObservedReferences)
     (world : Option World := none) (registry : CustomValidationRegistry model := {}) : RuleStatus :=
   match runParallelRuleReferences document rule world registry with
@@ -182,7 +190,7 @@ def runRulePartial (world : World) (checked : CheckedDocument model) (relevant :
 /-- The partial-validation counterpart of `replayRules` for one caller-supplied relevant set, attributing
 the Kernel's partial messages the same way. Message rendering and the reference channels are not
 compared on this channel. -/
-def replayRulesPartial (model : DmModel) (language : Language) (world : World)
+@[no_expose] def replayRulesPartial (model : DmModel) (language : Language) (world : World)
     (checked : CheckedDocument model.flat) (relevant : List RelevantEntityPattern)
     (kernel : List ObservedMessage) (registry : CustomValidationRegistry model.flat := {}) :
     List RuleVerdict :=
@@ -201,7 +209,7 @@ def replayRulesPartial (model : DmModel) (language : Language) (world : World)
 /-- Compare every authored and generated rule of `model` on one checked document against the
 Kernel's messages, attributed by code and error field. A custom condition resolves through `registry`,
 the host's factories. -/
-def replayRules (model : DmModel) (language : Language) (world : World)
+@[no_expose] def replayRules (model : DmModel) (language : Language) (world : World)
     (checked : CheckedDocument model.flat) (kernel : List ObservedMessage)
     (kernelReferences : List ObservedReferences := [])
     (registry : CustomValidationRegistry model.flat := {}) :

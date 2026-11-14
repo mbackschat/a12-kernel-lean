@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+
+@[expose] public section
 
 /-! # Validation-condition iteration legality and addressed execution -/
 
@@ -480,7 +484,7 @@ private def ValidationConditionLeaf.iterationGuardAt
       else
         .noReference
 
-def iterationGuardStatusAt (condition : ValidationCondition model)
+@[no_expose] def iterationGuardStatusAt (condition : ValidationCondition model)
     (level : RepeatableLevel) : IterationGuardStatus :=
   condition.iterationGuardStatus
     (ValidationConditionLeaf.iterationGuardAt level)
@@ -501,7 +505,7 @@ rule iterating: `FieldNotFilled(Qty For "b")` reporting on `Qty` and `GroupNotFi
 reporting on `Note`, from `Slots` below the indexed `Bins`, are judged at `Slots` alone
 ([below-key error scope](../../../docs/sources/model-structure-and-declaration-probes.md#src-below-key-error-scope)
 rows `n1`, `q6`). Scope incompatibility remains the existing separate assembly error. -/
-def iterationLegality (condition : ValidationCondition model)
+@[no_expose] def iterationLegality (condition : ValidationCondition model)
     (selectionBound : RepeatableLevel → Bool := fun _ => false) :
     Except RuleIterationScopeError IterationLegality := do
   match ← condition.ordinaryIterationScope with
@@ -533,7 +537,7 @@ private def authoredNumericRepeatableFields
         authoredNumericRepeatableFields fieldsOf right
 
 /-- Ordinary repeatable field declarations in authored tree order. Whole-rule checked-document execution resolves these exact cells before evaluation so a structural address failure cannot be collapsed into semantic UNKNOWN. -/
-def ordinaryRepeatableFields (condition : ValidationCondition model) :
+@[no_expose] def ordinaryRepeatableFields (condition : ValidationCondition model) :
     List FlatFieldDecl :=
   match condition with
   | .leaf (.flat condition) => model.fields.filter fun field =>
@@ -758,7 +762,7 @@ def caughtByRule : CheckedAddressingError → Bool
   | _ => false
 
 /-- Evaluate one row-selected checked tree while retaining structural addressing failure outside the verdict algebra. Truth testing and conditional classification retain their separate failure boundaries. -/
-def evalAddressed (condition : ValidationCondition model)
+@[no_expose] def evalAddressed (condition : ValidationCondition model)
     (context : AddressedValidationEvaluationContext model) :
     Except CheckedAddressingError Verdict :=
   condition.evalWithTemporalResult context.scalar context.directRelevant
@@ -772,7 +776,7 @@ def evalAddressed (condition : ValidationCondition model)
     (customResult := fun name => (context.scalar.customResult name).mapError CheckedAddressingError.customCondition)
 
 /-- Evaluate the same connective tree with one already-prepared current-row RNU result. Duplicate construction remains outside and branch-independent. -/
-def evalAddressedWithRepetitionNotUnique
+@[no_expose] def evalAddressedWithRepetitionNotUnique
     (condition : ValidationCondition model)
     (context : AddressedValidationEvaluationContext model)
     (result? : Option RepetitionNotUniqueResult) :
@@ -789,7 +793,7 @@ def evalAddressedWithRepetitionNotUnique
 
 /-- Keep reached temporal failure distinct from a row verdict until the rule's iteration handler.
 The generated Java `CodeGenRuleDefinition.st` catches outside its row loop. -/
-def evalAddressedWithRepetitionNotUniqueResult
+@[no_expose] def evalAddressedWithRepetitionNotUniqueResult
     (condition : ValidationCondition model)
     (context : AddressedValidationEvaluationContext model)
     (result? : Option RepetitionNotUniqueResult) :

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.HavingStringExpression
+module
+
+public import A12Kernel.Elaboration.HavingStringExpression
+public meta import A12Kernel.Elaboration.HavingStringExpression
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingStringExpression
 

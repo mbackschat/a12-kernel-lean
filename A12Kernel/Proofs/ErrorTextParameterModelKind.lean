@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ErrorTextParameterModelKind
+module
+
+public import A12Kernel.Elaboration.ErrorTextParameterModelKind
+import all A12Kernel.Elaboration.ErrorTextParameterModelKind
+
+@[expose] public section
 
 /-! # Laws of the model-kind gate over the `#` message parameters
 

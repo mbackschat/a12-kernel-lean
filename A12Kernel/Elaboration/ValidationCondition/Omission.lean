@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition.Reference
-import A12Kernel.Semantics.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public import A12Kernel.Semantics.ValidationRule
+
+@[expose] public section
 
 /-! # Structural omission responsibility
 
@@ -150,7 +154,7 @@ private def omissionLeafPointers (leaf : ValidationConditionLeaf model)
 
 /-- The omission-responsible subset at one firing environment. Both connectives contribute every
 authored branch; unsupported filter projections fail closed even inside a pruned comparison. -/
-def ValidationCondition.omissionPointers (condition : ValidationCondition model)
+@[no_expose] def ValidationCondition.omissionPointers (condition : ValidationCondition model)
     (environment : Env) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) :=
   let rec project : ValidationCondition model → Except ReferenceProjectionError (List MessagePointer)

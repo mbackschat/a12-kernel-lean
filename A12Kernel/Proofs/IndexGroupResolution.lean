@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexGroupResolution
+module
+
+public import A12Kernel.Elaboration.IndexGroupResolution
+import all A12Kernel.Elaboration.IndexGroupResolution
+
+@[expose] public section
 
 /-! # Laws of the index-group walk
 

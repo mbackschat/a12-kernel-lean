@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationCondition.Core
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Core
+
+@[expose] public section
 
 /-! Error-field membership and error-field iteration are distinct static obligations (spec/07 §1).
 A selected payload can name the error field without binding an ordinary iteration level. This
@@ -421,46 +425,46 @@ private def errorReferenceFor? (condition : ValidationCondition model)
       anyReference [errorReferenceFor? left field query, errorReferenceFor? right field query]
 
 /-- Authored static references exclude implicit cache dependencies (spec/07 §1). -/
-def authoredErrorReference? (condition : ValidationCondition model) (field : FieldId) : Option Bool :=
+@[no_expose] def authoredErrorReference? (condition : ValidationCondition model) (field : FieldId) : Option Bool :=
   errorReferenceFor? condition field { kind := .membership }
 
 /-- Whether the error field is reached through its root group alone. An unresolved carrier
 cannot certify this partition (spec/07 §1; `reachedThroughFormAlone`). -/
-def formOnlyErrorReference? (condition : ValidationCondition model) (field : FieldId) : Option Bool := do
+@[no_expose] def formOnlyErrorReference? (condition : ValidationCondition model) (field : FieldId) : Option Bool := do
   let member ← errorReferenceFor? condition field { kind := .membership }
   let nonForm ← errorReferenceFor? condition field { kind := .nonFormMembership }
   pure (member && !nonForm)
 
 /-- Whether any reference naming the error field binds the queried ordinary iteration level.
 `none` preserves an unresolved reference carrier; it is not a positive correspondence claim. -/
-def errorReferenceAt? (condition : ValidationCondition model)
+@[no_expose] def errorReferenceAt? (condition : ValidationCondition model)
     (field : FieldId) (level : RepeatableLevel) : Option Bool :=
   if !(model.fieldRepeatableScope field).contains level then some false
   else errorReferenceFor? condition field { kind := .iteration level }
 
 /-- Unlike error-field membership, an index reference must descend from an authored entity
 inside the indexed group; a read of its parent does not name all descendant indices. -/
-def messageGroupReference? (condition : ValidationCondition model)
+@[no_expose] def messageGroupReference? (condition : ValidationCondition model)
     (field : FieldId) (group : GroupPath) : Option Bool :=
   errorReferenceFor? condition field { kind := .membership, within := some group }
 
 /-- Message parameters inspect each authored reference mode, including a non-iterating read beside
 an iterating read of the same field (spec/11; checkIndexFieldRefRepeatability4repeatableGroup). -/
-def messageNonIteratingReference? (condition : ValidationCondition model)
+@[no_expose] def messageNonIteratingReference? (condition : ValidationCondition model)
     (field : FieldId) (group : GroupPath) (level : RepeatableLevel) : Option Bool :=
   errorReferenceFor? condition field { kind := .nonIteration level, within := some group }
 
-def messageNonWildcardReference? (condition : ValidationCondition model)
+@[no_expose] def messageNonWildcardReference? (condition : ValidationCondition model)
     (field : FieldId) (group : GroupPath) (level : RepeatableLevel) : Option Bool :=
   errorReferenceFor? condition field { kind := .nonWildcard level, within := some group }
 
 /-- The keyed-group parameter and index terminal share this condition-owned selection inventory.
 Literal spelling is irrelevant after the checked key has established its typed identity. -/
-def messageSelectedGroupReference? (condition : ValidationCondition model)
+@[no_expose] def messageSelectedGroupReference? (condition : ValidationCondition model)
     (field : FieldId) (group : GroupPath) (key : Option CheckedSemanticIndexKey) : Option Bool :=
   errorReferenceFor? condition field { kind := .selected group key, within := some group }
 
-def messageUnkeyedReference? (condition : ValidationCondition model)
+@[no_expose] def messageUnkeyedReference? (condition : ValidationCondition model)
     (field : FieldId) (group : GroupPath) (level : RepeatableLevel) : Option Bool :=
   errorReferenceFor? condition field { kind := .unkeyed level, within := some group }
 
@@ -468,7 +472,7 @@ def messageUnkeyedReference? (condition : ValidationCondition model)
 unkeyed message parameter is a member only through such a read: a keyed read of the same field does
 not license it ([checkpoint](../../../docs/sources/message-and-pointer-probes.md#src-rule-message-semantic-index),
 `membership-claim`). -/
-def messageUnselectedReference? (condition : ValidationCondition model) (field : FieldId) :
+@[no_expose] def messageUnselectedReference? (condition : ValidationCondition model) (field : FieldId) :
     Option Bool :=
   errorReferenceFor? condition field { kind := .unselected }
 
@@ -477,7 +481,7 @@ written on its path. The value suffix needs one; a read only through a star does
 a plain group read containing the field does
 ([parameter surface](../../../docs/sources/message-and-pointer-probes.md#src-message-parameter-surface-and-iteration-gates),
 [group footprint](../../../docs/sources/inbound-handbacks.md#inbound-2026-09-30a-message-reference-admission)). -/
-def messageUnstarredReference? (condition : ValidationCondition model) (field : FieldId) :
+@[no_expose] def messageUnstarredReference? (condition : ValidationCondition model) (field : FieldId) :
     Option Bool :=
   errorReferenceFor? condition field { kind := .unstarred (model.fieldRepeatableScope field) }
 
@@ -493,16 +497,16 @@ private def groupTargetReferences : ValidationCondition model → GroupPath → 
       groupTargetReferences left target ++ groupTargetReferences right target
 
 /-- Whether the condition references the group error target `target`. -/
-def referencesGroupTarget (condition : ValidationCondition model) (target : GroupPath) : Bool :=
+@[no_expose] def referencesGroupTarget (condition : ValidationCondition model) (target : GroupPath) : Bool :=
   !(groupTargetReferences condition target).isEmpty
 
 /-- Whether only the root group references `target`. Measured only where `target` is the root itself
 ([root-target checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-root-error-target)). -/
-def rootOnlyGroupTargetReference (condition : ValidationCondition model) (target : GroupPath) : Bool :=
+@[no_expose] def rootOnlyGroupTargetReference (condition : ValidationCondition model) (target : GroupPath) : Bool :=
   (groupTargetReferences condition target).all (·.isRoot)
 
 /-- Whether some reference to the group error target binds `level`. -/
-def groupTargetReferenceAt (condition : ValidationCondition model) (target : GroupPath)
+@[no_expose] def groupTargetReferenceAt (condition : ValidationCondition model) (target : GroupPath)
     (level : RepeatableLevel) : Bool :=
   (groupTargetReferences condition target).any fun reference =>
     (model.repeatableScopeForGroupPath reference.path).contains level

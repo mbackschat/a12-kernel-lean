@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.SemanticIndexColumn
-import A12Kernel.Semantics.MessagePointer
+module
+
+public import A12Kernel.Semantics.SemanticIndexColumn
+public import A12Kernel.Semantics.MessagePointer
+
+@[expose] public section
 
 /-! # Message-pointer semantic-index cache
 

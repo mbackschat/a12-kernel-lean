@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+
+public section
 
 /-! # Repeatable Enumeration `FirstFilledValue`
 

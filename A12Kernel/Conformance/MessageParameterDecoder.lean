@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Conformance.ValidationMessageAuthoring
+module
+
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Conformance.ValidationMessageAuthoring
+public meta import A12Kernel.Conformance.ValidationMessageAuthoring
+
+@[expose] public section
 
 /-! # The message parameter decoder's acceptance matrix
 

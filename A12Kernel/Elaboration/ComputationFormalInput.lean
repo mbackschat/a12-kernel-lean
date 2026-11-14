@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Elaboration.ComputationGroupDependency
-import A12Kernel.Semantics.ComputationMessage
+module
+
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Elaboration.ComputationGroupDependency
+public import A12Kernel.Semantics.ComputationMessage
+
+public section
 
 /-! # Checked direct-field computation formal-input inventory
 

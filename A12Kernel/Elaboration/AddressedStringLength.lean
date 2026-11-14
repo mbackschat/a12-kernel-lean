@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.AddressedNumericLeaf
+module
+
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+
+public section
 
 /-! # Repeatable String `Length` — one checked evaluated String source over the shared addressed numeric placement and scalar evaluator. -/
 

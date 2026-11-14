@@ -1,14 +1,18 @@
-import A12Kernel.Reference.Dm.LowerStringCore
-import A12Kernel.Elaboration.FirstFilledFieldSource
-import A12Kernel.Reference.Dm.LowerFlat
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Reference.Dm.LowerHavingTemporal
-import A12Kernel.Elaboration.IndexKeyShape
-import A12Kernel.Semantics.NumericInput
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.TokenEntityList
-import A12Kernel.Elaboration.NumericAggregate.Products
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+module
+
+public import A12Kernel.Reference.Dm.LowerStringCore
+public import A12Kernel.Elaboration.FirstFilledFieldSource
+public import A12Kernel.Reference.Dm.LowerFlat
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Reference.Dm.LowerHavingTemporal
+public import A12Kernel.Elaboration.IndexKeyShape
+public import A12Kernel.Semantics.NumericInput
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Elaboration.NumericAggregate.Products
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+
+@[expose] public section
 
 /-! # Reading correlated filter bodies
 
@@ -68,7 +72,7 @@ private def lowerHavingNumericField (source : Expr) : Lowering SurfaceHavingNume
 
 /-- One numeric expression modelled as a set expression, a `SumOfTerms` term, over the filter
 body's atoms. -/
-def lowerHavingNumericTerm (expression : Expr) : Lowering (AuthoredNumericExpr SurfaceHavingNumericAtom) :=
+@[no_expose] def lowerHavingNumericTerm (expression : Expr) : Lowering (AuthoredNumericExpr SurfaceHavingNumericAtom) :=
   lowerNumericExpr lowerHavingNumericAtom lowerHavingNumericField expression
 
 
@@ -171,7 +175,7 @@ private def isRangeConstruction : Expr → Bool
 
 /-- A filter comparison uses the shared numeric expression reader over correlated field and
 repetition atoms. Typed field pairs, Boolean/text literals and presence retain their operand domains. -/
-partial def lowerHaving (expression : Expr) (typing : Option (FlatModel × GroupPath) := none) :
+@[no_expose] partial def lowerHaving (expression : Expr) (typing : Option (FlatModel × GroupPath) := none) :
     Lowering SurfaceCorrelatedHaving := match expression with
   | .custom name quoted => do
       let spelling := if quoted then CustomConditionNameSpelling.quoted name else .unquoted name

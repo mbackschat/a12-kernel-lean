@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # A validation rule read backwards as a repeatability declaration
 

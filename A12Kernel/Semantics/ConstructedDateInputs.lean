@@ -1,10 +1,14 @@
-import A12Kernel.Semantics.FullDateInputFormat
-import A12Kernel.Semantics.CalendarExpression
-import A12Kernel.Semantics.BaseYearDateSource
-import A12Kernel.Semantics.ConstructedDateDay
-import A12Kernel.Semantics.DateTimeComparison
-import A12Kernel.Semantics.TemporalNumericInput
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.FullDateInputFormat
+public import A12Kernel.Semantics.CalendarExpression
+public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.ConstructedDateDay
+public import A12Kernel.Semantics.DateTimeComparison
+public import A12Kernel.Semantics.TemporalNumericInput
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -290,7 +294,7 @@ private def availableAmount? : CheckedConstructedDateComponent → Option Int
 /-- Read Day, Month, and Year in generated argument order before applying a profile
     consumer. Computation stops on formal poison; validation evaluates later arguments, whose
     conversion may still throw, before retaining the first formal cause (spec/05 §3). -/
-def ResolvedConstructedDateComponents.evaluateComponentsWith [Monad m] (checked : ResolvedConstructedDateComponents Source)
+@[no_expose] def ResolvedConstructedDateComponents.evaluateComponentsWith [Monad m] (checked : ResolvedConstructedDateComponents Source)
     (readSource : Source → m CheckedConstructedDateComponent)
     (phase : Phase := .computation) :
     m ConstructedDateObservation := do

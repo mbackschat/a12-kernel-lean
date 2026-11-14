@@ -1,4 +1,9 @@
-import A12Kernel.Proofs.RepeatableNumberAggregateMixedRunRelation
+module
+
+public import A12Kernel.Proofs.RepeatableNumberAggregateMixedRunRelation
+public meta import A12Kernel.Proofs.RepeatableNumberAggregateMixedRunRelation
+
+@[expose] public section
 
 /-! # Aggregate-seeded mixed scalar-run locks -/
 

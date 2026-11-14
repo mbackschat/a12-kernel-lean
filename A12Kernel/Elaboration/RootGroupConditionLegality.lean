@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # The form-level condition constructs, and the two classes an A12 model draws from them
 
 The condition language carries a family of **form-level** constructs — six keywords naming a root

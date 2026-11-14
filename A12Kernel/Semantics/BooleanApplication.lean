@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.ScalarText
-import A12Kernel.Document
+module
+
+public import A12Kernel.Semantics.ScalarText
+public import A12Kernel.Document
+
+@[expose] public section
 
 /-! # Typed Boolean and Confirm computation outcomes and target-state application
 

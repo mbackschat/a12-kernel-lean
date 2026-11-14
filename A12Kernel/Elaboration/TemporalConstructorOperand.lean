@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A temporal constructor's operand gate is per position, and its two refusal classes say *why*
 
 `Date`, `Time`, and `DateTime` each have ordered operands, and the Kernel checks every position

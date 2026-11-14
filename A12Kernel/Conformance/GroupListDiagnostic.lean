@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationCondition
+public meta import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.GroupListDiagnostic — group-list admission diagnostic identity
 

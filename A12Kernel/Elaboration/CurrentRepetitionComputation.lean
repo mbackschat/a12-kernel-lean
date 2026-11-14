@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.CurrentRepetition
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Elaboration.CurrentRepetition
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Semantics.NumericDependency
+
+public section
 
 /-! # CurrentRepetition Number cascade -/
 

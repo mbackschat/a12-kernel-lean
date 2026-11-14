@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Elaboration.HavingNumberAggregate
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+public import A12Kernel.Elaboration.HavingNumberAggregate
+public meta import A12Kernel.Elaboration.HavingNumberAggregate
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingAggregateExtent
 open A12Kernel

@@ -1,10 +1,14 @@
-import A12Kernel.Semantics.HavingNumericAtom
-import A12Kernel.Semantics.HavingFirstFilled
-import A12Kernel.Semantics.HavingGroupCount
-import A12Kernel.Semantics.HavingNumericProduct
-import A12Kernel.Semantics.HavingCollectionCount
-import A12Kernel.Semantics.HavingNumberAggregate
-import A12Kernel.Semantics.HavingTemporalExpression
+module
+
+public import A12Kernel.Semantics.HavingNumericAtom
+public import A12Kernel.Semantics.HavingFirstFilled
+public import A12Kernel.Semantics.HavingGroupCount
+public import A12Kernel.Semantics.HavingNumericProduct
+public import A12Kernel.Semantics.HavingCollectionCount
+public import A12Kernel.Semantics.HavingNumberAggregate
+public import A12Kernel.Semantics.HavingTemporalExpression
+
+@[expose] public section
 
 /-! Correlated numeric atoms and phase-specific checked reads. -/
 
@@ -117,7 +121,7 @@ def HavingNumberRef.resolveIn (reference : HavingNumberRef)
 private def malformedCorrelationCell : CheckedCell :=
   { rawPresent := true, parsed := none, findings := [.malformed] }
 
-def SingleGroupValidationContext.asCorrelationContext
+@[no_expose] def SingleGroupValidationContext.asCorrelationContext
     (context : SingleGroupValidationContext) : CorrelationContext where
   read env field :=
     match env.uniqueRowAt? context.group with

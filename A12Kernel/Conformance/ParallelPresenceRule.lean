@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ParallelPresenceRule
-import A12Kernel.Elaboration.ParallelFieldRule
+module
+
+public import A12Kernel.Elaboration.ParallelPresenceRule
+public meta import A12Kernel.Elaboration.ParallelPresenceRule
+public import A12Kernel.Elaboration.ParallelFieldRule
+public meta import A12Kernel.Elaboration.ParallelFieldRule
+
+@[expose] public section
 
 /-! # Bounded parallel presence-rule locks -/
 

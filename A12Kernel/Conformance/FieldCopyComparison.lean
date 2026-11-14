@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.NumericComputation.Target
-import A12Kernel.Elaboration.EnumerationComputation
-import A12Kernel.Elaboration.FullDateComputation
+module
+
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.NumericComputation.Target
+public meta import A12Kernel.Elaboration.NumericComputation.Target
+public import A12Kernel.Elaboration.EnumerationComputation
+public meta import A12Kernel.Elaboration.EnumerationComputation
+public import A12Kernel.Elaboration.FullDateComputation
+public meta import A12Kernel.Elaboration.FullDateComputation
+
+@[expose] public section
 
 /-! # A field copied into a field of another kind: the generated comparison's classes
 
@@ -60,7 +68,7 @@ private def wide :=
   decl 41 "Wide" .enumeration (some { storedTokens := ["OPEN", "CLOSED", "PENDING"] })
 
 /-- The measured eleven-kind model, shared with the [condition-class locks](ConditionDiagnostic.lean). -/
-def model : FlatModel := { fields := declarations ++ [swapped, wide] }
+@[no_expose] def model : FlatModel := { fields := declarations ++ [swapped, wide] }
 
 private def idOf (name : String) : FieldId :=
   (model.fields.find? (·.name == name)).map (·.id) |>.getD 0

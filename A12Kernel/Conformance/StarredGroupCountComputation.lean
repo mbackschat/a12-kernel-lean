@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.GroupPresence
+module
+
+public import A12Kernel.Semantics.GroupPresence
+
+@[expose] public section
 
 /-! # The computation arm's starred group-count operand
 

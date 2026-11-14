@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+public section
 
 /-! # Exact-address repeatable DateTime calendar-day shifts
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StarNumberValueList
+module
+
+public import A12Kernel.Elaboration.StarNumberValueList
+import all A12Kernel.Elaboration.StarNumberValueList
+
+@[expose] public section
 
 /-! # Checked nested Number-star value-list laws
 

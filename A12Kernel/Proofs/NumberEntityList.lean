@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Proofs.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Proofs.CheckedStarDocument
+import all A12Kernel.Elaboration.NumberEntityList
+import all A12Kernel.Proofs.CheckedStarDocument
+
+@[expose] public section
 
 /-! # Shared checked Number entity-list laws -/
 

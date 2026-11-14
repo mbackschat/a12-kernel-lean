@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.TemporalFormat
+module
+
+public import A12Kernel.Semantics.TemporalFormat
+import all A12Kernel.Semantics.TemporalFormat
+
+@[expose] public section
 
 /-! # Temporal format-admission laws -/
 

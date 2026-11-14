@@ -1,9 +1,13 @@
-import A12Kernel.Semantics.CalendarExpression
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.OmittingDateInput
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.TemporalTarget
+module
+
+public import A12Kernel.Semantics.CalendarExpression
+public import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.OmittingDateInput
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.TemporalTarget
+
+@[expose] public section
 
 /-! # Checked temporal declaration policy
 

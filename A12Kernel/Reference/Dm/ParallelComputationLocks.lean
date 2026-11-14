@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.ComputeMessages
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.ComputeMessages
+public meta import A12Kernel.Reference.Dm.ComputeMessages
+
+@[expose] public section
 
 /-! # Parallel numeric reader and mixed-plan locks
 

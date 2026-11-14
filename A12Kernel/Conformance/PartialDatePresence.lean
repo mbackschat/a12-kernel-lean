@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.ScalarComputationRunResult
-import A12Kernel.Elaboration.PartialDateInput
-import A12Kernel.Semantics.FieldFillQuantifier
-import A12Kernel.Semantics.Required
-import A12Kernel.Elaboration.TemporalValuesNotUnique
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+public meta import A12Kernel.Elaboration.ScalarComputationRunResult
+public import A12Kernel.Elaboration.PartialDateInput
+public meta import A12Kernel.Elaboration.PartialDateInput
+public import A12Kernel.Semantics.FieldFillQuantifier
+public meta import A12Kernel.Semantics.FieldFillQuantifier
+public import A12Kernel.Semantics.Required
+public meta import A12Kernel.Semantics.Required
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public meta import A12Kernel.Elaboration.TemporalValuesNotUnique
+
+@[expose] public section
 
 /-! # Presence of a partially known Date
 

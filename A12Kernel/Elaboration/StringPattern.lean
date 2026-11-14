@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.StringPattern
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.StringPattern
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.StringPattern — checked two-stage pattern admission
 

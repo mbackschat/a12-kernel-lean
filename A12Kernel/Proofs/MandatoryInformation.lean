@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.MandatoryInformation
+module
+
+public import A12Kernel.Semantics.MandatoryInformation
+import all A12Kernel.Semantics.MandatoryInformation
+
+@[expose] public section
 
 /-! # Mandatory-information derivation laws -/
 

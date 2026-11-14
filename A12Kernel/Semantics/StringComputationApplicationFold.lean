@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.StringComputationRunResult
+module
+
+public import A12Kernel.Semantics.StringComputationRunResult
+
+@[expose] public section
 
 /-! # String application to a supplied target-state projection -/
 

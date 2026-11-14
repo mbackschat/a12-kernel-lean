@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.PartialValidation
+module
+
+public import A12Kernel.Semantics.PartialValidation
+public meta import A12Kernel.Semantics.PartialValidation
+
+@[expose] public section
 
 /-! # Flat, nonrepeatable partial-validation separating cases -/
 

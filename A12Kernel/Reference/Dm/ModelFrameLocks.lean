@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.ModelConsistencyRead
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Elaboration.DeclarationReport
+module
+
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Elaboration.DeclarationReport
+public meta import A12Kernel.Elaboration.DeclarationReport
+
+@[expose] public section
 
 /-! # How the DM-JSON readers bind a model's frame
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeMixedShiftComputation
+module
+
+public import A12Kernel.Elaboration.DateTimeMixedShiftComputation
+import all A12Kernel.Elaboration.DateTimeMixedShiftComputation
+
+@[expose] public section
 
 /-! # Checked mixed DateTime shift computation laws -/
 

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledJoin
-import A12Kernel.Proofs.AddressedEnumerationComputation
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledJoin
+public import A12Kernel.Proofs.AddressedEnumerationComputation
+import all A12Kernel.Elaboration.AddressedEnumerationFirstFilledJoin
+import all A12Kernel.Proofs.AddressedEnumerationComputation
+
+@[expose] public section
 
 /-! # Two-producer Enumeration `FirstFilledValue` join laws -/
 

@@ -1,6 +1,10 @@
-import Lean.Data.Json
-import A12Kernel.Semantics.String
-import A12Kernel.Elaboration.DeclarationAdmission
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Semantics.String
+public import A12Kernel.Elaboration.DeclarationAdmission
+
+@[expose] public section
 
 /-! # How the Kernel's DM-JSON binding reads a member that is not text
 
@@ -99,7 +103,7 @@ private def respelledToken (token : String) : Except String String := do
 its plain spelling does. Every other character, and every token that is no strict JSON number, passes
 through for the JSON parser to judge, except that a token past `modelNumberLengthLimit` characters refuses
 the model. -/
-def respellExponentTokens (text : String) : Except String String := do
+@[no_expose] def respellExponentTokens (text : String) : Except String String := do
   let mut state := ModelLexState.plain
   let mut token := ""
   let mut output := ""
@@ -173,7 +177,7 @@ private def parseJavaInt? (text : String) : Option Int := do
   if value < intMinimum || intMaximum < value then none else pure value
 
 /-- A boxed `Integer` member: `none` for absence, `null`, a blank text and the text `null`. -/
-def intMember? (json : Json) (key : String) : Except String (Option Int) :=
+@[no_expose] def intMember? (json : Json) (key : String) : Except String (Option Int) :=
   match json.getObjVal? key with
   | .error _ | .ok .null => pure none
   | .ok (.num number) =>
@@ -194,7 +198,7 @@ def intMember? (json : Json) (key : String) : Except String (Option Int) :=
 
 /-- A primitive `int` member: `none` for absence only. JSON `null`, a blank text and the text `null`, which
 a boxed `Integer` reads as no value, leave no model here. -/
-def primitiveIntMember? (json : Json) (key : String) : Except String (Option Int) :=
+@[no_expose] def primitiveIntMember? (json : Json) (key : String) : Except String (Option Int) :=
   match json.getObjVal? key with
   | .ok .null => throw s!"{key} null"
   | .ok (.str text) => if absentText text then throw s!"{key} {text}" else intMember? json key

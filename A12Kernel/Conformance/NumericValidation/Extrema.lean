@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.NumericValidation.Support
+module
+
+public import A12Kernel.Conformance.NumericValidation.Support
+public meta import A12Kernel.Conformance.NumericValidation.Support
+
+@[expose] public section
 
 /-! # Checked numeric-validation extrema locks -/
 

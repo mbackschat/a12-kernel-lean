@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.Flat.Types
-import A12Kernel.Elaboration.TimeLiteral
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.TemporalTarget
+module
+
+public import A12Kernel.Elaboration.Flat.Types
+public import A12Kernel.Elaboration.TimeLiteral
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.TemporalTarget
+
+public section
 
 /-! # Checked Time stored input
 

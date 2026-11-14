@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # The four auto-generated rules, and the three projections that disagree about them
 
 The Kernel generates validation rules from model declarations rather than from authored conditions:

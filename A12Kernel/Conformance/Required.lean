@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Required
+module
+
+public import A12Kernel.Semantics.Required
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Absolute-required conformance locks
 

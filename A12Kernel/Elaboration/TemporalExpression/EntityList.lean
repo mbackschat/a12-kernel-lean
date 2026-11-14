@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.TemporalExpression.ReadContext
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.TemporalExpression.ReadContext
+public import A12Kernel.Semantics.ComputationCondition
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -181,7 +185,7 @@ private def readPartialOperand (partialRead : TemporalPartialReadContext model) 
 
 /-- Computation stops at the first reached poison. Filter lookahead stays owned by the shared
 Having scanner; validation keeps its eager candidate selection (spec/05 and spec/09). -/
-def evalScalar (source : CheckedTemporalExtremumOperands model) (operator : TemporalExtremumOp)
+@[no_expose] def evalScalar (source : CheckedTemporalExtremumOperands model) (operator : TemporalExtremumOp)
     (phase : Phase) (context : ScalarComputationContext)
     (partialRead? : Option (TemporalPartialReadContext model) := none) :
     Except ScalarTemporalEvaluationFault (SimpleComparisonOperand ScalarTemporalValue) := do

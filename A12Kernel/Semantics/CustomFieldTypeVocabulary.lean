@@ -1,4 +1,8 @@
-import A12Kernel.Cell
+module
+
+public import A12Kernel.Cell
+
+@[expose] public section
 
 /-! # The registered custom field types and their refusal vocabulary
 

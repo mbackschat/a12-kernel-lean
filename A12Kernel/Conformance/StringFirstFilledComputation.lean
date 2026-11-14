@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DocumentComputationStep
+module
+
+public import A12Kernel.Elaboration.DocumentComputationStep
+public meta import A12Kernel.Elaboration.DocumentComputationStep
+
+@[expose] public section
 
 /-! # Direct one-star ordinary String `FirstFilledValue` locks -/
 

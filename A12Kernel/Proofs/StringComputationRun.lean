@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputationRun
+module
+
+public import A12Kernel.Elaboration.StringComputationRun
+import all A12Kernel.Elaboration.StringComputationRun
+
+@[expose] public section
 
 /-! # Checked String-computation run laws
 

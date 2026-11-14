@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComparisonEntry
+module
+
+public import A12Kernel.Elaboration.ComparisonEntry
+public meta import A12Kernel.Elaboration.ComparisonEntry
+
+@[expose] public section
 
 /-! # Comparison-entry separators
 

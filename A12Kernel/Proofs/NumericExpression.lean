@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.NumericExpression
+module
+
+public import A12Kernel.Elaboration.NumericExpression
+import all A12Kernel.Elaboration.NumericExpression
+import all A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 /-! # Numeric-expression lowering laws -/
 

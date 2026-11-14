@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.HavingTemporalTypes
-import A12Kernel.Semantics.ScalarTemporalDifference
+module
+
+public import A12Kernel.Semantics.HavingTemporalTypes
+public import A12Kernel.Semantics.ScalarTemporalDifference
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -96,7 +100,7 @@ private def timeReferenceSlots : HavingTimeComponents → List (HavingFieldListS
   | .second hour minute second => timeComponentReferenceSlots hour ++ timeComponentReferenceSlots minute ++ timeComponentReferenceSlots second
 end
 
-def referenceSlots (source : HavingTemporalExpression) : List (HavingFieldListSlot HavingTemporalExpressionRef) :=
+@[no_expose] def referenceSlots (source : HavingTemporalExpression) : List (HavingFieldListSlot HavingTemporalExpressionRef) :=
   coreReferenceSlots source.core
 
 def references (source : HavingTemporalExpression) : List HavingTemporalExpressionRef :=
@@ -342,12 +346,12 @@ termination_by sizeOf components
 decreasing_by all_goals first | decreasing_tactic | omega | (simp_all +arith; omega)
 end
 
-def evaluate (source : HavingTemporalExpression) (phase : Phase)
+@[no_expose] def evaluate (source : HavingTemporalExpression) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
     Except Error (SimpleComparisonOperand ScalarTemporalValue) :=
   evaluateCore source.profile source.baseYear phase context frame source.core
 
-def observeConstructedDate (source : HavingConstructedDate) (phase : Phase)
+@[no_expose] def observeConstructedDate (source : HavingConstructedDate) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error ConstructedDateObservation := do
   let (observation, relevance) ← observeDateComponents source.components.profile source.baseYear phase context frame source.components
   match observation with
@@ -418,7 +422,7 @@ private def read (comparison : HavingTemporalComparison) (source : HavingTempora
           .value (.instant date.instant) given else value
     | _ => value)
 
-def evalValidationRead (comparison : HavingTemporalComparison)
+@[no_expose] def evalValidationRead (comparison : HavingTemporalComparison)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error Verdict := do
   let left ← comparison.read comparison.left .validation context frame
   let right ← comparison.read comparison.right .validation context frame
@@ -426,7 +430,7 @@ def evalValidationRead (comparison : HavingTemporalComparison)
     | .value .nonRelevant _, _ | _, .value .nonRelevant _ => .unknown
     | _, _ => evalSymmetricComparison (ScalarTemporalValue.holds comparison.operator) left right)
 
-def evalComputationRead (comparison : HavingTemporalComparison)
+@[no_expose] def evalComputationRead (comparison : HavingTemporalComparison)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error ComputationConditionResult :=
   evalComputationComparisonExcept (ScalarTemporalValue.holds comparison.operator)
     (comparison.read comparison.left .computation context frame)

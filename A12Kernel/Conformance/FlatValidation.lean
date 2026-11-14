@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public meta import A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Flat validation conformance locks -/
 

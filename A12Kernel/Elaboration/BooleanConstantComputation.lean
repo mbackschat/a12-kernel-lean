@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
-import A12Kernel.Elaboration.BooleanComputationResult
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Elaboration.AddressedRepeatableTarget
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
+public import A12Kernel.Elaboration.BooleanComputationResult
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+
+public section
 
 /-! # Boolean and Confirm constant-computation checking, execution, and result application -/
 

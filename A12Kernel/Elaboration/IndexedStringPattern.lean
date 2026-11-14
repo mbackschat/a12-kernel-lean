@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Elaboration.SemanticIndex
+module
+
+public import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.SemanticIndex
+
+@[expose] public section
 
 namespace A12Kernel
 

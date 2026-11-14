@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.RepetitionNotUnique
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Elaboration.RepetitionNotUnique
+public meta import A12Kernel.Elaboration.RepetitionNotUnique
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+
+@[expose] public section
 
 /-! # Checked nested heterogeneous `RepetitionNotUnique` locks -/
 

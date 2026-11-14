@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.ScalarText
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.ScalarText
+public meta import A12Kernel.Semantics.ScalarText
+
+@[expose] public section
 
 /-! # Stored Boolean and Confirm text locks
 

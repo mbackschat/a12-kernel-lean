@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StarStringValueList
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Elaboration.StarStringValueList
+public meta import A12Kernel.Elaboration.StarStringValueList
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+
+@[expose] public section
 
 /-! # Checked nested String-star literal value-list locks -/
 

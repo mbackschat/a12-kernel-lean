@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.DeclaredPartialFields
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.TemporalExpression
-import A12Kernel.Semantics.DateRangeComparison
-import A12Kernel.Semantics.FirstFilledDate
+module
+
+public import A12Kernel.Elaboration.DeclaredPartialFields
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.TemporalExpression
+public import A12Kernel.Semantics.DateRangeComparison
+public import A12Kernel.Semantics.FirstFilledDate
+
+public section
 
 /-! # Typed first-filled validation comparisons
 

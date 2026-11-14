@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+module
+
+public import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+public meta import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable DateTime calendar-day shift locks -/
 

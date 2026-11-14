@@ -1,7 +1,11 @@
-import A12Kernel.Reference.Dm.HavingTemporalAdmission
-import A12Kernel.Elaboration.ConstructedDateComponents
-import A12Kernel.Elaboration.TimeComponentAdmission
-import A12Kernel.Elaboration.TemporalConstructorOperand
+module
+
+public import A12Kernel.Reference.Dm.HavingTemporalAdmission
+public import A12Kernel.Elaboration.ConstructedDateComponents
+public import A12Kernel.Elaboration.TimeComponentAdmission
+public import A12Kernel.Elaboration.TemporalConstructorOperand
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 
@@ -77,7 +81,7 @@ private def checkRawConstructorComponent (model : FlatModel) (constructor : Temp
       if reference.category.isSome then refuse "Having" KernelStaticDiagnostic.categoryNotAllowed.kernelCode
       if !constructorFieldAdmitted model position declaration then refuse "Having" KernelStaticDiagnostic.wrongDateFormatForOp.kernelCode
 
-def rawComponentConstructorType (model : FlatModel) (constructor : TemporalConstructor)
+@[no_expose] def rawComponentConstructorType (model : FlatModel) (constructor : TemporalConstructor)
     (sources : List RawConstructorComponent) : Lowering NumericOperandType := do
   -- CheckDatumKonstruktImpl checks day and month before consulting the model Base Year.
   if constructor == .dateTime || !operandCountAdmitted constructor sources.length true then

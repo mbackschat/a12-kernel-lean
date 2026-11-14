@@ -1,6 +1,10 @@
-import A12Kernel.Evidence.ObservationBundle
-import A12Kernel.Process.Sha256
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Evidence.ObservationBundle
+public import A12Kernel.Process.Sha256
+public import A12Kernel.Semantics.StringCascade
+
+@[expose] public section
 
 /-! # Compact direct String-cascade observation family
 
@@ -161,7 +165,7 @@ private def expectedInputs : List (String × Input) := [
   ("source-absent-mid-absent", { source := none, priorMid := .empty, priorOut := stale }),
   ("source-abcd-mid-old", { source := some "ABCD", priorMid := priorValue "OLD" (by decide), priorOut := stale })]
 
-def decodeFamily (family : ObservationBundle.Family) : Except String (List Case) := do
+@[no_expose] def decodeFamily (family : ObservationBundle.Family) : Except String (List Case) := do
   if family.id != familyId || family.projectionId != projectionId ||
       family.projectionVersion != projectionVersion then
     throw "direct-cascade family compatibility identity differs"
@@ -250,7 +254,7 @@ abbrev CascadeEvaluator :=
   StringDirectCascade → StringComputationContext →
     Except StringDirectCascadeFault StringDirectCascadeResult
 
-def replayWith (evaluate : CascadeEvaluator) (input : Input) : Except String Observation := do
+@[no_expose] def replayWith (evaluate : CascadeEvaluator) (input : Input) : Except String Observation := do
   let result ← match evaluate (cascade input) (computationContext input) with
     | .ok result => pure result
     | .error fault => throw s!"direct cascade left the admitted fragment: {repr fault}"
@@ -274,7 +278,7 @@ private def ioOrThrow (context : String) : Except String α → IO α
   | .ok value => pure value
   | .error error => throw (IO.userError s!"{context}: {error}")
 
-def checkArtifacts (captureRoot : System.FilePath) : IO Nat := do
+@[no_expose] def checkArtifacts (captureRoot : System.FilePath) : IO Nat := do
   let path := captureRoot / bundleFile
   let actualSha256 ← A12Kernel.Process.Sha256.file path
   if actualSha256 != bundleSha256 then

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ComputationMessage
+module
+
+public import A12Kernel.Semantics.ComputationMessage
+public meta import A12Kernel.Semantics.ComputationMessage
+
+@[expose] public section
 
 /-! # Computation-message pointer and Number-result locks -/
 

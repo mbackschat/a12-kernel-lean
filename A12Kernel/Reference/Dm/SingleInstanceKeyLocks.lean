@@ -1,9 +1,19 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Keys over a root or fixed-group index
 

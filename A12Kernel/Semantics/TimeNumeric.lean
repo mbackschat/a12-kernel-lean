@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateTime
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.DateTime
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Typed Time and DateTime numeric-component projection
 

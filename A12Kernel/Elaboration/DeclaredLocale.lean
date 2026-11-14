@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A12Kernel.Elaboration.DeclaredLocale — a locale as the Kernel's reader builds it
 
 The Kernel reads every locale spelling, a header's declared codes and each localized-text entry alike, into
@@ -42,7 +46,7 @@ sequence ending before the first subtag that is not 1–8 ASCII letters or digit
 and no kept subtag but such a sequence is tagged with no language. The locales the JDK tags specially,
 "ja_JP_JP" and "th_TH_TH", never reach it: kernel 31.1.1 builds no model declaring one, so `jdkTagged`
 refuses them first. -/
-def languageTag (locale : ParsedLocale) : String :=
+@[no_expose] def languageTag (locale : ParsedLocale) : String :=
   let languageWellFormed := (2 ≤ locale.language.length && locale.language.length ≤ 8) && asciiLetters locale.language
   let country :=
     if (locale.country.length == 2 && asciiLetters locale.country) ||

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringPatternMessage
-import A12Kernel.Proofs.ValidationMessageAuthoring
+module
+
+public import A12Kernel.Elaboration.StringPatternMessage
+public import A12Kernel.Proofs.ValidationMessageAuthoring
+import all A12Kernel.Elaboration.StringPatternMessage
+import all A12Kernel.Proofs.ValidationMessageAuthoring
+
+@[expose] public section
 
 /-! # String-pattern message producer laws
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateRangeOverlap
+module
+
+public import A12Kernel.Semantics.DateRangeOverlap
+public meta import A12Kernel.Semantics.DateRangeOverlap
+
+@[expose] public section
 
 /-! # Resolved Date-range overlap executable locks
 

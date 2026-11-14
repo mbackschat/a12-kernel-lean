@@ -1,7 +1,11 @@
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Core
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Core
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Resolved Date-range overlap operators
 

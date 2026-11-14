@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.DateConstantTarget
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.AddressedRepeatableTarget
+module
+
+public import A12Kernel.Elaboration.DateConstantTarget
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+
+public section
 
 namespace A12Kernel
 

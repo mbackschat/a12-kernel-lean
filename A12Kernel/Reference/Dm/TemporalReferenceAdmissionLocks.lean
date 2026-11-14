@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.Validate
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+
+@[expose] public section
 
 namespace A12Kernel.Dm.TemporalReferenceAdmissionLocks
 

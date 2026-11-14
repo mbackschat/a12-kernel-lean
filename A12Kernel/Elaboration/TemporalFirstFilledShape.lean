@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.FirstFilledPlacement
+module
+
+public import A12Kernel.Elaboration.FirstFilledPlacement
+
+public section
 
 /-! # Shared temporal `FirstFilledValue` carrier site
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.AddressedDateTimeSubdayShiftComputation
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedDateTimeSubdayShiftComputation
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+public section
 
 /-! # Repeatable Number-to-DateTime shift cascade
 

@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Compute
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+
+@[expose] public section
 
 namespace A12Kernel.Dm.RootReferenceAdmissionLocks
 

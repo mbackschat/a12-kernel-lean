@@ -1,29 +1,38 @@
-import A12Kernel.Semantics.StringCascade
-import A12Kernel.Elaboration.ComputationNumericGuard
-import A12Kernel.Elaboration.BooleanConstantComputation
-import A12Kernel.Elaboration.BooleanFirstFilledComputation
-import A12Kernel.Elaboration.CustomFirstFilledComputation
-import A12Kernel.Elaboration.DateRangeConstructionComputation
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
-import A12Kernel.Elaboration.DateTimeFirstFilledComputation
-import A12Kernel.Elaboration.DateTimeDayShiftComputation
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
-import A12Kernel.Elaboration.DateFromDateTime
-import A12Kernel.Elaboration.DateTimeMixedShiftComputation
-import A12Kernel.Elaboration.StringFirstFilledComputation
-import A12Kernel.Elaboration.TimeFromDateTimeComputation
-import A12Kernel.Elaboration.EnumerationComputation
-import A12Kernel.Elaboration.SuppressedEnumerationCalculation
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
-import A12Kernel.Elaboration.ExactTokenComputationResult
-import A12Kernel.Elaboration.FullDateComputation
-import A12Kernel.Elaboration.DateLiteralComputation
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
-import A12Kernel.Elaboration.OmittingDateInput
-import A12Kernel.Elaboration.TimeComputation
-import A12Kernel.Elaboration.TimeFirstFilledComputation
-import A12Kernel.Elaboration.TemporalExpression
+module
+
+public import A12Kernel.Semantics.StringCascade
+public import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Elaboration.BooleanConstantComputation
+public import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public import A12Kernel.Elaboration.CustomFirstFilledComputation
+public import A12Kernel.Elaboration.DateRangeConstructionComputation
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+public import A12Kernel.Elaboration.DateTimeDayShiftComputation
+public import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
+public import A12Kernel.Elaboration.DateFromDateTime
+public import A12Kernel.Elaboration.DateTimeMixedShiftComputation
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public import A12Kernel.Elaboration.TimeFromDateTimeComputation
+public import A12Kernel.Elaboration.EnumerationComputation
+public import A12Kernel.Elaboration.SuppressedEnumerationCalculation
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.ExactTokenComputationResult
+public import A12Kernel.Elaboration.FullDateComputation
+public import A12Kernel.Elaboration.DateLiteralComputation
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public import A12Kernel.Elaboration.OmittingDateInput
+public import A12Kernel.Elaboration.TimeComputation
+public import A12Kernel.Elaboration.TimeFirstFilledComputation
+public import A12Kernel.Elaboration.TemporalExpression
+import all A12Kernel.Elaboration.BooleanFirstFilledComputation
+import all A12Kernel.Elaboration.StringFirstFilledComputation
+import all A12Kernel.Elaboration.CustomFirstFilledComputation
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Elaboration.FirstFilledPlacement
+
+public section
 
 /-! # Whole-document computation steps
 

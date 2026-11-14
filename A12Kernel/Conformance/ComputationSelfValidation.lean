@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ComputationSelfValidation
+module
+
+public import A12Kernel.Semantics.ComputationSelfValidation
+public meta import A12Kernel.Semantics.ComputationSelfValidation
+
+@[expose] public section
 
 /-! # The implicit self-validation message's type, over a starred operand
 

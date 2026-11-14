@@ -1,5 +1,13 @@
-import A12Kernel.Elaboration.NumericAggregate
-import A12Kernel.Proofs.NumberEntityList
+module
+
+public import A12Kernel.Elaboration.NumericAggregate
+public import A12Kernel.Proofs.NumberEntityList
+import all A12Kernel.Elaboration.NumericAggregate
+import all A12Kernel.Proofs.NumberEntityList
+import all A12Kernel.Elaboration.NumericAggregate.Fields
+import all A12Kernel.Elaboration.NumericAggregate.Entities
+
+@[expose] public section
 
 /-! # Checked nonrepeatable Number aggregate lowering laws -/
 

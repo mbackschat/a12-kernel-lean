@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CustomField
+module
+
+public import A12Kernel.Elaboration.CustomField
+import all A12Kernel.Elaboration.CustomField
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldElaboration — checked custom declaration laws -/
 

@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.TemporalDistinctCount
-import A12Kernel.Elaboration.NumericAggregate.Entities
+module
+
+public import A12Kernel.Elaboration.FirstFilledValue
+public meta import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.TemporalDistinctCount
+public meta import A12Kernel.Elaboration.TemporalDistinctCount
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+
+@[expose] public section
 
 /-! # Validation consumers read a star's in-capacity extent, on full and partial validation
 

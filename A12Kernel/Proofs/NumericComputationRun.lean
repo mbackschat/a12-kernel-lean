@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.Run
-import A12Kernel.Proofs.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Run
+public import A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Elaboration.NumericComputation.Run
+import all A12Kernel.Proofs.CheckedDocument
+
+@[expose] public section
 
 /-! # Checked Number computation-run laws -/
 

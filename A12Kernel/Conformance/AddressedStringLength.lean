@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedStringLength
+module
+
+public import A12Kernel.Elaboration.AddressedStringLength
+public meta import A12Kernel.Elaboration.AddressedStringLength
+
+@[expose] public section
 
 /-! # Addressed String `Length` locks — normalized UTF-16 length, zero, poison, target rejection, and exact addresses. -/
 

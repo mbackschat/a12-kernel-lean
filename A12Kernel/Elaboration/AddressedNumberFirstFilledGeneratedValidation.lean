@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+
+@[expose] public section
 
 /-! # Repeatable Number first-filled application followed by generated validation
 
@@ -151,7 +155,7 @@ private def createdActionTarget?
         applied.createdRow
 
 /-- Execute against the immutable source, apply source-relative actions to the destination, reject any action that would create destination topology, then recompute and emit the generated rule at every existing destination target row. -/
-def executeGeneratedAppliedValidation
+@[no_expose] def executeGeneratedAppliedValidation
     (operation : CheckedAddressedNumberFirstFilledComputation model)
     (source destination : CheckedDocument model)
     (payloadAt : CellAddr → Payload)
@@ -172,7 +176,7 @@ def executeGeneratedAppliedValidation
       pure { result, applied, validation }
 
 /-- Execute against the immutable source, apply through the existing normalized two-level target topology, then recompute and emit the generated rule over every concrete materialized target leaf. -/
-def executeGeneratedMaterializedAppliedValidation
+@[no_expose] def executeGeneratedMaterializedAppliedValidation
     (operation : CheckedAddressedNumberFirstFilledComputation model)
     (source destination : CheckedDocument model)
     (payloadAt : CellAddr → Payload)

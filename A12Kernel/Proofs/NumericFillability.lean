@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.NumericFillability
-import A12Kernel.Proofs.NumericArithmetic
+module
+
+public import A12Kernel.Semantics.NumericFillability
+public import A12Kernel.Proofs.NumericArithmetic
+import all A12Kernel.Semantics.NumericFillability
+import all A12Kernel.Proofs.NumericArithmetic
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.NumericFillability — arithmetic direction laws -/
 

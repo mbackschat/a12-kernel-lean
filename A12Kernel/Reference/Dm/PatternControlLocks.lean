@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.TemporalDomainLocks
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+module
+
+public import A12Kernel.Reference.Dm.TemporalDomainLocks
+public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+
+@[expose] public section
 
 /-! # Declared patterns and pattern conditions against kernel 31.3.1
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+import all A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+
+@[expose] public section
 
 /-! # CurrentRepetition alternating Number/String chain laws -/
 

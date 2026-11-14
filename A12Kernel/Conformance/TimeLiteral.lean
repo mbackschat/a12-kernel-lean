@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.TimeLiteral
-import A12Kernel.Elaboration.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.TimeLiteral
+public meta import A12Kernel.Elaboration.TimeLiteral
+public import A12Kernel.Elaboration.ValueAsDate
+public meta import A12Kernel.Elaboration.ValueAsDate
+
+@[expose] public section
 
 /-! # Checked Time-literal locks -/
 

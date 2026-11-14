@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.FieldFillQuantifier
+module
+
+public import A12Kernel.Semantics.FieldFillQuantifier
+public meta import A12Kernel.Semantics.FieldFillQuantifier
+
+@[expose] public section
 
 /-! # `NumberOfFilledFields` locks
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.DateTimeDayShiftComputation
-import A12Kernel.Elaboration.DateTimeDayThenSubdayShiftEvaluation
-import A12Kernel.Elaboration.DateTimeSubdayThenDayShiftEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeDayShiftComputation
+public import A12Kernel.Elaboration.DateTimeDayThenSubdayShiftEvaluation
+public import A12Kernel.Elaboration.DateTimeSubdayThenDayShiftEvaluation
+
+@[expose] public section
 
 /-! # Checked mixed DateTime shift computations
 

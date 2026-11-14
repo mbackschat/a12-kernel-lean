@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StringComputationRunApplication
-import A12Kernel.Elaboration.NumericValidation.Evaluation
+module
+
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public import A12Kernel.Elaboration.NumericValidation.Evaluation
+
+@[expose] public section
 
 /-! # One-level String application followed by Length validation
 
@@ -21,7 +25,7 @@ private def OrderedNumericValidationAtom.isOrdinaryStringLength :
   | _ => false
 
 /-- Whether this bounded later-validation route contains only ordinary direct String-length atoms. Literals remain expression nodes and therefore do not appear in this predicate. -/
-def CheckedOrderedNumericComparison.supportsAppliedStringLengthValidation
+@[no_expose] def CheckedOrderedNumericComparison.supportsAppliedStringLengthValidation
     (comparison : CheckedOrderedNumericComparison model) : Bool :=
   comparison.core.left.allAtoms
       OrderedNumericValidationAtom.isOrdinaryStringLength &&
@@ -96,7 +100,7 @@ private def evaluateAppliedStringRows
 namespace StringComputationRunView
 
 /-- Apply retained String actions, then evaluate one checked direct `Length(String)` comparison at every row of the normalized finite one-level destination prefix. -/
-def evaluateOneLevelLengthAfterApplication
+@[no_expose] def evaluateOneLevelLengthAfterApplication
     (view : StringComputationRunView Message CellAddr)
     (destination : CheckedDocument model) (level : RepeatableLevel)
     (comparison : CheckedOrderedNumericComparison model) :

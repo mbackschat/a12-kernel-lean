@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericComputationRunResult
+module
+
+public import A12Kernel.Semantics.NumericComputationRunResult
+
+@[expose] public section
 
 /-! # Number application to a supplied target-state projection -/
 

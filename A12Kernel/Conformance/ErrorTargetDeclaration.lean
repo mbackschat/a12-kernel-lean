@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ErrorTargetDeclaration
+module
+
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public meta import A12Kernel.Elaboration.ErrorTargetDeclaration
+
+@[expose] public section
 
 /-! # Locks on the error-target declaration gates
 

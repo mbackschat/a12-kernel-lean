@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation
-import A12Kernel.Elaboration.NumericComputation.FormalInput
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+
+@[expose] public section
 
 /-! # Generated numeric-table formal-input composition
 
@@ -59,7 +63,7 @@ private def generatedNumericAlternativesReference
 namespace GeneratedComputationTable
 
 /-- Whether the common guard, any alternative guard, or any complete checked operation references one field. -/
-def referencesField (computation : GeneratedComputationTable
+@[no_expose] def referencesField (computation : GeneratedComputationTable
     (CheckedNumericComputationOperation model) (CheckedComputationCondition model)) (field : FieldId) : Bool :=
   optionalGeneratedGuardReferences computation.commonPrecondition field ||
     generatedNumericAlternativesReference computation.alternatives field

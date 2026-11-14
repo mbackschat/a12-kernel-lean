@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.TokenEntityValueList
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public meta import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.TokenEntityGroupOperand — the token carrier's group slot
 

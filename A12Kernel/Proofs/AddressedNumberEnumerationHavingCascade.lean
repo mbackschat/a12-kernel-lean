@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
-import A12Kernel.Proofs.AddressedEnumerationComputation
+module
+
+public import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+public import A12Kernel.Proofs.AddressedEnumerationComputation
+import all A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+import all A12Kernel.Proofs.AddressedEnumerationComputation
+
+@[expose] public section
 
 /-! # Number dependency inside Enumeration `Having` laws -/
 

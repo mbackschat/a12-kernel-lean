@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TemporalComputationResult
+module
+
+public import A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Shared scalar temporal value/clear application -/
 

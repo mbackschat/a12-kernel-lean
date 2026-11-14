@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.BooleanConstantComputation
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.RowComputationStep
+module
+
+public import A12Kernel.Elaboration.BooleanConstantComputation
+public meta import A12Kernel.Elaboration.BooleanConstantComputation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.RowComputationStep
+public meta import A12Kernel.Elaboration.RowComputationStep
+
+@[expose] public section
 
 /-! # Fixed Boolean and Confirm constant computation locks -/
 

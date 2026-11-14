@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ParallelNumericRun
+module
+
+public import A12Kernel.Elaboration.ParallelNumericRun
+
+@[expose] public section
 
 /-! # Dependency-enabled repeatable Number batch relation
 

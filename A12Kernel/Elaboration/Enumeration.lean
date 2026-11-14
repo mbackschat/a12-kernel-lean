@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.Enumeration
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.Enumeration
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.Enumeration — checked ordinary closed declarations
 
@@ -121,7 +125,7 @@ private def invalidCategory? (expectedArity : Nat) :
         | none => invalidCategory? expectedArity remaining (index + 1)
 
 /-- Validate the shared ordinary closed declaration invariants in deterministic source order. Identity displays are legal, and category tokens may repeat because category projection is many-to-one. An empty stored token is legal here, and a stored empty cell stays empty, so no cell ever holds it (empty-token capture, 2026-10-14); the kernel 31.1.1 DM reader never builds one, because the Kernel's model copy reads a declared `""` as no token, so it is no literal. A value entry with no token is refused after every other check unless it is the only one and no category is declared: kernel 31.1.1 builds that model and reads the entry as no stored value (derived-row capture of 2026-11-04, `E31_DM`), while a second such entry draws the repeated-value notification and one beside a category has no measured runtime reading. The labels of a token-less entry are judged by the label notifications before this check, so the declaration does not carry them. -/
-def EnumerationDeclaration.validate (declaration : EnumerationDeclaration) :
+@[no_expose] def EnumerationDeclaration.validate (declaration : EnumerationDeclaration) :
     Except EnumerationDeclarationError Unit :=
   if declaration.storedTokens.isEmpty then
     .error .emptyStoredDomain

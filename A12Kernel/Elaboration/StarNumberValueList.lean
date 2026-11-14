@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StarNumber
+module
+
+public import A12Kernel.Elaboration.StarNumber
+
+@[expose] public section
 
 /-! # Checked nested Number-star value lists
 
@@ -100,7 +104,7 @@ private def certifyStarNumberValueFields (model : FlatModel) :
 
 /-- Validate the model once, resolve both sides, reject repeated direct value fields
 before kind certification, and retain the existing checked star and Number-field owners. -/
-def elaborateStarNumberValueListSource (model : FlatModel)
+@[no_expose] def elaborateStarNumberValueListSource (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceStarNumberValueListSource)
     (writtenGroup : GroupPath := declaringGroup) :
     Except StarNumberValueListElabError

@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.DistinctCountSource
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.BooleanValueCount
+module
+
+public import A12Kernel.Elaboration.DistinctCountSource
+public import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.BooleanValueCount
+
+@[expose] public section
 
 /-! # Filtered shift amounts
 

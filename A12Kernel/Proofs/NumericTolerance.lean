@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.NumericTolerance
-import A12Kernel.Proofs.NumericComparison
+module
+
+public import A12Kernel.Semantics.NumericTolerance
+public import A12Kernel.Proofs.NumericComparison
+import all A12Kernel.Semantics.NumericTolerance
+import all A12Kernel.Proofs.NumericComparison
+
+@[expose] public section
 
 /-! # Fixed numeric-tolerance laws -/
 

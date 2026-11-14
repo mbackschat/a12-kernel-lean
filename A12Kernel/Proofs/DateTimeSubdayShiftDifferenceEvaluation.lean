@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
+import all A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
+
+@[expose] public section
 
 /-! # Checked DateTime sub-day shift/difference laws -/
 

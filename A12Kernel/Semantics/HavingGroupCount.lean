@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.HavingEntityList
+module
+
+public import A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -47,7 +51,7 @@ private def countInstances (operand : HavingGroupCountOperand) (phase : Phase)
 
 /-- Terminal stars never inspect cell content; a fixed terminal below a star does so once
 per in-capacity environment (spec/07 §5, ordinary `GroupCountOperandReading`). -/
-def readCount (operand : HavingGroupCountOperand) (phase : Phase)
+@[no_expose] def readCount (operand : HavingGroupCountOperand) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error (Option Nat) := do
   let some groups := context.groups | throw (context.groupUnavailable operand.source.reference.path)
   let environment := frame.envAt operand.origin
@@ -75,7 +79,7 @@ private def readTotal (phase : Phase) (context : ResolvingCorrelationContext Err
       | none => pure none
       | some count => readTotal phase context frame rest (total + count)
 
-def evaluate (phase : Phase) (context : ResolvingCorrelationContext Error)
+@[no_expose] def evaluate (phase : Phase) (context : ResolvingCorrelationContext Error)
     (frame : CorrelationFrame) (operands : List HavingGroupCountOperand) : Except Error (Option NumericOperand) := do
   let total ← readTotal phase context frame operands 0
   pure (total.bind fun count => match phase with

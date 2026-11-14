@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.IterationLegality
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.IterationLegality
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 
@@ -103,7 +107,7 @@ end
 
 /-- Inventory a body's references before certifying its base star; key-filter body errors can
 precede that base's star requirement (spec/07 §3). Own-read checks remain a precondition. -/
-def filterBodyInventoryAtLevels (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def filterBodyInventoryAtLevels (model : FlatModel) (declaringGroup : GroupPath)
     (candidate reopened : List RepeatableLevel) (expression : Expr) (nested : Bool := true) :
     Lowering (List FilterIndexedReference × Bool) :=
   expressionInventory model declaringGroup candidate reopened nested expression

@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # Catalog keys the Kernel declares but never reports
 
 [`StaticDiagnostic.lean`](StaticDiagnostic.lean) admits a class only once this project has established that the Kernel *reports* it. This module records the complement for one measured slice: catalog keys that exist, carry a localized message, and are reachable by name from a consumer's message bundle, yet correspond to no diagnostic any Kernel code path emits.

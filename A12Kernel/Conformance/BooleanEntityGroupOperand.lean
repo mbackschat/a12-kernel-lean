@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.Evaluation
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Evaluation
+public meta import A12Kernel.Elaboration.NumericComputation.Evaluation
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 /-! # Checked Boolean/Confirm group-scope entity-list carrier
 

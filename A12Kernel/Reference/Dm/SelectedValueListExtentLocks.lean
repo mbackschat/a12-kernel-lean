@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 namespace A12Kernel.Dm.SelectedValueListExtentLocks
 open Lean A12Kernel

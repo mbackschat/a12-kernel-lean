@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.Iteration
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.Iteration
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # Resolved `RepetitionNotUnique`
 

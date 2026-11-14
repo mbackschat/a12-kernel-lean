@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Conformance.MessageGroupArgument
+module
+
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Conformance.MessageGroupArgument
+public meta import A12Kernel.Conformance.MessageGroupArgument
+
+@[expose] public section
 
 /-! # Checked validation-message authoring conformance locks
 
@@ -68,7 +74,7 @@ private def branchLabel : FlatFieldDecl :=
   { id := 8, groupPath := ["Vendor", "Branch"], name := "Label",
     policy := { kind := .string } }
 
-def model : FlatModel :=
+@[no_expose] def model : FlatModel :=
   { fields := [amount, other, headAmount, forField, indexField, status,
       deepField, asideField, branchLabel, baseField] }
 
@@ -90,13 +96,13 @@ private def conditionOn? (group : GroupPath) (reference : SurfaceFieldPath) :
     Option (CheckedFlatCondition model) :=
   (elaborate model group (.fieldFilled reference)).toOption
 
-def pathTemplateOk? (group : GroupPath) (reference : SurfaceFieldPath)
+@[no_expose] def pathTemplateOk? (group : GroupPath) (reference : SurfaceFieldPath)
     (template : String) : Option Bool := do
   let condition ← conditionOn? group reference
   pure (elaborateValidationMessageTemplate model keywordProfile condition
     template).toOption.isSome
 
-def pathTemplateError? (group : GroupPath) (reference : SurfaceFieldPath)
+@[no_expose] def pathTemplateError? (group : GroupPath) (reference : SurfaceFieldPath)
     (template : String) : Option ValidationMessageTemplateError := do
   let condition ← conditionOn? group reference
   match elaborateValidationMessageTemplate model keywordProfile condition
@@ -283,7 +289,7 @@ private def inputs : ValidationMessageInputs where
   -- A fixed text, the only thing a caller can be asked for while what the Kernel renders here is unmeasured.
   formPointer _ := "L"
 
-def render? (template : String) : Option ResolvedMessageText := do
+@[no_expose] def render? (template : String) : Option ResolvedMessageText := do
   let condition ← condition?
   let checked ←
     (elaborateValidationMessageTemplate model keywordProfile condition template).toOption

@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.BooleanValueCount
-import A12Kernel.Elaboration.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+public meta import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.TokenValueCount
+public meta import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.BooleanValueCount
+public meta import A12Kernel.Elaboration.BooleanValueCount
+public import A12Kernel.Elaboration.NumericAggregate
+public meta import A12Kernel.Elaboration.NumericAggregate
+
+@[expose] public section
 
 /-! # A fixed group below a starred level, read by every carrier that admits it
 

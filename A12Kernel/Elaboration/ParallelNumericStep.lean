@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ParallelNumericMixedTable
+module
+
+public import A12Kernel.Elaboration.ParallelNumericMixedTable
+
+@[expose] public section
 
 /-! # Parallel Number steps in a mixed computation plan
 

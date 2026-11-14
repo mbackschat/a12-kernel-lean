@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.StringPattern
+module
+
+public import A12Kernel.Semantics.StringPattern
+import all A12Kernel.Semantics.StringPattern
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.StringPattern — resolved String-pattern locks
 

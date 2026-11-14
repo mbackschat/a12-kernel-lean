@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.TemporalNumericInput
+module
+
+public import A12Kernel.Semantics.TemporalNumericInput
+import all A12Kernel.Semantics.TemporalNumericInput
+
+@[expose] public section
 
 namespace A12Kernel
 

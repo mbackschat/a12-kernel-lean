@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Proofs.GroupPresence
-import A12Kernel.Proofs.Observation
-import A12Kernel.Proofs.SingleGroupElaboration
+module
+
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Proofs.GroupPresence
+public import A12Kernel.Proofs.Observation
+public import A12Kernel.Proofs.SingleGroupElaboration
+import all A12Kernel.Elaboration.CheckedGroupPresence
+import all A12Kernel.Elaboration.NumericComputation
+import all A12Kernel.Proofs.GroupPresence
+import all A12Kernel.Proofs.Observation
+import all A12Kernel.Proofs.SingleGroupElaboration
+
+@[expose] public section
 
 /-! # Numeric computation group-count reading laws
 

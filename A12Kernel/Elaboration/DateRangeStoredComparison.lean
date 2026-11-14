@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Semantics.DateRangeComparison
+module
+
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Semantics.DateRangeComparison
+
+public section
 
 /-! # Checked stored-versus-stored DateRange equality
 

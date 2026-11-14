@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.ValidationCondition.Assembly
+module
+
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public meta import A12Kernel.Elaboration.ValidationCondition.Assembly
+
+@[expose] public section
 
 /-! # A DateRange condition at a two-level iterating locus
 

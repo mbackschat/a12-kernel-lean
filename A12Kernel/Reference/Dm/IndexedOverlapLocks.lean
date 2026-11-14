@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 namespace A12Kernel.Dm.IndexedOverlapLocks
 

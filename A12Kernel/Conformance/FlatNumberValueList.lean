@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+import all A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.FlatNumberValueList — checked nonrepeatable Number list locks -/
 

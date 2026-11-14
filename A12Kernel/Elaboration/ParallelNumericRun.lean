@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ComputationRunPlan
-import A12Kernel.Elaboration.ParallelNumericAlternativeTable
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Elaboration.ComputationRunPlan
+public import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+public import A12Kernel.Semantics.NumericDependency
+
+@[expose] public section
 
 /-! # Checked finite supplied-order parallel Number runs
 

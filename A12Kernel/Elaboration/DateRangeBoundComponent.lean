@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.YearlessDateRangeBound
+module
+
+public import A12Kernel.Elaboration.YearlessDateRangeBound
+
+@[expose] public section
 
 /-! # Numeric Date components of a selected DateRange endpoint
 

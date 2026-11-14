@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StarNumberValueList
+module
+
+public import A12Kernel.Elaboration.StarNumberValueList
+public meta import A12Kernel.Elaboration.StarNumberValueList
+
+@[expose] public section
 
 /-! # Checked nested Number-star value-list locks -/
 

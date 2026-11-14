@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.DateRangeBound
+module
+
+public import A12Kernel.Elaboration.DateRangeBound
+import all A12Kernel.Elaboration.DateRangeBound
+import all A12Kernel.Elaboration.DateRangeInput
+
+@[expose] public section
 
 /-! # Checked direct DateRange bound laws -/
 

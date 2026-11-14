@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.BooleanFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public meta import A12Kernel.Elaboration.BooleanFirstFilledComputation
+
+@[expose] public section
 
 /-! # Direct one-star Boolean `FirstFilledValue` computation locks -/
 

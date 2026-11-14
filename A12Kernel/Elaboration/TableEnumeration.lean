@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # `ValueNotConsistent` and the table enumeration it needs, which an A12 document model never has
 

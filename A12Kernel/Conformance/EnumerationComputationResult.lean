@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.EnumerationComputationResult
+module
+
+public import A12Kernel.Elaboration.EnumerationComputationResult
+public meta import A12Kernel.Elaboration.EnumerationComputationResult
+
+@[expose] public section
 
 /-! # Ordinary Enumeration computation result and application locks -/
 

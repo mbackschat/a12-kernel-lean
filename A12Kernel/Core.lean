@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A12Kernel.Core — the truth/polarity algebra and the value domain
 
 The foundational types every operator clause hangs off. Refines

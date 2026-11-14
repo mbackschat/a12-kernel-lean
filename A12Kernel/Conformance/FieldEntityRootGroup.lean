@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.TokenEntityValueList
+module
+
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.FieldEntityRootGroup — the shared entity list's root-group gate
 

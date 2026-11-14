@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ConstructedDateDay
+module
+
+public import A12Kernel.Semantics.ConstructedDateDay
+import all A12Kernel.Semantics.ConstructedDateDay
+
+@[expose] public section
 
 /-! # Hybrid-calendar day coordinate laws -/
 

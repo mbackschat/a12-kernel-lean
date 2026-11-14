@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.NumericValidation
+module
+
+public import A12Kernel.Elaboration.NumericValidation
+import all A12Kernel.Elaboration.NumericValidation
+import all A12Kernel.Elaboration.NumericValidation.Evaluation
+
+@[expose] public section
 
 /-! # Checked numeric-validation runtime laws -/
 

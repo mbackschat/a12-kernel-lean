@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+public meta import A12Kernel.Elaboration.TemporalErroredComputationApplication
+
+@[expose] public section
 
 /-! # DateRange whole-result application locks -/
 

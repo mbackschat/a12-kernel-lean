@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public meta import A12Kernel.Elaboration.FullDateFirstFilledComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable full-Date `FirstFilledValue` locks -/
 

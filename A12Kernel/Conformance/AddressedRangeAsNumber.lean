@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedRangeAsNumber
+module
+
+public import A12Kernel.Elaboration.AddressedRangeAsNumber
+public meta import A12Kernel.Elaboration.AddressedRangeAsNumber
+
+@[expose] public section
 
 /-! # Addressed `RangeAsNumber` locks
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ValidationRelevance
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.StarAddressing
+module
+
+public import A12Kernel.Elaboration.ValidationRelevance
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.StarAddressing
+
+@[expose] public section
 
 /-! # Checked general star-path lowering
 
@@ -317,7 +321,7 @@ private def planFromMarkedAxes (marked : List MarkedStarAxis)
             .error .incoherentCore
 
 /-- Derive the one shared checked star plan after the caller has resolved the terminal field or group. A relative base is supplied separately so its named repeatable ancestors remain fixed before the first authored star. -/
-def elaborateStarPathPlan (model : FlatModel) (basePath : GroupPath)
+@[no_expose] def elaborateStarPathPlan (model : FlatModel) (basePath : GroupPath)
     (groups : List SurfaceStarGroupSegment) (targetPath : List String) :
     Except StarPathElabError CheckedStarPlan :=
   match firstStarOnNamedNonrepeatable? model basePath groups with
@@ -476,7 +480,7 @@ private def starredMissError (model : FlatModel) (declaringGroup : GroupPath)
 
 /-- Resolve starred spelling without imposing the complete star plan; filter-local reads defer
 iteration checks until the enclosing body walk (spec/07 §3). -/
-def resolveStarFieldDeclaration (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def resolveStarFieldDeclaration (model : FlatModel) (declaringGroup : GroupPath)
     (source : SurfaceStarFieldPath) : Except StarPathElabError FlatFieldDecl :=
   match model.resolveFieldDeclarationUnchecked declaringGroup source.toFieldPath with
   | .ok declaration => .ok declaration

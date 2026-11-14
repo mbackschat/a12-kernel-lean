@@ -1,6 +1,13 @@
-import A12Kernel.Conformance.NumericComputation.Support
-import A12Kernel.Elaboration.BooleanConstantComputation
-import A12Kernel.Elaboration.StringComputation
+module
+
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+public import A12Kernel.Elaboration.BooleanConstantComputation
+public meta import A12Kernel.Elaboration.BooleanConstantComputation
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+
+@[expose] public section
 
 /-! # Computed-target diagnostic Translate/Explain probe
 

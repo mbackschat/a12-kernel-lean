@@ -1,8 +1,17 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.LoneSurrogate
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+
+@[expose] public section
 
 /-! # A `$`-marked read inside `Having` makes the rule iterate its level
 

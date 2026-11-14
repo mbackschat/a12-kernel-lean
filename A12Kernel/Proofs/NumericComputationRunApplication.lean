@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.RunApplication
-import A12Kernel.Proofs.NumericComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public import A12Kernel.Proofs.NumericComputationApplicationFold
+import all A12Kernel.Elaboration.NumericComputation.RunApplication
+import all A12Kernel.Proofs.NumericComputationApplicationFold
+
+@[expose] public section
 
 /-! # Number whole-run application laws -/
 

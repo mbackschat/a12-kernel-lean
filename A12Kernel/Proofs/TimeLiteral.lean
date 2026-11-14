@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeLiteral
+module
+
+public import A12Kernel.Elaboration.TimeLiteral
+import all A12Kernel.Elaboration.TimeLiteral
+
+@[expose] public section
 
 /-! # Checked Time-literal law -/
 

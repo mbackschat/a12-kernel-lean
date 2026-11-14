@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+import all A12Kernel.Elaboration.TemporalErroredComputationApplication
+
+@[expose] public section
 
 /-! # Error-bearing temporal application laws -/
 

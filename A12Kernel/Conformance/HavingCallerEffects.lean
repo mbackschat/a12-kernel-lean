@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.NumericAggregate.Entities
+module
+
+public import A12Kernel.Elaboration.FirstFilledValue
+public meta import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingCallerEffects
 open A12Kernel

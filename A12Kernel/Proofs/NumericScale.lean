@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericScale
+module
+
+public import A12Kernel.Elaboration.NumericScale
+import all A12Kernel.Elaboration.NumericScale
+
+@[expose] public section
 
 /-! # Static numeric-scale laws -/
 

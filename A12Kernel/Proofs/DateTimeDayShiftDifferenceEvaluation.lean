@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+import all A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+
+@[expose] public section
 
 /-! # Checked DateTime day-shift difference laws -/
 

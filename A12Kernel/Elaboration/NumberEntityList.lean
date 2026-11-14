@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.NumericScale
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Elaboration.StarNumber
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.NumericScale
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Elaboration.StarNumber
+public import A12Kernel.Elaboration.CheckedStarDocument
+
+public section
 
 /-! # Shared checked Number entity lists
 

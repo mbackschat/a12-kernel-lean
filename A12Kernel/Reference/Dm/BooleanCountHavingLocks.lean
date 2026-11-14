@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.HavingFixture
-import A12Kernel.Reference.Dm.Validate
+module
+
+public import A12Kernel.Reference.Dm.HavingFixture
+public meta import A12Kernel.Reference.Dm.HavingFixture
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+
+@[expose] public section
 
 namespace A12Kernel.Dm.BooleanCountHavingLocks
 open A12Kernel A12Kernel.Dm Lean

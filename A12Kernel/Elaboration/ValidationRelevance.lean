@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.StarAddressing
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.StarAddressing
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -71,7 +75,7 @@ private def indexVectorEncompasses :
   | _, _ => false
 
 /-- Whether this normalized identifier is at least as broad as another identifier for the same field. -/
-def encompasses (broad narrow : RelevantEntityPattern) : Bool :=
+@[no_expose] def encompasses (broad narrow : RelevantEntityPattern) : Bool :=
   broad.path == narrow.path &&
     indexVectorEncompasses broad.indices narrow.indices
 
@@ -96,7 +100,7 @@ private def matchesBoundSubtreeAt (entity : RelevantEntityPattern)
   | _, _, _ => false
 
 /-- Whether one normalized target identifier can belong to the current rule-iteration subtree. Concrete disagreement at a level above the first star removes it; wildcard or exact agreement retains it. -/
-def matchesBoundSubtree (entity : RelevantEntityPattern)
+@[no_expose] def matchesBoundSubtree (entity : RelevantEntityPattern)
     (model : FlatModel) (boundLevels : List RepeatableLevel)
     (outer : Env) : Bool :=
   matchesBoundSubtreeAt entity model boundLevels outer []
@@ -116,7 +120,7 @@ private def wildcardsLevelsAt (entity : RelevantEntityPattern)
   | _, _, _ => false
 
 /-- Whether one normalized target identifier wildcards every repeatable level reopened by the operand's first star. -/
-def wildcardsLevels (entity : RelevantEntityPattern)
+@[no_expose] def wildcardsLevels (entity : RelevantEntityPattern)
     (model : FlatModel) (levels : List RepeatableLevel) : Bool :=
   wildcardsLevelsAt entity model levels [] entity.path entity.indices
 
@@ -138,7 +142,7 @@ def reduceWildcardDominance (entities : List RelevantEntityPattern) :
     !unique.any fun broader => broader != entity && broader.encompasses entity
 
 /-- Whether this one entity covers a concrete target instance. Exact fields and ancestor groups share the same prefix/index rule; wildcard indices match any concrete coordinate. -/
-def coversCell (entity : RelevantEntityPattern) (model : FlatModel)
+@[no_expose] def coversCell (entity : RelevantEntityPattern) (model : FlatModel)
     (targetPath : List String) (environment : Env) : Bool :=
   entity.path.isPrefixOf targetPath &&
     cellPrefixMatches model environment [] entity.path entity.indices
@@ -270,7 +274,7 @@ private def coversDeclaredFieldExtentUsing (terminal : DeclaredCoverageAxis) (sc
 /-- Coverage of every declared slot by the union of relevant identifiers (spec/10 §5).
 Finite capacity permits concrete coverage; unbounded capacity and a missing selected parent
 still require wildcard coverage. The partition uses authored patterns rather than declared size. -/
-def coversDeclaredFieldExtent (scope : ValidationRelevanceScope) (model : FlatModel)
+@[no_expose] def coversDeclaredFieldExtent (scope : ValidationRelevanceScope) (model : FlatModel)
     (targetPath : List String) (reopenedLevels : List RepeatableLevel) (outer : Env)
     (missingParent : Option RepeatableLevel := none) : Except StarAddressingError Bool :=
   coversDeclaredFieldExtentUsing (.fixed 1) scope model targetPath reopenedLevels outer missingParent
@@ -332,7 +336,7 @@ def coversFieldAtBoundLevels (scope : ValidationRelevanceScope)
           (·.matchesBoundSubtree model boundLevels environment)
 
 /-- Derive the kernel's three-level relevance for one concrete group instance. Any intersecting selection supplies partial visibility; definite absence additionally requires an ancestor group selection or complete union coverage of every declared descendant. Finite deeper levels accept all concrete positions; unbounded levels require a wildcard (spec/10 §5). -/
-def groupRelevance (scope : ValidationRelevanceScope) (model : FlatModel)
+@[no_expose] def groupRelevance (scope : ValidationRelevanceScope) (model : FlatModel)
     (groupPath : GroupPath) (environment : Env) : GroupRelevance :=
   match scope with
   | .full => .fullyRelevant

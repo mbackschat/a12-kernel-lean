@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.TokenEntityValueList
+module
+
+public import A12Kernel.Conformance.TokenEntityValueList
+public meta import A12Kernel.Conformance.TokenEntityValueList
+
+@[expose] public section
 
 /-! # Mixed String entity-list consumer probe
 

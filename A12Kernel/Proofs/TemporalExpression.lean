@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.TemporalExpression
-import A12Kernel.Semantics.ScalarTemporalDifference
+module
+
+public import A12Kernel.Semantics.TemporalExpression
+public import A12Kernel.Semantics.ScalarTemporalDifference
+import all A12Kernel.Semantics.TemporalExpression
+import all A12Kernel.Semantics.ScalarTemporalDifference
+
+@[expose] public section
 
 /-! # Temporal expression dependencies and argument evaluation
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.RunPlan
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunPlan
+import all A12Kernel.Elaboration.NumericComputation.RunPlan
+
+@[expose] public section
 
 /-! # Checked scalar Number run-plan laws -/
 

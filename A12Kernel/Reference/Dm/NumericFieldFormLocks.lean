@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Validate
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Parser
+public meta import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+
+@[expose] public section
 
 namespace A12Kernel.Dm.NumericFieldFormLocks
 

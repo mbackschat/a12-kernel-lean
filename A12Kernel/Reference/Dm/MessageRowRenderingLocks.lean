@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Elaboration.ValidationMessageRendering
-import A12Kernel.Reference.Dm.GeneratedComputationRule
-import A12Kernel.Reference.Dm.Replay
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.ValidationMessageRendering
+public meta import A12Kernel.Elaboration.ValidationMessageRendering
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public meta import A12Kernel.Reference.Dm.GeneratedComputationRule
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+
+@[expose] public section
 
 /-! # Reader-to-render locks for the row a message parameter reads
 

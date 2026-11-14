@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.CheckedIndexColumn
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Semantics.CorrelationContext
-import A12Kernel.Semantics.CustomCondition
-import A12Kernel.Semantics.ValidationRule
+module
+
+public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Semantics.CorrelationContext
+public import A12Kernel.Semantics.CustomCondition
+public import A12Kernel.Semantics.ValidationRule
+
+public section
 
 /-! # Checked field-pair ownership and traversal for parallel validation
 

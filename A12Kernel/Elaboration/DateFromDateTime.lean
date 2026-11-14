@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.FullDateComputationApplication
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.DateFromDateTime
+module
+
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.FullDateComputationApplication
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.DateFromDateTime
+
+public section
 
 /-! # Checked `DateFromDateTime`
 

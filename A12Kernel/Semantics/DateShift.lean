@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.CivilDateCoordinate
+module
+
+public import A12Kernel.Semantics.CivilDateCoordinate
+
+@[expose] public section
 
 /-! # Civil and admitted full-Date day/month/year shifts
 

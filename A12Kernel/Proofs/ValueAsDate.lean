@@ -1,6 +1,16 @@
-import A12Kernel.Elaboration.ValueAsDateDayDifference
-import A12Kernel.Elaboration.ValueAsDateShiftTarget
-import A12Kernel.Elaboration.ValueAsDateTimeField
+module
+
+public import A12Kernel.Elaboration.ValueAsDateDayDifference
+public import A12Kernel.Elaboration.ValueAsDateShiftTarget
+public import A12Kernel.Elaboration.ValueAsDateTimeField
+import all A12Kernel.Elaboration.ValueAsDateDayDifference
+import all A12Kernel.Elaboration.ValueAsDateShiftTarget
+import all A12Kernel.Elaboration.ValueAsDateTimeField
+import all A12Kernel.Semantics.PartialDate
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Elaboration.ValueAsDate
+
+@[expose] public section
 
 namespace A12Kernel
 

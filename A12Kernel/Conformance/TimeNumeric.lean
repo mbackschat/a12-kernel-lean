@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.TimeNumeric
+module
+
+public import A12Kernel.Semantics.TimeNumeric
+public meta import A12Kernel.Semantics.TimeNumeric
+
+@[expose] public section
 
 /-! # Typed Time and DateTime numeric-component locks -/
 

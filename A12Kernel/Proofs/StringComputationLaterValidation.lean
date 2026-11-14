@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputationLaterValidation
+module
+
+public import A12Kernel.Elaboration.StringComputationLaterValidation
+import all A12Kernel.Elaboration.StringComputationLaterValidation
+
+@[expose] public section
 
 /-! # One-level String application then Length-validation laws -/
 

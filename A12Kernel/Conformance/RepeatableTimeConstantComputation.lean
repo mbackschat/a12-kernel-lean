@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.RepeatableTimeConstantComputation
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.RepeatableTimeConstantComputation
+public meta import A12Kernel.Elaboration.RepeatableTimeConstantComputation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Repeatable Time constant locks
 

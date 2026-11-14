@@ -1,21 +1,25 @@
-import A12Kernel.Semantics.StarAddressing
-import A12Kernel.Semantics.HavingStringExpression
-import A12Kernel.Semantics.StringPattern
-import A12Kernel.Semantics.HavingSelectedComparison
-import A12Kernel.Semantics.HavingDateValidity
-import A12Kernel.Semantics.HavingFieldFill
-import A12Kernel.Semantics.HavingDateRange
-import A12Kernel.Semantics.HavingUniqueness
-import A12Kernel.Semantics.HavingGroupPresence
-import A12Kernel.Semantics.HavingTypeValidity
-import A12Kernel.Semantics.CorrelationInputs
-import A12Kernel.Semantics.FlatLiteralMembership
-import A12Kernel.Semantics.ValidationFillQuantifier
-import A12Kernel.Semantics.ComputationFillQuantifier
-import A12Kernel.Semantics.FlatComparisonInputs
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.Iteration
-import A12Kernel.Semantics.NumericExpression
+module
+
+public import A12Kernel.Semantics.StarAddressing
+public import A12Kernel.Semantics.HavingStringExpression
+public import A12Kernel.Semantics.StringPattern
+public import A12Kernel.Semantics.HavingSelectedComparison
+public import A12Kernel.Semantics.HavingDateValidity
+public import A12Kernel.Semantics.HavingFieldFill
+public import A12Kernel.Semantics.HavingDateRange
+public import A12Kernel.Semantics.HavingUniqueness
+public import A12Kernel.Semantics.HavingGroupPresence
+public import A12Kernel.Semantics.HavingTypeValidity
+public import A12Kernel.Semantics.CorrelationInputs
+public import A12Kernel.Semantics.FlatLiteralMembership
+public import A12Kernel.Semantics.ValidationFillQuantifier
+public import A12Kernel.Semantics.ComputationFillQuantifier
+public import A12Kernel.Semantics.FlatComparisonInputs
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.Iteration
+public import A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.Correlation — captured outer `$` inside Having
 
@@ -270,10 +274,10 @@ private def CorrelatedHavingLeaf.usesOuter : CorrelatedHavingLeaf → Bool
   | .groupPresence _ origin _ => origin.isOuter
   | .groupFill _ first rest => (first :: rest).any (·.origin.isOuter)
 
-def CorrelatedHaving.usesInner (condition : CorrelatedHaving) : Bool :=
+@[no_expose] def CorrelatedHaving.usesInner (condition : CorrelatedHaving) : Bool :=
   condition.anyLeaf CorrelatedHavingLeaf.usesInner
 
-def CorrelatedHaving.usesOuter (condition : CorrelatedHaving) : Bool :=
+@[no_expose] def CorrelatedHaving.usesOuter (condition : CorrelatedHaving) : Bool :=
   condition.anyLeaf CorrelatedHavingLeaf.usesOuter
 
 /-- Proof that a filter genuinely uses both environments. This is only the origin check;

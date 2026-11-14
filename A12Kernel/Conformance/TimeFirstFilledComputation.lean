@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.TimeFirstFilledComputation
+public meta import A12Kernel.Elaboration.TimeFirstFilledComputation
+
+@[expose] public section
 
 /-! # Direct one-star Time `FirstFilledValue` computation locks -/
 

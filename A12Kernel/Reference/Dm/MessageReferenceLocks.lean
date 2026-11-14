@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Elaboration.ValidationCondition.Omission
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.ValidationCondition.Omission
+public meta import A12Kernel.Elaboration.ValidationCondition.Omission
+
+@[expose] public section
 
 namespace A12Kernel.Dm.MessageReferenceLocks
 

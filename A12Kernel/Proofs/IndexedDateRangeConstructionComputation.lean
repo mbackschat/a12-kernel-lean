@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
+module
+
+public import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
+import all A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # String-keyed DateRange construction certificates -/
 

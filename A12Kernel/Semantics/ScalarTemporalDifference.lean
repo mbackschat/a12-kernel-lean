@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.ScalarTemporalValue
-import A12Kernel.Semantics.CalendarArithmetic
-import A12Kernel.Semantics.DateDifference
+module
+
+public import A12Kernel.Semantics.ScalarTemporalValue
+public import A12Kernel.Semantics.CalendarArithmetic
+public import A12Kernel.Semantics.DateDifference
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -44,7 +48,7 @@ private def scalarInstant? : ScalarTemporalValue → Option Instant
 
 /-- Recursive sources retain exact instants; calendar differences use the existing concrete-profile
 owners and sub-day differences use elapsed time (spec/05 §2). -/
-def scalarTemporalDifference? (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
+@[no_expose] def scalarTemporalDifference? (profile : ModelZone.ConcreteProfile) (unit : TemporalOperationUnit)
     (left right : ScalarTemporalValue) : Option Int := do
   let first ← scalarInstant? left
   let second ← scalarInstant? right

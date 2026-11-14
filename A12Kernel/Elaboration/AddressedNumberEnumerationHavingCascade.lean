@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
+
+public section
 
 /-! # Computed Number dependency inside Enumeration `Having`
 

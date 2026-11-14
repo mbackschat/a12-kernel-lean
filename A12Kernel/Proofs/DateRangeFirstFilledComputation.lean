@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
-import A12Kernel.Proofs.ComputationFormalInput
-import A12Kernel.Semantics.TemporalApplication
+module
+
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public import A12Kernel.Proofs.ComputationFormalInput
+public import A12Kernel.Semantics.TemporalApplication
+import all A12Kernel.Elaboration.DateRangeFirstFilledComputation
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Semantics.TemporalApplication
+
+@[expose] public section
 
 /-! # Bounded DateRange `FirstFilledValue` computation laws -/
 

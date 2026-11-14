@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericValidation.Ordered
-import A12Kernel.Elaboration.NumericValidation.ScalarResolution
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Ordered
+public import A12Kernel.Elaboration.NumericValidation.ScalarResolution
+
+@[expose] public section
 
 /-! # Addressed numeric-comparison assembly -/
 

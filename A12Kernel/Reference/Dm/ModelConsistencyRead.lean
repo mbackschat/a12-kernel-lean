@@ -1,8 +1,12 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.ModelConsistency
-import A12Kernel.Reference.Dm.ModelFrame
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.ModelConversion
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Elaboration.ModelConsistency
+public import A12Kernel.Reference.Dm.ModelFrame
+public import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.ModelConversion
+
+@[expose] public section
 
 /-! # Reading a DM-JSON model for the consistency check
 
@@ -124,7 +128,7 @@ private def readUniquenessCriteria (content : Json) : Except String (List Consis
            errorTexts := ← localizedTextValue (.arr ((← frameList entry "errorMessage").getD #[])) }
 
 /-- Read the model the consistency check judges. An absent condition language is en_US. -/
-def readConsistencyModel (json : Json) : Except String ConsistencyModel := do
+@[no_expose] def readConsistencyModel (json : Json) : Except String ConsistencyModel := do
   let frame ← bindModelFrame json
   let content := frame.content
   bindLocalizedTextMembers content

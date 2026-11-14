@@ -1,4 +1,8 @@
-import A12Kernel.Reference.Dm.Syntax
+module
+
+public import A12Kernel.Reference.Dm.Syntax
+
+@[expose] public section
 
 /-! # Printing a parse tree back to condition text
 

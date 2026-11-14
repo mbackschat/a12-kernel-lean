@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateConstruction
-import A12Kernel.Semantics.DateShift
+module
+
+public import A12Kernel.Semantics.DateConstruction
+public import A12Kernel.Semantics.DateShift
+
+@[expose] public section
 
 /-! # Hybrid Julian–Gregorian calendar reality
 

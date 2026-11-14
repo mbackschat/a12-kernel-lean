@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.MessagePointer
+module
+
+public import A12Kernel.Semantics.MessagePointer
+
+@[expose] public section
 
 /-! # Computation-phase formal-message partition
 

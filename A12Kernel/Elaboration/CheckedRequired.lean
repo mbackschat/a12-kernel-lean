@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.ValidationRelevance
-import A12Kernel.Semantics.Required
+module
+
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.ValidationRelevance
+public import A12Kernel.Semantics.Required
+
+@[expose] public section
 
 /-! # Model-certified generated requiredness
 
@@ -57,7 +61,7 @@ private def fieldNotFilledVerdict (cell : CheckedCell) : Verdict :=
 in-capacity row of its own repeatable scope that the call's relevance covers. `rows` and `cells` are
 the call's group-presence slice. A requirement relative to a group gates the evaluation on that group's
 admitted content, as `GroupFilled(G) And FieldNotFilled(F)` does. -/
-def requiredEvaluationsFor (checked : CheckedDocument model)
+@[no_expose] def requiredEvaluationsFor (checked : CheckedDocument model)
     (relevance : ValidationRelevanceScope) (rows : List RowAddr)
     (cells : List CheckedCellPlacement) (declaration : FlatFieldDecl)
     (requirement : RequirednessScope) :

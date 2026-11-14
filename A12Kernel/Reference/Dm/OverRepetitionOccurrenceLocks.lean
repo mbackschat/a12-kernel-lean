@@ -1,7 +1,15 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ModelComputation
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Elaboration.OverRepetitionFindings
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ModelComputation
+public meta import A12Kernel.Reference.Dm.ModelComputation
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.OverRepetitionFindings
+public meta import A12Kernel.Elaboration.OverRepetitionFindings
+
+@[expose] public section
 
 /-! # Reader-to-finding locks for over-repetition occurrence scope
 

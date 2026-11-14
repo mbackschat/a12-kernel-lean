@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.ComputeCapture
+module
+
+public import A12Kernel.Reference.Dm.ComputeCapture
+public meta import A12Kernel.Reference.Dm.ComputeCapture
+
+@[expose] public section
 
 /-! # A power's scale-range raise ends a computation wherever the computation reaches it
 

@@ -1,6 +1,10 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.LoneSurrogate
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.LoneSurrogate
+
+@[expose] public section
 
 /-! # Retained field-declaration notifications through the reader
 
@@ -99,7 +103,7 @@ private def agrees (expected : List (String × Option String)) (reported : List 
 
 /-- Replay every row and return the agreeing row count. The base model and the rows are read under
 "inputs", the observations under "observedRoot": a later kernel's re-capture checks the frozen rows unchanged. -/
-def checkArtifacts (inputs observedRoot : System.FilePath) : IO Nat := do
+@[no_expose] def checkArtifacts (inputs observedRoot : System.FilePath) : IO Nat := do
   let directory := inputs / captureDirectory
   let base ← readJson (directory / "Wh_DM.json")
   let rows := ((← readJson (directory / "rows.json")).getArr?.toOption.getD #[]).toList

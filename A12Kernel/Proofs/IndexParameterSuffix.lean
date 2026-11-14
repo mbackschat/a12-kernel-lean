@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexParameterSuffix
+module
+
+public import A12Kernel.Elaboration.IndexParameterSuffix
+import all A12Kernel.Elaboration.IndexParameterSuffix
+
+@[expose] public section
 
 /-! # Laws of the `index(...)` parameter's two suffix readings
 

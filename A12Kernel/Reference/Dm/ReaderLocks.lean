@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Locks for the DM-JSON document reader
 

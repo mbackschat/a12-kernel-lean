@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
+public meta import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
+
+@[expose] public section
 
 /-! # Addressed `Time(...)` direct-field formal-input locks -/
 

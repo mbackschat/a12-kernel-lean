@@ -1,4 +1,16 @@
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+module
+
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+import all A12Kernel.Elaboration.Enumeration
+import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+import all A12Kernel.Elaboration.NumericComputation.Core
+import all A12Kernel.Elaboration.NumericComputation.OperationTyping
+import all A12Kernel.Semantics.NumericExpression
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Generated-computation cross-group locks -/
 

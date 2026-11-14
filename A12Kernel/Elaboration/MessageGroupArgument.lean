@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.MessageParameterSyntax
+module
+
+public import A12Kernel.Elaboration.MessageParameterSyntax
+
+@[expose] public section
 
 /-! # The message group position's argument syntax
 
@@ -208,7 +212,7 @@ complete alternative is met before that alternative's check, which is why `$#Sto
 class and `$#RuleGroup%$` draws it ahead of the root-placement gate. A retired terminal's check is its
 refusal; a group's walk, lookup and availability follow in `checkMessageGroup`, and the remainder says
 which of them a later token or fault waits for. -/
-def decodeMessageGroupTokens (keywords : MessageParameterKeywords) (tokens : List ParameterToken) :
+@[no_expose] def decodeMessageGroupTokens (keywords : MessageParameterKeywords) (tokens : List ParameterToken) :
     Except MessageGroupArgumentRefusal (AuthoredMessageGroup × MessageGroupRemainder) :=
   match parseGroupArgument keywords tokens with
   | .error fault => .error (.syntax fault)

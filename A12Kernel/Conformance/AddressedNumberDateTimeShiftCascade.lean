@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
+module
+
+public import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
+public meta import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
+
+@[expose] public section
 
 /-! # Repeatable Number-to-DateTime shift cascade locks -/
 

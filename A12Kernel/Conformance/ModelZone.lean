@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.ModelZone
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.ModelZone
+public meta import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.FlatValidation
+public meta import A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # Model-zone capability locks
 

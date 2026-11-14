@@ -1,10 +1,15 @@
+module
+
 /- # A12Kernel.Document — addressing and the document instance
 
 The document must represent **instantiated rows independently of cell values**: a
 blank-but-instantiated repeat row is observable content, so `GroupFilled`, requiredness,
 the row-gate, and repeatable-group quantifiers all misbehave if row existence is inferred
 from non-empty cells. (`spec/01`, `spec/07`; see [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).) -/
-import A12Kernel.Cell
+public import A12Kernel.Cell
+public meta import A12Kernel.Cell
+
+@[expose] public section
 
 namespace A12Kernel
 

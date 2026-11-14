@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ScalarComputationFormalInput
-import A12Kernel.Elaboration.NumericComputation.FormalInput
+module
+
+public import A12Kernel.Elaboration.ScalarComputationFormalInput
+public meta import A12Kernel.Elaboration.ScalarComputationFormalInput
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+public meta import A12Kernel.Elaboration.NumericComputation.FormalInput
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.ScalarReportAssembly
 

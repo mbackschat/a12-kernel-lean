@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateTimeComparison
-import A12Kernel.Semantics.DateTime
+module
+
+public import A12Kernel.Semantics.DateTimeComparison
+public import A12Kernel.Semantics.DateTime
+
+@[expose] public section
 
 /-! # Resolved time-of-day comparison
 

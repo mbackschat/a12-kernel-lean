@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.SemanticIndexDateRange
+module
+
+public import A12Kernel.Elaboration.SemanticIndexDateRange
+public meta import A12Kernel.Elaboration.SemanticIndexDateRange
+
+@[expose] public section
 
 /-! # Keyed DateRange endpoint-component locks
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumericComputation.OperationTyping
+module
+
+public import A12Kernel.Elaboration.NumericComputation.OperationTyping
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -28,7 +32,7 @@ private def checkEnumerationSide (left right : ScalarComparisonOperand) : Except
 /-- Complete Boolean/Confirm and textual comparison gates after comparison entry. `false`
 leaves Number, temporal and DateRange continuation with their existing owners. Constants do not
 acquire a Boolean declaration's kind gate; selectors' String results carry no Enumeration domain. -/
-def checkScalarComparison (op : SurfaceComparisonOp) (left right : ScalarComparisonOperand) :
+@[no_expose] def checkScalarComparison (op : SurfaceComparisonOp) (left right : ScalarComparisonOperand) :
     Except KernelStaticDiagnostic Bool := do
   let leftKind := left.type.surfaceKind
   let rightKind := right.type.surfaceKind

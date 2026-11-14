@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeInput
+module
+
+public import A12Kernel.Elaboration.TimeInput
+import all A12Kernel.Elaboration.TimeInput
+
+@[expose] public section
 
 /-! # Time stored-input laws
 
@@ -32,14 +37,14 @@ stays physically present so a consumer can still distinguish it from absence. -/
 @[simp] theorem timeInput_checkStored_presentEmpty
     (checked : CheckedTimeInputField) :
     checked.checkStored .presentEmpty =
-      { rawPresent := true, parsed := none, findings := [] } := rfl
+      { rawPresent := true, parsed := none, findings := [] } := by rfl
 
 /-- Empty *parsed* text takes the same route as present-empty rather than failing to decode, which is
 what keeps an empty cell from acquiring a cause on the way in. -/
 @[simp] theorem timeInput_checkStored_parsed_empty
     (checked : CheckedTimeInputField) :
     checked.checkStored (.parsed "") =
-      { rawPresent := true, parsed := none, findings := [] } := rfl
+      { rawPresent := true, parsed := none, findings := [] } := by rfl
 
 /-- A certified declaration retains the kernel's stored clock format, so a consumer never has to
 re-derive which spelling this cell was decoded from.

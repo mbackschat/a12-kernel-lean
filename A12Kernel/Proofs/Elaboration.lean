@@ -1,5 +1,14 @@
-import A12Kernel.Elaboration.CheckedRequired
-import A12Kernel.Proofs.Required
+module
+
+public import A12Kernel.Elaboration.CheckedRequired
+public import A12Kernel.Proofs.Required
+import all A12Kernel.Elaboration.CheckedRequired
+import all A12Kernel.Proofs.Required
+import all A12Kernel.Elaboration.Flat.Condition.Surface
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.GroupPresenceInput
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.Elaboration — checked flat-elaboration invariants
 
@@ -514,7 +523,7 @@ theorem checkContext_lookup_error_observes_unknown (model : FlatModel)
 namespace DocumentData
 
 @[simp] theorem toDocument_instantiatedRows (data : DocumentData) :
-    data.toDocument.instantiatedRows = data.instantiatedRows := rfl
+    data.toDocument.instantiatedRows = data.instantiatedRows := by rfl
 
 end DocumentData
 

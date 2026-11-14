@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationCondition.Assembly
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+
+@[expose] public section
 
 /-! # Rule carriers for the field-fill quantifiers and `NumberOfFilledFields`
 

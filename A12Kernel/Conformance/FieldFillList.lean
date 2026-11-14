@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FieldFillList
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+public meta import A12Kernel.Elaboration.FieldFillList
+
+@[expose] public section
 
 /-! # Field-fill list conformance
 

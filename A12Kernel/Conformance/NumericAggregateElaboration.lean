@@ -1,5 +1,7 @@
-import A12Kernel.Conformance.NumericAggregateElaboration.Products
-import A12Kernel.Conformance.NumericAggregateElaboration.Folds
+module
+
+public import A12Kernel.Conformance.NumericAggregateElaboration.Products
+public import A12Kernel.Conformance.NumericAggregateElaboration.Folds
 
 /-! # Checked Number-list and finite-star lowering locks
 

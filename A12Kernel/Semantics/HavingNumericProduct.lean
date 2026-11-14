@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.HavingEntityList
+module
+
+public import A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -37,7 +41,7 @@ private def readPairs (source : HavingNumericProduct) (phase : Phase)
 /-- Acquire both authored iterators, pair their rows in order, and stop at the shorter stream.
 Each reached pair uses the ordinary staged product/sum fold; a terminal unavailable value
 prevents later reads (`RuntimeController.summeVonProdukten`, kernel 30.8.1). -/
-def evaluate (source : HavingNumericProduct) (phase : Phase)
+@[no_expose] def evaluate (source : HavingNumericProduct) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error NumericOperand := do
   let some groups := context.groups | throw (context.groupUnavailable source.groupPath)
   let (left, leftOmitted) ← groups.fieldExtent source.groupPath (frame.envAt source.left.origin)

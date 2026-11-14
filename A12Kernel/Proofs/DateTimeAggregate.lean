@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.DateAggregate
-import A12Kernel.Proofs.DateTimeComparison
-import A12Kernel.Semantics.DateTimeAggregate
+module
+
+public import A12Kernel.Proofs.DateAggregate
+public import A12Kernel.Proofs.DateTimeComparison
+public import A12Kernel.Semantics.DateTimeAggregate
+import all A12Kernel.Proofs.DateAggregate
+import all A12Kernel.Proofs.DateTimeComparison
+import all A12Kernel.Semantics.DateTimeAggregate
+
+@[expose] public section
 
 /-! # Resolved DateTime instant-extremum laws -/
 

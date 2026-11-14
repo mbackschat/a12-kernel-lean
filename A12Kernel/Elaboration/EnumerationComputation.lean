@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Elaboration.ComputationNormalForm
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.ExactTokenComputationResult
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Elaboration.ComputationNormalForm
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.ExactTokenComputationResult
+public import A12Kernel.Semantics.FirstFilledValue
+
+public section
 
 /-! # Checked ordinary Enumeration computation targets
 

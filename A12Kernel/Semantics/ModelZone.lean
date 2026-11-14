@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.BerlinTimeZone
-import A12Kernel.Semantics.ConstructedDateDay
+module
+
+public import A12Kernel.Semantics.BerlinTimeZone
+public import A12Kernel.Semantics.ConstructedDateDay
+
+@[expose] public section
 
 /-! # Versioned model-zone capability
 

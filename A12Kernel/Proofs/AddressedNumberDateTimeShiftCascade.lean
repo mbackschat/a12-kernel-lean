@@ -1,5 +1,15 @@
-import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+import all A12Kernel.Elaboration.AddressedDateTimeSubdayShiftComputation
+import all A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Repeatable Number-to-DateTime shift cascade laws -/
 

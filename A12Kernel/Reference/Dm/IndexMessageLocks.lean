@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Elaboration.ValidationMessageRendering
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Elaboration.ValidationMessageRendering
+public meta import A12Kernel.Elaboration.ValidationMessageRendering
+
+@[expose] public section
 
 namespace A12Kernel.Dm.IndexMessageLocks
 

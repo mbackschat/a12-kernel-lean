@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledJoin
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledJoin
+public meta import A12Kernel.Elaboration.AddressedEnumerationFirstFilledJoin
+
+@[expose] public section
 
 /-! # Two-producer Enumeration `FirstFilledValue` join locks -/
 

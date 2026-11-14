@@ -1,4 +1,8 @@
-import A12Kernel.Document
+module
+
+public import A12Kernel.Document
+
+@[expose] public section
 
 namespace A12Kernel.RuleIterationDomain
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.BerlinTimeZone
+module
+
+public import A12Kernel.Semantics.BerlinTimeZone
+public meta import A12Kernel.Semantics.BerlinTimeZone
+
+@[expose] public section
 
 /-! # Versioned Europe/Berlin timezone locks
 

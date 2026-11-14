@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.ValueAsDateDayDifference
-import A12Kernel.Elaboration.ValueAsDateShiftTarget
-import A12Kernel.Elaboration.ValueAsDateTimeField
+module
+
+public import A12Kernel.Elaboration.ValueAsDateDayDifference
+public meta import A12Kernel.Elaboration.ValueAsDateDayDifference
+public import A12Kernel.Elaboration.ValueAsDateShiftTarget
+public meta import A12Kernel.Elaboration.ValueAsDateShiftTarget
+public import A12Kernel.Elaboration.ValueAsDateTimeField
+public meta import A12Kernel.Elaboration.ValueAsDateTimeField
+
+@[expose] public section
 
 /-! # Partial-Date `ValueAsDate` locks -/
 

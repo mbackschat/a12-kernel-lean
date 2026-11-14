@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ErrorTextRowParameter
+module
+
+public import A12Kernel.Elaboration.ErrorTextRowParameter
+public meta import A12Kernel.Elaboration.ErrorTextRowParameter
+
+@[expose] public section
 
 /-! # Locks on the error-text row-index parameter
 

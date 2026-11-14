@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Elaboration.StringComputationRunResult
-import A12Kernel.Elaboration.ScalarComputationRun
-import A12Kernel.Elaboration.StringNumberComputationRunView
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Elaboration.StringComputationRunResult
+public import A12Kernel.Elaboration.ScalarComputationRun
+public import A12Kernel.Elaboration.StringNumberComputationRunView
+
+@[expose] public section
 
 /-! # Family-preserving result for a finite mixed scalar run
 

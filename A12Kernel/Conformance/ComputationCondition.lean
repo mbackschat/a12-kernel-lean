@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Semantics.ComputationCondition
+public meta import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Semantics.StringCascade
+public meta import A12Kernel.Semantics.StringCascade
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.ComputationCondition — ordered computation-control locks -/
 

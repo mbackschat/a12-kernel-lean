@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.TimeComponentAdmission
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+module
+
+public import A12Kernel.Elaboration.TimeComponentAdmission
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+
+@[expose] public section
 
 /-! # Partial-Date and checked `Time(...)` components
 
@@ -127,7 +131,7 @@ private def elaborateTimeExtractorField (model : FlatModel)
   else
     throw (.declarationNotAdmitted position field)
 
-def elaborateTimeComponent (model : FlatModel)
+@[no_expose] def elaborateTimeComponent (model : FlatModel)
     (position : TimeComponentPosition) (surface : SurfaceTimeComponent)
     (scope : List RepeatableLevel := []) : Except TimeComponentsElabError (CheckedTimeComponent model) :=
   match surface with

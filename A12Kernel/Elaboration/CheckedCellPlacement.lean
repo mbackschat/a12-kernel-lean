@@ -1,5 +1,9 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.NumericInput
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 namespace A12Kernel
 

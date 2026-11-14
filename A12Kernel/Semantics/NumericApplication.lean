@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericTarget
+module
+
+public import A12Kernel.Semantics.NumericTarget
+
+@[expose] public section
 
 /-! # Exact one-target Number application
 

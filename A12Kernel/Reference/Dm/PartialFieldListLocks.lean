@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.LowerValidation
-import A12Kernel.Reference.Dm.Validate
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.LowerValidation
+public meta import A12Kernel.Reference.Dm.LowerValidation
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+
+@[expose] public section
 
 namespace A12Kernel.Dm.PartialFieldListLocks
 

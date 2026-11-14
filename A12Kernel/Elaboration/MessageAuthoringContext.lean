@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.MessageGroupGuard
-import A12Kernel.Elaboration.ParallelFieldRule
+module
+
+public import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.MessageGroupGuard
+public import A12Kernel.Elaboration.ParallelFieldRule
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -111,7 +115,7 @@ private def parallelAnswer (rule : CheckedParallelFieldRule model) (group : Grou
 
 /-- Ancestor index references inherit each authored entity's mode; querying non-iteration directly
 retains a keyed/starred read even beside a plain read (ReferencedIdsUtil.createAllIndexFieldEntityIds). -/
-def indexReferenced? (condition : ValidationMessageCondition model) (group : GroupPath) : Option Bool :=
+@[no_expose] def indexReferenced? (condition : ValidationMessageCondition model) (group : GroupPath) : Option Bool :=
   match condition with
   | .flat _ => some (condition.readsUnder group)
   | .rule checkedRule => anyKnown ((declarationsUnder model group).map fun declaration =>
@@ -119,7 +123,7 @@ def indexReferenced? (condition : ValidationMessageCondition model) (group : Gro
   | .parallel parallelRule _ => parallelAnswer parallelRule group fun ordinary field =>
       ordinary.messageGroupReference? field group
 
-def indexNonIterating? (condition : ValidationMessageCondition model)
+@[no_expose] def indexNonIterating? (condition : ValidationMessageCondition model)
     (group : GroupPath) (level : RepeatableLevel) : Option Bool :=
   match condition with
   | .flat _ => some (condition.readsUnder group)
@@ -129,7 +133,7 @@ def indexNonIterating? (condition : ValidationMessageCondition model)
       (declarationsUnder model group).map fun declaration =>
         ordinary.messageNonIteratingReference? declaration.id group level)
 
-def selectedGroupReferenced? (condition : ValidationMessageCondition model)
+@[no_expose] def selectedGroupReferenced? (condition : ValidationMessageCondition model)
     (group : GroupPath) (key : Option CheckedSemanticIndexKey) : Option Bool :=
   match condition with
   | .flat _ => some false
@@ -139,7 +143,7 @@ def selectedGroupReferenced? (condition : ValidationMessageCondition model)
   | .rule checkedRule => anyKnown ((declarationsUnder model group).map fun declaration =>
       checkedRule.condition.core.messageSelectedGroupReference? declaration.id group key)
 
-def unkeyedGroupReferenced? (condition : ValidationMessageCondition model)
+@[no_expose] def unkeyedGroupReferenced? (condition : ValidationMessageCondition model)
     (group : GroupPath) (level : RepeatableLevel) : Option Bool :=
   match condition with
   | .flat _ => some (condition.readsUnder group)
@@ -148,7 +152,7 @@ def unkeyedGroupReferenced? (condition : ValidationMessageCondition model)
   | .parallel parallelRule _ => parallelAnswer parallelRule group fun ordinary field =>
       ordinary.messageUnkeyedReference? field group level
 
-def nonWildcardGroupReferenced? (condition : ValidationMessageCondition model)
+@[no_expose] def nonWildcardGroupReferenced? (condition : ValidationMessageCondition model)
     (group : GroupPath) (level : RepeatableLevel) : Option Bool :=
   match condition with
   | .flat _ => some (condition.readsUnder group)
@@ -157,7 +161,7 @@ def nonWildcardGroupReferenced? (condition : ValidationMessageCondition model)
   | .parallel parallelRule _ => parallelAnswer parallelRule group fun ordinary field =>
       ordinary.messageNonWildcardReference? field group level
 
-def anySelectedGroupReferenced? (condition : ValidationMessageCondition model) : Option Bool :=
+@[no_expose] def anySelectedGroupReferenced? (condition : ValidationMessageCondition model) : Option Bool :=
   anyKnown (model.repeatableGroups.map fun group => condition.selectedGroupReferenced? group.path none)
 
 def keyedGroupGuarded (condition : ValidationMessageCondition model)
@@ -206,7 +210,7 @@ field's nearest indexed group, and the condition must select that group by the s
 selecting this field, through a keyed field or a keyed group read containing it, or, for the group's
 declared index field, selecting any field of the group. Another field of the group is refused although
 the condition keys the group ([checkpoint](../../docs/sources/message-parameter-rendering-probes.md#src-keyed-message-membership-k15)). -/
-def messageKeyedMember? (condition : ValidationMessageCondition model) (declaration : FlatFieldDecl)
+@[no_expose] def messageKeyedMember? (condition : ValidationMessageCondition model) (declaration : FlatFieldDecl)
     (key : CheckedSemanticIndexKey) : Option Bool :=
   match model.semanticIndexGroupForPath? declaration.groupPath, condition with
   | none, _ | _, .flat _ => some false

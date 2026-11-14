@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.ParallelNumericDirectRunResult
-import A12Kernel.Proofs.NumericComputationRunResult
+module
+
+public import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+public import A12Kernel.Proofs.NumericComputationRunResult
+import all A12Kernel.Elaboration.ParallelNumericDirectRunResult
+import all A12Kernel.Proofs.NumericComputationRunResult
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Isolated direct parallel Number-result laws -/
 

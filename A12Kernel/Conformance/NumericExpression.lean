@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericExpression
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Elaboration.NumericExpression
+public meta import A12Kernel.Elaboration.NumericExpression
+public import A12Kernel.Semantics.NumericComparison
+public meta import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Numeric-expression lowering separating cases -/
 

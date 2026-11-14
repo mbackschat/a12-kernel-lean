@@ -1,5 +1,9 @@
-import A12Kernel.Cell
-import A12Kernel.Semantics.NumericArithmetic
+module
+
+public import A12Kernel.Cell
+public import A12Kernel.Semantics.NumericArithmetic
+
+@[expose] public section
 
 /-! # Numeric computation-expression results
 

@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.Verdict
-import A12Kernel.Semantics.Condition
+module
+
+public import A12Kernel.Proofs.Verdict
+public import A12Kernel.Semantics.Condition
+import all A12Kernel.Proofs.Verdict
+import all A12Kernel.Semantics.Condition
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.ConditionTree — what the shared connective tree does and does not preserve
 

@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Semantics.CustomFieldFormalMessage
+module
+
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.ComputationFormalInput
+public meta import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Semantics.CustomFieldFormalMessage
+public meta import A12Kernel.Semantics.CustomFieldFormalMessage
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CustomFieldEvaluation — checked custom full-evaluation locks -/
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationRelevance
+module
+
+public import A12Kernel.Elaboration.ValidationRelevance
+
+@[expose] public section
 
 /-! # Wholly relevant group instances under partial validation
 
@@ -97,7 +101,7 @@ private def whollyRelevant (model : FlatModel) (fields : List RelevantEntityPatt
   reduceWildcardDominance (foldDeclaredRows model groupPath intersected)
 
 /-- The counted group's wholly relevant instances in a partial call. -/
-def whollyRelevantGroups (entities : List RelevantEntityPattern) (model : FlatModel)
+@[no_expose] def whollyRelevantGroups (entities : List RelevantEntityPattern) (model : FlatModel)
     (groupPath : GroupPath) : List RelevantEntityPattern :=
   let fields := model.fields.flatMap fun declaration =>
     entities.filterMap fun entity => (entity.projectOntoTarget? declaration.path).map (normalized model)

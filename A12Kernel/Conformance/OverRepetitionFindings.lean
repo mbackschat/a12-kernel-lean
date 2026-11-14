@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.OverRepetitionFindings
+module
+
+public import A12Kernel.Elaboration.OverRepetitionFindings
+public meta import A12Kernel.Elaboration.OverRepetitionFindings
+
+@[expose] public section
 
 /-! # Over-repetition finding-set locks
 

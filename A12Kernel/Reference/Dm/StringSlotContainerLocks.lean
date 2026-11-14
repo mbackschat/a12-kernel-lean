@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.Model
+module
+
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+
+@[expose] public section
 
 /-! # A JSON container in a string slot leaves no model
 

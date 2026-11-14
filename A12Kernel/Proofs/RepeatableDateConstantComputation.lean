@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Elaboration.RepeatableDateConstantComputation
-import A12Kernel.Proofs.DateConstantTarget
+module
+
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Elaboration.RepeatableDateConstantComputation
+public import A12Kernel.Proofs.DateConstantTarget
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Elaboration.RepeatableDateConstantComputation
+import all A12Kernel.Proofs.DateConstantTarget
+
+@[expose] public section
 
 /-! # Repeatable Date constant laws -/
 

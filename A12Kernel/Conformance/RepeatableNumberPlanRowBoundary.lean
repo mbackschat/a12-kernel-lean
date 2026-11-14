@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.RepeatableNumberPlan
-import A12Kernel.Elaboration.ScalarComputationRun
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberPlan
+public meta import A12Kernel.Elaboration.RepeatableNumberPlan
+public import A12Kernel.Elaboration.ScalarComputationRun
+public meta import A12Kernel.Elaboration.ScalarComputationRun
+
+@[expose] public section
 
 /-! # Authored repeatable Number plan locks: the row target's boundary
 

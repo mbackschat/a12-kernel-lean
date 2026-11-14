@@ -1,4 +1,8 @@
-import A12Kernel.Reference.Support.Vocabulary
+module
+
+public import A12Kernel.Reference.Support.Vocabulary
+
+@[expose] public section
 
 /-! # Protocol diagnostic and exclusion vocabulary -/
 

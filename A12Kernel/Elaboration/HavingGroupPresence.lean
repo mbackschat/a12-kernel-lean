@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.CorrelationWellFormed
+module
+
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.CorrelationWellFormed
+
+@[expose] public section
 
 namespace A12Kernel
 

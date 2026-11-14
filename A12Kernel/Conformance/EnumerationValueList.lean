@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.EnumerationValueList
+module
+
+public import A12Kernel.Semantics.EnumerationValueList
+public meta import A12Kernel.Semantics.EnumerationValueList
+import all A12Kernel.Elaboration.Enumeration
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.EnumerationValueList — checked token-side locks -/
 

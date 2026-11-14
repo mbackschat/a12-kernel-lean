@@ -1,5 +1,9 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 namespace A12Kernel
 

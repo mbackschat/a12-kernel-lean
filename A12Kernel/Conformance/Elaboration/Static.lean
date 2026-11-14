@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.Elaboration.Support
+module
+
+public import A12Kernel.Conformance.Elaboration.Support
+public meta import A12Kernel.Conformance.Elaboration.Support
+
+@[expose] public section
 
 /-! # Flat model, path, and condition elaboration locks -/
 

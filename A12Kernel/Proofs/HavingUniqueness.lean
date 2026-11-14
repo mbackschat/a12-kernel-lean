@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.HavingUniqueness
+module
+
+public import A12Kernel.Semantics.HavingUniqueness
+import all A12Kernel.Semantics.HavingUniqueness
+import all A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel.HavingFieldListSlot
 

@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Semantics.StringComputation
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 

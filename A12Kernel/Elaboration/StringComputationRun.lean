@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.StringComputationRunPlan
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.StringComputationRunPlan
+public import A12Kernel.Semantics.StringCascade
+
+@[expose] public section
 
 /-! # Checked nonrepeatable String computation runs
 

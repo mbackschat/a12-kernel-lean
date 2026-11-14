@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.ParallelComputationClearingPlan
+module
+
+public import A12Kernel.Conformance.ParallelComputationClearingPlan
+public meta import A12Kernel.Conformance.ParallelComputationClearingPlan
+
+@[expose] public section
 
 /-! # Parallel Number same-group operand locks
 

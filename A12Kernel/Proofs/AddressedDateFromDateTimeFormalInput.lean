@@ -1,5 +1,14 @@
-import A12Kernel.Elaboration.AddressedDateFromDateTimeFormalInput
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedDateFromDateTimeFormalInput
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedDateFromDateTimeFormalInput
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedDateFromDateTime
+import all A12Kernel.Elaboration.TemporalComputationResult
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Addressed `DateFromDateTime` formal-input laws -/
 

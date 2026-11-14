@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.DeclarationAdmission
-import A12Kernel.Elaboration.Enumeration
-import A12Kernel.Elaboration.JavaHashMapOrder
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.LegalCharset
+module
+
+public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Elaboration.JavaHashMapOrder
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.LegalCharset
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.EnumerationDeclarationNotification — notifications an ordinary Enumeration declaration raises
 

@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.HavingFieldValueList
-import A12Kernel.Semantics.HavingEntityList
+module
+
+public import A12Kernel.Semantics.HavingFieldValueList
+public import A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 

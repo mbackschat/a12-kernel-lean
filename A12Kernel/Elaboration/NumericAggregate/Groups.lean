@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumberEntityList
+module
+
+public import A12Kernel.Elaboration.NumberEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 

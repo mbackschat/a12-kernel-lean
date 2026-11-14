@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.FullDate
+module
+
+public import A12Kernel.Semantics.FullDate
+
+@[expose] public section
 
 /-! # Civil Date coordinate
 
@@ -51,7 +55,7 @@ private def locateMonth : Nat → Int → Nat → Nat → Option (Nat × Nat)
 end EpochInverse
 
 /-- Invert the Gregorian day coordinate with at most 400 year steps and 12 month steps. Coordinates before the positive era fail closed. -/
-def ofUnixEpochDay? (epochDay : Int) : Option CivilDate :=
+@[no_expose] def ofUnixEpochDay? (epochDay : Int) : Option CivilDate :=
   let absoluteDay := epochDay + 719162
   if absoluteDay < 0 then
     none

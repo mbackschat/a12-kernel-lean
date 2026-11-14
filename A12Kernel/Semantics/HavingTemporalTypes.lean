@@ -1,11 +1,15 @@
-import A12Kernel.Semantics.HavingNumericAtom
-import A12Kernel.Semantics.TimeConstructionInputs
-import A12Kernel.Semantics.HavingDateValidity
-import A12Kernel.Semantics.ScalarTemporalValue
-import A12Kernel.Semantics.TemporalExpression
-import A12Kernel.Semantics.HavingTemporalSelection
-import A12Kernel.Semantics.PartialDateInput
-import A12Kernel.Semantics.NumericExpressionStructure
+module
+
+public import A12Kernel.Semantics.HavingNumericAtom
+public import A12Kernel.Semantics.TimeConstructionInputs
+public import A12Kernel.Semantics.HavingDateValidity
+public import A12Kernel.Semantics.ScalarTemporalValue
+public import A12Kernel.Semantics.TemporalExpression
+public import A12Kernel.Semantics.HavingTemporalSelection
+public import A12Kernel.Semantics.PartialDateInput
+public import A12Kernel.Semantics.NumericExpressionStructure
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -110,7 +114,7 @@ termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
 
 end
-instance : Repr HavingTemporalAtom where
+@[no_expose] instance : Repr HavingTemporalAtom where
   reprPrec source _ := format source
 
 mutual
@@ -213,46 +217,46 @@ private def decideTimeEqual (left right : HavingTimeComponents) : Decidable (lef
     letI := decideTimeComponentEqual second nextSecond
     exact decidable_of_iff (hour = nextHour ∧ minute = nextMinute ∧ second = nextSecond) (by simp)
 end
-instance : DecidableEq HavingTemporalAtom := decideEqual
+@[no_expose] instance : DecidableEq HavingTemporalAtom := decideEqual
 end HavingTemporalAtom
 
 mutual
-def HavingTemporalCore.allAtoms : HavingTemporalCore → List HavingTemporalAtom
+@[no_expose] def HavingTemporalCore.allAtoms : HavingTemporalCore → List HavingTemporalAtom
   | .atom source => source :: constructorAtoms source
   | .apply _ first rest => HavingTemporalCore.allAtoms first ++ rest.flatMap HavingTemporalCore.allAtoms
 termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
-private def constructorAtoms : HavingTemporalAtom → List HavingTemporalAtom
+@[no_expose] private def constructorAtoms : HavingTemporalAtom → List HavingTemporalAtom
   | .shift _ source amount => HavingTemporalCore.allAtoms source ++ amountAtoms amount
   | .dateConstruction source => dateAtoms source
   | .timeConstruction source => timeAtoms source
   | _ => []
 termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
-private def amountAtoms (amount : HavingTemporalAmount) : List HavingTemporalAtom :=
+@[no_expose] private def amountAtoms (amount : HavingTemporalAmount) : List HavingTemporalAtom :=
   amount.flatMapAtomsSubterm fun atom hAtom => atom.flatMapTemporalSubterm fun source hSource =>
     have _ : sizeOf source < sizeOf amount := Nat.lt_trans hSource hAtom
     HavingTemporalCore.allAtoms source
 termination_by sizeOf amount
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
-private def dateOperandAtoms : HavingDateComponent → List HavingTemporalAtom
+@[no_expose] private def dateOperandAtoms : HavingDateComponent → List HavingTemporalAtom
   | .expression _ source => HavingTemporalCore.allAtoms source
   | .direct _ _ => []
 termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
-private def timeOperandAtoms : HavingTimeComponent → List HavingTemporalAtom
+@[no_expose] private def timeOperandAtoms : HavingTimeComponent → List HavingTemporalAtom
   | .expression _ source => HavingTemporalCore.allAtoms source
   | .direct _ _ => []
 termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
-private def dateAtoms : HavingDateComponents → List HavingTemporalAtom
+@[no_expose] private def dateAtoms : HavingDateComponents → List HavingTemporalAtom
   | ⟨day, month, year, _⟩ => dateOperandAtoms day ++ dateOperandAtoms month ++ match year with
       | .complete year => dateOperandAtoms year
       | .baseYear _ => []
       | .centuryAndShortYear century shortYear => dateOperandAtoms century ++ dateOperandAtoms shortYear
 termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
-private def timeAtoms : HavingTimeComponents → List HavingTemporalAtom
+@[no_expose] private def timeAtoms : HavingTimeComponents → List HavingTemporalAtom
   | .empty => []
   | .hour hour => timeOperandAtoms hour
   | .minute hour minute => timeOperandAtoms hour ++ timeOperandAtoms minute

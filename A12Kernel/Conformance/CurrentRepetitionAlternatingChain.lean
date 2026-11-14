@@ -1,6 +1,23 @@
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingChainRelation
-import A12Kernel.Elaboration.NumericComputation.RunApplication
-import A12Kernel.Elaboration.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingChainRelation
+public meta import A12Kernel.Elaboration.CurrentRepetitionAlternatingChainRelation
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public meta import A12Kernel.Elaboration.NumericComputation.RunApplication
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public meta import A12Kernel.Elaboration.StringComputationRunApplication
+import all A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Elaboration.AddressedFieldValueAsNumber
+import all A12Kernel.Elaboration.AddressedFieldValueAsString
+import all A12Kernel.Elaboration.AddressedNumberField
+import all A12Kernel.Elaboration.AddressedNumericLeaf
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.CurrentRepetition
+import all A12Kernel.Elaboration.CurrentRepetitionNumberToString
+import all A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # CurrentRepetition alternating Number/String chain locks -/
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Elaboration.StringComputationRunResult
-import A12Kernel.Elaboration.StringNumberComputationRunView
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Elaboration.StringComputationRunResult
+public import A12Kernel.Elaboration.StringNumberComputationRunView
+
+@[expose] public section
 
 /-! # One checked String-to-Number computation run
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.ComputationBinding
+module
+
+public import A12Kernel.Elaboration.Flat.ComputationBinding
+
+@[expose] public section
 
 /-! # The field-value read's gates
 

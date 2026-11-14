@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ScalarComputationRun
-import A12Kernel.Elaboration.TimeComputation
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRun
+public meta import A12Kernel.Elaboration.ScalarComputationRun
+public import A12Kernel.Elaboration.TimeComputation
+public meta import A12Kernel.Elaboration.TimeComputation
+
+@[expose] public section
 
 /-! # Authored scalar plan locks: full-Date, Time and Enumeration steps at a join
 

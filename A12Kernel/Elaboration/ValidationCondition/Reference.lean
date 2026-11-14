@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.ValidationCondition.Evaluation
-import A12Kernel.Semantics.MessageIndex
-import A12Kernel.Elaboration.CheckedMessageCache
-import A12Kernel.Elaboration.ValidationCondition.ReferenceCoordinates
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Evaluation
+public import A12Kernel.Semantics.MessageIndex
+public import A12Kernel.Elaboration.CheckedMessageCache
+public import A12Kernel.Elaboration.ValidationCondition.ReferenceCoordinates
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.ValidationCondition.Reference — structural message references
 
@@ -45,7 +49,7 @@ private def MessageReferenceInputs.queryKey (inputs : MessageReferenceInputs)
 
 /-- Resolve the shared message-cache coordinate together with its parent and dynamic-key pointer.
 Structural references and keyed row parameters use the same admitted association and host boundary. -/
-def MessageReferenceInputs.resolveIndex (inputs : MessageReferenceInputs)
+@[no_expose] def MessageReferenceInputs.resolveIndex (inputs : MessageReferenceInputs)
     (group : RepeatableGroupDecl) (indexDeclaration : FlatFieldDecl)
     (key : CheckedSemanticIndexKey) (environment : Env) :
     Except ReferenceProjectionError (List Nat × MessageRepetitionCoordinate × List MessagePointer) := do
@@ -95,13 +99,13 @@ private def selectedReferencePointers (group : SemanticIndexGroup)
              List.replicate (lower.length - bound.length) .wildcard }
   pure (keyPointers ++ index :: payloadPointers)
 
-def CheckedSemanticIndexSource.referencePointers (source : CheckedSemanticIndexSource model)
+@[no_expose] def CheckedSemanticIndexSource.referencePointers (source : CheckedSemanticIndexSource model)
     (environment : Env) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) :=
   selectedReferencePointers source.group source.indexDeclaration source.key
     [source.targetDeclaration] source.targetDeclaration.repeatableScope.length environment inputs
 
-def CheckedKeyedEntityExtent.referencePointers (source : CheckedKeyedEntityExtent model)
+@[no_expose] def CheckedKeyedEntityExtent.referencePointers (source : CheckedKeyedEntityExtent model)
     (environment : Env) (inputs : Option MessageReferenceInputs := none)
     (payloads : List FlatFieldDecl := source.declarations) :
     Except ReferenceProjectionError (List MessagePointer) :=
@@ -117,7 +121,7 @@ private def selectedEntityPointers
   | .inr source => source.referencePointers environment inputs
 
 /-- A Number slot retains both its selected field and every authored filter dependency. -/
-def CheckedNumberEntityOperand.referencePointers (environment : Env)
+@[no_expose] def CheckedNumberEntityOperand.referencePointers (environment : Env)
     (operand : CheckedNumberEntityOperand model) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match operand with
   | .field source => (concreteFieldPointer source.declaration environment).map ([·])
@@ -147,7 +151,7 @@ private def tokenFilterReferencePointers
       source.source.filterReferencePointers environment having.condition
 
 /-- A token star retains its selected source whether or not a filter adds dependencies. -/
-def CheckedTokenStarSource.referencePointers (source : CheckedTokenStarSource model)
+@[no_expose] def CheckedTokenStarSource.referencePointers (source : CheckedTokenStarSource model)
     (environment : Env) : Except ReferenceProjectionError (List MessagePointer) := do
   let selected ← starFieldPointer source.source environment
   pure (selected :: (← tokenFilterReferencePointers source environment))
@@ -157,7 +161,7 @@ def CheckedTokenStarSource.referencePointers (source : CheckedTokenStarSource mo
     A filtered star adds the filter's field operands. Unmarked references at or below the reopened level keep the candidate wildcard, while `$` references use the captured firing environment and stay concrete. Repetition-only leaves contribute no field pointer.
 
     A group slot contributes its whole recursive expansion through the shared projection, which is why this is list-valued where a field-denoting slot contributes exactly one pointer. -/
-def CheckedTokenEntityOperand.referencePointers (environment : Env)
+@[no_expose] def CheckedTokenEntityOperand.referencePointers (environment : Env)
     (operand : CheckedTokenEntityOperand model) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match operand with
   | .selected source => selectedEntityPointers source.source environment inputs
@@ -193,7 +197,7 @@ def CheckedRepetitionNotUniqueSource.firingPointers (source : CheckedRepetitionN
 /-- Temporal predicates and counts share the certified slot's references. A filtered star adds its
 filter reads as every other carrier does (`filtered-star-references-2026-10-13`, rows `UQD` and
 `DVDLT`). -/
-def CheckedTemporalUniquenessOperand.referencePointers (environment : Env)
+@[no_expose] def CheckedTemporalUniquenessOperand.referencePointers (environment : Env)
     (operand : CheckedTemporalUniquenessOperand model) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match operand with
   | .selected source _ => selectedEntityPointers source.source environment inputs
@@ -203,7 +207,7 @@ def CheckedTemporalUniquenessOperand.referencePointers (environment : Env)
       pure ((← starFieldPointer path environment) :: (← path.filterReferencePointers environment filter))
   | .group source => source.source.referencePointers environment
 
-def CheckedTemporalDistinctCountOperand.referencePointers (environment : Env)
+@[no_expose] def CheckedTemporalDistinctCountOperand.referencePointers (environment : Env)
     (operand : CheckedTemporalDistinctCountOperand model) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match operand with
   | .selected source _ => selectedEntityPointers source.source environment inputs
@@ -212,7 +216,7 @@ def CheckedTemporalDistinctCountOperand.referencePointers (environment : Env)
 
 /-- The Boolean/Confirm companion retains its source and filter through the same coordinate
 projection. Its fixed canonical-token projection is invisible here for the same reason the token projection is. -/
-def CheckedBooleanValueCountOperand.referencePointers (environment : Env)
+@[no_expose] def CheckedBooleanValueCountOperand.referencePointers (environment : Env)
     (operand : CheckedBooleanValueCountOperand model expected) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match operand with
   | .selected source => selectedEntityPointers source.source environment inputs
@@ -368,7 +372,7 @@ private def tokenComparisonPointers (operand : CheckedTokenComparisonOperand mod
 /-- The complete ordered atom family. Every constructor is classified, so the only refusals reaching a caller from here are an unsupported sieve shape and a filtered star; there is no catch-all, and a new atom must state its own projection.
 
     Number entity lists share one operand projection; each token-family source keeps its own, because their operand types are distinct and their filter is an optional field rather than a constructor. The fixed group count traverses each retained group explicitly, preserving a concrete bound ancestor and wildcarding deeper reopened levels. Other ordinary scalar atoms are sieved on the same terms as the scalar leaf. Under addressed admission a delegated declaration may be repeatable but is bound by the rule's own iteration scope, so it projects concretely; nothing else in the delegated arm reopens a level. -/
-def OrderedNumericValidationAtom.referencePointers (environment : Env)
+@[no_expose] def OrderedNumericValidationAtom.referencePointers (environment : Env)
     (atom : OrderedNumericValidationAtom model) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match atom with
   | .indexed source => source.toCheckedSemanticIndexSource.referencePointers environment inputs
@@ -452,7 +456,7 @@ def ResolvedGroupListOperand.referencePointers (environment : Env)
     The scalar numeric predicate reports the whole counted subtree for a fixed group count. A missing binding refuses the whole projection rather than returning a partial reference set.
 
     A consequence is that the two strategies retain different orders — authored for traversal, declaration for sieving. That is admissible only because the result carries no ordering claim at all. -/
-def ValidationConditionLeaf.referencePointers (environment : Env)
+@[no_expose] def ValidationConditionLeaf.referencePointers (environment : Env)
     (leaf : ValidationConditionLeaf model) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) := match leaf with
   | .orderedNumeric _ comparison => do
@@ -582,7 +586,7 @@ private def treePointers (environment : Env) (inputs : Option MessageReferenceIn
 /-- The rule's structural reference set at one firing environment. Both connectives contribute every branch, because a reference exists by being authored rather than by being decisive.
 
     Duplicates are removed once. The retained order is authored traversal order and is **not** a kernel claim: the engine's own collection is a hash set whose iteration order is incidental, so a consumer may compare membership but never position. -/
-def ValidationCondition.referencePointers (condition : ValidationCondition model)
+@[no_expose] def ValidationCondition.referencePointers (condition : ValidationCondition model)
     (environment : Env) (inputs : Option MessageReferenceInputs := none) :
     Except ReferenceProjectionError (List MessagePointer) :=
   (treePointers environment inputs condition).map List.eraseDups

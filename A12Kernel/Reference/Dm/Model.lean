@@ -1,18 +1,22 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.Flat.Types
-import A12Kernel.Elaboration.Enumeration
-import A12Kernel.Elaboration.EnumerationDeclarationNotification
-import A12Kernel.Elaboration.FieldTypeDeclarationNotification
-import A12Kernel.Elaboration.DeclarationAdmission
-import A12Kernel.Elaboration.LegalCharset
-import A12Kernel.Elaboration.IndexAndSortDeclaration
-import A12Kernel.Elaboration.ModelConsistency
-import A12Kernel.Semantics.NumberBound
-import A12Kernel.Reference.Dm.MemberBinding
-import A12Kernel.Reference.Dm.LocalizedTextBinding
-import A12Kernel.Reference.Dm.ModelFrame
-import A12Kernel.Reference.Dm.ElementBinding
-import A12Kernel.Reference.Dm.ModelConversion
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Elaboration.Flat.Types
+public import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
+public import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.Elaboration.LegalCharset
+public import A12Kernel.Elaboration.IndexAndSortDeclaration
+public import A12Kernel.Elaboration.ModelConsistency
+public import A12Kernel.Semantics.NumberBound
+public import A12Kernel.Reference.Dm.MemberBinding
+public import A12Kernel.Reference.Dm.LocalizedTextBinding
+public import A12Kernel.Reference.Dm.ModelFrame
+public import A12Kernel.Reference.Dm.ElementBinding
+public import A12Kernel.Reference.Dm.ModelConversion
+
+@[expose] public section
 
 /-! # Reading a DM-JSON document model
 
@@ -151,7 +155,7 @@ any other value refuses the declaration rather than dropping the bound. Text of 
 `modelNumberLengthLimit` characters is refused as text no decimal reading takes (a12-dmkits
 `ModelTextReadingDiffTest` at `1124b523f`, kernel 31.1.1; the length of the text as written, not trimmed, is
 the unmeasured choice). -/
-def decimalMember? (json : Json) (key : String) : Except String (Option Rat) :=
+@[no_expose] def decimalMember? (json : Json) (key : String) : Except String (Option Rat) :=
   match json.getObjVal? key with
   | .ok (.num number) => pure (some (Rat.ofScientific number.mantissa.natAbs true number.exponent *
       (if number.mantissa < 0 then -1 else 1)))
@@ -280,7 +284,7 @@ private def enumerationBuildFailure? (fieldJson : Json) : Except String (Option 
   pure none
 
 /-- The declaration of one field from its DM field type. -/
-def readFieldType (id : FieldId) (groupPath : GroupPath) (name : String)
+@[no_expose] def readFieldType (id : FieldId) (groupPath : GroupPath) (name : String)
     (scope : List RepeatableLevel) (fieldJson : Json) : Except String FlatFieldDecl := do
   let fieldType ← fieldJson.getObjVal? "fieldType"
   let typeName ← fieldType.getObjValAs? String "type"
@@ -479,7 +483,7 @@ reads the base kind, as the Kernel's effective type does (typedef base-kind chec
 no id, or naming a definition this model does not hold, an imported one included, is refused here: the
 converter has already replaced such a field by a String, so only the consistency reader, which reads the
 authored model, meets the refusal and reads it as an unresolved reference. -/
-def resolveTypeDefinition (definitions : List (String × Json)) (fieldJson : Json) :
+@[no_expose] def resolveTypeDefinition (definitions : List (String × Json)) (fieldJson : Json) :
     Except String Json := do
   let fieldType ← fieldJson.getObjVal? "fieldType"
   if (fieldType.getObjValAs? String "type").toOption != some "TypeDefType" then return fieldJson
@@ -720,7 +724,7 @@ inductive ModelReadFailure where
 responsibility of their checked carriers; success is not a complete consistency certificate.
 Combined supported-character entries require a caller-supplied Java-compatible grapheme classifier;
 its absence is a host-preparation failure rather than a malformed-definition verdict. -/
-def readModelWithAdmission (json : Json)
+@[no_expose] def readModelWithAdmission (json : Json)
     (graphemeClusters? : Option (String → List String) := none) :
     Except ModelReadFailure DmModel := do
   let (model, declarations) ← (readModelCore json graphemeClusters?).mapError .input

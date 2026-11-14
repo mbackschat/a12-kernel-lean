@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+import all A12Kernel.Elaboration.GeneratedComputationValidation
+import all A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+
+@[expose] public section
 
 namespace A12Kernel
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalTargetPolicy
+module
+
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public meta import A12Kernel.Elaboration.TemporalTargetPolicy
+
+@[expose] public section
 
 /-! # Checked temporal-target policy locks -/
 

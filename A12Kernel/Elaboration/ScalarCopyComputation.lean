@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DocumentComputationStep
-import A12Kernel.Elaboration.Flat.ComputationBinding
+module
+
+public import A12Kernel.Elaboration.DocumentComputationStep
+public import A12Kernel.Elaboration.Flat.ComputationBinding
+
+public section
 
 namespace A12Kernel
 

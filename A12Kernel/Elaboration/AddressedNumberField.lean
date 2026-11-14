@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumericLeaf
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+public import A12Kernel.Semantics.NumericDependency
+
+public section
 
 /-! # Repeatable direct Number-field computation -/
 

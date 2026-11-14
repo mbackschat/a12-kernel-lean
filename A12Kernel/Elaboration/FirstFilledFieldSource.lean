@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.CheckedStarShape
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Elaboration.FilledFieldGroupCount
-import A12Kernel.Elaboration.FilledFieldStarCount
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.CheckedStarShape
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Elaboration.FilledFieldGroupCount
+public import A12Kernel.Elaboration.FilledFieldStarCount
+
+@[expose] public section
 
 /-! # Carrier-owned `FirstFilledValue` sources
 

@@ -1,12 +1,16 @@
-import A12Kernel.Semantics.NumericExpression
-import A12Kernel.Elaboration.DateRangeBoundComponent
-import A12Kernel.Elaboration.NumericAggregate
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.ValidationContext
-import A12Kernel.Semantics.FirstFilledValue
-import A12Kernel.Semantics.NumericTolerance
+module
+
+public import A12Kernel.Semantics.NumericExpression
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+public import A12Kernel.Elaboration.NumericAggregate
+public import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.ValidationContext
+public import A12Kernel.Semantics.FirstFilledValue
+public import A12Kernel.Semantics.NumericTolerance
+
+@[expose] public section
 
 /-! # Checked numeric validation
 
@@ -320,7 +324,7 @@ def numericValidationSummary (atom : NumericValidationAtom) :
   atom.summary fun source => source.info.staticSummary
 
 /-- Static admission for one scalar numeric-validation atom under the selected ordinary, addressed, or generated-computation scope. -/
-def NumericValidationAtom.admitted
+@[no_expose] def NumericValidationAtom.admitted
     (model : FlatModel) (rowGroup : GroupPath) (scope : NumericOperandScope) :
     NumericValidationAtom → Bool
   | .field source =>

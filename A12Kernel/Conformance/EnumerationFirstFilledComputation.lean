@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
-import A12Kernel.Elaboration.EnumerationComputationResult
+module
+
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+public meta import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.EnumerationComputationResult
+public meta import A12Kernel.Elaboration.EnumerationComputationResult
+
+@[expose] public section
 
 /-! # Checked Enumeration-target `FirstFilledValue` locks -/
 

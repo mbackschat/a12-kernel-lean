@@ -1,7 +1,11 @@
-import A12Kernel.Semantics.RuntimeFormalMessageKey
-import A12Kernel.Semantics.FullDateInputFormat
-import A12Kernel.Semantics.ConstructedDateShift
-import A12Kernel.Semantics.ModelZone
+module
+
+public import A12Kernel.Semantics.RuntimeFormalMessageKey
+public import A12Kernel.Semantics.FullDateInputFormat
+public import A12Kernel.Semantics.ConstructedDateShift
+public import A12Kernel.Semantics.ModelZone
+
+@[expose] public section
 
 /-! # Runtime formal-error message keys of the date families
 

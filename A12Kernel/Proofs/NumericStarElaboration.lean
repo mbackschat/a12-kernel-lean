@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericStar
+module
+
+public import A12Kernel.Elaboration.NumericStar
+import all A12Kernel.Elaboration.NumericStar
+
+@[expose] public section
 
 /-! # Checked finite one-level Number-star construction laws -/
 

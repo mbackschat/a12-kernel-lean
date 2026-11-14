@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.IndexMessageAuthoring
-import A12Kernel.Elaboration.MessageGroupArgument
-import A12Kernel.Elaboration.JavaOtherCategory
-import A12Kernel.Elaboration.ErrorTextParameterAddressing
+module
+
+public import A12Kernel.Elaboration.IndexMessageAuthoring
+public import A12Kernel.Elaboration.MessageGroupArgument
+public import A12Kernel.Elaboration.JavaOtherCategory
+public import A12Kernel.Elaboration.ErrorTextParameterAddressing
+
+@[expose] public section
 
 /-! Shared message-template errors, language profile and lexical gates. These gates also serve
 field-pattern messages; checked rule-parameter resolution belongs to ValidationMessageAuthoring. -/
@@ -140,7 +144,7 @@ private def isSupportedTemplateCharacter (character : Char) : Bool :=
   character.toNat < 0x10000
 
 /-- Retain one local locator for the repertoire refusal; the Kernel reports the template once even with two offending characters ([checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-repertoire-co-reporting)). -/
-def firstUnsupportedMessageTemplateCharacter? (source : String) : Option Char :=
+@[no_expose] def firstUnsupportedMessageTemplateCharacter? (source : String) : Option Char :=
   source.toList.find? (fun character => !isSupportedTemplateCharacter character)
 
 /-- The quoting rule for a rule-message parameter. A name colliding with one of the selected
@@ -256,7 +260,7 @@ private def validateMessageTemplateSegments (source : String) :
 /-- The lexical gates both producers share: the line, encoding and control gates, then dollar parity. The
 repertoire refusal is not one of them; each producer adds it with `withMessageRepertoire`, since it
 stands beside these failures. -/
-def validateMessageTemplateSource (source : String) :
+@[no_expose] def validateMessageTemplateSource (source : String) :
     Except ValidationMessageTemplateError (List String) := do
   validateMessageTemplatePrefix source
   validateMessageTemplateSegments source

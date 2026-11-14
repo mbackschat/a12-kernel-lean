@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.StringApplication
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Semantics.StringApplication
+public meta import A12Kernel.Semantics.StringApplication
+public import A12Kernel.Semantics.StringCascade
+public meta import A12Kernel.Semantics.StringCascade
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Direct String-cascade executable locks
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ParallelComputationClearing
+module
+
+public import A12Kernel.Elaboration.ParallelComputationClearing
+
+@[expose] public section
 
 /-! # Repeatable Number clearing application
 

@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Semantics.ComputationCondition
+
+@[expose] public section
 
 /-! # Authored computation-alternative admission
 

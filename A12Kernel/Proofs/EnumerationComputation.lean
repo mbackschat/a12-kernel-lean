@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.EnumerationComputation
+module
+
+public import A12Kernel.Elaboration.EnumerationComputation
+import all A12Kernel.Elaboration.EnumerationComputation
+
+@[expose] public section
 
 /-! # Checked ordinary Enumeration computation laws -/
 

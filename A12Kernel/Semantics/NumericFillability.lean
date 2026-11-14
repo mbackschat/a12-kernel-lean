@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericArithmetic
+module
+
+public import A12Kernel.Semantics.NumericArithmetic
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.NumericFillability — directional arithmetic propagation -/
 
@@ -85,14 +89,14 @@ private def canShrinkWhenScaledBy (fillability : NumericFillability) : NumericSi
   | .zero => false
   | .positive => fillability.canShrink
 
-def productCanGrow (left : NumericFillability) (leftSign : NumericSign)
+@[no_expose] def productCanGrow (left : NumericFillability) (leftSign : NumericSign)
     (right : NumericFillability) (rightSign : NumericSign) : Bool :=
   (left.canGrow && right.canGrow) ||
     (left.canShrink && right.canShrink) ||
     canGrowWhenScaledBy left rightSign ||
     canGrowWhenScaledBy right leftSign
 
-def productCanShrink (left : NumericFillability) (leftSign : NumericSign)
+@[no_expose] def productCanShrink (left : NumericFillability) (leftSign : NumericSign)
     (right : NumericFillability) (rightSign : NumericSign) : Bool :=
   (left.canGrow && right.canShrink) ||
     (left.canShrink && right.canGrow) ||
@@ -189,7 +193,7 @@ private def reciprocalFillability (fillability : NumericFillability) :
 Divide two arithmetic outcomes. The value route reuses direct precision-50 division; only the
 fillability route treats the divisor as a reciprocal, and a current zero divisor is rejected first.
 -/
-def divide : NumericArithmeticOutcome → NumericArithmeticOutcome → NumericArithmeticOutcome
+@[no_expose] def divide : NumericArithmeticOutcome → NumericArithmeticOutcome → NumericArithmeticOutcome
   | .value dividend dividendFill, .value divisor divisorFill =>
       match divideNumeric dividend divisor with
       | .notEvaluated => .notEvaluated
@@ -281,7 +285,7 @@ private def powerFillability (base : Rat) (baseFill : NumericFillability)
             exponentFill.swapDirections (predecessor + 1)
 
 /-- Evaluate power value and directional metadata together. The staged value evaluator is the sole domain gate; directional metadata is computed only for a successful value. Either unavailable child absorbs before comparison, and negative powers reuse the precision-50 reciprocal route and swap exponent directions. -/
-def power : NumericArithmeticOutcome → NumericArithmeticOutcome → NumericArithmeticOutcome
+@[no_expose] def power : NumericArithmeticOutcome → NumericArithmeticOutcome → NumericArithmeticOutcome
   | .value base baseFill, .value exponent exponentFill =>
       match powerNumeric base exponent with
       | .notEvaluated => .notEvaluated

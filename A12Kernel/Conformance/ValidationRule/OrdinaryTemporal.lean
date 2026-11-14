@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Temporal
+module
+
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.CheckedStarDocument
+public meta import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Temporal
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Temporal
+
+@[expose] public section
 
 /-! # Ordinary repeatable temporal whole-rule locks -/
 

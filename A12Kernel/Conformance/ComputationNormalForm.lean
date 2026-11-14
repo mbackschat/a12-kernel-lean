@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComputationNormalForm
+module
+
+public import A12Kernel.Elaboration.ComputationNormalForm
+public meta import A12Kernel.Elaboration.ComputationNormalForm
+
+@[expose] public section
 
 /-! # Locks on the generated normalized computation
 

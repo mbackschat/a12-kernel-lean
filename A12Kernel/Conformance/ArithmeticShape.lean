@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ArithmeticShape
+module
+
+public import A12Kernel.Elaboration.ArithmeticShape
+public meta import A12Kernel.Elaboration.ArithmeticShape
+
+@[expose] public section
 
 /-! # Locks on the arithmetic shape gates
 

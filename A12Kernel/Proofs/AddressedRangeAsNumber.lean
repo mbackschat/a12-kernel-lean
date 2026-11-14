@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumericLeaf
-import A12Kernel.Elaboration.AddressedRangeAsNumber
+module
+
+public import A12Kernel.Proofs.AddressedNumericLeaf
+public import A12Kernel.Elaboration.AddressedRangeAsNumber
+import all A12Kernel.Proofs.AddressedNumericLeaf
+import all A12Kernel.Elaboration.AddressedRangeAsNumber
+
+@[expose] public section
 
 /-! # Repeatable `RangeAsNumber` certificate -/
 

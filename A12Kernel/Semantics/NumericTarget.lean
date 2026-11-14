@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericComputationResult
-import A12Kernel.Semantics.NumericStoredNumber
+module
+
+public import A12Kernel.Semantics.NumericComputationResult
+public import A12Kernel.Semantics.NumericStoredNumber
+
+@[expose] public section
 
 /-! # Numeric computed-target classification
 

@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Elaboration.ValidationMessageRendering
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.ValidationMessageRendering
+public meta import A12Kernel.Elaboration.ValidationMessageRendering
+
+@[expose] public section
 
 /-! # A relative walk turns on the model root
 

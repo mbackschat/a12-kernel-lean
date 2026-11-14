@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.ParallelComputationClearingApplication
-import A12Kernel.Proofs.NumericApplication
+module
+
+public import A12Kernel.Elaboration.ParallelComputationClearingApplication
+public import A12Kernel.Proofs.NumericApplication
+import all A12Kernel.Elaboration.ParallelComputationClearingApplication
+import all A12Kernel.Proofs.NumericApplication
+import all A12Kernel.Elaboration.ParallelComputationClearing
+
+@[expose] public section
 
 /-! # Repeatable Number clearing-application laws -/
 

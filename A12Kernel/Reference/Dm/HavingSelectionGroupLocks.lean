@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.HavingFixture
+module
+
+public import A12Kernel.Reference.Dm.HavingFixture
+public meta import A12Kernel.Reference.Dm.HavingFixture
+
+@[expose] public section
 
 namespace A12Kernel.Dm.HavingSelectionGroupLocks
 open Lean A12Kernel

@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TokenEntityValueList
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.FieldEntityGroupOperand — the shared entity list's group slot
 

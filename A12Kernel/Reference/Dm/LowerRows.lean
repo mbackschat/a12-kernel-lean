@@ -1,9 +1,13 @@
-import A12Kernel.Reference.Dm.LowerScalarTemporal
-import A12Kernel.Reference.Dm.LowerString
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Reference.Dm.LowerEntity
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Elaboration.MixedComputationPlan
+module
+
+public import A12Kernel.Reference.Dm.LowerScalarTemporal
+public import A12Kernel.Reference.Dm.LowerString
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Reference.Dm.LowerEntity
+public import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Elaboration.MixedComputationPlan
+
+@[expose] public section
 
 /-! # Lowering addressed non-Number computations
 
@@ -174,7 +178,7 @@ private def suppressedEnumerationText (model : FlatModel) (group : GroupPath) (t
   refuse "EnumerationComputation" CalculationRefusal.invalidEnumCalculation.catalogKey
 
 /-- Retain each admitted operation certificate before certifying row-local selection. -/
-def lowerRowAlternativeOperation (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
+@[no_expose] def lowerRowAlternativeOperation (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
     (expression : Expr) (suppress : Bool := false) (suppressCalculation : Bool := false) :
     Lowering (CheckedRowComputationOperation model) := do
   if let .call "FirstFilledValue" arguments none none := expression then
@@ -324,7 +328,7 @@ private def firstFilledRow (model : FlatModel) (group : GroupPath) (target : Fla
   | none, _ => refuse "FirstFilledValue" "row target kind"
 
 /-- The row step one unguarded operation into a repeatable target names. -/
-def lowerRowStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
+@[no_expose] def lowerRowStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
     Expr → Lowering (RowStep model)
   | .call "FieldValueAsString" [.mk source none] none none => do
       let some path := source.fieldEntity? | refuse "FieldValueAsString" "operand"

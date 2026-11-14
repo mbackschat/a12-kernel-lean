@@ -1,8 +1,12 @@
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Semantics.DateConstructionNumeric
-import A12Kernel.Semantics.DateTime
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Semantics.DateConstructionNumeric
+public import A12Kernel.Semantics.DateTime
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Typed Date, DateTime and DateRange numeric-component projection
 

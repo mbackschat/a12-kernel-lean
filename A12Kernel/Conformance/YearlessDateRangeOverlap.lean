@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
-import A12Kernel.Elaboration.YearlessDateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public meta import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public import A12Kernel.Elaboration.YearlessDateRangeOverlap
+public meta import A12Kernel.Elaboration.YearlessDateRangeOverlap
+
+@[expose] public section
 
 /-! # Unconfigured yearless DateRange overlap locks
 

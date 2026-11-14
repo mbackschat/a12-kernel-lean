@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomFieldMessage
+module
+
+public import A12Kernel.Semantics.CustomFieldMessage
+import all A12Kernel.Semantics.CustomFieldMessage
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldMessage — supplied registered rejection message laws -/
 

@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Proofs.NumberEntityList
+module
+
+public import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Proofs.NumberEntityList
+import all A12Kernel.Elaboration.FirstFilledValue
+import all A12Kernel.Proofs.NumberEntityList
+import all A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Resolved Number `FirstFilledValue` laws
 
@@ -110,7 +117,7 @@ theorem filteredComputationFirstFilled_poisonedSuccessor_precedesCurrent
     CorrelatedHaving.scanComputationCandidates, bind, Except.bind, pure, Except.pure,
     firstHolds, secondPoisons]
 
-private def firstFilledSide
+def firstFilledSide
     (cells : List (ValueListCell .number))
     (hasUninstantiatedTail : Bool := false)
     (hasHaving : Bool := false) : ResolvedValueListSide .number :=

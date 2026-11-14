@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.DateComparison
+module
+
+public import A12Kernel.Semantics.DateComparison
+
+@[expose] public section
 
 /-! # Resolved temporal extrema
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CheckedMessageCache
+module
+
+public import A12Kernel.Elaboration.CheckedMessageCache
+public meta import A12Kernel.Elaboration.CheckedMessageCache
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.MessageCacheOrder
 

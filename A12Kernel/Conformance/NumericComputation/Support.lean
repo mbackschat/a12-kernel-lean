@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Semantics.DateTimeDayDifference
+module
+
+public import A12Kernel.Elaboration.NumericComputation
+public meta import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Semantics.DateTimeDayDifference
+public meta import A12Kernel.Semantics.DateTimeDayDifference
+
+@[expose] public section
 
 /-! # Numeric-computation conformance support
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.Flat.Types
+module
+
+public import A12Kernel.Elaboration.Flat.Types
+import all A12Kernel.Elaboration.Flat.Types
+
+@[expose] public section
 
 /-! # Field-identifier list laws -/
 

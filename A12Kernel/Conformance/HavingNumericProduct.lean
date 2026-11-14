@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.HavingNumericProduct
+module
+
+public import A12Kernel.Elaboration.HavingNumericProduct
+public meta import A12Kernel.Elaboration.HavingNumericProduct
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingNumericProduct
 open A12Kernel

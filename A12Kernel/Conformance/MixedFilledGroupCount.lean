@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumericValidation.Resolution
-import A12Kernel.Elaboration.NumericValidation.Evaluation
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Resolution
+public meta import A12Kernel.Elaboration.NumericValidation.Resolution
+public import A12Kernel.Elaboration.NumericValidation.Evaluation
+public meta import A12Kernel.Elaboration.NumericValidation.Evaluation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Mixed validation `NumberOfFilledGroups` locks
 

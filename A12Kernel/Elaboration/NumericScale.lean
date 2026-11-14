@@ -1,1 +1,3 @@
-import A12Kernel.Semantics.NumericExpression
+module
+
+public import A12Kernel.Semantics.NumericExpression

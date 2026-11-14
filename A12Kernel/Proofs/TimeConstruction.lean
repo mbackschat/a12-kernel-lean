@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.ValueAsDate
+import all A12Kernel.Elaboration.ValueAsDate
+import all A12Kernel.Semantics.TimeConstruction
+
+@[expose] public section
 
 /-! # Laws for resolved `Time(...)` construction -/
 

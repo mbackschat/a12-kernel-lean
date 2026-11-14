@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.RepetitionNotUnique
+module
+
+public import A12Kernel.Semantics.RepetitionNotUnique
+import all A12Kernel.Semantics.RepetitionNotUnique
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Resolved `RepetitionNotUnique` laws
 

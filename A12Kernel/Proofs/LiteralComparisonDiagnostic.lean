@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+module
+
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+import all A12Kernel.Elaboration.LiteralComparisonDiagnostic
+
+@[expose] public section
 
 /-! # Laws of the constant-assignment and numeric-comparison class ladders
 

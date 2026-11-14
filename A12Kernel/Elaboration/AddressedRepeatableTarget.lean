@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Model
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+
+public section
 
 /-! # Carrier-neutral repeatable target placement
 

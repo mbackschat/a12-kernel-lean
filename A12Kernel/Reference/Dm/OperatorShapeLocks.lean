@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.TemporalDomainLocks
+module
+
+public import A12Kernel.Reference.Dm.TemporalDomainLocks
+public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+
+@[expose] public section
 
 /-! # Operator shapes the test data generator still refuses (FC7)
 

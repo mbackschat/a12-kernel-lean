@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.PartialSemanticIndex
+module
+
+public import A12Kernel.Elaboration.SemanticIndex
+public meta import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public meta import A12Kernel.Elaboration.PartialSemanticIndex
+
+@[expose] public section
 
 /-! # Checked index-column and bounded parallel-join locks -/
 

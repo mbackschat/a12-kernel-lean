@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ConditionDiagnostic
-import A12Kernel.Conformance.FieldCopyComparison
+module
+
+public import A12Kernel.Elaboration.ConditionDiagnostic
+public meta import A12Kernel.Elaboration.ConditionDiagnostic
+public import A12Kernel.Conformance.FieldCopyComparison
+public meta import A12Kernel.Conformance.FieldCopyComparison
+
+@[expose] public section
 
 /-! # A rule condition's refusal classes on the plain comparison
 

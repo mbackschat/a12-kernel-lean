@@ -1,4 +1,8 @@
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.Core
+module
+
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.Core
+
+@[expose] public section
 
 /-! # Generated-computation validation repeatable support -/
 

@@ -1,22 +1,24 @@
-import A12Kernel.Conformance.NumericComputation.Conversion
-import A12Kernel.Conformance.NumericComputation.Core
-import A12Kernel.Conformance.NumericComputation.BooleanValueCount
-import A12Kernel.Conformance.NumericComputation.Temporal
-import A12Kernel.Conformance.NumericComputation.EvaluationOrder
-import A12Kernel.Conformance.NumericComputation.GroupCount
-import A12Kernel.Conformance.NumericComputation.StarredGroupCount
-import A12Kernel.Conformance.NumericComputation.StarBinding
-import A12Kernel.Conformance.NumericComputation.FormalInput
-import A12Kernel.Conformance.NumericComputation.LaterValidation
-import A12Kernel.Conformance.NumericComputation.Repeatable
-import A12Kernel.Conformance.NumericComputation.SumSelfValidationMessage
-import A12Kernel.Conformance.NumericComputation.Table
-import A12Kernel.Conformance.NumericComputation.RunPlan
-import A12Kernel.Conformance.NumericComputation.SourceTarget
-import A12Kernel.Conformance.NumericComputation.NestedApplication
-import A12Kernel.Conformance.NumericComputation.OperationNodeGates
-import A12Kernel.Conformance.NumericComputation.OperationTyping
-import A12Kernel.Conformance.NumericComputation.GuardNames
+module
+
+public import A12Kernel.Conformance.NumericComputation.Conversion
+public import A12Kernel.Conformance.NumericComputation.Core
+public import A12Kernel.Conformance.NumericComputation.BooleanValueCount
+public import A12Kernel.Conformance.NumericComputation.Temporal
+public import A12Kernel.Conformance.NumericComputation.EvaluationOrder
+public import A12Kernel.Conformance.NumericComputation.GroupCount
+public import A12Kernel.Conformance.NumericComputation.StarredGroupCount
+public import A12Kernel.Conformance.NumericComputation.StarBinding
+public import A12Kernel.Conformance.NumericComputation.FormalInput
+public import A12Kernel.Conformance.NumericComputation.LaterValidation
+public import A12Kernel.Conformance.NumericComputation.Repeatable
+public import A12Kernel.Conformance.NumericComputation.SumSelfValidationMessage
+public import A12Kernel.Conformance.NumericComputation.Table
+public import A12Kernel.Conformance.NumericComputation.RunPlan
+public import A12Kernel.Conformance.NumericComputation.SourceTarget
+public import A12Kernel.Conformance.NumericComputation.NestedApplication
+public import A12Kernel.Conformance.NumericComputation.OperationNodeGates
+public import A12Kernel.Conformance.NumericComputation.OperationTyping
+public import A12Kernel.Conformance.NumericComputation.GuardNames
 
 /-! # Numeric computation-expression outcome locks
 

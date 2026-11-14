@@ -1,8 +1,12 @@
-import A12Kernel.Semantics.BaseYearDateSource
-import A12Kernel.Semantics.CalendarArithmetic
-import A12Kernel.Semantics.DateShift
-import A12Kernel.Semantics.DateTimeDayDifference
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.CalendarArithmetic
+public import A12Kernel.Semantics.DateShift
+public import A12Kernel.Semantics.DateTimeDayDifference
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Checked calendar differences
 
@@ -64,7 +68,7 @@ private def clockOutlivesComponentGate (unit : DateDifferenceUnit) (hasBaseYear 
 /-- Classify one operand pair. The order is measured rather than chosen: a pure clock under a
 declared Base Year reports the time code although it also fails granularity, and a year mixture is
 only reachable once both operands step. `none` is admission and agrees with `compatible`. -/
-def operandFault? (unit : DateDifferenceUnit) (hasBaseYear : Bool)
+@[no_expose] def operandFault? (unit : DateDifferenceUnit) (hasBaseYear : Bool)
     (left right : TemporalComponents) : Option DifferenceOperandFault :=
   if unit.clockOutlivesComponentGate hasBaseYear left
       || unit.clockOutlivesComponentGate hasBaseYear right then

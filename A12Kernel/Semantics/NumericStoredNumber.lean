@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericRounding
+module
+
+public import A12Kernel.Semantics.NumericRounding
+
+@[expose] public section
 
 /-! # Stored Number representation
 
@@ -36,7 +40,7 @@ private def renderMagnitude (magnitude scale : Nat) : String :=
       String.ofList (digits.toList.drop wholeLength)
 
 /-- Exact dot-decimal identity text with exactly `scale` fractional digits. Decimal-valued input derives a separate formal-read text by stripping fractional trailing zeros and reapplying the declaration's minimum scale; String-valued input is read verbatim. Model-configured output materialization is a later boundary. -/
-def render (value : StoredNumber) : String :=
+@[no_expose] def render (value : StoredNumber) : String :=
   let unsigned := renderMagnitude value.unscaled.natAbs value.scale
   if value.unscaled < 0 then "-" ++ unsigned else unsigned
 

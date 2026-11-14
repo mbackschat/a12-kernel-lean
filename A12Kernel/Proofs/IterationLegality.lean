@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IterationLegality
+module
+
+public import A12Kernel.Elaboration.IterationLegality
+import all A12Kernel.Elaboration.IterationLegality
+
+@[expose] public section
 
 /-! # Iteration and semantic-index legality laws
 

@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.Parser
+module
+
+public import A12Kernel.Reference.Dm.Parser
+public meta import A12Kernel.Reference.Dm.Parser
+
+@[expose] public section
 
 /-! # Locks for the condition and operation grammar
 

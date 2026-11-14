@@ -1,6 +1,10 @@
-import A12Kernel.Evidence.ObservationBundle
-import A12Kernel.Process.Sha256
-import A12Kernel.Semantics.StringApplication
+module
+
+public import A12Kernel.Evidence.ObservationBundle
+public import A12Kernel.Process.Sha256
+public import A12Kernel.Semantics.StringApplication
+
+@[expose] public section
 
 /-! # Compact root-String computation observations
 
@@ -231,7 +235,7 @@ private def decodeFamily (family : ObservationBundle.Family) (mode : Mode)
       input := ← Input.fromJson mode raw.id raw.input
       observed := ← Observation.fromJson mode raw.id raw.observed }
 
-def decodeBundle (bundle : ObservationBundle.Bundle) : Except String (List Case) :=
+@[no_expose] def decodeBundle (bundle : ObservationBundle.Bundle) : Except String (List Case) :=
   match bundle.families with
   | [deltaFamily, targetFamily] => do
       let deltaCases ← decodeFamily deltaFamily .deltaOnly
@@ -266,7 +270,7 @@ def naturalRunner : Runner where
   project := StringTargetOutcome.projectDelta
   apply := StringTargetOutcome.applyTo
 
-def replayWith (runner : Runner) (case : Case) : Except String Observation := do
+@[no_expose] def replayWith (runner : Runner) (case : Case) : Except String Observation := do
   if !runner.evaluateRow case.input.rowHasContent then
     return {
       outcome := none
@@ -294,7 +298,7 @@ private def ioOrThrow (context : String) : Except String α → IO α
   | .ok value => pure value
   | .error error => throw (IO.userError s!"{context}: {error}")
 
-def loadCases (root : System.FilePath) : IO (List Case) := do
+@[no_expose] def loadCases (root : System.FilePath) : IO (List Case) := do
   let path := root / bundleFile
   let actualSha256 ← A12Kernel.Process.Sha256.file path
   if actualSha256 != bundleSha256 then
@@ -302,7 +306,7 @@ def loadCases (root : System.FilePath) : IO (List Case) := do
       s!"String computation compact bundle digest differs: expected {bundleSha256}, found {actualSha256}")
   ioOrThrow "String computation compact bundle" <| decodeBundle (← ObservationBundle.Bundle.load path)
 
-def checkArtifacts (root : System.FilePath) : IO Nat := do
+@[no_expose] def checkArtifacts (root : System.FilePath) : IO Nat := do
   let cases ← loadCases root
   let mismatches ← ioOrThrow "String computation compact replay" (mismatchIds naturalRunner cases)
   if !mismatches.isEmpty then

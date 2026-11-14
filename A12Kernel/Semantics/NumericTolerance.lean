@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Fixed numeric-tolerance comparisons
 

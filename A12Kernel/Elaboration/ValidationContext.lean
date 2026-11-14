@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.CustomCondition
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Semantics.GroupPresence
+module
+
+public import A12Kernel.Semantics.CustomCondition
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Semantics.GroupPresence
+
+@[expose] public section
 
 /-! # Shared resolved validation context
 

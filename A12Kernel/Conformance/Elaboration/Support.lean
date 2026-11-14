@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Semantics.ModelZone
+module
+
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Semantics.ModelZone
+public meta import A12Kernel.Semantics.ModelZone
+
+@[expose] public section
 
 /-! # Flat-elaboration conformance support -/
 

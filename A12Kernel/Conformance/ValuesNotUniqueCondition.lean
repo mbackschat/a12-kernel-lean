@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition.Assembly
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public meta import A12Kernel.Elaboration.ValidationCondition.Assembly
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.ValuesNotUniqueCondition
 

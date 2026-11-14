@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.ModelConsistency
-import A12Kernel.Reference.Dm.ModelConsistencyRead
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Elaboration.ModelConsistency
+public meta import A12Kernel.Elaboration.ModelConsistency
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+
+@[expose] public section
 
 /-! # Reader integration for the model consistency check
 

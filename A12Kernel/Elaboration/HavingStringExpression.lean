@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.HavingSelectedComparison
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.ScalarComparisonAdmission
+module
+
+public import A12Kernel.Elaboration.HavingSelectedComparison
+public import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.ScalarComparisonAdmission
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -64,7 +68,7 @@ private def stringComparisonEntry : StringExpr HavingStringSource → Comparison
   | .group body => .grouped (stringComparisonEntry body)
   | _ => .expression .string
 
-def HavingStringComparison.wellFormed (source : HavingStringComparison) (model : FlatModel)
+@[no_expose] def HavingStringComparison.wellFormed (source : HavingStringComparison) (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   operandsAdmitted model candidateLevels outerLevels source.left source.right &&
     comparisonConstantPairAllowed (stringComparisonEntry source.left) (stringComparisonEntry source.right) &&
@@ -74,7 +78,7 @@ def HavingStringComparison.wellFormed (source : HavingStringComparison) (model :
 
 /-- Reuse the ordinary declaration gates; source resolution keeps each authored occurrence's
 candidate/captured environment and the operator's field-value versus entity read class. -/
-def elaborateHavingStringComparison (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingStringComparison (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel)
     (resolve : SurfaceHavingStringRef → Bool → Except CorrelationElabError FlatFieldDecl)
     (operator : SurfaceComparisonOp) (left right : StringExpr SurfaceHavingSelectedOperand String) :

@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.AddressedEnumerationFormalInput
-import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
-import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+public meta import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+public import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+public meta import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+public import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
+public meta import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
+
+@[expose] public section
 
 /-! # Number dependency inside Enumeration `Having` locks -/
 

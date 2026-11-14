@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! # A scalar rule's condition verdict before the root content gate
 

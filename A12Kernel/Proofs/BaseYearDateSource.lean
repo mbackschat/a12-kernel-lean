@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.BaseYearDateSource
+module
+
+public import A12Kernel.Semantics.BaseYearDateSource
+import all A12Kernel.Semantics.BaseYearDateSource
+
+@[expose] public section
 
 /-! # Base-Year Date source laws
 

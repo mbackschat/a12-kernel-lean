@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.ParallelValidation
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+
+@[expose] public section
 
 /-! # The Kernel class a reader refusal leads with
 

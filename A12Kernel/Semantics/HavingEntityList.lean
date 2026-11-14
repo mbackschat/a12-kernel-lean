@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CorrelationContext
-import A12Kernel.Semantics.StarAddressing
+module
+
+public import A12Kernel.Semantics.CorrelationContext
+public import A12Kernel.Semantics.StarAddressing
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -80,7 +84,7 @@ Each exhausted declaration's omitted tail invokes `onOmitted` before the next de
 the default ignores it, while field-fill consumers use one marker (`evalComputation_omittedRun`).
 `onEmpty` observes an entire extent with no concrete cells after all its declarations are
 exhausted; first-filled selection distinguishes that prefix from an omitted tail (spec/07 §5). -/
-def foldRead (origin : Ref → HavingOrigin) (field : Ref → FieldId)
+@[no_expose] def foldRead (origin : Ref → HavingOrigin) (field : Ref → FieldId)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame)
     (step : Accumulator → Ref → Env → Except Error (Sum Accumulator Result))
     (accumulator : Accumulator) (slots : List (HavingFieldListSlot Ref))

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedCellPlacement
-import A12Kernel.Elaboration.Flat.Capacity
-import A12Kernel.Semantics.GroupPresence
+module
+
+public import A12Kernel.Elaboration.CheckedCellPlacement
+public import A12Kernel.Elaboration.Flat.Capacity
+public import A12Kernel.Semantics.GroupPresence
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -44,7 +48,7 @@ private def resolveGroupPresenceScope (model : FlatModel)
 end CheckedDocument
 
 /-- Derive one resolved validation-group slice using call-selected rows and a later checked-cell placement view over the same immutable document. The supplied slice must retain base addresses and may add model-owned absent-cell findings. A `released` level is left unbound, so the slice holds every row at that level; only the group's own level is released. -/
-def FlatModel.groupPresenceInputFromSlice (model : FlatModel)
+@[no_expose] def FlatModel.groupPresenceInputFromSlice (model : FlatModel)
     (rows : List RowAddr) (cells : List CheckedCellPlacement)
     (groupPath : GroupPath) (environment : Env)
     (relevance : GroupRelevance) (structuralError : Bool)

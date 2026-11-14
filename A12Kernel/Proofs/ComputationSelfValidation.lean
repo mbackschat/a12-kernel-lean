@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Semantics.ComputationSelfValidation
-import A12Kernel.Semantics.GroupPresence
+module
+
+public import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Semantics.ComputationSelfValidation
+public import A12Kernel.Semantics.GroupPresence
+import all A12Kernel.Elaboration.NumericComputation
+import all A12Kernel.Semantics.ComputationSelfValidation
+import all A12Kernel.Semantics.GroupPresence
+
+@[expose] public section
 
 /-! # Laws of the computed target's implicit self-validation message
 

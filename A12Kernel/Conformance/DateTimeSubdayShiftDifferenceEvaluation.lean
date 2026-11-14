@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
-import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
+public meta import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
+public import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+public meta import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+
+@[expose] public section
 
 /-! # Checked DateTime sub-day shift/difference locks -/
 

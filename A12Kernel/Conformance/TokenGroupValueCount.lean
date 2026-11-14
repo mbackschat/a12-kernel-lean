@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TokenValueCount
+module
+
+public import A12Kernel.Elaboration.TokenValueCount
+public meta import A12Kernel.Elaboration.TokenValueCount
+
+@[expose] public section
 
 /-! # Checked starred String-group value-count conformance
 

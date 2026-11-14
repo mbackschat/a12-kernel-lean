@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A12Kernel.Basic — smoke module
 
 A trivial module that proves the toolchain is wired end to end. The real content

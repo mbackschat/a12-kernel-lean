@@ -1,4 +1,9 @@
-import A12Kernel.Proofs.TemporalComputationResult
+module
+
+public import A12Kernel.Proofs.TemporalComputationResult
+import all A12Kernel.Proofs.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Full-Date computation result-view laws -/
 

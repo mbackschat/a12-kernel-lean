@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Elaboration.RepeatableStringConstantComputation
+module
+
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Elaboration.RepeatableStringConstantComputation
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Elaboration.RepeatableStringConstantComputation
+
+@[expose] public section
 
 /-! # Repeatable ordinary String constant laws -/
 

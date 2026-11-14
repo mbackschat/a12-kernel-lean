@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.EnumerationComputation
+module
+
+public import A12Kernel.Elaboration.EnumerationComputation
+
+@[expose] public section
 
 /-! # A suppressed Enumeration calculation
 

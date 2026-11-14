@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CheckedGroupPresence
+module
+
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public meta import A12Kernel.Elaboration.CheckedGroupPresence
+
+@[expose] public section
 
 /-! # A nonrepeatable group whose only content is a repeatable descendant
 

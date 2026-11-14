@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.DateComparison
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.DateComparison
+public meta import A12Kernel.Semantics.DateComparison
+public import A12Kernel.Semantics.Observation
+public meta import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Resolved full-Date comparison locks -/
 

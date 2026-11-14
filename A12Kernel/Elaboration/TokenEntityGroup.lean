@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Semantics.EnumerationValueList
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Semantics.EnumerationValueList
+
+@[expose] public section
 
 /-! # Checked group-scope slots for the String/Enumeration token carrier
 

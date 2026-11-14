@@ -1,23 +1,27 @@
-import A12Kernel.Elaboration.IterationGuard
-import A12Kernel.Elaboration.KeyedGroupPresence
-import A12Kernel.Elaboration.CustomCondition
-import A12Kernel.Elaboration.StringExpression
-import A12Kernel.Elaboration.NumericValidation
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.RepetitionNotUnique
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StarGroup
-import A12Kernel.Elaboration.ValidationContext
-import A12Kernel.Elaboration.CurrentRepetition
-import A12Kernel.Elaboration.IteratedDateRangeCondition
-import A12Kernel.Elaboration.CustomFieldValidity
-import A12Kernel.Elaboration.IndexedStringPattern
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Elaboration.ValueListCondition
-import A12Kernel.Elaboration.ValuesNotUniqueCondition
-import A12Kernel.Elaboration.FirstFilledComparison
-import A12Kernel.Elaboration.TokenComparison
-import A12Kernel.Elaboration.TemporalExpression
+module
+
+public import A12Kernel.Elaboration.IterationGuard
+public import A12Kernel.Elaboration.KeyedGroupPresence
+public import A12Kernel.Elaboration.CustomCondition
+public import A12Kernel.Elaboration.StringExpression
+public import A12Kernel.Elaboration.NumericValidation
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.RepetitionNotUnique
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StarGroup
+public import A12Kernel.Elaboration.ValidationContext
+public import A12Kernel.Elaboration.CurrentRepetition
+public import A12Kernel.Elaboration.IteratedDateRangeCondition
+public import A12Kernel.Elaboration.CustomFieldValidity
+public import A12Kernel.Elaboration.IndexedStringPattern
+public import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.ValueListCondition
+public import A12Kernel.Elaboration.ValuesNotUniqueCondition
+public import A12Kernel.Elaboration.FirstFilledComparison
+public import A12Kernel.Elaboration.TokenComparison
+public import A12Kernel.Elaboration.TemporalExpression
+
+@[expose] public section
 
 /-! # Shared resolved validation conditions
 
@@ -124,7 +128,7 @@ def indexIdentity? : ResolvedGroupListOperand model → Option (GroupPath × Che
   | _ => none
 
 /-- Kernel entity-list duplicate checking rejects direct non-wildcard duplicates and every strict group/descendant pair. Repeated starred operands and unrelated siblings remain independent authored occurrences. -/
-def overlaps (left right : ResolvedGroupListOperand model) : Bool :=
+@[no_expose] def overlaps (left right : ResolvedGroupListOperand model) : Bool :=
   if left.indexIdentity? != right.indexIdentity? then false else
   match left with
   | .indexed _ | .keyed _ =>
@@ -275,7 +279,7 @@ private def orderedNumericClassificationSource : OrderedNumericValidationAtom mo
 /-- Preserve the generator's static distinction even for a leaf that happens to fire only value
 messages on the current document. In particular a child-group presence guard enables the pass,
 whereas unfiltered positive field presence does not (classification grid, 2026-10-04). -/
-def ValidationConditionLeaf.requiresClassificationPass : ValidationConditionLeaf model → Bool
+@[no_expose] def ValidationConditionLeaf.requiresClassificationPass : ValidationConditionLeaf model → Bool
   | .customCondition _ => false
   | .flat (.compare comparison) => !comparison.fieldIds.isEmpty
   | .flat (.fieldFilled _) => false
@@ -506,7 +510,7 @@ and `NumberOfDifferentValues(A, W) < 1`, reading the empty `W` as `0`, and leave
 The leaf lifts the gate beneath `And` too: `NumberOfFilledFields(A, W) < 1 And
 NumberOfFilledFields(A, W) >= 0` fires there, so this test does not compose like the presence
 test below ([checkpoint](../../../docs/sources/group-list-and-capacity-probes.md#src-empty-gate-count-beneath-and)). -/
-def liftsEmptyGate : ValidationConditionLeaf model → Bool
+@[no_expose] def liftsEmptyGate : ValidationConditionLeaf model → Bool
   | .numeric _ comparison => countsOnSmallSide comparison NumericValidationAtom.isEmptyGateCount
   | .orderedNumeric _ comparison => countsOnSmallSide comparison fun
       | .ordinary atom => NumericValidationAtom.isEmptyGateCount atom
@@ -760,7 +764,7 @@ private def structuralGroups : ValidationCondition model → List GroupPath
 /-- Roots named by the retained field inventory and structural group operands. This is static
 membership, including unreached connective branches, never a scan of document content. Explicit
 root-instance indices and reference forms omitted by a leaf's inventory are outside this projection. -/
-def referencedRoots (condition : ValidationCondition model) : List String :=
+@[no_expose] def referencedRoots (condition : ValidationCondition model) : List String :=
   ((model.fields.filterMap fun declaration =>
     if condition.referencesField declaration.id then declaration.groupPath.head? else none) ++
     (structuralGroups condition).filterMap List.head?).eraseDups

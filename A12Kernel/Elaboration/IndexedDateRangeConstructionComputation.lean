@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.CheckedIndexColumn
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.DateRangeConstructionComputation
-import A12Kernel.Elaboration.TemporalComputationResult
+module
+
+public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.DateRangeConstructionComputation
+public import A12Kernel.Elaboration.TemporalComputationResult
+
+public section
 
 /-! # Checked String-keyed DateRange construction computation
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FilledFieldStarCount
+module
+
+public import A12Kernel.Elaboration.FilledFieldStarCount
+public meta import A12Kernel.Elaboration.FilledFieldStarCount
+
+@[expose] public section
 
 /-! # Filtered starred filled-field counts
 

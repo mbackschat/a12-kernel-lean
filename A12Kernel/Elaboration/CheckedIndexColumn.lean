@@ -1,8 +1,12 @@
-import A12Kernel.Semantics.MessageCacheOrder
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Elaboration.RuleIterationDomain
-import A12Kernel.Semantics.SemanticIndex
-import A12Kernel.Semantics.MessagePointer
+module
+
+public import A12Kernel.Semantics.MessageCacheOrder
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Elaboration.RuleIterationDomain
+public import A12Kernel.Semantics.SemanticIndex
+public import A12Kernel.Semantics.MessagePointer
+
+public section
 
 /-! # Checked index columns and bounded parallel joins
 

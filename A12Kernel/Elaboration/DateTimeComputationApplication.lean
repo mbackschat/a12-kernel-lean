@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+
+@[expose] public section
 
 /-! # DateTime whole-result application
 
@@ -78,7 +82,7 @@ inductive DateTimeComputationCheckedApplicationError where
 private def acceptsActionKind : FieldKind → Bool :=
   TemporalComputationApplicationTarget.acceptsDeclaredComponents TemporalComponents.now
 
-def validateActionTargets (model : FlatModel) (targets : List FieldId) :
+@[no_expose] def validateActionTargets (model : FlatModel) (targets : List FieldId) :
     Except DateTimeComputationCheckedApplicationError Unit :=
   TemporalComputationApplicationTarget.validateAllNonrepeatable
     model acceptsActionKind

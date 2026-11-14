@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedFieldValueAsString
+module
+
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+import all A12Kernel.Elaboration.AddressedFieldValueAsString
+
+@[expose] public section
 
 /-! # Repeatable `FieldValueAsString` certificate -/
 

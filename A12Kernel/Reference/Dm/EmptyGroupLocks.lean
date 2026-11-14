@@ -1,7 +1,15 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Declared groups without a field
 

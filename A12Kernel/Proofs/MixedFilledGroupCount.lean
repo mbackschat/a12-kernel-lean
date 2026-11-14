@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.NumericValidation.Resolution
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Resolution
+import all A12Kernel.Elaboration.NumericValidation.Resolution
+import all A12Kernel.Elaboration.StarGroup
+
+@[expose] public section
 
 /-! # Mixed validation `NumberOfFilledGroups` laws
 

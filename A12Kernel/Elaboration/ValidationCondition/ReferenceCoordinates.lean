@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ValidationCondition.Evaluation
-import A12Kernel.Semantics.MessageIndex
-import A12Kernel.Elaboration.CheckedMessageCache
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Evaluation
+public import A12Kernel.Semantics.MessageIndex
+public import A12Kernel.Elaboration.CheckedMessageCache
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.ValidationCondition.ReferenceCoordinates — the pointer coordinate rule
 
@@ -183,7 +187,7 @@ private def havingEntityListReferencePointers (model : FlatModel) (firstStar : N
   pure slots.flatten
 
 /-- The reads of one filter-body Number atom, which a filter comparison and the term of a `SumOfTerms` share. `firstStar` is the first reopened level of the iterating star, and decides which levels a candidate read leaves concrete. -/
-def HavingNumericAtom.referencePointersAt (model : FlatModel) (firstStar : Nat) (environment : Env) :
+@[no_expose] def HavingNumericAtom.referencePointersAt (model : FlatModel) (firstStar : Nat) (environment : Env) :
     HavingNumericAtom → Except ReferenceProjectionError (List MessagePointer)
   | .groupCount operands => havingEntityListReferencePointers model firstStar environment (operands.map (·.presenceSlot))
   | .product product => havingEntityListReferencePointers model firstStar environment product.presenceSlots
@@ -226,7 +230,7 @@ def HavingNumericAtom.referencePointersAt (model : FlatModel) (firstStar : Nat) 
 
 /-- Every authored filter read retains its candidate or captured coordinate, independently of
     whether its filtered operand contributes omission responsibility (KF522). `firstStar` is the first level the iterating star reopens. -/
-def CorrelatedHaving.referencePointersAt (model : FlatModel) (firstStar : Nat)
+@[no_expose] def CorrelatedHaving.referencePointersAt (model : FlatModel) (firstStar : Nat)
     (environment : Env) : CorrelatedHaving →
     Except ReferenceProjectionError (List MessagePointer)
   | .leaf (.numeric comparison) => do

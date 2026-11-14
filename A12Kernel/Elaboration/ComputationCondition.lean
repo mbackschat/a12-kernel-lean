@@ -1,12 +1,16 @@
-import A12Kernel.Elaboration.KeyedGroupPresence
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.ComputationGroupDependency
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.Flat.ComputationBinding
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Elaboration.NumericValidation.Core
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.Flat.Condition.Surface
+module
+
+public import A12Kernel.Elaboration.KeyedGroupPresence
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.ComputationGroupDependency
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.Flat.ComputationBinding
+public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Elaboration.NumericValidation.Core
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+
+@[expose] public section
 
 /-! # Model-certified computation conditions
 
@@ -284,7 +288,7 @@ def FlatModel.elaborateComputationGroupList (model : FlatModel)
 
 /-- Resolve a precondition's names left to right against a validated model, so its first unresolved
 name is the one reported. -/
-def FlatModel.elaborateComputationCondition (model : FlatModel)
+@[no_expose] def FlatModel.elaborateComputationCondition (model : FlatModel)
     (declaringGroup targetGroup : GroupPath) :
     SurfaceComputationCondition → Except ComputationConditionElabError ComputationCondition
   | .predicate impossible => nomatch impossible
@@ -348,7 +352,7 @@ class, as the Kernel asks a guard's name and its index gates ahead of an unguard
 wherever either stands
 ([checkpoint](../../docs/sources/computation-scheduling-probes.md#src-join-operators-and-guards)), and
 consumes the admissions instead of asking again. -/
-def ComputationAlternative.admitGuards {Operation : Type} (admits : Guard → Bool)
+@[no_expose] def ComputationAlternative.admitGuards {Operation : Type} (admits : Guard → Bool)
     (first : ComputationAlternative Operation Guard) (remaining : List (ComputationAlternative Operation Guard)) :
     Except Nat (AdmittedComputationAlternative admits Operation ×
       List (AdmittedComputationAlternative admits Operation)) :=

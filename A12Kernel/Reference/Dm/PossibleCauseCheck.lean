@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ErrorTargetDeclaration
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Reference.Dm.ParallelValidation
+module
+
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Reference.Dm.ParallelValidation
+
+@[expose] public section
 
 /-! # A rule's possible-cause filter against the entities its condition names
 
@@ -59,7 +63,7 @@ private def groupEntities (model : FlatModel) (asGroup : Bool) (group : GroupPat
   if asGroup then [group] else fieldsBelow model group
 
 mutual
-private partial def expressionEntities (model : FlatModel) (group : GroupPath) (asGroup : Bool) :
+@[no_expose] private partial def expressionEntities (model : FlatModel) (group : GroupPath) (asGroup : Bool) :
     Expr → List (List String)
   | .value reference | .entity reference => referenceEntities model group asGroup reference
   | .constant "RuleGroup" => groupEntities model asGroup group
@@ -75,7 +79,7 @@ private partial def expressionEntities (model : FlatModel) (group : GroupPath) (
   | .logic _ parts => parts.flatMap (expressionEntities model group false)
   | _ => []
 
-private partial def referenceEntities (model : FlatModel) (group : GroupPath) (asGroup : Bool)
+@[no_expose] private partial def referenceEntities (model : FlatModel) (group : GroupPath) (asGroup : Bool)
     (reference : Reference) : List (List String) :=
   let named? := namedEntity model group reference.path
   let own := match named? with
@@ -95,7 +99,7 @@ private partial def referenceEntities (model : FlatModel) (group : GroupPath) (a
   let body := (reference.filter.map (expressionEntities model group false)).getD []
   own ++ indexed ++ body
 
-private partial def argumentsEntities (model : FlatModel) (group : GroupPath) (asGroup : Bool) :
+@[no_expose] private partial def argumentsEntities (model : FlatModel) (group : GroupPath) (asGroup : Bool) :
     List Argument → List (List String)
   | [] => []
   | .mk first rangeEnd :: rest =>
@@ -106,7 +110,7 @@ end
 
 /-- The relative paths a rule's condition offers its possible-cause filter, spelled as the entries are
 compared, or the syntax error that leaves the condition unread. -/
-def possibleCauseCandidates (model : FlatModel) (language : Language) (rule : DmRule) :
+@[no_expose] def possibleCauseCandidates (model : FlatModel) (language : Language) (rule : DmRule) :
     Except SyntaxError (List String) := do
   let text ← parseText language rule.condition
   pure ((expressionEntities model rule.group false text.body).map (possibleCauseRelPath rule.group)).eraseDups
@@ -124,7 +128,7 @@ an earlier check of the model pass refused the model: a refused index or sort no
 model, or one the caller reports through `earlierModelCheckRefused`. An invalid time zone is such a check:
 its legal set is the host's, so this theory never judges it, and a caller that does not judge it passes
 `false`. A rule this account does not lower, without a class, is not judged. -/
-def possibleCauseRefusals (model : DmModel) (language : Language) (rule : DmRule)
+@[no_expose] def possibleCauseRefusals (model : DmModel) (language : Language) (rule : DmRule)
     (earlierModelCheckRefused : Bool := false) : Except String (List KernelStaticDiagnostic) := do
   let some filter := rule.possibleCauses | return []
   if !filter.parsesCondition then return []

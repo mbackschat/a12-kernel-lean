@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation.Assembly
+
+@[expose] public section
 
 /-! # Admitted generated computation execution
 
@@ -139,7 +143,7 @@ private def addressedEvaluationContextWithRead
 }
 
 /-- Evaluate one admitted scalar-target table through a caller-supplied exact-address source view. Guards and operations consume the same source view through their checked addressed evaluators, and target placement remains immutable source state. -/
-def executeAddressedTargetResultWithRead
+@[no_expose] def executeAddressedTargetResultWithRead
     (admission : AdmittedGeneratedNumericOperationTable model computation)
     (world : World) (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) :

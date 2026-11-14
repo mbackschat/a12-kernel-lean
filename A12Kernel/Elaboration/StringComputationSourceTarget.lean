@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.StringApplication
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.StringApplication
+
+@[expose] public section
 
 /-! # String source-state projection from a checked document -/
 

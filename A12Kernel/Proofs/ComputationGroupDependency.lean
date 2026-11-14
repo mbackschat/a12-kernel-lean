@@ -1,6 +1,14 @@
-import A12Kernel.Semantics.ComputationGroupDependency
-import A12Kernel.Elaboration.ComputationGroupDependency
-import A12Kernel.Elaboration.ComputationNumericGuard
+module
+
+public import A12Kernel.Semantics.ComputationGroupDependency
+public import A12Kernel.Elaboration.ComputationGroupDependency
+public import A12Kernel.Elaboration.ComputationNumericGuard
+import all A12Kernel.Semantics.ComputationGroupDependency
+import all A12Kernel.Elaboration.ComputationGroupDependency
+import all A12Kernel.Elaboration.ComputationNumericGuard
+import all A12Kernel.Elaboration.ComputationPredicate
+
+@[expose] public section
 
 /-! # Syntactic group-protection laws
 

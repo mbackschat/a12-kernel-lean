@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.GeneratedComputationRule
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public meta import A12Kernel.Reference.Dm.GeneratedComputationRule
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+
+@[expose] public section
 
 /-! # A message beside a parallel join: the index fields are members, and a row token needs a proved row
 

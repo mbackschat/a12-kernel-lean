@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Elaboration.NumericComputation.RunApplication
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public meta import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public meta import A12Kernel.Elaboration.NumericComputation.RunApplication
+public import A12Kernel.Semantics.NumericComparison
+public meta import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # Checked Number source-target locks -/
 

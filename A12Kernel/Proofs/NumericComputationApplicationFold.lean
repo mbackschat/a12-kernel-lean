@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.NumericComputationApplicationFold
-import A12Kernel.Proofs.NumericApplication
+module
+
+public import A12Kernel.Semantics.NumericComputationApplicationFold
+public import A12Kernel.Proofs.NumericApplication
+import all A12Kernel.Semantics.NumericComputationApplicationFold
+import all A12Kernel.Proofs.NumericApplication
+import all A12Kernel.Semantics.NumericComputationRunResult
+
+@[expose] public section
 
 /-! # Number application-fold laws -/
 

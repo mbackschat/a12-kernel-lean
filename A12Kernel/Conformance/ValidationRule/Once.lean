@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+module
+
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+
+@[expose] public section
 
 /-!
 # Checked once-evaluation validation-rule locks

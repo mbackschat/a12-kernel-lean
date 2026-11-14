@@ -1,6 +1,10 @@
-import A12Kernel.Basic
-import A12Kernel.Reference.StrictJson
-import Lean.Data.Json
+module
+
+public import A12Kernel.Basic
+public import A12Kernel.Reference.StrictJson
+public import Lean.Data.Json
+
+public section
 
 /-! # Compact semantic-observation bundles
 

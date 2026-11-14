@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+import all A12Kernel.Elaboration.CurrentRepetitionNumberToString
+
+@[expose] public section
 
 /-! # CurrentRepetition Number-to-String cascade laws -/
 

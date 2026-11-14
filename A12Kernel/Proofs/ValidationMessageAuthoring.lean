@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.ValidationMessageAuthoring
-import A12Kernel.Proofs.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationMessageAuthoring
+public import A12Kernel.Proofs.ValidationRule
+import all A12Kernel.Elaboration.ValidationMessageAuthoring
+import all A12Kernel.Proofs.ValidationRule
+import all A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # Laws for checked validation-message authoring -/
 

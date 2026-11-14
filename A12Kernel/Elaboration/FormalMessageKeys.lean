@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.AddressFormalLegality
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.OmittingDateInput
-import A12Kernel.Semantics.DateFormalMessageKey
+module
+
+public import A12Kernel.Elaboration.AddressFormalLegality
+public import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.OmittingDateInput
+public import A12Kernel.Semantics.DateFormalMessageKey
+
+@[expose] public section
 
 /-! # Runtime formal-error message keys of the classifier-owned families
 
@@ -32,7 +36,7 @@ namespace OmittingDateFormat
 /-- The day and month a day-bearing format's text spells, read for shape alone: widths, digits and the
 literal separators, with neither component bounded. `none` for a malformed text and for the formats
 that carry no day. -/
-def writtenDayMonth? : OmittingDateFormat → String → Option (Nat × Nat)
+@[no_expose] def writtenDayMonth? : OmittingDateFormat → String → Option (Nat × Nat)
   | .monthDay, text => match text.splitOn "-" with
     | [monthText, dayText] => do pure ((← twoDigits? dayText), (← twoDigits? monthText))
     | _ => none
@@ -83,7 +87,7 @@ private def refusalKey (format : DateTimeTargetFormat) (text : String) : Runtime
 
 /-- The key a stored DateTime's text selects, or `none` when the classifier admits it. An unsupported
 or unresolvable model context stays an error rather than a key. -/
-def messageKey? (format : DateTimeTargetFormat) (profile : ModelZone.ConcreteProfile) (text : String) :
+@[no_expose] def messageKey? (format : DateTimeTargetFormat) (profile : ModelZone.ConcreteProfile) (text : String) :
     Except DateTimeInputError (Option RuntimeFormalMessageKey) := do
   match ← format.classifyStoredIn profile text with
   | .rejected .dateInvalid => pure (some .textDatum)

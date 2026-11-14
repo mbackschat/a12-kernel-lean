@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.DeclarationReport
-import A12Kernel.Elaboration.ErrorTargetDeclaration
-import A12Kernel.Elaboration.ConditionDiagnostic
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Conformance.ValidationMessageAuthoring
+module
+
+public import A12Kernel.Elaboration.DeclarationReport
+public meta import A12Kernel.Elaboration.DeclarationReport
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public meta import A12Kernel.Elaboration.ErrorTargetDeclaration
+public import A12Kernel.Elaboration.ConditionDiagnostic
+public meta import A12Kernel.Elaboration.ConditionDiagnostic
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Conformance.ValidationMessageAuthoring
+public meta import A12Kernel.Conformance.ValidationMessageAuthoring
+
+@[expose] public section
 
 /-! # One declaration's report against the Kernel's model check
 

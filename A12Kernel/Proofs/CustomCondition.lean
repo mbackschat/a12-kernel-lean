@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomCondition
+module
+
+public import A12Kernel.Semantics.CustomCondition
+import all A12Kernel.Semantics.CustomCondition
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomCondition — resolved callback laws
 
@@ -62,7 +67,7 @@ theorem customConditionCanFireOnEmpty_eq_true :
     customConditionCanFireOnEmpty = true := by
   rfl
 
-private def dataInvocation (data : Bool) :
+def dataInvocation (data : Bool) :
     CustomConditionInvocation Bool Unit Unit :=
   {
     data
@@ -71,7 +76,7 @@ private def dataInvocation (data : Bool) :
     errorPointer := MessagePointer.ofCellAddr { field := 1, path := [] }
   }
 
-private def readsData
+def readsData
     (invocation : CustomConditionInvocation Bool Unit Unit) : Bool :=
   invocation.data
 
@@ -83,7 +88,7 @@ theorem customCondition_purity_does_not_imply_data_locality :
         .notFired := by
   decide
 
-private def formalInvocation (formallyIncorrect : Bool) :
+def formalInvocation (formallyIncorrect : Bool) :
     CustomConditionInvocation Unit Unit Bool :=
   {
     data := ()
@@ -92,11 +97,11 @@ private def formalInvocation (formallyIncorrect : Bool) :
     errorPointer := MessagePointer.ofCellAddr { field := 1, path := [] }
   }
 
-private def readsFormalInvalid
+def readsFormalInvalid
     (invocation : CustomConditionInvocation Unit Unit Bool) : Bool :=
   invocation.formallyIncorrect
 
-private def reversesFormalInvalid
+def reversesFormalInvalid
     (invocation : CustomConditionInvocation Unit Unit Bool) : Bool :=
   !invocation.formallyIncorrect
 

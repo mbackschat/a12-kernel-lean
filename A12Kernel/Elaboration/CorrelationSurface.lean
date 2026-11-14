@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CorrelationError
-import A12Kernel.Elaboration.CustomCondition
+module
+
+public import A12Kernel.Elaboration.CorrelationError
+public import A12Kernel.Elaboration.CustomCondition
+
+@[expose] public section
 /-! Authored correlated-filter forms and binding reads. -/
 
 namespace A12Kernel
@@ -267,7 +271,7 @@ decreasing_by all_goals first | decreasing_tactic | omega | (simp_all +arith; om
 
 end
 
-instance : Repr SurfaceHavingTemporalExpression where
+@[no_expose] instance : Repr SurfaceHavingTemporalExpression where
   reprPrec source _ := format source
 
 /-- Temporal source slots exclude value-list selectors, extrema and grouping (spec/05 §§3,6;
@@ -400,12 +404,12 @@ private def decideTimeEqual (left right : SurfaceHavingTimeComponents) : Decidab
 
 end
 
-instance : DecidableEq SurfaceHavingTemporalExpression := decideEqual
+@[no_expose] instance : DecidableEq SurfaceHavingTemporalExpression := decideEqual
 
 end SurfaceHavingTemporalExpression
 
 mutual
-def SurfaceHavingTemporalExpression.fields : SurfaceHavingTemporalExpression → List SurfaceHavingTemporalRef
+@[no_expose] def SurfaceHavingTemporalExpression.fields : SurfaceHavingTemporalExpression → List SurfaceHavingTemporalRef
   | .shift _ source amount => source.fields ++ amountFields amount
   | .field reference | .rangeBound reference _ | .partialDate reference _ => [reference]
   | .timeConstruction components => timeFields components
@@ -414,7 +418,7 @@ def SurfaceHavingTemporalExpression.fields : SurfaceHavingTemporalExpression →
   | .dateTime date time => date.fields ++ time.fields
   | .combine _ first rest => first.fields ++ rest.flatMap (·.fields)
   | _ => []
-private def amountFields (amount : SurfaceHavingTemporalAmount) : List SurfaceHavingTemporalRef :=
+@[no_expose] private def amountFields (amount : SurfaceHavingTemporalAmount) : List SurfaceHavingTemporalRef :=
   amount.flatMapAtomsSubterm fun atom _ => match atom with
     | .temporalExpressionPart _ source => source.fields
     | .temporalDifference _ left right => left.fields ++ right.fields
@@ -425,20 +429,20 @@ private def amountFields (amount : SurfaceHavingTemporalAmount) : List SurfaceHa
     | .dateDifference _ left right | .dayDifference left right | .dateTimeDifference _ left right => left.fields ++ right.fields
     | _ => []
 decreasing_by all_goals first | decreasing_tactic | omega | (simp_all +arith; omega)
-private def dateComponentFields : SurfaceHavingDateComponent SurfaceHavingTemporalExpression → List SurfaceHavingTemporalRef
+@[no_expose] private def dateComponentFields : SurfaceHavingDateComponent SurfaceHavingTemporalExpression → List SurfaceHavingTemporalRef
   | .field ref | .extractor _ ref => [{ origin := ref.origin, field := ref.field }]
   | .expression _ source => source.fields
   | _ => []
-private def dateFields : SurfaceHavingDateComponents → List SurfaceHavingTemporalRef
+@[no_expose] private def dateFields : SurfaceHavingDateComponents → List SurfaceHavingTemporalRef
   | ⟨day, month, year⟩ => dateComponentFields day ++ dateComponentFields month ++ match year with
     | .complete year => dateComponentFields year
     | .baseYear => []
     | .centuryAndShortYear century shortYear => dateComponentFields century ++ dateComponentFields shortYear
-private def timeComponentFields : SurfaceHavingTimeComponent SurfaceHavingTemporalExpression → List SurfaceHavingTemporalRef
+@[no_expose] private def timeComponentFields : SurfaceHavingTimeComponent SurfaceHavingTemporalExpression → List SurfaceHavingTemporalRef
   | .field ref | .extractor _ ref => [{ origin := ref.origin, field := ref.field }]
   | .expression _ source => source.fields
   | _ => []
-private def timeFields : SurfaceHavingTimeComponents → List SurfaceHavingTemporalRef
+@[no_expose] private def timeFields : SurfaceHavingTimeComponents → List SurfaceHavingTemporalRef
   | .empty => []
   | .hour hour => timeComponentFields hour
   | .minute hour minute => timeComponentFields hour ++ timeComponentFields minute
@@ -451,11 +455,11 @@ def SurfaceHavingDateComponents.sources (source : SurfaceHavingDateComponents) :
     | .baseYear => []
     | .centuryAndShortYear century shortYear => [century, shortYear]
 
-def SurfaceHavingDateComponents.references (source : SurfaceHavingDateComponents) : List SurfaceHavingPresenceRef :=
+@[no_expose] def SurfaceHavingDateComponents.references (source : SurfaceHavingDateComponents) : List SurfaceHavingPresenceRef :=
   dateFields source |>.map fun ref => { origin := ref.origin, field := ref.field }
 
 mutual
-def SurfaceHavingTemporalExpression.entitySources : SurfaceHavingTemporalExpression → List SurfaceHavingEntitySource
+@[no_expose] def SurfaceHavingTemporalExpression.entitySources : SurfaceHavingTemporalExpression → List SurfaceHavingEntitySource
   | .selection _ source => [source]
   | .shift _ source amount => source.entitySources ++ amountEntitySources amount
   | .grouped source | .dateFromDateTime source | .timeFromDateTime source => source.entitySources
@@ -468,7 +472,7 @@ def SurfaceHavingTemporalExpression.entitySources : SurfaceHavingTemporalExpress
       | .centuryAndShortYear century shortYear => dateComponentEntitySources century ++ dateComponentEntitySources shortYear
   | .timeConstruction components => timeEntitySources components
   | _ => []
-private def amountEntitySources (amount : SurfaceHavingTemporalAmount) : List SurfaceHavingEntitySource :=
+@[no_expose] private def amountEntitySources (amount : SurfaceHavingTemporalAmount) : List SurfaceHavingEntitySource :=
   amount.flatMapAtomsSubterm fun atom _ => match atom with
     | .temporalExpressionPart _ source => source.entitySources
     | .temporalDifference _ left right => left.entitySources ++ right.entitySources
@@ -477,13 +481,13 @@ private def amountEntitySources (amount : SurfaceHavingTemporalAmount) : List Su
     | .repetition reference => [{ first := .group reference.origin reference.group, rest := [] }]
     | _ => []
 decreasing_by all_goals first | decreasing_tactic | omega | (simp_all +arith; omega)
-private def dateComponentEntitySources : SurfaceHavingDateComponent SurfaceHavingTemporalExpression → List SurfaceHavingEntitySource
+@[no_expose] private def dateComponentEntitySources : SurfaceHavingDateComponent SurfaceHavingTemporalExpression → List SurfaceHavingEntitySource
   | .expression _ source => source.entitySources
   | _ => []
-private def timeComponentEntitySources : SurfaceHavingTimeComponent SurfaceHavingTemporalExpression → List SurfaceHavingEntitySource
+@[no_expose] private def timeComponentEntitySources : SurfaceHavingTimeComponent SurfaceHavingTemporalExpression → List SurfaceHavingEntitySource
   | .expression _ source => source.entitySources
   | _ => []
-private def timeEntitySources : SurfaceHavingTimeComponents → List SurfaceHavingEntitySource
+@[no_expose] private def timeEntitySources : SurfaceHavingTimeComponents → List SurfaceHavingEntitySource
   | .empty => []
   | .hour hour => timeComponentEntitySources hour
   | .minute hour minute => timeComponentEntitySources hour ++ timeComponentEntitySources minute

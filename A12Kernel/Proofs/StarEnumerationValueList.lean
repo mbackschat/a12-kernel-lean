@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StarEnumerationValueList
-import A12Kernel.Proofs.Correlation
+module
+
+public import A12Kernel.Elaboration.StarEnumerationValueList
+public import A12Kernel.Proofs.Correlation
+import all A12Kernel.Elaboration.StarEnumerationValueList
+import all A12Kernel.Proofs.Correlation
+
+@[expose] public section
 
 /-! # Checked nested Enumeration-star literal value-list laws -/
 

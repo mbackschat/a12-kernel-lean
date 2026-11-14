@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.TimeFirstFilledComputation
+import all A12Kernel.Elaboration.TimeFirstFilledComputation
+
+@[expose] public section
 
 /-! # Time `FirstFilledValue` laws at a fixed or a repeatable target -/
 

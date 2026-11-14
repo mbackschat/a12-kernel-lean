@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # The group-capacity grid's partial scope over rows 1 and 2, through the reader
 

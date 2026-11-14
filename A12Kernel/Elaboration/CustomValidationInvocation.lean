@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Elaboration.ValidationRelevance
-import A12Kernel.Semantics.CustomCondition
+module
+
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Elaboration.ValidationRelevance
+public import A12Kernel.Semantics.CustomCondition
+
+@[expose] public section
 
 /-! # The custom-condition callback's inputs over a checked document
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedDateFromDateTime
+module
+
+public import A12Kernel.Elaboration.AddressedDateFromDateTime
+import all A12Kernel.Elaboration.AddressedDateFromDateTime
+
+@[expose] public section
 
 /-! # Exact-address `DateFromDateTime` placement certificate -/
 

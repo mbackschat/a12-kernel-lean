@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumericLeaf
+module
+
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+import all A12Kernel.Elaboration.AddressedNumericLeaf
+
+@[expose] public section
 
 /-! # Repeatable numeric-leaf placement certificate -/
 

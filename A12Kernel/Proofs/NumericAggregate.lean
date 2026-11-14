@@ -1,6 +1,13 @@
-import A12Kernel.Semantics.NumericAggregate
-import A12Kernel.Proofs.ValueList
-import A12Kernel.Proofs.NumericFillability
+module
+
+public import A12Kernel.Semantics.NumericAggregate
+public import A12Kernel.Proofs.ValueList
+public import A12Kernel.Proofs.NumericFillability
+import all A12Kernel.Semantics.NumericAggregate
+import all A12Kernel.Proofs.ValueList
+import all A12Kernel.Proofs.NumericFillability
+
+@[expose] public section
 
 /-! # Resolved Number aggregate laws
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+public meta import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+
+@[expose] public section
 
 /-! # Nested aggregate state round-trip locks -/
 

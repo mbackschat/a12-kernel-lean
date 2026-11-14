@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.Flat.Types
-import A12Kernel.Elaboration.SemanticIndexAdmission
-import A12Kernel.Semantics.ValueFormalCheck
+module
+
+public import A12Kernel.Elaboration.Flat.Types
+public import A12Kernel.Elaboration.SemanticIndexAdmission
+public import A12Kernel.Semantics.ValueFormalCheck
+
+@[expose] public section
 
 /-! # Whether a constant semantic-index key fits its index field
 
@@ -66,11 +70,11 @@ private def matchesShape : List (Option Char) → List Char → Bool
   | _, _ => false
 
 /-- A temporal key matches its format one digit per component letter, so no calendar is asked. -/
-def temporalIndexKeyFits (format key : String) : Bool :=
+@[no_expose] def temporalIndexKeyFits (format key : String) : Bool :=
   matchesShape (temporalShape format.toList false) key.toList
 
 /-- A date-range key is two dates of the range's format around its separator. -/
-def dateRangeIndexKeyFits (format separator key : String) : Bool :=
+@[no_expose] def dateRangeIndexKeyFits (format separator key : String) : Bool :=
   let shape := temporalShape format.toList false
   let characters := key.toList
   matchesShape shape (characters.take shape.length) &&

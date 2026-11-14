@@ -1,6 +1,12 @@
-import A12Kernel.Elaboration.AddressedFirstFilledStar
-import A12Kernel.Elaboration.AddressedNumericLeaf
-import A12Kernel.Elaboration.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.AddressedFirstFilledStar
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+public import A12Kernel.Elaboration.FirstFilledValue
+import all A12Kernel.Elaboration.NumberEntityList
+import all A12Kernel.Elaboration.FieldEntityList
+
+public section
 
 /-! # Exact-address repeatable Number `FirstFilledValue`
 

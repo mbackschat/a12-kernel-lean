@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ParallelNumericStep
-import A12Kernel.Proofs.ParallelNumericDirectRun
+module
+
+public import A12Kernel.Elaboration.ParallelNumericStep
+public import A12Kernel.Proofs.ParallelNumericDirectRun
+import all A12Kernel.Elaboration.ParallelNumericStep
+import all A12Kernel.Proofs.ParallelNumericDirectRun
+
+@[expose] public section
 
 /-! # Target exclusion across parallel step forms -/
 namespace A12Kernel

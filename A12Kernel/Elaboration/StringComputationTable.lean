@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.ComputationNumericGuard
-import A12Kernel.Elaboration.ComputationAlternativeAdmission
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Semantics.StringAlternatives
+module
+
+public import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Elaboration.ComputationAlternativeAdmission
+public import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Semantics.StringAlternatives
+
+@[expose] public section
 
 /-! # Checked nonrepeatable String computation tables
 
@@ -109,7 +113,7 @@ private def certifyStringComputationAlternatives
     A common precondition guards no alternative: several alternatives without their own refuse as
     unguarded, and its reads of the target are judged once, at the first row
     ([checkpoint](../../docs/sources/computation-scheduling-probes.md#src-self-read-alternative-walk)). -/
-def certifyStringComputationTable
+@[no_expose] def certifyStringComputationTable
     (alternatives : List (CheckedComputationAlternative model
       (CheckedStringComputationOperation model)))
     (commonPrecondition : Option (CheckedComputationCondition model) := none) :

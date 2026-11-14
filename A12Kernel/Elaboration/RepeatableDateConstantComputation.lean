@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.DateConstantTarget
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.DateConstantTarget
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+public section
 
 /-! # Date constant computation into a repeatable target
 

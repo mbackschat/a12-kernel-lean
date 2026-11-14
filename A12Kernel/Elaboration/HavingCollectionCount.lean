@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValueCountAdmission
-import A12Kernel.Elaboration.HavingNumberAggregate
+module
+
+public import A12Kernel.Elaboration.ValueCountAdmission
+public import A12Kernel.Elaboration.HavingNumberAggregate
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -28,7 +32,7 @@ private def tokenSlotsMatch (model : FlatModel) (slots : List (HavingFieldListSl
             |>.any (· == ref.operand)) &&
         expected.all (declaration.allowsTokenValueCountLiteral ref.operand)
 
-def HavingCollectionCount.wellFormed (source : HavingCollectionCount) (model : FlatModel)
+@[no_expose] def HavingCollectionCount.wellFormed (source : HavingCollectionCount) (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   (match source with
     | .tokenValue _ slots => havingTypedEntityListWellFormed model candidateLevels outerLevels
@@ -66,7 +70,7 @@ private def tokenSlots (checked : List (HavingFieldListSlot (ResolvedHavingDirec
   pure slots
 
 
-def elaborateHavingCollectionCount (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingCollectionCount (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) :
     SurfaceHavingCollectionCount → Except CorrelationElabError HavingCollectionCount
   | .numberValue expected source =>
@@ -85,7 +89,7 @@ def elaborateHavingCollectionCount (model : FlatModel) (declaringGroup : GroupPa
       let slots := checked.map (·.map fun ref => ({ origin := ref.origin, field := ref.declaration.id } : HavingPresenceRef))
       pure (.filledFields slots (HavingCollectionCount.capacity? model slots))
 
-def elaborateHavingDistinctCount (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingDistinctCount (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (HavingNumericAtomOf Empty) := do
   let checked ← elaborateHavingEntityList model declaringGroup candidateLevels outerLevels source

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public meta import A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # Admitted temporal value payload locks -/
 

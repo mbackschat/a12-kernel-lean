@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Reference.Dm.Print
+module
+
+public import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Reference.Dm.Print
+
+@[expose] public section
 
 /-! # The validation rule a computation generates
 
@@ -46,7 +50,7 @@ private def generatedTargetReference (language : Language) (computation : DmComp
 
 /-- The generated rule of `computation`, or `none` when its target path has no group-relative
 reading. -/
-def DmComputation.generatedRule? (language : Language) (computation : DmComputation) :
+@[no_expose] def DmComputation.generatedRule? (language : Language) (computation : DmComputation) :
     Option DmRule := do
   let target ← generatedTargetReference language computation
   let and := s!" {keywordSpelling language "And"} "

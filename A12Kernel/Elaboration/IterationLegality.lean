@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Elaboration.IterationGuard
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Elaboration.IterationGuard
+
+@[expose] public section
 
 /-! # Static legality of iteration, parallel iteration, and the semantic index
 

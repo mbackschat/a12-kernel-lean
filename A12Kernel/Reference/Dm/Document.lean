@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Semantics.NumericWire
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Semantics.NumericWire
+public import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Reading a Kernel document against a DM model
 
@@ -110,7 +114,7 @@ private def numberTokenText (token : String) : Except String String := do
 /-- Parse raw document bytes without erasing native negative decimal scale. Validate JSON before
 replacing numeric value tokens by their node text, so quoting cannot admit malformed JSON or numeric
 object keys. The existing field converter consumes the same text as Kernel `ValueNode.asText`. -/
-def parseDocumentJson (text : String) : Except String Json := do
+@[no_expose] def parseDocumentJson (text : String) : Except String Json := do
   let _ ← Json.parse text
   let mut state := DocumentLexState.plain
   let mut token := ""
@@ -172,7 +176,7 @@ private def javaEqualsIgnoreCase (text word : String) : Bool :=
 text the document conversion parses is decimal-valued and every other filled Number text keeps the
 String-valued regime, as does a leading-zero value on a field allowing leading zeros (spec §4,
 storage regimes); a Boolean or Confirm token is read regardless of case. -/
-def classifyStored (model : FlatModel) (declaration : FlatFieldDecl) (address : CellAddr)
+@[no_expose] def classifyStored (model : FlatModel) (declaration : FlatFieldDecl) (address : CellAddr)
     (stored : String) : Except String ClassifiedCellInput := do
   let cell (raw : RawCell) : ClassifiedCellInput := { address, stored, raw }
   if stored.isEmpty then return cell .presentEmpty
@@ -300,7 +304,7 @@ private partial def arrayDefect? (model : DmModel) (group : GroupPath) (members 
     | _ => none
 
 /-- Read one document, given as the object holding its root groups. -/
-def readDocument (model : DmModel) (json : Json) : Except String DmDocument := do
+@[no_expose] def readDocument (model : DmModel) (json : Json) : Except String DmDocument := do
   let .obj roots := json | throw "document is no object"
   if let some path := arrayDefect? model [] roots.toList then
     throw s!"array holding a non-object element at {"/".intercalate path}"

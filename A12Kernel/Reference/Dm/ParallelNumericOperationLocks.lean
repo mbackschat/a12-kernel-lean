@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! Reader-to-overlay controls for the two-group C14 kernel matrix. The stale producer and reversed
 keys distinguish dependency scheduling from storage reads and positional pairing. -/

@@ -1,14 +1,29 @@
-import A12Kernel.Conformance.Elaboration.Support
-import A12Kernel.Elaboration.AddressedDateRangeBoundPart
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
-import A12Kernel.Elaboration.AddressedFieldValueAsString
-import A12Kernel.Elaboration.AddressedNumberAbs
-import A12Kernel.Elaboration.AddressedNumberBinary
-import A12Kernel.Elaboration.AddressedRangeAsNumber
-import A12Kernel.Elaboration.AddressedRepetitionComputation
-import A12Kernel.Elaboration.AddressedStringLength
-import A12Kernel.Elaboration.ParallelComputationClearing
+module
+
+public import A12Kernel.Conformance.Elaboration.Support
+public meta import A12Kernel.Conformance.Elaboration.Support
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+public meta import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public meta import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public meta import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+public meta import A12Kernel.Elaboration.AddressedFieldValueAsString
+public import A12Kernel.Elaboration.AddressedNumberAbs
+public meta import A12Kernel.Elaboration.AddressedNumberAbs
+public import A12Kernel.Elaboration.AddressedNumberBinary
+public meta import A12Kernel.Elaboration.AddressedNumberBinary
+public import A12Kernel.Elaboration.AddressedRangeAsNumber
+public meta import A12Kernel.Elaboration.AddressedRangeAsNumber
+public import A12Kernel.Elaboration.AddressedRepetitionComputation
+public meta import A12Kernel.Elaboration.AddressedRepetitionComputation
+public import A12Kernel.Elaboration.AddressedStringLength
+public meta import A12Kernel.Elaboration.AddressedStringLength
+public import A12Kernel.Elaboration.ParallelComputationClearing
+public meta import A12Kernel.Elaboration.ParallelComputationClearing
+
+@[expose] public section
 
 /-! # The field-value read's gates on the addressed and parallel computation carriers
 

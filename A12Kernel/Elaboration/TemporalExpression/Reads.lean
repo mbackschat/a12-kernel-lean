@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.TemporalExpression.EntityList
-import A12Kernel.Elaboration.TemporalExpression.DateComponents
+module
+
+public import A12Kernel.Elaboration.TemporalExpression.EntityList
+public import A12Kernel.Elaboration.TemporalExpression.DateComponents
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -34,7 +38,7 @@ A starred, group or group-count amount walks the addressed document's topology, 
 does under `Having`: a row other than the bound one reads through the addressed view, while the
 bound row keeps the caller's own cell view and its overrides. A partial read supplies no topology,
 so an expression that needs it fails structurally at its first extent read. -/
-def scalarAmountReadContext (context : ScalarComputationContext)
+@[no_expose] def scalarAmountReadContext (context : ScalarComputationContext)
     (partialRead? : Option (TemporalPartialReadContext model)) :
     ResolvingCorrelationContext (Option ScalarTemporalEvaluationFault) :=
   let walked? (environment : Env) : Option ComputationFillContext :=

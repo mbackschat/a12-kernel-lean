@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ParseDefectClass
-import A12Kernel.Reference.Dm.HavingAdmissionEntry
+module
+
+public import A12Kernel.Reference.Dm.ParseDefectClass
+public meta import A12Kernel.Reference.Dm.ParseDefectClass
+public import A12Kernel.Reference.Dm.HavingAdmissionEntry
+public meta import A12Kernel.Reference.Dm.HavingAdmissionEntry
+
+@[expose] public section
 
 /-! # Locks for the first class beside a parse defect
 

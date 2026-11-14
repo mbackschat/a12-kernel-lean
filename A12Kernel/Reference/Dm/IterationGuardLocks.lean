@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! # The ordinary iteration guard against the retained K04 capture
 

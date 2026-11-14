@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FieldMessageCheck
+module
+
+public import A12Kernel.Elaboration.FieldMessageCheck
+public meta import A12Kernel.Elaboration.FieldMessageCheck
+
+@[expose] public section
 
 /-! # Locks on which classes a field's own messages draw
 

@@ -1,17 +1,21 @@
-import A12Kernel.Reference.Dm.LowerStringCore
-import A12Kernel.Elaboration.FirstFilledFieldSource
-import A12Kernel.Reference.Dm.LowerFlat
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Reference.Dm.LowerHavingTemporal
-import A12Kernel.Elaboration.IndexKeyShape
-import A12Kernel.Semantics.NumericInput
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.TokenEntityList
-import A12Kernel.Elaboration.NumericAggregate.Products
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+module
 
-import A12Kernel.Reference.Dm.HavingAdmissionEntry
-import A12Kernel.Reference.Dm.RefusalClass
+public import A12Kernel.Reference.Dm.LowerStringCore
+public import A12Kernel.Elaboration.FirstFilledFieldSource
+public import A12Kernel.Reference.Dm.LowerFlat
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Reference.Dm.LowerHavingTemporal
+public import A12Kernel.Elaboration.IndexKeyShape
+public import A12Kernel.Semantics.NumericInput
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Elaboration.NumericAggregate.Products
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+
+public import A12Kernel.Reference.Dm.HavingAdmissionEntry
+public import A12Kernel.Reference.Dm.RefusalClass
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 
@@ -65,7 +69,7 @@ private def lowerIndexKey (model : FlatModel) (group : GroupPath) (index : FlatF
     | .reference _ => refuse "SemanticIndex" "key modifiers"
   pure key
 
-def lowerIndexedSource (model : FlatModel) (group : GroupPath)
+@[no_expose] def lowerIndexedSource (model : FlatModel) (group : GroupPath)
     (path : Path) (key : IndexKey) : Lowering SurfaceSemanticIndex := do
   let some target := path.toFieldPath? | refuse "SemanticIndex" "target path"
   let declaration ← elaborated "SemanticIndex" (model.resolveFieldDeclarationUnchecked group target)
@@ -101,7 +105,7 @@ private def lowerKeyedExtent (model : FlatModel) (group : GroupPath)
   pure { target, key := ← lowerIndexKey model group index key }
 
 /-- One entity-list operand. -/
-def lowerEntityOperand (model : FlatModel) (group : GroupPath) (argument : Argument)
+@[no_expose] def lowerEntityOperand (model : FlatModel) (group : GroupPath) (argument : Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceFieldEntityOperand := do
   let authored ← lower argument
   if let some bindingGroup := bindingGroup? then
@@ -213,7 +217,7 @@ def lowerEnumerationFirstFilledSource (model : FlatModel) (group : GroupPath) (a
   pure { first, rest }
 
 /-- `SumOfProducts(left, right)` retains each starred field's key and optional filter for checked admission. -/
-def lowerProductAggregate (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+@[no_expose] def lowerProductAggregate (model : FlatModel) (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceNumericProductAggregate := do
   if let some bindingGroup := bindingGroup? then
     for argument in arguments do

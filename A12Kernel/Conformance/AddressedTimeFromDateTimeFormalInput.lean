@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedTimeFromDateTimeFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedTimeFromDateTimeFormalInput
+public meta import A12Kernel.Elaboration.AddressedTimeFromDateTimeFormalInput
+
+@[expose] public section
 
 /-! # Addressed `TimeFromDateTime` formal-input locks -/
 

@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.NumericComputation.Table
-import A12Kernel.Elaboration.NumericComputation.RunRelation
+module
+
+public import A12Kernel.Conformance.NumericComputation.Table
+public meta import A12Kernel.Conformance.NumericComputation.Table
+public import A12Kernel.Elaboration.NumericComputation.RunRelation
+public meta import A12Kernel.Elaboration.NumericComputation.RunRelation
+
+@[expose] public section
 
 /-! # Checked scalar Number run locks -/
 

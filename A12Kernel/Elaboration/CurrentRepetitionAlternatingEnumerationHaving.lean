@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
-import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+public import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.StringComputationRunApplication
+
+public section
 
 /-! # Four-stage CurrentRepetition Number/String/Number/Enumeration route
 

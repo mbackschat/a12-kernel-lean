@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+public meta import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+
+@[expose] public section
 
 /-! # String-length rows before a root Number aggregate
 

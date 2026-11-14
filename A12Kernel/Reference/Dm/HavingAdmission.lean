@@ -1,10 +1,14 @@
-import A12Kernel.Reference.Dm.HavingListAdmission
-import A12Kernel.Reference.Dm.HavingTermAdmission
-import A12Kernel.Reference.Dm.OrderedAdmissionActivation
-import A12Kernel.Reference.Dm.HavingOperationShape
-import A12Kernel.Reference.Dm.FilterReferenceInventory
-import A12Kernel.Elaboration.NumericComputation.OperationTyping
-import A12Kernel.Elaboration.TableEnumeration
+module
+
+public import A12Kernel.Reference.Dm.HavingListAdmission
+public import A12Kernel.Reference.Dm.HavingTermAdmission
+public import A12Kernel.Reference.Dm.OrderedAdmissionActivation
+public import A12Kernel.Reference.Dm.HavingOperationShape
+public import A12Kernel.Reference.Dm.FilterReferenceInventory
+public import A12Kernel.Elaboration.NumericComputation.OperationTyping
+public import A12Kernel.Elaboration.TableEnumeration
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 open HavingListAdmission
@@ -58,7 +62,7 @@ mutual
 Inside an unmarked filter read, index and scope restrictions belong to the later body walk;
 key applicability still precedes that walk. A reference's category follows its own index
 cascade, so a nested index can refuse before that category (spec/07 §3, spec/08 §4). -/
-partial def admitEntityRead (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] partial def admitEntityRead (model : FlatModel) (group bindingGroup : GroupPath)
     (reference : Reference) (inFilter insideSemanticIndexKey : Bool)
     (admission : RawAdmissionContext) : RawAdmissionM ((Sum FlatFieldDecl GroupPath) × Bool) := do
   let mut inFilter := inFilter
@@ -215,7 +219,7 @@ partial def admitEntityRead (model : FlatModel) (group bindingGroup : GroupPath)
 
 /-- Lower and check each leaf in parse order before walking the complete body (spec/07 §3).
 In particular, a later unsupported reader form cannot hide an earlier checked comparison error. -/
-partial def admitBody (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] partial def admitBody (model : FlatModel) (group bindingGroup : GroupPath)
     (candidateLevels reopenedLevels : List RepeatableLevel) (admission : RawAdmissionContext)
     (insideSemanticIndexKey inFilter : Bool) :
     Expr → RawAdmissionM (Option (SurfaceCorrelatedHaving × HavingBodyAdmission) × Bool)
@@ -385,7 +389,7 @@ partial def admitBody (model : FlatModel) (group bindingGroup : GroupPath)
 
 /-- All entity parameters finish their own reads before the table gate. The existing A12 table
 view settles the refusal independently of declared field kind (spec/06; CheckFieldAndValueListConditionImpl). -/
-private partial def admitTableConsistency (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitTableConsistency (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext)
     (arguments : List Argument) : RawAdmissionM (Option (SurfaceCorrelatedHaving × HavingBodyAdmission) × Bool) := do
   let .mk (.entity reference) (some firstParameter) :: rest := arguments |
@@ -419,7 +423,7 @@ private partial def admitTableConsistency (model : FlatModel) (group bindingGrou
 
 /-- Pattern comparison retains declared result kinds, rather than numeric string-like coercions.
 Both sides finish their own reads before comparison entry (CheckVergleichsBedingungImpl; spec/06 Part A). -/
-private partial def admitPatternOperand (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitPatternOperand (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext) :
     Expr → RawAdmissionM (SurfaceScalarKind × Bool)
   | .value reference => do
@@ -439,7 +443,7 @@ private partial def admitPatternOperand (model : FlatModel) (group bindingGroup 
       let type ← rawNumericType model.hasBaseYear tree
       pure (type.surfaceKind, state)
 
-private partial def admitFieldValues (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitFieldValues (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext)
     (arguments : List Argument) : RawAdmissionM (List RawListRead × Bool) := do
   let mut state := inFilter
@@ -459,7 +463,7 @@ private partial def admitFieldValues (model : FlatModel) (group bindingGroup : G
 /-- Finish every own read before list-level shape/type gates. Keep static key identity even when
 an enclosing filter will reject the indexed reference; no runtime indexed certificate is needed
 (CheckEntityListenUtils.getRefList; spec/07 §3, spec/08 §4). -/
-private partial def admitFieldList (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitFieldList (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext)
     (arguments : List Argument) : RawAdmissionM (List RawListRead × Bool) := do
   let mut currentState := inFilter
@@ -492,7 +496,7 @@ private partial def admitFieldList (model : FlatModel) (group bindingGroup : Gro
 
 /-- The shared syntax reader discharges each operation before its next sibling, while the
 atom callbacks preserve parser read state (CheckRundenOpImpl; CheckOperationImpl). -/
-private partial def admitNumericExpression (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitNumericExpression (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext)
     (expression : Expr) : RawAdmissionM (AuthoredNumericExpr NumericOperandType × Bool) := do
   letI : Nonempty (StateT Bool RawAdmissionM (AuthoredNumericExpr NumericOperandType)) :=
@@ -520,7 +524,7 @@ private partial def admitNumericExpression (model : FlatModel) (group bindingGro
     liftM <| checkRawNumericOperation model.hasBaseYear source tree
   (lowerNumericExprWith atom fieldAtom beforeRounding complete expression).run inFilter
 
-private partial def admitTemporalOperand (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitTemporalOperand (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext) (allowCompletion : Bool := false) :
     Expr → RawAdmissionM (NumericOperandType × Option FlatFieldDecl × Bool)
   | source@(.entity _) | source@(.constant "RuleGroup") => do
@@ -550,7 +554,7 @@ private partial def admitTemporalOperand (model : FlatModel) (group bindingGroup
 
 /-- Constructor field policies wait until all component children have completed; extractor
 children still discharge their own gates immediately (CheckBaseDateConstructionImpl). -/
-private partial def admitConstructorComponents (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] private partial def admitConstructorComponents (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext)
     (arguments : List Argument) : RawAdmissionM (List RawConstructorComponent × Bool) := do
   let mut state := inFilter
@@ -571,7 +575,7 @@ private partial def admitConstructorComponents (model : FlatModel) (group bindin
     state := nextState
   pure (components, state)
 
-partial def admitNumericAtom (model : FlatModel) (group bindingGroup : GroupPath)
+@[no_expose] partial def admitNumericAtom (model : FlatModel) (group bindingGroup : GroupPath)
     (inFilter insideSemanticIndexKey : Bool) (admission : RawAdmissionContext) :
     Expr → RawAdmissionM (NumericOperandType × Bool)
   | .entity reference | .value reference => do

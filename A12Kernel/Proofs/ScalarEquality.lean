@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ScalarEquality
+module
+
+public import A12Kernel.Semantics.ScalarEquality
+import all A12Kernel.Semantics.ScalarEquality
+
+@[expose] public section
 
 /-! # Shared symmetric scalar-comparison laws -/
 

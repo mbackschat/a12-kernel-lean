@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.Core
-import A12Kernel.Elaboration.NumericComputation.Preflight
-import A12Kernel.Elaboration.SumOfTerms.Evaluation
-import A12Kernel.Semantics.ComputationSelfValidation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Core
+public import A12Kernel.Elaboration.NumericComputation.Preflight
+public import A12Kernel.Elaboration.SumOfTerms.Evaluation
+public import A12Kernel.Semantics.ComputationSelfValidation
+
+@[expose] public section
 
 /-! # Checked numeric-computation evaluation and fault projection -/
 
@@ -66,7 +70,7 @@ private def CheckedFieldFillOperand.countComputation (operand : CheckedFieldFill
 
 /-- Each filtered operand reuses the computation iterator's lookahead and poison timing
 (spec/09 §5). Finish its selected count before reaching the next authored operand. -/
-def CheckedFieldFillList.evaluateComputationCount (source : CheckedFieldFillList model)
+@[no_expose] def CheckedFieldFillList.evaluateComputationCount (source : CheckedFieldFillList model)
     (context : ScalarComputationContext) (filterRead? : Option (Env → FieldId → CheckedCell) := none)
     (indexColumn? : Option SemanticIndexColumnReader := none)
     (filterStoredText? : Option (Env → FieldId → Option String) := none)
@@ -161,13 +165,13 @@ private def readTodayParts (context : ScalarComputationContext) (profile : Model
     | throw .unsupportedDateCalendar
   pure parts
 
-def readDateDifferenceOperand (context : ScalarComputationContext) :
+@[no_expose] def readDateDifferenceOperand (context : ScalarComputationContext) :
     ResolvedDateDifferenceOperand → Except NumericComputationFault DateDifferenceOperand :=
   ResolvedDateDifferenceOperand.readDateOperand
     (fun source => pure (observeCell .computation (context.read source.id)))
     (fun profile => DateDifferenceOperand.value <$> context.readTodayParts profile)
 
-def readCalendarDayDifferenceOperand (context : ScalarComputationContext)
+@[no_expose] def readCalendarDayDifferenceOperand (context : ScalarComputationContext)
     (profile : ModelZone.ConcreteProfile) :
     ResolvedDateDifferenceOperand FlatTemporalField true →
       Except NumericComputationFault CalendarDayDifferenceOperand :=

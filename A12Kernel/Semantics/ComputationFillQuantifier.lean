@@ -1,9 +1,13 @@
-import A12Kernel.Semantics.SemanticIndexColumn
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.StarAddressing
-import A12Kernel.Semantics.FieldFillQuantifier
-import A12Kernel.Semantics.GroupReference
+module
+
+public import A12Kernel.Semantics.SemanticIndexColumn
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.StarAddressing
+public import A12Kernel.Semantics.FieldFillQuantifier
+public import A12Kernel.Semantics.GroupReference
+
+@[expose] public section
 
 /-! # Resolved computation field-fill quantifiers
 
@@ -210,7 +214,7 @@ def evalComputationRead [Monad m] (operator : FieldFillQuantifier)
   operator.evalComputationUsing fun kind => scanReadM kind read slots false
 
 /-- Materialized and addressed consumers execute the same scan program. -/
-def evalComputation (operator : FieldFillQuantifier)
+@[no_expose] def evalComputation (operator : FieldFillQuantifier)
     (slots : List ComputationFillSlot) : ComputationConditionResult :=
   Id.run (operator.evalComputationUsing fun kind => pure (match kind with
     | .anyFilled => scanAnyFilled slots

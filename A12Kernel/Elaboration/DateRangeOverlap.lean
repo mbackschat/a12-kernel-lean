@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Elaboration.DateRangeInput
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Semantics.DateRangeOverlapOperators
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Elaboration.DateRangeInput
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+
+public section
 
 /-! # Checked DateRange overlap operands
 

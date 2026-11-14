@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
-import A12Kernel.Elaboration.NumericComputation.Target
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateProducer
+public import A12Kernel.Elaboration.NumericComputation.Target
+
+public section
 
 /-! # Checked repeatable Number to aggregate plans -/
 

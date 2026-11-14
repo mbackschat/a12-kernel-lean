@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateFormalMessageKey
+module
+
+public import A12Kernel.Semantics.DateFormalMessageKey
+public meta import A12Kernel.Semantics.DateFormalMessageKey
+
+@[expose] public section
 
 /-! # Date, String, Boolean and Enumeration message-key locks
 

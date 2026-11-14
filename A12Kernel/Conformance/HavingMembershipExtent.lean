@@ -1,7 +1,15 @@
-import A12Kernel.Semantics.HavingMembershipStream
-import A12Kernel.Semantics.HavingFieldValueList
-import A12Kernel.Semantics.HavingGroupPresence
-import A12Kernel.Elaboration.HavingFieldValueList
+module
+
+public import A12Kernel.Semantics.HavingMembershipStream
+public meta import A12Kernel.Semantics.HavingMembershipStream
+public import A12Kernel.Semantics.HavingFieldValueList
+public meta import A12Kernel.Semantics.HavingFieldValueList
+public import A12Kernel.Semantics.HavingGroupPresence
+public meta import A12Kernel.Semantics.HavingGroupPresence
+public import A12Kernel.Elaboration.HavingFieldValueList
+public meta import A12Kernel.Elaboration.HavingFieldValueList
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingMembershipExtent
 open A12Kernel

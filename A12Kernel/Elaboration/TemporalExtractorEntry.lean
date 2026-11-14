@@ -1,5 +1,9 @@
-import A12Kernel.Core
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Core
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Temporal extractor entry after authored-literal recognition
 

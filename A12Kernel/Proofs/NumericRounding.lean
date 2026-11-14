@@ -1,6 +1,13 @@
-import A12Kernel.Semantics.NumericComparison
-import A12Kernel.Semantics.NumericComputationResult
-import A12Kernel.Proofs.NumericFillability
+module
+
+public import A12Kernel.Semantics.NumericComparison
+public import A12Kernel.Semantics.NumericComputationResult
+public import A12Kernel.Proofs.NumericFillability
+import all A12Kernel.Semantics.NumericComparison
+import all A12Kernel.Semantics.NumericComputationResult
+import all A12Kernel.Proofs.NumericFillability
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.NumericRounding — rounding bounds and metadata preservation -/
 

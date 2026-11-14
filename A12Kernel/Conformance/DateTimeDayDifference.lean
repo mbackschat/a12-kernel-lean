@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateTimeDayDifference
+module
+
+public import A12Kernel.Semantics.DateTimeDayDifference
+public meta import A12Kernel.Semantics.DateTimeDayDifference
+
+@[expose] public section
 
 /-! # Model-zone calendar-day difference locks
 

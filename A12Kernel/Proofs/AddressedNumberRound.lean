@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumberField
-import A12Kernel.Elaboration.AddressedNumberRound
+module
+
+public import A12Kernel.Proofs.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedNumberRound
+import all A12Kernel.Proofs.AddressedNumberField
+import all A12Kernel.Elaboration.AddressedNumberRound
+
+@[expose] public section
 
 /-! # Repeatable direct-Number rounding certificate -/
 

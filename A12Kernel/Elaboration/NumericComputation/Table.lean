@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ComputationNumericGuard
-import A12Kernel.Elaboration.ComputationAlternativeAdmission
-import A12Kernel.Elaboration.NumericComputation.Target
+module
+
+public import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Elaboration.ComputationAlternativeAdmission
+public import A12Kernel.Elaboration.NumericComputation.Target
+
+@[expose] public section
 
 /-! # Checked Number computation tables
 
@@ -93,7 +97,7 @@ private def certifyNumericComputationAlternative
 are one-based. Every guard's admission is asked before any alternative's own class, as the Kernel asks a
 guard's name ahead of an unguarded alternative wherever either stands
 ([checkpoint](../../../docs/sources/computation-scheduling-probes.md#src-join-operators-and-guards)). -/
-def certifyNumericComputationTable
+@[no_expose] def certifyNumericComputationTable
     (alternatives : List (CheckedComputationAlternative model
       (CheckedNumericTargetComputationOperation model))) :
     Except NumericComputationTableError (CheckedNumericComputationTable model) :=
@@ -204,7 +208,7 @@ and the value counts included, whose guards the caller has already resolved. A g
 model field meets it as an unadmitted guard, asked in its alternative's place. `targetScope` names the
 targets the caller's executor addresses: a row table only for the repeatable plan. `banded` marks, in
 authored order, the alternatives declaring a tolerance band, which meet no scale gate. -/
-def elaborateCompleteNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateCompleteNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives :
       List (Option (CheckedComputationCondition model) × AuthoredNumericExpr SurfaceNumericComputationAtom))
@@ -219,7 +223,7 @@ def elaborateCompleteNumericTargetComputationTable (model : FlatModel) (declarin
 
 /-- Elaborate a whole Number computation over ordinary numeric atoms, whose guards the caller has
 already resolved. -/
-def elaborateNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives : List (Option (CheckedComputationCondition model) × AuthoredNumericExpr SurfaceNumericAtom))
     (suppressExactScaleWarning : Bool := false)
@@ -232,7 +236,7 @@ def elaborateNumericTargetComputationTable (model : FlatModel) (declaringGroup :
 
 /-- Elaborate a whole Number computation whose guards are authored by name, each resolved against the
 target's group as the computation's operands are. -/
-def elaborateNumericTargetComputationTableFromSurface (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateNumericTargetComputationTableFromSurface (model : FlatModel) (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives : List (Option SurfaceComputationCondition × AuthoredNumericExpr SurfaceNumericAtom))
     (suppressExactScaleWarning : Bool := false)

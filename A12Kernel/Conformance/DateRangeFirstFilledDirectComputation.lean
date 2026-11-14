@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+public meta import A12Kernel.Elaboration.TemporalErroredComputationApplication
+
+@[expose] public section
 
 /-! # Direct-list DateRange FirstFilledValue computation locks -/
 

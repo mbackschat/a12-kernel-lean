@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.EnumerationRepetitionNotUnique
+module
+
+public import A12Kernel.Semantics.EnumerationRepetitionNotUnique
+import all A12Kernel.Semantics.EnumerationRepetitionNotUnique
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.EnumerationRepetitionNotUnique — checked key laws -/
 

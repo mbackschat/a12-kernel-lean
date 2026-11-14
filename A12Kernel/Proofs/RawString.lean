@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RawString
+module
+
+public import A12Kernel.Elaboration.RawString
+import all A12Kernel.Elaboration.RawString
+
+@[expose] public section
 
 /-! # Raw-String authoring laws -/
 

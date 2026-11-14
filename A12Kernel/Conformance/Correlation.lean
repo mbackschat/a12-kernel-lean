@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+import all A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 /-! # Captured outer-correlation conformance locks -/
 

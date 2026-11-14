@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+import all A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+
+@[expose] public section
 
 /-! # Aggregate-to-repeatable String laws -/
 

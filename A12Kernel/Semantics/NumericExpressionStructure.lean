@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericExpression
+module
+
+public import A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 namespace A12Kernel.AuthoredNumericExpr
 

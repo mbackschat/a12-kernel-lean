@@ -1,4 +1,8 @@
-import A12Kernel.Reference.Protocol
+module
+
+public import A12Kernel.Reference.Protocol
+
+@[expose] public section
 
 /-! # A12Kernel.Reference.Evaluator — pure protocol-to-semantics adapter
 
@@ -482,7 +486,7 @@ private def evaluateCorrelation (request : CorrelationRequest) :
                   | .ok rows => pure (.firingRows rows)
                   | .error error => pure (.diagnostic (contextDiagnostic error))
 
-def evaluate (request : Request) : Except InternalFailure Response := do
+@[no_expose] def evaluate (request : Request) : Except InternalFailure Response := do
   match request with
   | .flatValidation flat => evaluateFlat flat
   | .singleGroupCorrelation correlation => evaluateCorrelation correlation
@@ -499,7 +503,7 @@ private def strictJsonLimitDiagnostic (limit : StrictJson.Limit) : Diagnostic :=
   .make .resourceLimit "$"
     (Json.mkObj [("limit", toJson limit.tag), ("maximum", toJson limit.maximum)])
 
-def evaluateText (input : String) : Except InternalFailure Response := do
+@[no_expose] def evaluateText (input : String) : Except InternalFailure Response := do
   if input.utf8ByteSize > Support.maxInputBytes then
     pure (.diagnostic inputBytesDiagnostic)
   else
@@ -518,7 +522,7 @@ def evaluateText (input : String) : Except InternalFailure Response := do
         | .error diagnostic => pure (.diagnostic diagnostic)
         | .ok request => evaluate request
 
-def evaluateBytes (input : ByteArray) : Except InternalFailure Response := do
+@[no_expose] def evaluateBytes (input : ByteArray) : Except InternalFailure Response := do
   if input.size > Support.maxInputBytes then
     pure (.diagnostic inputBytesDiagnostic)
   else

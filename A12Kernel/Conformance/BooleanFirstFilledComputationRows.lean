@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.BooleanFirstFilledComputation
-import A12Kernel.Elaboration.DocumentComputationStep
+module
+
+public import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public meta import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public import A12Kernel.Elaboration.DocumentComputationStep
+public meta import A12Kernel.Elaboration.DocumentComputationStep
+
+@[expose] public section
 
 /-! # Exact-address repeatable Boolean `FirstFilledValue` locks -/
 

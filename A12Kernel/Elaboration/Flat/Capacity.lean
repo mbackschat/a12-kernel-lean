@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Semantics.StarAddressing
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Semantics.StarAddressing
+
+@[expose] public section
 
 namespace A12Kernel
 

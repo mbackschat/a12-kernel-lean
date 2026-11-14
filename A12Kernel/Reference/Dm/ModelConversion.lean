@@ -1,7 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.DeclarationAdmission
-import A12Kernel.Reference.Dm.ElementBinding
-import A12Kernel.Reference.Dm.ModelFrame
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.Reference.Dm.ElementBinding
+public import A12Kernel.Reference.Dm.ModelFrame
+
+@[expose] public section
 
 /-! # The validation-model converter of kernel 31.1.1
 
@@ -250,7 +254,7 @@ private def holdsOrderedMember : Nat → Json → Bool
       | _ => false
 
 /-- Convert a model whose members are bound. -/
-def convertModel (frame : ModelFrame) : ConvertedModel :=
+@[no_expose] def convertModel (frame : ModelFrame) : ConvertedModel :=
   let fuel := frame.nestingFuel
   let authored := frame.rootGroups.toList
   let definitions := frame.typeDefinitions.toList.filterMap fun definition =>

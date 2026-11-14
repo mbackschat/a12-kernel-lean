@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CustomFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.CustomFirstFilledComputation
+public meta import A12Kernel.Elaboration.CustomFirstFilledComputation
+
+@[expose] public section
 
 /-! # Direct one-star Custom `FirstFilledValue` computation locks -/
 

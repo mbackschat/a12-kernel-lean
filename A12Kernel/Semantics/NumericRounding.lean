@@ -1,4 +1,8 @@
-import A12Kernel.Core
+module
+
+public import A12Kernel.Core
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.NumericRounding — two-stage decimal rounding -/
 

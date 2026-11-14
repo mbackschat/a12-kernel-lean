@@ -1,14 +1,18 @@
-import A12Kernel.Reference.Dm.LowerString
-import A12Kernel.Reference.Dm.LowerFlat
-import A12Kernel.Elaboration.BoundBooleanComparison
-import A12Kernel.Elaboration.BoundScalarMembership
-import A12Kernel.Elaboration.BoundTextComparison
-import A12Kernel.Reference.Dm.LowerScalarTemporal
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.NumericValidation.EntityComparison
-import A12Kernel.Elaboration.FieldFillRule
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Reference.Dm.RefusalClass
+module
+
+public import A12Kernel.Reference.Dm.LowerString
+public import A12Kernel.Reference.Dm.LowerFlat
+public import A12Kernel.Elaboration.BoundBooleanComparison
+public import A12Kernel.Elaboration.BoundScalarMembership
+public import A12Kernel.Elaboration.BoundTextComparison
+public import A12Kernel.Reference.Dm.LowerScalarTemporal
+public import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.NumericValidation.EntityComparison
+public import A12Kernel.Elaboration.FieldFillRule
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Reference.Dm.RefusalClass
+
+@[expose] public section
 
 /-! # Lowering a rule condition onto the checked validation carriers
 
@@ -80,7 +84,7 @@ private def starredFieldOperand (model : FlatModel) (rowGroup : GroupPath) : Arg
 the field-fill quantifier of the same polarity over the whole list, groups and starred groups included, in
 codes, types and both pointer lists, in a rule and in a computation guard alike (FC7 group-list pair and
 control captures, 2026-11-14); a list holding no starred field keeps the group-list reading. -/
-def starredFieldFillTwin? (model : FlatModel) (rowGroup : GroupPath) (id : String)
+@[no_expose] def starredFieldFillTwin? (model : FlatModel) (rowGroup : GroupPath) (id : String)
     (arguments : List Argument) : Option FieldFillQuantifier := do
   let twin ← match id with
     | "NoGroupFilled" => some FieldFillQuantifier.noFieldFilled
@@ -551,7 +555,7 @@ private def lowerKeyedGroupPresence (model : FlatModel) (rowGroup bindingGroup :
     (.leaf (.keyedGroupPresence operator checked)) checked.selection.indexSource.modelWellFormed rowGroup)
 
 /-- Lower a rule condition at its rule group. `suppress` is the `@SuppressWarning` preamble. -/
-partial def lowerCondition (model : FlatModel) (rowGroup : GroupPath) (suppress : Bool) (condition : Expr)
+@[no_expose] partial def lowerCondition (model : FlatModel) (rowGroup : GroupPath) (suppress : Bool) (condition : Expr)
     (world : World := { now := { epochMillis := 0 } })
     (bindingGroup : GroupPath := rowGroup) :
     Lowering (CheckedValidationCondition model) :=

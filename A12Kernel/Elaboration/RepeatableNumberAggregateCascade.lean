@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregatePlan
-import A12Kernel.Elaboration.NumericComputation.Run
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregatePlan
+public import A12Kernel.Elaboration.NumericComputation.Run
+public import A12Kernel.Semantics.NumericDependency
+
+public section
 
 /-! # Repeatable Number to aggregate cascade execution and bounded suffixes -/
 

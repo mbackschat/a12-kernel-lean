@@ -1,12 +1,16 @@
-import A12Kernel.Reference.Dm.LowerString
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.GeneratedComputationRule
-import A12Kernel.Reference.Dm.LowerNumeric
-import A12Kernel.Reference.Dm.LowerDocument
-import A12Kernel.Reference.Dm.LowerRows
-import A12Kernel.Elaboration.RepeatableNumberPlan
-import A12Kernel.Elaboration.MixedComputationPlan
-import A12Kernel.Elaboration.ComputationNumericGuard
+module
+
+public import A12Kernel.Reference.Dm.LowerString
+public import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public import A12Kernel.Reference.Dm.LowerNumeric
+public import A12Kernel.Reference.Dm.LowerDocument
+public import A12Kernel.Reference.Dm.LowerRows
+public import A12Kernel.Elaboration.RepeatableNumberPlan
+public import A12Kernel.Elaboration.MixedComputationPlan
+public import A12Kernel.Elaboration.ComputationNumericGuard
+
+@[expose] public section
 
 /-! # Running a DM model's computations over one document
 
@@ -76,7 +80,7 @@ private def lowerPatternGuard (model : FlatModel) (group : GroupPath)
       pure (.predicate (.pattern { op, field, source }))
 
 /-- Lower typed guards into the shared computation condition tree. Unsupported atoms remain explicit refusals during model resolution. -/
-partial def lowerGuard (model : FlatModel) (group : GroupPath) (suppress : Bool := false)
+@[no_expose] partial def lowerGuard (model : FlatModel) (group : GroupPath) (suppress : Bool := false)
     (expression : Expr) (targetGroup? : Option GroupPath := none) :
     Lowering (SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) :=
   let filterBinding? := if expression.hasHaving then some (targetGroup?.getD group) else none
@@ -674,7 +678,7 @@ private def lowerComputationWith (allowParallelGuards : Bool)
 /-- Lower one computation onto its checked carrier. A parallel guard contributes admission only
 when the complete computation checks; a failed fallback keeps the original guard refusal unless
 the joined route reached its guard's target ban. -/
-def lowerComputation (model : FlatModel) (language : Language) (computation : DmComputation) :
+@[no_expose] def lowerComputation (model : FlatModel) (language : Language) (computation : DmComputation) :
     Lowering (FlatFieldDecl × LoweredComputation model) := do
   admitDeclarations [computation.declaration]
   let lowered : Lowering (FlatFieldDecl × LoweredComputation model) :=
@@ -748,7 +752,7 @@ def runCheckedComputations (world : World) (prepared : PreparedFlatStringContext
   pure (plan, result)
 
 /-- The change projection of one checked call's outcomes. -/
-def projectOutcomes (checked : CheckedDocument model) (result : MixedComputationCheckedResult) :
+@[no_expose] def projectOutcomes (checked : CheckedDocument model) (result : MixedComputationCheckedResult) :
     List ComputedOutcome :=
   result.outcomes.filterMap fun
     | .number entry => numberOutcome model entry

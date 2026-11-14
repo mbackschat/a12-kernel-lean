@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition
+module
+
+public import A12Kernel.Elaboration.ValidationCondition
+public meta import A12Kernel.Elaboration.ValidationCondition
+
+@[expose] public section
 
 /-! # Nonrepeatable group terminals below starred ancestors -/
 

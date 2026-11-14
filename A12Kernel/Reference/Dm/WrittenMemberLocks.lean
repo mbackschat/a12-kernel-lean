@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Members a law reads trimmed or in range, and a reader takes as written
 

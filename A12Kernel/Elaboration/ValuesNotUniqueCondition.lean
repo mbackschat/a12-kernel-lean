@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.TemporalValuesNotUnique
+module
+
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+
+@[expose] public section
 
 /-! # Checked uniqueness sources for compositional conditions
 

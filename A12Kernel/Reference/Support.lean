@@ -1,4 +1,6 @@
-import A12Kernel.Reference.Support.Laws
+module
+
+public import A12Kernel.Reference.Support.Laws
 
 /-! # Protocol-v1 support metadata
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+
+@[expose] public section
 
 /-! # CurrentRepetition Number-to-String transition relation
 

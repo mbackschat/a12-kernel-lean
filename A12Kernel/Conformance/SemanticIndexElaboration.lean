@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.IndexedGroupFieldFill
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.FieldEntityList
+module
+
+public import A12Kernel.Elaboration.IndexedGroupFieldFill
+public meta import A12Kernel.Elaboration.IndexedGroupFieldFill
+public import A12Kernel.Elaboration.SemanticIndex
+public meta import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.FieldEntityList
+public meta import A12Kernel.Elaboration.FieldEntityList
+
+@[expose] public section
 
 /-! # Checked one-group semantic-index conformance
 

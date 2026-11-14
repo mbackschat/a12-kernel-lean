@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ScalarComputationRunResult
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+public meta import A12Kernel.Elaboration.ScalarComputationRunResult
+
+@[expose] public section
 
 /-! # Authored scalar plan locks: extractors, mixed shifts and list readers at a join
 

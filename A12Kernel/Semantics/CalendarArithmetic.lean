@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateShift
-import A12Kernel.Semantics.CalendarExpression
+module
+
+public import A12Kernel.Semantics.DateShift
+public import A12Kernel.Semantics.CalendarExpression
+
+@[expose] public section
 
 /-! # Model-zone completed-period differences
 
@@ -30,7 +34,7 @@ private def firstOvershootingMonth? (profile : ConcreteProfile) (source later : 
         firstOvershootingMonth? profile source later fuel (candidate + 1)
 
 /-- Whole completed months between ordered exact instants. The decoded month coordinates bound the search; fuel exhaustion stays explicit. -/
-def wholeMonthsForward? (profile : ConcreteProfile) (earlier later : Instant) : Option Nat := do
+@[no_expose] def wholeMonthsForward? (profile : ConcreteProfile) (earlier later : Instant) : Option Nat := do
   let years ← profile.wholeYearsForward? earlier later
   let firstCandidate := 12 * years
   let coordinateCandidate := Int.toNat

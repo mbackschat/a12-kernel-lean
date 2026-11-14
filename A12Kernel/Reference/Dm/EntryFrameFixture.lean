@@ -1,4 +1,8 @@
-import Lean.Data.Json
+module
+
+public import Lean.Data.Json
+
+@[expose] public section
 
 /-! # A reduced fixture written as a checked entry model
 
@@ -19,7 +23,7 @@ private def withDefault (parent : Json) (key : String) (value : Json) : Json :=
 /-- `model` with `header.id`, `header.modelVersion`, `header.locales` declaring "en_US" and a named
 `content.modelInfo`, each added only where the fixture writes none, so a fixture measuring one of these
 members keeps its own value, `null` included. A model without `content` is returned unchanged. -/
-def checkedEntryFrame (model : Json) : Json :=
+@[no_expose] def checkedEntryFrame (model : Json) : Json :=
   match model.getObjVal? "content" with
   | .error _ => model
   | .ok content =>

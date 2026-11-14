@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ConstructedDateComponents
+module
+
+public import A12Kernel.Elaboration.ConstructedDateComponents
+public meta import A12Kernel.Elaboration.ConstructedDateComponents
+
+@[expose] public section
 
 /-! # Checked constructed-Date component locks -/
 

@@ -1,13 +1,17 @@
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Elaboration.ValidationCondition.ErrorReferences
-import A12Kernel.Elaboration.ValidationCondition.ErrorSelection
-import A12Kernel.Elaboration.ValidationRule.AssemblyError
-import A12Kernel.Elaboration.ValidationRule.ErrorPlacement
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.CustomValidationInvocation
-import A12Kernel.Semantics.ValidationRule
+module
+
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Elaboration.ValidationCondition.ErrorReferences
+public import A12Kernel.Elaboration.ValidationCondition.ErrorSelection
+public import A12Kernel.Elaboration.ValidationRule.AssemblyError
+public import A12Kernel.Elaboration.ValidationRule.ErrorPlacement
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.CustomValidationInvocation
+public import A12Kernel.Semantics.ValidationRule
+
+@[expose] public section
 
 /-! # Checked resolved validation rules and their execution
 
@@ -519,7 +523,7 @@ private def evalOrdinaryPartialAdmittedAt
   | .error (.inr _) => pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
 
 /-- Execute one checked nonrepeatable addressed rule against the normalized partial document view. The scalar iteration plan fixes the empty environment and root error path; filtering and error-field relevance still gate execution before addressed leaf reads, while unsupported shapes and addressing failures remain structural errors outside semantic UNKNOWN. -/
-def evalAddressedPartial
+@[no_expose] def evalAddressedPartial
     (rule : CheckedResolvedValidationRule model)
     (checked : CheckedDocument model)
     (scope : ValidationRelevanceScope)
@@ -568,7 +572,7 @@ private def repetitionNotUniqueResults
         pure scopedResults.flatten
 
 /-- Evaluate one validation-produced ordinary environment against an already-normalized partial preliminary view. An error path not relevant at the plan's bound levels skips before addressed reads; an admitted row maps only nonrelevant supported leaves to semantic UNKNOWN. -/
-def evalOrdinaryRepeatablePartialAtPrepared
+@[no_expose] def evalOrdinaryRepeatablePartialAtPrepared
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
     (environment : Env)
@@ -670,14 +674,14 @@ private def fullRowsAndRepetitionResultsFrom
 
 /-- Full validation's row domain and the `RepetitionNotUnique` results its rows are evaluated
 against. A fired message's references read the duplicate cluster from the same results. -/
-def fullRowsAndRepetitionResults
+@[no_expose] def fullRowsAndRepetitionResults
     (rule : CheckedResolvedValidationRule model)
     (checked : CheckedDocument model) :
     Except OrdinaryRepeatableRuleEvaluationError (List Env × List RepetitionNotUniqueResult) := do
   rule.fullRowsAndRepetitionResultsFrom (← fullPreliminary checked)
 
 /-- Execute a checked ordinary nonparallel repeatable rule over the validation row domain. The root dispatcher and declared-capacity/occupied-prefix iterator own the domain (iteration grid, 2026-10-04). Repeated operands use the validation-only addressed view; the error address defaults its unbound suffix without reading or materializing that target. A runtime-aborted pair retains the failing environment, while its message points to the iterator’s first error address. -/
-def evalOrdinaryRepeatableFull
+@[no_expose] def evalOrdinaryRepeatableFull
     (rule : CheckedResolvedValidationRule model)
     (checked : CheckedDocument model) (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
@@ -707,7 +711,7 @@ def evalOrdinaryRepeatableFull
   evaluate environments
 
 /-- Execute the distinct no-per-row-reference rule shape exactly once. Every repeatable error level is pinned to row 1, but target addressing is derived from the checked declaration and never read or inserted as document topology. Full validation retains the root admitted-content gate before addressed condition reads unless the error entity lies in a repeatable root group. -/
-def evalOrdinaryOnceFull
+@[no_expose] def evalOrdinaryOnceFull
     (rule : CheckedResolvedValidationRule model)
     (checked : CheckedDocument model) (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
@@ -739,7 +743,7 @@ def evalOrdinaryOnceFull
   pure (environment, outcome)
 
 /-- Execute the once plan against an already-normalized partial preliminary view. A filtered rule skips before plan construction, an error path absent from the relevant set skips before condition reads, and an admitted path bypasses the full root-content gate. A once plan binds no repeatable level for this gate even though its message pointer defaults to the all-one environment. Relevance never creates the target row. -/
-def evalOrdinaryOncePartialPrepared
+@[no_expose] def evalOrdinaryOncePartialPrepared
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
     (world : Option World := none)
@@ -777,7 +781,7 @@ def evalOrdinaryOncePartial
   rule.evalOrdinaryOncePartialPrepared preliminary world registry
 
 /-- Execute a checked partial ordinary rule over one normalized call-local preliminary view and the validation row domain. Filtered rules skip before row construction. Error-path relevance is compared at the reference-derived levels bound by iteration, with deeper levels ignored, and never becomes document topology. -/
-def evalOrdinaryRepeatablePartialPrepared
+@[no_expose] def evalOrdinaryRepeatablePartialPrepared
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
     (world : Option World := none)

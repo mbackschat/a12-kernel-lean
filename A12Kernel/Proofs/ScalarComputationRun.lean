@@ -1,10 +1,23 @@
-import A12Kernel.Elaboration.ScalarComputationRun
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Proofs.ComputationRunPlan
-import A12Kernel.Proofs.ComputationGroupDependency
-import A12Kernel.Proofs.FieldId
-import A12Kernel.Proofs.NumericComputationRun
-import A12Kernel.Proofs.StringComputationRun
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRun
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Proofs.ComputationRunPlan
+public import A12Kernel.Proofs.ComputationGroupDependency
+public import A12Kernel.Proofs.FieldId
+public import A12Kernel.Proofs.NumericComputationRun
+public import A12Kernel.Proofs.StringComputationRun
+import all A12Kernel.Elaboration.ScalarComputationRun
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Proofs.ComputationRunPlan
+import all A12Kernel.Proofs.ComputationGroupDependency
+import all A12Kernel.Proofs.FieldId
+import all A12Kernel.Proofs.NumericComputationRun
+import all A12Kernel.Proofs.StringComputationRun
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 /-! # Finite mixed scalar computation-run laws
 

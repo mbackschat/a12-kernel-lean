@@ -1,7 +1,15 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Reads below a joined group in a parallel rule
 

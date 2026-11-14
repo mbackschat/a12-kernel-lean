@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericLiteral
+module
+
+public import A12Kernel.Semantics.NumericLiteral
+
+public section
 
 /-! # Mandatory-information derivation
 

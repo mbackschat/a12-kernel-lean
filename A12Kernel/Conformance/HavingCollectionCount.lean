@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Elaboration.HavingCollectionCount
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+public import A12Kernel.Elaboration.HavingCollectionCount
+public meta import A12Kernel.Elaboration.HavingCollectionCount
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingCollectionCount
 open A12Kernel

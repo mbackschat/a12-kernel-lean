@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.DateTimeComparison
+module
+
+public import A12Kernel.Semantics.DateTimeComparison
+
+@[expose] public section
 
 /-! # Temporal format-component admission
 

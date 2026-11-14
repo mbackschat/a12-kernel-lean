@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.NumericComputation.FormalInput
+module
+
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+import all A12Kernel.Elaboration.NumericComputation.FormalInput
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Checked numeric-computation formal-input laws -/
 

@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
-import A12Kernel.Reference.Dm.ComputeCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public import A12Kernel.Reference.Dm.ComputeCapture
+public meta import A12Kernel.Reference.Dm.ComputeCapture
+
+@[expose] public section
 
 /-! # The stored-text domain of every temporal declaration, and the fixed world (FC2)
 
@@ -67,7 +74,7 @@ private def validatedDocument (world : World) (dm : DmModel) (doc : Json) : Opti
 /-- The formal finding codes and then the message codes of the authored rules and of each computation's
 generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
 as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
-def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+@[no_expose] def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
   let language ← Language.ofCode? dm.conditionLanguage
   let validated ← validatedDocument world dm doc
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption

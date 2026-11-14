@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ParallelNumericAlternativeTable
-import A12Kernel.Elaboration.NumericComputation.Table
+module
+
+public import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+public import A12Kernel.Elaboration.NumericComputation.Table
+
+@[expose] public section
 
 namespace A12Kernel
 

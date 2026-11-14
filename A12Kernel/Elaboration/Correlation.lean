@@ -1,23 +1,27 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.HavingRepetitionAdmission
-import A12Kernel.Elaboration.HavingGroupCount
-import A12Kernel.Elaboration.HavingNumericProduct
-import A12Kernel.Elaboration.HavingCollectionCount
-import A12Kernel.Elaboration.HavingNumberAggregate
-import A12Kernel.Elaboration.HavingTemporalExpression
-import A12Kernel.Elaboration.HavingDateValidity
-import A12Kernel.Elaboration.HavingTree
-import A12Kernel.Elaboration.HavingGroupPresence
-import A12Kernel.Elaboration.HavingFieldValueList
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.Flat.Condition.Surface
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Elaboration.CorrelationWellFormed
-import A12Kernel.Elaboration.CandidateEnvironment
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.HavingRepetitionAdmission
+public import A12Kernel.Elaboration.HavingGroupCount
+public import A12Kernel.Elaboration.HavingNumericProduct
+public import A12Kernel.Elaboration.HavingCollectionCount
+public import A12Kernel.Elaboration.HavingNumberAggregate
+public import A12Kernel.Elaboration.HavingTemporalExpression
+public import A12Kernel.Elaboration.HavingDateValidity
+public import A12Kernel.Elaboration.HavingTree
+public import A12Kernel.Elaboration.HavingGroupPresence
+public import A12Kernel.Elaboration.HavingFieldValueList
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Elaboration.CorrelationWellFormed
+public import A12Kernel.Elaboration.CandidateEnvironment
+public import A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.Correlation — checked lowering for repeatable filters
 
@@ -508,7 +512,7 @@ private def outerHavingRepetitionIterationScope
   | .outer => (reference.scope? model).bind fun scope =>
       if scope.isEmpty then none else some scope
 
-def CorrelatedHaving.outerIterationScopes
+@[no_expose] def CorrelatedHaving.outerIterationScopes
     (model : FlatModel) :
     CorrelatedHaving → List (Option (List RepeatableLevel))
   | .leaf (.numeric comparison) =>
@@ -586,7 +590,7 @@ def CheckedPathHaving.condition (checked : CheckedPathHaving model path bindingG
 
 /-- Resolve the shared numeric leaves at explicit candidate and captured scopes. Ordinary
 consumers use one scope and reject capture origins before accepting the resulting atom. -/
-def FlatModel.havingNumericResolvers (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def FlatModel.havingNumericResolvers (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) : HavingNumericResolvers :=
   let resolveTemporal (admitted : TemporalComponents → Bool)
       (reference : SurfaceHavingTemporalRef) : Except CorrelationElabError HavingTemporalRef := do
@@ -682,7 +686,7 @@ def FlatModel.havingNumericResolvers (model : FlatModel) (declaringGroup : Group
 
 /-- The reference resolvers of one candidate/captured environment pair, shared by a filter body and
 by any other expression the Kernel reads with the same set-expression parser (`SumOfTerms`' term). -/
-def havingLeafResolversAtLevels (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def havingLeafResolversAtLevels (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels reopenedLevels : List RepeatableLevel)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) : HavingLeafResolvers :=
@@ -886,7 +890,7 @@ structure CheckedSingleCorrelatedRule (model : FlatModel) where
   wellFormed : core.WellFormed model
 
 /-- Checked lowering for the exact one-star correlated validation fragment. All-inner `Having` is rejected as a routing boundary to the earlier uncorrelated capsule; it is not classified as kernel-invalid here. -/
-def elaborateSingleCorrelatedRule (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateSingleCorrelatedRule (model : FlatModel) (declaringGroup : GroupPath)
     (rule : SurfaceSingleCorrelatedRule) :
     Except CorrelationElabError (CheckedSingleCorrelatedRule model) :=
   match hModel : model.validate with

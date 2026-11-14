@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.HavingEntityList
-import A12Kernel.Elaboration.CheckedGroupPresence
+module
+
+public import A12Kernel.Elaboration.HavingEntityList
+public import A12Kernel.Elaboration.CheckedGroupPresence
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -75,7 +79,7 @@ private def resolveCountedGroup (model : FlatModel) (declaringGroup : GroupPath)
       | .terminalPresence source => pure (groupOperand model origin
           { path := source.groupPath, origin := .path } (some source.path) .content)
 
-def elaborateHavingGroupCount (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingGroupCount (model : FlatModel) (declaringGroup : GroupPath)
     (_candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List HavingGroupCountOperand) := do
   model.validate |>.mapError .resolve

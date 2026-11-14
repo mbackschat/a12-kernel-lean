@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # When a rule is a dynamic enumeration, and the twelve ways it fails to be one
 
 A **dynamic enumeration** lets a validation rule double as the declaration of a field's allowed values: the Kernel reads the rule's canonical form backwards and extracts the constants the target field may hold. The derivation that does this runs its own legality check with its own twelve-class vocabulary, and that vocabulary reaches a consumer through no other route — the model-consistency gate never reports one of these classes however the model is shaped.

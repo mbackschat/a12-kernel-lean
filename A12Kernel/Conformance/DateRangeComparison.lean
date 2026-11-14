@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeConstructionComparison
+module
+
+public import A12Kernel.Elaboration.DateRangeConstructionComparison
+public meta import A12Kernel.Elaboration.DateRangeConstructionComparison
+
+@[expose] public section
 
 /-! # Resolved and checked DateRange construction-equality locks -/
 

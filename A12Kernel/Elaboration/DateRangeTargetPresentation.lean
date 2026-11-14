@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateRangeInput
-import A12Kernel.Semantics.TemporalTarget
+module
+
+public import A12Kernel.Elaboration.DateRangeInput
+public import A12Kernel.Semantics.TemporalTarget
+
+@[expose] public section
 
 /-! # Shared checked DateRange target presentation -/
 

@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.MessagePointer
+module
+
+public import A12Kernel.Semantics.MessagePointer
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.CustomCondition — resolved callback leaf
 

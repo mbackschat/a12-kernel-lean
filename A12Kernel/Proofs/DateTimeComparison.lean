@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.DateComparison
-import A12Kernel.Semantics.DateTimeComparison
+module
+
+public import A12Kernel.Proofs.DateComparison
+public import A12Kernel.Semantics.DateTimeComparison
+import all A12Kernel.Proofs.DateComparison
+import all A12Kernel.Semantics.DateTimeComparison
+
+@[expose] public section
 
 /-! # Resolved DateTime instant-comparison laws -/
 

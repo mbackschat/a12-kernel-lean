@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.StringComputationRunApplication
+
+public section
 
 /-! # Repeatable `FieldValueAsString`
 

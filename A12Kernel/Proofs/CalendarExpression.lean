@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CalendarExpression
+module
+
+public import A12Kernel.Semantics.CalendarExpression
+import all A12Kernel.Semantics.CalendarExpression
+
+@[expose] public section
 
 namespace A12Kernel
 

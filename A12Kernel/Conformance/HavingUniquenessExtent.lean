@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public meta import A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingUniquenessExtent
 open A12Kernel

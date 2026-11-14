@@ -1,6 +1,10 @@
-import A12Kernel.Cell
-import A12Kernel.Semantics.String
-import A12Kernel.Semantics.ValueFormalCheck
+module
+
+public import A12Kernel.Cell
+public import A12Kernel.Semantics.String
+public import A12Kernel.Semantics.ValueFormalCheck
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.Observation — formal checking and phase reads
 
@@ -164,7 +168,7 @@ def FieldKind.accepts : FieldKind → Value → Bool
       if policy.kind.accepts value then .ok (some value) else .error .malformed
 
 /-- Apply static scalar policy and collect formal findings before any phase reads the cell. A parsed value of the wrong kind is malformed at this boundary. An admitted parsed String receives its one-pass evaluated-cache normalization here; this function does not decide raw line-break permission. -/
-def formalCheck (policy : FieldPolicy) (raw : RawCell) : CheckedCell :=
+@[no_expose] def formalCheck (policy : FieldPolicy) (raw : RawCell) : CheckedCell :=
   checkRawCellWith (admitScalarValue policy) raw
 
 /-- Project an already-decoded and declaration-admitted typed parser result. This identity admission is not a parser or constraint check: callers must construct `.parsed` only after those preceding obligations succeed. -/
@@ -185,7 +189,7 @@ private def firstComputationFinding : List FormalCause → Option FormalCause
 /-- Read a checked cell in the requested phase. Validation exposes the first finding as
     unknown. Computation ignores the validation-scoped required finding but turns any
     ordinary formal invalidity it actually reads into poison. -/
-def observeCell {α : Type} (phase : Phase)
+@[no_expose] def observeCell {α : Type} (phase : Phase)
     (cell : CheckedCell α) : CellObservation α :=
   let finding := match phase with
     | .validation => cell.findings.head?

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.StaticDiagnostic
+import all A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Kernel static-diagnostic vocabulary laws
 

@@ -1,5 +1,17 @@
-import A12Kernel.Elaboration.AddressedEnumerationFormalInput
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedEnumerationFormalInput
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedEnumerationComputation
+import all A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+import all A12Kernel.Elaboration.EnumerationComputationResult
+import all A12Kernel.Elaboration.ComputationFormalInput
+import all A12Kernel.Elaboration.ExactTokenComputationResult
+import all A12Kernel.Semantics.StringComputationRunResult
+
+@[expose] public section
 
 /-! # Addressed Enumeration formal-input laws -/
 

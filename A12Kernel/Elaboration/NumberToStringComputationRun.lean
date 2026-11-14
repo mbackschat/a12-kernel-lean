@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.RunResult
-import A12Kernel.Elaboration.StringComputationRunResult
-import A12Kernel.Elaboration.StringNumberComputationRunView
-import A12Kernel.Semantics.HeterogeneousComputationDependency
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunResult
+public import A12Kernel.Elaboration.StringComputationRunResult
+public import A12Kernel.Elaboration.StringNumberComputationRunView
+public import A12Kernel.Semantics.HeterogeneousComputationDependency
+
+@[expose] public section
 
 /-! # One checked Number-to-String computation run
 

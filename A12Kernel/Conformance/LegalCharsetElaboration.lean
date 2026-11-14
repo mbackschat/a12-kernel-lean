@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.LegalCharset
+module
+
+public import A12Kernel.Elaboration.LegalCharset
+public meta import A12Kernel.Elaboration.LegalCharset
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.LegalCharsetElaboration — supported-character definition locks
 

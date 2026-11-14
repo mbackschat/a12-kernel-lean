@@ -1,4 +1,8 @@
-import A12Kernel.Process.Bounded
+module
+
+public import A12Kernel.Process.Bounded
+
+@[expose] public section
 
 /-! # A12Kernel.Process.RelayMain — streaming candidate relay
 

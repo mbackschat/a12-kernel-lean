@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.ModelZone
+module
+
+public import A12Kernel.Semantics.ModelZone
+
+@[expose] public section
 
 /-! # Model-zone calendar-day differences
 

@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.CheckedStarDocument
+public meta import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+
+@[expose] public section
 
 /-! # Checked flat whole-rule conformance locks -/
 

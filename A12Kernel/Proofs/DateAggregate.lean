@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.DateComparison
-import A12Kernel.Semantics.DateAggregate
+module
+
+public import A12Kernel.Proofs.DateComparison
+public import A12Kernel.Semantics.DateAggregate
+import all A12Kernel.Proofs.DateComparison
+import all A12Kernel.Semantics.DateAggregate
+
+@[expose] public section
 
 /-! # Resolved stored-Date extremum laws -/
 

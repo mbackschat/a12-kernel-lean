@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.IteratedDateRangeCondition
-import A12Kernel.Elaboration.ScalarFieldComparison
+module
+
+public import A12Kernel.Elaboration.IteratedDateRangeCondition
+public import A12Kernel.Elaboration.ScalarFieldComparison
+
+@[expose] public section
 
 namespace A12Kernel
 

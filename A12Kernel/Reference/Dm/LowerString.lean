@@ -1,7 +1,11 @@
-import A12Kernel.Reference.Dm.LowerStringCore
-import A12Kernel.Reference.Dm.LowerEntity
-import A12Kernel.Elaboration.StringExpression
-import A12Kernel.Reference.Dm.RefusalClass
+module
+
+public import A12Kernel.Reference.Dm.LowerStringCore
+public import A12Kernel.Reference.Dm.LowerEntity
+public import A12Kernel.Elaboration.StringExpression
+public import A12Kernel.Reference.Dm.RefusalClass
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 

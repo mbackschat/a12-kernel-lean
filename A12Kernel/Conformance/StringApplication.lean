@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.StringApplication
+module
+
+public import A12Kernel.Semantics.StringApplication
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.StringApplication — exact one-target String application locks
 

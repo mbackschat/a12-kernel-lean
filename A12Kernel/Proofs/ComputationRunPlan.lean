@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComputationRunPlan
+module
+
+public import A12Kernel.Elaboration.ComputationRunPlan
+import all A12Kernel.Elaboration.ComputationRunPlan
+
+@[expose] public section
 
 /-! # Shared computation-plan laws
 

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ComputationNumericGuard
-import A12Kernel.Conformance.NumericComputation.Support
+module
+
+public import A12Kernel.Elaboration.ComputationNumericGuard
+public meta import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.ComputationNumericGuard
 

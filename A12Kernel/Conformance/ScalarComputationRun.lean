@@ -1,5 +1,22 @@
-import A12Kernel.Elaboration.ScalarComputationFormalInput
-import A12Kernel.Elaboration.ScalarComputationRunRelation
+module
+
+public import A12Kernel.Elaboration.ScalarComputationFormalInput
+public meta import A12Kernel.Elaboration.ScalarComputationFormalInput
+public import A12Kernel.Elaboration.ScalarComputationRunRelation
+public meta import A12Kernel.Elaboration.ScalarComputationRunRelation
+import all A12Kernel.Elaboration.ScalarComputationRun
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Elaboration.ComputationCondition
+import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.NumericComputation.Core
+import all A12Kernel.Elaboration.NumericComputation.OperationTyping
+import all A12Kernel.Elaboration.NumericComputation.Table
+import all A12Kernel.Elaboration.NumericComputation.Target
+import all A12Kernel.Elaboration.StringComputation
+import all A12Kernel.Elaboration.StringComputationTable
+import all A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 /-! # Finite mixed scalar computation-run locks
 

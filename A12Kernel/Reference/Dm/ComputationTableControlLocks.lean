@@ -1,5 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ComputeCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ComputeCapture
+public meta import A12Kernel.Reference.Dm.ComputeCapture
+
+@[expose] public section
 
 /-! # The computation-table controls (Q3) against retained Kernel rows
 
@@ -75,7 +81,7 @@ private def computedValue (outcomes : List ComputedOutcome) (field : String) : O
   (outcomes.find? (·.pointer == s!"Probe/{field}")).map (·.outcome)
 
 /-- The state of the precondition the probe `field` computes under; `none` for a status no probe yields. -/
-def stateOf (outcomes : List ComputedOutcome) (field : String) : Option PreconditionState :=
+@[no_expose] def stateOf (outcomes : List ComputedOutcome) (field : String) : Option PreconditionState :=
   match computedValue outcomes s!"{field}S" with
   | some "value 2" => some .knownTrue
   | some "value 1" => some .fallsThrough
@@ -111,7 +117,7 @@ structure Answers where
 
 /-- `table`'s answers over the documents' computed outcomes; `none` when a probe reports a status no
 probe yields. -/
-def answersOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Answers := do
+@[no_expose] def answersOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Answers := do
   let states ← outcomes.mapM (statesAt · table)
   pure {
     guarded := states.any (·.1 == .knownTrue)
@@ -122,7 +128,7 @@ def answersOver (outcomes : List (List ComputedOutcome)) (table : String) : Opti
 
 /-- Whether each document's table target holds the scan's selected operation, the alternative's number in
 these controls, and no value when the scan aborts or selects nothing. -/
-def followsScanOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Bool := do
+@[no_expose] def followsScanOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Bool := do
   let checks ← outcomes.mapM fun outcomes => do
     let (_, alternatives) ← statesAt outcomes table
     pure <| computedValue outcomes s!"{table}T" == match scan alternatives with

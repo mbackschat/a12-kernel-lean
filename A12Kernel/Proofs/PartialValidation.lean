@@ -1,7 +1,15 @@
-import A12Kernel.Proofs.EnumerationValueList
-import A12Kernel.Proofs.FlatNumberValueList
-import A12Kernel.Proofs.ValueList
-import A12Kernel.Semantics.PartialValidation
+module
+
+public import A12Kernel.Proofs.EnumerationValueList
+public import A12Kernel.Proofs.FlatNumberValueList
+public import A12Kernel.Proofs.ValueList
+public import A12Kernel.Semantics.PartialValidation
+import all A12Kernel.Proofs.EnumerationValueList
+import all A12Kernel.Proofs.FlatNumberValueList
+import all A12Kernel.Proofs.ValueList
+import all A12Kernel.Semantics.PartialValidation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.PartialValidation — flat relevance laws
 

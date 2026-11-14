@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+module
+
+public import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+
+@[expose] public section
 
 /-! # Checked parallel Number alternative tables
 
@@ -59,7 +63,7 @@ private def certifyParallelNumericAlternative
           operation.route.targetField)
 
 /-- Consolidate checked rows without reordering them. Alternative positions are one-based. -/
-def certifyParallelNumericAlternativeTable
+@[no_expose] def certifyParallelNumericAlternativeTable
     (operations : List (CheckedIsolatedParallelNumericDirectRun model)) :
     Except ParallelNumericAlternativeTableError
       (CheckedParallelNumericAlternativeTable model) :=
@@ -136,7 +140,7 @@ private def appendRouteIfNew
     routes ++ [candidate]
 
 /-- Every expression and guard group from every row participates, deduplicated by the checked indexed-group path while retaining first encounter order. -/
-def operandRoutes
+@[no_expose] def operandRoutes
     (table : CheckedParallelNumericAlternativeTable model) :
     List (CheckedParallelNumericTargetRoute model) :=
   table.alternatives.foldl

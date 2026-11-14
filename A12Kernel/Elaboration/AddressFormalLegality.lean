@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A supplied address is checked before its value, and the class names the coordinate's position
 
 Every entry a document supplies passes an **address gate** before the Kernel reads its value: the

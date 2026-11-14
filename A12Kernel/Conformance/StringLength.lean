@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Direct String and Length conformance locks -/
 

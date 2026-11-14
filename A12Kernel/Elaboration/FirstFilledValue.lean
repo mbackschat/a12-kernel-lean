@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Elaboration.NumericStar
-import A12Kernel.Elaboration.DeclaredPartialFields
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Elaboration.NumericStar
+public import A12Kernel.Elaboration.DeclaredPartialFields
+public import A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Checked Number entity-list `FirstFilledValue` -/
 
@@ -160,7 +164,7 @@ private def scanCheckedFirstFilledNumberOperandsWith
 namespace CheckedNumberEntitySource
 
 /-- Evaluate checked direct and independently resolved star slots in authored order. Relevance and filters are sampled only after every earlier slot has fallen through; no later topology or reader is touched after a terminal result. -/
-def evaluatePartialValidation (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluatePartialValidation (checked : CheckedNumberEntitySource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
     (directRead : RawFlatContext) (filterRead : Env → FieldId → CheckedCell)
     (starRead : Env → FieldId → RawCell) :
@@ -170,7 +174,7 @@ def evaluatePartialValidation (checked : CheckedNumberEntitySource model)
     (fun source => source.valueListCell starRead) checked.operands {}
 
 /-- Evaluate the same addressed validation prefix over one caller-prepared checked context. Direct and repeated cells therefore come from a coherent checked-document view, and structural addressing failure remains outside the semantic UNKNOWN channel. -/
-def evaluateValidationIn (checked : CheckedNumberEntitySource model)
+@[no_expose] def evaluateValidationIn (checked : CheckedNumberEntitySource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
     (direct : FlatContext) (read : Env → FieldId → CheckedCell) :
     Except StarAddressingError PartialValidationFirstFilledNumberResult :=
@@ -220,7 +224,7 @@ private def CheckedNumberEntityOperand.computationSelection
 namespace CheckedNumberEntitySource
 
 /-- Evaluate the complete checked Number entity list at computation phase. Direct, plain-star, and filtered-star slots remain authored-order lazy; filtered stars delegate to the shared one-kept-successor traversal and the first selected value or formal poison hides every later slot. -/
-def evaluateComputationFirstFilled
+@[no_expose] def evaluateComputationFirstFilled
     (checked : CheckedNumberEntitySource model)
     (document : Document) (outer : Env)
     (directRead : FieldId → CheckedCell)
@@ -355,7 +359,7 @@ private def scanCheckedDocumentValidationOperands
       | .inr result => pure result
 
 /-- Evaluate validation-phase `FirstFilledValue` against one immutable model-certified checked document. Full-validation filters and payloads share dense successor lookahead and stop at the deciding prefix. Ordinary full rules select `fullDomain` for their implicit coordinates; partial callers supply their call-local availability-aware read. Without an override partial calls read declared coordinates, while full calls retain their validation row view. -/
-def evaluateCheckedDocumentValidation
+@[no_expose] def evaluateCheckedDocumentValidation
     (checked : CheckedNumberEntitySource model)
     (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) (fullDomain : Bool := false)
@@ -438,7 +442,7 @@ private def scanCheckedDocumentComputationOperands
       | .inr result => pure result
 
 /-- Evaluate computation-phase `FirstFilledValue` against the same checked document. The shared successor scan preserves filter poison and structural-failure timing. -/
-def evaluateCheckedDocumentComputation
+@[no_expose] def evaluateCheckedDocumentComputation
     (checked : CheckedNumberEntitySource model)
     (document : CheckedDocument model) (outer : Env)
     (world : Option World := none) :

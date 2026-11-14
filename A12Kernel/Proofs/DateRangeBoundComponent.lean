@@ -1,4 +1,11 @@
-import A12Kernel.Elaboration.DateRangeBoundComponent
+module
+
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+import all A12Kernel.Elaboration.DateRangeBoundComponent
+import all A12Kernel.Elaboration.DateRangeBound
+import all A12Kernel.Elaboration.YearlessDateRangeBound
+
+@[expose] public section
 
 /-! # Selected-endpoint numeric component laws
 

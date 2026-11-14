@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateRangeOverlapOperators
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+public import A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 namespace A12Kernel
 

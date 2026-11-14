@@ -1,4 +1,9 @@
-import A12Kernel.Evidence.ObservationBundle
+module
+
+public import A12Kernel.Evidence.ObservationBundle
+public meta import A12Kernel.Evidence.ObservationBundle
+
+@[expose] public section
 
 /-! # Compact observation-bundle contract locks
 
@@ -159,7 +164,7 @@ private def expectLoadFailure (path : System.FilePath) (fragment : String) : IO 
       if !message.contains fragment then
         throw (IO.userError s!"observation-bundle loader failed through {repr message}, expected {repr fragment}")
 
-def checkIo : IO Unit :=
+@[no_expose] def checkIo : IO Unit :=
   IO.FS.withTempDir fun temporary => do
     let regular := temporary / "bundle.json"
     IO.FS.writeFile regular bundle.compress

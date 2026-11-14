@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.HavingFieldFill
-import A12Kernel.Semantics.HavingGroupPresence
+module
+
+public import A12Kernel.Semantics.HavingFieldFill
+public meta import A12Kernel.Semantics.HavingFieldFill
+public import A12Kernel.Semantics.HavingGroupPresence
+public meta import A12Kernel.Semantics.HavingGroupPresence
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingFieldFillExtent
 open A12Kernel

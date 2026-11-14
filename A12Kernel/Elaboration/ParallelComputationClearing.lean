@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedIndexColumn
-import A12Kernel.Elaboration.NumericComputation.SourceTarget
-import A12Kernel.Semantics.ParallelComputationClearing
+module
+
+public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.NumericComputation.SourceTarget
+public import A12Kernel.Semantics.ParallelComputationClearing
+
+public section
 
 /-! # Checked parallel-computation clearing plans
 

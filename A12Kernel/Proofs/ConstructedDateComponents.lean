@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ConstructedDateComponents
+module
+
+public import A12Kernel.Elaboration.ConstructedDateComponents
+import all A12Kernel.Elaboration.ConstructedDateComponents
+
+@[expose] public section
 
 /-! # Checked direct constructed-Date laws -/
 

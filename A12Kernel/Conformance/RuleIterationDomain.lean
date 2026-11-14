@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.NumberEntityList
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public meta import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.NumberEntityList
+public meta import A12Kernel.Elaboration.NumberEntityList
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.RuleIterationDomain
 

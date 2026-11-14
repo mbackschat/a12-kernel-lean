@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumericLeaf
-import A12Kernel.Elaboration.AddressedStringLength
+module
+
+public import A12Kernel.Proofs.AddressedNumericLeaf
+public import A12Kernel.Elaboration.AddressedStringLength
+import all A12Kernel.Proofs.AddressedNumericLeaf
+import all A12Kernel.Elaboration.AddressedStringLength
+
+@[expose] public section
 
 /-! # Repeatable String `Length` certificate -/
 

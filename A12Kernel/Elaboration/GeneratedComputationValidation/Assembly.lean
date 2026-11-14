@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericExpression
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.NumericExpression
+public import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Semantics.ComputationCondition
+
+public section
 
 /-! # Checked generated computation validation assembly
 

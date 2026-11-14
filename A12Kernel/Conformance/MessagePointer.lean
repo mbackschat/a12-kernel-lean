@@ -1,7 +1,15 @@
-import A12Kernel.Semantics.MessagePointer
-import A12Kernel.Semantics.ValidationRule
-import A12Kernel.Semantics.CustomFieldFormalMessage
-import A12Kernel.Semantics.CustomCondition
+module
+
+public import A12Kernel.Semantics.MessagePointer
+public meta import A12Kernel.Semantics.MessagePointer
+public import A12Kernel.Semantics.ValidationRule
+public meta import A12Kernel.Semantics.ValidationRule
+public import A12Kernel.Semantics.CustomFieldFormalMessage
+public meta import A12Kernel.Semantics.CustomFieldFormalMessage
+public import A12Kernel.Semantics.CustomCondition
+public meta import A12Kernel.Semantics.CustomCondition
+
+@[expose] public section
 
 /-! # Shared formal-message pointer locks -/
 

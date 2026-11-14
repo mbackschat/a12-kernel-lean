@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.DateTime
+module
+
+public import A12Kernel.Semantics.DateTime
+
+@[expose] public section
 
 /-! # Versioned Europe/Berlin timezone profile
 
@@ -30,7 +34,7 @@ private def transition (year : Int) (month day hour : Nat)
 def localMeanTimeOffsetSeconds : Int := 3208
 
 /-- The complete ordered transition table through 1997. Its first entry ends local mean time at the local midnight beginning 1 April 1893. -/
-def transitions : List Transition :=
+@[no_expose] def transitions : List Transition :=
   [ { year := 1893, month := 3, day := 31, hour := 23, minute := 6, second := 32,
       offsetSecondsAfter := 3600 }
   , transition 1916 4 30 22 7200
@@ -130,7 +134,7 @@ private def recurringOffsetSecondsAt? (year epochSecond : Int) : Option Int := d
     7200 else 3600)
 
 /-- Offset in seconds at an exact UTC instant. The transition table applies through 1997; the recurring EU rule applies from 1998 onward. -/
-def offsetSecondsAt? (instant : Instant) : Option Int :=
+@[no_expose] def offsetSecondsAt? (instant : Instant) : Option Int :=
   let epochSecond := instant.epochMillis / 1000
   match DateParts.ofProlepticEpochDay? (epochSecond / 86400) with
   | none => none

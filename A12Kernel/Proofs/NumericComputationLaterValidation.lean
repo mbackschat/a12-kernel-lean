@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.LaterValidation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.LaterValidation
+import all A12Kernel.Elaboration.NumericComputation.LaterValidation
+
+@[expose] public section
 
 /-! # Bounded Number application then validation laws -/
 

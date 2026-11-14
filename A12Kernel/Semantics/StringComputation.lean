@@ -1,10 +1,14 @@
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.String
-import A12Kernel.Semantics.Enumeration
-import A12Kernel.Semantics.StringFieldPolicy
-import A12Kernel.Document
-import A12Kernel.Semantics.CustomFieldType
+module
+
+public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.String
+public import A12Kernel.Semantics.Enumeration
+public import A12Kernel.Semantics.StringFieldPolicy
+public import A12Kernel.Document
+public import A12Kernel.Semantics.CustomFieldType
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.StringComputation — one-target-instance String computation
 

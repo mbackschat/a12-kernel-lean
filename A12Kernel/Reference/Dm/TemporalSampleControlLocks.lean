@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.TemporalDomainLocks
+module
+
+public import A12Kernel.Reference.Dm.TemporalDomainLocks
+public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+
+@[expose] public section
 
 /-! # Separating controls for samples of temporal models (FC2)
 

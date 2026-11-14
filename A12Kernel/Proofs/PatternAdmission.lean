@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Proofs.StringPattern
+module
+
+public import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Proofs.StringPattern
+import all A12Kernel.Elaboration.StringPattern
+import all A12Kernel.Proofs.StringPattern
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.PatternAdmission — two-stage admission laws -/
 

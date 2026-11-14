@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ParallelFieldRule
-import A12Kernel.Elaboration.ValidationCondition.Omission
+module
+
+public import A12Kernel.Elaboration.ParallelFieldRule
+public import A12Kernel.Elaboration.ValidationCondition.Omission
+
+@[expose] public section
 
 /-! # Message references of a fired parallel field-pair row
 
@@ -62,7 +66,7 @@ private def groupReads (pair : CheckedParallelFieldPair model) (outer : Env)
 /-- The authored reads of one leaf. A filled-presence operator can never be repaired by filling more,
 and a distinct or filled count asked to be larger contributes no omission-responsible operand
 (spec/01 §3.1); both mirror the ordinary carrier's omission selection. The root group's filled-presence names no field. -/
-def reads (pair : CheckedParallelFieldPair model) (document : CheckedDocument model)
+@[no_expose] def reads (pair : CheckedParallelFieldPair model) (document : CheckedDocument model)
     (row : ResolvedParallelIndexRow) (outer : Env)
     (inputs : Option MessageReferenceInputs) : ParallelFieldLeaf model →
     Except ParallelReferenceError ParallelLeafReads
@@ -181,7 +185,7 @@ private def fieldPointer (pair : CheckedParallelFieldPair model) (row : Resolved
 /-- The reference channels of one message fired at a resolved row. `cache` is the message-cache
 context the row's error pointer used, which a duplicate-key side needs to name its row; `inputs` place
 the row a keyed group read beside the join selects. -/
-def messageReferences (pair : CheckedParallelFieldPair model) (document : CheckedDocument model)
+@[no_expose] def messageReferences (pair : CheckedParallelFieldPair model) (document : CheckedDocument model)
     (condition : ParallelFieldCondition model)
     (row : ResolvedParallelIndexRow) (outer : Env) (cache : Option MessageIndexContext)
     (message : FlatRuleMessage) (inputs : Option MessageReferenceInputs := none) :

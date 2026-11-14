@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Semantics.NumericTarget
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Semantics.NumericTarget
+
+public section
 
 /-! # Fixed-group count into a repeatable Number target
 

@@ -1,4 +1,6 @@
-import A12Kernel.Proofs.NumericValidation.Lowering
+module
+
+public import A12Kernel.Proofs.NumericValidation.Lowering
 
 /-! # Checked numeric-validation laws
 

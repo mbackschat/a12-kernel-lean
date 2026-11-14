@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! Reader-to-evaluator controls for a custom-condition leaf in a parallel rule. The staffing model
 mirrors the retained `staffing-coverage-pair` shape: two keyed repeatable groups under one

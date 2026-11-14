@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeStoredComparison
+module
+
+public import A12Kernel.Elaboration.DateRangeStoredComparison
+public meta import A12Kernel.Elaboration.DateRangeStoredComparison
+
+@[expose] public section
 
 /-! # Stored-versus-stored DateRange equality locks
 

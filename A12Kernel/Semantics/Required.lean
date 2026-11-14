@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.Required — absolute required-field staging
 

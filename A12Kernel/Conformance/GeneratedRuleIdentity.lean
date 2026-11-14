@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.GeneratedRuleIdentity
+module
+
+public import A12Kernel.Elaboration.GeneratedRuleIdentity
+public meta import A12Kernel.Elaboration.GeneratedRuleIdentity
+
+@[expose] public section
 
 /-! # Locks on the generated rules' identity
 

@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.DateRangeBoundComparison
-import A12Kernel.Elaboration.DateRangeStoredComparison
-import A12Kernel.Elaboration.DateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.DateRangeBoundComparison
+public meta import A12Kernel.Elaboration.DateRangeBoundComparison
+public import A12Kernel.Elaboration.DateRangeStoredComparison
+public meta import A12Kernel.Elaboration.DateRangeStoredComparison
+public import A12Kernel.Elaboration.DateRangeOverlap
+public meta import A12Kernel.Elaboration.DateRangeOverlap
+
+@[expose] public section
 
 /-! # Rule-locus refusal locks for a repeatable DateRange operand
 

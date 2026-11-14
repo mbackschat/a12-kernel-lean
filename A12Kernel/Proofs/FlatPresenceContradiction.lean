@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.Flat.PresenceContradiction
+module
+
+public import A12Kernel.Elaboration.Flat.PresenceContradiction
+import all A12Kernel.Elaboration.Flat.PresenceContradiction
+
+@[expose] public section
 
 /-! # Exact flat presence-contradiction law -/
 

@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! Certified text-source representation and exact decimal conversion shared by numeric consumers. -/
 
@@ -20,7 +24,7 @@ private def parseJavaDecimalDigitsAllowEmpty
   else parseJava21BmpNatural? (String.ofList characters)
 
 /-- Parse exactly the Java 21 `NumberUtils.isParsable` decimal fragment consumed by ordinary numeric Enumeration values: optional leading minus, at most one dot, at least one digit, and no trailing dot. A leading dot is legal. Digit-budget admission remains a separate model check. -/
-def parseJavaDecimalToken? (input : String) : Option ParsedJavaDecimalToken := do
+@[no_expose] def parseJavaDecimalToken? (input : String) : Option ParsedJavaDecimalToken := do
   let (negative, characters) := match input.toList with
     | '-' :: rest => (true, rest)
     | rest => (false, rest)

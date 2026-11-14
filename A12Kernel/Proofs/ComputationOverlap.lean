@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ComputationOverlap
+module
+
+public import A12Kernel.Semantics.ComputationOverlap
+import all A12Kernel.Semantics.ComputationOverlap
+
+@[expose] public section
 
 namespace A12Kernel.ComputationOverlapSearch
 

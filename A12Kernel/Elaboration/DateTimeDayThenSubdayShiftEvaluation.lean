@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+
+@[expose] public section
 
 /-! # Checked calendar-day then elapsed-sub-day DateTime shifts
 

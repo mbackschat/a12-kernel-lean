@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.CandidateEnvironment
-import A12Kernel.Elaboration.StarGroup
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.CandidateEnvironment
+public import A12Kernel.Elaboration.StarGroup
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+public section
 
 /-! # `SumOfTerms` operands and their checked form
 

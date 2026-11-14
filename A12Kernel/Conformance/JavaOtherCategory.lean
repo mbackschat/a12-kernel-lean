@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.JavaOtherCategory
+module
+
+public import A12Kernel.Elaboration.JavaOtherCategory
+public meta import A12Kernel.Elaboration.JavaOtherCategory
+
+@[expose] public section
 
 /-! # The pinned `\p{C}` table
 

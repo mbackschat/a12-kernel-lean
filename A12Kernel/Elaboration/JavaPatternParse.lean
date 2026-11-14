@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.JavaPattern
+module
+
+public import A12Kernel.Semantics.JavaPattern
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.JavaPatternParse — reading a source into the regular Java-pattern fragment
 
@@ -236,7 +240,7 @@ end
 end JavaPatternParse
 
 /-- Read a nonempty source into the fragment, or `none` when any part lies outside it. -/
-def JavaPattern.parse? (source : String) : Option JavaPattern :=
+@[no_expose] def JavaPattern.parse? (source : String) : Option JavaPattern :=
   let chars := source.toList
   match JavaPatternParse.alternation (4 * chars.length + 4) true chars with
   | some (pattern, []) => some pattern

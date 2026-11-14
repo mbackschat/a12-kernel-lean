@@ -1,12 +1,16 @@
-import A12Kernel.Reference.Dm.HavingListAdmission
-import A12Kernel.Reference.Dm.HavingScalarAdmission
-import A12Kernel.Reference.Dm.HavingConstructorAdmission
+module
+
+public import A12Kernel.Reference.Dm.HavingListAdmission
+public import A12Kernel.Reference.Dm.HavingScalarAdmission
+public import A12Kernel.Reference.Dm.HavingConstructorAdmission
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 open HavingListAdmission
 
 mutual
-private partial def rawScalarAtomAvailable : Expr → Bool
+@[no_expose] private partial def rawScalarAtomAvailable : Expr → Bool
   | .entity _ | .value _ | .string _ => true
   | .constant name => ["True", "False", "Today", "Now", "BaseYear"].contains name
   | .call "NumberOfValueInFields" [.mk expected none] (some arguments) none =>
@@ -29,7 +33,7 @@ private partial def rawScalarAtomAvailable : Expr → Bool
 
 /-- Route by syntax only: a precision refusal must not suppress the raw path before its
 operand read (CheckRundenOpImpl; CheckRundenOperOpImpl). -/
-partial def rawScalarTreeAvailable : Expr → Bool
+@[no_expose] partial def rawScalarTreeAvailable : Expr → Bool
   | .number _ => true
   | .braces body => rawScalarTreeAvailable body
   | .arith _ left right => rawScalarTreeAvailable left && rawScalarTreeAvailable right
@@ -39,7 +43,7 @@ partial def rawScalarTreeAvailable : Expr → Bool
       else rawScalarAtomAvailable expression
   | expression => rawScalarAtomAvailable expression
 
-private partial def rawTemporalSourceAvailable (allowCompletion : Bool) : Expr → Bool
+@[no_expose] private partial def rawTemporalSourceAvailable (allowCompletion : Bool) : Expr → Bool
   | .entity _ | .string _ => true
   | .constant name => ["Today", "Now", "BaseYear", "RuleGroup"].contains name
   | .call name arguments none none =>
@@ -61,7 +65,7 @@ private partial def rawTemporalSourceAvailable (allowCompletion : Bool) : Expr �
         | _ => false
   | _ => false
 
-private partial def rawConstructorComponentAvailable : Expr → Bool
+@[no_expose] private partial def rawConstructorComponentAvailable : Expr → Bool
   | .entity _ | .string _ | .constant "RuleGroup" => true
   | .call name [.mk source none] none none =>
       (rawTemporalExtractor? name).isSome && rawTemporalSourceAvailable false source

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.YearlessDateRangeBound
-import A12Kernel.Semantics.DateComparison
+module
+
+public import A12Kernel.Elaboration.YearlessDateRangeBound
+public import A12Kernel.Semantics.DateComparison
+
+public section
 
 /-! # Comparing two extracted DateRange endpoints
 

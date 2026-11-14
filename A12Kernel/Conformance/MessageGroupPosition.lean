@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.ValidationMessageAuthoring
+module
+
+public import A12Kernel.Conformance.ValidationMessageAuthoring
+public meta import A12Kernel.Conformance.ValidationMessageAuthoring
+
+@[expose] public section
 
 /-! # Message group position conformance locks
 

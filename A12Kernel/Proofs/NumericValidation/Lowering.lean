@@ -1,4 +1,10 @@
-import A12Kernel.Proofs.NumericValidation.Runtime
+module
+
+public import A12Kernel.Proofs.NumericValidation.Runtime
+import all A12Kernel.Proofs.NumericValidation.Runtime
+import all A12Kernel.Semantics.NumericExpression
+
+@[expose] public section
 
 /-! # Checked numeric-validation lowering and specialization laws -/
 

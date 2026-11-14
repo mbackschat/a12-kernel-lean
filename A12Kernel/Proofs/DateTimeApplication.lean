@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.TemporalApplication
+module
+
+public import A12Kernel.Semantics.TemporalApplication
+import all A12Kernel.Semantics.TemporalApplication
+
+@[expose] public section
 
 /-! # DateTime delta and application laws -/
 

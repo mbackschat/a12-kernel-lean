@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.ValidationRule.OrdinaryReference — structural reference locks
 

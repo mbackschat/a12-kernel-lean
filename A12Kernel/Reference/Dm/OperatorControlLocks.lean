@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.TemporalDomainLocks
+module
+
+public import A12Kernel.Reference.Dm.TemporalDomainLocks
+public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+
+@[expose] public section
 
 /-! # Sample controls for the operator shapes FC7 admits
 

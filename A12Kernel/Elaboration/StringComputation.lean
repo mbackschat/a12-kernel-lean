@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Semantics.StringComputation
+
+@[expose] public section
 
 /-! # Checked String-computation expression lowering
 
@@ -147,7 +151,7 @@ private def FlatModel.admitsNumberAsStringOperand (model : FlatModel)
 namespace StringExpr
 
 /-- Certify every resolved leaf against the same model and nonrepeatable scope. -/
-def wellFormedBool (model : FlatModel) (expression : StringExpr FieldId) : Bool :=
+@[no_expose] def wellFormedBool (model : FlatModel) (expression : StringExpr FieldId) : Bool :=
   match expression with
   | StringExpr.field fieldId =>
       model.admitsStringComputationOperand fieldId
@@ -256,7 +260,7 @@ private def certifyStringExpr (model : FlatModel)
     throw .incoherentCore
 
 /-- Validate the flat model once, preserve the authored expression tree exactly, and certify every resolved runtime leaf before returning it to computation evaluation. Without a target the expression is judged as if its target lay in the declaring group, where an undeclared declaring group defaults. A repeating target group is refused first: the computation binding would bind its levels, which this carrier's fixed-target evaluator cannot read. -/
-def elaborateStringExpr (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateStringExpr (model : FlatModel) (declaringGroup : GroupPath)
     (expression : StringExpr SurfaceFieldPath String) (targetGroup : GroupPath := declaringGroup) :
     Except StringComputationElabError (CheckedStringExpr model) :=
   match hModel : model.validate with
@@ -294,7 +298,7 @@ private def certifyStringComputationDeclaringGroup (declaringGroup : GroupPath) 
     .error (.resolve (.invalidRuleGroup declaringGroup))
 
 /-- Resolve one ordinary-or-Custom nonrepeatable String target and expression together. The declaration supplies the complete basic target policy, and direct self-reference is rejected before a runtime operation exists. -/
-def elaborateStringComputationOperation
+@[no_expose] def elaborateStringComputationOperation
     (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
     (expression : StringExpr SurfaceFieldPath String) :
     Except StringComputationElabError (CheckedStringComputationOperation model) :=

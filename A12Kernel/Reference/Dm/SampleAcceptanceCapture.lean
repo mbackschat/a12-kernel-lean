@@ -1,7 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptance
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Semantics.ModelZone
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptance
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Semantics.ModelZone
+
+@[expose] public section
 
 /-! # Sample acceptance against a retained Kernel capture
 

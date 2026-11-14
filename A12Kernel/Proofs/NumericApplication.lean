@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.NumericTarget
-import A12Kernel.Semantics.NumericApplication
+module
+
+public import A12Kernel.Proofs.NumericTarget
+public import A12Kernel.Semantics.NumericApplication
+import all A12Kernel.Proofs.NumericTarget
+import all A12Kernel.Semantics.NumericApplication
+
+@[expose] public section
 
 /-! # Exact one-target Number application laws -/
 

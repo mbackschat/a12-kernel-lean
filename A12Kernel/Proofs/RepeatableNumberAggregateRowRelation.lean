@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowRelation
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowRelation
+import all A12Kernel.Elaboration.RepeatableNumberAggregateRowRelation
+import all A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+
+@[expose] public section
 
 /-! # Aggregate-to-repeatable Number transition law -/
 

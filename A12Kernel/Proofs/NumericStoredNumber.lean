@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericStoredNumber
+module
+
+public import A12Kernel.Semantics.NumericStoredNumber
+import all A12Kernel.Semantics.NumericStoredNumber
+
+@[expose] public section
 
 /-! # Stored Number representation laws -/
 

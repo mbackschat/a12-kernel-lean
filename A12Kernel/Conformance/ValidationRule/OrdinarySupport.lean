@@ -1,6 +1,8 @@
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Entity
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Temporal
+module
+
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Entity
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Temporal
 
 /-! # Shared ordinary repeatable whole-rule fixtures
 

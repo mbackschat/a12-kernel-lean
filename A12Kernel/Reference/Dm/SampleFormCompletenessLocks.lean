@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! # Completeness of the Q2 sample form
 

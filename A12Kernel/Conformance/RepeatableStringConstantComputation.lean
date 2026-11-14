@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.RepeatableStringConstantComputation
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.RepeatableStringConstantComputation
+public meta import A12Kernel.Elaboration.RepeatableStringConstantComputation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Repeatable ordinary String constant locks
 

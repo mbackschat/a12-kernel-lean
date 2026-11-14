@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexKeyShape
+module
+
+public import A12Kernel.Elaboration.IndexKeyShape
+public meta import A12Kernel.Elaboration.IndexKeyShape
+
+@[expose] public section
 
 /-! # Locks on a constant index key's fit
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateConstruction
+module
+
+public import A12Kernel.Semantics.DateConstruction
+import all A12Kernel.Semantics.DateConstruction
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.DateConstruction — resolved classification and validity laws
 

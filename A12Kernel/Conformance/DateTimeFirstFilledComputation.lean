@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public meta import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+
+@[expose] public section
 
 /-! # Direct one-star DateTime `FirstFilledValue` computation locks -/
 

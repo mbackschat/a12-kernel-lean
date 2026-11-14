@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalConstructorOperand
+module
+
+public import A12Kernel.Elaboration.TemporalConstructorOperand
+import all A12Kernel.Elaboration.TemporalConstructorOperand
+
+@[expose] public section
 
 /-! # The temporal constructor operand gate's laws
 

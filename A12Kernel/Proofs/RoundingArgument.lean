@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RoundingArgument
+module
+
+public import A12Kernel.Elaboration.RoundingArgument
+import all A12Kernel.Elaboration.RoundingArgument
+
+@[expose] public section
 
 namespace A12Kernel
 

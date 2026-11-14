@@ -1,5 +1,9 @@
-import A12Kernel.Core
-import A12Kernel.Semantics.FullDate
+module
+
+public import A12Kernel.Core
+public import A12Kernel.Semantics.FullDate
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.DateConstruction — resolved three-part Date validity
 

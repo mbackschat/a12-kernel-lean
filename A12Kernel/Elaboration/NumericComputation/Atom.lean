@@ -1,17 +1,21 @@
-import A12Kernel.Elaboration.IndexedStringNumeric
-import A12Kernel.Elaboration.TemporalNumericExpression
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.DateRangeBoundComponent
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.NumericAggregate
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.NumericComputation.OperationTyping
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.DistinctCountSource
-import A12Kernel.Elaboration.SumOfTerms.Core
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Semantics.NumericTarget
+module
+
+public import A12Kernel.Elaboration.IndexedStringNumeric
+public import A12Kernel.Elaboration.TemporalNumericExpression
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.NumericAggregate
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.NumericComputation.OperationTyping
+public import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.DistinctCountSource
+public import A12Kernel.Elaboration.SumOfTerms.Core
+public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Semantics.NumericTarget
+
+@[expose] public section
 
 /-! # Numeric computation atoms, faults and elaboration errors
 

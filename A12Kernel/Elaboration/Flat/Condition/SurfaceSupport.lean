@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Condition.Core
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.Core
+
+@[expose] public section
 
 /-! # Flat-condition surface-lowering vocabulary -/
 

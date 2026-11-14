@@ -1,6 +1,15 @@
-import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
-import A12Kernel.Proofs.AddressedEnumerationComputation
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
+public import A12Kernel.Proofs.AddressedEnumerationComputation
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
+import all A12Kernel.Proofs.AddressedEnumerationComputation
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedEnumerationCascade
+import all A12Kernel.Elaboration.AddressedNumberField
+
+@[expose] public section
 
 /-! # Computed Enumeration value plus Number `Having` laws -/
 

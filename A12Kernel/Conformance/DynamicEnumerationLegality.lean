@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.DynamicEnumerationLegality
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Elaboration.UnraisedDiagnostic
+module
+
+public import A12Kernel.Elaboration.DynamicEnumerationLegality
+public meta import A12Kernel.Elaboration.DynamicEnumerationLegality
+public import A12Kernel.Elaboration.StaticDiagnostic
+public meta import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Elaboration.UnraisedDiagnostic
+public meta import A12Kernel.Elaboration.UnraisedDiagnostic
+
+@[expose] public section
 
 /-! # Locks on dynamic-enumeration legality
 

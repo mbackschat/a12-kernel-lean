@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.CurrentRepetitionComputation
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionComputation
+import all A12Kernel.Elaboration.CurrentRepetitionComputation
+import all A12Kernel.Elaboration.CurrentRepetition
+
+@[expose] public section
 
 /-! # Exact CurrentRepetition computation-cascade laws -/
 

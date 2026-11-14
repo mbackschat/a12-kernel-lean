@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.PartialSemanticIndex
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.BooleanValueCount
+module
+
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.BooleanValueCount
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -104,7 +108,7 @@ private def booleanPartialCountSide (source : CheckedBooleanValueCountOperand mo
 
 /-- Boolean and Confirm counts share call-local selection/relevance with Number and token counts;
 the checked constant's kind certificate and Boolean observation projection remain distinct. -/
-def CheckedBooleanValueCountSource.evaluatePartialValueCountDocument (source : CheckedBooleanValueCountSource model)
+@[no_expose] def CheckedBooleanValueCountSource.evaluatePartialValueCountDocument (source : CheckedBooleanValueCountSource model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError PartialValidationNumberAggregateResult :=
@@ -113,7 +117,7 @@ def CheckedBooleanValueCountSource.evaluatePartialValueCountDocument (source : C
 
 /-- Partial Number value counts retain the caller's availability view and the source's checked
 shape; the shared count fold owns matching, empty movement and the numeric result. -/
-def CheckedNumberEntitySource.evaluatePartialValueCountDocument (source : CheckedNumberEntitySource model)
+@[no_expose] def CheckedNumberEntitySource.evaluatePartialValueCountDocument (source : CheckedNumberEntitySource model)
     (expected : Rat) (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError PartialValidationNumberAggregateResult :=
@@ -122,7 +126,7 @@ def CheckedNumberEntitySource.evaluatePartialValueCountDocument (source : Checke
 
 /-- Stored/category token counts classify each reached cell through its declaration-owned
 projection; partial selection never borrows another Enumeration field's domain. -/
-def CheckedTokenValueCountSource.evaluatePartialValueCountDocument (source : CheckedTokenValueCountSource model)
+@[no_expose] def CheckedTokenValueCountSource.evaluatePartialValueCountDocument (source : CheckedTokenValueCountSource model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError PartialValidationNumberAggregateResult :=
@@ -131,7 +135,7 @@ def CheckedTokenValueCountSource.evaluatePartialValueCountDocument (source : Che
 
 /-- Partial token distinct counts share call-local classification with value counts but require
 complete aggregate extents; the shared ordered fold preserves the first unavailable read. -/
-def CheckedTokenEntitySource.evaluatePartialDistinctCountDocument (source : CheckedTokenEntitySource model)
+@[no_expose] def CheckedTokenEntitySource.evaluatePartialDistinctCountDocument (source : CheckedTokenEntitySource model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError PartialValidationAggregateResult := do

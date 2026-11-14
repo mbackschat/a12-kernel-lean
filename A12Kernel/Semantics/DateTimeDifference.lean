@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateTime
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.DateTime
+public import A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.DateTimeDifference — resolved sub-day instant differences
 

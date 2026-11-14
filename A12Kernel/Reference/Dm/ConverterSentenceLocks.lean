@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.EntryFrameFixture
-import A12Kernel.Reference.Dm.ModelConsistencyRead
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+module
+
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+
+@[expose] public section
 
 /-! # What kernel 31.1.1's validation-model converter makes of a defective declaration
 

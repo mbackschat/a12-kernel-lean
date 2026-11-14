@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.AddressedNumericLeaf
+module
+
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+
+public section
 
 /-! # Repeatable `FieldValueAsNumber`
 

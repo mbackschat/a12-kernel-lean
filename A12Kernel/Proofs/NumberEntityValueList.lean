@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.NumberEntityValueList
+module
+
+public import A12Kernel.Elaboration.NumberEntityValueList
+import all A12Kernel.Elaboration.NumberEntityValueList
+import all A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # Checked mixed Number entity-list value-list laws -/
 

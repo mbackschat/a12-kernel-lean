@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition.ErrorReferences
-import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.ErrorReferences
+public import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+
+@[expose] public section
 
 /-! Error-address selection retains authored key identity independently of selected values and
 message-cache coordinates (spec/08 §4.3; SemanticIndices4ErrorFieldVisitor). -/
@@ -164,7 +168,7 @@ private def leafErrorSelections (field : FieldId) :
 
 /-- Structural error selections ignore value availability and short-circuiting. Filter bodies
 cannot introduce semantic-index operands; their marked ordinary reads own no selection. -/
-def errorSelections (condition : ValidationCondition model) (field : FieldId) :
+@[no_expose] def errorSelections (condition : ValidationCondition model) (field : FieldId) :
     List SelectedErrorReference :=
   match condition with
   | .leaf leaf => leafErrorSelections field leaf
@@ -183,7 +187,7 @@ iteration, returned with the selection. A single instance has no level to reanch
 address stays the rule's own
 ([single-instance key](../../../docs/sources/model-structure-and-declaration-probes.md#src-single-instance-key), rule `LG4`).
 The parallel evaluator owns its separate iteration domain and never calls this ordinary selector. -/
-def uniqueErrorSelection? (condition : ValidationCondition model) (field : FieldId)
+@[no_expose] def uniqueErrorSelection? (condition : ValidationCondition model) (field : FieldId)
     (iterated : List RepeatableLevel) : Option (SelectedErrorReference × RepeatableGroupDecl) := do
   let (first, group) ← condition.soleErrorSelection? field
   if iterated.contains group.level then none else some (first, group)
@@ -206,7 +210,7 @@ iterated and the error field unbound there
 level. A field-free read inside a leaf that also holds a selection is not seen, and a field-valued
 key is treated as another field's read; both are unmeasured. An unresolved reference answer keeps
 the level iterated. -/
-def levelBindingErrorSelection? (condition : ValidationCondition model) (field : FieldId)
+@[no_expose] def levelBindingErrorSelection? (condition : ValidationCondition model) (field : FieldId)
     (level : RepeatableLevel) : Option (SelectedErrorReference × RepeatableGroupDecl) := do
   let (selection, group) ← condition.soleErrorSelection? field
   let unbound (candidate : FieldId) := condition.errorReferenceAt? candidate level == some false

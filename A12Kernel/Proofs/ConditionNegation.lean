@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.ConditionNegation
-import A12Kernel.Proofs.ConditionTree
+module
+
+public import A12Kernel.Semantics.ConditionNegation
+public import A12Kernel.Proofs.ConditionTree
+import all A12Kernel.Semantics.ConditionNegation
+import all A12Kernel.Proofs.ConditionTree
+
+@[expose] public section
 
 /-! # Firing laws of De Morgan negation
 

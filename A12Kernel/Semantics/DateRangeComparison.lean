@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Semantics.ScalarEquality
+module
+
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Semantics.ScalarEquality
+
+@[expose] public section
 
 /-! # DateRange construction equality
 
@@ -68,7 +72,7 @@ private def liftExactDateRangeOperand :
   | .unknown cause => .unknown cause
 
 /-- Evaluate two classified DateRange values by exact ordered endpoint instants. Empty and formal classification remain owned by the caller-supplied operands. -/
-def evalDateRangeValues (op : EqualityOp)
+@[no_expose] def evalDateRangeValues (op : EqualityOp)
     (left right : SimpleComparisonOperand DateRangeValue) : Verdict :=
   op.evalDateRangeCellValues
     (liftExactDateRangeOperand left) (liftExactDateRangeOperand right)

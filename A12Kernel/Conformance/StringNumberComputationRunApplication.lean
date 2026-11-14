@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringNumberComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.StringNumberComputationRunApplication
+public meta import A12Kernel.Elaboration.StringNumberComputationRunApplication
+
+@[expose] public section
 
 /-! # Family-separated String and Number application locks -/
 

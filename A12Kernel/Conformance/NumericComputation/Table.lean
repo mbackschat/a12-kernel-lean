@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.NumericComputation.Support
-import A12Kernel.Elaboration.NumericComputation.RunPlan
+module
+
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+public import A12Kernel.Elaboration.NumericComputation.RunPlan
+public meta import A12Kernel.Elaboration.NumericComputation.RunPlan
+
+@[expose] public section
 
 /-! # Checked Number computation-table locks -/
 

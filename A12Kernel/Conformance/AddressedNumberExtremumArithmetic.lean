@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberExtremum
+module
+
+public import A12Kernel.Elaboration.AddressedNumberExtremum
+public meta import A12Kernel.Elaboration.AddressedNumberExtremum
+
+@[expose] public section
 
 /-! # Operand-local field-pair arithmetic inside repeatable Number extrema -/
 

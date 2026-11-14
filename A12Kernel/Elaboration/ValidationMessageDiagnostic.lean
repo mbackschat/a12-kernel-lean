@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationMessageAuthoring
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.ValidationMessageAuthoring
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 namespace A12Kernel
 

@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.ComputationNormalForm
-import A12Kernel.Elaboration.DocumentComputationStep
-import A12Kernel.Elaboration.NumericComputation.Run
-import A12Kernel.Elaboration.StringComputationRun
-import A12Kernel.Semantics.HeterogeneousComputationDependency
+module
+
+public import A12Kernel.Elaboration.ComputationNormalForm
+public import A12Kernel.Elaboration.DocumentComputationStep
+public import A12Kernel.Elaboration.NumericComputation.Run
+public import A12Kernel.Elaboration.StringComputationRun
+public import A12Kernel.Semantics.HeterogeneousComputationDependency
+
+public section
 
 /-! # Finite checked mixed scalar computation runs
 

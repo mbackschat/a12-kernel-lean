@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TokenFirstFilledValue
+module
+
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+
+public section
 
 /-! # Checked comparisons of selected tokens
 

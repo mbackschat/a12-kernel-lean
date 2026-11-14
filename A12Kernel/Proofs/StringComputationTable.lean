@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringComputationTable
-import A12Kernel.Proofs.StringAlternatives
+module
+
+public import A12Kernel.Elaboration.StringComputationTable
+public import A12Kernel.Proofs.StringAlternatives
+import all A12Kernel.Elaboration.StringComputationTable
+import all A12Kernel.Proofs.StringAlternatives
+
+@[expose] public section
 
 /-! # Checked String-computation table laws
 

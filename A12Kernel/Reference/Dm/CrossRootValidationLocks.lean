@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! # Cross-root validation admission, content gates and selected error addresses
 

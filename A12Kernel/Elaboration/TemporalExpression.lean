@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.TemporalExpression.Reads
-import A12Kernel.Elaboration.TemporalExpression.Dependencies
+module
+
+public import A12Kernel.Elaboration.TemporalExpression.Reads
+public import A12Kernel.Elaboration.TemporalExpression.Dependencies
+
+public section
 
 namespace A12Kernel
 

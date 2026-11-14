@@ -1,19 +1,23 @@
-import A12Kernel.Elaboration.TokenComparison
-import A12Kernel.Elaboration.FirstFilledComparison
-import A12Kernel.Elaboration.KeyedGroupPresence
-import A12Kernel.Elaboration.StringExpression
-import A12Kernel.Elaboration.ValueListCondition
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Semantics.ComputationValueList
-import A12Kernel.Elaboration.ScalarFieldComparison
-import A12Kernel.Elaboration.DateRangePredicate
-import A12Kernel.Elaboration.TemporalExpression
-import A12Kernel.Elaboration.ComputationOverlap
-import A12Kernel.Elaboration.ComputationFieldFill
-import A12Kernel.Elaboration.ValuesNotUniqueCondition
-import A12Kernel.Elaboration.CustomFieldValidity
-import A12Kernel.Elaboration.ComputationStringPattern
-import A12Kernel.Elaboration.NumericComputation.Evaluation
+module
+
+public import A12Kernel.Elaboration.TokenComparison
+public import A12Kernel.Elaboration.FirstFilledComparison
+public import A12Kernel.Elaboration.KeyedGroupPresence
+public import A12Kernel.Elaboration.StringExpression
+public import A12Kernel.Elaboration.ValueListCondition
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Semantics.ComputationValueList
+public import A12Kernel.Elaboration.ScalarFieldComparison
+public import A12Kernel.Elaboration.DateRangePredicate
+public import A12Kernel.Elaboration.TemporalExpression
+public import A12Kernel.Elaboration.ComputationOverlap
+public import A12Kernel.Elaboration.ComputationFieldFill
+public import A12Kernel.Elaboration.ValuesNotUniqueCondition
+public import A12Kernel.Elaboration.CustomFieldValidity
+public import A12Kernel.Elaboration.ComputationStringPattern
+public import A12Kernel.Elaboration.NumericComputation.Evaluation
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -151,14 +155,14 @@ private def keyedGroupDependencyCondition (operator : GroupPresenceOperator)
     content := model.computationGroupSource source.groupPath
     members := source.declarations.map (·.id), dependencyKind := kind })
 
-def forbidsTarget (predicate : CheckedComputationPredicate model) (target : FieldId) : Bool :=
+@[no_expose] def forbidsTarget (predicate : CheckedComputationPredicate model) (target : FieldId) : Bool :=
   match predicate with
   | .keyedGroupPresence operator source kind =>
       source.selection.indexSource.referencesField target ||
         (keyedGroupDependencyCondition operator source kind).forbidsTarget target
   | predicate => predicate.referencesWith target (·.forbidsTarget target)
 
-def requiresProducer (predicate : CheckedComputationPredicate model) (consumer producer : FieldId)
+@[no_expose] def requiresProducer (predicate : CheckedComputationPredicate model) (consumer producer : FieldId)
     (protectedGroup : ResolvedGroupReference → Bool) : Bool :=
   match predicate with
   | .keyedGroupPresence operator source kind =>
@@ -556,7 +560,7 @@ private def evalTypeValidity (operation : CustomFieldValidityOp) (name : String)
 
 /-- One phase selector serves typed Number and token streams. A filtered operand is scanned with
 its consumer continuation, so a deciding subject avoids the suffix beyond its prefetched successor. -/
-def evalChecked (predicate : CheckedComputationPredicate model)
+@[no_expose] def evalChecked (predicate : CheckedComputationPredicate model)
     (context : ScalarComputationContext)
     (filterRead? : Option (Env → FieldId → CheckedCell) := none)
     (indexColumn? : Option SemanticIndexColumnReader := none)
@@ -694,7 +698,7 @@ private def elaborateEntityMembership (model : FlatModel) (declaringGroup target
         { quantifier := source.quantifier, fields := source.fields, values := source.values }
         (targetGroup? := some targetGroup)).mapError .token
 
-def FlatModel.elaborateComputationPredicate (model : FlatModel)
+@[no_expose] def FlatModel.elaborateComputationPredicate (model : FlatModel)
     (declaringGroup targetGroup : GroupPath) (surface : SurfaceComputationPredicate)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) :
     Except ComputationPredicateElabError (CheckedComputationPredicate model) := do

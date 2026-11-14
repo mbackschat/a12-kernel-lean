@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericInput
+module
+
+public import A12Kernel.Semantics.NumericInput
+import all A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 /-! # Stored Number input laws -/
 

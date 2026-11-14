@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Elaboration.RepeatableNumberConstantComputation
+module
+
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Elaboration.RepeatableNumberConstantComputation
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Elaboration.RepeatableNumberConstantComputation
+
+@[expose] public section
 
 /-! # Repeatable ordinary Number constant laws -/
 

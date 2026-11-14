@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.ScalarTemporalDifference
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
-import A12Kernel.Semantics.DateTimeDifference
+module
+
+public import A12Kernel.Semantics.ScalarTemporalDifference
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+public import A12Kernel.Semantics.DateTimeDifference
+
+@[expose] public section
 
 /-! # Checked DateTime sub-day shift differences
 
@@ -96,7 +100,7 @@ private def finish
 
 /-- Evaluate the shift and direct DateTime in authored order. Computation stops at a first formal
     cause; validation and cause-free no-value reach the later operand (spec/05 §2). -/
-def evaluate (checked : CheckedDateTimeSubdayShiftDifference model)
+@[no_expose] def evaluate (checked : CheckedDateTimeSubdayShiftDifference model)
     (phase : Phase) (input : CheckedDocument model) :
     Except DateTimeSubdayShiftDifferenceFault NumericOperand :=
   do
@@ -153,7 +157,7 @@ private def finish
 
 /-- Evaluate the direct operand and dynamic shift in authored order against the world
     supplied to this call. -/
-def evaluate (checked : CheckedShiftedNowDateTimeDifference model)
+@[no_expose] def evaluate (checked : CheckedShiftedNowDateTimeDifference model)
     (phase : Phase) (world : World) (input : CheckedDocument model) :
     Except DateTimeSubdayShiftDifferenceFault NumericOperand :=
   do

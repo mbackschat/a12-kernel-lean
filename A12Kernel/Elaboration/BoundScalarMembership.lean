@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.Flat.Condition.Surface
-import A12Kernel.Elaboration.NumberEntityValueList
-import A12Kernel.Elaboration.TokenEntityValueList
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+public import A12Kernel.Elaboration.NumberEntityValueList
+public import A12Kernel.Elaboration.TokenEntityValueList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -41,7 +45,7 @@ private def fields (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
 
 /-- Extend only the six existing scalar forms; retain their bracket/read gates and authored marker.
 The predicate-family calibration supplies direct row-bound Number/String field-member controls. -/
-def elaborate (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
+@[no_expose] def elaborate (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
     SurfaceCondition → Except ElabError FlatConditionLeaf
   | .numberValueMembership operator subject values => literal model declaringGroup bindingGroup operator (.direct subject) (.inl values)
   | .stringValueMembership operator subject values => literal model declaringGroup bindingGroup operator (.direct subject) (.inr values)

@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.KeyedEntityExtent
-import A12Kernel.Elaboration.StarGroup
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.CorrelationInputs
+module
+
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.KeyedEntityExtent
+public import A12Kernel.Elaboration.StarGroup
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.CorrelationInputs
+
+@[expose] public section
 
 /-! Kind-neutral entity-list admission and correlated direct-list certificates. -/
 
@@ -161,7 +165,7 @@ private def firstDuplicateInEncounterOrderFrom? [BEq β]
 
 /-- Report the identity whose repeated occurrence arrives first. Unlike a lookahead scan, this
     preserves authored encounter order when two different identities both repeat. -/
-def firstDuplicateInEncounterOrder? [BEq β] (identity? : α → Option β)
+@[no_expose] def firstDuplicateInEncounterOrder? [BEq β] (identity? : α → Option β)
     (operands : List α) : Option β :=
   firstDuplicateInEncounterOrderFrom? identity? [] operands
 
@@ -244,7 +248,7 @@ private def resolveHavingDirectFieldOperands (model : FlatModel)
 /-- Check model ownership, multiplicity and exact operand identity for a direct filter list.
 The default checks both scopes immediately; a complete filter defers candidate availability until
 its body gates finish, then certifies that availability through the shared filter predicate. -/
-def elaborateHavingDirectFieldSource (model : FlatModel)
+@[no_expose] def elaborateHavingDirectFieldSource (model : FlatModel)
     (declaringGroup : GroupPath) (candidateLevels capturedLevels : List RepeatableLevel)
     (authored : SurfaceHavingDirectFieldSource)
     (admission : HavingDirectScopeAdmission := .immediate) (requireStored : Bool := false) :

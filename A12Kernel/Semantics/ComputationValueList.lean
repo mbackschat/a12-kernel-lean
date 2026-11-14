@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.ValueList
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Semantics.ValueList
+public import A12Kernel.Semantics.ComputationCondition
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -71,7 +75,7 @@ private def result (outcome : Except FormalCause Bool) : ComputationConditionRes
 
 /-- Select traversal phases over caller-owned scans. Keeping scans callable preserves
 short-circuiting and lets a filtered stream retain its lookahead without eager flattening. -/
-def evalUsing {error : Type} {kind : ValueListKind}
+@[no_expose] def evalUsing {error : Type} {kind : ValueListKind}
     (operator : ComputationValueListOperator)
     (collectMembers : Unit → Except error (Except FormalCause (List (ValueListAtom kind))))
     (anySubject : (ValueListAtom kind → Bool) → Except error (Except FormalCause Bool)) :

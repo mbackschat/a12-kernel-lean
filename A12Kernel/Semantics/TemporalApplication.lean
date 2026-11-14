@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.TemporalTarget
+module
+
+public import A12Kernel.Semantics.TemporalTarget
+
+@[expose] public section
 
 /-! # Temporal delta and exact one-target application
 

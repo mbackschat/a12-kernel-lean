@@ -1,8 +1,17 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Print
-import A12Kernel.Reference.Dm.LowerValidation
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Print
+public meta import A12Kernel.Reference.Dm.Print
+public import A12Kernel.Reference.Dm.LowerValidation
+public meta import A12Kernel.Reference.Dm.LowerValidation
+
+@[expose] public section
 
 namespace A12Kernel.Dm.CustomConditionLocks
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalExtremumStream
+module
+
+public import A12Kernel.Elaboration.TemporalExtremumStream
+public meta import A12Kernel.Elaboration.TemporalExtremumStream
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.TemporalExtremumReducedPrecision — the extrema over a component-omitting list
 

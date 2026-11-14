@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
+public meta import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
+
+@[expose] public section
 
 /-! # Addressed DateRange endpoint-component formal-input locks -/
 

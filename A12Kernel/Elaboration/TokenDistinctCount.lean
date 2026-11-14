@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.NumericScale
-import A12Kernel.Elaboration.TokenEntityList
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.NumericScale
+public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Semantics.NumericAggregate
+
+@[expose] public section
 
 /-! # Checked String/Enumeration distinct counts
 
@@ -82,7 +86,7 @@ private def distinctPositionalError? (operands : List (ResolvedFieldEntityOperan
 
 /-- Resolve the shared shape, class this operator's positional refusals from the authored order, and
     otherwise certify through the common token list unchanged. -/
-def elaborateTokenDistinctCountSource (model : FlatModel)
+@[no_expose] def elaborateTokenDistinctCountSource (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceTokenDistinctCountSource)
     (writtenGroup : GroupPath := declaringGroup) (fixedTargetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :

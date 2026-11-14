@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexAndSortDeclaration
+module
+
+public import A12Kernel.Elaboration.IndexAndSortDeclaration
+import all A12Kernel.Elaboration.IndexAndSortDeclaration
+
+@[expose] public section
 
 /-! # Index- and sort-field declaration laws
 

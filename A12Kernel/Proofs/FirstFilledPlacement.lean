@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.FirstFilledPlacement
+module
+
+public import A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Laws of the shared first-filled site
 

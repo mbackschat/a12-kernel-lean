@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeFromDateTimeComputation
+module
+
+public import A12Kernel.Elaboration.TimeFromDateTimeComputation
+public meta import A12Kernel.Elaboration.TimeFromDateTimeComputation
+
+@[expose] public section
 
 /-! # Checked scalar `TimeFromDateTime` computation locks -/
 

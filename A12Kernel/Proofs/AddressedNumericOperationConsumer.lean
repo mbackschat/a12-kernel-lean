@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumberExtremum
-import A12Kernel.Elaboration.AddressedNumericOperationConsumer
+module
+
+public import A12Kernel.Proofs.AddressedNumberExtremum
+public import A12Kernel.Elaboration.AddressedNumericOperationConsumer
+import all A12Kernel.Proofs.AddressedNumberExtremum
+import all A12Kernel.Elaboration.AddressedNumericOperationConsumer
+
+@[expose] public section
 
 /-! # Addressed numeric-operation Analyze/Transform laws -/
 

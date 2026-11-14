@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedDateRangeBoundPart
-import A12Kernel.Elaboration.NumericComputation.FormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+
+@[expose] public section
 
 /-! # Checked formal inputs for addressed DateRange endpoint components -/
 

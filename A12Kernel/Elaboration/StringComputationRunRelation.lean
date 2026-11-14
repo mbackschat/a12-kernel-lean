@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.StringComputationRun
+module
+
+public import A12Kernel.Elaboration.StringComputationRun
+
+@[expose] public section
 
 /-! # Dependency-enabled checked String-run relation
 

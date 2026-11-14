@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.KeyedEntityExtent
+module
+
+public import A12Kernel.Elaboration.KeyedEntityExtent
+
+@[expose] public section
 
 namespace A12Kernel
 

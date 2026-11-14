@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.DateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.DateRangeOverlap
+
+public section
 
 /-! # Unconfigured yearless DateRange overlap
 

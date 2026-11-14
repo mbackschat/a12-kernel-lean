@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeComputation
+module
+
+public import A12Kernel.Elaboration.DateTimeComputation
+import all A12Kernel.Elaboration.DateTimeComputation
+
+@[expose] public section
 
 /-! # Checked `Now` DateTime computation law -/
 

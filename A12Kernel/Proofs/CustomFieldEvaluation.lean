@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Elaboration.StringContext
+import all A12Kernel.Elaboration.StringContext
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldEvaluation — checked custom full-evaluation laws -/
 

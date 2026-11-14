@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation.Execution
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Reference.Dm.Replay
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation.Execution
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation.Execution
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Parser
+public meta import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+
+@[expose] public section
 
 /-! # Filled-field counts inside numeric expressions
 

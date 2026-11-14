@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ComputationRunPlan
-import A12Kernel.Elaboration.StringComputationTable
+module
+
+public import A12Kernel.Elaboration.ComputationRunPlan
+public import A12Kernel.Elaboration.StringComputationTable
+
+@[expose] public section
 
 /-! # Checked nonrepeatable String computation run plans
 
@@ -80,7 +84,7 @@ private theorem sameStringTarget_policy
       exact rightAdmitted.2.symm.trans leftAdmitted.2
 
 /-- Insert one checked table into an encounter-ordered target grouping, appending rows when the target is already present. -/
-def insertStringComputationTable
+@[no_expose] def insertStringComputationTable
     (incoming : CheckedStringComputationTable model) :
     List (CheckedStringComputationTable model) →
       List (CheckedStringComputationTable model)

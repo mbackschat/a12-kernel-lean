@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Support.Manifest
+module
+
+public import A12Kernel.Reference.Support.Manifest
+public meta import A12Kernel.Reference.Support.Manifest
+
+@[expose] public section
 
 /-! # Exhaustive support-vocabulary and manifest locks -/
 

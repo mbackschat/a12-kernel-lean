@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.CheckedRequired
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Semantics.RepetitionNotUnique
+module
+
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.CheckedRequired
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Semantics.RepetitionNotUnique
+
+public section
 
 /-! # Checked full and partial generated-preliminary findings
 
@@ -435,7 +439,7 @@ inductive PartialValidationCellRead where
   | silentlyUnavailable
   deriving Repr, DecidableEq
 
-private def partialAddressRelevant (model : FlatModel)
+def partialAddressRelevant (model : FlatModel)
     (relevance : ValidationRelevanceScope) (address : CellAddr) : Bool :=
   match model.lookupUniqueId address.field with
   | .error _ => false

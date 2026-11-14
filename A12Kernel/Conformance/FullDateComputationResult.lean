@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FullDateComputationApplication
+module
+
+public import A12Kernel.Elaboration.FullDateComputationApplication
+public meta import A12Kernel.Elaboration.FullDateComputationApplication
+
+@[expose] public section
 
 /-! # Full-Date V2 result projection locks -/
 

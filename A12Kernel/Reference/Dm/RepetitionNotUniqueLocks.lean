@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.HavingFixture
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Elaboration.ValidationCondition.Omission
+module
+
+public import A12Kernel.Reference.Dm.HavingFixture
+public meta import A12Kernel.Reference.Dm.HavingFixture
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Elaboration.ValidationCondition.Omission
+public meta import A12Kernel.Elaboration.ValidationCondition.Omission
+
+@[expose] public section
 
 namespace A12Kernel.Dm.RepetitionNotUniqueLocks
 open Lean A12Kernel

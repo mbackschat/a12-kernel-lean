@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeComputationApplication
+module
+
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public meta import A12Kernel.Elaboration.DateTimeComputationApplication
+
+@[expose] public section
 
 /-! # DateTime V2 result and application locks -/
 

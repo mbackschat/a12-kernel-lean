@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.HavingSelectedComparison
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Semantics.HavingSelectedComparison
+public import A12Kernel.Semantics.StringComputation
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -59,7 +63,7 @@ def references (source : HavingStringComparison) : List HavingPresenceRef :=
 
 /-- The ordinary String tree owns concatenation, UTF-16 ranges and phase ordering. The two
 error layers preserve caller read failures separately from unsupported String evaluation. -/
-def operand (source : StringExpr HavingStringSource) (phase : Phase)
+@[no_expose] def operand (source : StringExpr HavingStringSource) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
     Except Error (SimpleComparisonOperand String) := do
   let read (ref : HavingStringSource) : ExceptT StringComputationFault (Except Error) (SimpleComparisonOperand String) :=

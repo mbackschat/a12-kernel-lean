@@ -1,7 +1,11 @@
-import A12Kernel.Semantics.ScalarTemporalValue
-import A12Kernel.Semantics.DateShift
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.NumericValidation.Expression
+module
+
+public import A12Kernel.Semantics.ScalarTemporalValue
+public import A12Kernel.Semantics.DateShift
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.NumericValidation.Expression
+
+@[expose] public section
 
 /-! # Checked temporal shift amounts
 
@@ -71,7 +75,7 @@ private def directNumberFieldDependencies :
       directNumberFieldDependencies left ++ directNumberFieldDependencies right
 
 /-- Exact authored-order field dependencies of this checked amount. The expression constructor's certificate makes every omitted atom arm unreachable. -/
-def fieldDependencies : CheckedTemporalShiftAmount model → List FieldId
+@[no_expose] def fieldDependencies : CheckedTemporalShiftAmount model → List FieldId
   | .literal _ => []
   | .field source _ => [source.id]
   | .expression checked _ => directNumberFieldDependencies checked.core

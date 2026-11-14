@@ -1,7 +1,15 @@
-import A12Kernel.Conformance.NumericComputation.Support
-import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
-import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
-import A12Kernel.Elaboration.NumericComputation.FormalInput
+module
+
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+public meta import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
+public meta import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
+public import A12Kernel.Elaboration.NumericComputation.FormalInput
+public meta import A12Kernel.Elaboration.NumericComputation.FormalInput
+
+@[expose] public section
 
 /-! # Numeric-computation repeatable locks -/
 

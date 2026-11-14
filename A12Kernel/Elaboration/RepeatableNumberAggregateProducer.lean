@@ -1,15 +1,19 @@
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.AddressedNumberBinary
-import A12Kernel.Elaboration.AddressedNumberAbs
-import A12Kernel.Elaboration.AddressedNumberRound
-import A12Kernel.Elaboration.AddressedNumberExtremum
-import A12Kernel.Elaboration.AddressedNumberPower
-import A12Kernel.Elaboration.AddressedNumberDivision
-import A12Kernel.Elaboration.AddressedStringLength
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
-import A12Kernel.Elaboration.AddressedRangeAsNumber
-import A12Kernel.Elaboration.AddressedDateRangeBoundPart
-import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedNumberBinary
+public import A12Kernel.Elaboration.AddressedNumberAbs
+public import A12Kernel.Elaboration.AddressedNumberRound
+public import A12Kernel.Elaboration.AddressedNumberExtremum
+public import A12Kernel.Elaboration.AddressedNumberPower
+public import A12Kernel.Elaboration.AddressedNumberDivision
+public import A12Kernel.Elaboration.AddressedStringLength
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public import A12Kernel.Elaboration.AddressedRangeAsNumber
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+
+@[expose] public section
 
 /-! # Checked repeatable Number-result row producers -/
 

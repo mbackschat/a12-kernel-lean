@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.StarPath
+module
+
+public import A12Kernel.Elaboration.StarPath
+import all A12Kernel.Elaboration.StarPath
+import all A12Kernel.Elaboration.ValidationRelevance
+
+@[expose] public section
 
 namespace A12Kernel
 

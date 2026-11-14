@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.SemanticIndex
+module
+
+public import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.SemanticIndex
+
+@[expose] public section
 
 /-! # Rule-owned static admission for one-level unstarred repeatable group uses
 
@@ -131,14 +135,14 @@ private def projectOneLevelUse
   | some binding => use.admission binding.locus
 
 /-- Project the exact scalar `GroupFilled(repeatable)` control. Runtime evaluation remains owned by the existing group-presence condition. -/
-def projectGroupFilledRuleAdmission
+@[no_expose] def projectGroupFilledRuleAdmission
     (model : FlatModel) (declaringGroup : GroupPath)
     (errorField : FieldId) (group : SurfaceGroupReference) :
     RuleGroupOperandStaticAdmission :=
   projectOneLevelUse model declaringGroup errorField group .groupFilled
 
 /-- Project the two measured positive group-list shapes: sole `AtLeastOneGroupFilled(repeatable)` and `AllGroupsFilled(repeatable, fixed)`. Every other carrier, arity, operand class, or authored order remains unmapped here. -/
-def projectGroupListRuleAdmission
+@[no_expose] def projectGroupListRuleAdmission
     (model : FlatModel) (declaringGroup : GroupPath)
     (errorField : FieldId) (operator : GroupFillQuantifier)
     (operands : List SurfaceGroupListOperand) :
@@ -159,7 +163,7 @@ def projectGroupListRuleAdmission
   | _, _ => .unmapped
 
 /-- Project the exact `NumberOfFilledGroups(...) > 0` sole and authored repeatable-then-fixed shapes. No numeric evaluator or comparison form is inferred from this static result. -/
-def projectFilledGroupCountGreaterZeroRuleAdmission
+@[no_expose] def projectFilledGroupCountGreaterZeroRuleAdmission
     (model : FlatModel) (declaringGroup : GroupPath)
     (errorField : FieldId) (groups : List SurfaceGroupReference) :
     RuleGroupOperandStaticAdmission :=
@@ -182,7 +186,7 @@ def projectFilledGroupCountGreaterZeroRuleAdmission
 /-- Project the exact valid text-indexed group under `NumberOfFilledGroups(...) > 0`. The group and
 index are checked independently before the carrier refusal, so an invalid selection cannot inherit
 the measured carrier code. Runtime counting remains absent. -/
-def projectFilledGroupCountSemanticIndexRuleAdmission
+@[no_expose] def projectFilledGroupCountSemanticIndexRuleAdmission
     (model : FlatModel) (declaringGroup : GroupPath)
     (errorField : FieldId) (authored : SurfaceFilledGroupCountSemanticIndexUse) :
     RuleGroupOperandStaticAdmission :=

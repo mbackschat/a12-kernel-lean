@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.FieldFillRule
-import A12Kernel.Elaboration.FilledFieldGroupCount
-import A12Kernel.Elaboration.RepeatableNumberFixedGroupCountComputation
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.FieldFillRule
+public meta import A12Kernel.Elaboration.FieldFillRule
+public import A12Kernel.Elaboration.FilledFieldGroupCount
+public meta import A12Kernel.Elaboration.FilledFieldGroupCount
+public import A12Kernel.Elaboration.RepeatableNumberFixedGroupCountComputation
+public meta import A12Kernel.Elaboration.RepeatableNumberFixedGroupCountComputation
+public import A12Kernel.Elaboration.ValidationCondition
+public meta import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+
+@[expose] public section
 
 /-! # Fixed groups below a bound repeatable ancestor
 

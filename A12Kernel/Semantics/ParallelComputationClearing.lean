@@ -1,4 +1,8 @@
-import A12Kernel.Document
+module
+
+public import A12Kernel.Document
+
+public section
 
 /-! # Parallel-computation post-loop clearing
 

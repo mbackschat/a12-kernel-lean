@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.Evaluation
-import A12Kernel.Elaboration.ComputationPredicate
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Evaluation
+public import A12Kernel.Elaboration.ComputationPredicate
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -127,7 +131,7 @@ private def liftAtom (model : FlatModel) : ComputationNumericAtom →
       else pure (.numeric (.boundCurrentRepetition source))
 
 /-- Lift the established resolved guard without reparsing paths or weakening model ownership. -/
-def ofLegacy (model : FlatModel) (condition : ComputationCondition) :
+@[no_expose] def ofLegacy (model : FlatModel) (condition : ComputationCondition) :
     Except CheckedComputationConditionElabError (CheckedComputationCondition model) :=
   ComputationConditionOf.mapNumericM (liftAtom model) (fun source => nomatch source) condition
 
@@ -183,7 +187,7 @@ private def FlatModel.liftPrimitiveComputationGuard (model : FlatModel)
   CheckedComputationCondition.ofLegacy model condition
 
 /-- Resolve every target family's guards through one checked numeric and primitive boundary. -/
-def FlatModel.elaborateCheckedComputationCondition (model : FlatModel)
+@[no_expose] def FlatModel.elaborateCheckedComputationCondition (model : FlatModel)
     (declaringGroup targetGroup : GroupPath) :
     SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate →
       Except CheckedComputationConditionElabError (CheckedComputationCondition model)

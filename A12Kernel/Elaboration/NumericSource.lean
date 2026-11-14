@@ -1,13 +1,17 @@
-import A12Kernel.Semantics.DateDifferenceSource
-import A12Kernel.Semantics.NumericAggregate
-import A12Kernel.Elaboration.TemporalNumericInput
-import A12Kernel.Elaboration.NumericExpression
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.DateDifference
-import A12Kernel.Semantics.DateTimeDifference
-import A12Kernel.Semantics.String
-import A12Kernel.Semantics.NumericConversion
+module
+
+public import A12Kernel.Semantics.DateDifferenceSource
+public import A12Kernel.Semantics.NumericAggregate
+public import A12Kernel.Elaboration.TemporalNumericInput
+public import A12Kernel.Elaboration.NumericExpression
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.DateDifference
+public import A12Kernel.Semantics.DateTimeDifference
+public import A12Kernel.Semantics.String
+public import A12Kernel.Semantics.NumericConversion
+
+@[expose] public section
 
 /-! # Shared checked numeric-expression sources
 
@@ -313,7 +317,7 @@ private def FlatModel.resolveNumericCurrentRepetitionGroup (model : FlatModel)
 
 /-- Resolve structural identity against an explicit binding scope. Validation supplies its host
     scope; computation supplies its target scope, retaining that carrier choice at the call site. -/
-def FlatModel.resolveNumericCurrentRepetition (model : FlatModel)
+@[no_expose] def FlatModel.resolveNumericCurrentRepetition (model : FlatModel)
     (declaringGroup : GroupPath) (available : List RepeatableLevel)
     (reference : SurfaceGroupPath) :
     Except FixedGroupReferenceError (ResolvedNumericAtom Field Aggregate) :=

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Types
-import A12Kernel.Elaboration.Flat.AuthoredPath
+module
+
+public import A12Kernel.Elaboration.Flat.Types
+public import A12Kernel.Elaboration.Flat.AuthoredPath
+
+@[expose] public section
 
 /-! # Validated flat-model and path resolution -/
 
@@ -7,7 +11,7 @@ namespace A12Kernel
 
 private def validName (name : String) : Bool := !name.isEmpty
 
-def GroupPath.isValid (path : GroupPath) : Bool :=
+@[no_expose] def GroupPath.isValid (path : GroupPath) : Bool :=
   !path.isEmpty && path.all validName
 
 def GroupPath.isPrefixOf : GroupPath → GroupPath → Bool
@@ -396,7 +400,7 @@ private def repeatabilityAboveCap? (groups : List RepeatableGroupDecl) :
         if cap < declared then some (group.path, declared, cap) else none
     | none => none
 
-def FlatModel.validate (model : FlatModel) : Except ResolveError Unit := do
+@[no_expose] def FlatModel.validate (model : FlatModel) : Except ResolveError Unit := do
   match reservedRootGroupName? model with
   | some name => throw (.reservedRootGroupName name)
   | none => pure ()
@@ -700,7 +704,7 @@ def FlatModel.shortNameFirstSegmentField? (model : FlatModel) (declaringGroup : 
   | _ => none
 
 /-- Shared path mechanism for both non-repeatable and repeatable elaborators. This resolves one declaration without deciding whether its repeatable scope is legal for the caller. -/
-def FlatModel.resolveFieldDeclarationUnchecked (model : FlatModel)
+@[no_expose] def FlatModel.resolveFieldDeclarationUnchecked (model : FlatModel)
     (declaringGroup : GroupPath) (reference : SurfaceFieldPath) :
     Except ResolveError FlatFieldDecl := do
   if !GroupPath.isValid declaringGroup then throw (.invalidRuleGroup declaringGroup)
@@ -750,7 +754,7 @@ private def namedGroupPath? (declaringGroup : GroupPath) (reference : SurfaceFie
   pure (base ++ reference.groups ++ [reference.field])
 
 /-- The declared group a field reference's path names, or `none` when it names none. -/
-def FlatModel.groupNamedBy? (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def FlatModel.groupNamedBy? (model : FlatModel) (declaringGroup : GroupPath)
     (reference : SurfaceFieldPath) : Option GroupPath :=
   (namedGroupPath? declaringGroup reference).filter model.hasGroupPath
 
@@ -758,7 +762,7 @@ def FlatModel.groupNamedBy? (model : FlatModel) (declaringGroup : GroupPath)
     against every declared group before an operand gate classifies a fieldless one, so a read of such
     a group draws its emptiness class rather than the unknown-entity one
     (k22-static-classes-2026-10-24, rows `s7-*`, `s3-*-hollow`). -/
-def FlatModel.declaredGroupNamedBy? (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def FlatModel.declaredGroupNamedBy? (model : FlatModel) (declaringGroup : GroupPath)
     (reference : SurfaceFieldPath) : Option GroupPath :=
   (namedGroupPath? declaringGroup reference).filter fun group =>
     model.hasGroupPath group || model.declaresEmptyGroup group

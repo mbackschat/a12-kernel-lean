@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.NumericExpression
-import A12Kernel.Semantics.TemporalDistinctCount
+module
+
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.NumericExpression
+public import A12Kernel.Semantics.TemporalDistinctCount
+
+@[expose] public section
 
 /-! # The post-order node check of a Number computation's operation
 
@@ -208,7 +212,7 @@ private def walkNumericNode {Atom Error : Type} (atomType : Atom → Except Erro
       .ofResult ((walkNumericNode atomType hasBaseYear body).operands op >>= judgeExtrema hasBaseYear)
 
 /-- Check one operation's nodes in post-order: the first failing node's class, or the result type. -/
-def checkNumericOperationNodes {Atom Error : Type} (atomType : Atom → Except Error NumericOperandType)
+@[no_expose] def checkNumericOperationNodes {Atom Error : Type} (atomType : Atom → Except Error NumericOperandType)
     (expression : AuthoredNumericExpr Atom) (hasBaseYear : Bool := false) :
     Except (NumericOperationNodeFault Error) NumericOperandType :=
   (walkNumericNode atomType hasBaseYear expression).result

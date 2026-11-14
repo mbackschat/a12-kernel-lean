@@ -1,5 +1,7 @@
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Elaboration.Flat.PresenceContradiction
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Elaboration.Flat.PresenceContradiction
 
 /-! # Checked flat elaboration
 

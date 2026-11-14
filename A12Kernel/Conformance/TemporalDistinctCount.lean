@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalDistinctCount
+module
+
+public import A12Kernel.Elaboration.TemporalDistinctCount
+public meta import A12Kernel.Elaboration.TemporalDistinctCount
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.TemporalDistinctCount — the component-set gate, against its neighbour
 

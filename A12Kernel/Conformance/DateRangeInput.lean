@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateRangeRuntimeInput
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.DateRangeRuntimeInput
+public meta import A12Kernel.Elaboration.DateRangeRuntimeInput
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Checked DateRange stored-text ingestion locks -/
 

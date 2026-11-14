@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumericComputation.Evaluation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Evaluation
+
+@[expose] public section
 
 /-! # Checked numeric-computation target attachment -/
 
@@ -14,7 +18,7 @@ private def FlatModel.resolveNumericComputationTargetPolicy
   | _, _ => throw (.targetNotNumber target)
 
 /-- Resolve the complete computation surface and attach the target declaration's complete Number policy in one checked construction. -/
-def elaborateCompleteNumericTargetComputationOperation
+@[no_expose] def elaborateCompleteNumericTargetComputationOperation
     (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
     (expression : AuthoredNumericExpr SurfaceNumericComputationAtom)
     (suppressExactScaleWarning : Bool := false)

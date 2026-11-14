@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Iteration
+module
+
+public import A12Kernel.Semantics.Iteration
+import all A12Kernel.Semantics.Iteration
+
+@[expose] public section
 
 /-! # Proofs for ordered single-level Having selection -/
 

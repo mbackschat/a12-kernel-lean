@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.DateTime
-import A12Kernel.Semantics.BerlinTimeZone
+module
+
+public import A12Kernel.Proofs.DateTime
+public import A12Kernel.Semantics.BerlinTimeZone
+import all A12Kernel.Proofs.DateTime
+import all A12Kernel.Semantics.BerlinTimeZone
+
+@[expose] public section
 
 /-! # Versioned Europe/Berlin resolver laws
 

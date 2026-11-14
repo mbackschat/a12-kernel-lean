@@ -1,5 +1,14 @@
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Proofs.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Proofs.NumericAggregate
+import all A12Kernel.Elaboration.TokenValueCount
+import all A12Kernel.Proofs.NumericAggregate
+import all A12Kernel.Elaboration.BooleanValueCount
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Checked String/Enumeration value-count laws -/
 

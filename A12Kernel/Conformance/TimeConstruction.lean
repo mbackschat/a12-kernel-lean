@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValueAsDate
-import A12Kernel.Semantics.TimeConstruction
+module
+
+public import A12Kernel.Elaboration.ValueAsDate
+public meta import A12Kernel.Elaboration.ValueAsDate
+public import A12Kernel.Semantics.TimeConstruction
+public meta import A12Kernel.Semantics.TimeConstruction
+
+@[expose] public section
 
 /-! # Checked-component `Time(...)` locks -/
 

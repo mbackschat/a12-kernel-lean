@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ScalarComputationRun
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRun
+
+@[expose] public section
 
 /-! # Dependency-enabled mixed scalar run relation
 

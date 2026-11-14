@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.SumOfTerms.Core
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.PartialGroupCount
+module
+
+public import A12Kernel.Elaboration.SumOfTerms.Core
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.PartialGroupCount
+
+@[expose] public section
 
 /-! # `SumOfTerms` evaluation
 
@@ -99,7 +103,7 @@ private def foldRows (checked : CheckedSumOfTerms model)
 
 /-- The sum in full validation. Structural addressing failure stays an outer error and is never
 confused with unavailability. -/
-def evaluateValidation (checked : CheckedSumOfTerms model) (document : CheckedDocument model)
+@[no_expose] def evaluateValidation (checked : CheckedSumOfTerms model) (document : CheckedDocument model)
     (outer : Env) (world : Option World := none) :
     Except CheckedAddressingError SumOfTermsRowOutcome := do
   let topology ← (checked.source.path.resolveInCapacity document.source.toDocument outer).mapError
@@ -130,7 +134,7 @@ it too (the same peer rows). Unmeasured: a read outside the entity must be relev
 row, a nested entity asks the instance at row 1 of every reopened level, and a read of a cell the call
 leaves unavailable surfaces as `partialUnavailable`. The caller has applied the rule-wide filter skip and
 [`supportsPartial`](#A12Kernel.CheckedSumOfTerms.supportsPartial). -/
-def evaluatePartial (checked : CheckedSumOfTerms model) (document : CheckedDocument model)
+@[no_expose] def evaluatePartial (checked : CheckedSumOfTerms model) (document : CheckedDocument model)
     (outer : Env) (scope : ValidationRelevanceScope) (isRelevant : FlatRelevance)
     (read : Env → FieldId → Except CheckedAddressingError CheckedCell)
     (resolveGroup : PartialGroupResolver) (world : Option World := none) :

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ParallelFieldRule
+module
+
+public import A12Kernel.Elaboration.ParallelFieldRule
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -118,7 +122,7 @@ private def parallelGroupState (view : CheckedPartialPreliminary model)
 end CheckedPartialPreliminary
 
 /-- Partial calls use the same checked join and condition tree, selecting keys from relevant index addresses while preserving the uncompressed relevance set for leaf reads. A custom callback receives that uncompressed set and the call's generated formal failures, as in the ordinary partial carrier. -/
-def CheckedParallelFieldRule.evalPartialDocument (rule : CheckedParallelFieldRule model)
+@[no_expose] def CheckedParallelFieldRule.evalPartialDocument (rule : CheckedParallelFieldRule model)
     (view : CheckedPartialPreliminary model) (messageCache : Option MessageIndexContext := none)
     (registry : CustomValidationRegistry model := {}) (world : Option World := none) :
     Except ParallelPresenceRuleEvaluationError (List ParallelRuleRowOutcome) := do

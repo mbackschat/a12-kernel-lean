@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CheckedRequired
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.CheckedRequired
+public meta import A12Kernel.Elaboration.CheckedRequired
+public import A12Kernel.Elaboration.CheckedStarDocument
+public meta import A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CheckedDocument — immutable checked-document boundary -/
 

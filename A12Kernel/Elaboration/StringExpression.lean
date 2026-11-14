@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.CheckedStarDocument
+
+public section
 
 namespace A12Kernel
 

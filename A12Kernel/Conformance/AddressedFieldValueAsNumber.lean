@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+module
+
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public meta import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+
+@[expose] public section
 
 /-! # Addressed `FieldValueAsNumber` locks
 

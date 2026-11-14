@@ -1,5 +1,14 @@
-import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.TimeComputation
+import all A12Kernel.Elaboration.ComputationFormalInput
+import all A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Addressed `Time(...)` formal-input laws -/
 

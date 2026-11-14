@@ -1,9 +1,13 @@
-import A12Kernel.Semantics.FirstFilledScan
-import A12Kernel.Semantics.NumericComputationResult
-import A12Kernel.Semantics.BooleanApplication
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Semantics.ScalarEquality
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.FirstFilledScan
+public import A12Kernel.Semantics.NumericComputationResult
+public import A12Kernel.Semantics.BooleanApplication
+public import A12Kernel.Semantics.Correlation
+public import A12Kernel.Semantics.ScalarEquality
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # Resolved `FirstFilledValue`
 
@@ -116,7 +120,7 @@ private def scanFirstFilledOperands :
       | .inr result => .inr result
 
 /-- Select the first usable Number across nonempty resolved operand slots. Each slot's filter and cells are observed only after every earlier slot has fallen through. -/
-def evalFirstFilledNumberOperands
+@[no_expose] def evalFirstFilledNumberOperands
     (operands : FirstFilledNumberOperands) : FirstFilledNumberResult :=
   match scanFirstFilledOperands (operands.first :: operands.rest) {} with
   | .inl state => state.finish
@@ -128,7 +132,7 @@ def evalFirstFilledNumber
   evalFirstFilledNumberOperands { first := side, rest := [] }
 
 /-- Select the first usable exact token across nonempty resolved operand slots. Exhaustion retains no synthetic String or Enumeration value. -/
-def evalFirstFilledTokenOperands
+@[no_expose] def evalFirstFilledTokenOperands
     (operands : FirstFilledTokenOperands) : FirstFilledTokenResult :=
   match scanFirstFilledOperands (operands.first :: operands.rest) {} with
   | .inl _ => .noValue

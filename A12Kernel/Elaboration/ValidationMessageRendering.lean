@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationMessageAuthoring
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Elaboration.ValidationMessageAuthoring
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -106,7 +110,7 @@ deeper group refuses its value statically and renders its name without a row. A 
 fixed-group index selects no repetition, so its name form renders at the firing row as an unkeyed one
 does ([single-instance key](../../docs/sources/model-structure-and-declaration-probes.md#src-single-instance-key),
 rule `LM1`); its suffixed forms are refused at authoring. -/
-def referencePath (context : ValidationMessageRowContext model compilePattern)
+@[no_expose] def referencePath (context : ValidationMessageRowContext model compilePattern)
     (reference : CheckedValidationMessageReference model condition) :
     Except ValidationMessageRenderingError (List Nat) := do
   let unkeyed := reference.declaration.repeatableScope.mapM context.messageCoordinate

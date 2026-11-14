@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputationRunPlan
+module
+
+public import A12Kernel.Elaboration.StringComputationRunPlan
+public meta import A12Kernel.Elaboration.StringComputationRunPlan
+
+@[expose] public section
 
 /-! # Checked String-computation table locks
 

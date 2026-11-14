@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ParallelNumericDirectRun
-import A12Kernel.Elaboration.RowComputationTable
+module
+
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+public import A12Kernel.Elaboration.RowComputationTable
+
+public section
 
 /-! # Key-joined String, temporal and Enumeration targets
 

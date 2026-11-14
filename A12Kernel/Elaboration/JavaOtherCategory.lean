@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # Java's `\p{C}` on JDK 21, the message templates' control-character set
 
 A message template's control gate refuses every code point Java's regex `\p{C}` matches, asked of one

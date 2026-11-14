@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Semantics.EnumerationValueList
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Semantics.EnumerationValueList
+
+@[expose] public section
 
 /-! # Checked nested Enumeration-star literal value lists
 
@@ -151,7 +155,7 @@ private def StarEnumerationValueListElabError.ofDirectField : ElabError →
   | error => .directField error
 
 /-- Resolve the starred values projection and re-check the direct fields projection against the same model. No display or domain-containment gate is added. -/
-def elaborateEnumerationValueListStarValuesSource (model : FlatModel)
+@[no_expose] def elaborateEnumerationValueListStarValuesSource (model : FlatModel)
     (declaringGroup : GroupPath)
     (authored : SurfaceEnumerationValueListStarValuesSource) (writtenGroup : GroupPath := declaringGroup) :
     Except StarEnumerationValueListElabError

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.AddressedNumberField
+module
+
+public import A12Kernel.Elaboration.AddressedNumberField
+
+public section
 
 /-! # Repeatable Number `Abs`
 

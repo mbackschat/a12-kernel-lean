@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+module
+
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+public meta import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+
+@[expose] public section
 
 /-! # Partial-Date and `TimeFromDateTime` locks -/
 

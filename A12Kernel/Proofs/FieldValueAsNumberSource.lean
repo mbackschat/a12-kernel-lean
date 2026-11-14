@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericSource
+module
+
+public import A12Kernel.Elaboration.NumericSource
+import all A12Kernel.Elaboration.NumericSource
+
+@[expose] public section
 
 namespace A12Kernel
 

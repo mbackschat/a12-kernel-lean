@@ -1,9 +1,11 @@
-import A12Kernel.Conformance.NumericValidation.Conversion
-import A12Kernel.Conformance.NumericValidation.Comparison
-import A12Kernel.Conformance.NumericValidation.PowerAndWrappers
-import A12Kernel.Conformance.NumericValidation.Extrema
-import A12Kernel.Conformance.NumericValidation.Temporal
-import A12Kernel.Conformance.NumericValidation.Aggregates
+module
+
+public import A12Kernel.Conformance.NumericValidation.Conversion
+public import A12Kernel.Conformance.NumericValidation.Comparison
+public import A12Kernel.Conformance.NumericValidation.PowerAndWrappers
+public import A12Kernel.Conformance.NumericValidation.Extrema
+public import A12Kernel.Conformance.NumericValidation.Temporal
+public import A12Kernel.Conformance.NumericValidation.Aggregates
 
 /-! # Checked numeric-validation integration locks
 

@@ -1,4 +1,9 @@
-import Init.Data.Rat
+module
+
+public import Init.Data.Rat
+public meta import Init.Data.Rat
+
+@[expose] public section
 
 /-! # Canonical finite-decimal parsing
 
@@ -70,7 +75,7 @@ private def parseMagnitude (negative : Bool) (characters : List Char) : Except E
   | _ => .error .invalidCanonical
 
 /-- Parse a canonical finite decimal directly into an exact rational number. -/
-def parse (input : String) : Except Error Rat :=
+@[no_expose] def parse (input : String) : Except Error Rat :=
   if input.length > maxCharacters then
     .error .tooLong
   else

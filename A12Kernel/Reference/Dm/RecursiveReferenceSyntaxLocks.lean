@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Reference.Dm.Print
+module
+
+public import A12Kernel.Reference.Dm.Parser
+public meta import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Reference.Dm.Print
+public meta import A12Kernel.Reference.Dm.Print
+
+@[expose] public section
 
 /-! # Recursive entity-reference syntax locks
 

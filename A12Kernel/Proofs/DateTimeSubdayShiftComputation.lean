@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
+module
+
+public import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
+import all A12Kernel.Elaboration.DateTimeSubdayShiftComputation
+
+@[expose] public section
 
 /-! # Checked DateTime sub-day computation laws -/
 

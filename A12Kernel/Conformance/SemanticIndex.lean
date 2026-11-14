@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.SemanticIndex
+module
+
+public import A12Kernel.Semantics.SemanticIndex
+public meta import A12Kernel.Semantics.SemanticIndex
+
+@[expose] public section
 
 /-! # Resolved literal-key semantic-index conformance
 

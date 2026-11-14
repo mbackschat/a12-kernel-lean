@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.OverRepetitionFindings
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.OverRepetitionFindings
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.OverRepetitionFindings
+
+@[expose] public section
 
 /-! # Checked-document row-environment laws -/
 

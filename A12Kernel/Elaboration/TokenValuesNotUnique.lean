@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+public section
 
 /-! # Checked String `FieldValuesNotUnique`
 

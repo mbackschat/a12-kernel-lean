@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.RepetitionNotUnique
-import A12Kernel.Semantics.CustomFieldType
+module
+
+public import A12Kernel.Semantics.RepetitionNotUnique
+public meta import A12Kernel.Semantics.RepetitionNotUnique
+public import A12Kernel.Semantics.CustomFieldType
+public meta import A12Kernel.Semantics.CustomFieldType
+
+@[expose] public section
 
 /-! # Resolved `RepetitionNotUnique` separating cases
 

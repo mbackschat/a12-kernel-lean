@@ -1,9 +1,13 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.ModelConsistencyRead
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.PossibleCauseCheck
+module
+
+public import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.PossibleCauseCheck
+
+@[expose] public section
 
 /-! # What the readers and static checks make of one model, compared whole
 
@@ -31,7 +35,7 @@ private def staticVerdict {α} : Lowering α → String
   | .error refusal => s!"refused {refusal.construct} {refusal.kernelClass?.getD "-"}"
 
 /-- The verdict of `json` across the three readers and the rule, computation and possible-cause checks. -/
-def modelVerdict (json : Json) : ModelVerdict :=
+@[no_expose] def modelVerdict (json : Json) : ModelVerdict :=
   let built := readModelWithAdmission json
   let (statics, possibleCauses) := match built with
     | .error _ => ([], [])

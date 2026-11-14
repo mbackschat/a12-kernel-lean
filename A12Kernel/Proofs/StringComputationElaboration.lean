@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputation
+module
+
+public import A12Kernel.Elaboration.StringComputation
+import all A12Kernel.Elaboration.StringComputation
+
+@[expose] public section
 
 /-! # Checked String-computation lowering laws -/
 

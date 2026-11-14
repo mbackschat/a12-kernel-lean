@@ -1,4 +1,8 @@
-import A12Kernel.Cell
+module
+
+public import A12Kernel.Cell
+
+@[expose] public section
 
 /-! # Resolved `Time(...)` construction
 
@@ -57,7 +61,7 @@ private def evaluateTimeComponents :
 namespace TimeConstructionArity
 
 /-- Evaluate the authored prefix and supply fixed zeroes for every omitted trailing component. Inputs outside the prefix are deliberately not observed. -/
-def evaluate (arity : TimeConstructionArity)
+@[no_expose] def evaluate (arity : TimeConstructionArity)
     (hour minute second : TimeConstructionComponent) :
     TimeConstructionResult :=
   match arity with

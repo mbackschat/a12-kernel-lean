@@ -1,10 +1,16 @@
-import A12Kernel.Elaboration.TemporalFirstFilledShape
-import A12Kernel.Elaboration.DateRangeTargetPresentation
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Semantics.TemporalTarget
+module
+
+public import A12Kernel.Elaboration.TemporalFirstFilledShape
+public import A12Kernel.Elaboration.DateRangeTargetPresentation
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Semantics.TemporalTarget
+import all A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.TemporalFirstFilledShape
+
+public section
 
 /-! # Bounded DateRange `FirstFilledValue` computations
 

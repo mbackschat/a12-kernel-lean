@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.LaterValidation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.LaterValidation
+public meta import A12Kernel.Elaboration.NumericComputation.LaterValidation
+
+@[expose] public section
 
 /-! # One-level Number application then validation locks -/
 

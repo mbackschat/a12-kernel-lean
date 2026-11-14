@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.PartialSemanticIndex
-import A12Kernel.Elaboration.ValueListCondition
-import A12Kernel.Elaboration.ValuesNotUniqueCondition
+module
+
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public import A12Kernel.Elaboration.ValueListCondition
+public import A12Kernel.Elaboration.ValuesNotUniqueCondition
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -42,7 +46,7 @@ private def partialListSide {kind : ValueListKind} {model : FlatModel}
       pure { side with cells := if emptyScalar && extent.addresses.isEmpty then [.empty] else side.cells.reverse }
 
 /-- Retain Number witnesses and operand-local relevance for list quantifiers and uniqueness. -/
-def CheckedNumberEntityOperand.resolvePartialValueListSide (source : CheckedNumberEntityOperand model)
+@[no_expose] def CheckedNumberEntityOperand.resolvePartialValueListSide (source : CheckedNumberEntityOperand model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError (ResolvedValueListSide .number) := do
@@ -58,7 +62,7 @@ def CheckedNumberEntityOperand.resolvePartialValueListSide (source : CheckedNumb
     (fun _ _ cell => pure (observeCell .validation cell).asNumberValueListCell)
 
 /-- Retain declaration-owned token witnesses and operand-local relevance for both list consumers. -/
-def CheckedTokenEntityOperand.resolvePartialValueListSide (source : CheckedTokenEntityOperand model)
+@[no_expose] def CheckedTokenEntityOperand.resolvePartialValueListSide (source : CheckedTokenEntityOperand model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :
     Except CheckedAddressingError (ResolvedValueListSide .token) := do
@@ -76,7 +80,7 @@ def CheckedTokenEntityOperand.resolvePartialValueListSide (source : CheckedToken
 
 /-- Partial temporal uniqueness retains concrete witnesses and exact spelling. A supplied
 parsed-only replacement needs an overlaid document; stale backing text cannot stand in for it. -/
-def CheckedTemporalUniquenessOperand.resolvePartialValueListSide
+@[no_expose] def CheckedTemporalUniquenessOperand.resolvePartialValueListSide
     (source : CheckedTemporalUniquenessOperand model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :

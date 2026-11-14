@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ComputationFillQuantifier
+module
+
+public import A12Kernel.Semantics.ComputationFillQuantifier
+import all A12Kernel.Semantics.ComputationFillQuantifier
+
+@[expose] public section
 
 /-! # Resolved computation field-fill quantifier laws
 

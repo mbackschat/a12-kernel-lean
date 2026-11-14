@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.Observation
+public meta import A12Kernel.Semantics.Observation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Observation conformance locks
 

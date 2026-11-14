@@ -1,9 +1,19 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.ElementNameNotification
-import A12Kernel.Elaboration.FieldTypeDeclarationNotification
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.ModelConversion
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Elaboration.ElementNameNotification
+public meta import A12Kernel.Elaboration.ElementNameNotification
+public import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public meta import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.ModelConversion
+public meta import A12Kernel.Reference.Dm.ModelConversion
+
+@[expose] public section
 
 /-! # Reading a DM-JSON model for the declaration notifications
 
@@ -352,7 +362,7 @@ bodies, element and group names, group declarations, rule and computation names,
 element annotations, field messages and declared patterns. The Java pattern compilation is the host's and
 has no default: `builtinStringPatternCompiler` refuses Java-valid sources outside its regular fragment, which
 this check would report as invalid patterns. -/
-def fieldTypeDeclarationNotifications (json : Json) (compilePattern : StringPatternCompiler)
+@[no_expose] def fieldTypeDeclarationNotifications (json : Json) (compilePattern : StringPatternCompiler)
     (charset : LegalCharset := .defaultBmp) : Except String (List (String × String)) := do
   let frame ← bindModelFrame json
   let content := frame.content

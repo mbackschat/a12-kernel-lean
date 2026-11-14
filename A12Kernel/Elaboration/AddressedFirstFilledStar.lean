@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.StarPath
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.StarPath
+
+public section
 
 /-! # Shared exact-address first-filled star placement
 

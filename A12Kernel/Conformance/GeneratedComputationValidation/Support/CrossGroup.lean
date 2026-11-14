@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.Repeatable
+module
+
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.Repeatable
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.Repeatable
+
+@[expose] public section
 
 /-! # Generated-computation validation cross-group support -/
 

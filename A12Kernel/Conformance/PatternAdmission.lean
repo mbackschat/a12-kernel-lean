@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.StringPattern
+module
+
+public import A12Kernel.Elaboration.StringPattern
+public meta import A12Kernel.Elaboration.StringPattern
+import all A12Kernel.Semantics.StringPattern
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.PatternAdmission — two-stage pattern admission locks
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexParameterResolution
+module
+
+public import A12Kernel.Elaboration.IndexParameterResolution
+public meta import A12Kernel.Elaboration.IndexParameterResolution
+
+@[expose] public section
 
 /-! # Locks on the `index(...)` parameter's resolution and repeatability stages
 

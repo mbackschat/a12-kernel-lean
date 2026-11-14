@@ -1,4 +1,11 @@
-import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+module
+
+public import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+import all A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+import all A12Kernel.Semantics.ConstructedDateInputs
+import all A12Kernel.Elaboration.ConstructedDateShiftEvaluation
+
+@[expose] public section
 
 /-! # Checked constructed-Date execution laws -/
 

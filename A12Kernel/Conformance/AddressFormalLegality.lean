@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressFormalLegality
+module
+
+public import A12Kernel.Elaboration.AddressFormalLegality
+public meta import A12Kernel.Elaboration.AddressFormalLegality
+
+@[expose] public section
 
 /-! # Locks on the address gate's positional class rule
 

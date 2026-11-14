@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericValidation
-import A12Kernel.Semantics.DateTimeDayDifference
+module
+
+public import A12Kernel.Elaboration.NumericValidation
+public meta import A12Kernel.Elaboration.NumericValidation
+public import A12Kernel.Semantics.DateTimeDayDifference
+public meta import A12Kernel.Semantics.DateTimeDayDifference
+
+@[expose] public section
 
 /-! # Checked numeric-validation conformance support
 

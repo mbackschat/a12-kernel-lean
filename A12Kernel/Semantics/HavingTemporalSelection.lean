@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.HavingFirstFilled
-import A12Kernel.Semantics.ScalarTemporalValue
-import A12Kernel.Semantics.FullDateInputFormat
+module
+
+public import A12Kernel.Semantics.HavingFirstFilled
+public import A12Kernel.Semantics.ScalarTemporalValue
+public import A12Kernel.Semantics.FullDateInputFormat
+
+@[expose] public section
 
 namespace A12Kernel
 

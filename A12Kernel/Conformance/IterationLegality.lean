@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IterationLegality
+module
+
+public import A12Kernel.Elaboration.IterationLegality
+public meta import A12Kernel.Elaboration.IterationLegality
+
+@[expose] public section
 
 /-! # Locks on iteration and semantic-index static legality
 

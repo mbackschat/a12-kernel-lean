@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.FilledFieldGroupCount
-import A12Kernel.Elaboration.FieldFillRule
+module
+
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public meta import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.FilledFieldGroupCount
+public meta import A12Kernel.Elaboration.FilledFieldGroupCount
+public import A12Kernel.Elaboration.FieldFillRule
+public meta import A12Kernel.Elaboration.FieldFillRule
+
+@[expose] public section
 
 /-! # Checked group-scope `NumberOfFilledFields` conformance
 

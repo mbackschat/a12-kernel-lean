@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.UnraisedDiagnostic
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.UnraisedDiagnostic
+public meta import A12Kernel.Elaboration.UnraisedDiagnostic
+public import A12Kernel.Elaboration.StaticDiagnostic
+public meta import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Locks on the never-reported catalog keys
 

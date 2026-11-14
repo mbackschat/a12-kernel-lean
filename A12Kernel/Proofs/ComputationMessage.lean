@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.ComputationMessage
-import A12Kernel.Proofs.MessagePointer
+module
+
+public import A12Kernel.Semantics.ComputationMessage
+public import A12Kernel.Proofs.MessagePointer
+import all A12Kernel.Semantics.ComputationMessage
+import all A12Kernel.Proofs.MessagePointer
+
+@[expose] public section
 
 /-! # Computation-message pointer and partition laws -/
 

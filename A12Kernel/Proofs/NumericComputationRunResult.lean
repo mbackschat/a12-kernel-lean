@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericComputationRunResult
+module
+
+public import A12Kernel.Semantics.NumericComputationRunResult
+import all A12Kernel.Semantics.NumericComputationRunResult
+
+@[expose] public section
 
 /-! # Number computation result-view laws -/
 

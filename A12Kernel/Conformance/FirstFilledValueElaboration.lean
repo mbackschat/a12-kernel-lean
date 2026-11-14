@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.FirstFilledValue
+public meta import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.CheckedStarDocument
+public meta import A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 /-! # Checked multi-operand Number `FirstFilledValue` locks -/
 

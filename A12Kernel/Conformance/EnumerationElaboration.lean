@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.Enumeration
-import A12Kernel.Elaboration.EnumerationDeclarationNotification
+module
+
+public import A12Kernel.Elaboration.Enumeration
+public meta import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
+public meta import A12Kernel.Elaboration.EnumerationDeclarationNotification
+import all A12Kernel.Elaboration.Enumeration
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.EnumerationElaboration — ordinary closed declaration locks -/
 

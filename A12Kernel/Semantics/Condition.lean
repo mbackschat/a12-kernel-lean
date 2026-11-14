@@ -1,4 +1,8 @@
-import A12Kernel.Cell
+module
+
+public import A12Kernel.Cell
+
+@[expose] public section
 
 /-! # Shared condition-tree structure
 

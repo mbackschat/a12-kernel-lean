@@ -1,4 +1,6 @@
-import A12Kernel.Elaboration.NumericAggregate.Entities
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Entities
 
 /-! # Checked Number-list and finite-star lowering
 

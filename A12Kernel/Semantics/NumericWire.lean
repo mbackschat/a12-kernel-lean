@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericInput
+module
+
+public import A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 /-! # Decimal-node text at the document ingestion boundary -/
 

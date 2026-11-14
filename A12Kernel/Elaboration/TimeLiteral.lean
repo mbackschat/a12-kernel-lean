@@ -1,5 +1,9 @@
-import A12Kernel.Core
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Core
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 /-! # Checked Time literals
 
@@ -14,7 +18,7 @@ private def parseTwoAsciiDigits? (text : String) : Option Nat :=
   if text.length = 2 then parseAsciiNatural? text else none
 
 /-- Decode exactly one parser-admitted ASCII `HH:mm:ss` literal. -/
-def decodeTimeLiteral? (source : String) : Option TimeOfDay :=
+@[no_expose] def decodeTimeLiteral? (source : String) : Option TimeOfDay :=
   match source.splitOn ":" with
   | [hourText, minuteText, secondText] => do
       let hour ← parseTwoAsciiDigits? hourText

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValueAsDateTimeComponents
+module
+
+public import A12Kernel.Elaboration.ValueAsDateTimeComponents
+
+@[expose] public section
 
 /-! # World-dependent checked `Time(...)` components
 

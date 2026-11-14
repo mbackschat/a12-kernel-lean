@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CharsetSpec
+module
+
+public import A12Kernel.Elaboration.CharsetSpec
+public meta import A12Kernel.Elaboration.CharsetSpec
+
+@[expose] public section
 
 /-! # Locks on the declared-charset gates
 

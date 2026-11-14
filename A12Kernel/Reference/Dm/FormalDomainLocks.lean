@@ -1,7 +1,15 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptance
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Semantics.NumericInput
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptance
+public meta import A12Kernel.Reference.Dm.SampleAcceptance
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Semantics.NumericInput
+public meta import A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 /-! # The admitted set of each scalar kind (Q2-P3)
 

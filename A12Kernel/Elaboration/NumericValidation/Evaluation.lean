@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.PartialValueCount
-import A12Kernel.Elaboration.NumericValidation.Resolution
-import A12Kernel.Elaboration.NumericValidation.Expression
-import A12Kernel.Elaboration.PartialGroupCount
-import A12Kernel.Elaboration.PartialSemanticIndex
-import A12Kernel.Elaboration.SumOfTerms.Evaluation
+module
+
+public import A12Kernel.Elaboration.PartialValueCount
+public import A12Kernel.Elaboration.NumericValidation.Resolution
+public import A12Kernel.Elaboration.NumericValidation.Expression
+public import A12Kernel.Elaboration.PartialGroupCount
+public import A12Kernel.Elaboration.PartialSemanticIndex
+public import A12Kernel.Elaboration.SumOfTerms.Evaluation
+
+@[expose] public section
 
 /-! # Checked numeric-validation evaluation -/
 
@@ -479,20 +483,20 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
       | .legacy _ _ | .partialView _ _ => pure (.error .groupState)
 
 /-- A filtered shift amount is one ordered atom at the same row, which is never itself temporal. -/
-def filteredAmountReader (context : AddressedValidationEvaluationContext model) :
+@[no_expose] def filteredAmountReader (context : AddressedValidationEvaluationContext model) :
     FilteredShiftAmountReader model :=
   fun source => (resolveAddressedWith .unavailable (ofFiltered source) context).mapError fun error =>
     (ValidationCondition.addressedValueFailure? error).getD (.addressing error)
 
 /-- Resolve one model-certified numeric source while preserving structural addressing failure outside semantic unavailability. -/
-def resolveAddressed (atom : OrderedNumericValidationAtom model)
+@[no_expose] def resolveAddressed (atom : OrderedNumericValidationAtom model)
     (context : AddressedValidationEvaluationContext model) :
     Except CheckedAddressingError
       (Except NumericValidationUnavailable NumericArithmeticOutcome) :=
   resolveAddressedWith (filteredAmountReader context) atom context
 
 /-- Addressed temporal extraction keeps cell addressing and temporal execution as separate effects. -/
-def resolveAddressedResult (atom : OrderedNumericValidationAtom model)
+@[no_expose] def resolveAddressedResult (atom : OrderedNumericValidationAtom model)
     (context : AddressedValidationEvaluationContext model) :
     Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault)
       (Except NumericValidationUnavailable NumericArithmeticOutcome) := do
@@ -736,7 +740,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
       pure (.error .groupState)
 
 /-- Evaluate a partial addressed numeric comparison. `none` means the atom family or filter shape is structurally unsupported; a reached relevance failure is numeric UNKNOWN. The caller must apply the rule-wide `Having` skip first. -/
-def OrderedNumericComparison.evalAddressedPartialResult?
+@[no_expose] def OrderedNumericComparison.evalAddressedPartialResult?
     (comparison : OrderedNumericComparison model)
     (context : AddressedValidationEvaluationContext model)
     (scope : ValidationRelevanceScope)

@@ -1,6 +1,14 @@
-import A12Kernel.Elaboration.CustomFirstFilledComputation
-import A12Kernel.Proofs.ExactTokenComputationResult
-import A12Kernel.Proofs.StringComputationRunApplication
+module
+
+public import A12Kernel.Elaboration.CustomFirstFilledComputation
+public import A12Kernel.Proofs.ExactTokenComputationResult
+public import A12Kernel.Proofs.StringComputationRunApplication
+import all A12Kernel.Elaboration.CustomFirstFilledComputation
+import all A12Kernel.Proofs.ExactTokenComputationResult
+import all A12Kernel.Proofs.StringComputationRunApplication
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Custom `FirstFilledValue` laws at a fixed or a repeatable target -/
 

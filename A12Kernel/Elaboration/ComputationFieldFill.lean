@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Semantics.Correlation
+
+public section
 
 namespace A12Kernel
 

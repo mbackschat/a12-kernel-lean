@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StringComputationSourceTarget
-import A12Kernel.Semantics.StringComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.StringComputationSourceTarget
+public import A12Kernel.Semantics.StringComputationApplicationFold
+
+public section
 
 /-! # String-specific whole-run application
 

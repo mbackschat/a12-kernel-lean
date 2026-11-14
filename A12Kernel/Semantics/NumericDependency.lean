@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericTarget
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.NumericTarget
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # One numeric outcome-to-dependency projection
 

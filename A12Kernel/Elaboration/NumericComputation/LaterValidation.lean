@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation.RunApplication
-import A12Kernel.Elaboration.NumericValidation.Evaluation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public import A12Kernel.Elaboration.NumericValidation.Evaluation
+
+@[expose] public section
 
 /-! # Bounded Number application followed by numeric validation
 
@@ -21,7 +25,7 @@ private def OrderedNumericValidationAtom.isOrdinaryDirectNumber :
   | _ => false
 
 /-- Whether this bounded later-validation route contains only ordinary direct Number atoms. Literals remain expression nodes and therefore do not appear in this predicate. -/
-def CheckedOrderedNumericComparison.supportsAppliedNumberValidation
+@[no_expose] def CheckedOrderedNumericComparison.supportsAppliedNumberValidation
     (comparison : CheckedOrderedNumericComparison model) : Bool :=
   comparison.core.left.allAtoms
       OrderedNumericValidationAtom.isOrdinaryDirectNumber &&
@@ -83,7 +87,7 @@ private def evaluateAppliedTwoLevelRows
 namespace NumericComputationRunView
 
 /-- Apply retained Number actions, then evaluate one checked direct-Number comparison at every row of the normalized finite one-level destination prefix. Application remains source-relative and validation reads the applied destination explicitly. -/
-def evaluateOneLevelAfterApplication
+@[no_expose] def evaluateOneLevelAfterApplication
     (view : NumericComputationRunView Message CellAddr)
     (destination : CheckedDocument model) (level : RepeatableLevel)
     (comparison : CheckedOrderedNumericComparison model) :
@@ -101,7 +105,7 @@ def evaluateOneLevelAfterApplication
   evaluateAppliedRows view destination comparison level applied.rows
 
 /-- Apply retained Number actions, then evaluate one checked direct-Number comparison at every concrete inner row in the normalized finite two-level destination topology. A padded outer predecessor without an inner row does not create a validation environment. -/
-def evaluateTwoLevelAfterApplication
+@[no_expose] def evaluateTwoLevelAfterApplication
     (view : NumericComputationRunView Message CellAddr)
     (destination : CheckedDocument model)
     (outer inner : RepeatableLevel)

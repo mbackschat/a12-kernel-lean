@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StarEnumerationValueList
+module
+
+public import A12Kernel.Elaboration.StarEnumerationValueList
+public meta import A12Kernel.Elaboration.StarEnumerationValueList
+
+@[expose] public section
 
 /-! # Checked nested Enumeration-star literal value-list locks -/
 

@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.ScalarTemporalDifference
-import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
-import A12Kernel.Semantics.DateTimeDayDifference
+module
+
+public import A12Kernel.Semantics.ScalarTemporalDifference
+public import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
+public import A12Kernel.Semantics.DateTimeDayDifference
+
+@[expose] public section
 
 /-! # Checked constructed-Date differences
 
@@ -65,7 +69,7 @@ private def differenceFresh?
   differenceInstants? profile unit firstInstant secondInstant
 
 /-- Delegate one resolved pair to the profile-generic difference of its fresh midnights. -/
-def differenceResolved? (profile : ModelZone.ConcreteProfile)
+@[no_expose] def differenceResolved? (profile : ModelZone.ConcreteProfile)
     (unit : DateShiftUnit)
     (first second : DateConstructionResult) :
     Option ConstructedDateNumericResult :=
@@ -106,7 +110,7 @@ inductive ConstructedDateShiftDifferenceFault where
 
 namespace CheckedConstructedDateShift
 
-private inductive DifferenceOperand where
+inductive DifferenceOperand where
   | unavailable (cause : FormalCause)
   | noValue (notGiven : Bool)
   | exact (instant : Instant) (notGiven : Bool)
@@ -150,7 +154,7 @@ private def differenceOperands?
 /-- Combine one exact checked shift with one exact direct constructed Date in
     authored operand order. Both operands retain their selected instants and missing
     provenance through the shared value boundary. -/
-def differenceWithConstruction?
+@[no_expose] def differenceWithConstruction?
     (profile : ModelZone.ConcreteProfile) (unit : DateShiftUnit)
     (position : ConstructedDateShiftDifferencePosition)
     (shiftResult : ConstructedDateShiftResult)
@@ -181,7 +185,7 @@ private def finishDifference
     order. The shifted operand retains its exact instant and missing provenance; the
     direct operand retains the instant selected by its one fresh resolution under
     the same checked model profile. -/
-def evaluateDifferenceWith
+@[no_expose] def evaluateDifferenceWith
     (checked : CheckedConstructedDateShift model)
     (other : CheckedConstructedDateComponents model)
     (position : ConstructedDateShiftDifferencePosition)

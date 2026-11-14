@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TableEnumeration
+module
+
+public import A12Kernel.Elaboration.TableEnumeration
+public meta import A12Kernel.Elaboration.TableEnumeration
+
+@[expose] public section
 
 /-! # Locks on the table-enumeration construct
 

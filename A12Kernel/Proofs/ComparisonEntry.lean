@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComparisonEntry
+module
+
+public import A12Kernel.Elaboration.ComparisonEntry
+import all A12Kernel.Elaboration.ComparisonEntry
+
+@[expose] public section
 
 /-! # Guarantees and grouping limits of comparison entry
 

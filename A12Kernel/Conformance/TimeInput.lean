@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeInput
+module
+
+public import A12Kernel.Elaboration.TimeInput
+public meta import A12Kernel.Elaboration.TimeInput
+
+@[expose] public section
 
 /-! # Time stored-input conformance locks
 

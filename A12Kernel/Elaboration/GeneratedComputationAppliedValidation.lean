@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.GeneratedComputationFormalInput
-import A12Kernel.Elaboration.NumericComputation.RunApplication
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationFormalInput
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+
+@[expose] public section
 
 /-! # Generated computation application followed by validation
 
@@ -79,7 +83,7 @@ private def continueNumericAppliedValidation
   pure (applied, validation)
 
 /-- Execute one admitted scalar-target generated Number table against an immutable source, apply its retained actions to a compatible destination, then evaluate the complete generated validation twin against the applied destination under an independently supplied later world. -/
-def executeNumericAppliedValidation (computation : GeneratedComputationTable
+@[no_expose] def executeNumericAppliedValidation (computation : GeneratedComputationTable
     (CheckedNumericComputationOperation model) (CheckedComputationCondition model))
     (executionWorld validationWorld : World)
     (source destination : CheckedDocument model)
@@ -105,7 +109,7 @@ def executeNumericAppliedValidation (computation : GeneratedComputationTable
   }
 
 /-- Prepare one generated Number table's complete selected input inventory, execute only its selected operation through that exact view, apply the retained source-relative actions to a compatible destination, then evaluate the generated validation twin against the applied destination under an independently supplied later world. -/
-def executeNumericFormalInputAppliedValidation
+@[no_expose] def executeNumericFormalInputAppliedValidation
     (computation : GeneratedComputationTable
       (CheckedNumericComputationOperation model) (CheckedComputationCondition model))
     (executionWorld validationWorld : World)

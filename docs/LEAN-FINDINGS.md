@@ -2807,3 +2807,27 @@ Adopting [31.3.1 Letter J](sources/inbound-handbacks.md#src-inbound-2026-11-07) 
 Lean treatment: none; [`HavingBodyResolutionLocks`](../A12Kernel/Reference/Dm/HavingBodyResolutionLocks.lean) locks the eight cells.
 
 **Before recording a peer row's premise, read the configuration its model actually carried, and never fill an unstated flag from this project's default.** A name-resolution, locale or zone outcome depends on members the row's prose rarely mentions.
+
+## LF226 — the module system decides rebuild scope by what an importer can see
+
+On Lean 4.34.1, Lake traces a `module` importer only through what its import kind can see. A plain `public import` tracks the imported public `.olean`. A `meta import` also tracks the compiled code, transitively, and a non-module importer tracks every artifact. A scratch spike on 2026-11-14 showed the consequence for locks: when a definition two modules below a `meta import`ing lock changed, `native_decide` reran and failed, so a lock cannot pass stale. A legacy importer, `TrustAudit.lean` included, still sees `sorryAx` inside a module's unexposed proof body; a sabotaged `Proofs/` theorem confirmed it on 2026-11-14.
+
+Measured on 2026-11-14 on this repository, eight cores, with the identical edit to `Semantics/FlatValidation.lean` before and after the migration:
+
+| Edit | Before (legacy) | After (modules) |
+|---|---|---|
+| Comment inserted mid-file, shifting declaration positions | 1,411 modules, 484 s wall, about 32 CPU-minutes | 13 modules, 7 s |
+| Comment appended at the end | 1 module, 3 s | 1 module, 4 s |
+| New private helper definition (a code edit) | 1,414 modules, 504 s wall, about 31 CPU-minutes | 688 modules, 401–474 s wall, about 22 CPU-minutes |
+
+A code edit still reruns every lock and conformance module that reaches the hub, because each `meta import`s the code it evaluates; only elaboration, most proofs and the other plain importers stop rebuilding. Wall time stays bounded by the slowest locks on that path.
+
+Lean treatment: [the module conventions](ARCHITECTURE.md#module-system-conventions). The migration met five traps, all compile-time failures rather than silent changes:
+
+- Deriving or anonymous construction cannot expose a private constructor.
+- An exposed body cannot reach a private helper.
+- A term `rfl` proving an exported theorem is checked against the exported view, so it fails where `by rfl` succeeds.
+- A `private` lemma whose statement holds a `match` lambda carries its own private matcher, so `rw` with it cannot find the public theorem's pattern although both print identically.
+- A private name cannot appear in a public theorem's statement.
+
+**Expect a code edit in a hub to cost about two thirds of a legacy cascade; only a per-family split of the validation evaluator would let a lock skip code it never runs.**

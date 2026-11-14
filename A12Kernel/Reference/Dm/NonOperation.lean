@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.Negate
-import A12Kernel.Reference.Dm.Parser
+module
+
+public import A12Kernel.Reference.Dm.Negate
+public import A12Kernel.Reference.Dm.Parser
+
+@[expose] public section
 
 /-! # The `Non<Operation>` extension
 

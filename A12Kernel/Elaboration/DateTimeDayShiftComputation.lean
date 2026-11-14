@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+module
+
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+
+@[expose] public section
 
 /-! # Checked DateTime day-shift computations
 

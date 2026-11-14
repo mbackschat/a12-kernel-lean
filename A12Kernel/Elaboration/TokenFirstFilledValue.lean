@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.DeclaredPartialFields
-import A12Kernel.Elaboration.TokenEntityList
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.DeclaredPartialFields
+public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Checked String/Enumeration `FirstFilledValue`
 
@@ -93,7 +97,7 @@ private def firstFilledMeasuredKindError? (model : FlatModel)
 
 /-- Resolve the common entity-list shape first, then project the measured `FirstFilledValue` kind
     classes before token certification would collapse them into a local kind mismatch. -/
-def elaborateFirstFilledTokenSource (model : FlatModel)
+@[no_expose] def elaborateFirstFilledTokenSource (model : FlatModel)
     (declaringGroup : GroupPath) (authored : SurfaceFirstFilledTokenSource)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :
     Except FirstFilledTokenElabError (CheckedFirstFilledTokenSource model) := do
@@ -288,7 +292,7 @@ private def scanCheckedFirstFilledValidationOperands
       | .inr result => pure result.asToken
 
 /-- Evaluate a supported token source through its declaration-owned projection. -/
-def evaluateSupportedFirstFilledValidation
+@[no_expose] def evaluateSupportedFirstFilledValidation
     (checked : CheckedTokenEntitySource model) (document : CheckedDocument model) (outer : Env)
     (_supported : checked.supportsCheckedFirstFilledValidation = true)
     (world : Option World := none) :
@@ -374,7 +378,7 @@ private def scanCheckedPartialTokenOperands (document : CheckedDocument model) (
 
 /-- Unfiltered partial lists preserve declaration-owned token projection and read each reached
 cell through the call-local view. Rule-wide Having skip remains outside this scan (spec/07). -/
-def evaluateCheckedPartialFirstFilled?
+@[no_expose] def evaluateCheckedPartialFirstFilled?
     (source : CheckedTokenEntitySource model) (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) (read : Env → FieldId → Except CheckedAddressingError CheckedCell) :
     Option (Except CheckedAddressingError PartialValidationFirstFilledTokenResult) :=
@@ -388,7 +392,7 @@ def evaluateCheckedPartialFirstFilled?
     Every reached cell keeps its declaration-owned token projection, and the shared first-filled
     evaluator consumes resolved operands in authored order and group cells declaration-major.
     `none` keeps every wider source outside without confusing refusal with `.noValue`. -/
-def evaluateCheckedGroupFirstFilledValidation?
+@[no_expose] def evaluateCheckedGroupFirstFilledValidation?
     (checked : CheckedTokenEntitySource model)
     (document : CheckedDocument model) (outer : Env) :
     Except CheckedAddressingError (Option FirstFilledTokenResult) :=
@@ -415,7 +419,7 @@ def evaluateCheckedGroupFirstFilledValidation?
   | _, _ => pure none
 
 /-- Evaluate checked direct and independently resolved star slots in authored order. Later topology, filters, relevance, and target reads remain unobserved after a terminal prefix. -/
-def evaluatePartialFirstFilledValidation
+@[no_expose] def evaluatePartialFirstFilledValidation
     (checked : CheckedTokenEntitySource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
     (directRead : FieldId → CheckedCell)

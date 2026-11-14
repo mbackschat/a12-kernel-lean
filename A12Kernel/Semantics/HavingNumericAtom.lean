@@ -1,10 +1,14 @@
-import A12Kernel.Semantics.HavingFirstFilled
-import A12Kernel.Semantics.HavingGroupCount
-import A12Kernel.Semantics.HavingNumericProduct
-import A12Kernel.Semantics.HavingCollectionCount
-import A12Kernel.Semantics.HavingNumberAggregate
-import A12Kernel.Semantics.ScalarTemporalDifference
-import A12Kernel.Semantics.ConstructedDateInputs
+module
+
+public import A12Kernel.Semantics.HavingFirstFilled
+public import A12Kernel.Semantics.HavingGroupCount
+public import A12Kernel.Semantics.HavingNumericProduct
+public import A12Kernel.Semantics.HavingCollectionCount
+public import A12Kernel.Semantics.HavingNumberAggregate
+public import A12Kernel.Semantics.ScalarTemporalDifference
+public import A12Kernel.Semantics.ConstructedDateInputs
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -159,7 +163,7 @@ private def readHavingDayOperand (profile : ModelZone.ConcreteProfile)
 
 /-- Numeric reads retain omission and formal identity until their consumer projects them.
 The wider shift-amount controls separate these channels (docs/sources/temporal-runtime-fold-probes.md#src-temporal-numeric-amounts). -/
-def HavingNumericAtomOf.readArithmetic [SizeOf Temporal] (phase : Phase)
+@[no_expose] def HavingNumericAtomOf.readArithmetic [SizeOf Temporal] (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) (atom : HavingNumericAtomOf Temporal)
     (projection : TemporalNumericPart → (source : Temporal) → sizeOf source < sizeOf atom → Except Error (Except NumericValidationUnavailable NumericArithmeticOutcome))
     (difference : TemporalOperationUnit → (left right : Temporal) → sizeOf left < sizeOf atom → sizeOf right < sizeOf atom → Except Error (Except NumericValidationUnavailable NumericArithmeticOutcome))

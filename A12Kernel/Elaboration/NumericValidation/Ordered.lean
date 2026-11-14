@@ -1,10 +1,14 @@
-import A12Kernel.Elaboration.NumericValidation.Core
-import A12Kernel.Elaboration.IndexedStringNumeric
-import A12Kernel.Elaboration.TemporalNumericExpression
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TemporalDistinctCount
-import A12Kernel.Elaboration.SumOfTerms.Core
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Core
+public import A12Kernel.Elaboration.IndexedStringNumeric
+public import A12Kernel.Elaboration.TemporalNumericExpression
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TemporalDistinctCount
+public import A12Kernel.Elaboration.SumOfTerms.Core
+
+@[expose] public section
 
 /-! # Checked ordered numeric validation
 
@@ -138,7 +142,7 @@ def requiresAddressedValidation : OrderedNumericValidationAtom model → Bool
   | .filledGroupCountMixed _ | .filledFieldCount _ | .tokenDistinctCount _
   | .temporalDistinctCount _ => true
 
-def admitted (atom : OrderedNumericValidationAtom model)
+@[no_expose] def admitted (atom : OrderedNumericValidationAtom model)
     (rowGroup : GroupPath)
     (scope : NumericOperandScope) : Bool :=
   let bound (scopes : List (List RepeatableLevel)) := scopes.all fun required =>

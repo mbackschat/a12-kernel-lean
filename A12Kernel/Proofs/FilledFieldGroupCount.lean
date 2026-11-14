@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FieldFillList
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+import all A12Kernel.Elaboration.FieldFillList
+
+@[expose] public section
 
 /-! # `NumberOfFilledFields` extent and partial-read laws
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericTarget
+module
+
+public import A12Kernel.Semantics.NumericTarget
+public meta import A12Kernel.Semantics.NumericTarget
+
+@[expose] public section
 
 /-! # Numeric target and delta locks -/
 

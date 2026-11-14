@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.FilledFieldStarCount
-import A12Kernel.Elaboration.NumericAggregate.Entities
+module
+
+public import A12Kernel.Elaboration.FilledFieldStarCount
+public meta import A12Kernel.Elaboration.FilledFieldStarCount
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+
+@[expose] public section
 
 /-! # Capacity-bounded starred filled-field counts
 

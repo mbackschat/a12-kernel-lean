@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.RawString
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+module
+
+public import A12Kernel.Elaboration.RawString
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+
+@[expose] public section
 
 /-! # The Kernel class of a flat rule condition's refusal
 
@@ -77,7 +81,7 @@ def SurfaceCondition.hasMeasuredClassShape : SurfaceCondition → Bool
 leaves the measured shapes or the arm is unmeasured. `none` never means acceptance. Which refusal a
 condition with several failing comparisons reports first is Lean's left-to-right order, which no row
 separates from the Kernel's. -/
-def SurfaceCondition.refusalDiagnostic? (condition : SurfaceCondition) (error : ElabError) :
+@[no_expose] def SurfaceCondition.refusalDiagnostic? (condition : SurfaceCondition) (error : ElabError) :
     Option KernelStaticDiagnostic :=
   if condition.hasMeasuredClassShape then error.armDiagnostic? else none
 

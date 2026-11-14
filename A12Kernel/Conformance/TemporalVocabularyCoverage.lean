@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.TimeInput
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.OmittingDateInput
+module
+
+public import A12Kernel.Elaboration.TimeInput
+public meta import A12Kernel.Elaboration.TimeInput
+public import A12Kernel.Elaboration.FullDateInput
+public meta import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Elaboration.DateTimeInput
+public meta import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.OmittingDateInput
+public meta import A12Kernel.Elaboration.OmittingDateInput
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.TemporalVocabularyCoverage — every legal temporal format has exactly one classifier
 

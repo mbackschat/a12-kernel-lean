@@ -1,10 +1,21 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.LowerValidation
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Elaboration.ValidationCondition.Omission
-import A12Kernel.Semantics.MessageIndex
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.LowerValidation
+public meta import A12Kernel.Reference.Dm.LowerValidation
+public import A12Kernel.Reference.Dm.Parser
+public meta import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Elaboration.ValidationCondition.Omission
+public meta import A12Kernel.Elaboration.ValidationCondition.Omission
+public import A12Kernel.Semantics.MessageIndex
+public meta import A12Kernel.Semantics.MessageIndex
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 namespace A12Kernel.Dm.SelectedMessageLocks
 

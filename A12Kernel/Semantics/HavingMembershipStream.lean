@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.HavingEntityList
-import A12Kernel.Semantics.ComputationValueList
+module
+
+public import A12Kernel.Semantics.HavingEntityList
+public import A12Kernel.Semantics.ComputationValueList
+
+@[expose] public section
 
 namespace A12Kernel.HavingMembershipStream
 

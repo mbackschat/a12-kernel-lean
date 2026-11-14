@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.ComputationFormalInput
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Checked direct-field computation formal-input laws -/
 

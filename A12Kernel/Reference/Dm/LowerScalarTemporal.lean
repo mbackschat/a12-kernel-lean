@@ -1,9 +1,13 @@
-import A12Kernel.Reference.Dm.LowerNumeric
-import A12Kernel.Reference.Dm.LowerHavingNumeric
-import A12Kernel.Elaboration.TemporalNumericExpression
-import A12Kernel.Elaboration.NumericComputation.Core
-import A12Kernel.Elaboration.DateRangePredicate
-import A12Kernel.Reference.Dm.RefusalClass
+module
+
+public import A12Kernel.Reference.Dm.LowerNumeric
+public import A12Kernel.Reference.Dm.LowerHavingNumeric
+public import A12Kernel.Elaboration.TemporalNumericExpression
+public import A12Kernel.Elaboration.NumericComputation.Core
+public import A12Kernel.Elaboration.DateRangePredicate
+public import A12Kernel.Reference.Dm.RefusalClass
+
+@[expose] public section
 
 /-! # Scalar temporal source and numeric projection lowering -/
 
@@ -24,7 +28,7 @@ private def rangeConstruction? : Expr → Option (Expr × Expr)
   | _ => none
 
 /-- Preserve source-slot versus stored-value grammar and selected-key refusals before choosing a range comparison carrier. -/
-def lowerDateRangeComparison? (model : FlatModel) (group : GroupPath)
+@[no_expose] def lowerDateRangeComparison? (model : FlatModel) (group : GroupPath)
     (operator : CompareOp) (left right : Expr) : Option (Lowering (EqualityOp × SurfaceDateRangeComparison)) := do
   let operator ← match operator with | .eq => some EqualityOp.equal | .ne => some .notEqual | _ => none
   let endpoint := lowerDateRangeEndpoint model group
@@ -99,7 +103,7 @@ private def lowerDateComponentsWith (component : Expr → Lowering Source)
   | _ => refuse "Date" "component arity"
 
 
-def lowerDateComponents (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def lowerDateComponents (model : FlatModel) (rowGroup : GroupPath)
     (arguments : List Argument) : Lowering SurfaceConstructedDateComponents :=
   lowerDateComponentsWith (lowerDateComponent model rowGroup) arguments
 
@@ -274,7 +278,7 @@ private partial def lowerScalarTemporalExpressionAt (model : FlatModel) (rowGrou
       pure (.extremum operator (← lowerEntitySource model rowGroup operands (suppress := suppress)))
   | expression => refuse "TemporalExpression" expression.construct
 
-def lowerScalarTemporalExpression (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def lowerScalarTemporalExpression (model : FlatModel) (rowGroup : GroupPath)
     (expression : Expr) (suppress : Bool := false) : Lowering SurfaceScalarTemporalExpression :=
   lowerScalarTemporalExpressionAt model rowGroup .value expression suppress
 
@@ -287,7 +291,7 @@ def lowerScalarDateComponents (model : FlatModel) (rowGroup : GroupPath)
 
 /-- Reuse established numeric atoms first; recursive temporal operands retain the common source
 syntax and enter the same checked projection on both numeric arms. -/
-def lowerCompleteComputationNumericAtom (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def lowerCompleteComputationNumericAtom (model : FlatModel) (rowGroup : GroupPath)
     (expression : Expr) (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) :
     Lowering SurfaceNumericComputationAtom := do
   let surface ← lower

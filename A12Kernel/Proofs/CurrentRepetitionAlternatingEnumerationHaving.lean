@@ -1,6 +1,16 @@
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
-import A12Kernel.Proofs.AddressedEnumerationComputation
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
+public import A12Kernel.Proofs.AddressedEnumerationComputation
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
+import all A12Kernel.Proofs.AddressedEnumerationComputation
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+import all A12Kernel.Semantics.Observation
+import all A12Kernel.Elaboration.AddressedNumberField
+
+@[expose] public section
 
 /-! # Four-stage CurrentRepetition Number/String/Number/Enumeration laws -/
 

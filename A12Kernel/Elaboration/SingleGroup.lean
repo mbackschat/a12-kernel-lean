@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Semantics.Iteration
-import A12Kernel.Semantics.GroupReference
+module
+
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Semantics.Iteration
+public import A12Kernel.Semantics.GroupReference
+
+@[expose] public section
 
 /-! # Shared checked group-reference and one-group Number boundaries -/
 
@@ -374,7 +378,7 @@ private def FlatModel.resolveFixedGroupReferenceWith (model : FlatModel)
 
 /-- Resolve the established scalar fixed-group boundary. A group below repeatable ancestry still
 requires a carrier that explicitly opts into rule-bound scope. -/
-def FlatModel.resolveFixedGroupReference (model : FlatModel)
+@[no_expose] def FlatModel.resolveFixedGroupReference (model : FlatModel)
     (declaringGroup : GroupPath) (surface : SurfaceGroupReference)
     (writtenGroup? : Option GroupPath := none) :
     Except FixedGroupReferenceError ResolvedGroupReference :=
@@ -382,7 +386,7 @@ def FlatModel.resolveFixedGroupReference (model : FlatModel)
 
 /-- Resolve a fixed child for a carrier measured to consume the error field's exact repeatable
 scope. Name resolution remains at the declaring group; addressed consumers preserve the scope. -/
-def FlatModel.resolveRuleBoundFixedGroupReference (model : FlatModel)
+@[no_expose] def FlatModel.resolveRuleBoundFixedGroupReference (model : FlatModel)
     (declaringGroup : GroupPath) (surface : SurfaceGroupReference)
     (writtenGroup? : Option GroupPath := none) :
     Except FixedGroupReferenceError ResolvedGroupReference :=
@@ -390,7 +394,7 @@ def FlatModel.resolveRuleBoundFixedGroupReference (model : FlatModel)
 
 /-- Resolve a group operand of the field-fill count or a field-fill quantifier, which also admits the
 repeatable group whose row the error field binds (`FixedGroupScopePolicy.fieldFillRow`). -/
-def FlatModel.resolveFieldFillRowGroupReference (model : FlatModel)
+@[no_expose] def FlatModel.resolveFieldFillRowGroupReference (model : FlatModel)
     (declaringGroup : GroupPath) (surface : SurfaceGroupReference)
     (writtenGroup? : Option GroupPath := none) :
     Except FixedGroupReferenceError ResolvedGroupReference :=
@@ -416,21 +420,21 @@ def FixedGroupReadScope.resolve (scope : FixedGroupReadScope) (model : FlatModel
 /-- Resolve a fixed group operand of a validation carrier whose measured admission covers the
 repeatable root its rule sits in as well as a fixed child of the rule's group
 ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-24c-group-operand-walk)). -/
-def FlatModel.resolveValidationBoundFixedGroupReference (model : FlatModel)
+@[no_expose] def FlatModel.resolveValidationBoundFixedGroupReference (model : FlatModel)
     (declaringGroup : GroupPath) (surface : SurfaceGroupReference)
     (writtenGroup : GroupPath := declaringGroup) :
     Except FixedGroupReferenceError ResolvedGroupReference :=
   model.resolveFixedGroupReferenceWith .validationBound declaringGroup surface (some writtenGroup)
 
 /-- Resolve a fixed group operand of a computation, its target's scope binding the levels it holds. -/
-def FlatModel.resolveFixedTargetGroupReference (model : FlatModel)
+@[no_expose] def FlatModel.resolveFixedTargetGroupReference (model : FlatModel)
     (declaringGroup targetGroup : GroupPath) (surface : SurfaceGroupReference) :
     Except FixedGroupReferenceError ResolvedGroupReference :=
   model.resolveFixedGroupReferenceWith (.fixedTarget targetGroup) declaringGroup surface
 
 /-- Resolve a fixed group operand of a fixed-target entity list, leaving its levels to the list's
     unbound-level gate. -/
-def FlatModel.resolveFixedTargetListGroupReference (model : FlatModel)
+@[no_expose] def FlatModel.resolveFixedTargetListGroupReference (model : FlatModel)
     (declaringGroup : GroupPath) (surface : SurfaceGroupReference) :
     Except FixedGroupReferenceError ResolvedGroupReference :=
   model.resolveFixedGroupReferenceWith .fixedTargetList declaringGroup surface
@@ -448,7 +452,7 @@ def FlatModel.resolveRuleBoundFixedGroupReferences (model : FlatModel)
         (← model.resolveRuleBoundFixedGroupReferences declaringGroup remaining))
 
 /-- Resolve a validation group count's fixed operands in authored order, under `groupCountRow`. -/
-def FlatModel.resolveValidationBoundFixedGroupReferences (model : FlatModel)
+@[no_expose] def FlatModel.resolveValidationBoundFixedGroupReferences (model : FlatModel)
     (declaringGroup writtenGroup : GroupPath) :
     List SurfaceGroupReference →
       Except FixedGroupReferenceError (List ResolvedGroupReference)

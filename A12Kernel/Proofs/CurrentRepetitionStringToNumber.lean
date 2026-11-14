@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CurrentRepetitionStringToNumber
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionStringToNumber
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.CurrentRepetitionStringToNumber
+import all A12Kernel.Proofs.ComputationFormalInput
+
+@[expose] public section
 
 /-! # CurrentRepetition String-to-Number cascade laws -/
 

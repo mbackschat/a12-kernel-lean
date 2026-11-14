@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
-import A12Kernel.Elaboration.NumericComputation.RunApplication
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
+public meta import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public meta import A12Kernel.Elaboration.NumericComputation.RunApplication
+
+@[expose] public section
 
 /-! # Four-stage CurrentRepetition Number/String/Number/Enumeration locks -/
 

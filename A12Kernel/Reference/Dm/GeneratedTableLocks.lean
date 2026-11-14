@@ -1,8 +1,17 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.GeneratedComputationRule
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public meta import A12Kernel.Reference.Dm.GeneratedComputationRule
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # Generated validation of Boolean alternative tables and keyed field-fill guards
 

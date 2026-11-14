@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Reference.Dm.GeneratedComputationRule
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+
+@[expose] public section
 
 /-! # The static verdict of one computation
 

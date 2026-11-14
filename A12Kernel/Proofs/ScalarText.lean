@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.ScalarText
+module
+
+public import A12Kernel.Semantics.ScalarText
+import all A12Kernel.Semantics.ScalarText
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Canonical stored Boolean and Confirm text laws -/
 

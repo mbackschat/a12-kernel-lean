@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.ValidationCondition.Core
-import A12Kernel.Elaboration.PartialEntityValueList
-import A12Kernel.Elaboration.PartialFieldFill
-import A12Kernel.Elaboration.StringExpression.Partial
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Core
+public import A12Kernel.Elaboration.PartialEntityValueList
+public import A12Kernel.Elaboration.PartialFieldFill
+public import A12Kernel.Elaboration.StringExpression.Partial
+
+@[expose] public section
 
 /-! # Checked validation-leaf evaluation
 
@@ -282,7 +286,7 @@ private def partialKeyedStarStates (operator : StarredGroupFillQuantifier)
 
 /-- Delay presence reads until the predicate reaches their authored position. Selected fixed
 groups share the scalar state query; selected stars retain the lower declared extent. -/
-def partialGroupOperandStates? (operator : GroupFillQuantifier)
+@[no_expose] def partialGroupOperandStates? (operator : GroupFillQuantifier)
     (context : AddressedValidationEvaluationContext model) (scope : ValidationRelevanceScope)
     (isRelevant : FlatRelevance) (resolveGroup : PartialGroupResolver)
     (operand : ResolvedGroupListOperand model) :
@@ -342,7 +346,7 @@ private def scanPartialGroupReaders (operator : GroupFillQuantifier)
 /-- The mixed predicate checks the positive witness before searching for a settled empty
 operand; unavailable peers do not erase either witness (RuntimeController entity-list helpers,
 spec/10 §5). The two passes retain the Kernel's reached-read order. -/
-def evalPartialGroupReaders (operator : GroupFillQuantifier)
+@[no_expose] def evalPartialGroupReaders (operator : GroupFillQuantifier)
     (readers : List (Unit → Except CheckedAddressingError (List GroupListPresenceState))) :
     Except CheckedAddressingError Verdict := do
   if operator == .groupsNotCollectivelyFilled then
@@ -352,7 +356,7 @@ def evalPartialGroupReaders (operator : GroupFillQuantifier)
   else scanPartialGroupReaders operator readers
 
 /-- Evaluate one partial addressed leaf. `isRelevant` is read as given: the public rule entry adds model globals before normalizing it, so only a caller bypassing that entry can exclude a global source. The caller supplies the sole relevance-selected group-product query; `none` is structural unsupported information, not semantic UNKNOWN. A reached but nonrelevant supported source returns the family's exact UNKNOWN result. A missing RNU result means that partial relevance excluded the current composite key, while a mismatched result is a structural preparation error. -/
-def evalAddressedPartial?
+@[no_expose] def evalAddressedPartial?
     (context : AddressedValidationEvaluationContext model)
     (scope : ValidationRelevanceScope)
     (isRelevant : FlatRelevance)
@@ -490,7 +494,7 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
   | .legacy _ _ | .partialView _ _ => .error (.inl (.checkedDocumentRequired []))
 
 /-- Evaluate one addressed leaf through the same relevance rules. Ordered numeric and starred group-list sources preserve structural addressing failures; direct scalar/group leaves remain the exact pure evaluator lifted into that channel. -/
-def evalAddressed (context : AddressedValidationEvaluationContext model) :
+@[no_expose] def evalAddressed (context : AddressedValidationEvaluationContext model) :
     ValidationConditionLeaf model → Except CheckedAddressingError Verdict
   | .flat condition => do
       if !(ValidationConditionLeaf.flat (model := model) condition).requiresAddressedValidation then

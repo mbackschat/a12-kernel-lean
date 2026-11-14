@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+
+@[expose] public section
 
 /-! # CurrentRepetition alternating-chain transition relation
 

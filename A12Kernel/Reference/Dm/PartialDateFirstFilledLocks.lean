@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.Compute
+module
+
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+
+@[expose] public section
 
 namespace A12Kernel.Dm.PartialDateFirstFilledLocks
 open Lean A12Kernel

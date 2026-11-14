@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.CalendarArithmetic
-import A12Kernel.Semantics.DateTimeDayDifference
+module
+
+public import A12Kernel.Semantics.CalendarArithmetic
+public meta import A12Kernel.Semantics.CalendarArithmetic
+public import A12Kernel.Semantics.DateTimeDayDifference
+public meta import A12Kernel.Semantics.DateTimeDayDifference
+
+@[expose] public section
 
 /-! # Model-zone calendar shift and completed-period locks (kernel 31.1.1)
 

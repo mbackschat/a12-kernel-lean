@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.AddressedDateFromDateTime
+module
+
+public import A12Kernel.Elaboration.AddressedDateFromDateTime
+import all A12Kernel.Elaboration.AddressedDateFromDateTime
+import all A12Kernel.Elaboration.DateFromDateTime
+
+@[expose] public section
 
 /-! # Checked `DateFromDateTime` computation laws -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericTolerance
+module
+
+public import A12Kernel.Semantics.NumericTolerance
+public meta import A12Kernel.Semantics.NumericTolerance
+
+@[expose] public section
 
 /-! # Fixed numeric-tolerance separating cases -/
 

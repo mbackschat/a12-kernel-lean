@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericComputation
+module
+
+public import A12Kernel.Elaboration.NumericComputation
+public meta import A12Kernel.Elaboration.NumericComputation
+
+@[expose] public section
 
 /-! # Static admission of a starred group-count operand in the computation arm
 

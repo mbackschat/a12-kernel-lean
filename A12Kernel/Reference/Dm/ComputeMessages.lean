@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.ModelComputation
-import A12Kernel.Elaboration.OverRepetitionFindings
+module
+
+public import A12Kernel.Reference.Dm.ModelComputation
+public import A12Kernel.Elaboration.OverRepetitionFindings
+
+@[expose] public section
 
 /-! # A computation call's formal-error channel, through the reader
 
@@ -95,7 +99,7 @@ private def targetReport : MixedComputationOutcome → CellAddr × Bool × Bool
 
 /-- The residual formal-error channel of one checked call, sorted, since order is not compared. A plan
 whose input selection does not bind has no channel, though its run already required that binding. -/
-def computationMessages (model : FlatModel) (patterns : PreparedFlatStringPatterns model compilePattern)
+@[no_expose] def computationMessages (model : FlatModel) (patterns : PreparedFlatStringPatterns model compilePattern)
     (checked : CheckedDocument model) (plan : CheckedMixedComputationPlan model compilePattern)
     (result : MixedComputationCheckedResult) : Option (List ComputedMessage) := do
   let inputPlan ← plan.formalInputPlan.toOption

@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CivilDateCoordinate
-import A12Kernel.Document
+module
+
+public import A12Kernel.Semantics.CivilDateCoordinate
+public import A12Kernel.Document
+
+@[expose] public section
 
 /-! # Decoded DateTime and selected instant semantics
 

@@ -1,6 +1,10 @@
-import A12Kernel.Basic
-import A12Kernel.Elaboration.Flat.Types
-import A12Kernel.Reference.StrictJson
+module
+
+public import A12Kernel.Basic
+public import A12Kernel.Elaboration.Flat.Types
+public import A12Kernel.Reference.StrictJson
+
+@[expose] public section
 
 /-! # Protocol support vocabulary and public limits -/
 

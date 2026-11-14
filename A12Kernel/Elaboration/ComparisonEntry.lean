@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Types
+module
+
+public import A12Kernel.Elaboration.Flat.Types
+
+@[expose] public section
 
 /-! # Comparison entry before operand-family checks
 

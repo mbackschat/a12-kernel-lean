@@ -1,5 +1,7 @@
-import A12Kernel.Conformance.Elaboration.Static
-import A12Kernel.Conformance.Elaboration.Runtime
+module
+
+public import A12Kernel.Conformance.Elaboration.Static
+public import A12Kernel.Conformance.Elaboration.Runtime
 
 /-! # Checked flat elaboration locks
 

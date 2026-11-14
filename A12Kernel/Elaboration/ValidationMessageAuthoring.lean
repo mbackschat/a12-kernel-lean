@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationMessageTypes
+module
+
+public import A12Kernel.Elaboration.ValidationMessageTypes
+
+@[expose] public section
 
 /-! # Checked authoring for validation-message templates
 
@@ -332,7 +336,7 @@ fault met after a complete parent walk waits for the walk's check and the lookup
 before it, so `$#..Wrong/$` draws the turning-point class and `$#../Nope/$` the group class rather than
 the truncated one. `keyCheck` is the outcome of a key's events, which the caller resolves on this
 position's classes. -/
-def checkMessageGroup {model : FlatModel} (condition : ValidationMessageCondition model)
+@[no_expose] def checkMessageGroup {model : FlatModel} (condition : ValidationMessageCondition model)
     (parameter : String) (authored : AuthoredMessageGroup)
     (remainder : MessageGroupRemainder := .none)
     (keyCheck : Except ValidationMessageTemplateError (Option CheckedSemanticIndexKey) := .ok none) :
@@ -700,7 +704,7 @@ refusal for each parameter that fails, in written order. The Kernel's service pa
 its own and reports each one's first failure, so `$Nope$ and $Nope2$` draws two
 ([checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-parameter-decoder)). The codeless
 repertoire finding is not among them; `withMessageRepertoire` keeps it beside the first. -/
-def validationMessageTemplateRefusals (model : FlatModel)
+@[no_expose] def validationMessageTemplateRefusals (model : FlatModel)
     (profile : ValidationMessageKeywordProfile)
     (condition : ValidationMessageCondition model) (source : String) :
     List ValidationMessageTemplateError :=
@@ -713,7 +717,7 @@ def validationMessageTemplateRefusals (model : FlatModel)
 
 /-- Check a rule message's template. A refused template reports its first refusal in written order;
 `validationMessageTemplateRefusals` lists the rest. -/
-def elaborateValidationMessageTemplate (model : FlatModel)
+@[no_expose] def elaborateValidationMessageTemplate (model : FlatModel)
     (profile : ValidationMessageKeywordProfile)
     (condition : ValidationMessageCondition model) (source : String) :
     Except ValidationMessageTemplateError

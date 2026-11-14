@@ -1,13 +1,17 @@
-import A12Kernel.Semantics.FlatComparisonInputs
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.Iteration
-import A12Kernel.Semantics.NumericExpression
-import A12Kernel.Semantics.NumericConversion
-import A12Kernel.Semantics.DateDifferenceSource
-import A12Kernel.Semantics.DateTimeDifference
-import A12Kernel.Semantics.NumericAggregate
-import A12Kernel.Semantics.CalendarExpression
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Semantics.FlatComparisonInputs
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.Iteration
+public import A12Kernel.Semantics.NumericExpression
+public import A12Kernel.Semantics.NumericConversion
+public import A12Kernel.Semantics.DateDifferenceSource
+public import A12Kernel.Semantics.DateTimeDifference
+public import A12Kernel.Semantics.NumericAggregate
+public import A12Kernel.Semantics.CalendarExpression
+public import A12Kernel.Semantics.ComputationCondition
+
+@[expose] public section
 
 /-! Correlated operand identities, binding frames and caller-owned read capabilities. -/
 

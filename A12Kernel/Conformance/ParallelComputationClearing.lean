@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ParallelComputationClearing
+module
+
+public import A12Kernel.Semantics.ParallelComputationClearing
+public meta import A12Kernel.Semantics.ParallelComputationClearing
+
+@[expose] public section
 
 /-! # Parallel-computation clearing locks -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumberToStringComputationRun
+module
+
+public import A12Kernel.Elaboration.NumberToStringComputationRun
+public meta import A12Kernel.Elaboration.NumberToStringComputationRun
+
+@[expose] public section
 
 /-! # Number-to-String computation-run locks
 

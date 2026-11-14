@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Semantics.StringCascade
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.StringAlternatives — one resolved String alternative table
 

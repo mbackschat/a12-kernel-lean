@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ParallelFieldPair
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ParallelFieldPair
+public import A12Kernel.Elaboration.ValidationRule
+
+public section
 
 /-! # Bounded checked parallel presence rules
 

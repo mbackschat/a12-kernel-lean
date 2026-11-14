@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.DateRangeComparison
-import A12Kernel.Semantics.TemporalTarget
-import A12Kernel.Semantics.PartialDate
+module
+
+public import A12Kernel.Semantics.DateRangeComparison
+public import A12Kernel.Semantics.TemporalTarget
+public import A12Kernel.Semantics.PartialDate
+
+@[expose] public section
 
 namespace A12Kernel
 

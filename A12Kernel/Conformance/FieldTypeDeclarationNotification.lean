@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+module
+
+public import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public meta import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+
+@[expose] public section
 
 /-! # Locks on the notifications a field's type declaration raises
 

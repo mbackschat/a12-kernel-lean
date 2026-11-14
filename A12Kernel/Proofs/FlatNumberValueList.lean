@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.FlatValidation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.FlatValidation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.FlatNumberValueList — checked Number list laws -/
 

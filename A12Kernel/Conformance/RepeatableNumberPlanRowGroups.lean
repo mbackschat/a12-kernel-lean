@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberPlan
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberPlan
+public meta import A12Kernel.Elaboration.RepeatableNumberPlan
+
+@[expose] public section
 
 /-! # Authored repeatable Number plan locks: group operands read from inside a row
 

@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.LowerCore
+public meta import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # How the DM-JSON readers bind non-text members, and how a date constant is typed
 

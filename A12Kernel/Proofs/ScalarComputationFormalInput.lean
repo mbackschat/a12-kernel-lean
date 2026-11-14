@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.ScalarComputationFormalInput
-import A12Kernel.Proofs.ComputationFormalInput
-import A12Kernel.Proofs.ScalarComputationRun
-import A12Kernel.Proofs.ScalarComputationRunResult
+module
+
+public import A12Kernel.Elaboration.ScalarComputationFormalInput
+public import A12Kernel.Proofs.ComputationFormalInput
+public import A12Kernel.Proofs.ScalarComputationRun
+public import A12Kernel.Proofs.ScalarComputationRunResult
+import all A12Kernel.Elaboration.ScalarComputationFormalInput
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Proofs.ScalarComputationRun
+import all A12Kernel.Proofs.ScalarComputationRunResult
+
+@[expose] public section
 
 /-! # Finite mixed scalar formal-input laws -/
 

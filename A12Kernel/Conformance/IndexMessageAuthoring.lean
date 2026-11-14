@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.MessageParameterSyntax
+module
+
+public import A12Kernel.Elaboration.MessageParameterSyntax
+public meta import A12Kernel.Elaboration.MessageParameterSyntax
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.IndexMessageAuthoring
 

@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.StringAlternatives
+module
+
+public import A12Kernel.Semantics.StringAlternatives
+public meta import A12Kernel.Semantics.StringAlternatives
+
+@[expose] public section
 
 /-! # Resolved String-alternative executable locks
 

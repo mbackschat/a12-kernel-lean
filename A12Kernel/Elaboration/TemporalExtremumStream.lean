@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.TemporalExtremumOperands
-import A12Kernel.Semantics.TimeAggregate
-import A12Kernel.Semantics.DateTimeAggregate
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.TemporalExtremumOperands
+public import A12Kernel.Semantics.TimeAggregate
+public import A12Kernel.Semantics.DateTimeAggregate
+public import A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.TemporalExtremumStream — reading an admitted extremum's operands into the fold
 
@@ -116,7 +120,7 @@ private def declaredComponents (shared : TemporalComponents)
     operand's declaration does not. A projection that masks unnamed components must therefore ask
     the operand rather than the list, or it reads a cell component no declaration named. Readers
     whose element type needs no masking ignore the argument. -/
-def readSideWith (expected : TemporalComponents)
+@[no_expose] def readSideWith (expected : TemporalComponents)
     (project : FlatFieldDecl → CellObservation → SimpleComparisonOperand α)
     (admitted : CheckedTemporalExtremumOperands model)
     (context : FlatContext) (phase : Phase) :
@@ -175,7 +179,7 @@ def omittingDateExtremumArm {model : FlatModel}
   if admitted.components.year then .dated else .yearless
 
 /-- Read one admitted **year-bearing** component-omitting Date list into its fold side. -/
-def readMaskedDateSide (admitted : CheckedTemporalExtremumOperands model)
+@[no_expose] def readMaskedDateSide (admitted : CheckedTemporalExtremumOperands model)
     (baseYear : Option Int) (context : FlatContext) (phase : Phase) :
     Except TemporalExtremumStreamError ResolvedDateAggregateSide :=
   readSideWith admitted.components
@@ -191,7 +195,7 @@ def evalMaskedDate (admitted : CheckedTemporalExtremumOperands model)
   pure (evalDateExtremumAggregate op (← readMaskedDateSide admitted baseYear context phase))
 
 /-- Read one admitted **yearless** Date list into its fold side. -/
-def readYearlessDateSide (admitted : CheckedTemporalExtremumOperands model)
+@[no_expose] def readYearlessDateSide (admitted : CheckedTemporalExtremumOperands model)
     (context : FlatContext) (phase : Phase) :
     Except TemporalExtremumStreamError ResolvedYearlessDateAggregateSide :=
   readSideWith admitted.components
@@ -335,7 +339,7 @@ def selectedSide (source : ResolvedFieldEntityOperand model)
     the fold's left-biased tie and its first-unavailable report depend on. The two markers are the
     disjunction over the resolved operands, because either one anywhere in the list weakens the whole
     selection's given-ness. -/
-def readAddressedSideWith (expected : TemporalComponents)
+@[no_expose] def readAddressedSideWith (expected : TemporalComponents)
     (project : CellObservation → SimpleComparisonOperand α)
     (admitted : CheckedTemporalExtremumOperands model)
     (document : CheckedDocument model) (outer : Env) (phase : Phase)

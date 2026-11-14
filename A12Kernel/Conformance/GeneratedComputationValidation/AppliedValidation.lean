@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+
+@[expose] public section
 
 /-! # Generated-computation application followed by generated validation -/
 

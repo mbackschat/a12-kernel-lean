@@ -1,13 +1,17 @@
-import A12Kernel.Elaboration.CustomCondition
-import A12Kernel.Elaboration.ParallelFieldPair
-import A12Kernel.Elaboration.ParallelInstanceView
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Semantics.NumericExpression
-import A12Kernel.Semantics.ValidationFillQuantifier
-import A12Kernel.Elaboration.IterationGuard
-import A12Kernel.Elaboration.ErrorTargetDeclaration
-import A12Kernel.Elaboration.NumericAggregate.Fields
-import A12Kernel.Elaboration.TemporalNumericInput
+module
+
+public import A12Kernel.Elaboration.CustomCondition
+public import A12Kernel.Elaboration.ParallelFieldPair
+public import A12Kernel.Elaboration.ParallelInstanceView
+public import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Semantics.NumericExpression
+public import A12Kernel.Semantics.ValidationFillQuantifier
+public import A12Kernel.Elaboration.IterationGuard
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public import A12Kernel.Elaboration.NumericAggregate.Fields
+public import A12Kernel.Elaboration.TemporalNumericInput
+
+public section
 
 /-! # Parallel validation over one checked field/group pair
 

@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.GeneratedComputationRule
+module
+
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public meta import A12Kernel.Reference.Dm.GeneratedComputationRule
+
+@[expose] public section
 
 /-! # A computation's declared code and its suppression members
 

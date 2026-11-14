@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Semantics.NumericAggregate
+public meta import A12Kernel.Semantics.NumericAggregate
+
+@[expose] public section
 
 /-! # Resolved Number aggregate executable locks
 

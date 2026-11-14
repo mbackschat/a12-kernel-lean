@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
-import A12Kernel.Elaboration.AddressedRangeAsNumber
-import A12Kernel.Elaboration.AddressedNumberAbs
-import A12Kernel.Elaboration.AddressedNumberRound
-import A12Kernel.Elaboration.AddressedNumberExtremum
+module
+
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public import A12Kernel.Elaboration.AddressedRangeAsNumber
+public import A12Kernel.Elaboration.AddressedNumberAbs
+public import A12Kernel.Elaboration.AddressedNumberRound
+public import A12Kernel.Elaboration.AddressedNumberExtremum
+
+@[expose] public section
 
 /-! # Bounded addressed numeric-operation Analyze/Transform view
 
@@ -162,7 +166,7 @@ private def extremumOperandIdentity :
   | .literal decoded => .literal decoded
 
 /-- Analyze exact read/write identity, repeatable scope, target policy, and conversion parameters without reconstructing an expression. -/
-def analyze :
+@[no_expose] def analyze :
     CheckedAddressedNumericOperation model → AddressedNumericOperationAnalysis
   | .fieldValueAsNumber operation => {
       targetField := operation.placement.targetField

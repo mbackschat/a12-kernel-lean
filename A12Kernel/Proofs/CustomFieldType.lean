@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.CustomFieldType
+module
+
+public import A12Kernel.Semantics.CustomFieldType
+import all A12Kernel.Semantics.CustomFieldType
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldType — registered validator observation laws -/
 

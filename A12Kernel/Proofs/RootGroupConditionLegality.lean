@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RootGroupConditionLegality
+module
+
+public import A12Kernel.Elaboration.RootGroupConditionLegality
+import all A12Kernel.Elaboration.RootGroupConditionLegality
+
+@[expose] public section
 
 /-! # Form- and row-level construct laws
 

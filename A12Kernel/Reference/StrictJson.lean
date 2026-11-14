@@ -1,4 +1,9 @@
-import Lean.Data.Json.Parser
+module
+
+public import Lean.Data.Json.Parser
+public meta import Lean.Data.Json.Parser
+
+@[expose] public section
 
 /-! # Strict JSON parsing
 
@@ -224,7 +229,7 @@ private def parseAfterSafety (input : String) : Except Error Lean.Json :=
       | .ok (some name) => .error (.duplicateMember name)
       | .ok none => .ok json
 
-def parse (input : String) : Except Error Lean.Json := do
+@[no_expose] def parse (input : String) : Except Error Lean.Json := do
   safetyPreflight false input
   parseAfterSafety input
 
@@ -232,7 +237,7 @@ def parse (input : String) : Except Error Lean.Json := do
 resource guards as normalized protocol JSON, while additionally admitting canonical signed
 integers. Evidence projections may contain typed negative operands; protocol v1 transports
 exact A12 decimals as strings and therefore continues to reject every signed JSON number. -/
-def parseEvidence (input : String) : Except Error Lean.Json := do
+@[no_expose] def parseEvidence (input : String) : Except Error Lean.Json := do
   safetyPreflight true input
   parseAfterSafety input
 

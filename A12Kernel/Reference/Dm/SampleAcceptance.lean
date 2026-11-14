@@ -1,9 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.LocalizedTextBinding
-import A12Kernel.Reference.Dm.GeneratedComputationRule
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.LocalizedTextBinding
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+
+@[expose] public section
 
 /-! # Message-free and error-free acceptance of a document
 

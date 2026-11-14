@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.NumericAggregate
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.Iteration — single-level star and uncorrelated Having
 
@@ -126,7 +130,7 @@ private def equalityHolds (op : EqualityOp) (left right : Rat) : Bool :=
 
 /-- Truth-only comparison used by the first external selection witnesses. Filtered-star
     polarity is intentionally deferred until directional fillability is modeled. -/
-def SingleStar.evalSumEquality (star : SingleStar)
+@[no_expose] def SingleStar.evalSumEquality (star : SingleStar)
     (context : SingleGroupValidationContext) (op : EqualityOp) (expected : Rat) : K :=
   match star.sumSelected context with
   | .value actual => if equalityHolds op actual expected then .tru else .fls

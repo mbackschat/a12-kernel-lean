@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+import all A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+import all A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+
+@[expose] public section
 
 /-! # Aggregate-to-repeatable Number cascade laws -/
 

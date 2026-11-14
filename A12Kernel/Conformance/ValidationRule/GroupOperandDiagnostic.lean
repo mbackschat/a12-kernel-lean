@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationRuleGroupOperand
-import A12Kernel.Elaboration.SemanticIndex
+module
+
+public import A12Kernel.Elaboration.ValidationRuleGroupOperand
+public meta import A12Kernel.Elaboration.ValidationRuleGroupOperand
+public import A12Kernel.Elaboration.SemanticIndex
+public meta import A12Kernel.Elaboration.SemanticIndex
+
+@[expose] public section
 
 /-! # Rule-owned unstarred repeatable group diagnostic matrix -/
 

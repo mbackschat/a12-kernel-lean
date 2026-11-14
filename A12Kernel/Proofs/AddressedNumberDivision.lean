@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumberField
-import A12Kernel.Elaboration.AddressedNumberDivision
+module
+
+public import A12Kernel.Proofs.AddressedNumberField
+public import A12Kernel.Elaboration.AddressedNumberDivision
+import all A12Kernel.Proofs.AddressedNumberField
+import all A12Kernel.Elaboration.AddressedNumberDivision
+
+@[expose] public section
 
 /-! # Repeatable direct-Number division certificate -/
 

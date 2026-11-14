@@ -1,12 +1,16 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.NumericExpression
-import A12Kernel.Semantics.FlatComparisonInputs
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.ComputationFillQuantifier
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.GroupReference
-import A12Kernel.Semantics.ComputationGroupDependency
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.NumericExpression
+public import A12Kernel.Semantics.FlatComparisonInputs
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.ComputationFillQuantifier
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.GroupReference
+public import A12Kernel.Semantics.ComputationGroupDependency
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.ComputationCondition — checked computation control
 

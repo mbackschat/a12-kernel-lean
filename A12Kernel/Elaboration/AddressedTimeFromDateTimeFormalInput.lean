@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedTimeFromDateTime
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedTimeFromDateTime
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Checked formal inputs for addressed `TimeFromDateTime` -/
 

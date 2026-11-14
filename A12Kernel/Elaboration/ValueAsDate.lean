@@ -1,12 +1,16 @@
-import A12Kernel.Elaboration.PartialDateInput
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.TemporalShiftAmount
-import A12Kernel.Semantics.DateComparison
-import A12Kernel.Semantics.DateDifference
-import A12Kernel.Semantics.DateShift
-import A12Kernel.Semantics.NumericComputationResult
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.TimeConstruction
+module
+
+public import A12Kernel.Elaboration.PartialDateInput
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.TemporalShiftAmount
+public import A12Kernel.Semantics.DateComparison
+public import A12Kernel.Semantics.DateDifference
+public import A12Kernel.Semantics.DateShift
+public import A12Kernel.Semantics.NumericComputationResult
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.TimeConstruction
+
+@[expose] public section
 
 /-! # Checked partial-Date `ValueAsDate`
 
@@ -35,24 +39,24 @@ private def ofValue? (mode : TemporalPartialMode)
     none
 
 /-- Admit a fully known value under any partial precision. -/
-def ofFull? (mode : TemporalPartialMode) (date : FullDate) :
+@[no_expose] def ofFull? (mode : TemporalPartialMode) (date : FullDate) :
     Option (AdmittedPartiallyKnownDate mode) :=
   ofValue? mode (.full date)
 
 /-- Admit a literal omitted day only under a precision that permits it. -/
-def ofOmittedDay? (mode : TemporalPartialMode)
+@[no_expose] def ofOmittedDay? (mode : TemporalPartialMode)
     (year : Int) (month : Nat) : Option (AdmittedPartiallyKnownDate mode) := do
   let date ← OmittedDayDate.ofYearMonth? year month
   ofValue? mode (.omittedDay date)
 
 /-- Admit a literal omitted month-and-day only under `MONTH_OPTIONAL` or `YEAR_OPTIONAL`. -/
-def ofOmittedMonth? (mode : TemporalPartialMode)
+@[no_expose] def ofOmittedMonth? (mode : TemporalPartialMode)
     (year : Int) : Option (AdmittedPartiallyKnownDate mode) := do
   let date ← OmittedMonthDate.ofYear? year
   ofValue? mode (.omittedMonth date)
 
 /-- Admit the all-zero unknown-year shape only under `YEAR_OPTIONAL`. -/
-def unknownYear? (mode : TemporalPartialMode) :
+@[no_expose] def unknownYear? (mode : TemporalPartialMode) :
     Option (AdmittedPartiallyKnownDate mode) :=
   ofValue? mode .omittedYear
 
@@ -432,7 +436,7 @@ private def evaluateAvailable (checked : CheckedValueAsDateDifference model)
       pure (.operand (.unknown cause))
 
 /-- Evaluate formal reads in authored order, then apply the runtime helper's non-relevant, empty, and completed-period precedence. A formally unavailable first operand in computation stops the evaluation before a constant without an instant in second position is reached, while validation still reaches it (spec/05 §2.8). -/
-def evaluate (checked : CheckedValueAsDateDifference model)
+@[no_expose] def evaluate (checked : CheckedValueAsDateDifference model)
     (phase : Phase)
     (cell : CheckedCell
       (AdmittedPartiallyKnownDate checked.source.policy.partialMode))
@@ -585,7 +589,7 @@ private def combine (checked : CheckedValueAsDateTime model)
           | _, .unavailable cause => .unavailable cause
 
 /-- Read Date before one reason-bearing Time operand, then apply the runtime constructor's non-relevance, missingness, and zone-resolution distinctions. -/
-def evaluateOperand (checked : CheckedValueAsDateTime model)
+@[no_expose] def evaluateOperand (checked : CheckedValueAsDateTime model)
     (phase : Phase)
     (cell : CheckedCell
       (AdmittedPartiallyKnownDate checked.source.policy.partialMode))

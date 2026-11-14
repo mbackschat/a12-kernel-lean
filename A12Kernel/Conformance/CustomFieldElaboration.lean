@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CustomField
+module
+
+public import A12Kernel.Elaboration.CustomField
+public meta import A12Kernel.Elaboration.CustomField
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CustomFieldElaboration — flat custom declaration locks -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedFieldValueAsString
+module
+
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+public meta import A12Kernel.Elaboration.AddressedFieldValueAsString
+
+@[expose] public section
 
 /-! # Addressed `FieldValueAsString` locks
 

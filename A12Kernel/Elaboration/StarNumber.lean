@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.StarPath
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.StarPath
+
+@[expose] public section
 
 /-! # Checked nested Number-star consumption -/
 

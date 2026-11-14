@@ -1,4 +1,8 @@
-import A12Kernel.Evidence.StringComputationProjection
+module
+
+public import A12Kernel.Evidence.StringComputationProjection
+
+@[expose] public section
 
 /-! # Compact root-String evidence mutation locks
 
@@ -50,7 +54,7 @@ private def expectMismatches (label : String) (expected : List String)
         throw (IO.userError s!"{label}: mismatched {repr actual}, expected {repr expected}")
       else pure ()
 
-def checkIo (root : System.FilePath) : IO Unit := do
+@[no_expose] def checkIo (root : System.FilePath) : IO Unit := do
   let cases ← loadCases root
   expectMismatches "natural String replay" [] naturalRunner cases
   expectMismatches "validation-style row gate"

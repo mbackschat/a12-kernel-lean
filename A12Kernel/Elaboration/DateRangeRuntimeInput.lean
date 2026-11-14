@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateRangeTargetPresentation
-import A12Kernel.Elaboration.Flat.Model
+module
+
+public import A12Kernel.Elaboration.DateRangeTargetPresentation
+public import A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -74,7 +78,7 @@ private def computationParts (year : Int) : DateRangeCellValue → DateParts × 
 /-- Render a computation through the target's shared policy, then check that runtime text.
 The crossed-interpretation probe in spec/05 §8 distinguishes a valid source from an invalid
 target attempt and its dependent poison. Declared source/target admission remains separate. -/
-def FlatModel.evaluateDateRangeTarget (model : FlatModel) (target : FieldId)
+@[no_expose] def FlatModel.evaluateDateRangeTarget (model : FlatModel) (target : FieldId)
     (result : DateRangeComputationResult) :
     Except DateRangeTargetEvaluationFault DateRangeTargetOutcome := do
   match result with

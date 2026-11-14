@@ -1,6 +1,14 @@
-import A12Kernel.Proofs.ValidationCondition
-import A12Kernel.Proofs.NumericComparison
-import A12Kernel.Proofs.Verdict
+module
+
+public import A12Kernel.Proofs.ValidationCondition
+public import A12Kernel.Proofs.NumericComparison
+public import A12Kernel.Proofs.Verdict
+import all A12Kernel.Proofs.ValidationCondition
+import all A12Kernel.Proofs.NumericComparison
+import all A12Kernel.Proofs.Verdict
+import all A12Kernel.Elaboration.CurrentRepetition
+
+@[expose] public section
 
 /-! # Checked CurrentRepetition laws -/
 

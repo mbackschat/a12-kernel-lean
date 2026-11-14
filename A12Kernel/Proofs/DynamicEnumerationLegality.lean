@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DynamicEnumerationLegality
+module
+
+public import A12Kernel.Elaboration.DynamicEnumerationLegality
+import all A12Kernel.Elaboration.DynamicEnumerationLegality
+
+@[expose] public section
 
 /-! # Dynamic-enumeration legality laws
 

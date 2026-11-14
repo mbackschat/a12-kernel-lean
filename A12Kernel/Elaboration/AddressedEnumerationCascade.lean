@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+public section
 
 /-! # Exact-row Enumeration computation cascade
 

@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TokenEntityGroup
+module
+
+public import A12Kernel.Elaboration.TokenEntityGroup
+
+public section
 
 namespace A12Kernel
 

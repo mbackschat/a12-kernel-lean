@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Semantics.NumericExpression
+module
+
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Semantics.NumericExpression
+
+public section
 
 namespace A12Kernel
 

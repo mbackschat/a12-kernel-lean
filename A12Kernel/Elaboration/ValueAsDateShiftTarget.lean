@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.FullDateComputationApplication
-import A12Kernel.Elaboration.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.FullDateComputationApplication
+public import A12Kernel.Elaboration.ValueAsDate
+
+@[expose] public section
 
 /-! # Partial-Date shift into a checked Date target
 

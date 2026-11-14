@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.AddressedNumericLeaf
-import A12Kernel.Elaboration.AddressedNumberField
+module
+
+public import A12Kernel.Proofs.AddressedNumericLeaf
+public import A12Kernel.Elaboration.AddressedNumberField
+import all A12Kernel.Proofs.AddressedNumericLeaf
+import all A12Kernel.Elaboration.AddressedNumberField
+
+@[expose] public section
 
 /-! # Repeatable direct Number-field certificate -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TokenDistinctCount
+module
+
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+
+@[expose] public section
 
 /-! # Token distinct-count conformance locks -/
 

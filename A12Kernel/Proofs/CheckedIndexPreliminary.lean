@@ -1,4 +1,12 @@
-import A12Kernel.Elaboration.CheckedIndexPreliminary
+module
+
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+import all A12Kernel.Elaboration.CheckedIndexPreliminary
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.ValidationRelevance
+import all A12Kernel.Elaboration.GroupPresenceInput
+
+@[expose] public section
 
 /-! # Checked full and partial generated-preliminary laws -/
 
@@ -72,7 +80,7 @@ theorem checkedIndexPreliminary_default_read
       preliminary.readAuthoredValidation address := by
   rfl
 
-private theorem checkedPartialPreliminary_annotation_preserves_parsed
+theorem checkedPartialPreliminary_annotation_preserves_parsed
     (view : CheckedPartialPreliminary model) (address : CellAddr)
     (relevant : view.isAddressRelevant address = true)
     (available : view.silentlyUnavailable.contains address = false) :

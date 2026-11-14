@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+
+@[expose] public section
 
 namespace A12Kernel.Dm.ConstructedDateValidityLocks
 

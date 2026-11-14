@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 /-! # The iteration order of a Java `HashMap` filled through `computeIfAbsent`
 
@@ -56,7 +60,7 @@ private def Table.computeIfAbsent (table : Table) (key : Option String) : Table 
     { table with size := table.size + 1 }
 
 /-- The keys of a map filled by one `computeIfAbsent` call per element of `calls`, in iteration order. -/
-def iterationOrder (calls : List (Option String)) : List (Option String) :=
+@[no_expose] def iterationOrder (calls : List (Option String)) : List (Option String) :=
   ((calls.foldl Table.computeIfAbsent {}).buckets.toList.flatMap (·.map (·.1)))
 
 end A12Kernel.JavaHashMap

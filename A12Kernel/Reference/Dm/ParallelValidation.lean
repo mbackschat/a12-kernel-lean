@@ -1,10 +1,14 @@
-import A12Kernel.Reference.Dm.Validate
-import A12Kernel.Reference.Dm.ParseDefectClass
-import A12Kernel.Elaboration.ErrorTargetDeclaration
-import A12Kernel.Elaboration.PartialParallelFieldRule
-import A12Kernel.Elaboration.CheckedMessageCache
-import A12Kernel.Elaboration.ParallelFieldReference
-import A12Kernel.Elaboration.ParallelInstanceView
+module
+
+public import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.ParseDefectClass
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public import A12Kernel.Elaboration.PartialParallelFieldRule
+public import A12Kernel.Elaboration.CheckedMessageCache
+public import A12Kernel.Elaboration.ParallelFieldReference
+public import A12Kernel.Elaboration.ParallelInstanceView
+
+@[expose] public section
 
 /-! # DM lowering for checked parallel field-pair validation -/
 
@@ -374,7 +378,7 @@ private def pairAnchors (model : FlatModel) (group : GroupPath) (errorField : Fi
   pure (errorField, right)
 
 /-- Lower field/group conditions onto the checked parallel carrier. The declaring group resolves paths; the condition and error target determine the joined groups and outer dispatch. -/
-def checkParallelRule (model : DmModel) (language : Language) (rule : DmRule) :
+@[no_expose] def checkParallelRule (model : DmModel) (language : Language) (rule : DmRule) :
     Lowering (CheckedParallelFieldRule model.flat) := do
   let text ← parseValidationText language rule.condition
   if !model.flat.hasGroupPath rule.group then refuse "ParallelRule" "unknown declaring group"
@@ -490,7 +494,7 @@ private def namesBelowRuleElement (path : String) : Bool :=
 empty path, a path of names only, a `..` path whose lexical reading names neither a field nor a group, or
 a path whose field resolution misses with nothing else named. A path naming a rule or a computation names
 nothing (peer KF674). -/
-def errorTargetAbsent (language : Language) (model : FlatModel) (rule : DmRule) : Bool :=
+@[no_expose] def errorTargetAbsent (language : Language) (model : FlatModel) (rule : DmRule) : Bool :=
   namesBelowRuleElement rule.errorEntityRelPath ||
   match errorEntityOf language model rule with
   | .ok _ => false
@@ -504,7 +508,7 @@ and withholds every class the condition would draw
 ([checkpoint](../../../docs/sources/model-structure-and-declaration-probes.md#src-declaration-report-withholding-k14);
 kernel 31.1.1 rows of a12-dmkits `CheckerExecutableAsReferenceAgreementTest` and
 `CheckerConverterSentenceAgreementTest`). -/
-def checkValidationRule (model : DmModel) (language : Language) (rule : DmRule)
+@[no_expose] def checkValidationRule (model : DmModel) (language : Language) (rule : DmRule)
     (world : World := { now := { epochMillis := 0 } }) : Lowering (CheckedDmValidationRule model.flat) :=
   if errorTargetAbsent language model.flat rule then
     .error { construct := "ErrorTarget"

@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Reference.Dm.HavingScalarAdmission
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Reference.Dm.HavingScalarAdmission
+
+@[expose] public section
 
 /-! # Which authored texts need ordered admission
 
@@ -36,15 +40,15 @@ end
 
 /-- Activate ordered admission across an entire filter-containing expression, including its
 preceding operands and separate lists (spec/07 §3). -/
-def Expr.hasHaving : Expr → Bool := Expr.anyReference (·.filter.isSome)
-def Reference.hasHaving : Reference → Bool := Reference.anyReference (·.filter.isSome)
-def Argument.hasHaving : Argument → Bool := Argument.anyReference (·.filter.isSome)
+@[no_expose] def Expr.hasHaving : Expr → Bool := Expr.anyReference (·.filter.isSome)
+@[no_expose] def Reference.hasHaving : Reference → Bool := Reference.anyReference (·.filter.isSome)
+@[no_expose] def Argument.hasHaving : Argument → Bool := Argument.anyReference (·.filter.isSome)
 
 /-- Whether an expression reads through the `$` marker anywhere, keys and filters included. -/
-def Expr.hasCorrelatedReference : Expr → Bool := Expr.anyReference (·.path.correlated)
+@[no_expose] def Expr.hasCorrelatedReference : Expr → Bool := Expr.anyReference (·.path.correlated)
 
 /-- Whether an expression calls the operator `name` anywhere. -/
-def Expr.callsOperator (name : String) : Expr → Bool :=
+@[no_expose] def Expr.callsOperator (name : String) : Expr → Bool :=
   Expr.anyReference (fun _ => false) (· == name)
 
 def Expr.isConditionCall : Expr → Bool
@@ -76,7 +80,7 @@ private partial def Expr.hasConditionAsOperationOperand : Expr → Bool
 
 /-- Authored scalar slots, lists and repetition operands need their parse/read diagnostics before
 lowering loses their shape (spec/07 §5–6, spec/08 CurrentRepetition cascade; KF532). -/
-def Expr.needsOrderedAdmission (expression : Expr) : Bool :=
+@[no_expose] def Expr.needsOrderedAdmission (expression : Expr) : Bool :=
   expression.hasHaving || expression.hasConditionAsOperationOperand || expression.anyReference (fun _ => false)
     (fun name => name == "Date" || name == "Time" || name == "CurrentRepetition" ||
       name == "RepetitionNotUnique" || name == "FirstFilledValue" || name == "SumOfTerms" ||
@@ -84,7 +88,7 @@ def Expr.needsOrderedAdmission (expression : Expr) : Bool :=
 
 /-- Retain projected target identity across all authored fragments before alternative lowering
 (spec/09 §6, self-read alternative-walk matrix). Parse-time admission still runs before refusal. -/
-def Expr.hasProjectedReferenceTo (expression : Expr) (model : FlatModel)
+@[no_expose] def Expr.hasProjectedReferenceTo (expression : Expr) (model : FlatModel)
     (group : GroupPath) (target : FieldId) : Bool :=
   let namesTarget := fun reference : Reference =>
     reference.path.toFieldPath?.any fun path =>
@@ -95,6 +99,6 @@ def Expr.hasProjectedReferenceTo (expression : Expr) (model : FlatModel)
       | some (.reference key) => key.anyReference namesTarget
       | _ => false
 
-def Expr.hasIndex : Expr → Bool := Expr.anyReference (·.index.isSome)
+@[no_expose] def Expr.hasIndex : Expr → Bool := Expr.anyReference (·.index.isSome)
 
 end A12Kernel.Dm

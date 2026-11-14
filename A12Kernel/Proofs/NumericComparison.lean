@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Semantics.NumericComparison
+import all A12Kernel.Semantics.NumericComparison
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.NumericComparison — directional-polarity laws -/
 

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
-import A12Kernel.Elaboration.ScalarComputationRunResult
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+
+public section
 
 /-! # Aggregate-seeded mixed scalar computation runs -/
 

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.Core
-import A12Kernel.Elaboration.StringComputation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Core
+public meta import A12Kernel.Elaboration.NumericComputation.Core
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+
+@[expose] public section
 
 /-! # Per-row operands on a fixed-target computation
 

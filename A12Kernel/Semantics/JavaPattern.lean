@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A12Kernel.Semantics.JavaPattern — whole-value matching for a regular Java-pattern fragment
 
 The Kernel runs an admitted pattern as a Java `Pattern` against the complete normalized value
@@ -78,7 +82,7 @@ private def closeUnder (step : List Nat → List Nat) : Nat → List Nat → Lis
       if next.length == reached.length then reached else closeUnder step rounds next
 
 /-- The end positions reachable by matching the pattern from any of `starts` in `input`. -/
-def ends (input : Array Char) : JavaPattern → List Nat → List Nat
+@[no_expose] def ends (input : Array Char) : JavaPattern → List Nat → List Nat
   | .empty, starts => starts
   | .dot, starts =>
       starts.foldl (fun acc i =>

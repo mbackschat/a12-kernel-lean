@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Types
+module
+
+public import A12Kernel.Elaboration.Flat.Types
+
+@[expose] public section
 
 /-! # A rule message parameter's lexer and its shared entity and key syntax
 
@@ -135,7 +139,7 @@ a keyword exactly when it is reserved and not exempt from quoting, so `RuleGroup
 are keywords in English while `RootGroup`, `Zeile`, `Usb`, `index` and `value` are names, which the
 [argument-event checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-group-argument-events)
 measures in both directions. `fuel` bounds the walk, since every step consumes a character. -/
-def tokenizeParameter (keywords : MessageParameterKeywords) :
+@[no_expose] def tokenizeParameter (keywords : MessageParameterKeywords) :
     Nat → List Char → List ParameterToken
   | 0, _ => [.bad]
   | _ + 1, [] => []
@@ -220,7 +224,7 @@ A category name after an arrow is one token with no continuation, so nothing pas
 read: `$Grade->Nope.%$` draws the category class
 ([checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-parameter-decoder)).
 `fuel` bounds the walk, since every step consumes a token. -/
-def joinDottedNames (keywords : MessageParameterKeywords) :
+@[no_expose] def joinDottedNames (keywords : MessageParameterKeywords) :
     Nat → List ParameterToken → List ParameterToken
   | 0, tokens => tokens
   | _ + 1, [] => []
@@ -327,7 +331,7 @@ spec opening on a parent walk has no such choice: the parser looks each complete
 consumes the next token, so a fault returns the spec its names read so far, `$Score For ../Nope/$`
 drawing the entity class where `$Score For Nope/$` draws the truncated one
 ([checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-parameter-decoder)). -/
-def parseMessageEntitySpec (keywords : MessageParameterKeywords) :
+@[no_expose] def parseMessageEntitySpec (keywords : MessageParameterKeywords) :
     List ParameterToken →
       Except (Option MessageEntitySpec × MessageParameterFault)
         (MessageEntitySpec × List ParameterToken)
@@ -486,7 +490,7 @@ followed by the end of the text; a dotted continuation that fails after a value 
 is still inside it. After the window the field's suffix, then its key, then its own check, and only
 then the end of the text answer in that order
 ([checkpoint](../../docs/sources/message-and-pointer-probes.md#src-message-parameter-decoder)). -/
-def decodeMessageName (keywords : MessageParameterKeywords) (terminals : MessageNameTerminals) :
+@[no_expose] def decodeMessageName (keywords : MessageParameterKeywords) (terminals : MessageNameTerminals) :
     List ParameterToken → DecodedMessageName
   | .keyword word :: rest =>
       if word == terminals.baseYear then

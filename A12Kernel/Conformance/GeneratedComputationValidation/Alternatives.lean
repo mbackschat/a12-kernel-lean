@@ -1,6 +1,13 @@
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
-import A12Kernel.Elaboration.GeneratedComputationFormalInput
-import A12Kernel.Conformance.NumericComputation.Support
+module
+
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.CrossGroup
+public import A12Kernel.Elaboration.GeneratedComputationFormalInput
+public meta import A12Kernel.Elaboration.GeneratedComputationFormalInput
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+
+@[expose] public section
 
 /-! # Generated-computation alternative and phase locks -/
 
@@ -114,7 +121,7 @@ private def input? : Option (CheckedDocument crossGroupModel) :=
     ]
   }).toOption
 
-def observed? : Option (List ComputationFormalInputFinding) := do
+@[no_expose] def observed? : Option (List ComputationFormalInputFinding) := do
   let table ← table? .today
   let input ← input?
   match table.executeNumericResultWithFormalInputs
@@ -123,7 +130,7 @@ def observed? : Option (List ComputationFormalInputFinding) := do
       (.execution (.operation .unsupportedDateCalendar))) => some findings
   | .error _ | .ok _ => none
 
-private structure SuccessfulObservation where
+structure SuccessfulObservation where
   findings : List (FieldId × FormalCause)
   values : List (CellAddr × StoredNumber)
   changes : List (CellAddr × StoredNumber)
@@ -131,7 +138,7 @@ private structure SuccessfulObservation where
   cleared : List CellAddr
   deriving Repr, DecidableEq
 
-def successful? : Option SuccessfulObservation := do
+@[no_expose] def successful? : Option SuccessfulObservation := do
   let table ← table? (.baseYear .direct)
   let input ← input?
   let view ← (table.executeNumericResultWithFormalInputs

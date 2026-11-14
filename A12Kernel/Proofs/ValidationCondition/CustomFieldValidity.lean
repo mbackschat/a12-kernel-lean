@@ -1,4 +1,9 @@
-import A12Kernel.Proofs.ValidationCondition
+module
+
+public import A12Kernel.Proofs.ValidationCondition
+import all A12Kernel.Proofs.ValidationCondition
+
+@[expose] public section
 
 /-! # Explicit-validity leaf laws
 

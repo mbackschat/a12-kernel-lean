@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.CorrelationInputs
-import A12Kernel.Semantics.HavingMembershipStream
-import A12Kernel.Semantics.HavingGroupPresence
+module
+
+public import A12Kernel.Semantics.CorrelationInputs
+public import A12Kernel.Semantics.HavingMembershipStream
+public import A12Kernel.Semantics.HavingGroupPresence
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -47,7 +51,7 @@ private def withOperands (source : HavingFieldValueList) (phase : Phase)
   | .tokenLiterals subjects members => consume (kind := .token) (Ref := HavingStringRef) (·.origin) (·.field.id)
       (fun env ref => ref.readValueListCell phase (fun _ => context.read env)) subjects (.inr members)
 
-def evalValidationRead (source : HavingFieldValueList) (operator : ComputationValueListOperator)
+@[no_expose] def evalValidationRead (source : HavingFieldValueList) (operator : ComputationValueListOperator)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error Verdict :=
   source.withOperands .validation context fun origin field read subjects members => do
     let resolve := HavingMembershipStream.resolveSlots origin field read context frame
@@ -59,7 +63,7 @@ def evalValidationRead (source : HavingFieldValueList) (operator : ComputationVa
           cells := [.present value], hasUninstantiatedTail := false, hasHaving := false }))
     pure (quantifier.evalOrdered subjects members)
 
-def evalComputationRead (source : HavingFieldValueList) (operator : ComputationValueListOperator)
+@[no_expose] def evalComputationRead (source : HavingFieldValueList) (operator : ComputationValueListOperator)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error ComputationConditionResult :=
   source.withOperands .computation context fun origin field read subjects members =>
     operator.evalUsing (fun _ => match members with

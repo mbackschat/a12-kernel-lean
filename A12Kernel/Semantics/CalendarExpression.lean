@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.ModelZone
-import A12Kernel.Semantics.ConstructedDateDay
+module
+
+public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.ConstructedDateDay
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -36,7 +40,7 @@ private def plusDate? (profile : ConcreteProfile) (unit : DateShiftUnit) (label 
     millisecond (some offsetSeconds)
 
 /-- Shift the calendar behind an exact instant as kernel 31.1.1 does (spec/05 §2.3). The date moves on the proleptic calendar with the clock kept, and the source offset is preferred where the target label is ambiguous. Month and year shifts add the kernel's two 28-February corrections: from a leap year's 28 February onto a common year's, the clock resets to the landing date's midnight; a year shift from a common year's 28 February onto a leap year's moves on one more day. -/
-def shiftCalendar? (profile : ConcreteProfile) (unit : DateShiftUnit)
+@[no_expose] def shiftCalendar? (profile : ConcreteProfile) (unit : DateShiftUnit)
     (instant : Instant) (amount : Int) : Option (CalendarLabel × Instant) := do
   let source ← profile.calendarLabel? instant
   if amount == 0 then return (source, instant)

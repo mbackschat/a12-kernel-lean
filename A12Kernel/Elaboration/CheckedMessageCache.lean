@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Semantics.MessageCacheOrder
+module
+
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Semantics.MessageCacheOrder
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -49,14 +53,14 @@ private def messageKey (declaration : FlatFieldDecl) (cell : CheckedCell)
   | _, _ => none
 
 /-- Base formal admission supplies keys before generated uniqueness findings hide duplicate values. -/
-def CheckedDocument.messageKeyAt? (checked : CheckedDocument model)
+@[no_expose] def CheckedDocument.messageKeyAt? (checked : CheckedDocument model)
     (address : CellAddr) : Option SemanticIndexKey := do
   let declaration ← (model.lookupUniqueId address.field).toOption
   let cell ← (checked.read address).toOption
   messageKey declaration cell (checked.storedTextAt address)
 
 /-- Dynamic reference queries use the authored-rule view, including defaults and generated invalidity; cache population uses the earlier base view. -/
-def CheckedIndexPreliminary.messageQueryKeyAt? (preliminary : CheckedIndexPreliminary model)
+@[no_expose] def CheckedIndexPreliminary.messageQueryKeyAt? (preliminary : CheckedIndexPreliminary model)
     (address : CellAddr) : Option SemanticIndexKey := do
   let declaration ← (model.lookupUniqueId address.field).toOption
   let cell ← (preliminary.readAuthoredValidation address).toOption
@@ -105,18 +109,18 @@ private def populationForScope (checked : CheckedDocument model)
   return population
 
 /-- Full-validation population before index defaults and generated findings. Unrelated admitted fields and in-capacity group placeholders retain their hash contribution. -/
-def CheckedDocument.messageCachePopulation (checked : CheckedDocument model) :
+@[no_expose] def CheckedDocument.messageCachePopulation (checked : CheckedDocument model) :
     Except CheckedMessageCacheError (List MessageCachePopulationEntry) :=
   populationForScope checked .full
 
 /-- Partial population admits relevant cells and touched ancestor groups before host ordering.
 The checked view owns normalized relevance and globals (spec/10 §5). -/
-def CheckedPartialPreliminary.messageCachePopulation (view : CheckedPartialPreliminary model) :
+@[no_expose] def CheckedPartialPreliminary.messageCachePopulation (view : CheckedPartialPreliminary model) :
     Except CheckedMessageCacheError (List MessageCachePopulationEntry) :=
   populationForScope view.index.base view.relevance
 
 /-- Derive a lookup-equivalent cache where the capacity envelope and bucket history settle every association. Kernel document traversal visits each group’s physical rows in ascending order; unrelated field order remains unspecified. Full-validation index defaults are appended after the original population, independently of its hash capacity. -/
-def CheckedIndexPreliminary.deriveMessageCache (preliminary : CheckedIndexPreliminary model) :
+@[no_expose] def CheckedIndexPreliminary.deriveMessageCache (preliminary : CheckedIndexPreliminary model) :
     Except CheckedMessageCacheError MessageIndexCache := do
   let population ← preliminary.base.messageCachePopulation
   let cache ← deriveMessageIndexCache population .ascendingPhysical |>.mapError .hostOrder
@@ -132,7 +136,7 @@ def CheckedPartialPreliminary.deriveMessageCache (view : CheckedPartialPrelimina
   deriveMessageIndexCache population .ascendingPhysical |>.mapError .hostOrder
 
 /-- Prepare full-call lookup without requiring unrelated host-sensitive associations to settle. Strict whole-cache materialization remains available through `deriveMessageCache`. -/
-def CheckedIndexPreliminary.messageCacheContext (preliminary : CheckedIndexPreliminary model) :
+@[no_expose] def CheckedIndexPreliminary.messageCacheContext (preliminary : CheckedIndexPreliminary model) :
     Except CheckedMessageCacheError MessageIndexContext := do
   let population ← preliminary.base.messageCachePopulation
   let defaults := preliminary.base.indexCacheDefaults.filterMap fun entry =>
@@ -145,7 +149,7 @@ def CheckedPartialPreliminary.messageCacheContext (view : CheckedPartialPrelimin
   return .derived (← view.messageCachePopulation) .ascendingPhysical []
 
 /-- Structural queries retain partial unavailability independently of the admitted cache. -/
-def CheckedPartialPreliminary.messageQueryKeyAt? (view : CheckedPartialPreliminary model)
+@[no_expose] def CheckedPartialPreliminary.messageQueryKeyAt? (view : CheckedPartialPreliminary model)
     (address : CellAddr) : Option SemanticIndexKey := do
   let declaration ← (model.lookupUniqueId address.field).toOption
   let read ← (view.readAuthoredValidation address).toOption

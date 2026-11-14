@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.DeclarationAdmission
+module
+
+public import A12Kernel.Elaboration.DeclarationAdmission
+
+@[expose] public section
 
 /-! # Which member classes one rule or computation reports
 
@@ -49,7 +53,7 @@ declaration members (spec/01 §3); the measured blank texts are spaces. With no 
 locale is answered, so the prefixed class stands whatever is written, beside the model's own
 `MVK_SUPP_LANGUAGES_MISSING`, while the unprefixed one asks nothing (rows `n-no-locale` and
 `n-no-locale-nomsg` of the [sort-list supplement](../../docs/sources/model-structure-and-declaration-probes.md#src-sort-list-capacity)). -/
-def messagePresence (declaredLocales : List String) (entries : List (String × String)) :
+@[no_expose] def messagePresence (declaredLocales : List String) (entries : List (String × String)) :
     MessagePresence :=
   if declaredLocales.isEmpty then { prefixed := [.errorMessageMissing] } else
   let answered := declaredLocales.filter fun locale =>
@@ -64,7 +68,7 @@ def messagePresence (declaredLocales : List String) (entries : List (String × S
 /-- The error-text checker's template classes over every declared locale's nonempty judged text, in
 locale order. A text for a locale the model does not declare is not asked (spec/11). `check` is the
 template checker, reporting each failing parameter or the character gate that stops them. -/
-def errorTextClasses {α : Type} (declaredLocales : List String) (entries : List (String × String))
+@[no_expose] def errorTextClasses {α : Type} (declaredLocales : List String) (entries : List (String × String))
     (check : String → List α) : List α :=
   declaredLocales.flatMap fun locale => match judgedText entries locale with
     | some text => if text.isEmpty then [] else check text

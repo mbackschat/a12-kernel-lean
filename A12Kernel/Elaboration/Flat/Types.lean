@@ -1,13 +1,17 @@
-import A12Kernel.Semantics.LegalCharset
-import A12Kernel.Semantics.GroupReference
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Semantics.CustomFieldType
-import A12Kernel.Semantics.CheckedEnumeration
-import A12Kernel.Semantics.StringFieldPolicy
-import A12Kernel.Semantics.NumericTarget
-import A12Kernel.Elaboration.NumericScale
+module
+
+public import A12Kernel.Semantics.LegalCharset
+public import A12Kernel.Semantics.GroupReference
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Semantics.CustomFieldType
+public import A12Kernel.Semantics.CheckedEnumeration
+public import A12Kernel.Semantics.StringFieldPolicy
+public import A12Kernel.Semantics.NumericTarget
+public import A12Kernel.Elaboration.NumericScale
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.Flat — checked lowering into the flat core
 

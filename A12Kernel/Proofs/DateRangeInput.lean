@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeInput
+module
+
+public import A12Kernel.Elaboration.DateRangeInput
+import all A12Kernel.Elaboration.DateRangeInput
+
+@[expose] public section
 
 /-! # Checked stored DateRange input laws
 

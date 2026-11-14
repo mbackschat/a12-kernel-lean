@@ -1,11 +1,15 @@
-import A12Kernel.Elaboration.DeclarationAdmission
-import A12Kernel.Elaboration.EnumerationDeclarationNotification
-import A12Kernel.Elaboration.FieldMessageCheck
-import A12Kernel.Elaboration.ModelConsistency
-import A12Kernel.Semantics.NumberBound
-import A12Kernel.Semantics.StringPattern
-import A12Kernel.Semantics.TemporalDeclarationFormat
-import A12Kernel.Semantics.TemporalFormat
+module
+
+public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
+public import A12Kernel.Elaboration.FieldMessageCheck
+public import A12Kernel.Elaboration.ModelConsistency
+public import A12Kernel.Semantics.NumberBound
+public import A12Kernel.Semantics.StringPattern
+public import A12Kernel.Semantics.TemporalDeclarationFormat
+public import A12Kernel.Semantics.TemporalFormat
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.FieldTypeDeclarationNotification — notifications a field's type declaration raises
 
@@ -608,7 +612,7 @@ private def displayClassFor (locale : String) (value : EnumerationValueDeclarati
 locales: the count class per declared locale when some entry carries a label in any locale and another carries
 none, the display class, the missing-token class and each declared locale's duplicate texts. The model reader
 refuses a field with any of them, so it answers as the declaration walk does (spec/01 §1.3). -/
-def enumerationLabelNotifications (locales : List String) (values : List EnumerationValueDeclaration) :
+@[no_expose] def enumerationLabelNotifications (locales : List String) (values : List EnumerationValueDeclaration) :
     List FieldTypeNotification :=
   let coded := fun (texts : List String) => (texts.filter (!hasSupplementaryScalar ·)).map javaTrim
   (if values.any carriesLabel && values.any (!carriesLabel ·) then
@@ -656,7 +660,7 @@ private def enumerationNotifications (context : FieldTypeContext)
 admission needs the host's Java compilation, so the compiler is a parameter; `builtinStringPatternCompiler`
 refuses Java-valid sources outside its regular fragment, which this law would then report as invalid
 patterns. Identical notifications collapse to one. -/
-def FieldTypeDeclaration.judge (compilePattern : StringPatternCompiler) (context : FieldTypeContext) :
+@[no_expose] def FieldTypeDeclaration.judge (compilePattern : StringPatternCompiler) (context : FieldTypeContext) :
     FieldTypeDeclaration → FieldTypeJudgement
   | .string declaration =>
       if hintListLocaleRepeated declaration.hintList then .modelNotBuilt

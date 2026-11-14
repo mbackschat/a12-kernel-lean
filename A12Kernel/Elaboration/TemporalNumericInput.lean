@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Semantics.TemporalNumericInput
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Semantics.TemporalNumericInput
+
+@[expose] public section
 
 namespace A12Kernel
 

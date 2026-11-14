@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.CustomCondition
-import A12Kernel.Semantics.Condition
+module
+
+public import A12Kernel.Semantics.CustomCondition
+public meta import A12Kernel.Semantics.CustomCondition
+public import A12Kernel.Semantics.Condition
+public meta import A12Kernel.Semantics.Condition
+
+@[expose] public section
 
 /-! # Resolved `CustomCondition` executable locks
 

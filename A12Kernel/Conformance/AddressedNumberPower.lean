@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberPower
+module
+
+public import A12Kernel.Elaboration.AddressedNumberPower
+public meta import A12Kernel.Elaboration.AddressedNumberPower
+
+@[expose] public section
 
 /-! # Repeatable direct-Number power locks -/
 

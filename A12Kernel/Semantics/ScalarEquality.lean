@@ -1,5 +1,9 @@
-import A12Kernel.Cell
-import A12Kernel.Semantics.Condition
+module
+
+public import A12Kernel.Cell
+public import A12Kernel.Semantics.Condition
+
+@[expose] public section
 
 /-! # Shared scalar equality and inequality
 

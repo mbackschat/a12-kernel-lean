@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.OperandAddressingScope
+module
+
+public import A12Kernel.Elaboration.OperandAddressingScope
+public meta import A12Kernel.Elaboration.OperandAddressingScope
+
+@[expose] public section
 
 /-! # Locks on the operand addressing and scope gates
 

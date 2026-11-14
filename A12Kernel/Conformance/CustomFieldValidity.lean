@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.CustomFieldValidity
+module
+
+public import A12Kernel.Semantics.CustomFieldValidity
+public meta import A12Kernel.Semantics.CustomFieldValidity
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CustomFieldValidity — explicit validity locks over a partial registry
 

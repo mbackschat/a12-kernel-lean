@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.DeclaredPartialFields
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.DeclaredPartialFields
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -48,7 +52,7 @@ private def CheckedFieldFillOperand.partialFillTally (operand : CheckedFieldFill
 The seven quantifiers share the existing tally laws: unavailable cells neither witness presence
 nor absence, but do prevent a universal conclusion (KF527, spec/10 §5). The supplied call-local
 reader preserves silent preliminary unavailability; no document row is materialized. -/
-def CheckedFieldFillList.evaluatePartialFill (list : CheckedFieldFillList model)
+@[no_expose] def CheckedFieldFillList.evaluatePartialFill (list : CheckedFieldFillList model)
     (operator : FieldFillQuantifier) (document : CheckedDocument model)
     (scope : ValidationRelevanceScope) (outer : Env)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell)) :

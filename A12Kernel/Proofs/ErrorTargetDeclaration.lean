@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ErrorTargetDeclaration
+module
+
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+import all A12Kernel.Elaboration.ErrorTargetDeclaration
+
+@[expose] public section
 
 /-! # Laws of the error-target declaration gates
 

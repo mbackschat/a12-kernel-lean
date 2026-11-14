@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.ModelComputation
+module
+
+public import A12Kernel.Reference.Dm.ModelComputation
+public meta import A12Kernel.Reference.Dm.ModelComputation
+
+@[expose] public section
 
 namespace A12Kernel.Dm.ModelComputationLocks
 

@@ -1,13 +1,17 @@
-import A12Kernel.Elaboration.RepetitionNotUniqueAdmission
-import A12Kernel.Elaboration.ConstructedDateComponents
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.FieldEntityAdmission
-import A12Kernel.Elaboration.Flat.Condition.Surface
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.CustomFieldValidity
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Elaboration.RepetitionNotUniqueAdmission
+public import A12Kernel.Elaboration.ConstructedDateComponents
+public import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.FieldEntityAdmission
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.CustomFieldValidity
+public import A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 
 namespace A12Kernel

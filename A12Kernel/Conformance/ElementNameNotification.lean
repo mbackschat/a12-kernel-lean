@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ElementNameNotification
+module
+
+public import A12Kernel.Elaboration.ElementNameNotification
+public meta import A12Kernel.Elaboration.ElementNameNotification
+
+@[expose] public section
 
 /-! # Locks on the notifications element names, group declarations and element texts raise
 

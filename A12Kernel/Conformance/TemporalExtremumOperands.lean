@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.TemporalExtremumOperands
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Elaboration.TemporalExpression
+module
+
+public import A12Kernel.Elaboration.TemporalExtremumOperands
+public meta import A12Kernel.Elaboration.TemporalExtremumOperands
+public import A12Kernel.Semantics.TemporalFormat
+public meta import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Elaboration.TemporalExpression
+public meta import A12Kernel.Elaboration.TemporalExpression
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.TemporalExtremumOperands — the extrema's temporal operand gate
 

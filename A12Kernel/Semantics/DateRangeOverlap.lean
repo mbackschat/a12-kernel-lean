@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.FullDate
+module
+
+public import A12Kernel.Semantics.FullDate
+
+@[expose] public section
 
 /-! # Resolved Date-range overlap
 

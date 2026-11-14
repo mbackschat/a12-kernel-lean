@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.StringExpression
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.IndexedStringPattern
+module
+
+public import A12Kernel.Elaboration.StringExpression
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.IndexedStringPattern
+
+public section
 
 namespace A12Kernel
 

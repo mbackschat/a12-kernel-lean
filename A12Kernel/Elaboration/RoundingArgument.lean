@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericRounding
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Semantics.NumericRounding
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Authored rounding places after operand admission
 

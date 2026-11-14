@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Elaboration.SingleGroup
+module
+
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Elaboration.SingleGroup
+
+@[expose] public section
 
 namespace A12Kernel
 

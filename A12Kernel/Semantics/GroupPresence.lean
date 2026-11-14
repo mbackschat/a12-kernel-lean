@@ -1,8 +1,12 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.NumericFillability
-import A12Kernel.Semantics.ValidationFillQuantifier
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.NumericFillability
+public import A12Kernel.Semantics.ValidationFillQuantifier
+
+@[expose] public section
 
 /-! # Resolved group presence in both evaluation arms
 

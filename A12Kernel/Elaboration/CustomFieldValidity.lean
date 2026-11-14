@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
-import A12Kernel.Elaboration.Flat.Context
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Semantics.CustomFieldValidity
-import A12Kernel.Elaboration.SemanticIndex
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
+public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Semantics.CustomFieldValidity
+public import A12Kernel.Elaboration.SemanticIndex
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.CustomFieldValidity — the operand slot of the explicit validity predicates
 

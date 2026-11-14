@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+public section
 
 /-! # Exact-address repeatable DateTime sub-day shifts
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.StringComputationSourceTarget
-import A12Kernel.Elaboration.StringComputationRun
-import A12Kernel.Semantics.StringComputationRunResult
+module
+
+public import A12Kernel.Elaboration.StringComputationSourceTarget
+public import A12Kernel.Elaboration.StringComputationRun
+public import A12Kernel.Semantics.StringComputationRunResult
+
+@[expose] public section
 
 /-! # Checked-document and execution adapters for String result classification -/
 

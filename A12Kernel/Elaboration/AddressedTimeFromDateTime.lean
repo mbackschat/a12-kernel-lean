@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.TimeFromDateTimeComputation
+module
+
+public import A12Kernel.Elaboration.TimeFromDateTimeComputation
+
+public section
 
 /-! # Exact-address repeatable `TimeFromDateTime`
 

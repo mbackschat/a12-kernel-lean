@@ -1,7 +1,13 @@
-import A12Kernel.Elaboration.TemporalFirstFilledShape
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Elaboration.TemporalTargetPolicy
+module
+
+public import A12Kernel.Elaboration.TemporalFirstFilledShape
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+import all A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.TemporalFirstFilledShape
+
+public section
 
 /-! # DateTime `FirstFilledValue` at a fixed or a repeatable target
 

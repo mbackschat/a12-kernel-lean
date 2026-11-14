@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CheckedEnumeration
-import A12Kernel.Semantics.RepetitionNotUnique
+module
+
+public import A12Kernel.Semantics.CheckedEnumeration
+public import A12Kernel.Semantics.RepetitionNotUnique
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.EnumerationRepetitionNotUnique — checked key bridge
 

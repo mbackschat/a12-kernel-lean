@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+public meta import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+
+@[expose] public section
 
 /-! # Repeatable Enumeration `FirstFilledValue` locks -/
 

@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.BerlinTimeZone
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.ModelZone
+module
+
+public import A12Kernel.Proofs.BerlinTimeZone
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.ModelZone
+import all A12Kernel.Proofs.BerlinTimeZone
+import all A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.ModelZone
+
+@[expose] public section
 
 namespace A12Kernel
 

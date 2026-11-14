@@ -1,7 +1,11 @@
-import A12Kernel.Semantics.NumericComputationResult
-import A12Kernel.Semantics.BooleanApplication
-import A12Kernel.Semantics.ScalarEquality
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.NumericComputationResult
+public import A12Kernel.Semantics.BooleanApplication
+public import A12Kernel.Semantics.ScalarEquality
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 namespace A12Kernel
 

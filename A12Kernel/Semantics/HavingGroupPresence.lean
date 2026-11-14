@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CorrelationInputs
-import A12Kernel.Semantics.HavingEntityList
+module
+
+public import A12Kernel.Semantics.CorrelationInputs
+public import A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -53,7 +57,7 @@ private def readValidationGroup (context : ResolvingCorrelationContext Error)
   let some groups := context.groups | throw (context.groupUnavailable source.reference.path)
   groups.validation (frame.envAt origin) source.reference
 
-def evalHavingGroupPresenceValidation (operator : GroupPresenceOperator)
+@[no_expose] def evalHavingGroupPresenceValidation (operator : GroupPresenceOperator)
     (origin : HavingOrigin) (source : ComputationGroupOperand)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error Verdict := do
   pure (operator.eval (← readValidationGroup context frame origin source))
@@ -78,7 +82,7 @@ private def HavingGroupOperand.readValidation (operand : HavingGroupOperand)
           else
             GroupListPresenceTally.ofGroupStates <$> environments.mapM (fun env => groups.validation env source.reference)
 
-def evalHavingGroupFillValidation (operator : GroupFillQuantifier)
+@[no_expose] def evalHavingGroupFillValidation (operator : GroupFillQuantifier)
     (first : HavingGroupOperand) (rest : List HavingGroupOperand)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error Verdict := do
   let tallies ← (first :: rest).mapM (·.readValidation context frame)
@@ -119,7 +123,7 @@ private def HavingGroupOperand.evalComputation (operand : HavingGroupOperand)
         | .notFilled => observation.evalComputationNotFilled)
   | .group origin source => evalHavingGroupPresenceComputation operator origin source context frame
 
-def evalHavingGroupFillComputation (operator : GroupFillQuantifier)
+@[no_expose] def evalHavingGroupFillComputation (operator : GroupFillQuantifier)
     (first : HavingGroupOperand) (rest : List HavingGroupOperand)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
     Except Error ComputationConditionResult :=
@@ -133,7 +137,7 @@ private def havingGroupDependencyLeaf :
   | (operator, .group _ source) => .groupPresence operator source
 
 /-- Dependency queries consume the same expansion as evaluation while retaining the authored group's dependency classification (spec/09 §5). -/
-def havingGroupFillDependencies (operator : GroupFillQuantifier)
+@[no_expose] def havingGroupFillDependencies (operator : GroupFillQuantifier)
     (first : HavingGroupOperand) (rest : List HavingGroupOperand) : ComputationConditionOf Empty Empty :=
   (havingGroupFillTree operator first rest).map havingGroupDependencyLeaf
 

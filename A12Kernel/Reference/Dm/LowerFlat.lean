@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Reference.Dm.RefusalClass
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Reference.Dm.RefusalClass
+
+@[expose] public section
 
 /-! # Lowering a condition onto the flat surface
 
@@ -128,7 +132,7 @@ private def fieldComparison (model : FlatModel) (op : SurfaceComparisonOp)
   | none, other => (literal? model other).map (.compare fieldOp path ·)
 
 /-- The flat form of a whole condition, or `none` when any part has none. -/
-partial def lowerFlat (model : FlatModel) (rowGroup : GroupPath) : Expr → Option SurfaceCondition
+@[no_expose] partial def lowerFlat (model : FlatModel) (rowGroup : GroupPath) : Expr → Option SurfaceCondition
   | .parens body => lowerFlat model rowGroup body
   | .logic op (first :: rest) => do
       let parts ← (first :: rest).mapM (lowerFlat model rowGroup)

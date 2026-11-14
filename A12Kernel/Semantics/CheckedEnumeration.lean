@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Enumeration
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.CheckedEnumeration — checked literal evaluation
 

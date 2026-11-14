@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.GroupPresence
+module
+
+public import A12Kernel.Semantics.GroupPresence
+public meta import A12Kernel.Semantics.GroupPresence
+
+@[expose] public section
 
 /-! # Group-presence conformance separators
 

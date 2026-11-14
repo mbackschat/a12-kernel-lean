@@ -1,5 +1,13 @@
-import A12Kernel.Elaboration.SemanticIndexDateRange
-import A12Kernel.Proofs.DateRangeOverlapOperators
+module
+
+public import A12Kernel.Elaboration.SemanticIndexDateRange
+public import A12Kernel.Proofs.DateRangeOverlapOperators
+import all A12Kernel.Elaboration.SemanticIndexDateRange
+import all A12Kernel.Proofs.DateRangeOverlapOperators
+import all A12Kernel.Elaboration.DateRangeInput
+import all A12Kernel.Elaboration.DateRangeBound
+
+@[expose] public section
 
 /-! # Keyed DateRange operand laws
 

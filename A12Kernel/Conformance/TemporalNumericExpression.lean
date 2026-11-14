@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.TemporalNumericExpression
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Elaboration.TemporalNumericExpression
+public meta import A12Kernel.Elaboration.TemporalNumericExpression
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.TemporalNumericExpression
 

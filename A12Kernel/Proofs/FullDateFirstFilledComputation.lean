@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+import all A12Kernel.Elaboration.FullDateFirstFilledComputation
+
+@[expose] public section
 
 /-! # Full-Date `FirstFilledValue` laws at a fixed or a repeatable target -/
 

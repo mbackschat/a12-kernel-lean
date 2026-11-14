@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Proofs.ExactTokenComputationResult
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Proofs.ExactTokenComputationResult
+import all A12Kernel.Elaboration.AddressedEnumerationComputation
+import all A12Kernel.Proofs.ExactTokenComputationResult
+
+@[expose] public section
 
 /-! # Repeatable Enumeration computation laws -/
 

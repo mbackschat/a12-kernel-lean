@@ -1,7 +1,11 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Reference.Dm.LowerValidation
-import A12Kernel.Elaboration.ValidationMessageTypes
+module
+
+public import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Reference.Dm.LowerValidation
+public import A12Kernel.Elaboration.ValidationMessageTypes
+
+@[expose] public section
 
 /-! # Running a DM model's rules over one document
 
@@ -151,7 +155,7 @@ private def checkRuleWith (useErrorBinding : Bool) (model : DmModel) (language :
 /-- Ordered authored admission uses the error field's scope from the first attempt, including refused reads.
 Other rules retain the compatibility fallback; the declaring-group attempt resolves paths at the
 declaring group. -/
-def checkRule (model : DmModel) (language : Language) (rule : DmRule)
+@[no_expose] def checkRule (model : DmModel) (language : Language) (rule : DmRule)
     (world : World := { now := { epochMillis := 0 } }) :
     Lowering (CheckedResolvedValidationRule model.flat) := do
   -- Admission and parsing do not depend on the attempt, so both attempts share them.

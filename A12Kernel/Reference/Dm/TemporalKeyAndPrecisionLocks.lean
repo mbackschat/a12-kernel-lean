@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+
+@[expose] public section
 
 /-! # Stored-text `RepetitionNotUnique` keys and the partial-precision declaration law (FC2)
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CheckedIndexColumn
+module
+
+public import A12Kernel.Elaboration.CheckedIndexColumn
+import all A12Kernel.Elaboration.CheckedIndexColumn
+
+@[expose] public section
 
 /-! # Checked index-column laws -/
 

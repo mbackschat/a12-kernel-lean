@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericSource
+module
+
+public import A12Kernel.Elaboration.NumericSource
+public meta import A12Kernel.Elaboration.NumericSource
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.NumericCompositionAdmission — composition runs one way
 

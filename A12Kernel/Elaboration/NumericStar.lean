@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Semantics.StarCompleteness
+module
+
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Semantics.StarCompleteness
+
+@[expose] public section
 
 /-! # Checked finite one-level Number stars
 
@@ -79,7 +83,7 @@ private def expectedCandidates (count : Nat) : List RowIndex :=
   (List.range count).map (· + 1)
 
 /-- Require the instantiated rows to be the unique 1-based prefix of the declared finite domain. -/
-def validateContext (checked : CheckedNumericStarSource model)
+@[no_expose] def validateContext (checked : CheckedNumericStarSource model)
     (raw : RawSingleGroupContext) : Except NumericStarContextError Unit := do
   raw.validate |>.mapError .topology
   if raw.candidates.length > checked.repeatability then

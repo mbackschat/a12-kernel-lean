@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeBoundComparison
+module
+
+public import A12Kernel.Elaboration.DateRangeBoundComparison
+public meta import A12Kernel.Elaboration.DateRangeBoundComparison
+
+@[expose] public section
 
 /-! # Endpoint-pair comparison locks
 

@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.DateTimeComparison
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.DateTimeComparison
+public meta import A12Kernel.Semantics.DateTimeComparison
+public import A12Kernel.Semantics.Observation
+public meta import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Resolved DateTime instant-comparison locks -/
 

@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.LowerHaving
-import A12Kernel.Elaboration.NumericComputation.OperationTyping
+module
+
+public import A12Kernel.Reference.Dm.LowerHaving
+public import A12Kernel.Elaboration.NumericComputation.OperationTyping
+
+@[expose] public section
 
 namespace A12Kernel.Dm.HavingListAdmission
 
@@ -118,7 +122,7 @@ private def checkListDeclarations (result : Except CorrelationElabError Unit) : 
 
 /-- All-pairs overlap and uniqueness share list identity, root and category gates. Their
 multiplicity and type policies remain distinct (CheckFeldListenBedingungImpl; spec/07 §5). -/
-def checkRawListCondition (model : FlatModel) (overlap : Bool) (reads : List RawListRead) : Lowering Unit := do
+@[no_expose] def checkRawListCondition (model : FlatModel) (overlap : Bool) (reads : List RawListRead) : Lowering Unit := do
   checkRawListDuplicates reads
   checkRawListRoots reads
   if reads.any (·.reference.category.isSome) then refuse "Having" KernelStaticDiagnostic.categoryNotAllowed.kernelCode
@@ -132,7 +136,7 @@ def checkRawListCondition (model : FlatModel) (overlap : Bool) (reads : List Raw
 /-- Scalar-versus-list overlap checks the subject's base and shape before the member list;
 member base agreement precedes cross-list duplication. Categories receive no separate gate
 (CheckFeldListeUndWerteListenBedingungImpl; spec/05 §8). -/
-def checkRawOverlapMembers (model : FlatModel) (subjects : List RawListRead)
+@[no_expose] def checkRawOverlapMembers (model : FlatModel) (subjects : List RawListRead)
     (members : Option (List RawListRead)) : Lowering Unit := do
   checkRawListDuplicates subjects
   checkRawListRoots subjects
@@ -172,7 +176,7 @@ private def checkRawMembershipSubjects (model : FlatModel) (scalar : Bool)
 /-- Membership list gates run after all own reads. Scalar membership checks the combined list
 before member types; quantified membership checks each list's type before cross-list duplication
 (CheckFeldUndWerteListenBedingungImpl; CheckFeldListeUndWerteListenBedingungImpl; spec/06 §B.3). -/
-def checkRawMembershipFields (model : FlatModel) (scalar : Bool)
+@[no_expose] def checkRawMembershipFields (model : FlatModel) (scalar : Bool)
     (subjects members : List RawListRead) : Lowering Unit := do
   let kind ← checkRawMembershipSubjects model scalar subjects
   let values := members.flatMap (·.declarations model)
@@ -194,7 +198,7 @@ private def rawEnumerationLiteralAllowed (model : FlatModel) (declaration : Flat
 
 /-- Literal membership uses the selected Enumeration domains, including categories, and the
 quantified form uses their union (spec/06 §B.3; CheckWerteListenUtils.checkEnumValues). -/
-def checkRawMembershipLiterals (model : FlatModel) (scalar : Bool) (subjects : List RawListRead)
+@[no_expose] def checkRawMembershipLiterals (model : FlatModel) (scalar : Bool) (subjects : List RawListRead)
     (values : List String) (numeric : Bool) : Lowering Unit := do
   let kind ← checkRawMembershipSubjects model scalar subjects
   if (kind == .number) != numeric then
@@ -211,7 +215,7 @@ def checkRawMembershipLiterals (model : FlatModel) (scalar : Bool) (subjects : L
 /-- Value counting checks duplicate/arity/root shape before its constant-selected declaration
 scan. String domains precede raw-string and temporal-literal refusal; Boolean labels are the
 represented default profile (CheckAnzahlWertOpImpl; CheckEntityListenUtils; spec/07 §3.5). -/
-def checkRawValueCount (model : FlatModel) (reads : List RawListRead) (expected : Expr) : Lowering Unit := do
+@[no_expose] def checkRawValueCount (model : FlatModel) (reads : List RawListRead) (expected : Expr) : Lowering Unit := do
   checkRawListDuplicates reads
   if reads.length < 2 && !reads.any (·.isMany) then
     refuse "Having" KernelStaticDiagnostic.paramSizeInvalidN.kernelCode
@@ -307,7 +311,7 @@ private def rawFirstFilledProfile (declaration : FlatFieldDecl) : Lowering RawFi
 /-- First-filled compares operation families and declared formats, not distinct-count component
 sets or precision. Confirm is rejected across the whole expansion before type agreement
 (CheckFeldListenOpImpl; OperationResultType.matches; spec/05 §3). -/
-def rawFirstFilledType (declarations : List FlatFieldDecl) : Lowering NumericOperandType := do
+@[no_expose] def rawFirstFilledType (declarations : List FlatFieldDecl) : Lowering NumericOperandType := do
   if declarations.any (fun declaration => declaration.policy.kind == .confirm) then
     refuse "Having" KernelStaticDiagnostic.noBoolyAllowed.kernelCode
   let first :: rest := declarations | refuse "Having" "empty selector expansion"

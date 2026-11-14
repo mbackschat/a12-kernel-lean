@@ -1,6 +1,13 @@
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Elaboration.FullDateInput
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Elaboration.FullDateInput
+import all A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.DateRangeOverlap
+import all A12Kernel.Elaboration.FullDateInput
+
+@[expose] public section
 
 /-! # Admitted temporal payload laws -/
 

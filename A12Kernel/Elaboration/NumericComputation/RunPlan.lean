@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ComputationRunPlan
-import A12Kernel.Elaboration.NumericComputation.Table
+module
+
+public import A12Kernel.Elaboration.ComputationRunPlan
+public import A12Kernel.Elaboration.NumericComputation.Table
+
+@[expose] public section
 
 /-! # Checked scalar Number computation run plans
 

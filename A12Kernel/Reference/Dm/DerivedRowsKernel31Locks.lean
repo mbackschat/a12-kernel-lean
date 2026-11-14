@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.Model
+module
+
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+
+@[expose] public section
 
 /-! # The evaluation reader on the declarations of the derived-row capture
 

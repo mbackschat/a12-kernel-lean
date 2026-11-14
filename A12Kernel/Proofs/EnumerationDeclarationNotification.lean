@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.EnumerationDeclarationNotification
+module
+
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
+import all A12Kernel.Elaboration.EnumerationDeclarationNotification
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.EnumerationDeclarationNotification — declaration notification laws
 

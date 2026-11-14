@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericComputation.Core
-import A12Kernel.Elaboration.CheckedStarShape
-import A12Kernel.Elaboration.ValidationCondition.Reference
-import A12Kernel.Semantics.ComputationSelfValidation
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Core
+public import A12Kernel.Elaboration.CheckedStarShape
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public import A12Kernel.Semantics.ComputationSelfValidation
+
+@[expose] public section
 
 /-! # Checked inputs to a computed target's self-validation message
 

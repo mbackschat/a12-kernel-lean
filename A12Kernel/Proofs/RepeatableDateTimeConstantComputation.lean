@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Elaboration.RepeatableDateTimeConstantComputation
+module
+
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Elaboration.RepeatableDateTimeConstantComputation
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Elaboration.RepeatableDateTimeConstantComputation
+
+@[expose] public section
 
 /-! # Repeatable DateTime constant laws -/
 

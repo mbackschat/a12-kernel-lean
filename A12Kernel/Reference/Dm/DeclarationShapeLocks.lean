@@ -1,9 +1,19 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.EntryFrameFixture
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.LoneSurrogate
-import A12Kernel.Reference.Dm.ModelConsistencyRead
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.LoneSurrogate
+public meta import A12Kernel.Reference.Dm.LoneSurrogate
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+
+@[expose] public section
 
 /-! # What kernel 31.1.1 makes of an Enumeration's members, shared element ids, the type-definition order, an empty range pair and a Number bound
 

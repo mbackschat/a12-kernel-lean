@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # Portable SHA-256 process support
 
 IO-only helpers for executable gates. The project already requires either `sha256sum` or macOS `shasum` for retained-evidence snapshot binding; qualification gates reuse the same dependency rather than introducing another hashing implementation.
@@ -9,7 +13,7 @@ private def isLowerHex (character : Char) : Bool :=
   decide (character.toNat >= '0'.toNat && character.toNat <= '9'.toNat) ||
     decide (character.toNat >= 'a'.toNat && character.toNat <= 'f'.toNat)
 
-def isDigest (value : String) : Bool :=
+@[no_expose] def isDigest (value : String) : Bool :=
   value.length == 64 && value.toList.all isLowerHex
 
 private def command? (command : String) (arguments : Array String) : IO (Option String) := do
@@ -23,7 +27,7 @@ private def command? (command : String) (arguments : Array String) : IO (Option 
       | [] => pure none
   catch _ => pure none
 
-def file (path : System.FilePath) : IO String := do
+@[no_expose] def file (path : System.FilePath) : IO String := do
   match ← command? "sha256sum" #["--", path.toString] with
   | some digest => pure digest
   | none =>

@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Semantics.StringCascade
-import A12Kernel.Semantics.StringApplication
-import A12Kernel.Elaboration.StringComputationRun
-import A12Kernel.Elaboration.StringComputationSourceTarget
+module
+
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Semantics.StringCascade
+public meta import A12Kernel.Semantics.StringCascade
+public import A12Kernel.Semantics.StringApplication
+public meta import A12Kernel.Semantics.StringApplication
+public import A12Kernel.Elaboration.StringComputationRun
+public meta import A12Kernel.Elaboration.StringComputationRun
+public import A12Kernel.Elaboration.StringComputationSourceTarget
+public meta import A12Kernel.Elaboration.StringComputationSourceTarget
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.CustomFieldComputation
 

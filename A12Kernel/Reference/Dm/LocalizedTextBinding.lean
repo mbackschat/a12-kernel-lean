@@ -1,7 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.ValidationMessageTypes
-import A12Kernel.Reference.Dm.LocaleSpelling
-import A12Kernel.Reference.Dm.ModelFrame
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Elaboration.ValidationMessageTypes
+public import A12Kernel.Reference.Dm.LocaleSpelling
+public import A12Kernel.Reference.Dm.ModelFrame
+
+@[expose] public section
 
 /-! # How the Kernel's DM-JSON reader binds a localized-text member
 
@@ -45,7 +49,7 @@ private def localizedTextEntry (admitTagged : Bool) (entry : Json) : Except Stri
 /-- The entries of a localized-text member's value, as `(locale, text)` pairs, each locale its parsed
 `ParsedLocale.key`. A label admits the locales the JDK tags specially, which `jdkTaggedLabel?` then
 reports as leaving no model. -/
-def localizedTextValue (value : Json) (admitTagged : Bool := false) : Except String (List (String × String)) :=
+@[no_expose] def localizedTextValue (value : Json) (admitTagged : Bool := false) : Except String (List (String × String)) :=
   match value with
   | .null => throw "a localized-text member is null"
   | .arr entries => entries.toList.mapM (localizedTextEntry admitTagged)
@@ -110,13 +114,13 @@ private partial def labelLocales (element : Json) : List String :=
 
 /-- A label locale the JDK tags specially, which leaves no model on kernel 31.1.1 (spec/01 §1.1, a12-dmkits
 `CheckerLocaleSpellingAgreementTest` at 1124b523f, measured on a label entry's "ja_JP_JP" and "th_TH_TH"). -/
-def jdkTaggedLabel? (content : Json) : Option String :=
+@[no_expose] def jdkTaggedLabel? (content : Json) : Option String :=
   let roots := ((member content "modelRoot").getObjValAs? (Array Json) "rootGroups").toOption.getD #[]
   (roots.toList.flatMap labelLocales).find? ParsedLocale.jdkTaggedKeys.contains
 
 /-- Bind every localized-text member of a model's `content` the Kernel's reader binds, failing on the
 first that cannot bind: each element's under every root group, and each type definition's description. -/
-def bindLocalizedTextMembers (content : Json) : Except String Unit := do
+@[no_expose] def bindLocalizedTextMembers (content : Json) : Except String Unit := do
   for definition in (content.getObjValAs? (Array Json) "typeDefinitions").toOption.getD #[] do
     bindMembers definition ["internalDescription"]
   let roots := ((member content "modelRoot").getObjValAs? (Array Json) "rootGroups").toOption.getD #[]

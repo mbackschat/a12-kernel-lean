@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedRepetitionComputation
+module
+
+public import A12Kernel.Elaboration.AddressedRepetitionComputation
+public meta import A12Kernel.Elaboration.AddressedRepetitionComputation
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.AddressedRepetitionComputation
 

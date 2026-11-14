@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Semantics.ValidationFillQuantifier
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Semantics.ValidationFillQuantifier
+
+public section
 
 /-! # Checked filled-field star sources and counts
 

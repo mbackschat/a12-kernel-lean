@@ -1,4 +1,8 @@
-import A12Kernel.Reference.Dm.Syntax
+module
+
+public import A12Kernel.Reference.Dm.Syntax
+
+@[expose] public section
 
 /-! # The condition and operation grammar
 
@@ -450,7 +454,7 @@ private def preamble : P (List String) := do
 
 /-- Read one condition or operation text from its lexemes, with the events completed before the text
 ended or failed, in completion order. -/
-def parseLexemesRecording (lexemes : Array Lexeme) : Except SyntaxError Text × Array RecordedEvent :=
+@[no_expose] def parseLexemesRecording (lexemes : Array Lexeme) : Except SyntaxError Text × Array RecordedEvent :=
   let grammar : P Text := do
     let suppressed ← preamble
     let body ← condition true
@@ -470,7 +474,7 @@ def parseText (language : Language) (text : String) : Except SyntaxError Text :=
 read alone (spec/09 §6): its suppressed names. The first failure in the text answers (spec/12 §4): a parser
 failure at a token ahead of a character the lexer cannot take is the parser's, while one met only because the
 lexable prefix ended is the lexer's. -/
-def parsePreambleSnippet (language : Language) (text : String) : Except SyntaxError (List String) :=
+@[no_expose] def parsePreambleSnippet (language : Language) (text : String) : Except SyntaxError (List String) :=
   let (lexemes, lexError?) := lexPrefix language text
   let grammar : P (List String) := do
     let names ← preamble
@@ -483,7 +487,7 @@ def parsePreambleSnippet (language : Language) (text : String) : Except SyntaxEr
 
 /-- Model reference attributes name declarations, including DSL keywords. The retained temporal
 filter matrix targets fields named Date and Time without expression-language quoting. -/
-def parseModelPath (language : Language) (text : String) : Except SyntaxError Path := do
+@[no_expose] def parseModelPath (language : Language) (text : String) : Except SyntaxError Path := do
   let lexemes ← lex language text (recognizeKeywords := false)
   let grammar : P Path := do
     let result ← path

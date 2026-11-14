@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Semantics.CalendarExpression
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Elaboration.Flat.Types
+module
+
+public import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Semantics.CalendarExpression
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Elaboration.Flat.Types
+
+public section
 
 /-! # Checked DateRange declaration and stored-text ingestion
 

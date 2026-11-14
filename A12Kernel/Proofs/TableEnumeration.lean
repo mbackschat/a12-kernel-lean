@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TableEnumeration
+module
+
+public import A12Kernel.Elaboration.TableEnumeration
+import all A12Kernel.Elaboration.TableEnumeration
+
+@[expose] public section
 
 /-! # Table-enumeration inertness laws
 

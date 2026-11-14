@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.StarGroup
+module
+
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.StarGroup
+
+public section
 
 /-! # Entity extents below a selected index row
 

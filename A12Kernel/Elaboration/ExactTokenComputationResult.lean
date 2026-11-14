@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.FirstFilledValue
-import A12Kernel.Semantics.StringComputationRunResult
-import A12Kernel.Elaboration.StringComputationSourceTarget
+module
+
+public import A12Kernel.Semantics.FirstFilledValue
+public import A12Kernel.Semantics.StringComputationRunResult
+public import A12Kernel.Elaboration.StringComputationSourceTarget
+
+@[expose] public section
 
 /-! # Exact-token computation target projection
 

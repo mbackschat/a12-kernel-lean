@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Core
+module
+
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Core
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Core
+
+@[expose] public section
 
 /-! # Shared ordinary repeatable entity and mixed-scope fixtures -/
 

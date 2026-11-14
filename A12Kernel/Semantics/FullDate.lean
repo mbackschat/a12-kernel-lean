@@ -1,4 +1,8 @@
-import A12Kernel.Core
+module
+
+public import A12Kernel.Core
+
+@[expose] public section
 
 /-! # Full civil Date semantics
 

@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.AddressedRepeatableTarget
-import A12Kernel.Elaboration.TemporalValueComputationApplication
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
-import A12Kernel.Semantics.TimeConstruction
+module
+
+public import A12Kernel.Elaboration.AddressedRepeatableTarget
+public import A12Kernel.Elaboration.TemporalValueComputationApplication
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+public import A12Kernel.Semantics.TimeConstruction
+
+public section
 
 /-! # Checked `Time(...)` target execution
 

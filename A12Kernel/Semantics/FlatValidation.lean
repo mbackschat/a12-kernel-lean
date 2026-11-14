@@ -1,19 +1,23 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.NumericTolerance
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.ScalarEquality
-import A12Kernel.Semantics.String
-import A12Kernel.Semantics.DateTimeComparison
-import A12Kernel.Semantics.DateTimeDifference
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Semantics.DateRangeComparison
-import A12Kernel.Semantics.TimeComparison
-import A12Kernel.Semantics.BaseYearDateSource
-import A12Kernel.Semantics.DateNumeric
-import A12Kernel.Semantics.TimeNumeric
-import A12Kernel.Semantics.EnumerationValueList
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.ModelZone
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.NumericTolerance
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.ScalarEquality
+public import A12Kernel.Semantics.String
+public import A12Kernel.Semantics.DateTimeComparison
+public import A12Kernel.Semantics.DateTimeDifference
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Semantics.DateRangeComparison
+public import A12Kernel.Semantics.TimeComparison
+public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.DateNumeric
+public import A12Kernel.Semantics.TimeNumeric
+public import A12Kernel.Semantics.EnumerationValueList
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.ModelZone
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.FlatValidation — the first condition fragment
 

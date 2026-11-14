@@ -1,4 +1,11 @@
-import A12Kernel.Elaboration.StringContext
+module
+
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.Enumeration
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.FlatStringValueList — checked nonrepeatable String list locks -/
 

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CurrentRepetitionNumberToString
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
-import A12Kernel.Semantics.StringCascade
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public import A12Kernel.Semantics.StringCascade
+
+public section
 
 /-! # CurrentRepetition alternating Number/String chain -/
 

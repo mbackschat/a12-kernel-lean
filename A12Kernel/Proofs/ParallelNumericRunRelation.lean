@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.ParallelNumericRunRelation
-import A12Kernel.Proofs.ComputationRunPlan
-import A12Kernel.Proofs.FieldId
-import A12Kernel.Proofs.ParallelNumericRun
+module
+
+public import A12Kernel.Elaboration.ParallelNumericRunRelation
+public import A12Kernel.Proofs.ComputationRunPlan
+public import A12Kernel.Proofs.FieldId
+public import A12Kernel.Proofs.ParallelNumericRun
+import all A12Kernel.Elaboration.ParallelNumericRunRelation
+import all A12Kernel.Proofs.ComputationRunPlan
+import all A12Kernel.Proofs.FieldId
+import all A12Kernel.Proofs.ParallelNumericRun
+
+@[expose] public section
 
 /-! # Repeatable Number batch-relation laws
 

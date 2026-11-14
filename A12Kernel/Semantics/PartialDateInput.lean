@@ -1,8 +1,12 @@
-import A12Kernel.Semantics.FullDateInputFormat
-import A12Kernel.Semantics.PartialDate
-import A12Kernel.Semantics.ConstructedDateShift
-import A12Kernel.Semantics.ModelZone
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.FullDateInputFormat
+public import A12Kernel.Semantics.PartialDate
+public import A12Kernel.Semantics.ConstructedDateShift
+public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 namespace A12Kernel
 

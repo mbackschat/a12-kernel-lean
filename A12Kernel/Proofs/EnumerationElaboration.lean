@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.Enumeration
+module
+
+public import A12Kernel.Elaboration.Enumeration
+import all A12Kernel.Elaboration.Enumeration
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.EnumerationElaboration — ordinary declaration laws -/
 

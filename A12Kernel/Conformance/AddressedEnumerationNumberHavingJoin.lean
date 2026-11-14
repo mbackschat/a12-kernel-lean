@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
+public meta import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
+
+@[expose] public section
 
 /-! # Computed Enumeration value plus Number `Having` locks -/
 

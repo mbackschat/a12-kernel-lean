@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Elaboration.FieldMessageCheck
-import A12Kernel.Reference.Dm.MemberBinding
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Elaboration.FieldMessageCheck
+public meta import A12Kernel.Elaboration.FieldMessageCheck
+public import A12Kernel.Reference.Dm.MemberBinding
+public meta import A12Kernel.Reference.Dm.MemberBinding
+
+@[expose] public section
 
 /-! # Reading a DM-JSON file that holds a lone UTF-16 surrogate
 
@@ -71,7 +78,7 @@ private partial def rewrite : List Char → List Char
   | [] => []
 
 /-- The text with every escaped lone surrogate replaced by the escape pair of `loneSurrogateStandIn`. -/
-def replaceLoneSurrogates (text : String) : String := String.ofList (rewrite text.toList)
+@[no_expose] def replaceLoneSurrogates (text : String) : String := String.ofList (rewrite text.toList)
 
 /-- Parse a DM-JSON file's text, keeping a lone surrogate visible as `loneSurrogateStandIn` and a number
 token's kind as `respellExponentTokens` keeps it. -/

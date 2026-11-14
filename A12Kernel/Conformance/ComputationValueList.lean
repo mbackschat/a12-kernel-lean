@@ -1,4 +1,10 @@
-import A12Kernel.Proofs.ComputationValueList
+module
+
+public import A12Kernel.Proofs.ComputationValueList
+public meta import A12Kernel.Proofs.ComputationValueList
+import all A12Kernel.Semantics.ComputationValueList
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.ComputationValueList
 

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.ScalarComputationRunResult
+module
+
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+
+public section
 
 /-! # Checked formal inputs for finite mixed scalar runs
 

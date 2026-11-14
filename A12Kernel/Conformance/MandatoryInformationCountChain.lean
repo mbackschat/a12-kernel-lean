@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.MandatoryInformation
+module
+
+public import A12Kernel.Semantics.MandatoryInformation
+public meta import A12Kernel.Semantics.MandatoryInformation
+
+@[expose] public section
 
 /-! # Mandatory-information count-chain locks
 

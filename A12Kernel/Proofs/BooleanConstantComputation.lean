@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Elaboration.BooleanConstantComputation
+module
+
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Elaboration.BooleanConstantComputation
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Elaboration.BooleanConstantComputation
+
+@[expose] public section
 
 /-! # Boolean and Confirm constant-computation laws -/
 

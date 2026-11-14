@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.DateFromDateTime
+module
+
+public import A12Kernel.Elaboration.DateFromDateTime
+
+public section
 
 /-! # Repeatable `DateFromDateTime`
 

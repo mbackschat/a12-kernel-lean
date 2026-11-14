@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Reference.Decimal
-import A12Kernel.Reference.StrictJson
-import A12Kernel.Reference.Support
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Reference.Decimal
+public import A12Kernel.Reference.StrictJson
+public import A12Kernel.Reference.Support
+
+@[expose] public section
 
 /-! # A12Kernel.Reference.Protocol — normalized reference protocol v1
 
@@ -48,7 +52,7 @@ private def verdictJson (verdict : Verdict) : Json :=
   | .firedOmission =>
       Json.mkObj [("tag", toJson "fired"), ("polarity", toJson "omission")]
 
-def asJson : Response → Json
+@[no_expose] def asJson : Response → Json
   | .verdict value =>
       Json.mkObj [
         ("protocolVersion", toJson Support.protocolVersion),
@@ -615,7 +619,7 @@ private def parseCorrelationRequest (json : Json) : Except Diagnostic Correlatio
     candidates
     cells }
 
-def request (json : Json) : Except Diagnostic Request := do
+@[no_expose] def request (json : Json) : Except Diagnostic Request := do
   let location := "$"
   requireObject json location ["protocolVersion", "kernelBehaviorVersion", "operation",
     "model", "declaringGroup", "condition", "rule", "candidates", "cells", "hasContent"]

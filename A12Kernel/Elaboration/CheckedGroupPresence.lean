@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.GroupPresenceInput
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.ComputationCondition
+module
+
+public import A12Kernel.Elaboration.GroupPresenceInput
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.ComputationCondition
+
+@[expose] public section
 
 /-! # Checked-document projection for resolved group presence -/
 

@@ -1,7 +1,11 @@
-import A12Kernel.Semantics.TimeConstruction
-import A12Kernel.Semantics.TimeNumeric
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.TimeConstruction
+public import A12Kernel.Semantics.TimeNumeric
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -184,7 +188,7 @@ private def componentOfNumericOperand (field : FieldId) :
   | .unknown cause => pure (.unavailable cause)
 
 /-- Project a selected clock component without imposing placement. Empty temporal input follows the extractor's symmetric numeric-zero rule; formal unavailability retains its exact cause. -/
-def classifyTimeExtractorComponent (field : FieldId)
+@[no_expose] def classifyTimeExtractorComponent (field : FieldId)
     (part : TimeNumericPart)
     (observation : CellObservation Value) :
     Except TimeConstructionInputFault TimeConstructionComponent :=

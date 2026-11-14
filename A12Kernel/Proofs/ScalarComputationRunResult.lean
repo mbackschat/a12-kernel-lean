@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.ScalarComputationRunResult
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+import all A12Kernel.Elaboration.ScalarComputationRunResult
+import all A12Kernel.Elaboration.ScalarComputationRun
+
+@[expose] public section
 
 /-! # Family-preserving mixed result laws
 

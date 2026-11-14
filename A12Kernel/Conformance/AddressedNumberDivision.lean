@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AddressedNumberDivision
+module
+
+public import A12Kernel.Elaboration.AddressedNumberDivision
+public meta import A12Kernel.Elaboration.AddressedNumberDivision
+
+@[expose] public section
 
 /-! # Repeatable direct-Number division locks -/
 

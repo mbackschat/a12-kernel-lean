@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+
+@[expose] public section
 
 /-! # Boolean/Confirm value-count computation locks -/
 

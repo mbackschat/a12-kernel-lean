@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.DateAggregate
+module
+
+public import A12Kernel.Semantics.DateAggregate
+
+@[expose] public section
 
 /-! # Compositional temporal values
 
@@ -24,7 +28,7 @@ private def format [Repr Atom] [Repr Operation] :
       "apply (" ++ repr operation ++ ") (" ++ format first ++ ") [" ++
         Std.Format.joinSep (rest.map format) ", " ++ "]"
 
-instance [Repr Atom] [Repr Operation] : Repr (TemporalExpressionOf Atom Operation) where
+@[no_expose] instance [Repr Atom] [Repr Operation] : Repr (TemporalExpressionOf Atom Operation) where
   reprPrec expression _ := format expression
 
 mutual
@@ -48,7 +52,7 @@ private def decideListEqual [DecidableEq Atom] [DecidableEq Operation]
       decidable_of_iff (first = next ∧ rest = remaining) (by simp)
 end
 
-instance [DecidableEq Atom] [DecidableEq Operation] : DecidableEq (TemporalExpressionOf Atom Operation) :=
+@[no_expose] instance [DecidableEq Atom] [DecidableEq Operation] : DecidableEq (TemporalExpressionOf Atom Operation) :=
   decideEqual
 
 /-- Authored occurrence order, including repeated occurrences in distinct expressions. -/

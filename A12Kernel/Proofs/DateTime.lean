@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.FullDate
-import A12Kernel.Proofs.TimeComparison
-import A12Kernel.Semantics.DateTime
+module
+
+public import A12Kernel.Proofs.FullDate
+public import A12Kernel.Proofs.TimeComparison
+public import A12Kernel.Semantics.DateTime
+import all A12Kernel.Proofs.FullDate
+import all A12Kernel.Proofs.TimeComparison
+import all A12Kernel.Semantics.DateTime
+
+@[expose] public section
 
 /-! # Decoded DateTime and selected overlap laws -/
 

@@ -1,7 +1,17 @@
-import A12Kernel.Elaboration.ParallelComputationClearing
-import A12Kernel.Proofs.CheckedDocument
-import A12Kernel.Proofs.CheckedIndexColumn
-import A12Kernel.Proofs.ComputationRunPlan
+module
+
+public import A12Kernel.Elaboration.ParallelComputationClearing
+public import A12Kernel.Proofs.CheckedDocument
+public import A12Kernel.Proofs.CheckedIndexColumn
+public import A12Kernel.Proofs.ComputationRunPlan
+import all A12Kernel.Elaboration.ParallelComputationClearing
+import all A12Kernel.Proofs.CheckedDocument
+import all A12Kernel.Proofs.CheckedIndexColumn
+import all A12Kernel.Proofs.ComputationRunPlan
+import all A12Kernel.Semantics.ParallelComputationClearing
+import all A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Checked parallel-computation clearing-plan laws -/
 

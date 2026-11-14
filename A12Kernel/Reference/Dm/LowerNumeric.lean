@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.LowerEntity
-import A12Kernel.Elaboration.NumericComputation.Atom
+module
+
+public import A12Kernel.Reference.Dm.LowerEntity
+public import A12Kernel.Elaboration.NumericComputation.Atom
+
+@[expose] public section
 
 /-! # Lowering numeric operands
 
@@ -22,7 +26,7 @@ private def dateDifferenceOperand? : Expr → Option SurfaceDateDifferenceOperan
 
 /-- One numeric atom. `aggregate` lowers an aggregate call's operands and `groups` a filled-group
 count's, the two places the arms differ. -/
-def lowerNumericAtomWith
+@[no_expose] def lowerNumericAtomWith
     (aggregate : NumericAggregateOp → List Argument → Lowering Aggregate)
     (groups : List Argument → Lowering (List SurfaceGroupCountOperand)) :
     Expr → Lowering (SurfaceNumericAtom Aggregate)

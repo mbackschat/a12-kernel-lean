@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.GroupPresence
+module
+
+public import A12Kernel.Semantics.GroupPresence
+import all A12Kernel.Semantics.GroupPresence
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Laws for resolved group presence in both evaluation arms -/
 

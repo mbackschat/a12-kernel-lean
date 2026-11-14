@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.FormalMessageKeys
+module
+
+public import A12Kernel.Elaboration.FormalMessageKeys
+public meta import A12Kernel.Elaboration.FormalMessageKeys
+
+@[expose] public section
 
 /-! # Component-omitting, clock, unsigned Number and addressing message-key locks
 

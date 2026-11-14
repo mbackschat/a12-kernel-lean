@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
-import A12Kernel.Elaboration.CheckedIndexPreliminary
+module
+
+public import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public meta import A12Kernel.Conformance.ValidationRule.OrdinarySupport.Runtime
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public meta import A12Kernel.Elaboration.CheckedIndexPreliminary
+
+@[expose] public section
 
 /-!
 # Checked repeatable partial-validation rule locks

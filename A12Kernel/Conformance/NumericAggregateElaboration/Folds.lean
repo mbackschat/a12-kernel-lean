@@ -1,4 +1,9 @@
-import A12Kernel.Conformance.NumericAggregateElaboration.CheckedDocument
+module
+
+public import A12Kernel.Conformance.NumericAggregateElaboration.CheckedDocument
+public meta import A12Kernel.Conformance.NumericAggregateElaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Numeric entity aggregate fold, traversal, and partial-validation locks -/
 

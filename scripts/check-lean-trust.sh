@@ -46,7 +46,7 @@ missing_import=false
 while IFS= read -r proof_file; do
   proof_module="${proof_file%.lean}"
   proof_module="${proof_module//\//.}"
-  if ! checked_grep -Fqx -- "import ${proof_module}" A12Kernel/Proofs.lean; then
+  if ! checked_grep -Eqx -- "(public )?import ${proof_module//./\\.}" A12Kernel/Proofs.lean; then
     echo "trusted theorem root does not import ${proof_module}" >&2
     missing_import=true
   fi
@@ -74,8 +74,8 @@ collect_project_source_closure() {
     seen_sources+="${source}"$'\n'
     seen_index+="${source}"$'\n'
     while IFS= read -r line; do
-      if [[ "$line" =~ ^[[:space:]]*(public[[:space:]]+)?import[[:space:]]+([A-Za-z_][A-Za-z0-9_.]*)[[:space:]]*$ ]]; then
-        module_name="${BASH_REMATCH[2]}"
+      if [[ "$line" =~ ^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?([A-Za-z_][A-Za-z0-9_.]*)[[:space:]]*$ ]]; then
+        module_name="${BASH_REMATCH[4]}"
         case "$module_name" in
           A12Kernel)
             relative_dependency="A12Kernel.lean"
@@ -92,7 +92,7 @@ collect_project_source_closure() {
           return 1
         fi
         queue+=("$relative_dependency")
-      elif [[ "$line" =~ ^[[:space:]]*(public[[:space:]]+)?import[[:space:]]+ ]]; then
+      elif [[ "$line" =~ ^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+ ]]; then
         echo "trusted source uses a noncanonical import declaration: ${source}: ${line}" >&2
         return 1
       fi

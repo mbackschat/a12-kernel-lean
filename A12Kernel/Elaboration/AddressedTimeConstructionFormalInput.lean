@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.TimeComputation
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.TimeComputation
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Checked formal inputs for addressed `Time(...)` construction -/
 

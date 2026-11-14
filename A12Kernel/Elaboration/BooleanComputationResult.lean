@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Semantics.BooleanApplication
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Semantics.BooleanApplication
+
+@[expose] public section
 
 /-! # Shared typed Boolean and Confirm computation result -/
 

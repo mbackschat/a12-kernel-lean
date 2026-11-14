@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Condition
-import A12Kernel.Elaboration.JavaPatternParse
+module
+
+public import A12Kernel.Elaboration.Flat.Condition
+public import A12Kernel.Elaboration.JavaPatternParse
+
+@[expose] public section
 
 /-! # Checked flat runtime context construction -/
 

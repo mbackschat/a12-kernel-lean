@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalValuesNotUnique
+module
+
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public meta import A12Kernel.Elaboration.TemporalValuesNotUnique
+
+@[expose] public section
 
 /-! # `FieldValuesNotUnique` conformance locks over the temporal overload
 

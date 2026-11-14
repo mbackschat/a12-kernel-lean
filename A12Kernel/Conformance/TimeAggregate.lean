@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.TimeAggregate
+module
+
+public import A12Kernel.Semantics.TimeAggregate
+public meta import A12Kernel.Semantics.TimeAggregate
+
+@[expose] public section
 
 /-! # Resolved time-of-day extremum locks -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TimeComputation
+module
+
+public import A12Kernel.Elaboration.TimeComputation
+public meta import A12Kernel.Elaboration.TimeComputation
+
+@[expose] public section
 
 /-! # Checked `Time(...)` target locks -/
 

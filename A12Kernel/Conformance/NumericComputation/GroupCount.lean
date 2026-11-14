@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Elaboration.NumericComputation.SelfValidationMessage
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Elaboration.NumericComputation
+public meta import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Elaboration.NumericComputation.SelfValidationMessage
+public meta import A12Kernel.Elaboration.NumericComputation.SelfValidationMessage
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+
+@[expose] public section
 
 /-! # Compute-arm fixed multi-group filled-count locks
 

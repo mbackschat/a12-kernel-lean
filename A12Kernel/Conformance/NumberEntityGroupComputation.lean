@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.NumericAggregate.Entities
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+
+@[expose] public section
 
 /-! # Checked Number group computation
 

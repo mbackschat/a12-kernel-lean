@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+
+@[expose] public section
 
 /-! # `NumberOfFilledGroups` under partial validation
 

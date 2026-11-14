@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumericValidation.ScalarResolution
+module
+
+public import A12Kernel.Elaboration.NumericValidation.ScalarResolution
+
+@[expose] public section
 
 /-! # Standalone checked numeric-expression evaluation
 

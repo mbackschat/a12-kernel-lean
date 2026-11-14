@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.ComputeMessages
-import A12Kernel.Reference.Dm.Document
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.ComputeMessages
+public meta import A12Kernel.Reference.Dm.ComputeMessages
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 /-! # A computation call's formal-error channel and the reached temporal failure, through the reader
 

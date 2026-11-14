@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Semantics.PartialDateInput
+module
+
+public import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Semantics.PartialDateInput
+
+public section
 
 /-! # Checked partially known Date stored input
 

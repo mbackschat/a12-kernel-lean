@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValidationCondition.Reference
-import A12Kernel.Proofs.MessagePointer
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public import A12Kernel.Proofs.MessagePointer
+import all A12Kernel.Elaboration.ValidationCondition.Reference
+import all A12Kernel.Proofs.MessagePointer
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.ValidationCondition.Reference — structural reference laws
 
@@ -197,6 +203,6 @@ theorem referencePointers_connective_blind (left right : ValidationCondition mod
     (environment : Env) (inputs : Option MessageReferenceInputs := none) :
     ValidationCondition.referencePointers (.and left right) environment inputs =
       ValidationCondition.referencePointers (.or left right) environment inputs :=
-  rfl
+  by rfl
 
 end A12Kernel

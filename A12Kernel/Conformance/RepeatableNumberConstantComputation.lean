@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.RepeatableNumberConstantComputation
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberConstantComputation
+public meta import A12Kernel.Elaboration.RepeatableNumberConstantComputation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Repeatable ordinary Number constant locks
 

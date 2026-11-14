@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.CheckedEnumeration
+module
+
+public import A12Kernel.Semantics.CheckedEnumeration
+public meta import A12Kernel.Semantics.CheckedEnumeration
+import all A12Kernel.Elaboration.Enumeration
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.CheckedEnumeration — checked observation and literal locks -/
 

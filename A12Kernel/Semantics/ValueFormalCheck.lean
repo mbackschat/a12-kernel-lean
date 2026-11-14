@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 /-! # The universal formal pre-check every stored value passes
 

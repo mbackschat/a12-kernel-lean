@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.ValidationCondition.StaticIteration
-import A12Kernel.Elaboration.ValidationCondition.Reference
-import A12Kernel.Elaboration.ValidationCondition.Assembly
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+public meta import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public meta import A12Kernel.Elaboration.ValidationCondition.Assembly
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.BoundCurrentRepetitionNumeric
 

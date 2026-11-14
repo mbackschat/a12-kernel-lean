@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Condition.Surface
-import A12Kernel.Elaboration.ScalarFieldComparison
+module
+
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+public import A12Kernel.Elaboration.ScalarFieldComparison
+
+@[expose] public section
 
 /-! # Row-bound Boolean and Confirm comparisons
 
@@ -35,7 +39,7 @@ private def readsBooleanKind (model : FlatModel) (declaringGroup : GroupPath)
 /-- Whether a comparison names a Boolean or Confirm field, which this carrier alone answers. A pair
 of other kinds, or a comparison of a field of another kind with `True`, stays with the carriers that
 own it, so their refusal is not displaced. -/
-def readsBooleanField (model : FlatModel) (declaringGroup : GroupPath) : SurfaceCondition → Bool
+@[no_expose] def readsBooleanField (model : FlatModel) (declaringGroup : GroupPath) : SurfaceCondition → Bool
   | .compare _ reference _ => readsBooleanKind model declaringGroup reference
   | .compareFields _ left right =>
       readsBooleanKind model declaringGroup left || readsBooleanKind model declaringGroup right
@@ -43,7 +47,7 @@ def readsBooleanField (model : FlatModel) (declaringGroup : GroupPath) : Surface
 
 /-- Elaborate a comparison that names a Boolean or Confirm field, with its operands read at the row
 `bindingGroup` binds. -/
-def elaborate (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
+@[no_expose] def elaborate (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
     SurfaceCondition → Except BoundBooleanComparisonElabError FlatConditionLeaf
   | .compare operator reference literal => do
       let declaration ← (read model declaringGroup bindingGroup reference).mapError (.literal ∘ .resolve)

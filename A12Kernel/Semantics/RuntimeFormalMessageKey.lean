@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericInput
-import A12Kernel.Semantics.StringFieldPolicy
+module
+
+public import A12Kernel.Semantics.NumericInput
+public import A12Kernel.Semantics.StringFieldPolicy
+
+@[expose] public section
 
 /-! # Runtime formal-error message keys and their parameter contract
 

@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.Iteration
-import A12Kernel.Semantics.StarCompleteness
+module
+
+public import A12Kernel.Semantics.Iteration
+public import A12Kernel.Semantics.StarCompleteness
+
+@[expose] public section
 
 /-! # Checked repeatable-star topology resolution
 
@@ -134,7 +138,7 @@ private def invalidRepeatability? : List StarAxis → Option RepeatableLevel
       if axis.repeatability == some 0 then some axis.level else invalidRepeatability? rest
 
 /-- Validate the model-independent invariants that checked path lowering must establish. -/
-def validate (path : StarPath) : Except StarAddressingError Unit := do
+@[no_expose] def validate (path : StarPath) : Except StarAddressingError Unit := do
   if path.firstStar >= path.axes.length then
     throw (.invalidStarPosition path.firstStar path.axes.length)
   match RowIndex.firstDuplicate? (path.axes.map (·.level)) with
@@ -376,7 +380,7 @@ checked path selects, independent of storage encounter order and never materiali
 Cartesian tail. Only a reader of the topology itself takes it, such as a row count or the rows a rule
 iterates; an operand stream reads `resolveInCapacity`, so the two names carry the choice every caller
 must make. -/
-def StarPath.resolveTopology (path : StarPath) (document : Document) (outer : Env) :
+@[no_expose] def StarPath.resolveTopology (path : StarPath) (document : Document) (outer : Env) :
     Except StarAddressingError ResolvedStarTopology := do
   path.validate
   document.validateRows path.axes 1 none

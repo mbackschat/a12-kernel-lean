@@ -1,7 +1,11 @@
-import A12Kernel.Semantics.Observation
-import A12Kernel.Cell
-import A12Kernel.Core
-import A12Kernel.Semantics.FieldFillQuantifier
+module
+
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Cell
+public import A12Kernel.Core
+public import A12Kernel.Semantics.FieldFillQuantifier
+
+@[expose] public section
 
 /-! # Resolved validation field-fill quantifiers
 

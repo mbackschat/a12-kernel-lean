@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.GeneratedRuleIdentity
+module
+
+public import A12Kernel.Elaboration.GeneratedRuleIdentity
+import all A12Kernel.Elaboration.GeneratedRuleIdentity
+
+@[expose] public section
 
 /-! # The generated rules' three projections are mutually underivable
 

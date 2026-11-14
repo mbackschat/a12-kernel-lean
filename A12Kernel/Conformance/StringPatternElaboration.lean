@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Elaboration.ValidationCondition.Assembly
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Elaboration.StringPattern
+public meta import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public meta import A12Kernel.Elaboration.ValidationCondition.Assembly
+public import A12Kernel.Elaboration.StringContext
+public meta import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.ValidationCondition.Reference
+public meta import A12Kernel.Elaboration.ValidationCondition.Reference
+
+@[expose] public section
 
 /-! # Checked authored String-pattern conformance locks -/
 

@@ -1,10 +1,15 @@
-import A12Kernel.Elaboration.FieldEntityAdmission
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.StarGroup
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.FieldEntityAdmission
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.StarGroup
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Elaboration.StaticDiagnostic
+import all A12Kernel.Elaboration.KeyedEntityExtent
+
+@[expose] public section
 
 /-! # Shared checked field entity-list shape
 
@@ -123,7 +128,7 @@ private def categoryIdentity? : ResolvedFieldEntityOperand model → Option Stri
 /-- The **indirect** duplicate arm. Two group operands overlap only by strict ancestry, so the same starred group written twice stays two independent authored occurrences while a starred group beside its own starred descendant is rejected. A group overlaps a field-denoting slot inside it only when their index and category identities agree (`CheckEntityListenUtils.isEntityIndirectlyReferenced`, kernel 30.8.1; `spec/08` §4).
 
     Two field-denoting slots never reach this arm: a field path cannot be an ancestor of another, and their repetition belongs to the direct arm above, which skips wildcarded references. -/
-def overlaps (left right : ResolvedFieldEntityOperand model) : Bool :=
+@[no_expose] def overlaps (left right : ResolvedFieldEntityOperand model) : Bool :=
   left.indexIdentity? == right.indexIdentity? && left.categoryIdentity? == right.categoryIdentity? &&
     entityListPathsOverlap left.entityPath right.entityPath left.subtreePath?.isSome right.subtreePath?.isSome
 

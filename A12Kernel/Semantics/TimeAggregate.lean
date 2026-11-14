@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateAggregate
-import A12Kernel.Semantics.TimeComparison
+module
+
+public import A12Kernel.Semantics.DateAggregate
+public import A12Kernel.Semantics.TimeComparison
+
+@[expose] public section
 
 /-! # Resolved time-of-day extrema
 

@@ -1,5 +1,11 @@
-import A12Kernel.Conformance.ParallelComputationClearingPlan
-import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+module
+
+public import A12Kernel.Conformance.ParallelComputationClearingPlan
+public meta import A12Kernel.Conformance.ParallelComputationClearingPlan
+public import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+public meta import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+
+@[expose] public section
 
 /-! # Bound and joined operands in one parallel Number expression
 

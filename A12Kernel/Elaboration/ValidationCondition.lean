@@ -1,5 +1,7 @@
-import A12Kernel.Elaboration.ValidationCondition.Assembly
-import A12Kernel.Elaboration.ValidationCondition.Reference
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public import A12Kernel.Elaboration.ValidationCondition.Reference
 
 /-! # Shared resolved validation conditions
 

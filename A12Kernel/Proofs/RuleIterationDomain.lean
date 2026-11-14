@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.RuleIterationDomain
+module
+
+public import A12Kernel.Semantics.RuleIterationDomain
+import all A12Kernel.Semantics.RuleIterationDomain
+
+@[expose] public section
 
 namespace A12Kernel.RuleIterationDomain
 

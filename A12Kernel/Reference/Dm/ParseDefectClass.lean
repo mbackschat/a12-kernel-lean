@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.Parser
-import A12Kernel.Reference.Dm.HavingAdmissionEntry
+module
+
+public import A12Kernel.Reference.Dm.Parser
+public import A12Kernel.Reference.Dm.HavingAdmissionEntry
+
+@[expose] public section
 
 /-! # The first class a text with a parse defect raises
 
@@ -25,7 +29,7 @@ private def fieldPathClass? (model : FlatModel) (group : GroupPath) (field : Sur
 
 /-- The resolution class of a closed reference's path, `none` for a path with a star, a correlation or
 an index, whose gates belong to lowering. -/
-def referenceResolutionClass? (model : FlatModel) (group : GroupPath) (path : Path) :
+@[no_expose] def referenceResolutionClass? (model : FlatModel) (group : GroupPath) (path : Path) :
     Option KernelStaticDiagnostic :=
   path.toFieldPath?.bind (fieldPathClass? model group)
 
@@ -57,7 +61,7 @@ def valueReadClass? (model : FlatModel) (group bindingGroup : GroupPath) (refere
 /-- The class of the first step of a path left open that names nothing. Only a walked path checks its
 steps: one that is `$`-marked, opens with an up-run, or has read a starred step (spec/12 §3.1); a step
 is judged by its name alone, its star aside. -/
-def openPathClass? (model : FlatModel) (group : GroupPath) (path : Path) :
+@[no_expose] def openPathClass? (model : FlatModel) (group : GroupPath) (path : Path) :
     Option KernelStaticDiagnostic :=
   if !(path.correlated || 0 < path.ups || path.segments.any (·.star)) then none else
   (List.range path.segments.length).findSome? fun index =>

@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.ParallelValidation
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+
+@[expose] public section
 
 /-! # A parallel iteration over an index naming no field
 

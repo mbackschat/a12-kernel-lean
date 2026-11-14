@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.SelectedTokenEntity
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.SelectedTokenEntity
+
+public section
 
 /-! # Checked String/Enumeration entity lists
 

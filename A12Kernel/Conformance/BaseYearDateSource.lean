@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.BaseYearDateSource
+module
+
+public import A12Kernel.Semantics.BaseYearDateSource
+public meta import A12Kernel.Semantics.BaseYearDateSource
+
+@[expose] public section
 
 /-! # Base-Year Date source executable locks
 

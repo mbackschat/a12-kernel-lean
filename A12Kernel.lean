@@ -1,3 +1,5 @@
+module
+
 /-
 Root of the `A12Kernel` library — a clean-room Lean 4 executable specification of
 the A12 kernel's validation & computation semantics.
@@ -7,346 +9,346 @@ the sibling repos serve as oracle (`../a12-kernel`) and knowledge source
 (`../a12-rulekit`). See `CLAUDE.md` for the source-of-truth hierarchy and the
 clean-room / EUPL boundary that governs how they may be used.
 -/
-import A12Kernel.Semantics.HavingSelectedComparison
-import A12Kernel.Elaboration.HavingSelectedComparison
-import A12Kernel.Semantics.FirstFilledScan
-import A12Kernel.Semantics.HavingFirstFilled
-import A12Kernel.Semantics.HavingTemporalSelection
-import A12Kernel.Elaboration.HavingTemporalSelection
-import A12Kernel.Basic
-import A12Kernel.Core
-import A12Kernel.Cell
-import A12Kernel.Document
-import A12Kernel.Semantics.FullDate
-import A12Kernel.Semantics.CivilDateCoordinate
-import A12Kernel.Semantics.DateComparison
-import A12Kernel.Semantics.DateAggregate
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Semantics.DateRangeComparison
-import A12Kernel.Semantics.DateRangeOverlapOperators
-import A12Kernel.Semantics.DateConstruction
-import A12Kernel.Semantics.DateConstructionNumeric
-import A12Kernel.Semantics.ConstructedDateShift
-import A12Kernel.Semantics.ConstructedDateDay
-import A12Kernel.Semantics.TimeConstruction
-import A12Kernel.Elaboration.DocumentComputationStep
-import A12Kernel.Elaboration.TimeLiteral
-import A12Kernel.Elaboration.TimeInput
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.FormalMessageKeys
-import A12Kernel.Semantics.DateNumeric
-import A12Kernel.Semantics.TimeNumeric
-import A12Kernel.Semantics.BaseYearDateSource
-import A12Kernel.Semantics.DateDifference
-import A12Kernel.Semantics.DateTime
-import A12Kernel.Semantics.BerlinTimeZone
-import A12Kernel.Semantics.ModelZone
-import A12Kernel.Semantics.DateTimeComparison
-import A12Kernel.Semantics.DateTimeAggregate
-import A12Kernel.Semantics.DateTimeDifference
-import A12Kernel.Semantics.DateTimeDayDifference
-import A12Kernel.Semantics.DateShift
-import A12Kernel.Semantics.TimeComparison
-import A12Kernel.Semantics.TimeAggregate
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Semantics.TemporalApplication
-import A12Kernel.Semantics.NumericLiteral
-import A12Kernel.Semantics.NumericStoredNumber
-import A12Kernel.Semantics.ValueFormalCheck
-import A12Kernel.Semantics.RuntimeFormalMessageKey
-import A12Kernel.Semantics.DateFormalMessageKey
-import A12Kernel.Semantics.NumericTarget
-import A12Kernel.Semantics.NumericInput
-import A12Kernel.Semantics.NumericWire
-import A12Kernel.Semantics.TemporalNumericInput
-import A12Kernel.Semantics.NumericApplication
-import A12Kernel.Semantics.NumericDependency
-import A12Kernel.Semantics.HeterogeneousComputationDependency
-import A12Kernel.Semantics.MessagePointer
-import A12Kernel.Semantics.MessageIndex
-import A12Kernel.Semantics.MandatoryInformation
-import A12Kernel.Semantics.ComputationMessage
-import A12Kernel.Semantics.ParallelComputationClearing
-import A12Kernel.Semantics.Condition
-import A12Kernel.Semantics.ConditionNegation
-import A12Kernel.Semantics.ValueList
-import A12Kernel.Semantics.FirstFilledValue
-import A12Kernel.Semantics.StarCompleteness
-import A12Kernel.Semantics.StarAddressing
-import A12Kernel.Semantics.NumericAggregate
-import A12Kernel.Semantics.PartialDate
-import A12Kernel.Semantics.PartialDateInput
-import A12Kernel.Semantics.NumericExpressionStructure
-import A12Kernel.Semantics.ScalarTemporalDifference
-import A12Kernel.Semantics.ComputationFillQuantifier
-import A12Kernel.Semantics.ValidationFillQuantifier
-import A12Kernel.Semantics.GroupPresence
-import A12Kernel.Semantics.RepetitionNotUnique
-import A12Kernel.Semantics.ScalarEquality
-import A12Kernel.Semantics.ScalarText
-import A12Kernel.Semantics.BooleanApplication
-import A12Kernel.Semantics.Enumeration
-import A12Kernel.Semantics.CheckedEnumeration
-import A12Kernel.Semantics.EnumerationValueList
-import A12Kernel.Semantics.EnumerationRepetitionNotUnique
-import A12Kernel.Semantics.SemanticIndex
-import A12Kernel.Semantics.CustomCondition
-import A12Kernel.Elaboration.CustomCondition
-import A12Kernel.Semantics.StringAlternatives
-import A12Kernel.Semantics.StringPattern
-import A12Kernel.Semantics.StringFieldPolicy
-import A12Kernel.Semantics.LegalCharset
-import A12Kernel.Semantics.CustomFieldType
-import A12Kernel.Semantics.CustomFieldMessage
-import A12Kernel.Semantics.CustomFieldFormalMessage
-import A12Kernel.Semantics.CustomFieldValidity
-import A12Kernel.Elaboration.LegalCharset
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Elaboration.ComparisonEntry
-import A12Kernel.Elaboration.TemporalExtractorEntry
-import A12Kernel.Elaboration.RoundingArgument
-import A12Kernel.Elaboration.Flat
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Elaboration.PartialDateInput
-import A12Kernel.Elaboration.TimeComputation
-import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
-import A12Kernel.Elaboration.AddressedWorldTimeConstruction
-import A12Kernel.Elaboration.TimeFromDateTimeComputation
-import A12Kernel.Elaboration.AddressedTimeFromDateTime
-import A12Kernel.Elaboration.AddressedTimeFromDateTimeFormalInput
-import A12Kernel.Elaboration.TemporalShiftAmount
-import A12Kernel.Elaboration.ValueAsDate
-import A12Kernel.Elaboration.ValueAsDateDayDifference
-import A12Kernel.Elaboration.ValueAsDateShiftTarget
-import A12Kernel.Elaboration.ValueAsDateTimeField
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
-import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
-import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
-import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
-import A12Kernel.Elaboration.DateTimeDayShiftComputation
-import A12Kernel.Elaboration.DateTimeMixedShiftComputation
-import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
-import A12Kernel.Elaboration.AddressedDateTimeSubdayShiftComputation
-import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
-import A12Kernel.Elaboration.ValueAsDateTimeComponents
-import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
-import A12Kernel.Elaboration.ConstructedDateComponents
-import A12Kernel.Semantics.FullDateInputFormat
-import A12Kernel.Semantics.TemporalDeclarationFormat
-import A12Kernel.Semantics.ConstructedDateInputs
-import A12Kernel.Semantics.HavingTemporalTypes
-import A12Kernel.Semantics.HavingDateValidity
-import A12Kernel.Elaboration.HavingDateValidity
-import A12Kernel.Elaboration.ConstructedDateEvaluation
-import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
-import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
-import A12Kernel.Elaboration.TemporalComputationResult
-import A12Kernel.Elaboration.TemporalValueComputationApplication
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Elaboration.FullDateComputation
-import A12Kernel.Elaboration.DateTimeComputation
-import A12Kernel.Elaboration.DateFromDateTime
-import A12Kernel.Elaboration.AddressedDateFromDateTime
-import A12Kernel.Elaboration.AddressedDateFromDateTimeFormalInput
-import A12Kernel.Elaboration.RawString
-import A12Kernel.Elaboration.ConditionDiagnostic
-import A12Kernel.Elaboration.CustomField
-import A12Kernel.Elaboration.CustomFieldValidity
-import A12Kernel.Elaboration.TemporalExtremumOperands
-import A12Kernel.Elaboration.TemporalExtremumStream
-import A12Kernel.Elaboration.TemporalExpression
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.OverRepetitionFindings
-import A12Kernel.Elaboration.DateRangeConstructionComparison
-import A12Kernel.Elaboration.DateRangeTargetPresentation
-import A12Kernel.Elaboration.DateRangeRuntimeInput
-import A12Kernel.Elaboration.DateRangeConstructionComputation
-import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Elaboration.DateRangeStoredComparison
-import A12Kernel.Elaboration.YearlessDateRangeBound
-import A12Kernel.Elaboration.DateRangeBoundComparison
-import A12Kernel.Elaboration.DateRangeBoundComponent
-import A12Kernel.Elaboration.DateRangeOverlap
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
-import A12Kernel.Elaboration.YearlessDateRangeOverlap
-import A12Kernel.Elaboration.ComputationCondition
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.CheckedIndexPreliminary
-import A12Kernel.Elaboration.CheckedIndexColumn
-import A12Kernel.Elaboration.ParallelComputationClearing
-import A12Kernel.Elaboration.ParallelComputationClearingApplication
-import A12Kernel.Elaboration.ParallelInstanceView
-import A12Kernel.Elaboration.ParallelNumericGuard
-import A12Kernel.Elaboration.ParallelNumericDirectRun
-import A12Kernel.Elaboration.ParallelNumericDirectRunResult
-import A12Kernel.Elaboration.ParallelNumericRunRelation
-import A12Kernel.Elaboration.ParallelPresenceRule
-import A12Kernel.Elaboration.CheckedRequired
-import A12Kernel.Elaboration.CustomValidationInvocation
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.ValidationRuleGroupOperand
-import A12Kernel.Elaboration.JavaOtherCategory
-import A12Kernel.Elaboration.JavaHashMapOrder
-import A12Kernel.Elaboration.MessageParameterSyntax
-import A12Kernel.Elaboration.MessageGroupArgument
-import A12Kernel.Elaboration.ValidationMessageAuthoring
-import A12Kernel.Elaboration.ValidationMessageRendering
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Elaboration.StringPatternMessage
-import A12Kernel.Elaboration.RequirednessMessage
-import A12Kernel.Elaboration.FieldMessageCheck
-import A12Kernel.Elaboration.GeneratedComputationValidation
-import A12Kernel.Elaboration.GeneratedComputationFormalInput
-import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.ValidationContext
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.IndexedGroupFieldFill
-import A12Kernel.Elaboration.SemanticIndexDateRange
-import A12Kernel.Elaboration.NumericStar
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.BooleanComputationResult
-import A12Kernel.Elaboration.BooleanConstantComputation
-import A12Kernel.Elaboration.BooleanFirstFilledComputation
-import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
-import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
-import A12Kernel.Elaboration.ExactTokenComputationResult
-import A12Kernel.Elaboration.CustomFirstFilledComputation
-import A12Kernel.Elaboration.StringFirstFilledComputation
-import A12Kernel.Elaboration.FirstFilledFieldSource
-import A12Kernel.Elaboration.FirstFilledPlacement
-import A12Kernel.Elaboration.TemporalFirstFilledShape
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
-import A12Kernel.Elaboration.DateTimeFirstFilledComputation
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
-import A12Kernel.Elaboration.TimeFirstFilledComputation
-import A12Kernel.Elaboration.StarGroup
-import A12Kernel.Elaboration.PartialGroupCount
-import A12Kernel.Elaboration.WhollyRelevantGroups
-import A12Kernel.Elaboration.StarNumber
-import A12Kernel.Elaboration.NumberEntityValueList
-import A12Kernel.Elaboration.TokenEntityValueList
-import A12Kernel.Elaboration.StarNumberValueList
-import A12Kernel.Elaboration.StarStringValueList
-import A12Kernel.Elaboration.StarEnumerationValueList
-import A12Kernel.Elaboration.RepetitionNotUnique
-import A12Kernel.Elaboration.NumericAggregate
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Semantics.CustomFieldTypeVocabulary
-import A12Kernel.Elaboration.UnraisedDiagnostic
-import A12Kernel.Elaboration.DynamicEnumerationLegality
-import A12Kernel.Elaboration.IterationLegality
-import A12Kernel.Elaboration.TableEnumeration
-import A12Kernel.Elaboration.ComputationNormalForm
-import A12Kernel.Elaboration.IndexAndSortDeclaration
-import A12Kernel.Elaboration.DeclarationReport
-import A12Kernel.Elaboration.AddressFormalLegality
-import A12Kernel.Elaboration.TemporalConstructorOperand
-import A12Kernel.Elaboration.RootGroupConditionLegality
-import A12Kernel.Elaboration.GeneratedRuleIdentity
-import A12Kernel.Elaboration.EntityContainerIntegrity
-import A12Kernel.Elaboration.ErrorTargetDeclaration
-import A12Kernel.Elaboration.IndexGroupResolution
-import A12Kernel.Elaboration.RuleChangePropagation
-import A12Kernel.Elaboration.RepeatabilityRestriction
-import A12Kernel.Elaboration.ErrorTextRowParameter
-import A12Kernel.Elaboration.IndexParameterResolution
-import A12Kernel.Elaboration.IndexParameterSuffix
-import A12Kernel.Elaboration.ErrorTextParameterModelKind
-import A12Kernel.Elaboration.ErrorTextParameterAddressing
-import A12Kernel.Elaboration.ArithmeticShape
-import A12Kernel.Elaboration.OperandAddressingScope
-import A12Kernel.Elaboration.CharsetSpec
-import A12Kernel.Elaboration.SemanticIndexAdmission
-import A12Kernel.Elaboration.IndexKeyShape
-import A12Kernel.Elaboration.KeyedStarNumberAggregate
-import A12Kernel.Elaboration.EnumerationCategoryConstant
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.StringComputationTable
-import A12Kernel.Elaboration.StringComputationRun
-import A12Kernel.Elaboration.StringComputationRunRelation
-import A12Kernel.Elaboration.StringComputationRunResult
-import A12Kernel.Elaboration.StringComputationRunApplication
-import A12Kernel.Elaboration.StringComputationLaterValidation
-import A12Kernel.Elaboration.AddressedFieldValueAsString
-import A12Kernel.Elaboration.AddressedNumericLeaf
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
-import A12Kernel.Elaboration.AddressedRangeAsNumber
-import A12Kernel.Elaboration.AddressedStringLength
-import A12Kernel.Elaboration.AddressedDateRangeBoundPart
-import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
-import A12Kernel.Elaboration.AddressedNumberField
-import A12Kernel.Elaboration.CurrentRepetitionComputation
-import A12Kernel.Elaboration.CurrentRepetitionNumberToString
-import A12Kernel.Elaboration.CurrentRepetitionNumberToStringRelation
-import A12Kernel.Elaboration.CurrentRepetitionStringToNumber
-import A12Kernel.Elaboration.CurrentRepetitionStringToNumberRelation
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingChainRelation
-import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
-import A12Kernel.Elaboration.RepeatableNumberFixedGroupCountComputation
-import A12Kernel.Elaboration.RepeatableNumberAggregatePlan
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascadeRelation
-import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
-import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRunRelation
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowChainRelation
-import A12Kernel.Elaboration.RepeatableNumberAggregateNumberToStringRelation
-import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowRelation
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowRelation
-import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
-import A12Kernel.Elaboration.RepeatableNumberPlan
-import A12Kernel.Elaboration.AddressedNumberAbs
-import A12Kernel.Elaboration.AddressedNumberRound
-import A12Kernel.Elaboration.AddressedNumberExtremum
-import A12Kernel.Elaboration.AddressedNumberBinary
-import A12Kernel.Elaboration.AddressedNumberDivision
-import A12Kernel.Elaboration.AddressedNumberPower
-import A12Kernel.Elaboration.AddressedNumericOperationConsumer
-import A12Kernel.Elaboration.StringNumberComputationRunView
-import A12Kernel.Elaboration.StringNumberComputationRunApplication
-import A12Kernel.Elaboration.NumberToStringComputationRun
-import A12Kernel.Elaboration.StringToNumberComputationRun
-import A12Kernel.Elaboration.ScalarComputationRun
-import A12Kernel.Elaboration.MixedComputationPlan
-import A12Kernel.Elaboration.ScalarComputationRunRelation
-import A12Kernel.Elaboration.ScalarComputationRunResult
-import A12Kernel.Elaboration.ScalarComputationFormalInput
-import A12Kernel.Elaboration.EnumerationComputation
-import A12Kernel.Elaboration.EnumerationComputationResult
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.AddressedEnumerationFormalInput
-import A12Kernel.Elaboration.AddressedEnumerationCascade
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
-import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
-import A12Kernel.Elaboration.EnumerationFirstFilledComputation
-import A12Kernel.Elaboration.NumericValidation
-import A12Kernel.Elaboration.NumericValidation.EntityComparison
-import A12Kernel.Elaboration.FieldFillRule
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Elaboration.ValidationCondition.Omission
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.Enumeration
-import A12Kernel.Elaboration.EnumerationDeclarationNotification
-import A12Kernel.Elaboration.ModelConsistency
-import A12Kernel.Elaboration.FieldTypeDeclarationNotification
-import A12Kernel.Elaboration.ElementNameNotification
-import A12Kernel.Proofs
-import A12Kernel.Conformance
+public import A12Kernel.Semantics.HavingSelectedComparison
+public import A12Kernel.Elaboration.HavingSelectedComparison
+public import A12Kernel.Semantics.FirstFilledScan
+public import A12Kernel.Semantics.HavingFirstFilled
+public import A12Kernel.Semantics.HavingTemporalSelection
+public import A12Kernel.Elaboration.HavingTemporalSelection
+public import A12Kernel.Basic
+public import A12Kernel.Core
+public import A12Kernel.Cell
+public import A12Kernel.Document
+public import A12Kernel.Semantics.FullDate
+public import A12Kernel.Semantics.CivilDateCoordinate
+public import A12Kernel.Semantics.DateComparison
+public import A12Kernel.Semantics.DateAggregate
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Semantics.DateRangeComparison
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+public import A12Kernel.Semantics.DateConstruction
+public import A12Kernel.Semantics.DateConstructionNumeric
+public import A12Kernel.Semantics.ConstructedDateShift
+public import A12Kernel.Semantics.ConstructedDateDay
+public import A12Kernel.Semantics.TimeConstruction
+public import A12Kernel.Elaboration.DocumentComputationStep
+public import A12Kernel.Elaboration.TimeLiteral
+public import A12Kernel.Elaboration.TimeInput
+public import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.FormalMessageKeys
+public import A12Kernel.Semantics.DateNumeric
+public import A12Kernel.Semantics.TimeNumeric
+public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.DateDifference
+public import A12Kernel.Semantics.DateTime
+public import A12Kernel.Semantics.BerlinTimeZone
+public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.DateTimeComparison
+public import A12Kernel.Semantics.DateTimeAggregate
+public import A12Kernel.Semantics.DateTimeDifference
+public import A12Kernel.Semantics.DateTimeDayDifference
+public import A12Kernel.Semantics.DateShift
+public import A12Kernel.Semantics.TimeComparison
+public import A12Kernel.Semantics.TimeAggregate
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Semantics.TemporalApplication
+public import A12Kernel.Semantics.NumericLiteral
+public import A12Kernel.Semantics.NumericStoredNumber
+public import A12Kernel.Semantics.ValueFormalCheck
+public import A12Kernel.Semantics.RuntimeFormalMessageKey
+public import A12Kernel.Semantics.DateFormalMessageKey
+public import A12Kernel.Semantics.NumericTarget
+public import A12Kernel.Semantics.NumericInput
+public import A12Kernel.Semantics.NumericWire
+public import A12Kernel.Semantics.TemporalNumericInput
+public import A12Kernel.Semantics.NumericApplication
+public import A12Kernel.Semantics.NumericDependency
+public import A12Kernel.Semantics.HeterogeneousComputationDependency
+public import A12Kernel.Semantics.MessagePointer
+public import A12Kernel.Semantics.MessageIndex
+public import A12Kernel.Semantics.MandatoryInformation
+public import A12Kernel.Semantics.ComputationMessage
+public import A12Kernel.Semantics.ParallelComputationClearing
+public import A12Kernel.Semantics.Condition
+public import A12Kernel.Semantics.ConditionNegation
+public import A12Kernel.Semantics.ValueList
+public import A12Kernel.Semantics.FirstFilledValue
+public import A12Kernel.Semantics.StarCompleteness
+public import A12Kernel.Semantics.StarAddressing
+public import A12Kernel.Semantics.NumericAggregate
+public import A12Kernel.Semantics.PartialDate
+public import A12Kernel.Semantics.PartialDateInput
+public import A12Kernel.Semantics.NumericExpressionStructure
+public import A12Kernel.Semantics.ScalarTemporalDifference
+public import A12Kernel.Semantics.ComputationFillQuantifier
+public import A12Kernel.Semantics.ValidationFillQuantifier
+public import A12Kernel.Semantics.GroupPresence
+public import A12Kernel.Semantics.RepetitionNotUnique
+public import A12Kernel.Semantics.ScalarEquality
+public import A12Kernel.Semantics.ScalarText
+public import A12Kernel.Semantics.BooleanApplication
+public import A12Kernel.Semantics.Enumeration
+public import A12Kernel.Semantics.CheckedEnumeration
+public import A12Kernel.Semantics.EnumerationValueList
+public import A12Kernel.Semantics.EnumerationRepetitionNotUnique
+public import A12Kernel.Semantics.SemanticIndex
+public import A12Kernel.Semantics.CustomCondition
+public import A12Kernel.Elaboration.CustomCondition
+public import A12Kernel.Semantics.StringAlternatives
+public import A12Kernel.Semantics.StringPattern
+public import A12Kernel.Semantics.StringFieldPolicy
+public import A12Kernel.Semantics.LegalCharset
+public import A12Kernel.Semantics.CustomFieldType
+public import A12Kernel.Semantics.CustomFieldMessage
+public import A12Kernel.Semantics.CustomFieldFormalMessage
+public import A12Kernel.Semantics.CustomFieldValidity
+public import A12Kernel.Elaboration.LegalCharset
+public import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.ComparisonEntry
+public import A12Kernel.Elaboration.TemporalExtractorEntry
+public import A12Kernel.Elaboration.RoundingArgument
+public import A12Kernel.Elaboration.Flat
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Elaboration.PartialDateInput
+public import A12Kernel.Elaboration.TimeComputation
+public import A12Kernel.Elaboration.AddressedTimeConstructionFormalInput
+public import A12Kernel.Elaboration.AddressedWorldTimeConstruction
+public import A12Kernel.Elaboration.TimeFromDateTimeComputation
+public import A12Kernel.Elaboration.AddressedTimeFromDateTime
+public import A12Kernel.Elaboration.AddressedTimeFromDateTimeFormalInput
+public import A12Kernel.Elaboration.TemporalShiftAmount
+public import A12Kernel.Elaboration.ValueAsDate
+public import A12Kernel.Elaboration.ValueAsDateDayDifference
+public import A12Kernel.Elaboration.ValueAsDateShiftTarget
+public import A12Kernel.Elaboration.ValueAsDateTimeField
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+public import A12Kernel.Elaboration.DateTimeDayShiftEvaluation
+public import A12Kernel.Elaboration.DateTimeDayShiftDifferenceEvaluation
+public import A12Kernel.Elaboration.DateTimeSubdayShiftDifferenceEvaluation
+public import A12Kernel.Elaboration.DateTimeDayShiftComputation
+public import A12Kernel.Elaboration.DateTimeMixedShiftComputation
+public import A12Kernel.Elaboration.DateTimeSubdayShiftComputation
+public import A12Kernel.Elaboration.AddressedDateTimeSubdayShiftComputation
+public import A12Kernel.Elaboration.AddressedDateTimeDayShiftComputation
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.AddressedNumberDateTimeShiftCascade
+public import A12Kernel.Elaboration.ValueAsDateTimeComponents
+public import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+public import A12Kernel.Elaboration.ConstructedDateComponents
+public import A12Kernel.Semantics.FullDateInputFormat
+public import A12Kernel.Semantics.TemporalDeclarationFormat
+public import A12Kernel.Semantics.ConstructedDateInputs
+public import A12Kernel.Semantics.HavingTemporalTypes
+public import A12Kernel.Semantics.HavingDateValidity
+public import A12Kernel.Elaboration.HavingDateValidity
+public import A12Kernel.Elaboration.ConstructedDateEvaluation
+public import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
+public import A12Kernel.Elaboration.ConstructedDateDifferenceEvaluation
+public import A12Kernel.Elaboration.TemporalComputationResult
+public import A12Kernel.Elaboration.TemporalValueComputationApplication
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Elaboration.FullDateComputation
+public import A12Kernel.Elaboration.DateTimeComputation
+public import A12Kernel.Elaboration.DateFromDateTime
+public import A12Kernel.Elaboration.AddressedDateFromDateTime
+public import A12Kernel.Elaboration.AddressedDateFromDateTimeFormalInput
+public import A12Kernel.Elaboration.RawString
+public import A12Kernel.Elaboration.ConditionDiagnostic
+public import A12Kernel.Elaboration.CustomField
+public import A12Kernel.Elaboration.CustomFieldValidity
+public import A12Kernel.Elaboration.TemporalExtremumOperands
+public import A12Kernel.Elaboration.TemporalExtremumStream
+public import A12Kernel.Elaboration.TemporalExpression
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.OverRepetitionFindings
+public import A12Kernel.Elaboration.DateRangeConstructionComparison
+public import A12Kernel.Elaboration.DateRangeTargetPresentation
+public import A12Kernel.Elaboration.DateRangeRuntimeInput
+public import A12Kernel.Elaboration.DateRangeConstructionComputation
+public import A12Kernel.Elaboration.IndexedDateRangeConstructionComputation
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Elaboration.DateRangeStoredComparison
+public import A12Kernel.Elaboration.YearlessDateRangeBound
+public import A12Kernel.Elaboration.DateRangeBoundComparison
+public import A12Kernel.Elaboration.DateRangeBoundComponent
+public import A12Kernel.Elaboration.DateRangeOverlap
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public import A12Kernel.Elaboration.YearlessDateRangeOverlap
+public import A12Kernel.Elaboration.ComputationCondition
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.CheckedIndexPreliminary
+public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.ParallelComputationClearing
+public import A12Kernel.Elaboration.ParallelComputationClearingApplication
+public import A12Kernel.Elaboration.ParallelInstanceView
+public import A12Kernel.Elaboration.ParallelNumericGuard
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+public import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+public import A12Kernel.Elaboration.ParallelNumericRunRelation
+public import A12Kernel.Elaboration.ParallelPresenceRule
+public import A12Kernel.Elaboration.CheckedRequired
+public import A12Kernel.Elaboration.CustomValidationInvocation
+public import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.ValidationRuleGroupOperand
+public import A12Kernel.Elaboration.JavaOtherCategory
+public import A12Kernel.Elaboration.JavaHashMapOrder
+public import A12Kernel.Elaboration.MessageParameterSyntax
+public import A12Kernel.Elaboration.MessageGroupArgument
+public import A12Kernel.Elaboration.ValidationMessageAuthoring
+public import A12Kernel.Elaboration.ValidationMessageRendering
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Elaboration.StringPatternMessage
+public import A12Kernel.Elaboration.RequirednessMessage
+public import A12Kernel.Elaboration.FieldMessageCheck
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public import A12Kernel.Elaboration.GeneratedComputationFormalInput
+public import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.ValidationContext
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.IndexedGroupFieldFill
+public import A12Kernel.Elaboration.SemanticIndexDateRange
+public import A12Kernel.Elaboration.NumericStar
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.BooleanComputationResult
+public import A12Kernel.Elaboration.BooleanConstantComputation
+public import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledComputation
+public import A12Kernel.Elaboration.AddressedNumberFirstFilledGeneratedValidation
+public import A12Kernel.Elaboration.ExactTokenComputationResult
+public import A12Kernel.Elaboration.CustomFirstFilledComputation
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public import A12Kernel.Elaboration.FirstFilledFieldSource
+public import A12Kernel.Elaboration.FirstFilledPlacement
+public import A12Kernel.Elaboration.TemporalFirstFilledShape
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public import A12Kernel.Elaboration.TimeFirstFilledComputation
+public import A12Kernel.Elaboration.StarGroup
+public import A12Kernel.Elaboration.PartialGroupCount
+public import A12Kernel.Elaboration.WhollyRelevantGroups
+public import A12Kernel.Elaboration.StarNumber
+public import A12Kernel.Elaboration.NumberEntityValueList
+public import A12Kernel.Elaboration.TokenEntityValueList
+public import A12Kernel.Elaboration.StarNumberValueList
+public import A12Kernel.Elaboration.StarStringValueList
+public import A12Kernel.Elaboration.StarEnumerationValueList
+public import A12Kernel.Elaboration.RepetitionNotUnique
+public import A12Kernel.Elaboration.NumericAggregate
+public import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.CustomFieldTypeVocabulary
+public import A12Kernel.Elaboration.UnraisedDiagnostic
+public import A12Kernel.Elaboration.DynamicEnumerationLegality
+public import A12Kernel.Elaboration.IterationLegality
+public import A12Kernel.Elaboration.TableEnumeration
+public import A12Kernel.Elaboration.ComputationNormalForm
+public import A12Kernel.Elaboration.IndexAndSortDeclaration
+public import A12Kernel.Elaboration.DeclarationReport
+public import A12Kernel.Elaboration.AddressFormalLegality
+public import A12Kernel.Elaboration.TemporalConstructorOperand
+public import A12Kernel.Elaboration.RootGroupConditionLegality
+public import A12Kernel.Elaboration.GeneratedRuleIdentity
+public import A12Kernel.Elaboration.EntityContainerIntegrity
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+public import A12Kernel.Elaboration.IndexGroupResolution
+public import A12Kernel.Elaboration.RuleChangePropagation
+public import A12Kernel.Elaboration.RepeatabilityRestriction
+public import A12Kernel.Elaboration.ErrorTextRowParameter
+public import A12Kernel.Elaboration.IndexParameterResolution
+public import A12Kernel.Elaboration.IndexParameterSuffix
+public import A12Kernel.Elaboration.ErrorTextParameterModelKind
+public import A12Kernel.Elaboration.ErrorTextParameterAddressing
+public import A12Kernel.Elaboration.ArithmeticShape
+public import A12Kernel.Elaboration.OperandAddressingScope
+public import A12Kernel.Elaboration.CharsetSpec
+public import A12Kernel.Elaboration.SemanticIndexAdmission
+public import A12Kernel.Elaboration.IndexKeyShape
+public import A12Kernel.Elaboration.KeyedStarNumberAggregate
+public import A12Kernel.Elaboration.EnumerationCategoryConstant
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.StringComputationTable
+public import A12Kernel.Elaboration.StringComputationRun
+public import A12Kernel.Elaboration.StringComputationRunRelation
+public import A12Kernel.Elaboration.StringComputationRunResult
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public import A12Kernel.Elaboration.StringComputationLaterValidation
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+public import A12Kernel.Elaboration.AddressedNumericLeaf
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+public import A12Kernel.Elaboration.AddressedRangeAsNumber
+public import A12Kernel.Elaboration.AddressedStringLength
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPart
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
+public import A12Kernel.Elaboration.AddressedNumberField
+public import A12Kernel.Elaboration.CurrentRepetitionComputation
+public import A12Kernel.Elaboration.CurrentRepetitionNumberToString
+public import A12Kernel.Elaboration.CurrentRepetitionNumberToStringRelation
+public import A12Kernel.Elaboration.CurrentRepetitionStringToNumber
+public import A12Kernel.Elaboration.CurrentRepetitionStringToNumberRelation
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingChain
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingChainRelation
+public import A12Kernel.Elaboration.CurrentRepetitionAlternatingEnumerationHaving
+public import A12Kernel.Elaboration.RepeatableNumberFixedGroupCountComputation
+public import A12Kernel.Elaboration.RepeatableNumberAggregatePlan
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascadeRelation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
+public import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRunRelation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowChainRelation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateNumberToStringRelation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowRelation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowRelation
+public import A12Kernel.Elaboration.RepeatableNumberAggregateStringRowCascade
+public import A12Kernel.Elaboration.RepeatableNumberPlan
+public import A12Kernel.Elaboration.AddressedNumberAbs
+public import A12Kernel.Elaboration.AddressedNumberRound
+public import A12Kernel.Elaboration.AddressedNumberExtremum
+public import A12Kernel.Elaboration.AddressedNumberBinary
+public import A12Kernel.Elaboration.AddressedNumberDivision
+public import A12Kernel.Elaboration.AddressedNumberPower
+public import A12Kernel.Elaboration.AddressedNumericOperationConsumer
+public import A12Kernel.Elaboration.StringNumberComputationRunView
+public import A12Kernel.Elaboration.StringNumberComputationRunApplication
+public import A12Kernel.Elaboration.NumberToStringComputationRun
+public import A12Kernel.Elaboration.StringToNumberComputationRun
+public import A12Kernel.Elaboration.ScalarComputationRun
+public import A12Kernel.Elaboration.MixedComputationPlan
+public import A12Kernel.Elaboration.ScalarComputationRunRelation
+public import A12Kernel.Elaboration.ScalarComputationRunResult
+public import A12Kernel.Elaboration.ScalarComputationFormalInput
+public import A12Kernel.Elaboration.EnumerationComputation
+public import A12Kernel.Elaboration.EnumerationComputationResult
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.AddressedEnumerationFormalInput
+public import A12Kernel.Elaboration.AddressedEnumerationCascade
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+public import A12Kernel.Elaboration.AddressedEnumerationNumberHavingJoin
+public import A12Kernel.Elaboration.EnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.NumericValidation
+public import A12Kernel.Elaboration.NumericValidation.EntityComparison
+public import A12Kernel.Elaboration.FieldFillRule
+public import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Elaboration.ValidationCondition.Omission
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.Enumeration
+public import A12Kernel.Elaboration.EnumerationDeclarationNotification
+public import A12Kernel.Elaboration.ModelConsistency
+public import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public import A12Kernel.Elaboration.ElementNameNotification
+public import A12Kernel.Proofs
+public import A12Kernel.Conformance

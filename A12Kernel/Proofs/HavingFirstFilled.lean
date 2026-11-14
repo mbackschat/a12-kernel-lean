@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.HavingFirstFilled
+module
+
+public import A12Kernel.Semantics.HavingFirstFilled
+import all A12Kernel.Semantics.HavingFirstFilled
+import all A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 

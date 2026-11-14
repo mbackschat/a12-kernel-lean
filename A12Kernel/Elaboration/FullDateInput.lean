@@ -1,8 +1,12 @@
-import A12Kernel.Semantics.FullDateInputFormat
-import A12Kernel.Elaboration.Flat.Types
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.ConstructedDateShift
-import A12Kernel.Semantics.TemporalTarget
+module
+
+public import A12Kernel.Semantics.FullDateInputFormat
+public import A12Kernel.Elaboration.Flat.Types
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.ConstructedDateShift
+public import A12Kernel.Semantics.TemporalTarget
+
+public section
 
 /-! # Checked full-Date stored input
 This capsule classifies full-precision stored Date text for the three measured complete formats. It preserves declared-format parsing, calendar reality, the universal Gregorian floor, and model-zone midnight identity before the immutable checked document exposes a value. Partial precision, computed-target policy, wider format syntax, and other model zones remain separate. -/

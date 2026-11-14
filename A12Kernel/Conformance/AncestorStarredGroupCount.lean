@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.NumericValidation.Resolution
-import A12Kernel.Elaboration.NumericValidation.Evaluation
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.ValidationRule
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Resolution
+public meta import A12Kernel.Elaboration.NumericValidation.Resolution
+public import A12Kernel.Elaboration.NumericValidation.Evaluation
+public meta import A12Kernel.Elaboration.NumericValidation.Evaluation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+
+@[expose] public section
 
 /-! # A fixed group below a starred level as a `NumberOfFilledGroups` operand
 

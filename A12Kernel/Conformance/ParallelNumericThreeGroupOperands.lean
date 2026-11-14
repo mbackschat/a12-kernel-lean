@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+module
+
+public import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+public meta import A12Kernel.Elaboration.ParallelNumericDirectRunResult
+
+@[expose] public section
 
 /-! # Parallel Number three-group operand locks
 
@@ -58,7 +63,7 @@ private def offsetGroup : RepeatableGroupDecl := {
 }
 
 /-- Shared three-group model for focused multi-group expression and guard locks. -/
-def model : FlatModel := {
+@[no_expose] def model : FlatModel := {
   fields := [
     indexDeclaration 1 targetGroup.path 1,
     numberDeclaration 2 targetGroup.path "Result" 1,
@@ -73,14 +78,14 @@ def model : FlatModel := {
 }
 
 /-- Anchor Number operand path in the first off-target indexed group. -/
-def inputPath : SurfaceFieldPath := {
+@[no_expose] def inputPath : SurfaceFieldPath := {
   base := .absolute
   groups := inputGroup.path
   field := "Amount"
 }
 
 /-- Number operand path in the second off-target indexed group. -/
-def offsetPath : SurfaceFieldPath := {
+@[no_expose] def offsetPath : SurfaceFieldPath := {
   base := .absolute
   groups := offsetGroup.path
   field := "Amount"
@@ -93,7 +98,7 @@ private def targetPath : SurfaceFieldPath := {
 }
 
 /-- Ordinary Number source used to distinguish a genuine three-target dependency chain. -/
-def seedPath : SurfaceFieldPath := {
+@[no_expose] def seedPath : SurfaceFieldPath := {
   base := .absolute
   groups := targetGroup.path
   field := "Seed"
@@ -164,7 +169,7 @@ private def invalidThird : List ClassifiedCellInput :=
 private def world : World := { now := { epochMillis := 0 } }
 
 /-- Construct the checked preliminary shared by the focused three-group cases. -/
-def preliminaryFor (cells : List ClassifiedCellInput) :
+@[no_expose] def preliminaryFor (cells : List ClassifiedCellInput) :
     Option (CheckedIndexPreliminary model) := do
   let prepared ←
     (prepareFlatStringContext

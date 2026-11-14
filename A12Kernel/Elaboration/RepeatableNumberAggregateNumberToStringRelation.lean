@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+
+@[expose] public section
 
 /-! # Aggregate-to-fixed repeatable Number-to-String transition relation -/
 

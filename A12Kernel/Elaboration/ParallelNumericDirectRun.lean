@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ParallelNumericOperand
+module
+
+public import A12Kernel.Elaboration.ParallelNumericOperand
+
+public section
 
 /-! # Checked parallel Number operations
 
@@ -18,7 +22,7 @@ def CheckedParallelTargetJoin.scopeAvailable (join : CheckedParallelTargetJoin m
   | .framed .right _ _ => false
   | .common _ | .framed .left _ _ => true
 
-private def parallelNumericRouteScopeAvailable
+def parallelNumericRouteScopeAvailable
     (route : CheckedParallelNumericTargetRoute model) : Bool :=
   route.join.scopeAvailable
 

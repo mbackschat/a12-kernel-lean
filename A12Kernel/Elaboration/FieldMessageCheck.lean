@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StringPatternMessage
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
+module
+
+public import A12Kernel.Elaboration.StringPatternMessage
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+
+@[expose] public section
 
 /-! # Which classes a field's own messages draw
 
@@ -72,7 +76,7 @@ declared locale whose text fails, in declared order. `reached` is false for
 a field whose messages the declaration walk withholds. The presence and locale rules are measured on a String alone;
 an Enumeration's or a required field's message meets neither here, which no row measures, and no
 row orders a text class against the locale class. -/
-def fieldMessageDiagnostics (tokens : StringPatternMessageTokens)
+@[no_expose] def fieldMessageDiagnostics (tokens : StringPatternMessageTokens)
     (declaredLocales : List String) (carrier : FieldMessageCarrier)
     (entries : List FieldMessageEntry) (reached : Bool := true) : List KernelStaticDiagnostic :=
   if !reached || carrier == .required then []

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StarStringValueList
-import A12Kernel.Proofs.Correlation
+module
+
+public import A12Kernel.Elaboration.StarStringValueList
+public import A12Kernel.Proofs.Correlation
+import all A12Kernel.Elaboration.StarStringValueList
+import all A12Kernel.Proofs.Correlation
+
+@[expose] public section
 
 /-! # Checked nested String-star literal value-list laws -/
 

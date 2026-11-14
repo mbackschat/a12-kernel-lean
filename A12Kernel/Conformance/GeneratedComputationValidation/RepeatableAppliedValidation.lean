@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
-import A12Kernel.Conformance.GeneratedComputationValidation.Support.Repeatable
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public import A12Kernel.Conformance.GeneratedComputationValidation.Support.Repeatable
+public meta import A12Kernel.Conformance.GeneratedComputationValidation.Support.Repeatable
+
+@[expose] public section
 
 /-! # Repeatable-source generated validation after scalar application -/
 

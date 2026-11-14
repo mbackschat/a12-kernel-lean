@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+
+@[expose] public section
 
 /-! # Exact-address repeatable DateTime `FirstFilledValue` locks -/
 

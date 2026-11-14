@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.DateRangeConstruction
-import A12Kernel.Semantics.DateRangeOverlapOperators
-import A12Kernel.Semantics.HavingEntityList
+module
+
+public import A12Kernel.Semantics.DateRangeConstruction
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+public import A12Kernel.Semantics.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -83,7 +87,7 @@ private def overlaps : (ResolvedDateRange ⊕ YearlessInterval) → (ResolvedDat
 /-- The same continuation-driven entity walk serves direct, fixed-group and starred inputs.
 Validation skips formal cells; computation stops at reached poison or a deciding prefix.
 The retained 2026-10-08 Having range grid separates these effects and empty-scalar bypass. -/
-def evalOverlap (scalar : Option HavingPresenceRef) (slots : List (HavingFieldListSlot HavingPresenceRef))
+@[no_expose] def evalOverlap (scalar : Option HavingPresenceRef) (slots : List (HavingFieldListSlot HavingPresenceRef))
     (phase : Phase) (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
     Except Error ComputationConditionResult := do
   let scan (state : ComputationOverlapSearch (ResolvedDateRange ⊕ YearlessInterval)) := do

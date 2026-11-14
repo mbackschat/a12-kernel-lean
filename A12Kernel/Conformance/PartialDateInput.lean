@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.PartialDateInput
+module
+
+public import A12Kernel.Elaboration.PartialDateInput
+public meta import A12Kernel.Elaboration.PartialDateInput
+
+@[expose] public section
 
 /-! # Partially known Date stored-input conformance locks
 

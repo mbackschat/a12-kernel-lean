@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.EntityContainerIntegrity
+module
+
+public import A12Kernel.Elaboration.EntityContainerIntegrity
+public meta import A12Kernel.Elaboration.EntityContainerIntegrity
+
+@[expose] public section
 
 /-! # Locks on the integrity cascade
 

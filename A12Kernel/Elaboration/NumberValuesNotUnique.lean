@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Checked Number `FieldValuesNotUnique`
 

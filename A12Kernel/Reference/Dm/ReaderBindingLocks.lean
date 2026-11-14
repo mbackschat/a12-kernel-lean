@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ModelVerdictFixture
-import A12Kernel.Reference.Dm.MemberBinding
+module
+
+public import A12Kernel.Reference.Dm.ModelVerdictFixture
+public meta import A12Kernel.Reference.Dm.ModelVerdictFixture
+public import A12Kernel.Reference.Dm.MemberBinding
+public meta import A12Kernel.Reference.Dm.MemberBinding
+
+@[expose] public section
 
 /-! # What kernel 31.1.1's binding leaves of a model, on all three DM readers
 

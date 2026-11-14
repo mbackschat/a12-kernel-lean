@@ -25,6 +25,21 @@ The executable center is pure Lean:
 
 Dependencies point downward through that list. A semantic module never imports elaboration, evidence, protocol, or IO. Evidence, reference, and candidate-process code remain untrusted adapters around the library.
 
+<a id="module-system-conventions"></a>
+Every Lean source is a Lean `module` except the `Trust/` audit fixtures, [`TrustAudit.lean`](../A12Kernel/TrustAudit.lean) and the `*Main.lean` executables, which stay legacy so they read every imported proof and body. [LF226](LEAN-FINDINGS.md#lf226--the-module-system-decides-rebuild-scope-by-what-an-importer-can-see) records why. A new module follows its neighbours:
+
+| Situation | Convention |
+|---|---|
+| Header | `module`, then each dependency as `public import`. |
+| The file evaluates code at compile time (`native_decide`, `#eval`, `#guard`, `run_cmd`) | Each dependency additionally as `public meta import`, so a lock reruns whenever code below it changes. |
+| Default section | `@[expose] public section` after the imports, without `end`. |
+| A structure has a `private mk` constructor | Plain `public section`: deriving and anonymous construction cannot expose a private constructor. |
+| A public `def` or `instance` body uses a private helper | `@[no_expose]` on that declaration; never make the helper public for this. |
+| A private name appears in a public theorem statement or signature | Drop that name's `private`. |
+| A proof unfolds a body its module does not expose | `import all` of the defining module in the proof's file; never `@[expose]` for a proof's sake. Every `Proofs/` file reads its direct imports this way. |
+| An exported theorem is proved by definitional unfolding | `by rfl`, not the term `rfl`, which is checked against the exported view. |
+| Umbrella roots | `module` and `public import` lines only. |
+
 [`A12Kernel.lean`](../A12Kernel.lean), [`A12Kernel/Proofs.lean`](../A12Kernel/Proofs.lean), and [`A12Kernel/Conformance.lean`](../A12Kernel/Conformance.lean) are import-only roots and the authoritative import inventories. Feature-to-module navigation belongs in [`IMPLEMENTATION-MAP.md`](IMPLEMENTATION-MAP.md), not here.
 
 [`ValidationRelevance.lean`](../A12Kernel/Elaboration/ValidationRelevance.lean) owns relevance patterns, coordinate coverage and group relevance independently of authored star-path lowering. [`StarPath.lean`](../A12Kernel/Elaboration/StarPath.lean) consumes that boundary; declared-slot coverage partitions the input patterns while runtime group traversal retains its separate topology and short-circuit policy.

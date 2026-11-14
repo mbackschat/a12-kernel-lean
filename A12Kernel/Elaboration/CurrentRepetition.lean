@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Semantics.NumericComparison
+module
+
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Semantics.NumericComparison
+
+public section
 
 /-! # Checked CurrentRepetition coordinate and closed comparison domains -/
 

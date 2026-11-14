@@ -1,4 +1,6 @@
-import A12Kernel.Elaboration.NumericValidation.Evaluation
+module
+
+public import A12Kernel.Elaboration.NumericValidation.Evaluation
 
 /-! # Checked numeric validation
 

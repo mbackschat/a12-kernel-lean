@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.YearlessDateRangeBound
+module
+
+public import A12Kernel.Elaboration.YearlessDateRangeBound
+public meta import A12Kernel.Elaboration.YearlessDateRangeBound
+
+@[expose] public section
 
 /-! # Unconfigured yearless DateRange bound locks
 

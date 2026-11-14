@@ -1,13 +1,27 @@
-import A12Kernel.Conformance.Elaboration.Support
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.EnumerationComputation
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Elaboration.NumericValidation
-import A12Kernel.Elaboration.StringComputation
-import A12Kernel.Elaboration.StringPattern
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Elaboration.ValidationCondition.Assembly
+module
+
+public import A12Kernel.Conformance.Elaboration.Support
+public meta import A12Kernel.Conformance.Elaboration.Support
+public import A12Kernel.Elaboration.Correlation
+public meta import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.EnumerationComputation
+public meta import A12Kernel.Elaboration.EnumerationComputation
+public import A12Kernel.Elaboration.NumberEntityList
+public meta import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Elaboration.NumericComputation
+public meta import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Elaboration.NumericValidation
+public meta import A12Kernel.Elaboration.NumericValidation
+public import A12Kernel.Elaboration.StringComputation
+public meta import A12Kernel.Elaboration.StringComputation
+public import A12Kernel.Elaboration.StringPattern
+public meta import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public meta import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Elaboration.ValidationCondition.Assembly
+public meta import A12Kernel.Elaboration.ValidationCondition.Assembly
+
+@[expose] public section
 
 /-! # The field-value read's gates on its remaining carriers
 

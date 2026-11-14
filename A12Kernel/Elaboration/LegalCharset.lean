@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.LegalCharset
+module
+
+public import A12Kernel.Semantics.LegalCharset
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.LegalCharset — checked supported-character definitions
 
@@ -112,7 +116,7 @@ private def firstAmbiguousOverlap? (ranges : List LegalCharRange) :
       else firstAmbiguousOverlap? ranges all remaining
 
 /-- Admit the model's `supportedCharacters` list using one caller-supplied Java-compatible grapheme-cluster classifier. Empty lists select the default; nonempty lists retain only checked ranges and bounded atomic entries. -/
-def admitSupportedCharacters (clustersOf : String → List String)
+@[no_expose] def admitSupportedCharacters (clustersOf : String → List String)
     (entries : List String) :
     Except SupportedCharactersDefinitionError LegalCharset := do
   if entries.isEmpty then

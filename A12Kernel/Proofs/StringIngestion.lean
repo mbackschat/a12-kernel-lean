@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.FlatValidation
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Semantics.FlatValidation
+public import A12Kernel.Semantics.StringComputation
+import all A12Kernel.Semantics.FlatValidation
+import all A12Kernel.Semantics.StringComputation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.StringIngestion — one-pass evaluated String laws
 

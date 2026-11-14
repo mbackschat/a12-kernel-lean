@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StringComputationRunPlan
+module
+
+public import A12Kernel.Elaboration.StringComputationRunPlan
+import all A12Kernel.Elaboration.StringComputationRunPlan
+
+@[expose] public section
 
 /-! # Same-target String computation assembly laws
 

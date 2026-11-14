@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Condition
-import A12Kernel.Elaboration.StaticDiagnostic
+module
+
+public import A12Kernel.Elaboration.Flat.Condition
+public import A12Kernel.Elaboration.StaticDiagnostic
+
+@[expose] public section
 
 /-! # Checked raw-String rule elimination
 
@@ -103,7 +107,7 @@ private def elaborateRawStringMaximumLength (model : FlatModel)
         .ok none
 
 /-- Recognize raw max-length metadata before ordinary condition lowering. Strictness and operand order are exact; every other raw length occurrence reaches `elaborate` and is rejected. -/
-def elaborateFlatRuleCondition (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateFlatRuleCondition (model : FlatModel) (declaringGroup : GroupPath)
     (condition : SurfaceCondition) :
     Except ElabError (CheckedFlatRuleCondition model) :=
   match hModel : model.validate with

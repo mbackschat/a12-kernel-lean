@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # A12Kernel.Semantics.String — shared String primitives -/
 
 namespace A12Kernel
@@ -76,7 +80,7 @@ private def parseAsciiNaturalAux (accumulator : Nat) : List Char → Option Nat
         none
 
 /-- Parse exactly Java/TypeScript `\d+`'s ASCII subset used by the range-to-Number operation. Empty, signed, fractional, and otherwise non-digit text fails. -/
-def parseAsciiNatural? (value : String) : Option Nat :=
+@[no_expose] def parseAsciiNatural? (value : String) : Option Nat :=
   match value.toList with
   | [] => none
   | characters => parseAsciiNaturalAux 0 characters
@@ -108,7 +112,7 @@ private def java21BmpDecimalDigitValueFrom? (code : Nat) :
         java21BmpDecimalDigitValueFrom? code rest
 
 /-- Decimal value under the exact Java 21 UTF-16 `Character.isDigit(char)` profile used by the pinned Kernel's Commons Lang parser. -/
-def java21BmpDecimalDigitValue? (character : Char) : Option Nat :=
+@[no_expose] def java21BmpDecimalDigitValue? (character : Char) : Option Nat :=
   java21BmpDecimalDigitValueFrom?
     character.toNat java21BmpDecimalDigitStarts
 
@@ -120,7 +124,7 @@ private def parseJava21BmpNaturalAux (accumulator : Nat) :
       parseJava21BmpNaturalAux (accumulator * 10 + digit) rest
 
 /-- Parse one nonempty natural-number token under the pinned Java 21 per-UTF-16-code-unit decimal-digit profile. -/
-def parseJava21BmpNatural? (value : String) : Option Nat :=
+@[no_expose] def parseJava21BmpNatural? (value : String) : Option Nat :=
   match value.toList with
   | [] => none
   | characters => parseJava21BmpNaturalAux 0 characters

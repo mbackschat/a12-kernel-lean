@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Model
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+
+@[expose] public section
 
 /-! # Computation operand binding
 

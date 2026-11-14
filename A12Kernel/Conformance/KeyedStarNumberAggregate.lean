@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.KeyedStarNumberAggregate
+module
+
+public import A12Kernel.Elaboration.KeyedStarNumberAggregate
+public meta import A12Kernel.Elaboration.KeyedStarNumberAggregate
+
+@[expose] public section
 
 /-! # Locks on a Number aggregate over a star below a keyed row
 

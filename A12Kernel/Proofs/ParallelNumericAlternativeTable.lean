@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ParallelNumericAlternativeTable
-import A12Kernel.Proofs.ParallelNumericDirectRun
+module
+
+public import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+public import A12Kernel.Proofs.ParallelNumericDirectRun
+import all A12Kernel.Elaboration.ParallelNumericAlternativeTable
+import all A12Kernel.Proofs.ParallelNumericDirectRun
+
+@[expose] public section
 
 /-! # Parallel Number alternative-table laws -/
 

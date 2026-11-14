@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.AddressedEnumerationComputation
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationComputation
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Checked formal inputs for addressed Enumeration assignment -/
 

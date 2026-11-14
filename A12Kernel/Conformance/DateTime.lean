@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.DateTime
+module
+
+public import A12Kernel.Semantics.DateTime
+public meta import A12Kernel.Semantics.DateTime
+
+@[expose] public section
 
 /-! # DateTime conformance
 

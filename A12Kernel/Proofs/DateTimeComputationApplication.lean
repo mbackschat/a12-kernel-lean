@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.DateTimeComputationApplication
-import A12Kernel.Proofs.DateTimeApplication
+module
+
+public import A12Kernel.Elaboration.DateTimeComputationApplication
+public import A12Kernel.Proofs.DateTimeApplication
+import all A12Kernel.Elaboration.DateTimeComputationApplication
+import all A12Kernel.Proofs.DateTimeApplication
+import all A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # DateTime whole-result application laws -/
 

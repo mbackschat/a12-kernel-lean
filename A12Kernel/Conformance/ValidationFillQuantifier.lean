@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.ValidationFillQuantifier
-import A12Kernel.Semantics.ComputationFillQuantifier
+module
+
+public import A12Kernel.Semantics.ValidationFillQuantifier
+public meta import A12Kernel.Semantics.ValidationFillQuantifier
+public import A12Kernel.Semantics.ComputationFillQuantifier
+public meta import A12Kernel.Semantics.ComputationFillQuantifier
+import all A12Kernel.Semantics.ComputationFillQuantifier
+
+@[expose] public section
 
 /-! # Resolved validation field-fill quantifier locks
 

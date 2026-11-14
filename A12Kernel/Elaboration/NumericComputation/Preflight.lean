@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.NumericComputation.Core
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Core
+
+@[expose] public section
 
 /-! # Structural preflight of numeric computation atoms
 

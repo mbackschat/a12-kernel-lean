@@ -1,5 +1,11 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+
+@[expose] public section
 
 /-! # The accepted-sample controls (Q2-P6) and the severity channel against retained Kernel rows
 

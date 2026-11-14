@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
-import A12Kernel.Elaboration.FullDateInput
+module
+
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public meta import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public import A12Kernel.Elaboration.FullDateInput
+public meta import A12Kernel.Elaboration.FullDateInput
+
+@[expose] public section
 
 /-! # Direct one-star DateFragment `FirstFilledValue` computation locks -/
 

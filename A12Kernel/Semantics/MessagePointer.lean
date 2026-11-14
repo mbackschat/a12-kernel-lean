@@ -1,5 +1,9 @@
-import A12Kernel.Document
-import A12Kernel.Semantics.GroupReference
+module
+
+public import A12Kernel.Document
+public import A12Kernel.Semantics.GroupReference
+
+@[expose] public section
 
 /-! # Shared formal-message pointers
 

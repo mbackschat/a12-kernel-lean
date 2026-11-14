@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.CustomCondition
+module
+
+public import A12Kernel.Elaboration.CustomCondition
+import all A12Kernel.Elaboration.CustomCondition
+
+@[expose] public section
 
 /-! # Checked `CustomCondition` name laws
 

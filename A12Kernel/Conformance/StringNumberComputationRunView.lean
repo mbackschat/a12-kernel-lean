@@ -1,4 +1,11 @@
-import A12Kernel.Elaboration.StringNumberComputationRunView
+module
+
+public import A12Kernel.Elaboration.StringNumberComputationRunView
+public meta import A12Kernel.Elaboration.StringNumberComputationRunView
+import all A12Kernel.Semantics.StringComputationRunResult
+import all A12Kernel.Semantics.NumericComputationRunResult
+
+@[expose] public section
 
 /-! # Family-preserving String and Number result locks -/
 

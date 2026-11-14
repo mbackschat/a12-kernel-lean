@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.ComputationValueList
+module
+
+public import A12Kernel.Semantics.ComputationValueList
+import all A12Kernel.Semantics.ComputationValueList
+import all A12Kernel.Semantics.ComputationFillQuantifier
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -134,7 +140,7 @@ theorem notAll_emptySubjectCells
 /-- An empty member side decides AtLeastOne before any field is read. -/
 theorem atLeastOne_empty_members
     (fields : List (ResolvedValueListSide kind)) :
-    ValueListQuantifier.atLeastOne.evalComputation fields [] = .notTrue := rfl
+    ValueListQuantifier.atLeastOne.evalComputation fields [] = .notTrue := by rfl
 
 end ValueListQuantifier
 

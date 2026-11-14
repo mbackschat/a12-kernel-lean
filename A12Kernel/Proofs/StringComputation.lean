@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.StringComputation
-import A12Kernel.Proofs.StringFieldPolicy
+module
+
+public import A12Kernel.Semantics.StringComputation
+public import A12Kernel.Proofs.StringFieldPolicy
+import all A12Kernel.Semantics.StringComputation
+import all A12Kernel.Proofs.StringFieldPolicy
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.StringComputation — String expression, store, target, application-value, and delta laws -/
 

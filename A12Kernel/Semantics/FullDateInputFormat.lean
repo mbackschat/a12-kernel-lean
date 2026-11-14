@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.TemporalTarget
-import A12Kernel.Semantics.String
+module
+
+public import A12Kernel.Semantics.TemporalTarget
+public import A12Kernel.Semantics.String
+
+@[expose] public section
 
 namespace A12Kernel
 

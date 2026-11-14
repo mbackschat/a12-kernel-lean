@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateRangeTargetPresentation
+module
+
+public import A12Kernel.Elaboration.DateRangeTargetPresentation
+public meta import A12Kernel.Elaboration.DateRangeTargetPresentation
+
+@[expose] public section
 
 /-! # Stored DateRange target-text locks
 

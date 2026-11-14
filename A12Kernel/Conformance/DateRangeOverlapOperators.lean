@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
-import A12Kernel.Semantics.DateRangeOverlapOperators
+module
+
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public meta import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+public meta import A12Kernel.Semantics.DateRangeOverlapOperators
+
+@[expose] public section
 
 /-! # Resolved Date-range overlap operator locks
 

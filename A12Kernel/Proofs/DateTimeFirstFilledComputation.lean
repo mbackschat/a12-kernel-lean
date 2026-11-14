@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+import all A12Kernel.Elaboration.DateTimeFirstFilledComputation
+
+@[expose] public section
 
 /-! # DateTime `FirstFilledValue` laws at a fixed or a repeatable target -/
 

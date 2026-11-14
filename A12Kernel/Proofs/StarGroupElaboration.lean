@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.StarGroup
+module
+
+public import A12Kernel.Elaboration.StarGroup
+import all A12Kernel.Elaboration.StarGroup
+
+@[expose] public section
 
 /-! # Laws for checked group-star terminal consumers -/
 

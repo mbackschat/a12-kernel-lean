@@ -1,5 +1,9 @@
-import A12Kernel.Reference.Dm.Print
-import A12Kernel.Reference.Dm.LowerCore
+module
+
+public import A12Kernel.Reference.Dm.Print
+public import A12Kernel.Reference.Dm.LowerCore
+
+@[expose] public section
 
 /-! # Negating a rule condition
 
@@ -54,7 +58,7 @@ private def asPart : Expr → Expr
 
 mutual
 /-- The negated condition, or the first predicate without a complement. -/
-def negate : Expr → Except NegationRefusal Expr
+@[no_expose] def negate : Expr → Except NegationRefusal Expr
   | .parens body => do pure (.parens (← negate body))
   | .logic op parts => do
       let dual := match op with | .and => LogicOp.or | .or => .and
@@ -86,7 +90,7 @@ def negate : Expr → Except NegationRefusal Expr
   | .custom _ _ => throw { construct := "CustomCondition" }
   | other => throw { construct := other.construct }
 
-def negateParts : List Expr → Except NegationRefusal (List Expr)
+@[no_expose] def negateParts : List Expr → Except NegationRefusal (List Expr)
   | [] => pure []
   | part :: rest => do pure (asPart (← negate part) :: (← negateParts rest))
 end

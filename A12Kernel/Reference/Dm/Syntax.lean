@@ -1,3 +1,7 @@
+module
+
+
+@[expose] public section
 /-! # The condition and operation language: tokens, keywords and parse trees
 
 The DSL a DM model writes its rule conditions, computation operations and preconditions in, as
@@ -210,7 +214,7 @@ private def slice (chars : Array Char) (start stop : Nat) : String :=
 
 /-- Split a text into the lexemes before the first character the lexer cannot take, and the error at
 that character when there is one. -/
-partial def lexPrefix (language : Language) (text : String) (recognizeKeywords : Bool := true) :
+@[no_expose] partial def lexPrefix (language : Language) (text : String) (recognizeKeywords : Bool := true) :
     Array Lexeme × Option SyntaxError :=
   let chars := text.toList.toArray
   let rec go (index : Nat) (out : Array Lexeme) : Array Lexeme × Option SyntaxError :=

@@ -1,10 +1,17 @@
-import A12Kernel.Elaboration.TokenFirstFilledValue
+module
+
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+import all A12Kernel.Elaboration.TokenFirstFilledValue
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Semantics.FirstFilledValue
+
+@[expose] public section
 
 /-! # Checked token `FirstFilledValue` laws -/
 
 namespace A12Kernel
 
-private def firstFilledTokenSide
+def firstFilledTokenSide
     (cells : List (ValueListCell .token))
     (hasUninstantiatedTail : Bool := false)
     (hasHaving : Bool := false) : ResolvedValueListSide .token :=

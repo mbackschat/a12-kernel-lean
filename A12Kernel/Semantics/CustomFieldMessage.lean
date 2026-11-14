@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CustomFieldType
-import A12Kernel.Semantics.ValidationRule
+module
+
+public import A12Kernel.Semantics.CustomFieldType
+public import A12Kernel.Semantics.ValidationRule
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.CustomFieldMessage — supplied registered rejection text
 

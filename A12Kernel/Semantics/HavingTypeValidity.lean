@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.CorrelationInputs
-import A12Kernel.Semantics.CustomFieldValidity
+module
+
+public import A12Kernel.Semantics.CorrelationInputs
+public import A12Kernel.Semantics.CustomFieldValidity
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -14,14 +18,14 @@ private def validityForObservation (name : String) (observation : CellObservatio
       pure { name, validator? := world.resolveCustomFieldValidator? name }
   | _ => pure { name, validator? := none }
 
-def evalHavingTypeValidityValidation (operation : CustomFieldValidityOp)
+@[no_expose] def evalHavingTypeValidityValidation (operation : CustomFieldValidityOp)
     (reference : HavingPresenceRef) (name : String)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) : Except Error Verdict := do
   let observation := (← reference.observeInAtResolving .validation context frame).asTypeValidityText
   let validity ← validityForObservation name observation context
   (validity.evalValidation operation observation).mapError fun _ => context.typeValidityValueFailure
 
-def evalHavingTypeValidityComputation (operation : CustomFieldValidityOp)
+@[no_expose] def evalHavingTypeValidityComputation (operation : CustomFieldValidityOp)
     (reference : HavingPresenceRef) (name : String)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
     Except Error ComputationConditionResult := do

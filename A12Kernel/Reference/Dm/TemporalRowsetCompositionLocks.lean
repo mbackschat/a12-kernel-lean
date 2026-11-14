@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.Document
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.Document
+public meta import A12Kernel.Reference.Dm.Document
+
+@[expose] public section
 
 /-! C15 checks the existing shared temporal tree across full/partial validation and computation.
 Kernel grammar `datumDiffOp` consumes `datumAngabe2`, excluding list extrema as direct arguments;

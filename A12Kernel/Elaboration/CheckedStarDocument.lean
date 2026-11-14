@@ -1,11 +1,15 @@
-import A12Kernel.Elaboration.SemanticIndex
-import A12Kernel.Elaboration.RuleIterationDomain
-import A12Kernel.Elaboration.ConstructedDateEvaluation
-import A12Kernel.Semantics.CustomCondition
-import A12Kernel.Elaboration.CheckedGroupPresence
-import A12Kernel.Elaboration.StarPath
-import A12Kernel.Semantics.Correlation
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.RuleIterationDomain
+public import A12Kernel.Elaboration.ConstructedDateEvaluation
+public import A12Kernel.Semantics.CustomCondition
+public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Semantics.Correlation
+public import A12Kernel.Semantics.NumericAggregate
+
+public section
 
 /-! # Checked-document projection over one resolved starred field
 

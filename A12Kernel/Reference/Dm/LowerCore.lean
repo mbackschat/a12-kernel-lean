@@ -1,11 +1,15 @@
-import A12Kernel.Reference.Dm.Syntax
-import A12Kernel.Elaboration.Flat.Condition.Surface
-import A12Kernel.Elaboration.SingleGroup
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Elaboration.NumericExpression
-import A12Kernel.Elaboration.NumericSource
-import A12Kernel.Elaboration.RoundingArgument
-import A12Kernel.Elaboration.DeclarationAdmission
+module
+
+public import A12Kernel.Reference.Dm.Syntax
+public import A12Kernel.Elaboration.Flat.Condition.Surface
+public import A12Kernel.Elaboration.SingleGroup
+public import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Elaboration.NumericExpression
+public import A12Kernel.Elaboration.NumericSource
+public import A12Kernel.Elaboration.RoundingArgument
+public import A12Kernel.Elaboration.DeclarationAdmission
+
+@[expose] public section
 
 /-! # Lowering parse trees: the shared vocabulary
 
@@ -175,14 +179,14 @@ which static admission keeps on kernel 31.1.1 (spec/05 §1: zero padding and a r
 shape); any other text is not a date. Before the 1582 cutover the year is Julian, so `29.02.1500` is
 admitted and the ten cutover labels are text. What an admitted label denotes is decided when it is reached,
 by `ConcreteProfile.resolveStoredLabel?` in the model zone, not here (2026-10-21 §2.15). -/
-def hybridDateConstant? (text : String) : Option DateParts := do
+@[no_expose] def hybridDateConstant? (text : String) : Option DateParts := do
   let (year, month, day) ← dateConstantParts? text
   let parts : DateParts := { year, month, day }
   if DateParts.LegacyHybrid.isReal parts then pure parts else none
 
 /-- The clock an exact `HH:mm:ss` literal names, a real one only ([`spec/05`](../../../spec/05-dates-and-time.md)
 §1, the literal typing note). -/
-def timeConstant? (text : String) : Option TimeOfDay := do
+@[no_expose] def timeConstant? (text : String) : Option TimeOfDay := do
   let [hour, minute, second] := text.splitOn ":" | none
   TimeOfDay.ofHms? (← twoDigits? hour) (← twoDigits? minute) (← twoDigits? second)
 
@@ -200,7 +204,7 @@ def isDateTimeConstant (text : String) : Bool :=
 /-- The month and day an omitted-year `DD.MM.` literal names, a real date in a common year only,
 whatever the Base Year ([`spec/05`](../../../spec/05-dates-and-time.md) §1): `"30.04."` names one,
 `"31.04."` and `"29.02."` are strings. -/
-def yearlessDateConstant? (text : String) : Option (Nat × Nat) := do
+@[no_expose] def yearlessDateConstant? (text : String) : Option (Nat × Nat) := do
   let [day, month, ""] := text.splitOn "." | none
   let day ← twoDigits? day
   let month ← twoDigits? month
@@ -335,7 +339,7 @@ private def numericFieldForm? : String → Option NumericFieldForm
   | _ => none
 
 /-- Syntax routing shares the field-form vocabulary without running its operand gates. -/
-def isNumericFieldForm (name : String) : Bool := (numericFieldForm? name).isSome
+@[no_expose] def isNumericFieldForm (name : String) : Bool := (numericFieldForm? name).isSome
 
 /-- The grammar admits only an optional unsigned digit token (GrammarOnly rundenOp).
 Semantic precision bounds are checked separately, after the field (KF393/KF448). -/
@@ -353,7 +357,7 @@ private def numericReadRefusal [MonadExceptOf Refusal m] (construct : String)
 /-- Read numeric syntax in source order, exposing each completed operation to its admission
 owner before proceeding to a sibling. Rounding operand gates precede precision gates
 (CheckRundenOpImpl; CheckRundenOperOpImpl). -/
-partial def lowerNumericExprWith [Monad m] [MonadExceptOf Refusal m]
+@[no_expose] partial def lowerNumericExprWith [Monad m] [MonadExceptOf Refusal m]
     [Nonempty (m (AuthoredNumericExpr Atom))]
     (atom fieldAtom : Expr → m Atom)
     (beforeRounding : Expr → AuthoredNumericExpr Atom → m Unit)

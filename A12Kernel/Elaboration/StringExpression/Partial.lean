@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.StringExpression
-import A12Kernel.Elaboration.PartialSemanticIndex
+module
+
+public import A12Kernel.Elaboration.StringExpression
+public import A12Kernel.Elaboration.PartialSemanticIndex
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -21,7 +25,7 @@ private def readPartialStringSource (document : CheckedDocument model)
 
 /-- The validation fold reaches later range faults even after an unavailable read (spec/10 §12).
 The temporary empty operand is private to the fold; unavailable results never escape as omission. -/
-def CheckedBoundStringExpression.evalPartial (expression : CheckedBoundStringExpression model)
+@[no_expose] def CheckedBoundStringExpression.evalPartial (expression : CheckedBoundStringExpression model)
     (document : CheckedDocument model) (scope : ValidationRelevanceScope) (outer : Env)
     (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell))
     (isRelevant : FlatRelevance := fun _ => true) :

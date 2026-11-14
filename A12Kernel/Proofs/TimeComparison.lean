@@ -1,5 +1,11 @@
-import A12Kernel.Proofs.ScalarEquality
-import A12Kernel.Semantics.TimeComparison
+module
+
+public import A12Kernel.Proofs.ScalarEquality
+public import A12Kernel.Semantics.TimeComparison
+import all A12Kernel.Proofs.ScalarEquality
+import all A12Kernel.Semantics.TimeComparison
+
+@[expose] public section
 
 /-! # Resolved time-of-day comparison laws -/
 

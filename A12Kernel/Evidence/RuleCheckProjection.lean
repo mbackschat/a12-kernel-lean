@@ -1,10 +1,14 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
-import A12Kernel.Elaboration.DeclarationReport
-import A12Kernel.Reference.Dm.GeneratedComputationRule
-import A12Kernel.Reference.Dm.ComputationCheck
-import A12Kernel.Reference.Dm.LoneSurrogate
+module
+
+public import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public import A12Kernel.Elaboration.DeclarationReport
+public import A12Kernel.Reference.Dm.GeneratedComputationRule
+public import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.LoneSurrogate
+
+@[expose] public section
 
 /-! # Retained rule-check observations through the reader and the message checker
 
@@ -606,7 +610,7 @@ private def loadModel (path : System.FilePath) (added : List (String × Json) :=
 /-- Replay every batch and return the agreeing and skipped row counts. Models and requests are read under
 "inputs", observations under "observed": a later kernel's re-capture runs the frozen requests unchanged. A
 native batch reads all three under "observed". -/
-def checkArtifacts (inputs observed : System.FilePath) : IO (Nat × Nat) := do
+@[no_expose] def checkArtifacts (inputs observed : System.FilePath) : IO (Nat × Nat) := do
   let mut agreeing := 0
   let mut skipped := 0
   let mut failures : Array String := #[]

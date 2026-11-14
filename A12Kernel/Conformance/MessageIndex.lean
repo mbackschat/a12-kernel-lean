@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.MessageIndex
+module
+
+public import A12Kernel.Semantics.MessageIndex
+public meta import A12Kernel.Semantics.MessageIndex
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.MessageIndex
 

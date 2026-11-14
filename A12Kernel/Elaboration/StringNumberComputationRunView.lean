@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericComputationRunResult
-import A12Kernel.Semantics.StringComputationRunResult
+module
+
+public import A12Kernel.Semantics.NumericComputationRunResult
+public import A12Kernel.Semantics.StringComputationRunResult
+
+@[expose] public section
 
 /-! # Family-preserving String and Number computation result
 

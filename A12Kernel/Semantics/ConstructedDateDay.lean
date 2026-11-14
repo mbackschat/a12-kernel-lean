@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.ConstructedDateShift
-import A12Kernel.Semantics.DateConstructionNumeric
-import A12Kernel.Semantics.CivilDateCoordinate
+module
+
+public import A12Kernel.Semantics.ConstructedDateShift
+public import A12Kernel.Semantics.DateConstructionNumeric
+public import A12Kernel.Semantics.CivilDateCoordinate
+
+@[expose] public section
 
 /-! # Hybrid-calendar day coordinate
 
@@ -46,7 +50,7 @@ private def cutoverGregorianEpochDay : Int :=
 end DayCoordinate
 
 /-- Whole-day coordinate whose adjacent cutover labels are 1582-10-04 and 1582-10-15. -/
-def epochDay? (parts : DateParts) : Option Int :=
+@[no_expose] def epochDay? (parts : DateParts) : Option Int :=
   if !DateParts.LegacyHybrid.isReal parts then
     none
   else if decide (parts.Before DayCoordinate.cutoverGregorian) then

@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.LowerNumeric
-import A12Kernel.Reference.Dm.LowerValidation
-import A12Kernel.Elaboration.DocumentComputationStep
+module
+
+public import A12Kernel.Reference.Dm.LowerNumeric
+public import A12Kernel.Reference.Dm.LowerValidation
+public import A12Kernel.Elaboration.DocumentComputationStep
+
+@[expose] public section
 
 /-! # Lowering whole-document computation steps
 
@@ -70,7 +74,7 @@ private def firstFilledStep (model : FlatModel) (group : GroupPath) (target : Fl
   | .number => refuse "FirstFilledValue" "target kind"
 
 /-- One unguarded operation onto its whole-document step, or a refusal naming its construct. -/
-def lowerDocumentStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
+@[no_expose] def lowerDocumentStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
     Expr → Lowering (CheckedDocumentComputationStep model)
   | .string text => do
       let some source := authoredDateLiteral? text | return ← temporal (.string text)

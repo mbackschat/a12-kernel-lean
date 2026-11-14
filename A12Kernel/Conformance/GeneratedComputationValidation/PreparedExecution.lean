@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationAppliedValidation
+
+@[expose] public section
 
 /-! # Generated-table selected-preliminary execution locks -/
 

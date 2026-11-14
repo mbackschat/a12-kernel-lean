@@ -1,7 +1,15 @@
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.BooleanValueCount
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.TokenValueCount
+public meta import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.BooleanValueCount
+public meta import A12Kernel.Elaboration.BooleanValueCount
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # A fixed group operand's declared-capacity extent
 

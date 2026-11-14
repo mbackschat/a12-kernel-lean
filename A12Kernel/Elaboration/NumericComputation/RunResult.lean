@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.NumericComputation.Run
-import A12Kernel.Elaboration.NumericComputation.SourceTarget
-import A12Kernel.Semantics.NumericComputationRunResult
+module
+
+public import A12Kernel.Elaboration.NumericComputation.Run
+public import A12Kernel.Elaboration.NumericComputation.SourceTarget
+public import A12Kernel.Semantics.NumericComputationRunResult
+
+@[expose] public section
 
 /-! # Checked-document and execution adapters for Number result classification -/
 

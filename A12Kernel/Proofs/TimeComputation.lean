@@ -1,4 +1,12 @@
-import A12Kernel.Elaboration.AddressedWorldTimeConstruction
+module
+
+public import A12Kernel.Elaboration.AddressedWorldTimeConstruction
+import all A12Kernel.Elaboration.AddressedWorldTimeConstruction
+import all A12Kernel.Elaboration.TimeComputation
+import all A12Kernel.Elaboration.TemporalTargetPolicy
+import all A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Checked Time target laws -/
 
@@ -7,12 +15,12 @@ namespace A12Kernel
 @[simp] theorem timeConstructionResult_value
     (time : TimeOfDay) :
     (TimeConstructionResult.value time).asTimeComputationResult =
-      .value time := rfl
+      .value time := by rfl
 
 @[simp] theorem timeConstructionResult_unavailable
     (cause : FormalCause) :
     (TimeConstructionResult.unavailable cause).asTimeComputationResult =
-      .poison cause := rfl
+      .poison cause := by rfl
 
 /-- Every selected clock is retained exactly through target rendering.
 
@@ -21,7 +29,7 @@ TIME-narrowed refinement inherits it. -/
 theorem timeTarget_evaluate_value
     (target : CheckedClockFormatTarget model) (time : TimeOfDay) :
     target.evaluate (.value time) =
-      .accepted (target.format.render time) := rfl
+      .accepted (target.format.render time) := by rfl
 
 /-- The checked computation certificate excludes its target from every supplied component dependency. -/
 theorem checkedTimeConstructionComputation_excludes_target

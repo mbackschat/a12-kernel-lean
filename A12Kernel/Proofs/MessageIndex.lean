@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.MessageCacheOrder
+module
+
+public import A12Kernel.Semantics.MessageCacheOrder
+import all A12Kernel.Semantics.MessageCacheOrder
+
+@[expose] public section
 
 namespace A12Kernel
 

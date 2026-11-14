@@ -1,8 +1,17 @@
-import A12Kernel.Elaboration.ValuesNotUniqueCondition
-import A12Kernel.Elaboration.PartialEntityValueList
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Proofs.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.ValuesNotUniqueCondition
+public import A12Kernel.Elaboration.PartialEntityValueList
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Proofs.NumericAggregate
+import all A12Kernel.Elaboration.ValuesNotUniqueCondition
+import all A12Kernel.Elaboration.PartialEntityValueList
+import all A12Kernel.Elaboration.TokenValuesNotUnique
+import all A12Kernel.Elaboration.TemporalValuesNotUnique
+import all A12Kernel.Proofs.NumericAggregate
+
+@[expose] public section
 
 /-! # `FieldValuesNotUnique` checked-boundary laws
 

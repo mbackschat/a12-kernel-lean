@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Elaboration.TemporalTargetPolicy
-import A12Kernel.Elaboration.DateRangeInput
-import A12Kernel.Semantics.DateRangeConstruction
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Elaboration.TemporalTargetPolicy
+public import A12Kernel.Elaboration.DateRangeInput
+public import A12Kernel.Semantics.DateRangeConstruction
+public import A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 /-! # Checked DateRange construction comparison
 
@@ -280,7 +284,7 @@ def observeAt (construction : CheckedDateRangeConstruction model)
     finish := observe construction.finish .finish finishCell }
 
 /-- Fixed and bound consumers share phase-sensitive, start-before-finish completion (spec/05). -/
-def evaluateWith (construction : CheckedDateRangeConstruction model) (phase : Phase)
+@[no_expose] def evaluateWith (construction : CheckedDateRangeConstruction model) (phase : Phase)
     (read : FieldId → Except DateRangeConstructionFault CheckedCell)
     (select : CheckedSemanticIndexSource model → Except DateRangeConstructionFault CellObservation :=
       fun source => throw (.addressing (.checkedDocumentRequired source.group.path))) :
@@ -346,7 +350,7 @@ private def evaluateObserved (operation : CheckedDateRangeConstructionComparison
     left.comparisonOperand right.comparisonOperand }
 
 /-- Read both checked constructions in validation phase from the same immutable document and evaluate their exact-or-yearless endpoint identity. -/
-def evaluate (operation : CheckedDateRangeConstructionComparison model)
+@[no_expose] def evaluate (operation : CheckedDateRangeConstructionComparison model)
     (input : CheckedDocument model) :
     Except DateRangeConstructionFault
       DateRangeConstructionComparisonResult := do

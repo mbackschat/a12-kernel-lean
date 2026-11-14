@@ -1,6 +1,14 @@
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
-import A12Kernel.Semantics.DateRangeOverlapOperators
-import A12Kernel.Proofs.DateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public import A12Kernel.Semantics.DateRangeOverlapOperators
+public import A12Kernel.Proofs.DateRangeOverlap
+import all A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+import all A12Kernel.Semantics.DateRangeOverlapOperators
+import all A12Kernel.Proofs.DateRangeOverlap
+import all A12Kernel.Elaboration.DateRangeOverlap
+
+@[expose] public section
 
 /-! # Resolved Date-range overlap operator laws
 

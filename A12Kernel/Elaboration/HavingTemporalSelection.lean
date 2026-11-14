@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.HavingEntityList
-import A12Kernel.Semantics.HavingTemporalSelection
-import A12Kernel.Elaboration.PartialDateInput
+module
+
+public import A12Kernel.Elaboration.HavingEntityList
+public import A12Kernel.Semantics.HavingTemporalSelection
+public import A12Kernel.Elaboration.PartialDateInput
+
+@[expose] public section
 
 namespace A12Kernel.HavingTemporalSelection
 
@@ -10,7 +14,7 @@ private def partialFormat (declaration : FlatFieldDecl) : Option FullDateTargetF
 
 /-- First-filled requires exact declared formats; extrema compare supplemented component sets
 (spec/07 §5; spec/04 extrema). Partial precision remains a FirstFilledValue-only source. -/
-def profilesAgree (selection : HavingTemporalSelection) (model : FlatModel)
+@[no_expose] def profilesAgree (selection : HavingTemporalSelection) (model : FlatModel)
     (slots : List (HavingFieldListSlot HavingTemporalSelectionRef)) : Bool :=
   let references := slots.flatMap (·.references)
   match references.head? with
@@ -34,7 +38,7 @@ def wellFormed (selection : HavingTemporalSelection) (model : FlatModel)
   havingEntityListWellFormed model candidateLevels outerLevels (presenceSlots slots) &&
     selection.profilesAgree model slots
 
-def elaborate (selection : HavingTemporalSelection) (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborate (selection : HavingTemporalSelection) (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List (HavingFieldListSlot HavingTemporalSelectionRef)) := do
   let operands ← elaborateHavingEntityList model declaringGroup candidateLevels outerLevels source

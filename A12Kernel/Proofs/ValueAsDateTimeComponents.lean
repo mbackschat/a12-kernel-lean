@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
-import A12Kernel.Proofs.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+public import A12Kernel.Proofs.ValueAsDate
+import all A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
+import all A12Kernel.Proofs.ValueAsDate
+
+@[expose] public section
 
 /-! # Checked mixed-component `Time(...)` laws -/
 

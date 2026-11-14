@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.ValueAsDate
+
+@[expose] public section
 
 /-! # Partial-Date and checked Time-field construction
 
@@ -28,7 +32,7 @@ private def completeTimeComponents : TemporalComponents := {
     The earlier `kind == .time` conjunct refused the first two, and it had been kept because a plain
     `DateTime(date, time)` construction does not reach this gate — its admissions were not evidence
     either way, which is why the witness had to be authored through `ValueAsDate`. -/
-def FlatModel.admitsValueAsDateTimeField
+@[no_expose] def FlatModel.admitsValueAsDateTimeField
     (model : FlatModel) (source : FlatTemporalField) : Bool :=
   match model.lookupUniqueId source.id with
   | .error _ => false
@@ -88,7 +92,7 @@ def evaluateRaw (checked : CheckedValueAsDateTimeField model)
 end CheckedValueAsDateTimeField
 
 /-- Resolve one partial-Date endpoint and one ordinary complete-Time field against the same validated model. -/
-def elaborateValueAsDateTimeField
+@[no_expose] def elaborateValueAsDateTimeField
     (model : FlatModel) (dateField : FieldId)
     (endpoint : ValueAsDateEndpoint) (timeField : FieldId) :
     Except ValueAsDateTimeFieldElabError

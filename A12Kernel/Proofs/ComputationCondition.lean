@@ -1,6 +1,13 @@
-import A12Kernel.Proofs.Observation
-import A12Kernel.Semantics.ComputationCondition
-import A12Kernel.Elaboration.ComputationNumericGuard
+module
+
+public import A12Kernel.Proofs.Observation
+public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Elaboration.ComputationNumericGuard
+import all A12Kernel.Proofs.Observation
+import all A12Kernel.Semantics.ComputationCondition
+import all A12Kernel.Elaboration.ComputationNumericGuard
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.ComputationCondition — ordered computation-control laws
 

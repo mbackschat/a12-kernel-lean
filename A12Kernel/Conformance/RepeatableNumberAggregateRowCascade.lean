@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+public meta import A12Kernel.Elaboration.RepeatableNumberAggregateRowCascade
+
+@[expose] public section
 
 /-! # Aggregate-to-repeatable scalar cascade locks -/
 

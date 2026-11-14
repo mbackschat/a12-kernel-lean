@@ -1,12 +1,25 @@
-import A12Kernel.Elaboration.BooleanFirstFilledComputation
-import A12Kernel.Elaboration.DateRangeFirstFilledComputation
-import A12Kernel.Elaboration.DateTimeFirstFilledComputation
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.FullDateFirstFilledComputation
-import A12Kernel.Elaboration.FullDateInput
-import A12Kernel.Elaboration.OmittingDateInput
-import A12Kernel.Elaboration.TimeFirstFilledComputation
-import A12Kernel.Elaboration.TimeInput
+module
+
+public import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public meta import A12Kernel.Elaboration.BooleanFirstFilledComputation
+public import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateRangeFirstFilledComputation
+public import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+public meta import A12Kernel.Elaboration.DateTimeFirstFilledComputation
+public import A12Kernel.Elaboration.DateTimeInput
+public meta import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public meta import A12Kernel.Elaboration.FullDateFirstFilledComputation
+public import A12Kernel.Elaboration.FullDateInput
+public meta import A12Kernel.Elaboration.FullDateInput
+public import A12Kernel.Elaboration.OmittingDateInput
+public meta import A12Kernel.Elaboration.OmittingDateInput
+public import A12Kernel.Elaboration.TimeFirstFilledComputation
+public meta import A12Kernel.Elaboration.TimeFirstFilledComputation
+public import A12Kernel.Elaboration.TimeInput
+public meta import A12Kernel.Elaboration.TimeInput
+
+@[expose] public section
 
 /-! # Direct-list fixed-target `FirstFilledValue` locks
 

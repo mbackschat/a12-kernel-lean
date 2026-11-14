@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.NumberEntityList
+module
+
+public import A12Kernel.Elaboration.FirstFilledValue
+public meta import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.NumberEntityList
+public meta import A12Kernel.Elaboration.NumberEntityList
+
+@[expose] public section
 
 /-! # Checked nested Number-star consumption locks -/
 

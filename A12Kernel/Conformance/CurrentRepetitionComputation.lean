@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.CurrentRepetitionComputation
-import A12Kernel.Elaboration.NumericComputation.RunApplication
+module
+
+public import A12Kernel.Elaboration.CurrentRepetitionComputation
+public meta import A12Kernel.Elaboration.CurrentRepetitionComputation
+public import A12Kernel.Elaboration.NumericComputation.RunApplication
+public meta import A12Kernel.Elaboration.NumericComputation.RunApplication
+
+@[expose] public section
 
 /-! # CurrentRepetition computation cascade locks -/
 

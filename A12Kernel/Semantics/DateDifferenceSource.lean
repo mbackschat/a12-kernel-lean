@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.TemporalFormat
-import A12Kernel.Semantics.FlatComparisonInputs
-import A12Kernel.Semantics.DateDifference
+module
+
+public import A12Kernel.Semantics.TemporalFormat
+public import A12Kernel.Semantics.FlatComparisonInputs
+public import A12Kernel.Semantics.DateDifference
+
+@[expose] public section
 
 namespace A12Kernel
 

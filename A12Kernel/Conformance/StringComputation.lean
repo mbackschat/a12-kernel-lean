@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Semantics.StringComputation
+public meta import A12Kernel.Semantics.StringComputation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.StringComputation — direct String computation locks -/
 

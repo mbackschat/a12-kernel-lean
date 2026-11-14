@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.HavingFixture
-import A12Kernel.Reference.Dm.HavingAdmissionEntry
+module
+
+public import A12Kernel.Reference.Dm.HavingFixture
+public meta import A12Kernel.Reference.Dm.HavingFixture
+public import A12Kernel.Reference.Dm.HavingAdmissionEntry
+public meta import A12Kernel.Reference.Dm.HavingAdmissionEntry
+
+@[expose] public section
 
 namespace A12Kernel.Dm.HavingGroupAdmissionLocks
 open A12Kernel

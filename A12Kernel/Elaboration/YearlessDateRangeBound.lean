@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.DateRangeBound
-import A12Kernel.Semantics.DateNumeric
+module
+
+public import A12Kernel.Elaboration.DateRangeBound
+public import A12Kernel.Semantics.DateNumeric
+
+public section
 
 /-! # Unconfigured yearless DateRange bound extraction
 

@@ -1,5 +1,13 @@
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Proofs.ValueList
+module
+
+public import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Proofs.ValueList
+import all A12Kernel.Elaboration.TokenDistinctCount
+import all A12Kernel.Proofs.ValueList
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Checked token distinct-count laws -/
 

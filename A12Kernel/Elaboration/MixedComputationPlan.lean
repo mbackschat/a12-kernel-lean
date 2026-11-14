@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.ScalarComputationRun
-import A12Kernel.Elaboration.RepeatableNumberPlan
-import A12Kernel.Elaboration.RowComputationStep
-import A12Kernel.Elaboration.ParallelNumericStep
-import A12Kernel.Elaboration.ParallelJoinedRowStep
-import A12Kernel.Elaboration.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.ScalarComputationRun
+public import A12Kernel.Elaboration.RepeatableNumberPlan
+public import A12Kernel.Elaboration.RowComputationStep
+public import A12Kernel.Elaboration.ParallelNumericStep
+public import A12Kernel.Elaboration.ParallelJoinedRowStep
+public import A12Kernel.Elaboration.ComputationFormalInput
+
+public section
 
 /-! # One computation plan over every target kind, fixed and repeatable
 

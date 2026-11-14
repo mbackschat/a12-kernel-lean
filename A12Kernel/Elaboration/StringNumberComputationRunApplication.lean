@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.NumericComputationApplicationFold
-import A12Kernel.Semantics.StringComputationApplicationFold
-import A12Kernel.Elaboration.StringNumberComputationRunView
+module
+
+public import A12Kernel.Semantics.NumericComputationApplicationFold
+public import A12Kernel.Semantics.StringComputationApplicationFold
+public import A12Kernel.Elaboration.StringNumberComputationRunView
+
+@[expose] public section
 
 /-! # Family-separated String and Number application
 

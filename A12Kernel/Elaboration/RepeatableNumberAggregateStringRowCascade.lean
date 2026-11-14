@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
-import A12Kernel.Elaboration.AddressedFieldValueAsString
-import A12Kernel.Semantics.HeterogeneousComputationDependency
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+public import A12Kernel.Elaboration.AddressedFieldValueAsString
+public import A12Kernel.Semantics.HeterogeneousComputationDependency
+
+public section
 
 /-! # Aggregate completion into one repeatable String target -/
 

@@ -1,7 +1,11 @@
-import A12Kernel.Reference.Dm.LowerCore
-import A12Kernel.Elaboration.HavingNumericAtom
-import A12Kernel.Elaboration.NumericComputation.OperationTyping
-import A12Kernel.Elaboration.TemporalExtractorEntry
+module
+
+public import A12Kernel.Reference.Dm.LowerCore
+public import A12Kernel.Elaboration.HavingNumericAtom
+public import A12Kernel.Elaboration.NumericComputation.OperationTyping
+public import A12Kernel.Elaboration.TemporalExtractorEntry
+
+@[expose] public section
 
 namespace A12Kernel.Dm
 
@@ -46,14 +50,14 @@ private def rawTemporalSpecialField (reference : Reference) (entity : Sum FlatFi
   if reference.category.isSome then refuse "Having" KernelStaticDiagnostic.categoryNotAllowed.kernelCode
   pure declaration
 
-def rawRangeBoundType (reference : Reference) (entity : Sum FlatFieldDecl GroupPath) : Lowering NumericOperandType := do
+@[no_expose] def rawRangeBoundType (reference : Reference) (entity : Sum FlatFieldDecl GroupPath) : Lowering NumericOperandType := do
   let declaration ← rawTemporalSpecialField reference entity
   let some policy := declaration.toDateRangeDeclarationPolicy? | refuse "Having" KernelStaticDiagnostic.noDateRange.kernelCode
   let components := if policy.interpretationOfYear.isSome then TemporalComponents.fullDate
     else TemporalComponents.ofFormat policy.format
   pure (.temporal .date components)
 
-def rawValueAsDateType (reference : Reference) (entity : Sum FlatFieldDecl GroupPath) : Lowering NumericOperandType := do
+@[no_expose] def rawValueAsDateType (reference : Reference) (entity : Sum FlatFieldDecl GroupPath) : Lowering NumericOperandType := do
   let declaration ← rawTemporalSpecialField reference entity
   if !declaration.toTemporalTargetPolicy?.any (·.partialMode != .full) then
     refuse "Having" KernelStaticDiagnostic.invalidDateTypeForOp.kernelCode
@@ -120,14 +124,14 @@ private def checkRawTemporalArithmetic (model : FlatModel) (unit : TemporalOpera
     refuse "Having" KernelStaticDiagnostic.wrongDateFormatForOp.kernelCode
   pure components
 
-def rawTemporalShiftType (model : FlatModel) (unit : TemporalOperationUnit)
+@[no_expose] def rawTemporalShiftType (model : FlatModel) (unit : TemporalOperationUnit)
     (source : NumericOperandType) (direct : Option FlatFieldDecl) (amount : NumericOperandType) :
     Lowering NumericOperandType := do
   discard <| checkRawTemporalArithmetic model unit [(source, direct)]
   let .number _ := amount | refuse "Having" KernelStaticDiagnostic.nonNumeric.kernelCode
   pure source
 
-def rawTemporalDifferenceType (model : FlatModel) (unit : TemporalOperationUnit)
+@[no_expose] def rawTemporalDifferenceType (model : FlatModel) (unit : TemporalOperationUnit)
     (left right : NumericOperandType × Option FlatFieldDecl) : Lowering NumericOperandType := do
   let [first, second] ← checkRawTemporalArithmetic model unit [left, right] | refuse "Having" "difference sources"
   if !temporalYearPresenceAgrees model.hasBaseYear first second then

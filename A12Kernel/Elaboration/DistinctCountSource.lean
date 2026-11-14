@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.NumberEntityList
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TemporalDistinctCount
+module
+
+public import A12Kernel.Elaboration.NumberEntityList
+public import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TemporalDistinctCount
+
+@[expose] public section
 
 namespace A12Kernel
 

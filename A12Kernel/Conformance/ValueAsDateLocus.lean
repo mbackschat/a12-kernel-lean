@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ValueAsDate
+module
+
+public import A12Kernel.Elaboration.ValueAsDate
+public meta import A12Kernel.Elaboration.ValueAsDate
+
+@[expose] public section
 
 /-! # `ValueAsDate` reading-locus locks
 

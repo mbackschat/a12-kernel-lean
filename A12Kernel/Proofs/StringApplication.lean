@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.StringApplication
+module
+
+public import A12Kernel.Semantics.StringApplication
+import all A12Kernel.Semantics.StringApplication
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.StringApplication — exact one-target String application laws
 

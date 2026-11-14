@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Observation
+module
+
+public import A12Kernel.Semantics.Observation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # A12Kernel.Proofs.CustomFieldCause — registered rejection identity laws -/
 

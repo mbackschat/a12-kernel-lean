@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateRangeConstructionComputation
-import A12Kernel.Elaboration.TemporalErroredComputationApplication
+module
+
+public import A12Kernel.Elaboration.DateRangeConstructionComputation
+public meta import A12Kernel.Elaboration.DateRangeConstructionComputation
+public import A12Kernel.Elaboration.TemporalErroredComputationApplication
+public meta import A12Kernel.Elaboration.TemporalErroredComputationApplication
+
+@[expose] public section
 
 /-! # Checked DateRange construction computation locks -/
 

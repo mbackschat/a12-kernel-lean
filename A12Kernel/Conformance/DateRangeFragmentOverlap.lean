@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public meta import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+
+@[expose] public section
 
 /-! # Direct DateFragment range overlap locks
 

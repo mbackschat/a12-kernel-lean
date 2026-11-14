@@ -1,5 +1,12 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateCascadeRelation
-import A12Kernel.Proofs.NumericComputationRunRelation
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateCascadeRelation
+public import A12Kernel.Proofs.NumericComputationRunRelation
+import all A12Kernel.Elaboration.RepeatableNumberAggregateCascadeRelation
+import all A12Kernel.Proofs.NumericComputationRunRelation
+import all A12Kernel.Elaboration.RepeatableNumberAggregateCascade
+
+@[expose] public section
 
 /-! # Row-to-aggregate transition laws -/
 

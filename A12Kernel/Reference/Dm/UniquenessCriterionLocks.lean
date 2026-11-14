@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.EntryFrameFixture
-import A12Kernel.Reference.Dm.ModelConsistencyRead
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+public import A12Kernel.Reference.Dm.ModelConsistencyRead
+public meta import A12Kernel.Reference.Dm.ModelConsistencyRead
+
+@[expose] public section
 
 /-! # Document uniqueness criteria in the model check
 

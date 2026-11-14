@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.HavingEntityList
+module
+
+public import A12Kernel.Elaboration.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel.HavingNumberAggregate
 

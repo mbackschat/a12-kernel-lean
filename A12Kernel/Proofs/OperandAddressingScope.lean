@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.OperandAddressingScope
+module
+
+public import A12Kernel.Elaboration.OperandAddressingScope
+import all A12Kernel.Elaboration.OperandAddressingScope
+
+@[expose] public section
 
 /-! # Laws of the operand addressing and scope gates
 

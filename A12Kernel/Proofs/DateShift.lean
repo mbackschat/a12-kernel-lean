@@ -1,4 +1,12 @@
-import A12Kernel.Semantics.DateShift
+module
+
+public import A12Kernel.Semantics.DateShift
+import all A12Kernel.Semantics.DateShift
+import all A12Kernel.Semantics.FullDate
+import all A12Kernel.Semantics.ConstructedDateDay
+import all A12Kernel.Semantics.CivilDateCoordinate
+
+@[expose] public section
 
 /-! # Admitted full-Date shift laws -/
 

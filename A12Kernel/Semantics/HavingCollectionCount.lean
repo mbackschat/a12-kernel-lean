@@ -1,8 +1,12 @@
-import A12Kernel.Semantics.TemporalDistinctCount
-import A12Kernel.Semantics.ValueCountInputs
-import A12Kernel.Semantics.HavingEntityList
-import A12Kernel.Semantics.FieldFillQuantifier
-import A12Kernel.Semantics.ComputationFillQuantifier
+module
+
+public import A12Kernel.Semantics.TemporalDistinctCount
+public import A12Kernel.Semantics.ValueCountInputs
+public import A12Kernel.Semantics.HavingEntityList
+public import A12Kernel.Semantics.FieldFillQuantifier
+public import A12Kernel.Semantics.ComputationFillQuantifier
+
+@[expose] public section
 
 namespace A12Kernel
 

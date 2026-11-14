@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.Flat.Model
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # The model one joined parallel instance reads
 

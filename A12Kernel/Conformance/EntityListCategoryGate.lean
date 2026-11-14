@@ -1,11 +1,23 @@
-import A12Kernel.Elaboration.FieldFillList
-import A12Kernel.Elaboration.DateRangeOverlap
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.YearlessDateRangeOverlap
+module
+
+public import A12Kernel.Elaboration.FieldFillList
+public meta import A12Kernel.Elaboration.FieldFillList
+public import A12Kernel.Elaboration.DateRangeOverlap
+public meta import A12Kernel.Elaboration.DateRangeOverlap
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public meta import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public meta import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.YearlessDateRangeOverlap
+public meta import A12Kernel.Elaboration.YearlessDateRangeOverlap
+
+@[expose] public section
 
 /-! # The entity list's category gate
 

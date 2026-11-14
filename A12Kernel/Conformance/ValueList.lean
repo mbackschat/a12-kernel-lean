@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.ValueList
+public meta import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 /-! # Resolved value-list quantifier separating cases
 

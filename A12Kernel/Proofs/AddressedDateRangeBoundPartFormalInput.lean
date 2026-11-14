@@ -1,5 +1,13 @@
-import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
-import A12Kernel.Proofs.ComputationFormalInput
+module
+
+public import A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
+public import A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.AddressedDateRangeBoundPartFormalInput
+import all A12Kernel.Proofs.ComputationFormalInput
+import all A12Kernel.Elaboration.NumericComputation.FormalInput
+import all A12Kernel.Elaboration.ComputationFormalInput
+
+@[expose] public section
 
 /-! # Addressed DateRange endpoint-component formal-input laws -/
 

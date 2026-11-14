@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+
+@[expose] public section
 
 /-! # Filter connective-bracketing conformance locks
 

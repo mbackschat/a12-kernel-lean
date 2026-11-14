@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.PossibleCauseCheck
-import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
-import A12Kernel.Reference.Dm.ModelVerdictFixture
+module
+
+public import A12Kernel.Reference.Dm.PossibleCauseCheck
+public meta import A12Kernel.Reference.Dm.PossibleCauseCheck
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public import A12Kernel.Reference.Dm.ModelVerdictFixture
+public meta import A12Kernel.Reference.Dm.ModelVerdictFixture
+
+@[expose] public section
 
 /-! # A rule's possible-cause filter
 

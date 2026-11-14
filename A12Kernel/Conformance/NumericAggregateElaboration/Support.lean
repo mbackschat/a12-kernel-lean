@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.NumericAggregate
-import A12Kernel.Elaboration.FirstFilledValue
-import A12Kernel.Elaboration.NumericComputation
-import A12Kernel.Elaboration.CheckedStarDocument
+module
+
+public import A12Kernel.Elaboration.NumericAggregate
+public import A12Kernel.Elaboration.FirstFilledValue
+public import A12Kernel.Elaboration.NumericComputation
+public import A12Kernel.Elaboration.CheckedStarDocument
+
+@[expose] public section
 
 /-! # Numeric aggregate elaboration conformance support -/
 

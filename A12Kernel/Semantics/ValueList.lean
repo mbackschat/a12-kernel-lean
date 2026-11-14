@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.NumericComparison
-import A12Kernel.Semantics.FullDate
+module
+
+public import A12Kernel.Semantics.NumericComparison
+public import A12Kernel.Semantics.FullDate
+
+@[expose] public section
 
 /-! # A12Kernel.Semantics.ValueList — resolved value-list quantifiers
 
@@ -445,7 +449,7 @@ private def scanValueListNotAllFields
         scanValueListNotAllFields members valuesOmission remaining
 
 /-- Evaluate full-validation value-list operands without erasing authored operand boundaries. Values are resolved before fields for `AtLeastOne` and `No`; `NotAll` first checks for any present field, then resolves values, then restarts its fields scan. Filter polarity follows the matching/outside fields operand, while `AtLeastOne` retains a values-side filter only when that operand selected a present member. -/
-def ValueListQuantifier.evalOrdered (quantifier : ValueListQuantifier)
+@[no_expose] def ValueListQuantifier.evalOrdered (quantifier : ValueListQuantifier)
     (fields values : List (ResolvedValueListSide kind)) : Verdict :=
   match quantifier with
   | .atLeastOne =>
@@ -535,7 +539,7 @@ private def searchValidationMembers (quantifier : ValueListQuantifier)
 
 /-- Full-validation membership executes only reached phases and prefixes. Filter failures
 remain structural; unavailable payloads follow each operator's own skip/UNKNOWN rule. -/
-def ValueListQuantifier.evalValidationUsing (quantifier : ValueListQuantifier)
+@[no_expose] def ValueListQuantifier.evalValidationUsing (quantifier : ValueListQuantifier)
     (fields values : ValidationValueListScanner kind error) : Except error Verdict := do
   if quantifier == .notAll then
     match ← fields Unit Unit validationMemberPresence () with

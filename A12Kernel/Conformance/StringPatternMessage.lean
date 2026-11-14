@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.StringPatternMessage
-import A12Kernel.Elaboration.ValidationMessageDiagnostic
+module
+
+public import A12Kernel.Elaboration.StringPatternMessage
+public meta import A12Kernel.Elaboration.StringPatternMessage
+public import A12Kernel.Elaboration.ValidationMessageDiagnostic
+public meta import A12Kernel.Elaboration.ValidationMessageDiagnostic
+
+@[expose] public section
 
 /-! # String-pattern producer conformance locks
 

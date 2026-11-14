@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
+module
+
+public import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
+public meta import A12Kernel.Elaboration.ConstructedDateShiftEvaluation
+
+@[expose] public section
 
 /-! # Dynamic checked constructed-Date execution locks -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.GroupPresenceInput
+module
+
+public import A12Kernel.Elaboration.GroupPresenceInput
+public meta import A12Kernel.Elaboration.GroupPresenceInput
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.GroupPresenceInput
 

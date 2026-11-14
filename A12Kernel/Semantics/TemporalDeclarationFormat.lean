@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.FullDateInputFormat
+module
+
+public import A12Kernel.Semantics.FullDateInputFormat
+
+@[expose] public section
 
 /-! # The temporal field-format vocabulary
 

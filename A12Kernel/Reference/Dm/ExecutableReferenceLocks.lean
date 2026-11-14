@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ParallelValidation
-import A12Kernel.Elaboration.ValidationMessageRendering
+module
+
+public import A12Kernel.Reference.Dm.ParallelValidation
+public meta import A12Kernel.Reference.Dm.ParallelValidation
+public import A12Kernel.Elaboration.ValidationMessageRendering
+public meta import A12Kernel.Elaboration.ValidationMessageRendering
+
+@[expose] public section
 
 /-! # A reference naming a rule or a computation names nothing
 

@@ -1,4 +1,9 @@
-import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+module
+
+public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
+
+@[expose] public section
 
 /-! # Accepted samples of models with computations (FC1) against retained Kernel rows
 

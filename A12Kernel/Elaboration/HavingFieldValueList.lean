@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.Flat.FieldValueRead
-import A12Kernel.Elaboration.HavingEntityList
+module
+
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.HavingEntityList
+
+@[expose] public section
 
 namespace A12Kernel
 
@@ -40,7 +44,7 @@ private def tokenReferencesWellFormed (model : FlatModel)
     | .string _, .string _ | .enumeration _, .enumeration _ => true
     | _, _ => false)
 
-def HavingFieldValueList.wellFormedForEnvironments (source : HavingFieldValueList)
+@[no_expose] def HavingFieldValueList.wellFormedForEnvironments (source : HavingFieldValueList)
     (operator : ComputationValueListOperator) (model : FlatModel)
     (candidateLevels outerLevels : List RepeatableLevel) : Bool :=
   source.presenceSlots.all (·.wellFormedForEnvironments model candidateLevels outerLevels) &&
@@ -148,7 +152,7 @@ private def certifyMembershipSlots (kind : SurfaceScalarKind)
 
 /-- Resolve both sides before the staged list gates; cross-side repeats follow subject value
 validation and member base types, as in spec/06 §B.3. Scalar forms retain field-read admission. -/
-def elaborateHavingFieldValueList (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingFieldValueList (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (operator : ComputationValueListOperator)
     (subjects members : SurfaceHavingEntitySource)
     (readEntity readValue : SurfaceHavingDirectFieldOperand → Except CorrelationElabError FlatFieldDecl) :
@@ -180,7 +184,7 @@ def elaborateHavingFieldValueList (model : FlatModel) (declaringGroup : GroupPat
 
 /-- Literal domains use the union of all projected declarations, while authored slots retain
 scope and expansion boundaries (spec/06 §B.3). -/
-def elaborateHavingTokenLiteralList (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingTokenLiteralList (model : FlatModel) (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (subjects : SurfaceHavingEntitySource)
     (values : List String) : Except CorrelationElabError HavingFieldValueList := do
   let operands ← resolveHavingEntityListOperands model declaringGroup candidateLevels outerLevels subjects

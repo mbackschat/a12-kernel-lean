@@ -1,4 +1,8 @@
-import A12Kernel.Reference.Dm.HavingAdmission
+module
+
+public import A12Kernel.Reference.Dm.HavingAdmission
+
+@[expose] public section
 
 /-! # Entry points of the ordered raw admission walk
 
@@ -82,7 +86,7 @@ private def admitRawStarHaving (model : FlatModel) (declaringGroup : GroupPath)
   let checked ← checkedHaving (finishStarHavingBody model declaringGroup source body bindingGroup)
   pure (if suppress then .scaleWarningSuppressed authored else authored, checked)
 
-def elaborateRawStarHaving (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateRawStarHaving (model : FlatModel) (declaringGroup : GroupPath)
     (source : CheckedStarFieldPath model) (expression : Expr)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) :
@@ -91,7 +95,7 @@ def elaborateRawStarHaving (model : FlatModel) (declaringGroup : GroupPath)
 
 /-- A reader with a known caller binding checks the raw body before returning the existing
 surface tree. Callers without that context retain their deferred typed admission. -/
-def lowerAdmittedHaving (model : FlatModel) (group : GroupPath) (path : SurfaceStarFieldPath)
+@[no_expose] def lowerAdmittedHaving (model : FlatModel) (group : GroupPath) (path : SurfaceStarFieldPath)
     (expression : Expr) (bindingGroup? : Option GroupPath) (suppress : Bool := false) :
     Lowering SurfaceCorrelatedHaving := do
   match bindingGroup? with

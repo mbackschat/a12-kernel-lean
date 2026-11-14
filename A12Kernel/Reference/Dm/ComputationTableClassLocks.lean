@@ -1,6 +1,13 @@
-import Lean.Data.Json
-import A12Kernel.Reference.Dm.ComputationTableControlLocks
-import A12Kernel.Reference.Dm.TemporalDomainLocks
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ComputationTableControlLocks
+public meta import A12Kernel.Reference.Dm.ComputationTableControlLocks
+public import A12Kernel.Reference.Dm.TemporalDomainLocks
+public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+
+@[expose] public section
 
 /-! # The computation-table controls over the target and construct classes Q3 refuses
 

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValidationCondition.StaticIteration
-import A12Kernel.Elaboration.ErrorTargetDeclaration
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.StaticIteration
+public import A12Kernel.Elaboration.ErrorTargetDeclaration
+
+@[expose] public section
 
 namespace A12Kernel
 

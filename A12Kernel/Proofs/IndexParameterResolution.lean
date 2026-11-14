@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.IndexParameterResolution
+module
+
+public import A12Kernel.Elaboration.IndexParameterResolution
+import all A12Kernel.Elaboration.IndexParameterResolution
+
+@[expose] public section
 
 /-! # Laws of the `index(...)` parameter's resolution and repeatability stages
 

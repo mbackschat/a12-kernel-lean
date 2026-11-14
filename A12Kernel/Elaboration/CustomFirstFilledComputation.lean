@@ -1,8 +1,12 @@
-import A12Kernel.Elaboration.FirstFilledPlacement
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.ExactTokenComputationResult
-import A12Kernel.Elaboration.StringComputationRunApplication
-import A12Kernel.Semantics.FirstFilledValue
+module
+
+public import A12Kernel.Elaboration.FirstFilledPlacement
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.ExactTokenComputationResult
+public import A12Kernel.Elaboration.StringComputationRunApplication
+public import A12Kernel.Semantics.FirstFilledValue
+
+public section
 
 /-! # Custom `FirstFilledValue` at a fixed or a repeatable target
 

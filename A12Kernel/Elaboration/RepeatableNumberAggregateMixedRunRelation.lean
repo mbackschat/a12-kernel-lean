@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
-import A12Kernel.Elaboration.ScalarComputationRunRelation
+module
+
+public import A12Kernel.Elaboration.RepeatableNumberAggregateMixedRun
+public import A12Kernel.Elaboration.ScalarComputationRunRelation
+
+@[expose] public section
 
 /-! # Purpose-specific aggregate-to-suffix transition relation -/
 

@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.TemporalExtractorEntry
+module
+
+public import A12Kernel.Elaboration.TemporalExtractorEntry
+public meta import A12Kernel.Elaboration.TemporalExtractorEntry
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.TemporalExtractorEntry
 

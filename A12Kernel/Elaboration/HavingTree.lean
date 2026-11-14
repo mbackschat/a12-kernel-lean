@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.HavingNumericAtom
-import A12Kernel.Elaboration.CorrelationSurface
-import A12Kernel.Elaboration.CorrelationWellFormed
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+module
+
+public import A12Kernel.Elaboration.HavingNumericAtom
+public import A12Kernel.Elaboration.CorrelationSurface
+public import A12Kernel.Elaboration.CorrelationWellFormed
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+
+@[expose] public section
 
 /-! Route-independent filter-tree elaboration. Legacy and checked-star routes supply their own reference resolvers so shared connective and numeric admission stay identical. -/
 
@@ -154,7 +158,7 @@ private def elaborateHavingNumeric (resolvers : HavingLeafResolvers)
         (← resolvers.repetition right.origin right.group))
   | _, _ => elaborateHavingNumericExpression resolvers (.ordinary op.toCorrelation.toNumeric) left right
 
-def elaborateHavingCoreWith (resolvers : HavingLeafResolvers) :
+@[no_expose] def elaborateHavingCoreWith (resolvers : HavingLeafResolvers) :
     SurfaceCorrelatedHaving → Except CorrelationElabError CorrelatedHaving
   | .customCondition _ | .repetitionNotUnique _ _ => throw .disallowedConstructInFilter
   | .compareStringExpression op left right =>
@@ -239,7 +243,7 @@ private def ownIteration : HavingBodyAdmission → Bool
   | .ordinary _ => false
   | .forbidden iterates _ => iterates
 
-def combine (join : CorrelatedHaving → CorrelatedHaving → CorrelatedHaving)
+@[no_expose] def combine (join : CorrelatedHaving → CorrelatedHaving → CorrelatedHaving)
     (left right : HavingBodyAdmission) : HavingBodyAdmission :=
   match left, right with
   | .ordinary left, .ordinary right => .ordinary (join left right)

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.GeneratedComputationValidation
-import A12Kernel.Elaboration.NumericComputation
+module
+
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public import A12Kernel.Elaboration.NumericComputation
+
+@[expose] public section
 
 /-! # Generated-computation validation shared model support -/
 

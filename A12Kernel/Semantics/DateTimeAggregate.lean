@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.DateAggregate
-import A12Kernel.Semantics.DateTimeComparison
+module
+
+public import A12Kernel.Semantics.DateAggregate
+public import A12Kernel.Semantics.DateTimeComparison
+
+@[expose] public section
 
 /-! # Resolved DateTime instant extrema
 

@@ -1,5 +1,12 @@
-import A12Kernel.Proofs.TemporalErroredComputationApplication
-import A12Kernel.Proofs.FullDateApplication
+module
+
+public import A12Kernel.Proofs.TemporalErroredComputationApplication
+public import A12Kernel.Proofs.FullDateApplication
+import all A12Kernel.Proofs.TemporalErroredComputationApplication
+import all A12Kernel.Proofs.FullDateApplication
+import all A12Kernel.Elaboration.TemporalComputationResult
+
+@[expose] public section
 
 /-! # Full-Date whole-result application laws -/
 

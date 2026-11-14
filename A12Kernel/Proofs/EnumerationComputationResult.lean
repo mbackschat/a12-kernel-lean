@@ -1,6 +1,13 @@
-import A12Kernel.Elaboration.EnumerationComputationResult
-import A12Kernel.Proofs.ExactTokenComputationResult
-import A12Kernel.Proofs.StringComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.EnumerationComputationResult
+public import A12Kernel.Proofs.ExactTokenComputationResult
+public import A12Kernel.Proofs.StringComputationApplicationFold
+import all A12Kernel.Elaboration.EnumerationComputationResult
+import all A12Kernel.Proofs.ExactTokenComputationResult
+import all A12Kernel.Proofs.StringComputationApplicationFold
+
+@[expose] public section
 
 /-! # Ordinary Enumeration computation result and application laws -/
 

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ParallelNumericAlternativeTable
-import A12Kernel.Conformance.ParallelNumericThreeGroupOperands
+module
+
+public import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+public meta import A12Kernel.Elaboration.ParallelNumericAlternativeTable
+public import A12Kernel.Conformance.ParallelNumericThreeGroupOperands
+public meta import A12Kernel.Conformance.ParallelNumericThreeGroupOperands
+
+@[expose] public section
 
 /-! # Parallel Number alternative-table locks
 

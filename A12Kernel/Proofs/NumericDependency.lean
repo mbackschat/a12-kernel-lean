@@ -1,5 +1,12 @@
-import A12Kernel.Semantics.NumericApplication
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Semantics.NumericApplication
+public import A12Kernel.Semantics.NumericDependency
+import all A12Kernel.Semantics.NumericApplication
+import all A12Kernel.Semantics.NumericDependency
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Numeric dependency-projection laws -/
 

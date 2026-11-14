@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
-import A12Kernel.Semantics.CalendarArithmetic
+module
+
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+public import A12Kernel.Semantics.CalendarArithmetic
+
+@[expose] public section
 
 /-! # Checked DateTime calendar-day shifts
 

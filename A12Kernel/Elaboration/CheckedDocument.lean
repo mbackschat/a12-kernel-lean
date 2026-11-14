@@ -1,15 +1,19 @@
-import A12Kernel.Elaboration.CheckedCellPlacement
-import A12Kernel.Elaboration.Flat.Capacity
-import A12Kernel.Elaboration.StringContext
-import A12Kernel.Elaboration.DateRangeRuntimeInput
-import A12Kernel.Elaboration.PartialDateInput
-import A12Kernel.Elaboration.OmittingDateInput
-import A12Kernel.Elaboration.DateTimeInput
-import A12Kernel.Elaboration.TimeInput
-import A12Kernel.Semantics.NumericInput
-import A12Kernel.Semantics.ScalarText
-import A12Kernel.Semantics.StarAddressing
-import A12Kernel.Semantics.StringComputation
+module
+
+public import A12Kernel.Elaboration.CheckedCellPlacement
+public import A12Kernel.Elaboration.Flat.Capacity
+public import A12Kernel.Elaboration.StringContext
+public import A12Kernel.Elaboration.DateRangeRuntimeInput
+public import A12Kernel.Elaboration.PartialDateInput
+public import A12Kernel.Elaboration.OmittingDateInput
+public import A12Kernel.Elaboration.DateTimeInput
+public import A12Kernel.Elaboration.TimeInput
+public import A12Kernel.Semantics.NumericInput
+public import A12Kernel.Semantics.ScalarText
+public import A12Kernel.Semantics.StarAddressing
+public import A12Kernel.Semantics.StringComputation
+
+public section
 
 /-! # Immutable model-certified checked documents
 

@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.ValueFormalCheck
-import A12Kernel.Semantics.NumericInput
+module
+
+public import A12Kernel.Semantics.ValueFormalCheck
+public meta import A12Kernel.Semantics.ValueFormalCheck
+public import A12Kernel.Semantics.NumericInput
+public meta import A12Kernel.Semantics.NumericInput
+
+@[expose] public section
 
 /-! # Locks on the universal formal pre-check
 

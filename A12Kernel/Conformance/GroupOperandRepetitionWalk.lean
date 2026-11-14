@@ -1,22 +1,45 @@
-import A12Kernel.Elaboration.ValidationCondition
-import A12Kernel.Elaboration.NumericAggregate.Entities
-import A12Kernel.Elaboration.ValidationRule
-import A12Kernel.Elaboration.FilledFieldGroupCount
-import A12Kernel.Elaboration.FilledFieldStarCount
-import A12Kernel.Elaboration.StarNumberValueList
-import A12Kernel.Elaboration.NumberValuesNotUnique
-import A12Kernel.Elaboration.StarStringValueList
-import A12Kernel.Elaboration.StarEnumerationValueList
-import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
-import A12Kernel.Elaboration.TemporalExtremumOperands
-import A12Kernel.Elaboration.TemporalDistinctCount
-import A12Kernel.Elaboration.TemporalValuesNotUnique
-import A12Kernel.Elaboration.TokenFirstFilledValue
-import A12Kernel.Elaboration.TokenDistinctCount
-import A12Kernel.Elaboration.TokenValuesNotUnique
-import A12Kernel.Elaboration.TokenValueCount
-import A12Kernel.Elaboration.TokenEntityValueList
-import A12Kernel.Elaboration.NumericAggregate.Products
+module
+
+public import A12Kernel.Elaboration.ValidationCondition
+public meta import A12Kernel.Elaboration.ValidationCondition
+public import A12Kernel.Elaboration.NumericAggregate.Entities
+public meta import A12Kernel.Elaboration.NumericAggregate.Entities
+public import A12Kernel.Elaboration.ValidationRule
+public meta import A12Kernel.Elaboration.ValidationRule
+public import A12Kernel.Elaboration.FilledFieldGroupCount
+public meta import A12Kernel.Elaboration.FilledFieldGroupCount
+public import A12Kernel.Elaboration.FilledFieldStarCount
+public meta import A12Kernel.Elaboration.FilledFieldStarCount
+public import A12Kernel.Elaboration.StarNumberValueList
+public meta import A12Kernel.Elaboration.StarNumberValueList
+public import A12Kernel.Elaboration.NumberValuesNotUnique
+public meta import A12Kernel.Elaboration.NumberValuesNotUnique
+public import A12Kernel.Elaboration.StarStringValueList
+public meta import A12Kernel.Elaboration.StarStringValueList
+public import A12Kernel.Elaboration.StarEnumerationValueList
+public meta import A12Kernel.Elaboration.StarEnumerationValueList
+public import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public meta import A12Kernel.Elaboration.AtLeastOneDateRangeOverlap
+public import A12Kernel.Elaboration.TemporalExtremumOperands
+public meta import A12Kernel.Elaboration.TemporalExtremumOperands
+public import A12Kernel.Elaboration.TemporalDistinctCount
+public meta import A12Kernel.Elaboration.TemporalDistinctCount
+public import A12Kernel.Elaboration.TemporalValuesNotUnique
+public meta import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Elaboration.TokenFirstFilledValue
+public meta import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.TokenDistinctCount
+public meta import A12Kernel.Elaboration.TokenDistinctCount
+public import A12Kernel.Elaboration.TokenValuesNotUnique
+public meta import A12Kernel.Elaboration.TokenValuesNotUnique
+public import A12Kernel.Elaboration.TokenValueCount
+public meta import A12Kernel.Elaboration.TokenValueCount
+public import A12Kernel.Elaboration.TokenEntityValueList
+public meta import A12Kernel.Elaboration.TokenEntityValueList
+public import A12Kernel.Elaboration.NumericAggregate.Products
+public meta import A12Kernel.Elaboration.NumericAggregate.Products
+
+@[expose] public section
 
 /-! # A group operand's repetition walk
 

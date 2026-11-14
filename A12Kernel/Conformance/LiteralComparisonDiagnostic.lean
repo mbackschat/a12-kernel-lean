@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+module
+
+public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public meta import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+
+@[expose] public section
 
 /-! # A12Kernel.Conformance.LiteralComparisonDiagnostic — the wrong-kind literal's class ladder
 

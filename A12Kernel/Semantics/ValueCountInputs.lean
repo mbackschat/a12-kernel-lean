@@ -1,5 +1,9 @@
-import A12Kernel.Semantics.Observation
-import A12Kernel.Semantics.ValueList
+module
+
+public import A12Kernel.Semantics.Observation
+public import A12Kernel.Semantics.ValueList
+
+@[expose] public section
 
 namespace A12Kernel
 

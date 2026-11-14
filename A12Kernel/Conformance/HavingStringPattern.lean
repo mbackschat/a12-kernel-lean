@@ -1,4 +1,10 @@
-import A12Kernel.Semantics.Correlation
+module
+
+public import A12Kernel.Semantics.Correlation
+public meta import A12Kernel.Semantics.Correlation
+import all A12Kernel.Semantics.StringPattern
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingStringPattern
 open A12Kernel

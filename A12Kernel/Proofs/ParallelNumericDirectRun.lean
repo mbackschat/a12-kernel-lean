@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.ParallelNumericDirectRun
-import A12Kernel.Proofs.ParallelComputationClearingPlan
+module
+
+public import A12Kernel.Elaboration.ParallelNumericDirectRun
+public import A12Kernel.Proofs.ParallelComputationClearingPlan
+import all A12Kernel.Elaboration.ParallelNumericDirectRun
+import all A12Kernel.Proofs.ParallelComputationClearingPlan
+
+@[expose] public section
 
 /-! # Direct parallel Number-computation laws -/
 

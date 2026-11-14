@@ -1,4 +1,8 @@
-import A12Kernel.Semantics.NumericRounding
+module
+
+public import A12Kernel.Semantics.NumericRounding
+
+@[expose] public section
 
 /-! # A computation's normalized condition is generated, and the generator satisfies its own checker
 

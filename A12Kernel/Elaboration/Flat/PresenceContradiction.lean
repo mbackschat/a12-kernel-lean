@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.Flat.Condition
+module
+
+public import A12Kernel.Elaboration.Flat.Condition
+
+@[expose] public section
 
 /-! # Exact flat presence-contradiction analysis -/
 
@@ -48,7 +52,7 @@ private def detectPresenceContradiction (condition : FlatCondition) :
   | _ => none
 
 /-- Detect only the exact root-level same-field conjunction in an already-checked flat condition. The dependent result carries its own shape certificate. -/
-def CheckedFlatCondition.presenceContradiction?
+@[no_expose] def CheckedFlatCondition.presenceContradiction?
     (checked : CheckedFlatCondition model) :
     Option (FlatPresenceContradictionWitness checked.core) :=
   detectPresenceContradiction checked.core

@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.ConstructedDateEvaluation
-import A12Kernel.Elaboration.TemporalShiftAmount
-import A12Kernel.Semantics.CalendarArithmetic
+module
+
+public import A12Kernel.Elaboration.ConstructedDateEvaluation
+public import A12Kernel.Elaboration.TemporalShiftAmount
+public import A12Kernel.Semantics.CalendarArithmetic
+
+@[expose] public section
 
 /-! # Checked constructed-Date shifts
 
@@ -52,7 +56,7 @@ private def applyResolvedRealAmount
 /-- Apply an outer amount to one already-evaluated shift result. Its exact instant
     is the next calendar source; it is never reconstructed from the carried date
     parts. -/
-def applyResultAmount (checked : CheckedConstructedDateShift model)
+@[no_expose] def applyResultAmount (checked : CheckedConstructedDateShift model)
     (source : ConstructedDateShiftResult) :
     NumericArithmeticOutcome →
       Except ConstructedDateShiftFault ConstructedDateShiftResult

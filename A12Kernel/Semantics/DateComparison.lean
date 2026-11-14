@@ -1,6 +1,10 @@
-import A12Kernel.Semantics.FullDate
-import A12Kernel.Semantics.ScalarEquality
-import A12Kernel.Semantics.DateTimeComparison
+module
+
+public import A12Kernel.Semantics.FullDate
+public import A12Kernel.Semantics.ScalarEquality
+public import A12Kernel.Semantics.DateTimeComparison
+
+@[expose] public section
 
 /-! # Resolved temporal comparison operations and full-Date comparison
 

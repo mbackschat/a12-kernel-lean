@@ -1,4 +1,11 @@
-import A12Kernel.Conformance.NumericComputation.Support
+module
+
+public import A12Kernel.Conformance.NumericComputation.Support
+public meta import A12Kernel.Conformance.NumericComputation.Support
+import all A12Kernel.Elaboration.NumericComputation.Evaluation
+import all A12Kernel.Semantics.Observation
+
+@[expose] public section
 
 /-! # Numeric-computation evaluation order locks -/
 

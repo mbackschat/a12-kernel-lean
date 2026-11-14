@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RootGroupConditionLegality
+module
+
+public import A12Kernel.Elaboration.RootGroupConditionLegality
+public meta import A12Kernel.Elaboration.RootGroupConditionLegality
+
+@[expose] public section
 
 /-! # Locks on the form- and row-level construct refusals
 

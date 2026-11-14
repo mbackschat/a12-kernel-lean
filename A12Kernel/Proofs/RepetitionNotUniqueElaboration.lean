@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepetitionNotUnique
+module
+
+public import A12Kernel.Elaboration.RepetitionNotUnique
+import all A12Kernel.Elaboration.RepetitionNotUnique
+
+@[expose] public section
 
 /-! # Checked nested heterogeneous `RepetitionNotUnique` laws -/
 

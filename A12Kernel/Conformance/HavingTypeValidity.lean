@@ -1,5 +1,11 @@
-import A12Kernel.Semantics.HavingTypeValidity
-import A12Kernel.Semantics.HavingGroupPresence
+module
+
+public import A12Kernel.Semantics.HavingTypeValidity
+public meta import A12Kernel.Semantics.HavingTypeValidity
+public import A12Kernel.Semantics.HavingGroupPresence
+public meta import A12Kernel.Semantics.HavingGroupPresence
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.HavingTypeValidity
 open A12Kernel

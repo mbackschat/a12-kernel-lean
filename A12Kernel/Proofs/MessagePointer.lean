@@ -1,4 +1,9 @@
-import A12Kernel.Semantics.MessagePointer
+module
+
+public import A12Kernel.Semantics.MessagePointer
+import all A12Kernel.Semantics.MessagePointer
+
+@[expose] public section
 
 /-! # Shared formal-message pointer laws -/
 

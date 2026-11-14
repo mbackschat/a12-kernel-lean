@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.ComputationPredicate
+module
+
+public import A12Kernel.Elaboration.ComputationPredicate
+public meta import A12Kernel.Elaboration.ComputationPredicate
+
+@[expose] public section
 
 namespace A12Kernel.Conformance.ComputationPredicate
 

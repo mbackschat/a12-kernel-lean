@@ -1,4 +1,10 @@
-import A12Kernel.Elaboration.PartialDateInput
+module
+
+public import A12Kernel.Elaboration.PartialDateInput
+import all A12Kernel.Elaboration.PartialDateInput
+import all A12Kernel.Semantics.PartialDate
+
+@[expose] public section
 
 /-! # Partially known Date input laws
 

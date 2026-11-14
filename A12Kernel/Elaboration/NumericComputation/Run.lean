@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.CheckedDocument
-import A12Kernel.Elaboration.NumericComputation.RunPlan
-import A12Kernel.Semantics.NumericDependency
+module
+
+public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.NumericComputation.RunPlan
+public import A12Kernel.Semantics.NumericDependency
+
+@[expose] public section
 
 /-! # Checked nonrepeatable Number computation runs
 

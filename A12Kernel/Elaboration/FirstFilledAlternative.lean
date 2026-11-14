@@ -1,7 +1,11 @@
-import A12Kernel.Elaboration.DocumentComputationStep
-import A12Kernel.Elaboration.StringFirstFilledComputation
-import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
-import A12Kernel.Elaboration.SuppressedEnumerationFirstFilledComputation
+module
+
+public import A12Kernel.Elaboration.DocumentComputationStep
+public import A12Kernel.Elaboration.StringFirstFilledComputation
+public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
+public import A12Kernel.Elaboration.SuppressedEnumerationFirstFilledComputation
+
+@[expose] public section
 
 /-! # First-filled operations at one selected target instance
 
@@ -85,7 +89,7 @@ private def isFilterValueFailure : FirstFilledAlternativeFault → Bool
   | _ => false
 
 /-- A selected operation uses the current overlay and preserves target-local filter failure (spec/09). -/
-def evaluateAt (operation : CheckedFirstFilledAlternative model) (world : World)
+@[no_expose] def evaluateAt (operation : CheckedFirstFilledAlternative model) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
     (environment : Env) : Except FirstFilledAlternativeFault (DocumentTargetOutcome × CheckedCell) := do
   let result : Except FirstFilledAlternativeFault (DocumentTargetOutcome × CheckedCell) := do

@@ -1,5 +1,11 @@
-import A12Kernel.Reference.Dm.ModelComputation
-import A12Kernel.Reference.Dm.EntryFrameFixture
+module
+
+public import A12Kernel.Reference.Dm.ModelComputation
+public meta import A12Kernel.Reference.Dm.ModelComputation
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+
+@[expose] public section
 
 namespace A12Kernel.Dm.DeclarationAdmissionLocks
 

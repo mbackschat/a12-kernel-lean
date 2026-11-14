@@ -1,4 +1,9 @@
-import A12Kernel.Elaboration.RepeatabilityRestriction
+module
+
+public import A12Kernel.Elaboration.RepeatabilityRestriction
+public meta import A12Kernel.Elaboration.RepeatabilityRestriction
+
+@[expose] public section
 
 /-! # Locks on the repeatability-restriction reading
 

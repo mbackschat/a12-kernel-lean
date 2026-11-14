@@ -1,6 +1,10 @@
-import A12Kernel.Reference.Dm.Replay
-import A12Kernel.Reference.Dm.LowerDocument
-import A12Kernel.Reference.Dm.Compute
+module
+
+public import A12Kernel.Reference.Dm.Replay
+public import A12Kernel.Reference.Dm.LowerDocument
+public import A12Kernel.Reference.Dm.Compute
+
+@[expose] public section
 
 namespace A12Kernel.Dm.HavingFixture
 open Lean A12Kernel

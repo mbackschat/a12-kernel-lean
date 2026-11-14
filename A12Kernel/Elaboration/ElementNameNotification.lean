@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.FieldTypeDeclarationNotification
-import A12Kernel.Elaboration.IndexAndSortDeclaration
+module
+
+public import A12Kernel.Elaboration.FieldTypeDeclarationNotification
+public import A12Kernel.Elaboration.IndexAndSortDeclaration
+
+@[expose] public section
 
 /-! # A12Kernel.Elaboration.ElementNameNotification — notifications element names and group declarations raise
 
@@ -153,13 +157,13 @@ private def beginsWithXml (name : String) : Bool := name.toLower.startsWith "xml
 
 /-- Whether a field name draws the field's codeless shape: a refused character other than `/`, or a
 dot before a non-letter. -/
-def fieldNameShapeRefused (name : String) : Bool :=
+@[no_expose] def fieldNameShapeRefused (name : String) : Bool :=
   name.toList.any (fun c => c != '/' && !fieldNameCharacter c) || dotBeforeNonLetter name.toList
 
 /-- Whether a group path fails the group-path law: its slash-joined names, trimmed whole by Java's
 `trim`, must be a root part of the root alphabet and nested parts each beginning with an ASCII letter or
 `_`, every part nonempty and at most sixty characters. No groups are no path and pass. -/
-def groupPathRefused (groups : List String) : Bool :=
+@[no_expose] def groupPathRefused (groups : List String) : Bool :=
   !groups.isEmpty &&
   let part (leading : Char → Bool) (segment : String) : Bool :=
     segment.length ≤ 60 && match segment.toList with
@@ -181,7 +185,7 @@ ending in it, in any case, draws the invalid-name class. A `/` beside no other d
 own, and beside any other defect counts as a refused character. A refused character or a dot before a
 non-letter draws the path class and the field's codeless shape, replaced by the repertoire notification
 when the name holds a supplementary scalar. Only a name with neither carries the `_A12_DV` name classes. -/
-def fieldName (valueWord name : String) : FieldNameJudgement :=
+@[no_expose] def fieldName (valueWord name : String) : FieldNameJudgement :=
   let characters := name.toList
   let slash := characters.contains '/'
   let shapeRefused := fieldNameShapeRefused name
@@ -219,7 +223,7 @@ a root draws its own shape, or the repertoire notification for a supplementary s
 notification above sixty characters, one per value, judged on the trimmed name. A nested group reserves a
 leading `_` for `__meta` and `__attachment_meta*`. Exactly `Id` in any case is a root group's reserved
 name. -/
-def groupName (isRoot : Bool) (name : String) : GroupNameJudgement :=
+@[no_expose] def groupName (isRoot : Bool) (name : String) : GroupNameJudgement :=
   let characters := name.toList
   let slash := characters.contains '/'
   let refusedCharacter := characters.any fun c => c != '/' && !groupNameCharacter c

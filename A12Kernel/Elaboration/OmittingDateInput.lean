@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.PartialDateInput
-import A12Kernel.Semantics.DateRangeOverlap
-import A12Kernel.Semantics.CalendarExpression
+module
+
+public import A12Kernel.Elaboration.PartialDateInput
+public import A12Kernel.Semantics.DateRangeOverlap
+public import A12Kernel.Semantics.CalendarExpression
+
+public section
 
 /-! # Checked component-omitting Date input
 

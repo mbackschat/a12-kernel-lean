@@ -1,7 +1,15 @@
-import A12Kernel.Reference.Dm.Model
-import A12Kernel.Reference.Dm.EntryFrameFixture
-import A12Kernel.Reference.Dm.ModelVerdictFixture
-import A12Kernel.Reference.Dm.Replay
+module
+
+public import A12Kernel.Reference.Dm.Model
+public meta import A12Kernel.Reference.Dm.Model
+public import A12Kernel.Reference.Dm.EntryFrameFixture
+public meta import A12Kernel.Reference.Dm.EntryFrameFixture
+public import A12Kernel.Reference.Dm.ModelVerdictFixture
+public meta import A12Kernel.Reference.Dm.ModelVerdictFixture
+public import A12Kernel.Reference.Dm.Replay
+public meta import A12Kernel.Reference.Dm.Replay
+
+@[expose] public section
 
 /-! # Locks for the model reader's declaration surface
 

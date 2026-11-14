@@ -1,8 +1,14 @@
-import A12Kernel.Elaboration.TemporalFirstFilledShape
-import A12Kernel.Elaboration.ComputationFormalInput
-import A12Kernel.Elaboration.FullDateComputationApplication
-import A12Kernel.Elaboration.DateConstantTarget
-import A12Kernel.Semantics.FirstFilledDate
+module
+
+public import A12Kernel.Elaboration.TemporalFirstFilledShape
+public import A12Kernel.Elaboration.ComputationFormalInput
+public import A12Kernel.Elaboration.FullDateComputationApplication
+public import A12Kernel.Elaboration.DateConstantTarget
+public import A12Kernel.Semantics.FirstFilledDate
+import all A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.TemporalFirstFilledShape
+
+public section
 
 /-! # Date `FirstFilledValue` at a fixed or a repeatable target
 

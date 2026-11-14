@@ -1,4 +1,8 @@
-import A12Kernel.Elaboration.ValidationCondition.Evaluation
+module
+
+public import A12Kernel.Elaboration.ValidationCondition.Evaluation
+
+@[expose] public section
 
 /-! # Validation-condition static iteration scope
 
@@ -47,7 +51,7 @@ private def selectedIterationScope
   let scopes := match source with | .inl selected => selected.bindingScopes | .inr selected => selected.bindingScopes
   mergeIterationScopeList (scopes.map fun scope => if scope.isEmpty then none else some scope)
 
-def ResolvedGroupListOperands.iterationScope
+@[no_expose] def ResolvedGroupListOperands.iterationScope
     (operands : List (ResolvedGroupListOperand model)) :
     Except RuleIterationScopeError (Option (List RepeatableLevel)) :=
   do mergeIterationScopeList (← operands.mapM fun
@@ -153,7 +157,7 @@ private def temporalDifferenceOperandDeclarations?
   | .today profile | .now profile _ =>
       if ModelZone.ConcreteProfile.ofId? model.timeZoneId == some profile then some [] else none
 
-def ordinaryNumericAtomFieldDeclarations?
+@[no_expose] def ordinaryNumericAtomFieldDeclarations?
     (model : FlatModel) :
     NumericValidationAtom → Option (List FlatFieldDecl)
   | .field source =>
@@ -330,7 +334,7 @@ private def authoredNumericIterationScope
         (← authoredNumericIterationScope scopeOf left)
         (← authoredNumericIterationScope scopeOf right)
 
-def orderedNumericComparisonIterationScope
+@[no_expose] def orderedNumericComparisonIterationScope
     (comparison : OrderedNumericComparison model) :
     Except RuleIterationScopeError (Option (List RepeatableLevel)) := do
   mergeIterationScopes
@@ -340,7 +344,7 @@ def orderedNumericComparisonIterationScope
       orderedNumericAtomIterationScope comparison.right)
 
 /-- Derive one ordinary nonparallel rule-iteration scope from repeatable references. Ordinary references contribute their complete declaration scope; a star contributes only its nonempty binding prefix strictly above the first star. Nested compatible references select the deeper scope; sibling/cross-branch scopes remain explicit unsupported parallel work. -/
-def ordinaryIterationScope :
+@[no_expose] def ordinaryIterationScope :
     ValidationCondition model →
       Except RuleIterationScopeError (Option (List RepeatableLevel))
   | .leaf (.flat condition) =>

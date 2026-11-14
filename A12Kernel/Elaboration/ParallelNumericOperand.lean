@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.ParallelNumericGuard
-import A12Kernel.Elaboration.ParallelComputationClearing
+module
+
+public import A12Kernel.Elaboration.ParallelNumericGuard
+public import A12Kernel.Elaboration.ParallelComputationClearing
+
+@[expose] public section
 
 /-! Parallel numeric operands retain the ordinary typed atoms and evaluator. The join supplies
 field carriers; each atom's existing fold still owns empty substitution and poison (spec/09 §5). -/

@@ -1,5 +1,9 @@
-import A12Kernel.Elaboration.EnumerationComputation
-import A12Kernel.Semantics.StringComputationApplicationFold
+module
+
+public import A12Kernel.Elaboration.EnumerationComputation
+public import A12Kernel.Semantics.StringComputationApplicationFold
+
+public section
 
 /-! # Ordinary Enumeration computation result and application
 

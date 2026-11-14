@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.RepeatableDateTimeConstantComputation
-import A12Kernel.Elaboration.CheckedDocument
+module
+
+public import A12Kernel.Elaboration.RepeatableDateTimeConstantComputation
+public meta import A12Kernel.Elaboration.RepeatableDateTimeConstantComputation
+public import A12Kernel.Elaboration.CheckedDocument
+public meta import A12Kernel.Elaboration.CheckedDocument
+
+@[expose] public section
 
 /-! # Repeatable DateTime constant locks
 

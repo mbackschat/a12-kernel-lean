@@ -1,9 +1,13 @@
-import A12Kernel.Elaboration.Correlation
-import A12Kernel.Elaboration.FieldEntityList
-import A12Kernel.Elaboration.StaticDiagnostic
-import A12Kernel.Elaboration.CheckedStarDocument
-import A12Kernel.Elaboration.KeyedEntityExtent
-import A12Kernel.Semantics.NumericAggregate
+module
+
+public import A12Kernel.Elaboration.Correlation
+public import A12Kernel.Elaboration.FieldEntityList
+public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Elaboration.CheckedStarDocument
+public import A12Kernel.Elaboration.KeyedEntityExtent
+public import A12Kernel.Semantics.NumericAggregate
+
+public section
 
 /-! # Checked temporal `FieldValuesNotUnique`
 

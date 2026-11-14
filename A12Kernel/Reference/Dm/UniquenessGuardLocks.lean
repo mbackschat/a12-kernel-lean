@@ -1,6 +1,13 @@
-import A12Kernel.Reference.Dm.Compute
-import A12Kernel.Reference.Dm.HavingFixture
-import A12Kernel.Elaboration.GeneratedComputationValidation
+module
+
+public import A12Kernel.Reference.Dm.Compute
+public meta import A12Kernel.Reference.Dm.Compute
+public import A12Kernel.Reference.Dm.HavingFixture
+public meta import A12Kernel.Reference.Dm.HavingFixture
+public import A12Kernel.Elaboration.GeneratedComputationValidation
+public meta import A12Kernel.Elaboration.GeneratedComputationValidation
+
+@[expose] public section
 
 namespace A12Kernel.Dm.UniquenessGuardLocks
 

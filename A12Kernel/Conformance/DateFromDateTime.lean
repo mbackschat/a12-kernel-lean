@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.DateFromDateTime
-import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+module
+
+public import A12Kernel.Elaboration.DateFromDateTime
+public meta import A12Kernel.Elaboration.DateFromDateTime
+public import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+public meta import A12Kernel.Elaboration.ValueAsDateTimeExtraction
+
+@[expose] public section
 
 /-! # `DateFromDateTime` locks
 

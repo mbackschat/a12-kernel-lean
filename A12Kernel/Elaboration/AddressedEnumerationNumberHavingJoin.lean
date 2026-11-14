@@ -1,6 +1,10 @@
-import A12Kernel.Elaboration.AddressedEnumerationCascade
-import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
-import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+module
+
+public import A12Kernel.Elaboration.AddressedEnumerationCascade
+public import A12Kernel.Elaboration.AddressedNumberEnumerationHavingCascade
+public import A12Kernel.Elaboration.AddressedFieldValueAsNumber
+
+public section
 
 /-! # Computed Enumeration value plus Number `Having`
 

@@ -1,5 +1,11 @@
-import A12Kernel.Elaboration.AddressedTimeFromDateTime
-import A12Kernel.Proofs.TimeComputation
+module
+
+public import A12Kernel.Elaboration.AddressedTimeFromDateTime
+public import A12Kernel.Proofs.TimeComputation
+import all A12Kernel.Elaboration.AddressedTimeFromDateTime
+import all A12Kernel.Proofs.TimeComputation
+
+@[expose] public section
 
 /-! # Exact-address `TimeFromDateTime` laws -/
 
