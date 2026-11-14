@@ -1,0 +1,60 @@
+{
+ "model": "IUnique.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A",
+       "V": "x"
+      },
+      {
+       "K": "A",
+       "V": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyK",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

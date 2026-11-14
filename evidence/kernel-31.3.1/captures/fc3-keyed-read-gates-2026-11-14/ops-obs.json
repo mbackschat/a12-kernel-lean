@@ -1,0 +1,132 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "f29fbd4a3ecbf6295cde5bcfe7b223faf36e0dac1bfcf1580a019788caa8c62f",
+  "observations" : [ {
+    "id" : "kr-DFull",
+    "inputHash" : "d5aef40ab02ad7ef37c867fd2c4a5a1cc799ef70a7c5fd886df5c7300ee70bf1",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DDot",
+    "inputHash" : "5c96c5b83b69165be3ef4d049569111073a81d35929487b378e6580561addb79",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DYm",
+    "inputHash" : "559bef8d0305b7d7afd9cc518f5bc62840af65cc164d5cc76d4db2e0ec1d64ca",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DY",
+    "inputHash" : "5ff321ab93c6316f35df06ebf61a7266ea78072154f2741541897194922676b9",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DMd",
+    "inputHash" : "9f836ebf3472d3dabc12f52a558e8bf4285960a8c6c2d61ceb7140a870bd5939",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DM",
+    "inputHash" : "f819a49fa1c8f43e23f3112f09c00fb9b6ff32c84466e749c4fdd9b36af47ca4",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-Tm",
+    "inputHash" : "bda1e0fea811abff4fd8abb1f72461d45c48768bb189aec87f38964f76b9f326",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DTs",
+    "inputHash" : "3af216dbfd16f32d426dfa9f7830bb6cae317d8471bc01a5769020ec8918391c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-DTc",
+    "inputHash" : "f6dec2a42bf5b1595a0b010d3a2637300b2bda44c810d8d6df8d8511a296d64c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-PDay",
+    "inputHash" : "a8069e59b0f9ec763ae8a34bc7b3de9fe9ffddb8dbce84f6cfbbaa417dd2c0fd",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_DATE_TYPE" ]
+  }, {
+    "id" : "kr-PMon",
+    "inputHash" : "31d48e0196fe8e8ea3a29c63d992597f38341f25e16bb0b6e882281ef6709977",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_DATE_TYPE" ]
+  }, {
+    "id" : "kr-PYear",
+    "inputHash" : "99cdd718faa17cb13f237c6cf3e54fc2e2095950c0353b0c3cd11087db790e18",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_DATE_TYPE" ]
+  }, {
+    "id" : "kr-PDayDot",
+    "inputHash" : "1a53746087da4b5e6cc7ec91aa3fb773345c4c8699c4cc886a02fc73d6bcdace",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_DATE_TYPE" ]
+  }, {
+    "id" : "kr-PDayC",
+    "inputHash" : "88dbbaab7951a2a660921ed540d1f849c5c687bad86331b372f4f1d0ce17cced",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_DATE_TYPE" ]
+  }, {
+    "id" : "kr-Frag",
+    "inputHash" : "db18b03080776f81615e42eb985a1a53cb65d5e5ee5f89dd12039fc5b5c44a67",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-Rng",
+    "inputHash" : "5b4c1e7e66e8b4f5872fa2f04d90792ad037debdbb4b3926c7dca23954980386",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-Num",
+    "inputHash" : "48cc0c2d0200ddc7da374683ea32aafeeb9ccaf9bffc53405afdc435ed8d0288",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-Str",
+    "inputHash" : "dc0a28c15d7a445da4de8ed7d9e29fe0056cf2122e543861524fb251047ca6da",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-StrD",
+    "inputHash" : "9c80cdb018db3f1062956a8aeda562e1c86e2a47975f6169ca66f89eb66b7cec",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "kr-Enu",
+    "inputHash" : "e86772e0faa66eec06f3d6c3af86db26bb43c67c01022205bf43f34ca6483c5b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  } ]
+}

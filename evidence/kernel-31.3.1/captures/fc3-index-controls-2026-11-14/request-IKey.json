@@ -1,0 +1,62 @@
+{
+ "model": "IKey.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "wOnly",
+   "documentInline": {
+    "P": {
+     "W": "x"
+    }
+   }
+  },
+  {
+   "name": "wRow",
+   "documentInline": {
+    "P": {
+     "W": "x",
+     "R": [
+      {
+       "K": "b",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wMatch",
+   "documentInline": {
+    "P": {
+     "W": "x",
+     "Q": "b",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wNoMatch",
+   "documentInline": {
+    "P": {
+     "W": "x",
+     "Q": "c",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

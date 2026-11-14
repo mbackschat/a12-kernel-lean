@@ -1,0 +1,110 @@
+{
+ "model": "IRead.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "b",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "swapped",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "R": [
+      {
+       "K": "b",
+       "V": 3
+      },
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "firstOnly",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noMatch",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "R": [
+      {
+       "K": "b",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noRows",
+   "documentInline": {
+    "P": {
+     "Q": "a"
+    }
+   }
+  },
+  {
+   "name": "emptyQ",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "dupKey",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "a",
+       "V": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

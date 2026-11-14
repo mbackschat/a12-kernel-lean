@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-03"></a>
+### SPEC-2026-11-14-03 — An empty semantic-index key reads as no match, and the keyed read's traversal and temporal gate
+
+- `status`: pending
+- `canonical`: [spec/08 §4.1](../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields)'s validation-read table and [spec/14](../spec/14-operator-reference.md)'s T and D cells of `[F For key]`.
+- `delta`: Adds that an empty field-valued key over a clean column reads the target kind's empty value, as a key no row carries does, measured with and without a non-matching row, states the keyed read's traversal as the instantiated rows, since a declared slot beyond them carries no key and an empty key selects nothing, and states its temporal gate as the plain read's, every class admitted and a partial precision refused.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC3 index-control](sources/kernel-31-calibration-probes.md#src-fc3-index-controls) and [keyed-read gate](sources/kernel-31-calibration-probes.md#src-fc3-keyed-read-gates) checkpoints.
+- `acceptance`: a12-dmkits' interpreter agrees with the index-control capture's 28 rows, and its static account with the keyed-read gate capture's 20 rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-02"></a>
 ### SPEC-2026-11-14-02 — The stored-text domain of every temporal declaration: skipped wall times, blanks, year zero, extra range pieces, wrapping-pair order and the UTC Julian reading
 

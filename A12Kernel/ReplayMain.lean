@@ -108,6 +108,7 @@ import A12Kernel.Reference.Dm.NumericFieldFormLocks
 import A12Kernel.Reference.Dm.LeafStateLocks
 import A12Kernel.Reference.Dm.AcceptedSampleControlLocks
 import A12Kernel.Reference.Dm.IndexSampleAcceptanceLocks
+import A12Kernel.Reference.Dm.IndexSampleControlLocks
 import A12Kernel.Reference.Dm.PowerScaleRangeLocks
 import A12Kernel.Reference.Dm.FormalDomainLocks
 import A12Kernel.Reference.Dm.SampleFormCompletenessLocks

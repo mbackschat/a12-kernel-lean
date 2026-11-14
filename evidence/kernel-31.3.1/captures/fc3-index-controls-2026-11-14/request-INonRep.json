@@ -1,0 +1,62 @@
+{
+ "model": "INonRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "sameKey",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "K": "A"
+       }
+      },
+      {
+       "N": {
+        "K": "A"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyK",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "V": "x"
+       }
+      },
+      {
+       "N": {
+        "K": "A"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "N": {
+        "K": "A"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

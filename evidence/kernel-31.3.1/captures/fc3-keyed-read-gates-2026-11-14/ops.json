@@ -1,0 +1,262 @@
+[
+ {
+  "id": "kr-DFull",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DFull For \"k\"] == [Rows/DFull2 For \"k\"]",
+   "--code",
+   "krDFull"
+  ]
+ },
+ {
+  "id": "kr-DDot",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DDot For \"k\"] == [Rows/DDot2 For \"k\"]",
+   "--code",
+   "krDDot"
+  ]
+ },
+ {
+  "id": "kr-DYm",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DYm For \"k\"] == [Rows/DYm2 For \"k\"]",
+   "--code",
+   "krDYm"
+  ]
+ },
+ {
+  "id": "kr-DY",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DY For \"k\"] == [Rows/DY2 For \"k\"]",
+   "--code",
+   "krDY"
+  ]
+ },
+ {
+  "id": "kr-DMd",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DMd For \"k\"] == [Rows/DMd2 For \"k\"]",
+   "--code",
+   "krDMd"
+  ]
+ },
+ {
+  "id": "kr-DM",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DM For \"k\"] == [Rows/DM2 For \"k\"]",
+   "--code",
+   "krDM"
+  ]
+ },
+ {
+  "id": "kr-Tm",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/Tm For \"k\"] == [Rows/Tm2 For \"k\"]",
+   "--code",
+   "krTm"
+  ]
+ },
+ {
+  "id": "kr-DTs",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DTs For \"k\"] == [Rows/DTs2 For \"k\"]",
+   "--code",
+   "krDTs"
+  ]
+ },
+ {
+  "id": "kr-DTc",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/DTc For \"k\"] == [Rows/DTc2 For \"k\"]",
+   "--code",
+   "krDTc"
+  ]
+ },
+ {
+  "id": "kr-PDay",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/PDay For \"k\"] == [Rows/PDay2 For \"k\"]",
+   "--code",
+   "krPDay"
+  ]
+ },
+ {
+  "id": "kr-PMon",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/PMon For \"k\"] == [Rows/PMon2 For \"k\"]",
+   "--code",
+   "krPMon"
+  ]
+ },
+ {
+  "id": "kr-PYear",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/PYear For \"k\"] == [Rows/PYear2 For \"k\"]",
+   "--code",
+   "krPYear"
+  ]
+ },
+ {
+  "id": "kr-PDayDot",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/PDayDot For \"k\"] == [Rows/PDayDot2 For \"k\"]",
+   "--code",
+   "krPDayDot"
+  ]
+ },
+ {
+  "id": "kr-PDayC",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/PDayC For \"k\"] == [Rows/PDayC2 For \"k\"]",
+   "--code",
+   "krPDayC"
+  ]
+ },
+ {
+  "id": "kr-Frag",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/Frag For \"k\"] == [Rows/Frag2 For \"k\"]",
+   "--code",
+   "krFrag"
+  ]
+ },
+ {
+  "id": "kr-Rng",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/Rng For \"k\"] == [Rows/Rng2 For \"k\"]",
+   "--code",
+   "krRng"
+  ]
+ },
+ {
+  "id": "kr-Num",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/Num For \"k\"] == [Rows/Num2 For \"k\"]",
+   "--code",
+   "krNum"
+  ]
+ },
+ {
+  "id": "kr-Str",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/Str For \"k\"] == [Rows/Str2 For \"k\"]",
+   "--code",
+   "krStr"
+  ]
+ },
+ {
+  "id": "kr-StrD",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/StrD For \"k\"] == [Rows/StrD2 For \"k\"]",
+   "--code",
+   "krStrD"
+  ]
+ },
+ {
+  "id": "kr-Enu",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And [Rows/Enu For \"k\"] == [Rows/Enu2 For \"k\"]",
+   "--code",
+   "krEnu"
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "model": "IUnique-noTwo.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A"
+      },
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

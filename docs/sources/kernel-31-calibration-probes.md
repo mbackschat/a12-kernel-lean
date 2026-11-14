@@ -310,3 +310,24 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean), whose Lean route now runs each computation's generated rule, agrees with all 12 rows, with no Lean semantics change.
 - `limits`: one shift operator, one zone, a SAT control only.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-date-computation-2026-11-14/MANIFEST.sha256) SHA-256 `297ba46fee75b1c7422b5c0b5bfffedfc3f5737b280e16a9538dd7fcb432dfa4`.
+
+<a id="src-fc3-index-controls"></a>
+#### On kernel 31.3.1 an index's generated checks separate four sample controls, and an empty semantic-index key reads as no match, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 10 `:adapter:kernelProbe` requests of 28 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for [FC3](../PLAN.md#q2-full-coverage-programme) under `Europe/Berlin` in DM 29.8.0 format, each admitted by the 31.3.1 model check: `IUnique` and `IMand` with each single removal of a rule or of the index declaration, `INonRep`, `IRead` and `IKey`. A rule whose error field its condition does not otherwise name adds `Or FieldFilled` of that field, which the model check requires.
+- `runtime`: two rows sharing an index value draw `uniqueIndex` on both and an empty index `mandatoryField`, while removing the index accepts each; a non-repeatable nomination inside two outer rows with one key draws nothing; a keyed read selects its key's row in either order; a key no row carries and an empty key beside other content read a Number target as 0, and a duplicated key draws `uniqueIndex` and suppresses the read.
+- `static`: `IRead` written without its index is refused by the model check with `MVK_NO_INDEX_FIELD` at each keyed rule, recorded by codes in `static-IRead-noIndex.json`.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and with its acceptance under both relations, with no Lean change beyond the [index acceptance fix](../implementation/validation-messages-and-custom.md#cap-severity-and-acceptance) made the same day.
+- `limits`: one index level; String and one-value Enumeration keys; a Number keyed target only.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/MANIFEST.sha256) SHA-256 `bbf83368cbad7b35b66a7dcada63ae31d1065375fe7f22470fbc478040eca126`.
+
+<a id="src-fc3-keyed-read-gates"></a>
+#### On kernel 31.3.1 a keyed read admits every temporal declaration class and refuses a partial precision, as the plain read does, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; one `batch` of 20 `rule check` rows writing a static observation artifact, `source.state: CLEAN`.
+- `models`: `Fc3D_DM`, the [FC2 operand-gate](#src-fc2-temporal-operand-gates) model with its repeatable `Rows` indexed by an added String `Key`; each row compares one class's keyed read `[Rows/X For "k"]` with its twin's.
+- `static`: the Date, Time, DateTime, fragment and DateRange classes, Number, String, digit-pattern String and Enumeration are admitted, and each of the five partial-precision Dates draws `MVK_INVALID_DATE_TYPE`; so `[F For key]`'s D cell is `any format`; `full only`, the plain read's.
+- `local`: the rule-check replay agrees with all 20 rows through [`RuleCheckProjection`](../../A12Kernel/Evidence/RuleCheckProjection.lean), with no Lean change.
+- `limits`: a literal key and a direct comparison only.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-keyed-read-gates-2026-11-14/), [manifest](../../evidence/kernel-31.3.1/captures/fc3-keyed-read-gates-2026-11-14/MANIFEST.sha256) SHA-256 `d58ee7acfd92edbd73ce2abc570633cfa97987b11cd0867bc7e12c20fb3102ba`.

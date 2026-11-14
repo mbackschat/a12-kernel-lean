@@ -1,0 +1,183 @@
+{
+ "header": {
+  "id": "IRead_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "IRead_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Q",
+        "name": "Q",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/QFill",
+        "name": "QFill",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "QFill",
+         "errorCondition": "FieldNotFilled(Q)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "QFill"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/QA",
+        "name": "QA",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "QA",
+         "errorCondition": "[Q] != \"a\"",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "QA"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReadQ",
+        "name": "ReadQ",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "ReadQ",
+         "errorCondition": "[/P/R/V For Q] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadQ"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReadB",
+        "name": "ReadB",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "ReadB",
+         "errorCondition": "[/P/R/V For \"b\"] != 3 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReadB"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ZeroQ",
+        "name": "ZeroQ",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "ZeroQ",
+         "errorCondition": "[/P/R/V For Q] == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ZeroQ"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

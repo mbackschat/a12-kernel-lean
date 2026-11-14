@@ -1,0 +1,18 @@
+{
+ "model": "IRead-noIndex.json",
+ "route": ":adapter:kernelProbe model check before any runtime observation",
+ "refused": [
+  {
+   "rule": "/P/ReadQ",
+   "code": "MVK_NO_INDEX_FIELD"
+  },
+  {
+   "rule": "/P/ReadB",
+   "code": "MVK_NO_INDEX_FIELD"
+  },
+  {
+   "rule": "/P/ZeroQ",
+   "code": "MVK_NO_INDEX_FIELD"
+  }
+ ]
+}
