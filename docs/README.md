@@ -54,6 +54,7 @@ The following names and locations form the intentional reader-facing surface. Th
 - [`FC3-UPSTREAM-PROPOSAL.md`](FC3-UPSTREAM-PROPOSAL.md) — the temporary FC3 request to a12-dmkits for Q2 over models with index nominations, deleted once its handback is accepted.
 - [`FC4-UPSTREAM-PROPOSAL.md`](FC4-UPSTREAM-PROPOSAL.md) — the temporary FC4 request to a12-dmkits for Q2 over models with two repetition levels, deleted once its handback is accepted.
 - [`FC5-FC6-UPSTREAM-PROPOSAL.md`](FC5-FC6-UPSTREAM-PROPOSAL.md) — the temporary FC5 and FC6 request to a12-dmkits for Q2 over parent-relative requiredness and global fields, deleted once its handback is accepted.
+- [`FC7-UPSTREAM-PROPOSAL.md`](FC7-UPSTREAM-PROPOSAL.md) — the temporary FC7 request to a12-dmkits for Q2 over the operator shapes its profile refused, deleted once its handback is accepted.
 
 The remaining documents are public technical or maintainer surfaces. They may be consolidated, split, or reorganized when doing so makes their single ownership clearer, provided links and stable reader paths remain intact.
 
@@ -73,6 +74,7 @@ The remaining documents are public technical or maintainer surfaces. They may be
 | [`FC3-UPSTREAM-PROPOSAL.md`](FC3-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC3 request: index nominations by pointer to FC3, admission, the index constraint, profile bytes, gates and handback |
 | [`FC4-UPSTREAM-PROPOSAL.md`](FC4-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC4 request: two repetition levels by pointer to FC4, admission, rows and samples, profile bytes, gates and mutants |
 | [`FC5-FC6-UPSTREAM-PROPOSAL.md`](FC5-FC6-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC5 and FC6 request: parent-relative requiredness and the global role by pointer, admission, profile bytes, gates and mutants |
+| [`FC7-UPSTREAM-PROPOSAL.md`](FC7-UPSTREAM-PROPOSAL.md) | a12-dmkits owner | Temporary until its handback is accepted, then deleted | The FC7 request: the eleven retired operator-shape refusals by pointer, admission, profile bytes, controls, mutations and handback |
 | [`USE-CASES.md`](USE-CASES.md) | General users and probe designers | Stable reader guide | Reader-facing consumer-probe catalog, possible later products, and Lean's concrete contribution and limits across the general task categories |
 | [`ARTIFACTS.md`](ARTIFACTS.md) | Users and reviewers | Stable lifecycle guide | Contents, authority, generation, retention, immutability, and drift policy for scenario questions, `evidence/`, `reference/`, `examples/`, and retained historical qualification records |
 | [`PRODUCTION-RELEASE.md`](PRODUCTION-RELEASE.md) | Release maintainers | Evolving engineering contract and measured experiment record | Artifact qualification, platform support, reproducibility, packaging, dependencies, signing, size experiments, publication, and rollback |
