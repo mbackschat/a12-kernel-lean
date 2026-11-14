@@ -1,0 +1,103 @@
+{
+ "header": {
+  "id": "GFlat_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "GFlat_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/G",
+        "name": "G",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         },
+         "global": true,
+         "requirednessConfig": {
+          "mode": "absoluteOrRelativeToNextRepAncestor"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NotX",
+        "name": "NotX",
+        "Rule": {
+         "errorEntityRelPath": "../G",
+         "errorCode": "NotX",
+         "errorCondition": "[G] == \"x\"",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NotX"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedZ",
+        "name": "NeedZ",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedZ",
+         "errorCondition": "FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedZ"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

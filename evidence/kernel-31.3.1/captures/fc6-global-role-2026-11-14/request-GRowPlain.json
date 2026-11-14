@@ -1,0 +1,82 @@
+{
+ "model": "GRowPlain.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "rowF",
+   "documentInline": {
+    "P": {
+     "C": [
+      {
+       "F": "f"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowH",
+   "documentInline": {
+    "P": {
+     "C": [
+      {
+       "H": "h"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowFH",
+   "documentInline": {
+    "P": {
+     "C": [
+      {
+       "F": "f",
+       "H": "h"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowX",
+   "documentInline": {
+    "P": {
+     "C": [
+      {
+       "F": "x",
+       "H": "h"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoRows",
+   "documentInline": {
+    "P": {
+     "C": [
+      {
+       "F": "f",
+       "H": "h"
+      },
+      {
+       "H": "h"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

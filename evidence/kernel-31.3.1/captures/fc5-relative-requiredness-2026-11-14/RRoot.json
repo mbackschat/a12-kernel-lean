@@ -1,0 +1,102 @@
+{
+ "header": {
+  "id": "RRoot_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "RRoot_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F",
+        "name": "F",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         },
+         "requirednessConfig": {
+          "mode": "relativeToParent"
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedZ",
+        "name": "NeedZ",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedZ",
+         "errorCondition": "FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedZ"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Forbid",
+        "name": "Forbid",
+        "Rule": {
+         "errorEntityRelPath": "../F",
+         "errorCode": "Forbid",
+         "errorCondition": "FieldFilled(F)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Forbid"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

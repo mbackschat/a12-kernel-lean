@@ -1,0 +1,46 @@
+{
+ "model": "RFixedRel.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "zG",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "A": {
+      "G": "g"
+     }
+    }
+   }
+  },
+  {
+   "name": "zF",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "A": {
+      "F": "f"
+     }
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

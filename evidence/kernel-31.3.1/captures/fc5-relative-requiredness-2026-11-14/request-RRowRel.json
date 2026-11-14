@@ -1,0 +1,69 @@
+{
+ "model": "RRowRel.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "rowH",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "C": [
+      {
+       "H": "h"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowG",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "C": [
+      {
+       "H": "h",
+       "K": {
+        "G": "g"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowF",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "C": [
+      {
+       "H": "h",
+       "K": {
+        "F": "f"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

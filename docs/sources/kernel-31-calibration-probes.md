@@ -312,6 +312,26 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: `AddYears` only; era-crossing `AddMonths` and `AddDays`, DateTime sources, component-omitting Date targets and the exact millisecond bound are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/MANIFEST.sha256) SHA-256 `9f188773d21cbc4268832fc24948ccb44d371f3d841494e620d1a46661d990ef`.
 
+<a id="src-fc6-global-role"></a>
+#### On kernel 31.3.1 the global role leaves full validation unchanged, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; four `:adapter:kernelProbe` requests of 22 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for [FC6](../PLAN.md#q2-full-coverage-programme) in DM 29.8.0 format, each admitted by the 31.3.1 model check with `Field.global` set: `GFlat`, a required global String at a non-repeatable root read by a rule, and `GRow`, a global String in a repeatable group's rows read by two row rules; `GFlatPlain` and `GRowPlain` are the same models without the flag.
+- `runtime`: every document gives a global model and its plain copy the same codes, the generated `mandatoryField` included.
+- `local`: [`GlobalRoleLocks`](../../A12Kernel/Reference/Dm/GlobalRoleLocks.lean) agrees with every row and locks the pairs' equality, with no Lean change; the flag's effect under a partial call is [spec/10 §5.1](../../spec/10-validation-and-polarity.md#51-the-relevant-set)'s.
+- `limits`: String fields, one level of repetition, full validation only.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc6-global-role-2026-11-14/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc6-global-role-2026-11-14/MANIFEST.sha256) SHA-256 `bfc66518ed2d9b7ca9b19c07808e44cbdbed5941039c426ea560933bcc58c528`.
+
+<a id="src-fc5-relative-requiredness"></a>
+#### On kernel 31.3.1 a field required only with its parent reads that parent's content, the root included, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 19 `:adapter:kernelProbe` requests of 78 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for [FC5](../PLAN.md#q2-full-coverage-programme) in DM 29.8.0 format, a non-repeatable root `P` with a required String `F` and a rule `Forbid` firing when `F` is filled: `RFixedRel` and `RFixedAbs` place `F` in a fixed group `A`, `RRowRel` and `RRowAbs` in a fixed group `K` of a repeatable `C` with `NeedRow` asking a `C` row, each under `relativeToParent` and `absoluteOrRelativeToNextRepAncestor`, `RRep` directly in `C` under `relativeToParent`, and `RRoot` in the root under `relativeToParent` with `NeedZ` asking a root field; with the single-removal models of the four contradictory ones.
+- `runtime`: under the relative mode `F`'s `mandatoryField` fires when `A` or `K` holds content and not when they are empty while the root or the row holds other content; under the absolute mode it fires with `A` empty, on an empty document too, and in every `C` row; directly in `C` under the relative mode it fires in every row, a created but empty one included; in the root under the relative mode it fires once `Z` is filled and not on an empty document.
+- `local`: [`RequirednessSampleControlLocks`](../../A12Kernel/Reference/Dm/RequirednessSampleControlLocks.lean) agrees with every row's codes, the generated findings included, with no Lean change; spec/03 §B.1 now states the root case as SPEC-2026-11-14-12.
+- `limits`: String fields, one level of repetition; nested repetition and partial validation are unmeasured here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc5-relative-requiredness-2026-11-14/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc5-relative-requiredness-2026-11-14/MANIFEST.sha256) SHA-256 `302b4c60de2c71180b8fb6e7095128888be452afa57fc7a4ef026442f7596ca0`.
+
 <a id="src-fc4-nested-controls"></a>
 #### On kernel 31.3.1 two repetition levels bind, scope uniqueness, iterate and count as spec/07 states, measured 2026-11-14
 

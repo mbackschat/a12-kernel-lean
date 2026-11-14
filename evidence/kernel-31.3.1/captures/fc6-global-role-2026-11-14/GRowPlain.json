@@ -1,0 +1,136 @@
+{
+ "header": {
+  "id": "GRowPlain_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "GRowPlain_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/W",
+        "name": "W",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/C",
+        "name": "C",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/C/F",
+           "name": "F",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/C/H",
+           "name": "H",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/C/NotX",
+           "name": "NotX",
+           "Rule": {
+            "errorEntityRelPath": "../F",
+            "errorCode": "NotX",
+            "errorCondition": "[F] == \"x\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotX"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/C/FWithH",
+           "name": "FWithH",
+           "Rule": {
+            "errorEntityRelPath": "../F",
+            "errorCode": "FWithH",
+            "errorCondition": "FieldFilled(H) And FieldNotFilled(F)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "FWithH"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedRow",
+        "name": "NeedRow",
+        "Rule": {
+         "errorEntityRelPath": "../W",
+         "errorCode": "NeedRow",
+         "errorCondition": "NumberOfFilledGroups(/P/C*) < 1 Or FieldFilled(W)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedRow"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

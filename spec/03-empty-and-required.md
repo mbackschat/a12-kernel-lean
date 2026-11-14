@@ -203,7 +203,7 @@ The checkbox expands into an **auto-generated rule** — conventionally named `v
 | under a repeatable ancestor `R` | `GroupFilled(R) And FieldNotFilled(field)` — per instantiated row |
 | "Parent-filled = yes" option | `GroupFilled(parent) And FieldNotFilled(field)` |
 
-The **"Only if the Parent Group is filled"** option changes *which* group is referenced: the field's direct parent group instead of its lowest repeatable ancestor. For a field directly below a root group the parent is that root group (unmeasured). For a nested field the referenced group differs between the two modes. In this fixture `A` is a non-repeatable group with no repeatable ancestor, and `K` is a non-repeatable group nested in the repeatable group `C`:
+The **"Only if the Parent Group is filled"** option changes *which* group is referenced: the field's direct parent group instead of its lowest repeatable ancestor. For a field directly below a root group the parent is that root group, so the requirement fires once the root holds content and never on an empty document, where the absolute one does ([relative-requiredness checkpoint](../docs/sources/kernel-31-calibration-probes.md#src-fc5-relative-requiredness)). For a nested field the referenced group differs between the two modes. In this fixture `A` is a non-repeatable group with no repeatable ancestor, and `K` is a non-repeatable group nested in the repeatable group `C`:
 
 | Field (location) | Parent-filled = **no** | Parent-filled = **yes** |
 |---|---|---|
