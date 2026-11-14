@@ -342,6 +342,14 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one keyed field per list operator; a literal key; the category's place against the repeated-operand gate is not separated.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-k-operand-gates-2026-11-14/), [manifest](../../evidence/kernel-31.3.1/captures/fc3-k-operand-gates-2026-11-14/MANIFEST.sha256) SHA-256 `c37d57bb03988473969b860662840709f8d67e08503da555cd07dafc5a6f8a68`.
 
+<a id="src-fc3-index-keys"></a>
+#### On kernel 31.3.1 a temporal key matches only its own stored spelling, and a nomination's content is group presence's, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; two `:adapter:kernelProbe` requests of 8 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: `TK`, a repeatable `R` indexed by a `dd.MM.yyyy` Date and a repeatable `S` indexed by an `HH:mm:ss` Time, each holding a Number `V`, read by root keys of the Date formats `yyyy-MM-dd`, `dd.MM.yyyy` and `yyyyMMdd`, a `yyyy-MM-dd'T'HH:mm:ss` DateTime and a format-less Time, each rule firing unless its read yields 7; `NC`, a non-repeatable `N` nominating a String `K` and holding a String `V`, a repeatable `S` and a non-repeatable `M`. A first attempt declaring `HH:mm` and `dd.MM.yyyy HH:mm` drew the invalid-format class.
+- `runtime`: with every key naming the stored instant, the same-format Date key and the format-less Time key match, while the other Date formats and both DateTime keys read 0; `N` holding only an `S` row, empty or filled, or a filled `M` draws the nomination's `mandatoryField`, and `N` holding only an empty `M` draws nothing.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+
 <a id="src-fc3-index-rows"></a>
 #### On kernel 31.3.1 an empty outer row counts as filled while arming no inner index check, measured 2026-11-14
 

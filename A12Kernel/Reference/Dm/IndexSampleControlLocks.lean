@@ -233,4 +233,33 @@ example : emptyRowCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l)
 example : emptyRowCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-! ## Temporal keys and the nominating group's content
+
+The [key capture](../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/MANIFEST.sha256) reads a
+`dd.MM.yyyy` Date index by Date keys of three formats and a DateTime key, and an `HH:mm:ss` Time index by
+a format-less Time key and a DateTime key, all naming one instant (`TK`); and gives a non-repeatable
+nomination content only through a repeatable child row or a nested group (`NC`). -/
+
+private def keyCaptures : List Capture :=
+  [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/TK.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/request-TK.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-TK.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/NC.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/request-NC.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/artifact-NC.json" } ]
+
+/-- A temporal key selects only the row whose stored index text equals its own: the same-format Date key
+and the format-less Time key match, while a Date key of another format and a DateTime key naming the same
+instant read the empty target. The nomination's mandatory check counts a repeatable child row, an empty
+one included, and a filled nested group as content, and an empty nested group not. -/
+example : keyCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [[("match", ["RI", "RN", "RT", "SS"], true), ("other", ["RD", "RI", "RN", "RT", "SH", "SS"], true)],
+      [("direct", ["mandatoryField"], true), ("emptySRow", ["mandatoryField"], true),
+        ("filledSRow", ["mandatoryField"], true), ("nestedM", ["mandatoryField"], true), ("emptyM", [], true),
+        ("keyed", [], true)]] := by
+  native_decide
+
+example : keyCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

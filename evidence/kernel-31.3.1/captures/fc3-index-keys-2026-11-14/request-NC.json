@@ -1,0 +1,81 @@
+{
+ "model": "NC.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "direct",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "emptySRow",
+   "documentInline": {
+    "P": {
+     "N": {
+      "S": [
+       {}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "filledSRow",
+   "documentInline": {
+    "P": {
+     "N": {
+      "S": [
+       {
+        "W": "w"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "nestedM",
+   "documentInline": {
+    "P": {
+     "N": {
+      "M": {
+       "X": "x"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "emptyM",
+   "documentInline": {
+    "P": {
+     "N": {
+      "M": {}
+     }
+    }
+   }
+  },
+  {
+   "name": "keyed",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "k",
+      "S": [
+       {}
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

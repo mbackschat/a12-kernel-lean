@@ -1,0 +1,297 @@
+{
+ "header": {
+  "id": "TK_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TK_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/QI",
+        "name": "QI",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QD",
+        "name": "QD",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QN",
+        "name": "QN",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QT",
+        "name": "QT",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QH",
+        "name": "QH",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {}
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QS",
+        "name": "QS",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/D",
+           "name": "D",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "dd.MM.yyyy"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "D"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/S",
+        "name": "S",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/S/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "TimeType",
+             "TimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/S/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "T"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RI",
+        "name": "RI",
+        "Rule": {
+         "errorEntityRelPath": "../QI",
+         "errorCode": "RI",
+         "errorCondition": "[/P/R/V For QI] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RI"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RD",
+        "name": "RD",
+        "Rule": {
+         "errorEntityRelPath": "../QD",
+         "errorCode": "RD",
+         "errorCondition": "[/P/R/V For QD] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RN",
+        "name": "RN",
+        "Rule": {
+         "errorEntityRelPath": "../QN",
+         "errorCode": "RN",
+         "errorCondition": "[/P/R/V For QN] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RN"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RT",
+        "name": "RT",
+        "Rule": {
+         "errorEntityRelPath": "../QT",
+         "errorCode": "RT",
+         "errorCondition": "[/P/R/V For QT] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SH",
+        "name": "SH",
+        "Rule": {
+         "errorEntityRelPath": "../QH",
+         "errorCode": "SH",
+         "errorCondition": "[/P/S/V For QH] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SS",
+        "name": "SS",
+        "Rule": {
+         "errorEntityRelPath": "../QS",
+         "errorCode": "SS",
+         "errorCondition": "[/P/S/V For QS] != 7",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SS"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
