@@ -318,7 +318,13 @@ def nativeCaptures : List (String × String × String) := [
     "captures/derived-rows-2026-11-04/ops-rules.json"),
   ("captures/direct-aggregate-fixed-groups-2026-11-05/obs.json",
     "captures/direct-aggregate-fixed-groups-2026-11-05/Fixed_DM.json",
-    "captures/direct-aggregate-fixed-groups-2026-11-05/ops.json")]
+    "captures/direct-aggregate-fixed-groups-2026-11-05/ops.json"),
+  ("captures/fc2-temporal-operand-gates-2026-11-14/ops-obs.json",
+    "captures/fc2-temporal-operand-gates-2026-11-14/Fc2D_DM.json",
+    "captures/fc2-temporal-operand-gates-2026-11-14/ops.json"),
+  ("captures/fc2-temporal-operand-gates-2026-11-14/ops-star-obs.json",
+    "captures/fc2-temporal-operand-gates-2026-11-14/Fc2D_DM.json",
+    "captures/fc2-temporal-operand-gates-2026-11-14/ops-star.json")]
 
 /-- Divergent rows and the obligation that owns each. -/
 def deferred : List (String × String) :=
@@ -334,7 +340,11 @@ def deferred : List (String × String) :=
     "pattern-and-key-resolver-classes/obs-locus.json#pm-rowlocus",
     "pattern-and-key-resolver-classes/obs-locus.json#pm-rowlocus-abs",
     "pattern-and-key-resolver-classes/obs-review.json#pv-unique",
-    "pattern-and-key-resolver-classes/obs-review.json#pv-rowlocus"].map (·, "host pattern compiler, SG7")) ++
+    "pattern-and-key-resolver-classes/obs-review.json#pv-rowlocus",
+    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pm-Str",
+    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pv-Str",
+    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pm-StrD",
+    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pv-StrD"].map (·, "host pattern compiler, SG7")) ++
   -- On kernel 31.1.1 the empty-token model's own rules compare against `""`, which is no literal there, so
   -- every row of that batch carries their classes; this projection checks only the requested rule, whose
   -- own refusal of `""` rows s01, s02 and s05 compare.

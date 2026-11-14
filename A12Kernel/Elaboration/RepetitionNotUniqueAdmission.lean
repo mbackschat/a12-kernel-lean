@@ -24,7 +24,6 @@ inductive RepetitionNotUniqueElabError where
   /-- Under a scope, keys whose lowest repeatable groups are parallel, which a passing read means
   the rule iterates jointly. -/
   | keysIterateInParallel (left right : GroupPath)
-  | unsupportedKeyKind (path : List String) (actual : SurfaceScalarKind)
   | rawStringValue (path : List String)
   | customStringRequiresPreparedChecking (path : List String)
   | missingReferenceGroup (keyPath : List String)
@@ -47,7 +46,7 @@ namespace RepetitionNotUniqueElabError
 
 Three shapes draw `MVK_REPEATABLE_GROUP_MISSING`: a second key in a nonrepeatable group, a sole key whose group is not repeatable, and a rule already placed at the repeated group, unless that group is a repeatable root holding every key directly, whose own rows are then compared. The walk's missing-star class is measured on a key and on a scope, keyed, index-free and empty, and its error-field class on either; its parallel index-gate classes are the shared read's, an assumption [SG9](../../docs/gaps/paths-and-groups.md#gap-sg9) records. The scope's walk answers before its emptiness, so an empty scope claims no class only once its walk has passed: the measured empty scopes whose read passes are a fixed group ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-26h-empty-scope)) and a starred one ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-26k-paired-gates)), which this surface cannot build or spell, and the empty repeatable group it can hold passes the walk only when the rule's error-field group lies inside it, which no Kernel model can author since it holds no field.
 
-Every remaining form is named rather than caught by a wildcard, so a new refusal cannot be absorbed into this project's boundary without a decision. A custom String key needing prepared checking and an unsupported key kind are this theory's value-reading limits, not Kernel gates. `model` is routing rather than a key refusal, and `incoherentCore` is the unreachable-by-construction arm. The rest are Kernel refusals whose class this carrier has no evidence for. -/
+Every remaining form is named rather than caught by a wildcard, so a new refusal cannot be absorbed into this project's boundary without a decision. A custom String key needing prepared checking is this theory's value-reading limit, not a Kernel gate. `model` is routing rather than a key refusal, and `incoherentCore` is the unreachable-by-construction arm. The rest are Kernel refusals whose class this carrier has no evidence for. -/
 def diagnostic? : RepetitionNotUniqueElabError → Option KernelStaticDiagnostic
   | .resolve error => error.diagnostic?
   | .keyReadRefused _ unbound | .scopeReadRefused _ unbound => unbound.diagnostic?
@@ -65,7 +64,7 @@ def diagnostic? : RepetitionNotUniqueElabError → Option KernelStaticDiagnostic
       some .repeatableGroupMissing
   | .model _ | .scope _ | .scopeIsEmpty _
   | .keyOutsideDefaultReferenceGroup _ _
-  | .unsupportedKeyKind _ _ | .customStringRequiresPreparedChecking _
+  | .customStringRequiresPreparedChecking _
   | .path _ | .incoherentCore => none
 
 end RepetitionNotUniqueElabError

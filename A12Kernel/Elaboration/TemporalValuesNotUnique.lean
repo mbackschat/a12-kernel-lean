@@ -422,8 +422,10 @@ def diagnostic? : TemporalValuesNotUniqueElabError → Option KernelStaticDiagno
 
 end TemporalValuesNotUniqueElabError
 
-/-- Project one addressed temporal cell to its compared identity. The decoded value is deliberately discarded in favour of the exact stored text; empty and formally unavailable cells keep their own states, because this operator skips both alike. -/
-def temporalUniquenessCell (cell : CheckedCell) (stored : Option String) :
+/-- Project one addressed cell to its exact stored text, the identity this operator and a stored-text
+`RepetitionNotUnique` key compare. The decoded value is deliberately discarded; empty and formally
+unavailable cells keep their own states, because both consumers skip or drop them. -/
+def storedTextIdentityCell (cell : CheckedCell) (stored : Option String) :
     ValueListCell .token :=
   match observeCell .validation cell, stored with
   | .value _, some text => .present text
@@ -445,17 +447,17 @@ def evaluateCheckedDocumentValuesNotUnique
     match operand with
     | .star path _ (some having) =>
         path.scanValidationUniqueness having document outer
-          (fun addressed => temporalUniquenessCell addressed.cell addressed.stored) state world
+          (fun addressed => storedTextIdentityCell addressed.cell addressed.stored) state world
     | .selected source _ =>
         let side ← source.sideWith .validation document.source.toDocument outer (document.computationContextAt outer).read
           (document.computationContextAt outer).storedText document.computationFillContext.read document.storedTextIn
           (document.resolveSemanticIndexColumnWith document.read)
-          (fun _ cell stored => pure (temporalUniquenessCell cell stored))
+          (fun _ cell stored => pure (storedTextIdentityCell cell stored))
         pure (scanValidationUniquenessCells side.hasHaving side.cells state)
     | _ =>
         let core ← operand.resolveValidationCore (world := world) (traversalMode := .dense) document outer
         pure (scanValidationUniquenessCells core.hasHaving
-          (core.addressedCells.map fun addressed => temporalUniquenessCell addressed.cell addressed.stored)
+          (core.addressedCells.map fun addressed => storedTextIdentityCell addressed.cell addressed.stored)
           state)) checked.operands
 
 end CheckedTemporalValuesNotUniqueSource

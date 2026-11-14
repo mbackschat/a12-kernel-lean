@@ -984,7 +984,7 @@ The unbound-key read answers ahead of every list gate: `Claims/ClaimRef` read fr
 | 5 | a semantic-index key, whether or not it names the rule's error field | `MVK_SEMANTIC_INDEX_NOT_ALLOWED` |
 | 6 | a String without value validation | `MVK_INVALID_RAW_TYPE` |
 
-There is no Number/String-only kind gate: every otherwise value-validating field kind is admitted, Number included.
+There is no Number/String-only kind gate: every otherwise value-validating field kind is admitted, Number included, and measured as a key are a Date in three formats, a partially known Date, a yearless Date, a Time, a DateTime, a DateFragment, a DateRange, a Boolean and a Confirm ([FC2 key capture](../docs/sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates)).
 
 **Then exactly one branch runs, chosen by whether `@From` is present, and every key-list class a row places beside a branch gate answers first.**
 
@@ -1022,7 +1022,7 @@ After those, in order: the scope must be a group (`MVK_NO_FIELDS_ALLOWED`), it m
 
 **The row domain is the uniqueness relation domain of §1.3, and composite-key order does not select it.** Key components may occur at different depths when their parent groups lie on one hierarchy path, and components in sibling fixed groups of one repeatable row are admitted and compare per that row, as `RepetitionNotUnique(Rows/K1/KA, Rows/K2/KB)` does. The deepest key parent supplies the row coordinates; shallower components resolve against that row's own ancestor coordinates. Reversing the authored key-component order therefore preserves the duplicate rows and VALUE/OMISSION polarity, including when an ancestor `@From` explicitly scopes the relation.
 
-**Participation.** A composite key compares as the **tuple**, each component by the identity of §3.6: Number keys by normalized numeric value, every other kind by its exact internally stored text. Then:
+**Participation.** A composite key compares as the **tuple**, each component by the identity of §3.6: Number keys by normalized numeric value, every other kind by its exact internally stored text. For the temporal, DateRange, Boolean and Confirm keys of the [FC2 key capture](../docs/sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates), two equal stored texts fire and two different ones do not, `2024-06-00` beside `2024-06-01` on a partially known Date included; a malformed row drops, and an empty or blank row beside a value or beside another is skipped. Then:
 
 - An **all-empty** key row is skipped. Among participants (at least one key field filled) **empties match empties**.
 - **Row drop.** A formally invalid key cell drops its row from the relation, per key cell: malformed, duplicate-index, over-repetition and **required-empty** cells all count as unknown. The distinguishing property is requiredness, not emptiness: an optional-empty cell is a valid null participant. A formal error on a non-key field of the same row does not drop it.

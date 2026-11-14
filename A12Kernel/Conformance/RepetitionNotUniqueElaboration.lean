@@ -188,7 +188,8 @@ private def verdictsOf (surface : SurfaceRepetitionNotUniqueSource)
   match elaborateRepetitionNotUniqueSource model ["Project"] surface effort.groupPath with
   | .error _ => none
   | .ok checked =>
-      match checked.evaluate document outer relevance (checkedRead read) with
+      -- These fixtures' Number and String keys read no stored text.
+      match checked.evaluate document outer relevance (checkedRead read) (fun _ _ => none) with
       | .error _ => none
       | .ok results => some (results.map fun result => (result.row, result.verdict))
 
@@ -199,8 +200,9 @@ private def patternVerdictsOf
   let checked ←
     (elaborateRepetitionNotUniqueSource patternModel ["Project"]
       (authored (firstKey := keyPath "Text")) effort.groupPath).toOption
-  let results ← (checked.evaluate document [] .full fun environment id =>
-    (prepared.checkContext "en_US" { read := read environment }).read id).toOption
+  -- The pattern-checked String key reads no stored text.
+  let results ← (checked.evaluate document [] .full (fun environment id =>
+    (prepared.checkContext "en_US" { read := read environment }).read id) (fun _ _ => none)).toOption
   pure (results.map fun result => (result.row, result.verdict))
 
 /- The default first-repeatable scope compares all nested task rows across milestones. -/
@@ -393,7 +395,7 @@ private def customText : FlatFieldDecl :=
 private def modelWithCustomText : FlatModel :=
   { model with fields := customText :: model.fields }
 
-private def unsupportedError : Option RepetitionNotUniqueElabError :=
+private def booleanKeyError : Option RepetitionNotUniqueElabError :=
   match elaborateRepetitionNotUniqueSource modelWithFlag ["Project"]
       (authored (firstKey := keyPath "Flag")) effort.groupPath with
   | .ok _ => none
@@ -405,13 +407,12 @@ private def customTextError : Option RepetitionNotUniqueElabError :=
   | .ok _ => none
   | .error error => some error
 
-/- Static lowering fixes direct-key uniqueness, one exact key path and a supported typed component, a containing reference group, and a repeatable level below the rule group. The unkeyed `Reviews` is an unpaired repetition beside the error field's `Tasks`, so a key or a scope there is refused at its read. -/
+/- Static lowering fixes direct-key uniqueness, one exact key path and a typed component, a Boolean one compared by its stored text included, a containing reference group, and a repeatable level below the rule group. The unkeyed `Reviews` is an unpaired repetition beside the error field's `Tasks`, so a key or a scope there is refused at its read. -/
 example :
     errorOf (authored (restKeys := [keyPath])) =
         some (.duplicateKey effort.path) ∧
     (errorOf (authored (restKeys := [reviewPath]))).bind (·.diagnostic?) = some .noWildcard ∧
-    unsupportedError =
-        some (.unsupportedKeyKind flag.path .boolean) ∧
+    booleanKeyError = none ∧
     customTextError =
         some (.customStringRequiresPreparedChecking customText.path) ∧
     errorOf (authored (fromGroup ["Project", "Milestones", "Tasks"])

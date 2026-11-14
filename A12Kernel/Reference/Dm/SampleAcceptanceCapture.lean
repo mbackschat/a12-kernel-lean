@@ -1,6 +1,7 @@
 import Lean.Data.Json
 import A12Kernel.Reference.Dm.SampleAcceptance
 import A12Kernel.Reference.Dm.LoneSurrogate
+import A12Kernel.Semantics.ModelZone
 
 /-! # Sample acceptance against a retained Kernel capture
 
@@ -14,7 +15,33 @@ namespace A12Kernel.Dm.SampleAcceptanceCapture
 
 open Lean
 
-private def world : World := { now := { epochMillis := 0 } }
+/-- `2026-10-02T00:00:00Z`, or with a three-digit fraction `2026-10-02T00:00:00.700Z`, as epoch milliseconds; any
+other spelling is not a clock. -/
+def clockMillis? (text : String) : Option Int := do
+  let [date, time] := text.splitOn "T" | none
+  let [year, month, day] := date.splitOn "-" | none
+  let [hour, minute, secondText] := (time.dropEndWhile (· == 'Z')).toString.splitOn ":" | none
+  let (second, millis) ← match secondText.splitOn "." with
+    | [second] => pure (second, "000")
+    | [second, fraction] => if fraction.length == 3 then pure (second, fraction) else none
+    | _ => none
+  let (y, m, d) := (← year.toInt?, ← month.toInt?, ← day.toInt?)
+  -- Days from the civil date by the proleptic Gregorian era formula.
+  let y' := if m ≤ 2 then y - 1 else y
+  let era := (if y' ≥ 0 then y' else y' - 399) / 400
+  let yoe := y' - era * 400
+  let doy := (153 * (if m > 2 then m - 3 else m + 9) + 2) / 5 + d - 1
+  let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
+  let days := era * 146097 + doe - 719468
+  pure ((days * 86400 + (← hour.toInt?) * 3600 + (← minute.toInt?) * 60 + (← second.toInt?)) * 1000 +
+    (← millis.toNat?))
+
+/-- The fixed world a request names: its clock, epoch 0 when it names none, and the measured model-zone
+rules, so `Today`, `Now` and every zone-dependent temporal reading match the run that produced the
+artifact. -/
+def requestWorld (request : Json) : World :=
+  { now := { epochMillis := ((request.getObjValAs? String "clock").toOption.bind clockMillis?).getD 0 }
+    modelZoneRules := ModelZone.concreteRules }
 
 /-- The acceptance the Kernel's messages imply for one artifact row, `none` when the engines disagree. -/
 def kernelAcceptance (row : Json) : Option SampleAcceptance := do
@@ -45,7 +72,7 @@ def rows (modelText requestText artifactText : String) :
     let document ← (row.getObjVal? "documentInline").toOption
     let kernel := (observed.find? fun o => (o.getObjValAs? String "name").toOption == some name).bind
       kernelAcceptance
-    pure (sampleAcceptance world dm document locale, kernel)
+    pure (sampleAcceptance (requestWorld request) dm document locale, kernel)
 
 /-- `(message-free, error-free)` per row when every row is decided on both sides and Lean agrees with the
 Kernel; `none` otherwise. -/

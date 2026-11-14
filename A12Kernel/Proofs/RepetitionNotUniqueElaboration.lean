@@ -41,8 +41,9 @@ theorem repetitionKey_tokenValueList_unknown (cause : FormalCause) :
 /-- An authored Enumeration key projects the deepest row to its own declared ancestry, then delegates unchanged to the established checked stored-token classifier. -/
 theorem checkedRepetitionEnumerationKey_classify
     (key : CheckedRepetitionEnumerationKey model)
-    (read : Env → FieldId → CheckedCell) (environment : Env) :
-    (CheckedRepetitionKey.enumeration key).classify read environment =
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String)
+    (environment : Env) :
+    (CheckedRepetitionKey.enumeration key).classify read storedText environment =
       key.projection.classifyCheckedKeyAt .validation
         (key.source.contextualizeCell
           (environment.take key.source.path.axes.length)
@@ -152,21 +153,23 @@ theorem checkedRepetitionNotUnique_referencesField_authored_outside
 /-- Resolved checked rows preserve their complete topology environment and authored composite-key order. -/
 theorem checkedRepetitionNotUnique_resolvedRow_shape
     (checked : CheckedRepetitionNotUniqueSource model)
-    (read : Env → FieldId → CheckedCell) (environment : Env) :
-    (checked.resolvedRow read environment).row = environment ∧
-      (checked.resolvedRow read environment).key =
-        checked.keys.map fun key => key.classify read environment := by
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String)
+    (environment : Env) :
+    (checked.resolvedRow read storedText environment).row = environment ∧
+      (checked.resolvedRow read storedText environment).key =
+        checked.keys.map fun key => key.classify read storedText environment := by
   exact ⟨rfl, rfl⟩
 
 /-- Successful topology resolution is followed only by all-component relevance filtering and checked key classification. -/
 theorem checkedRepetitionNotUnique_resolvedRows_of_topology
     (checked : CheckedRepetitionNotUniqueSource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
-    (read : Env → FieldId → CheckedCell) (topology : ResolvedStarTopology)
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String)
+    (topology : ResolvedStarTopology)
     (resolved : checked.topology.path.resolveTopology document outer = .ok topology) :
-    checked.resolvedRows document outer scope read =
+    checked.resolvedRows document outer scope read storedText =
       .ok ((topology.environments.filter (checked.rowRelevant scope)).map
-        (checked.resolvedRow read)) := by
+        (checked.resolvedRow read storedText)) := by
   simp [CheckedRepetitionNotUniqueSource.resolvedRows, resolved]
   rfl
 
@@ -174,10 +177,10 @@ theorem checkedRepetitionNotUnique_resolvedRows_of_topology
 theorem checkedRepetitionNotUnique_evaluate_of_rows
     (checked : CheckedRepetitionNotUniqueSource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
-    (read : Env → FieldId → CheckedCell)
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String)
     (rows : List ResolvedRepetitionKeyRow)
-    (resolved : checked.resolvedRows document outer scope read = .ok rows) :
-    checked.evaluate document outer scope read =
+    (resolved : checked.resolvedRows document outer scope read storedText = .ok rows) :
+    checked.evaluate document outer scope read storedText =
       .ok (evalRepetitionNotUnique rows) := by
   simp [CheckedRepetitionNotUniqueSource.evaluate, resolved]
   rfl

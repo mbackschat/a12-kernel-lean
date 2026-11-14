@@ -1,0 +1,364 @@
+{
+ "header": {
+  "id": "Rnu_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "Rnu_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Note",
+        "name": "Note",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 4,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/KD",
+           "name": "KD",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KDot",
+           "name": "KDot",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "dd.MM.yyyy"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KP",
+           "name": "KP",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KM",
+           "name": "KM",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KT",
+           "name": "KT",
+           "Field": {
+            "fieldType": {
+             "type": "TimeType",
+             "TimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KDT",
+           "name": "KDT",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "yyyy-MM-dd'T'HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KF",
+           "name": "KF",
+           "Field": {
+            "fieldType": {
+             "type": "DateFragmentType",
+             "DateFragmentType": {
+              "formatOfFragment": "yyyy-MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KR",
+           "name": "KR",
+           "Field": {
+            "fieldType": {
+             "type": "DateRangeType",
+             "DateRangeType": {
+              "format": "yyyy-MM-dd",
+              "rangeSeparator": "/"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KB",
+           "name": "KB",
+           "Field": {
+            "fieldType": {
+             "type": "BooleanType",
+             "BooleanType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/KC",
+           "name": "KC",
+           "Field": {
+            "fieldType": {
+             "type": "ConfirmType",
+             "ConfirmType": {}
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKD",
+        "name": "UKD",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KD",
+         "errorCode": "UKD",
+         "errorCondition": "RepetitionNotUnique(Rows/KD)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKDot",
+        "name": "UKDot",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KDot",
+         "errorCode": "UKDot",
+         "errorCondition": "RepetitionNotUnique(Rows/KDot)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKDot"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKP",
+        "name": "UKP",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KP",
+         "errorCode": "UKP",
+         "errorCondition": "RepetitionNotUnique(Rows/KP)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKP"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKM",
+        "name": "UKM",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KM",
+         "errorCode": "UKM",
+         "errorCondition": "RepetitionNotUnique(Rows/KM)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKT",
+        "name": "UKT",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KT",
+         "errorCode": "UKT",
+         "errorCondition": "RepetitionNotUnique(Rows/KT)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKDT",
+        "name": "UKDT",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KDT",
+         "errorCode": "UKDT",
+         "errorCondition": "RepetitionNotUnique(Rows/KDT)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKDT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKF",
+        "name": "UKF",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KF",
+         "errorCode": "UKF",
+         "errorCondition": "RepetitionNotUnique(Rows/KF)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKR",
+        "name": "UKR",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KR",
+         "errorCode": "UKR",
+         "errorCondition": "RepetitionNotUnique(Rows/KR)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKR"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKB",
+        "name": "UKB",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KB",
+         "errorCode": "UKB",
+         "errorCondition": "RepetitionNotUnique(Rows/KB)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKB"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/UKC",
+        "name": "UKC",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/KC",
+         "errorCode": "UKC",
+         "errorCondition": "RepetitionNotUnique(Rows/KC)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UKC"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

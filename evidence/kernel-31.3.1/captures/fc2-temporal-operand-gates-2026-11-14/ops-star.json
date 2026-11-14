@@ -1,0 +1,223 @@
+[
+ {
+  "id": "dctor-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Valid(Date(Rows*/StrD, \"01\", \"2024\"))",
+   "--code",
+   "dctorstar"
+  ]
+ },
+ {
+  "id": "dctor-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Valid(Date(StrD, \"01\", \"2024\"))",
+   "--code",
+   "dctorctl"
+  ]
+ },
+ {
+  "id": "inv-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Invalid(Date(Rows*/StrD, \"01\", \"2024\"))",
+   "--code",
+   "invstar"
+  ]
+ },
+ {
+  "id": "tctor-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Time(Rows*/StrD) == Time(\"01\")",
+   "--code",
+   "tctorstar"
+  ]
+ },
+ {
+  "id": "tctor-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And Time(StrD) == Time(\"01\")",
+   "--code",
+   "tctorctl"
+  ]
+ },
+ {
+  "id": "dtctor-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(Rows*/DFull, Tm) == Now",
+   "--code",
+   "dtctorstar"
+  ]
+ },
+ {
+  "id": "dtctor-star2",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(DFull, Rows*/Tm) == Now",
+   "--code",
+   "dtctorstar2"
+  ]
+ },
+ {
+  "id": "dtctor-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And DateTime(DFull, Tm) == Now",
+   "--code",
+   "dtctorctl"
+  ]
+ },
+ {
+  "id": "adddays-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(Rows*/DFull, 1) == Today",
+   "--code",
+   "adddaysstar"
+  ]
+ },
+ {
+  "id": "adddays-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(DFull, 1) == Today",
+   "--code",
+   "adddaysctl"
+  ]
+ },
+ {
+  "id": "addmonths-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMonths(Rows*/DFull, 1) == Today",
+   "--code",
+   "addmonthsstar"
+  ]
+ },
+ {
+  "id": "addyears-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddYears(Rows*/DFull, 1) == Today",
+   "--code",
+   "addyearsstar"
+  ]
+ },
+ {
+  "id": "addhours-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddHours(Rows*/DTs, 1) == Now",
+   "--code",
+   "addhoursstar"
+  ]
+ },
+ {
+  "id": "addhours-ctl",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddHours(DTs, 1) == Now",
+   "--code",
+   "addhoursctl"
+  ]
+ },
+ {
+  "id": "addminutes-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddMinutes(Rows*/DTs, 1) == Now",
+   "--code",
+   "addminutesstar"
+  ]
+ },
+ {
+  "id": "addseconds-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddSeconds(Rows*/DTs, 1) == Now",
+   "--code",
+   "addsecondsstar"
+  ]
+ },
+ {
+  "id": "adddays-amount-star",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Kf/Anchor",
+   "--condition",
+   "FieldFilled(Anchor) And AddDays(DFull, Rows*/Num) == Today",
+   "--code",
+   "adddaysamountstar"
+  ]
+ }
+]

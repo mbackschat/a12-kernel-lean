@@ -2,12 +2,13 @@ import A12Kernel.Elaboration.RepetitionNotUniqueAdmission
 import A12Kernel.Elaboration.StarNumber
 import A12Kernel.Elaboration.CheckedStarDocument
 import A12Kernel.Elaboration.SemanticIndex
+import A12Kernel.Elaboration.TemporalValuesNotUnique
 import A12Kernel.Semantics.EnumerationRepetitionNotUnique
 import A12Kernel.Semantics.RepetitionNotUnique
 
 /-! # Checked nested heterogeneous `RepetitionNotUnique` construction
 
-This boundary resolves one nonempty typed composite key along a single repeatable branch, chooses the default or explicit reference group, expands the deepest key path through the existing star topology, retains each ancestor component's own checked path prefix, removes partially irrelevant composite-key rows before classification, and delegates the resulting ordered rows to the resolved RNU relation. Number, ordinary String, and direct stored-Enumeration components are its legal key domain. Temporal, Boolean/Confirm raw-spelling identity, and prepared custom-String keys are rejected. A surrounding rule supplies one complete environment per deepest row; the topology's existing bound prefix partitions nested default and explicit `@From` scopes without another address model.
+This boundary resolves one nonempty typed composite key along a single repeatable branch, chooses the default or explicit reference group, expands the deepest key path through the existing star topology, retains each ancestor component's own checked path prefix, removes partially irrelevant composite-key rows before classification, and delegates the resulting ordered rows to the resolved RNU relation. Number, ordinary String, direct stored-Enumeration, and stored-text components — temporal, DateRange, Boolean and Confirm keys, compared by their exact stored text (spec/07 §6.2) — are its legal key domain; prepared custom-String keys are rejected. A surrounding rule supplies one complete environment per deepest row; the topology's existing bound prefix partitions nested default and explicit `@From` scopes without another address model.
 -/
 
 namespace A12Kernel
@@ -72,11 +73,26 @@ def projection (key : CheckedRepetitionEnumerationKey model) :
 
 end CheckedRepetitionEnumerationKey
 
+/-- The kinds a `RepetitionNotUnique` key compares by its exact stored text rather than a decoded value:
+every temporal declaration, a DateRange, a Boolean and a Confirm. The Kernel admits each as a key
+and its runtime fires on equal stored text, drops a malformed row and skips an empty or blank one
+([checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates)). -/
+def FieldKind.comparesRepetitionKeyByStoredText : FieldKind → Bool
+  | .temporal _ _ | .dateRange | .boolean | .confirm => true
+  | .number _ | .string | .enumeration => false
+
+/-- One key compared by its exact stored text. Its formal check has already run, so a malformed cell
+reaches the relation as UNKNOWN and drops its row. -/
+structure CheckedRepetitionStoredTextKey (model : FlatModel) where
+  source : CheckedStarFieldPath model
+  kindOwned : source.declaration.policy.kind.comparesRepetitionKeyByStoredText = true
+
 /-- One typed key component. This sum is the extension point for source-verified remaining RNU kinds; it prevents a second homogeneous-key construction path. -/
 inductive CheckedRepetitionKey (model : FlatModel) where
   | number (key : CheckedStarNumberSource model)
   | string (key : CheckedRepetitionStringKey model)
   | enumeration (key : CheckedRepetitionEnumerationKey model)
+  | storedText (key : CheckedRepetitionStoredTextKey model)
 
 namespace CheckedRepetitionKey
 
@@ -84,6 +100,7 @@ def source : CheckedRepetitionKey model → CheckedStarFieldPath model
   | .number key => key.source
   | .string key => key.source
   | .enumeration key => key.source
+  | .storedText key => key.source
 
 def fieldId (key : CheckedRepetitionKey model) : FieldId :=
   key.source.declaration.id
@@ -92,9 +109,9 @@ def fieldId (key : CheckedRepetitionKey model) : FieldId :=
 def environmentPrefix (key : CheckedRepetitionKey model) (environment : Env) : Env :=
   environment.take key.source.path.axes.length
 
-/-- Classify one already-addressed checked cell through the exact typed key owner, applying the key path's structural over-repetition overlay once. -/
+/-- Classify one already-addressed checked cell through the exact typed key owner, applying the key path's structural over-repetition overlay once. `stored` is the cell's stored text, which only a stored-text key reads. -/
 def classifyCheckedCell (key : CheckedRepetitionKey model)
-    (cell : CheckedCell) (environment : Env) : RepetitionKeyComponent :=
+    (cell : CheckedCell) (stored : Option String) (environment : Env) : RepetitionKeyComponent :=
   let keyEnvironment := key.environmentPrefix environment
   match key with
   | .number key =>
@@ -107,14 +124,18 @@ def classifyCheckedCell (key : CheckedRepetitionKey model)
   | .enumeration key =>
       key.projection.classifyCheckedKeyAt .validation
         (key.source.contextualizeCell keyEnvironment cell)
+  | .storedText key =>
+      RepetitionKeyComponent.ofTokenValueListCell
+        (storedTextIdentityCell (key.source.contextualizeCell keyEnvironment cell) stored)
 
 /-- Classify one caller-checked component through its existing typed star reader after projecting the deepest environment to that component's own ancestry. -/
 def classify (key : CheckedRepetitionKey model)
-    (read : Env → FieldId → CheckedCell)
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String)
     (environment : Env) : RepetitionKeyComponent :=
   let keyEnvironment := key.environmentPrefix environment
   key.classifyCheckedCell
-    (read keyEnvironment key.source.declaration.id) environment
+    (read keyEnvironment key.source.declaration.id)
+    (storedText keyEnvironment key.source.declaration.id) environment
 
 end CheckedRepetitionKey
 
@@ -398,7 +419,8 @@ private def certifyRepetitionKey (model : FlatModel)
                     enumerationOwned := by
                       rw [elaborateEnumeration_declaration_eq enumeration checked hChecked]
                       exact hEnumeration })
-      | actual => throw (.unsupportedKeyKind declaration.path actual.surfaceKind)
+      | .temporal _ _ | .dateRange | .boolean | .confirm =>
+          pure (.storedText { source, kindOwned := by rw [hKind]; rfl })
     else
       throw .incoherentCore
   else
@@ -594,10 +616,10 @@ def rowRelevant (checked : CheckedRepetitionNotUniqueSource model)
 
 /-- Construct one ordered heterogeneous key from the existing declaration-owned typed star classifiers. -/
 def resolvedRow (checked : CheckedRepetitionNotUniqueSource model)
-    (read : Env → FieldId → CheckedCell) (environment : Env) :
-    ResolvedRepetitionKeyRow :=
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String)
+    (environment : Env) : ResolvedRepetitionKeyRow :=
   { row := environment
-    key := checked.keys.map fun key => key.classify read environment }
+    key := checked.keys.map fun key => key.classify read storedText environment }
 
 /-- Construct one key row from the immutable checked document in a validation-produced environment, preserving any model, environment, or document addressing failure outside key UNKNOWN. -/
 def resolvedRowChecked
@@ -612,17 +634,17 @@ def resolvedRowChecked
       let path ← (keyEnvironment.pathForScope declaration.repeatableScope).mapError .environment
       (document.readDeclared { field := key.fieldId, path }).mapError .document
       else (document.validationAddressedCell keyEnvironment key.fieldId).map (·.cell)
-    pure (key.classifyCheckedCell cell environment)
+    pure (key.classifyCheckedCell cell (document.storedTextIn keyEnvironment key.fieldId) environment)
   pure { row := environment, key }
 
 /-- Resolve one selected default or explicit `@From` scope, then exclude composite-key rows whose components are not all relevant before reading any key cell. -/
 def resolvedRows (checked : CheckedRepetitionNotUniqueSource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
-    (read : Env → FieldId → CheckedCell) :
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String) :
     Except StarAddressingError (List ResolvedRepetitionKeyRow) := do
   let topology ← checked.topology.path.resolveTopology document outer
   pure ((topology.environments.filter (checked.rowRelevant scope)).map
-    (checked.resolvedRow read))
+    (checked.resolvedRow read storedText))
 
 /-- Resolve the branch-independent key relation. Full rules use the source-backed occupied-prefix duplicate domain, independently of dense enclosing rule slots; partial callers retain their existing concrete/implicit-child view. Complete-key relevance is filtered before reads, and structural failures remain separate from key invalidity. -/
 def resolvedRowsChecked
@@ -653,9 +675,9 @@ def resolvedRowsChecked
 /-- Evaluate one selected checked scope through the established branch-independent RNU relation. -/
 def evaluate (checked : CheckedRepetitionNotUniqueSource model)
     (document : Document) (outer : Env) (scope : ValidationRelevanceScope)
-    (read : Env → FieldId → CheckedCell) :
+    (read : Env → FieldId → CheckedCell) (storedText : Env → FieldId → Option String) :
     Except StarAddressingError (List RepetitionNotUniqueResult) := do
-  pure (evalRepetitionNotUnique (← checked.resolvedRows document outer scope read))
+  pure (evalRepetitionNotUnique (← checked.resolvedRows document outer scope read storedText))
 
 /-- Evaluate one checked scope through the same branch-independent relation while deriving every key observation from the immutable checked document. -/
 def evaluateChecked

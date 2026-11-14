@@ -1,0 +1,383 @@
+{
+ "kernel": "31.3.1",
+ "producer": {
+  "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+  "state": "CLEAN"
+ },
+ "dmtool": "0.15.0",
+ "verb": "model check",
+ "rows": [
+  {
+   "format": "yyyy-MM-dd",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyy-MM-dd",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyy-MM-dd",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyy-MM-dd",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "dd.MM.yyyy",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "dd.MM.yyyy",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "dd.MM.yyyy",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "dd.MM.yyyy",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyyMMdd",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyyMMdd",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyyMMdd",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyyMMdd",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyy",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyy-MM",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy-MM",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy-MM",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy-MM",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyyMM",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyyMM",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyyMM",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyyMM",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "MM",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MM",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MM",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MM",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "MM-dd",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MM-dd",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MM-dd",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MM-dd",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "MMdd",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MMdd",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MMdd",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "MMdd",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "ddMM",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "ddMM",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "ddMM",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "ddMM",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "dd.MM.",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "dd.MM.",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "dd.MM.",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "dd.MM.",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "HH:mm:ss",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "HH:mm:ss",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "HH:mm:ss",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "HH:mm:ss",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "format": "yyyy-MM-dd'T'HH:mm:ss",
+   "datePrecision": "DAY_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy-MM-dd'T'HH:mm:ss",
+   "datePrecision": "MONTH_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy-MM-dd'T'HH:mm:ss",
+   "datePrecision": "YEAR_OPTIONAL",
+   "valid": false,
+   "codes": [
+    "MVK_OPTIONAL_DATE_TYPE_INVALID"
+   ]
+  },
+  {
+   "format": "yyyy-MM-dd'T'HH:mm:ss",
+   "datePrecision": "FULL",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

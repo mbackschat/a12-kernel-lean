@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-01"></a>
+### SPEC-2026-11-14-01 — Temporal operand gates over every declaration class, starred temporal constructions and shifts, and stored-text `RepetitionNotUnique` keys
+
+- `status`: pending
+- `canonical`: [spec/05 §9.3](../spec/05-dates-and-time.md#93-operators-measured-over-every-declaration-class) and its §2.9 starred-operand paragraph; [spec/14](../spec/14-operator-reference.md)'s D cells and the constructors', validity checks' and shifts' T, F and X cells; [spec/07 §6](../spec/07-repetition-and-iteration.md#6-repetitionnotunique-precisely-)'s key kinds and participation; [spec/01 §1.2](../spec/01-data-model.md#12-model-consistency-rules)'s precision-format scope.
+- `delta`: Extends the account where spec/14 said `not stated`: per operator, which temporal declaration classes a rule check admits and which class it draws otherwise; no `Date`, `Time` or `DateTime` construction, validity check over `Date(...)` or shift takes a starred operand; a partial precision is admitted on the three complete-date formats alone; `RepetitionNotUnique` admits temporal, DateRange, Boolean and Confirm keys and fires on equal stored text.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC2 operand-gate checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates).
+- `acceptance`: a12-dmkits' interpreter and its test data generator's operator table agree with the gate capture's 1,117 rule rows and the key capture's 80 runtime rows, or record per row why their account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-13-01"></a>
 ### SPEC-2026-11-13-01 — A power's scale-range raise ends a computation from a `SumOfTerms` term, a `Having` filter and a precondition too
 

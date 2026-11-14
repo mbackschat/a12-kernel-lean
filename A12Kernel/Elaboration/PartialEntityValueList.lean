@@ -99,9 +99,9 @@ def CheckedTemporalUniquenessOperand.resolvePartialValueListSide
         let address ← document.cellAddress environment declaration.id
         let some stored := document.storedTextForCell address cell
           | throw (.checkedDocumentRequired declaration.path)
-        pure (temporalUniquenessCell cell (some stored))
+        pure (storedTextIdentityCell cell (some stored))
     | .value _ => throw (.checkedDocumentRequired declaration.path)
-    | _ => pure (temporalUniquenessCell cell none)
+    | _ => pure (storedTextIdentityCell cell none)
 
 /-- Execute the three list quantifiers without discarding concrete witnesses from an incomplete
 selected extent. The whole-source filter gate precedes selection and target reads. -/

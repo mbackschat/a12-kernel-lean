@@ -1,3 +1,4 @@
+import A12Kernel.Reference.Dm.SampleAcceptanceCapture
 import A12Kernel.Reference.Dm.HavingRepetitionAdmissionLocks
 import A12Kernel.Reference.Dm.HavingCaptureLocks
 import A12Kernel.Reference.Dm.HavingStarCategoryLocks
@@ -232,6 +233,7 @@ import A12Kernel.Reference.Dm.RuleReachabilityControlLocks
 import A12Kernel.Reference.Dm.ComputationTableControlLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
+import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 
@@ -271,27 +273,6 @@ private def readJson (path : System.FilePath) : IO Json := do
   match Json.parse (← IO.FS.readFile path) with
   | .ok json => pure json
   | .error message => throw (IO.userError s!"{path}: {message}")
-
-/-- `2026-10-02T00:00:00Z`, or with a three-digit fraction `2026-10-02T00:00:00.700Z`, as epoch milliseconds; any
-other spelling is not a clock. -/
-private def clockMillis? (text : String) : Option Int := do
-  let [date, time] := text.splitOn "T" | none
-  let [year, month, day] := date.splitOn "-" | none
-  let [hour, minute, secondText] := (time.dropEndWhile (· == 'Z')).toString.splitOn ":" | none
-  let (second, millis) ← match secondText.splitOn "." with
-    | [second] => pure (second, "000")
-    | [second, fraction] => if fraction.length == 3 then pure (second, fraction) else none
-    | _ => none
-  let (y, m, d) := (← year.toInt?, ← month.toInt?, ← day.toInt?)
-  -- Days from the civil date by the proleptic Gregorian era formula.
-  let y' := if m ≤ 2 then y - 1 else y
-  let era := (if y' ≥ 0 then y' else y' - 399) / 400
-  let yoe := y' - era * 400
-  let doy := (153 * (if m > 2 then m - 3 else m + 9) + 2) / 5 + d - 1
-  let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
-  let days := era * 146097 + doe - 719468
-  pure ((days * 86400 + (← hour.toInt?) * 3600 + (← minute.toInt?) * 60 + (← second.toInt?)) * 1000 +
-    (← millis.toNat?))
 
 /-- The artifact a request produced: its name with its first whole word `req` or `request`, words
 separated by `-`, `_` or `.`, replaced by `artifact`, so a prefixed `rel-request-24` pairs with
@@ -610,7 +591,7 @@ private def replayRequest (requestPath : System.FilePath) : IO Unit := do
   let locale ← match Dm.localeKey ((request.getObjValAs? String "locale").toOption.getD "en_US") with
     | .ok locale => pure locale
     | .error reason => do line "-" "-" "-" "tier2" s!"Request\tlocale: {reason}"; return
-  let clock? := (request.getObjValAs? String "clock").toOption.bind clockMillis?
+  let clock? := (request.getObjValAs? String "clock").toOption.bind Dm.SampleAcceptanceCapture.clockMillis?
   let world : World := { now := { epochMillis := clock?.getD 0 }, modelZoneRules := ModelZone.concreteRules }
   let artifactFile := artifactPath requestPath
   let artifact ← if ← artifactFile.pathExists then

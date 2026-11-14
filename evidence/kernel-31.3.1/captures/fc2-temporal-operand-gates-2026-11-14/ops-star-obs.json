@@ -1,0 +1,114 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "dc9e3261adc060c83febe82bab44eabb8c46329d0aa2d5c8213c38f8dce243a6",
+  "observations" : [ {
+    "id" : "dctor-star",
+    "inputHash" : "124d6fa28fa11af0bb8dc9cbaeb9719f5d660a169511ea6bb8988aa490181417",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "dctor-ctl",
+    "inputHash" : "2e5c4c2c4ae580adad8c53f7542c34f549161e0bc6e7051a0c3ec462cb848527",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "inv-star",
+    "inputHash" : "0ff4eb1b79686531ada574aeb2e1c2b462ca60691a3c3968601ddc49db1822d2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "tctor-star",
+    "inputHash" : "67bf571b1b2cb0f7607f5586470ca5980b3e9507cfcdc80385988b1d9411faa0",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "tctor-ctl",
+    "inputHash" : "a27008d8321f2db46cbd8676769f5e94169532cb700d19391170315d56b6005c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "dtctor-star",
+    "inputHash" : "be72ad28964316debb2c1fec2aa29b210786b2d1a28e242429071d3e0c815db0",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "dtctor-star2",
+    "inputHash" : "481d3b8137b8e2258b5efdb36f42044a55f68e3f37df5d2c28ce13f3f3c98278",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "dtctor-ctl",
+    "inputHash" : "45b879884ebb63b3445fe19f0985fe17de7b985395a36e7fd7ccbd8699d13bf3",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "adddays-star",
+    "inputHash" : "dfc8a20d25cf2526d68d3ae63dd94f62ae6c460c2fc82483c5e17c08e90331a3",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "adddays-ctl",
+    "inputHash" : "cf6e7093b5522fd9338137280ea5049b5d05bef33cb9da3159189b85fb608a8d",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addmonths-star",
+    "inputHash" : "a89c9c9610139e41ff436fe0601afc9ce868e24fcf57b0b27ede57f2660d86d2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "addyears-star",
+    "inputHash" : "7d25d477bee173dbb7a15f7e05a10d2c97450695e73be6a73d747c2bd9f3ede1",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "addhours-star",
+    "inputHash" : "def24f4a637388b0e58e749b0e1a04d0dfa84167b040635ffe14d1db4b7f851d",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "addhours-ctl",
+    "inputHash" : "d516610b88befd2c2bcf6484e91e1381a3fee5bda060074569a5f95476b907b1",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "addminutes-star",
+    "inputHash" : "dc6be79980fed336667a142e8dacc799ffdea47936b375675e38e8e5a0f4dd73",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "addseconds-star",
+    "inputHash" : "1542d2a0310e096b42aa8a7549033c9692428ca4e8c264c3fc993bc23084ebb2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARDS_ALLOWED" ]
+  }, {
+    "id" : "adddays-amount-star",
+    "inputHash" : "5a0057c4f37046d3cfcd4c08c40cc3ba4cb667b04203134a8e50b1f9e57253f1",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_UNEXPECTED_TOKEN" ]
+  } ]
+}

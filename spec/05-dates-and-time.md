@@ -303,7 +303,9 @@ Sources: [recursive difference effects](../docs/sources/temporal-runtime-fold-pr
 
 **A shifted operand is admitted in a difference, and an extremum is not.** `DifferenceInDays(AddDays(Due, 1), Day)`, `DifferenceInMonths(AddYears(Due, 1), Due)`, `DifferenceInYears(Due, Today)` and `DifferenceInHours(AddHours(Stamp, 1), Stamp2)` are admitted, the first also as a computation's operation. `Max(Rows*/RDay)` or `Min(Due, Day)` as a difference's or a direct extractor's operand, and an extremum inside a shift there, draw `MVK_UNEXPECTED_TOKEN`; a starred `Rows*/RDay` operand draws `MVK_NO_WILDCARDS_ALLOWED`; and `DifferenceInMinutes(Clock, AddMinutes(Clock2, 5))` over Time fields draws `MVK_INVALID_TIME`. A function operand takes a bare reference: `DifferenceInDays([/G/F], …)` draws `MVK_UNEXPECTED_TOKEN`. Each slot's class is the operator reference's column S, and the component gates are [§9](#9-datetime-rides-the-date-format-definition--but-the-operand-gates-are-per-operator-)'s.
 
-Sources: [K22 static batch 5](../docs/sources/group-count-topology.md#src-k22-static-s5), [yearless anchor](../docs/sources/temporal-constant-and-base-year-probes.md#src-yearless-anchor-is-the-base-year).
+**No temporal construction, validity check or shift takes a starred operand.** `Date(Rows*/Day, "01", "2024")` inside `Valid` or `Invalid`, `Time(Rows*/Hour)`, `DateTime(Rows*/Day, Clock)`, `DateTime(Day, Rows*/Clock)` and each of the six shifts over a starred source draw `MVK_NO_WILDCARDS_ALLOWED`, beside admitted unstarred controls, so none of them walks a multi-cell operand; a starred shift amount draws `MVK_UNEXPECTED_TOKEN`.
+
+Sources: [K22 static batch 5](../docs/sources/group-count-topology.md#src-k22-static-s5), [yearless anchor](../docs/sources/temporal-constant-and-base-year-probes.md#src-yearless-anchor-is-the-base-year), [FC2 sweep](../docs/sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates).
 
 ---
 
@@ -906,6 +908,38 @@ Sources: [K22 static batch 2](../docs/sources/group-count-topology.md#src-k22-st
 Measured scope: the `part` classes on complete dates, clocks and date-times of every kind (`HoursFromTime` on an `HH:mm:ss` DATE, `DayFromDate` refused on `yyyy-MM` and admitted on `yyyy-MM-dd`, `MinutesFromTime` refused on `MM`), on a DATE_FRAGMENT declared `yyyy` (`YearFromDate` admitted, `MonthFromDate` refused), on format-less declarations and on the default-set operands. The `step` classes: the day, month, year and hour differences on the full kind-by-format cross and the Base-Year axis; the minute and second differences at the date-time and clock formats, the rest of their kind-by-format cross unmeasured; the shifts on the calendar, fragment and pure-Time sub-day rows. Rungs 1, 4 before 5 under a Base Year, 4 before 7 (a `MM` operand beside a year-bearing constant draws rung 4's class) and 7 with its Base-Year removal are measured; rungs 2 and 3 are unmeasured. A shift's result set over a non-default source is measured on `AddDays` over a `MM-dd` source, whose year `YearFromDate` refuses `MVK_WRONG_DATE_FORMAT_FOR_OP` without a Base Year; the other shifts over such a source are unmeasured. The `date + clock` component sets and its yearless-source Base-Year requirement are measured. No admitted format carries a day without a month, or one clock letter without the other two, so `step d` and `part d` are not separable from also requiring the month, nor the three clock units from each other.
 
 Sources: [temporal difference gates](../docs/sources/computation-placement-and-constant-probes.md#src-temporal-difference-gates-read-the-format), [Base-Year conditioning](../docs/sources/computation-placement-and-constant-probes.md#src-difference-gate-base-year-conditioning), [operand family](../docs/sources/computation-placement-and-constant-probes.md#src-temporal-operand-family-is-the-formats-not-the-kinds), [yearless anchor](../docs/sources/temporal-constant-and-base-year-probes.md#src-yearless-anchor-is-the-base-year), [calendar expression family](../docs/sources/temporal-runtime-fold-probes.md#src-calendar-expression-family), [inbound 2026-09-21](../docs/sources/inbound-handbacks.md#inbound-2026-09-21-corrections), [inbound 2026-09-21b](../docs/sources/inbound-handbacks.md#inbound-2026-09-21b-corrections), [inbound 2026-10-09 extensions](../docs/sources/inbound-handbacks.md#inbound-2026-10-09-extensions), [cross-kind reads](../docs/sources/temporal-runtime-fold-probes.md#src-cross-kind-temporal-reads), [cross-kind computation reads](../docs/sources/temporal-runtime-fold-probes.md#src-cross-kind-computation-reads), [composition locus](../docs/sources/temporal-and-message-probes.md#src-value-as-date-locus), [inbound 2026-10-27](../docs/sources/inbound-handbacks.md#src-inbound-2026-10-27).
+
+### 9.3 Operators measured over every declaration class
+
+**Each operator below either admits a temporal operand of every class or refuses every one.** The classes are a Date in six formats (`yyyy-MM-dd`, `dd.MM.yyyy`, `yyyy-MM`, `yyyy`, `MM-dd`, `MM`), a Time, a DateTime declared with the stamp and with the clock format, a `yyyy-MM` DateFragment, a DateRange, and a Date under each partial precision on each of the three complete-date formats. Each operand stands beside a twin of its own declaration, so a cross-operand format gate, such as `FieldValuesNotUnique`'s single format or the field-list date walk's component agreement ([§6.2](#62-partially-known-dates)), is not asked. Number, String and Enumeration controls are admitted wherever the operator takes them. Column D of [the operator reference](14-operator-reference.md#temporal-operand-gate) cites this table.
+
+| Operators | Other temporal operand | Partially known Date | DateRange |
+|---|---|---|---|
+| the seven field-presence predicates; the five group-presence predicates over field operands; `FirstFilledValue`; a `RepetitionNotUnique` key | admitted | admitted | admitted |
+| `FieldValuesNotUnique` | admitted | admitted | `MVK_ONLY_STRING_ENUM_NUMBER_DATE_ALLOWED` |
+| `NumberOfDifferentValues` | admitted | `MVK_PARTIAL_DATE_NOT_ALLOWED` | `MVK_ONLY_STRING_ENUM_NUMBER_CMP_DATE_ALLOWED` |
+| `[F]` | admitted | `MVK_INVALID_DATE_TYPE` | admitted |
+| `ValueAsDate` | `MVK_INVALID_DATE_TYPE_FOR_OP` | admitted | `MVK_INVALID_DATE_TYPE_FOR_OP` |
+| `FieldValueIncludedInValueList` and `FieldValueNotIncludedInValueList` with a bracketed field member | `MVK_ONLY_STRING_ENUM_NUMBER_ALLOWED` | `MVK_INVALID_DATE_TYPE` | `MVK_ONLY_STRING_ENUM_NUMBER_ALLOWED` |
+| the value-list forms with a String literal member, the three quantified ones included | `MVK_ONLY_STRING_ENUM_NUMBER_ALLOWED` | `MVK_ONLY_STRING_ENUM_NUMBER_ALLOWED` | `MVK_ONLY_STRING_ENUM_NUMBER_ALLOWED` |
+| `PatternMatched`, `PatternViolated` | `MVK_INVALID_TYPE_FOR_PATTERN_COMPARISON` | `MVK_INVALID_DATE_TYPE` | `MVK_INVALID_TYPE_FOR_PATTERN_COMPARISON` |
+| the four tolerance comparisons | `MVK_INVALID_TYPE_FOR_TOLERANCE_OP` | `MVK_INVALID_DATE_TYPE` | `MVK_INVALID_TYPE_FOR_TOLERANCE_OP` |
+| `Abs`, `RoundDown`, `RoundUp` and `RoundAccounting` over `[F]`; a `SumOfTerms` term | `MVK_NO_NUMBER` | `MVK_INVALID_DATE_TYPE` | `MVK_NO_NUMBER` |
+| `AbsValue`, `Sum`, `SumOfProducts`, `FieldValueAsString`; `NumberOfValueInFields` with a Number literal | `MVK_NO_NUMBER` | `MVK_NO_NUMBER` | `MVK_NO_NUMBER` |
+| `NumberOfValueInFields` with a String literal | `MVK_NO_STRING_OR_ENUM` | `MVK_NO_STRING_OR_ENUM` | `MVK_NO_STRING_OR_ENUM` |
+| `Length` | `MVK_NO_STRING` | `MVK_NO_STRING` | `MVK_NO_STRING` |
+| `+` over `[F]` | `MVK_NO_STRING_OR_NUMBER_FOR_ADD` | `MVK_INVALID_DATE_TYPE` | `MVK_NO_STRING_OR_NUMBER_FOR_ADD` |
+| `RangeAsString`, `RangeAsNumber` | `MVK_INVALID_TYPE` | `MVK_INVALID_TYPE` | `MVK_INVALID_TYPE` |
+| `FieldValueAsNumber` | `MVK_NO_CONVERT_IN_NUMBER` | `MVK_NO_CONVERT_IN_NUMBER` | `MVK_NO_CONVERT_IN_NUMBER` |
+| a category read | `MVK_NO_ENUMERATION` | `MVK_NO_ENUMERATION` | `MVK_NO_ENUMERATION` |
+
+The bracket read refuses a partially known Date first wherever it stands, which is why an operator over `[F]` reports that class for one.
+
+**No temporal declaration is a component of `Date(...)` or `Time(...)`, except a `yyyy` field at Date's complete-Year position** ([§3.1](#31-date)): every other class draws `MVK_WRONG_DATE_FORMAT_FOR_OP` at every position. `DateFromDateTime` and `TimeFromDateTime` admit the stamp format alone, refusing every other temporal class with `MVK_WRONG_DATE_FORMAT_FOR_OP` and a DateRange with `MVK_NO_DATE`. A partial precision exists only on the three complete-date formats ([data model §1.2](01-data-model.md#12-model-consistency-rules)), so no partially known Date reaches a constructor position or a projection.
+
+Measured scope: one operand class per row, under full rule checks; a semantic-index read of a temporal field is unmeasured.
+
+Sources: [FC2 sweep](../docs/sources/kernel-31-calibration-probes.md#src-fc2-temporal-operand-gates).
 
 ---
 

@@ -1,0 +1,1226 @@
+{
+ "header": {
+  "id": "Fc2D_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "Fc2D_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Kf",
+     "name": "Kf",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Kf/Anchor",
+        "name": "Anchor",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DFull",
+        "name": "DFull",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DFull2",
+        "name": "DFull2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DDot",
+        "name": "DDot",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DDot2",
+        "name": "DDot2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DYm",
+        "name": "DYm",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DYm2",
+        "name": "DYm2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DY",
+        "name": "DY",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DY2",
+        "name": "DY2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DMd",
+        "name": "DMd",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DMd2",
+        "name": "DMd2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DM",
+        "name": "DM",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DM2",
+        "name": "DM2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Tm",
+        "name": "Tm",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Tm2",
+        "name": "Tm2",
+        "Field": {
+         "fieldType": {
+          "type": "TimeType",
+          "TimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DTs",
+        "name": "DTs",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DTs2",
+        "name": "DTs2",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DTc",
+        "name": "DTc",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/DTc2",
+        "name": "DTc2",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PDay",
+        "name": "PDay",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PDay2",
+        "name": "PDay2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PMon",
+        "name": "PMon",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "MONTH_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PMon2",
+        "name": "PMon2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "MONTH_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PYear",
+        "name": "PYear",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PYear2",
+        "name": "PYear2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PDayDot",
+        "name": "PDayDot",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PDayDot2",
+        "name": "PDayDot2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM.yyyy",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PDayC",
+        "name": "PDayC",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/PDayC2",
+        "name": "PDayC2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyyMMdd",
+           "datePrecision": "DAY_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Frag",
+        "name": "Frag",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "yyyy-MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Frag2",
+        "name": "Frag2",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "yyyy-MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Rng",
+        "name": "Rng",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy-MM-dd",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Rng2",
+        "name": "Rng2",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "yyyy-MM-dd",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Num",
+        "name": "Num",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Num2",
+        "name": "Num2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Str",
+        "name": "Str",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Str2",
+        "name": "Str2",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/StrD",
+        "name": "StrD",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 2,
+           "pattern": "[0-9]+",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Digits."
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/StrD2",
+        "name": "StrD2",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 2,
+           "pattern": "[0-9]+",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Digits."
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Enu",
+        "name": "Enu",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "A",
+             "labels": [
+              {
+               "locale": "en_US",
+               "label": "A"
+              }
+             ]
+            },
+            {
+             "value": "B",
+             "labels": [
+              {
+               "locale": "en_US",
+               "label": "B"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Kf/Enu2",
+        "name": "Enu2",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "A",
+             "labels": [
+              {
+               "locale": "en_US",
+               "label": "A"
+              }
+             ]
+            },
+            {
+             "value": "B",
+             "labels": [
+              {
+               "locale": "en_US",
+               "label": "B"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Kf/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DFull",
+           "name": "DFull",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DFull2",
+           "name": "DFull2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DDot",
+           "name": "DDot",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "dd.MM.yyyy"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DDot2",
+           "name": "DDot2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "dd.MM.yyyy"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DYm",
+           "name": "DYm",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DYm2",
+           "name": "DYm2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DY",
+           "name": "DY",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DY2",
+           "name": "DY2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DMd",
+           "name": "DMd",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DMd2",
+           "name": "DMd2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DM",
+           "name": "DM",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DM2",
+           "name": "DM2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Tm",
+           "name": "Tm",
+           "Field": {
+            "fieldType": {
+             "type": "TimeType",
+             "TimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Tm2",
+           "name": "Tm2",
+           "Field": {
+            "fieldType": {
+             "type": "TimeType",
+             "TimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DTs",
+           "name": "DTs",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "yyyy-MM-dd'T'HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DTs2",
+           "name": "DTs2",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "yyyy-MM-dd'T'HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DTc",
+           "name": "DTc",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/DTc2",
+           "name": "DTc2",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PDay",
+           "name": "PDay",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PDay2",
+           "name": "PDay2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PMon",
+           "name": "PMon",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "MONTH_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PMon2",
+           "name": "PMon2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "MONTH_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PYear",
+           "name": "PYear",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "YEAR_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PYear2",
+           "name": "PYear2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd",
+              "datePrecision": "YEAR_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PDayDot",
+           "name": "PDayDot",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "dd.MM.yyyy",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PDayDot2",
+           "name": "PDayDot2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "dd.MM.yyyy",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PDayC",
+           "name": "PDayC",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyyMMdd",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/PDayC2",
+           "name": "PDayC2",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyyMMdd",
+              "datePrecision": "DAY_OPTIONAL"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Frag",
+           "name": "Frag",
+           "Field": {
+            "fieldType": {
+             "type": "DateFragmentType",
+             "DateFragmentType": {
+              "formatOfFragment": "yyyy-MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Frag2",
+           "name": "Frag2",
+           "Field": {
+            "fieldType": {
+             "type": "DateFragmentType",
+             "DateFragmentType": {
+              "formatOfFragment": "yyyy-MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Rng",
+           "name": "Rng",
+           "Field": {
+            "fieldType": {
+             "type": "DateRangeType",
+             "DateRangeType": {
+              "format": "yyyy-MM-dd",
+              "rangeSeparator": "/"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Rng2",
+           "name": "Rng2",
+           "Field": {
+            "fieldType": {
+             "type": "DateRangeType",
+             "DateRangeType": {
+              "format": "yyyy-MM-dd",
+              "rangeSeparator": "/"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Num",
+           "name": "Num",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Num2",
+           "name": "Num2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Str",
+           "name": "Str",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Str2",
+           "name": "Str2",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/StrD",
+           "name": "StrD",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 2,
+              "pattern": "[0-9]+",
+              "errorMessage": [
+               {
+                "locale": "en_US",
+                "text": "Digits."
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/StrD2",
+           "name": "StrD2",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {
+              "maxLength": 2,
+              "pattern": "[0-9]+",
+              "errorMessage": [
+               {
+                "locale": "en_US",
+                "text": "Digits."
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Enu",
+           "name": "Enu",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "A"
+                 }
+                ]
+               },
+               {
+                "value": "B",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "B"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Kf/Rows/Enu2",
+           "name": "Enu2",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "A"
+                 }
+                ]
+               },
+               {
+                "value": "B",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "B"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

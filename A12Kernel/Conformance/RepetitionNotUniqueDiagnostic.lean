@@ -137,8 +137,7 @@ example :
 /-! ## Accepted controls
 
 Each names a shape the classes above must not claim: one key, two keys in the same repeatable group,
-and a Number key — the last because the local error type has an `unsupportedKeyKind` arm whose class
-no measured row covers, and Number is measured *admitted*. -/
+and a Number key, which is measured *admitted*. -/
 
 example : diagnostic? (key ["Probe", "Rows"] "RowVal") = none := by
   native_decide
