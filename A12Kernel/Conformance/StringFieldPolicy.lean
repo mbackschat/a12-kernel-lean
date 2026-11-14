@@ -132,10 +132,11 @@ example :
       declaration.toStringValueField? = some { id := 1 } := by
   native_decide
 
+/- A declared source outside the built-in regular fragment, here an inline flag, fails closed there. -/
 example :
     let declaration := {
       (stringDeclaration { maxLength := some 15 }) with
-      stringPatternSource := some "[0-9]*" }
+      stringPatternSource := some "(?i)[0-9]+" }
     declaration.toStringValueField? = some { id := 1 } ∧
       declaration.checkRaw (.parsed (.str "123")) = malformedCheckedCell := by
   native_decide

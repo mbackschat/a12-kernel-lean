@@ -120,7 +120,7 @@ private def library (source actual : String) : Option (K × K) := do
 example : library "abc" "abc" = some (.tru, .fls) ∧
     library "def" "abc" = some (.fls, .tru) ∧
     library "(?<=abc)" "(?<=abc)" = none ∧
-    admission "[Rows/Tag] PatternMatched \"abc\"" = .refused none := by native_decide
+    admission "[Rows/Tag] PatternMatched \"a(?=bc)\"" = .refused none := by native_decide
 
 example : admission (pattern "PatternMatched") { HavingFixture.model with fields := HavingFixture.model.fields.map fun field =>
       if field.id == 3 then { field with stringValueMode := .raw } else field } != .admitted ∧

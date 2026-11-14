@@ -1,0 +1,32 @@
+{
+ "model": "PatU-noReqV.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "v12",
+   "documentInline": {
+    "P": {
+     "V": "12"
+    }
+   }
+  },
+  {
+   "name": "v13",
+   "documentInline": {
+    "P": {
+     "V": "13"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

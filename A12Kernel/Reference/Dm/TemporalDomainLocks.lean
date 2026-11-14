@@ -70,11 +70,13 @@ as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
 def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
   let language ← Language.ofCode? dm.conditionLanguage
   let validated ← validatedDocument world dm doc
+  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
     match finding with
     | .leadingOrTrailingSpace => some "blank"
     | .required => some "mandatoryField"
-    | other => other.fixedFormalErrorCode?
+    | other => other.fixedFormalErrorCode? <|>
+        recomputedFormalCode dm.flat prepared.patterns placement other
   let generated ← dm.computations.mapM (·.generatedRule? language)
   let messages ← (dm.rules ++ generated).flatMapM fun rule => do
     let checkedRule ← (checkValidationRule dm language rule world).toOption

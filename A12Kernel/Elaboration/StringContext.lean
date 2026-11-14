@@ -8,8 +8,8 @@ Ordinary declared patterns and registered custom validators are mutually exclusi
 
 namespace A12Kernel
 
-/-- Compile the closed ASCII profiles without a host regex capability. Every other source is beyond
-this compiler, not rejected Java syntax. -/
+/-- Compile the built-in profiles and the regular Java-pattern fragment without a host regex capability.
+Every other source is beyond this compiler, not rejected Java syntax. -/
 def builtinStringPatternCompiler : StringPatternCompiler := fun source =>
   match locallyExecutableStringPatternMatcher? source with
   | some matcher => .compiled matcher

@@ -1,0 +1,1006 @@
+{
+ "header": {
+  "id": "PSweep_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PSweep_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Lit",
+        "name": "Lit",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "abc",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Lit"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Alt",
+        "name": "Alt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a|b|",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Alt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AltBt",
+        "name": "AltBt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(a|ab)(c|bcd)(d*)",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AltBt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Star",
+        "name": "Star",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(ab)*c",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Star"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NcPlus",
+        "name": "NcPlus",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(?:ab)+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "NcPlus"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Opt",
+        "name": "Opt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a?b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Opt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Lazy",
+        "name": "Lazy",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a*?b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Lazy"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Exact",
+        "name": "Exact",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a{2}",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Exact"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AtLeast",
+        "name": "AtLeast",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a{2,}",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AtLeast"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Between",
+        "name": "Between",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a{1,3}",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Between"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Zero",
+        "name": "Zero",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a{0}b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Zero"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EmptyIter",
+        "name": "EmptyIter",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(a?)*b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EmptyIter"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EmptyAltPlus",
+        "name": "EmptyAltPlus",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(a|)+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EmptyAltPlus"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/MinEmpty",
+        "name": "MinEmpty",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(a?){3}",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "MinEmpty"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/LazyBound",
+        "name": "LazyBound",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a{1,3}?a",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "LazyBound"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Dot",
+        "name": "Dot",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a.b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Dot"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DotTwo",
+        "name": "DotTwo",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": ".{2}",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "DotTwo"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NegNl",
+        "name": "NegNl",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a[^b]c",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "NegNl"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Digit",
+        "name": "Digit",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\d+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Digit"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NonDigit",
+        "name": "NonDigit",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\D+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "NonDigit"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Word",
+        "name": "Word",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\w+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Word"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NonWord",
+        "name": "NonWord",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\W",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "NonWord"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Space",
+        "name": "Space",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\sb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Space"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NonSpace",
+        "name": "NonSpace",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\S+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "NonSpace"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/ClassPre",
+        "name": "ClassPre",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[\\d\\s]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "ClassPre"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NegPre",
+        "name": "NegPre",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[^\\d]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "NegPre"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Range",
+        "name": "Range",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[a-cx-z]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Range"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Neg",
+        "name": "Neg",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[^a-c]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Neg"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DashEnd",
+        "name": "DashEnd",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[a-]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "DashEnd"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DashStart",
+        "name": "DashStart",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[-a]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "DashStart"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Upper",
+        "name": "Upper",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[A-Z]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Upper"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/LowerCase",
+        "name": "LowerCase",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[a-z]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "LowerCase"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/ClassEsc",
+        "name": "ClassEsc",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[\\]\\-\\\\]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "ClassEsc"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/ClassMeta",
+        "name": "ClassMeta",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[.+*?(){}|$^]+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "ClassMeta"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscDot",
+        "name": "EscDot",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\.b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscDot"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscBs",
+        "name": "EscBs",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\\\b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscBs"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscTab",
+        "name": "EscTab",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\tb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscTab"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscNl",
+        "name": "EscNl",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscNl"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscCr",
+        "name": "EscCr",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\rb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscCr"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscCrLf",
+        "name": "EscCrLf",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\r\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscCrLf"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Hex",
+        "name": "Hex",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\x41\\u0042",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Hex"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/EscPunct",
+        "name": "EscPunct",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\-\\#\\@\\!",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "EscPunct"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Unicode",
+        "name": "Unicode",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\u00e4+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Unicode"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Space2",
+        "name": "Space2",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Space2"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Anch",
+        "name": "Anch",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "^abc$",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Anch"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AnchEnd",
+        "name": "AnchEnd",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "abc$",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AnchEnd"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AnchAlt",
+        "name": "AnchAlt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "^a$|^b$",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AnchAlt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/LenMax",
+        "name": "LenMax",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a+",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "LenMax"
+            }
+           ],
+           "maxLength": 2
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -86,7 +86,17 @@ example : (builtinStringPatternCompiler "[0-9]+").matcher?.map (fun matcher =>
       (":", false), ("١", false), ("１", false), ("1A", false)].all
       fun (value, expected) => matcher value == expected) = some true := by native_decide
 
-example : ["[A-Z]*", "[A-Z]{3}", "[a-z]+", "[A-Za-z]+", "[A-Z]+$", "("].all
+example : (["[A-Z]*", "[A-Z]{3}", "[a-z]+", "[A-Za-z]+", "[A-Z]+$"].map fun source =>
+    (builtinStringPatternCompiler source).matcher?.map (fun matcher =>
+      ["", "ABC", "AB", "abc", "Abc"].map matcher)) =
+    [some [true, true, true, false, false], some [false, true, false, false, false],
+      some [false, false, false, true, false], some [false, true, true, true, true],
+      some [false, true, true, false, false]] := by native_decide
+
+/- Sources outside the regular fragment stay with an injected host compiler: Java rejects the first, and
+the others need lookahead, a backreference, a boundary, an inline flag, a Unicode property, a possessive
+quantifier, a class intersection, a bound above 1000 or an anchor away from a top-level alternative's edge. -/
+example : ["(", "a(?=b)", "(a)\\1", "\\bA", "(?i)a", "\\P{L}", "a++", "[a-z&&b]", "a{1001}", "a$b", "(^a)"].all
     (fun source => (builtinStringPatternCompiler source).matcher?.isNone) = true := by native_decide
 
 example : [StringPatternOp.matched, .violated].all (fun op =>

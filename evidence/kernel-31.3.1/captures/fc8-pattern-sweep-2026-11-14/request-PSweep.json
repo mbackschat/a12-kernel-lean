@@ -1,0 +1,232 @@
+{
+ "model": "PSweep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "r0",
+   "documentInline": {
+    "P": {
+     "Lit": "abc",
+     "Alt": "a",
+     "AltBt": "abcd",
+     "Star": "c",
+     "NcPlus": "ab",
+     "Opt": "b",
+     "Lazy": "b",
+     "Exact": "a",
+     "AtLeast": "a",
+     "Between": "a",
+     "Zero": "b",
+     "EmptyIter": "b",
+     "EmptyAltPlus": "a",
+     "MinEmpty": "a",
+     "LazyBound": "aa",
+     "Dot": "axb",
+     "DotTwo": "\ud83d\ude00",
+     "NegNl": "a\nc",
+     "Digit": "123",
+     "NonDigit": "ab",
+     "Word": "a_Z9",
+     "NonWord": "-",
+     "Space": "a b",
+     "NonSpace": "ab",
+     "ClassPre": "1 2",
+     "NegPre": "ab",
+     "Range": "abz",
+     "Neg": "xyz",
+     "DashEnd": "a-",
+     "DashStart": "-a",
+     "Upper": "ABC",
+     "LowerCase": "abc",
+     "ClassEsc": "]-\\",
+     "ClassMeta": ".+*?(){}|$^",
+     "EscDot": "a.b",
+     "EscBs": "a\\b",
+     "EscTab": "a\tb",
+     "EscNl": "a\nb",
+     "EscCr": "a\rb",
+     "EscCrLf": "a\r\nb",
+     "Hex": "AB",
+     "EscPunct": "-#@!",
+     "Unicode": "\u00e4\u00e4",
+     "Space2": "a b",
+     "Anch": "abc",
+     "AnchEnd": "abc",
+     "AnchAlt": "a",
+     "LenMax": "aa"
+    }
+   }
+  },
+  {
+   "name": "r1",
+   "documentInline": {
+    "P": {
+     "Lit": "xabc",
+     "Alt": "b",
+     "AltBt": "abc",
+     "Star": "abc",
+     "NcPlus": "abab",
+     "Opt": "ab",
+     "Lazy": "aaab",
+     "Exact": "aa",
+     "AtLeast": "aa",
+     "Between": "aaa",
+     "Zero": "ab",
+     "EmptyIter": "ab",
+     "EmptyAltPlus": "aa",
+     "MinEmpty": "aa",
+     "LazyBound": "aaaa",
+     "Dot": "a\nb",
+     "DotTwo": "ab",
+     "NegNl": "a\rc",
+     "Digit": "\u0661\u0662",
+     "NonDigit": "a1",
+     "Word": "\u00e9",
+     "NonWord": "\u00e9",
+     "Space": "a\tb",
+     "NonSpace": "a b",
+     "ClassPre": "1\n2",
+     "NegPre": "a1",
+     "Range": "d",
+     "Neg": "xa",
+     "DashEnd": "-",
+     "DashStart": "b",
+     "Upper": "AbC",
+     "LowerCase": "ABC",
+     "ClassEsc": "a",
+     "ClassMeta": "a",
+     "EscDot": "axb",
+     "EscBs": "ab",
+     "EscTab": "a b",
+     "EscNl": "a\r\nb",
+     "EscCr": "a\r\nb",
+     "EscCrLf": "a\nb",
+     "Hex": "ab",
+     "EscPunct": "x",
+     "Unicode": "a\u0308",
+     "Space2": "a  b",
+     "Anch": "abc\n",
+     "AnchEnd": "abc\n",
+     "AnchAlt": "b",
+     "LenMax": "aaa"
+    }
+   }
+  },
+  {
+   "name": "r2",
+   "documentInline": {
+    "P": {
+     "Lit": "abcx",
+     "Alt": "ab",
+     "AltBt": "acd",
+     "Star": "ababc",
+     "NcPlus": "aba",
+     "Opt": "aab",
+     "Lazy": "aaa",
+     "Exact": "aaa",
+     "AtLeast": "aaaaa",
+     "Between": "aaaa",
+     "EmptyIter": "aab",
+     "EmptyAltPlus": "b",
+     "MinEmpty": "aaa",
+     "LazyBound": "aaaaa",
+     "Dot": "a\rb",
+     "DotTwo": "\ud83d\ude00x",
+     "NegNl": "abc",
+     "Digit": "\uff11",
+     "NonDigit": "\u0661",
+     "Word": "a-b",
+     "NonWord": "_",
+     "Space": "a\nb",
+     "NonSpace": "\u00a0",
+     "ClassPre": "1a",
+     "Range": "B",
+     "Neg": "\ud83d\ude00",
+     "DashEnd": "b",
+     "Upper": "\u00c4",
+     "EscNl": "a\rb",
+     "Unicode": "\u00c4",
+     "Anch": "xabc",
+     "AnchAlt": "ab",
+     "LenMax": "b"
+    }
+   }
+  },
+  {
+   "name": "r3",
+   "documentInline": {
+    "P": {
+     "Lit": "ab",
+     "Alt": "c",
+     "AltBt": "abd",
+     "Star": "abac",
+     "NcPlus": "b",
+     "EmptyIter": "a",
+     "MinEmpty": "aaaa",
+     "Dot": "a\r\nb",
+     "NegNl": "a\ud83d\ude00c",
+     "Digit": "12a",
+     "Space": "a\u000bb"
+    }
+   }
+  },
+  {
+   "name": "r4",
+   "documentInline": {
+    "P": {
+     "Lit": "abcabc",
+     "Dot": "a\u0085b",
+     "NegNl": "axc",
+     "Space": "a\fb"
+    }
+   }
+  },
+  {
+   "name": "r5",
+   "documentInline": {
+    "P": {
+     "Dot": "a\u2028b",
+     "Space": "a\u00a0b"
+    }
+   }
+  },
+  {
+   "name": "r6",
+   "documentInline": {
+    "P": {
+     "Dot": "a\u2029b",
+     "Space": "a\u2003b"
+    }
+   }
+  },
+  {
+   "name": "r7",
+   "documentInline": {
+    "P": {
+     "Dot": "a\tb",
+     "Space": "a\rb"
+    }
+   }
+  },
+  {
+   "name": "r8",
+   "documentInline": {
+    "P": {
+     "Dot": "a\ud83d\ude00b"
+    }
+   }
+  },
+  {
+   "name": "r9",
+   "documentInline": {
+    "P": {
+     "Dot": "a\u00e9b"
+    }
+   }
+  }
+ ]
+}

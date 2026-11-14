@@ -1,0 +1,32 @@
+{
+ "model": "PatCrlfU-noReqV.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "crlf",
+   "documentInline": {
+    "P": {
+     "V": "a\r\nb"
+    }
+   }
+  },
+  {
+   "name": "lf",
+   "documentInline": {
+    "P": {
+     "V": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

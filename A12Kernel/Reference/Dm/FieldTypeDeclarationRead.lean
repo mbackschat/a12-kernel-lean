@@ -349,9 +349,9 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
 /-- The notifications every element's declaration raises, each as its capture label and the
 element path, or the one unbuilt-model label with an empty path: the converter's sentences, field types and
 bodies, element and group names, group declarations, rule and computation names, and the repertoire of
-element annotations and field messages. The Java pattern compilation is the host's and has no default: the closed ASCII
-profiles of `builtinStringPatternCompiler` refuse Java-valid sources they cannot execute, which this
-check would report as invalid patterns. -/
+element annotations, field messages and declared patterns. The Java pattern compilation is the host's and
+has no default: `builtinStringPatternCompiler` refuses Java-valid sources outside its regular fragment, which
+this check would report as invalid patterns. -/
 def fieldTypeDeclarationNotifications (json : Json) (compilePattern : StringPatternCompiler)
     (charset : LegalCharset := .defaultBmp) : Except String (List (String × String)) := do
   let frame ← bindModelFrame json

@@ -1,0 +1,55 @@
+{
+ "model": "PatHaving.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "code",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "A1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lower",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "a1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "a1"
+      },
+      {
+       "X": "B2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

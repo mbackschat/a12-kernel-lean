@@ -1,0 +1,276 @@
+import A12Kernel.Reference.Dm.TemporalDomainLocks
+import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+
+/-! # Declared patterns and pattern conditions against kernel 31.3.1
+
+The [pattern sweep](../../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/MANIFEST.sha256)
+declares one String field per pattern of the regular Java fragment, line breaks permitted, and fills
+every field of a row with one candidate value, so a `stringFalschesMuster` finding at a field reads as a
+non-match there. Its rows separate whole-value anchoring, backtracking across alternatives, empty
+iterations, bounded and reluctant quantifiers, the dot's five excluded line terminators, the ASCII-only
+`\d`, `\s` and `\w`, class ranges, negation, edge dashes and escapes, CRLF normalization ahead of the
+match, inert outer anchors, the missing canonical equivalence of a precomposed letter, and a length
+bound read after the pattern. Lean's built-in compiler now runs every one of those sources, and each
+row agrees field by field, charset refusals of the astral candidates included.
+
+The [control capture](../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/MANIFEST.sha256)
+holds Q2 sample controls over a root `P`:
+
+| Control | Mechanism | Accepted |
+|---|---|---|
+| PatSat | a declared shape beside a forbidden prefix | `AB12` only |
+| PatU | two pattern conditions covering every nonempty value | none, `V` being required |
+| PatDeclU | the declared `[0-9]+` against a rule demanding a letter | none; the declared pattern is a member |
+| PatDotNl, PatDotU | a dot that must fail between `a` and `b` | each line terminator; with line breaks refused only NEL and LS of those tried |
+| PatCrlfU | a declared pattern requiring CR LF | none, CR LF being normalized first |
+| PatAsciiU | a declared `\d+` beside a ban on ASCII digits | none, `\d` being ASCII |
+| PatViolEmpty | `PatternViolated` over a value that must stay empty | the empty document |
+| PatEmptyU | an empty condition pattern reached behind a true guard | none, the reached call failing its rule |
+| PatHaving | pattern conditions inside two `Having` filters | one `A1` row |
+| PatComp | a pattern condition as a computation's precondition | both values; the outcome differs |
+| PatFvn | `FieldValueAsNumber` over a String declared `[0-9]+` of length at most 3, required to be 12 and three long | `012` only |
+
+A removal model drops one rule, the requiredness or the declared pattern with its message; each leaves
+a satisfiable model, so every dropped member belongs to its control's irreducible explanation. -/
+
+namespace A12Kernel.Dm.PatternControlLocks
+
+open Lean TemporalDomainLocks
+
+private def sweepModel : String :=
+  include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/PSweep.json"
+private def sweepRequest : String :=
+  include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/request-PSweep.json"
+private def sweepArtifact : String :=
+  include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/artifact-PSweep.json"
+
+private def sortPairs (pairs : List (String × String)) : List (String × String) :=
+  (pairs.toArray.qsort fun a b => a.1 < b.1 || (a.1 == b.1 && a.2 < b.2)).toList
+
+/-- Per field, the formal finding codes of one fully checked document on the Lean document route. -/
+private def leanFieldCodes (world : World) (dm : DmModel) (doc : Json) : Option (List (String × String)) := do
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let locale ← (localeKey "en_US").toOption
+  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
+  let checked ← (checkDocument prepared locale input.data).toOption
+  let validated ← checked.fullValidationDocument.toOption
+  validated.checkedCells.flatMapM fun placement => do
+    let declaration ← dm.flat.fields.find? (·.id == placement.address.field)
+    placement.cell.findings.mapM fun finding => do
+      let code ← finding.fixedFormalErrorCode? <|>
+        recomputedFormalCode dm.flat prepared.patterns placement finding
+      pure (declaration.name, code)
+
+/-- Per field, the codes of an artifact row's first engine; `none` when the engines disagree. -/
+private def kernelFieldCodes (row : Json) : Option (List (String × String)) := do
+  if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
+  let engine ← (row.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
+  let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
+  messages.toList.mapM fun message => do
+    let field ← (message.getObjValAs? String "field").toOption
+    let code ← (message.getObjValAs? String "code").toOption
+    pure ((field.splitOn "/").getLastD field, code)
+
+/-- Per sweep row, whether Lean's per-field codes equal the Kernel's, with the number of fields checked. -/
+private def sweepAgreement : Option (List (String × Bool × Nat)) := do
+  let dm ← ((parseModelJson sweepModel).bind (readModel ·)).toOption
+  let request ← (Json.parse sweepRequest).toOption
+  let artifact ← (Json.parse sweepArtifact).toOption
+  let world := SampleAcceptanceCapture.requestWorld request
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let .obj cells ← (doc.getObjVal? "P").toOption | none
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    let kernel ← kernelFieldCodes kernelRow
+    let lean ← leanFieldCodes world dm doc
+    pure (name, sortPairs kernel == sortPairs lean, cells.toList.length)
+
+/-- Every sweep row agrees field by field: 48 patterns over ten rows, 152 filled cells. -/
+example : sweepAgreement.map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 152) := by
+  native_decide
+
+private def controls : List (String × Capture) := [
+  ("PatSat",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatSat.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatSat.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatSat.json" }),
+  ("PatU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatU.json" }),
+  ("PatU-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatU-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatU-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatU-noReqV.json" }),
+  ("PatU-noEven",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatU-noEven.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatU-noEven.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatU-noEven.json" }),
+  ("PatU-noOdd",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatU-noOdd.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatU-noOdd.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatU-noOdd.json" }),
+  ("PatDeclU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatDeclU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatDeclU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatDeclU.json" }),
+  ("PatDeclU-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatDeclU-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatDeclU-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatDeclU-noReqV.json" }),
+  ("PatDeclU-noNeedLetter",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatDeclU-noNeedLetter.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatDeclU-noNeedLetter.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatDeclU-noNeedLetter.json" }),
+  ("PatDeclU-noPattern",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatDeclU-noPattern.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatDeclU-noPattern.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatDeclU-noPattern.json" }),
+  ("PatDotNl",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatDotNl.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatDotNl.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatDotNl.json" }),
+  ("PatDotU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatDotU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatDotU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatDotU.json" }),
+  ("PatCrlfU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatCrlfU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatCrlfU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatCrlfU.json" }),
+  ("PatCrlfU-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatCrlfU-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatCrlfU-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatCrlfU-noReqV.json" }),
+  ("PatCrlfU-noPattern",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatCrlfU-noPattern.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatCrlfU-noPattern.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatCrlfU-noPattern.json" }),
+  ("PatAsciiU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatAsciiU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatAsciiU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatAsciiU.json" }),
+  ("PatAsciiU-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatAsciiU-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatAsciiU-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatAsciiU-noReqV.json" }),
+  ("PatAsciiU-noForbidAscii",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatAsciiU-noForbidAscii.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatAsciiU-noForbidAscii.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatAsciiU-noForbidAscii.json" }),
+  ("PatAsciiU-noPattern",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatAsciiU-noPattern.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatAsciiU-noPattern.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatAsciiU-noPattern.json" }),
+  ("PatViolEmpty",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatViolEmpty.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatViolEmpty.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatViolEmpty.json" }),
+  ("PatEmptyU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatEmptyU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatEmptyU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatEmptyU.json" }),
+  ("PatEmptyU-noReqW",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatEmptyU-noReqW.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatEmptyU-noReqW.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatEmptyU-noReqW.json" }),
+  ("PatEmptyU-noEmptyPat",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatEmptyU-noEmptyPat.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatEmptyU-noEmptyPat.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatEmptyU-noEmptyPat.json" }),
+  ("PatHaving",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatHaving.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatHaving.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatHaving.json" }),
+  ("PatFvn",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatFvn.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatFvn.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatFvn.json" })]
+
+/-- The accepted rows of one control: those both engines answer with no message. -/
+private def accepted (c : Capture) : Option (List String) := do
+  let artifact ← (Json.parse c.artifact).toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let names ← observed.toList.filterMapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let engines ← (row.getObjValAs? (Array Json) "engines").toOption
+    let silent := engines.all fun engine =>
+      ((engine.getObjValAs? (Array Json) "messages").toOption.map (·.isEmpty)) == some true
+    pure (if silent then some name else none)
+  pure names
+
+/-- Every control row agrees with the Kernel on its codes through the Lean document route. -/
+example : controls.all (fun (_, c) => ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true) := by
+  native_decide
+
+/-- The accepted rows of each control, as the table above states them. -/
+example : controls.map (fun (name, c) => (name, (accepted c).getD [])) = [
+    ("PatSat", ["ab12"]),
+    ("PatU", []),
+    ("PatU-noReqV", ["none"]),
+    ("PatU-noEven", ["v13"]),
+    ("PatU-noOdd", ["v12"]),
+    ("PatDeclU", []),
+    ("PatDeclU-noReqV", ["none"]),
+    ("PatDeclU-noNeedLetter", ["digits"]),
+    ("PatDeclU-noPattern", ["letter"]),
+    ("PatDotNl", ["nl", "cr", "nel", "ls"]),
+    ("PatDotU", ["nel", "ls"]),
+    ("PatCrlfU", []),
+    ("PatCrlfU-noReqV", ["none"]),
+    ("PatCrlfU-noPattern", ["crlf", "lf"]),
+    ("PatAsciiU", []),
+    ("PatAsciiU-noReqV", ["none"]),
+    ("PatAsciiU-noForbidAscii", ["ascii"]),
+    ("PatAsciiU-noPattern", ["arabic"]),
+    ("PatViolEmpty", ["none"]),
+    ("PatEmptyU", []),
+    ("PatEmptyU-noReqW", ["none"]),
+    ("PatEmptyU-noEmptyPat", ["wOnly", "wv"]),
+    ("PatHaving", ["code"]),
+    ("PatFvn", ["s012"])] := by
+  native_decide
+
+private def computation : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatComp.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/request-PatComp.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/artifact-PatComp.json" }
+
+/-- The pattern precondition decides the computed outcome: `xa` computes `Flag` and `ya` leaves it
+uncomputed, Lean agreeing with both strategies, and with the stored rows' validation codes. -/
+example : ComputeCapture.agreed computation.model computation.request computation.artifact &&
+    ((rows computation).map (·.all fun (_, _, k, l) => k == l)) == some true := by
+  native_decide
+
+private def admission : List (String × String) := [
+  ("PAdm-AEmoji", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmoji.json"),
+  ("PAdm-AMax", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AMax.json"),
+  ("PAdm-AEmojiBad", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiBad.json"),
+  ("PAdm-ABad", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-ABad.json"),
+  ("PAdm-AEmojiClass", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiClass.json"),
+  ("PAdm-AEmojiEsc", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiEsc.json")]
+
+/-- The declaration labels Lean's built-in compiler reports for one admission model. -/
+private def labels (model : String) : Option (List String) := do
+  let json ← (parseModelJson model).toOption
+  let reported ← (fieldTypeDeclarationNotifications json builtinStringPatternCompiler).toOption
+  pure (reported.map (·.1))
+
+/-- A supplementary character in a declared pattern draws the field's repertoire notification and
+withholds the pattern class, `U+10FFFF` included; an unclosed group draws the pattern class, here as a
+source outside the built-in fragment rather than as Java's own rejection; the escape `\x{1F600}` is
+admitted. -/
+example : admission.map (fun (name, model) => (name, labels model)) = [
+    ("PAdm-AEmoji", some ["codeless:supplementary-character"]),
+    ("PAdm-AMax", some ["codeless:supplementary-character"]),
+    ("PAdm-AEmojiBad", some ["codeless:supplementary-character"]),
+    ("PAdm-ABad", some ["MVK_PATTERN_INVALID"]),
+    ("PAdm-AEmojiClass", some ["codeless:supplementary-character"]),
+    ("PAdm-AEmojiEsc", some [])] := by
+  native_decide
+
+end A12Kernel.Dm.PatternControlLocks

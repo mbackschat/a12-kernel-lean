@@ -1,0 +1,56 @@
+{
+ "model": "PatDotNl.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "V": "axb"
+    }
+   }
+  },
+  {
+   "name": "nl",
+   "documentInline": {
+    "P": {
+     "V": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "cr",
+   "documentInline": {
+    "P": {
+     "V": "a\rb"
+    }
+   }
+  },
+  {
+   "name": "nel",
+   "documentInline": {
+    "P": {
+     "V": "a\u0085b"
+    }
+   }
+  },
+  {
+   "name": "ls",
+   "documentInline": {
+    "P": {
+     "V": "a\u2028b"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

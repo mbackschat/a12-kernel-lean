@@ -244,6 +244,7 @@ import A12Kernel.Reference.Dm.RequirednessSampleControlLocks
 import A12Kernel.Reference.Dm.GlobalRoleLocks
 import A12Kernel.Reference.Dm.OperatorShapeLocks
 import A12Kernel.Reference.Dm.OperatorControlLocks
+import A12Kernel.Reference.Dm.PatternControlLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 

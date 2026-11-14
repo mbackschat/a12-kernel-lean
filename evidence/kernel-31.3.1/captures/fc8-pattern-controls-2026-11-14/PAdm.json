@@ -1,0 +1,159 @@
+{
+ "header": {
+  "id": "PAdm_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PAdm_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/AEmoji",
+        "name": "AEmoji",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\ud83d\ude00+",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AEmoji"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AMax",
+        "name": "AMax",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\udbff\udfff",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AMax"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AEmojiBad",
+        "name": "AEmojiBad",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(\ud83d\ude00",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AEmojiBad"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/ABad",
+        "name": "ABad",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "(",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "ABad"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AEmojiClass",
+        "name": "AEmojiClass",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[\ud83d\ude00a]",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AEmojiClass"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/AEmojiEsc",
+        "name": "AEmojiEsc",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "\\x{1F600}",
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "AEmojiEsc"
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

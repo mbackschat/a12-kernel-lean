@@ -1,0 +1,48 @@
+{
+ "model": "PatFvn.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "s12",
+   "documentInline": {
+    "P": {
+     "S": "12"
+    }
+   }
+  },
+  {
+   "name": "s012",
+   "documentInline": {
+    "P": {
+     "S": "012"
+    }
+   }
+  },
+  {
+   "name": "s120",
+   "documentInline": {
+    "P": {
+     "S": "120"
+    }
+   }
+  },
+  {
+   "name": "s0012",
+   "documentInline": {
+    "P": {
+     "S": "0012"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

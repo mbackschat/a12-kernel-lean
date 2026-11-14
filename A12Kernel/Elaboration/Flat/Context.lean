@@ -1,4 +1,5 @@
 import A12Kernel.Elaboration.Flat.Condition
+import A12Kernel.Elaboration.JavaPatternParse
 
 /-! # Checked flat runtime context construction -/
 
@@ -10,7 +11,8 @@ structure RawFlatContext where
 def malformedCheckedCell : CheckedCell :=
   { rawPresent := true, parsed := none, findings := [.malformed] }
 
-/-- Recognize the empty source and closed ASCII profiles; wider sources require an injected host compiler. -/
+/-- Recognize the empty source, the closed ASCII profiles and every source in the regular Java-pattern
+fragment; a source outside the fragment requires an injected host compiler. -/
 def locallyExecutableStringPatternMatcher? (source : String) :
     Option (String → Bool) :=
   if source.isEmpty then
@@ -20,9 +22,9 @@ def locallyExecutableStringPatternMatcher? (source : String) :
   else if source == asciiUppercasePatternSource then
     some matchesAsciiUppercasePattern
   else
-    none
+    (JavaPattern.parse? source).map JavaPattern.matchesWhole
 
-/-- Resolve a declaration through the closed ASCII profiles. Wider admitted sources remain available only through the prepared pattern capability. -/
+/-- Resolve a declaration through the built-in profiles and fragment. Admitted sources outside them remain available only through the prepared pattern capability. -/
 def FlatFieldDecl.executableStringPatternMatcher?
     (declaration : FlatFieldDecl) : Option (String → Bool) :=
   declaration.stringPatternSource.bind locallyExecutableStringPatternMatcher?

@@ -1,0 +1,99 @@
+{
+ "header": {
+  "id": "PatHaving_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PatHaving_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedCode",
+        "name": "NeedCode",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/X",
+         "errorCode": "NeedCode",
+         "errorCondition": "NoFieldFilled(Rows*/X Having [Rows/X] PatternMatched \"[A-Z][0-9]\")",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedCode"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ForbidLower",
+        "name": "ForbidLower",
+        "Rule": {
+         "errorEntityRelPath": "../Rows/X",
+         "errorCode": "ForbidLower",
+         "errorCondition": "AtLeastOneFieldFilled(Rows*/X Having [Rows/X] PatternMatched \".*[a-z].*\")",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ForbidLower"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "model": "PatAsciiU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ascii",
+   "documentInline": {
+    "P": {
+     "V": "12"
+    }
+   }
+  },
+  {
+   "name": "arabic",
+   "documentInline": {
+    "P": {
+     "V": "\u0661\u0662"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

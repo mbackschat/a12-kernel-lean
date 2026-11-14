@@ -1,0 +1,33 @@
+{
+ "model": "PatEmptyU-noReqW.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "wOnly",
+   "documentInline": {
+    "P": {
+     "W": "w"
+    }
+   }
+  },
+  {
+   "name": "wv",
+   "documentInline": {
+    "P": {
+     "W": "w",
+     "V": "v"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

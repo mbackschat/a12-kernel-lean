@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-14-17"></a>
+### SPEC-2026-11-14-17 — A declared pattern runs under Java's default flags; a supplementary character in its source draws the repertoire notification
+
+- `status`: pending
+- `canonical`: [spec/06 §7](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s default-flag paragraph and its supplementary-source bullet, and [spec/01 §1.1](../spec/01-data-model.md#the-models-own-texts-meet-the-default-charset)'s field row and surrogates bullet.
+- `delta`: the dot refuses LF, CR, NEL, LS and PS; `\d`, `\s` and `\w` are ASCII-only; no canonical equivalence applies; reluctance and outer anchors change no whole-value answer; a supplementary character anywhere in a declared pattern, `U+10FFFF` included, draws the field's codeless repertoire notification in place of `MVK_PATTERN_INVALID`, even when Java rejects the source.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [pattern sweep](sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) and [pattern controls](sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls).
+- `acceptance`: a12-dmkits' interpreter agrees with the sweep's ten rows field by field and the controls' 81 rows, and its model check gives the admission models' notifications, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-16"></a>
 ### SPEC-2026-11-14-16 — The group-list pair over any starred field is the field-fill quantifier; further refusals and resolved reads
 

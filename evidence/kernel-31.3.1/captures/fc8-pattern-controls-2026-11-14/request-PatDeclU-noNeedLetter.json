@@ -1,0 +1,32 @@
+{
+ "model": "PatDeclU-noNeedLetter.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "digits",
+   "documentInline": {
+    "P": {
+     "V": "12"
+    }
+   }
+  },
+  {
+   "name": "letter",
+   "documentInline": {
+    "P": {
+     "V": "1a"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

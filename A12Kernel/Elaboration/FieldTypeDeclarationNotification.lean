@@ -408,7 +408,10 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
   let minLength := MemberReading.length true declaration.minLength
   let maxLength := MemberReading.length true declaration.maxLength
   let hasPattern := declaration.pattern.any fun pattern => !pattern.isEmpty
-  let patternRefused := declaration.pattern.any fun pattern =>
+  -- A supplementary scalar in the source draws the repertoire notification and withholds the pattern
+  -- class, `U+10FFFF` included, which a message exempts (`PAdm` of the FC8 admission capture).
+  let patternRepertoire := declaration.pattern.any hasSupplementaryScalar
+  let patternRefused := !patternRepertoire && declaration.pattern.any fun pattern =>
     !pattern.isEmpty && classifyStringPattern compilePattern pattern != .admitted
   let carrier := if hasPattern then FieldMessageCarrier.stringPattern else .stringNoPattern
   refusals [minLength, maxLength] ++
@@ -420,6 +423,7 @@ private def stringNotifications (compilePattern : StringPatternCompiler) (contex
     raiseIf (declaration.lineBreaksPermitted && maxLength == .admitted 1) .lineBreakAndMaxLengthOne ++
     raiseIf (minExceedsMax minLength maxLength) .minLengthBiggerMaxLength ++
     raiseIf patternRefused .patternInvalid ++
+    raiseIf patternRepertoire .supplementaryCharacter ++
     hintValueNotifications context minLength maxLength declaration.hintList ++
     messageNotifications context carrier declaration.messages
 
@@ -649,9 +653,9 @@ private def enumerationNotifications (context : FieldTypeContext)
 /-! ## The judgement of one field -/
 
 /-- The notifications the field's type declaration raises, or the unbuilt-model outcome. The pattern
-admission needs the host's Java compilation, so the compiler is a parameter; the closed ASCII profiles
-of `builtinStringPatternCompiler` refuse Java-valid sources they cannot execute, which this law would
-then report as invalid patterns. Identical notifications collapse to one. -/
+admission needs the host's Java compilation, so the compiler is a parameter; `builtinStringPatternCompiler`
+refuses Java-valid sources outside its regular fragment, which this law would then report as invalid
+patterns. Identical notifications collapse to one. -/
 def FieldTypeDeclaration.judge (compilePattern : StringPatternCompiler) (context : FieldTypeContext) :
     FieldTypeDeclaration → FieldTypeJudgement
   | .string declaration =>

@@ -1,0 +1,32 @@
+{
+ "model": "PatViolEmpty.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "num",
+   "documentInline": {
+    "P": {
+     "V": "1"
+    }
+   }
+  },
+  {
+   "name": "txt",
+   "documentInline": {
+    "P": {
+     "V": "a"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

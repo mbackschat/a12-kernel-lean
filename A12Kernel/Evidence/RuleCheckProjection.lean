@@ -340,23 +340,7 @@ def nativeCaptures : List (String × String × String) := [
 
 /-- Divergent rows and the obligation that owns each. -/
 def deferred : List (String × String) :=
-  (["comparison-entry-gates/observations.json#groupregex",
-    "comparison-entry-gates/observations2.json#violatedcontrol",
-    "parser-static-legality-sweep/ops2-obs.json#Q07",
-    "comparison-entry-gates/observations.json#regex",
-    "field-value-read-remaining-sites/observations-grid.json#p5",
-    "pattern-and-key-resolver-classes/obs.json#pm-ctl",
-    "pattern-and-key-resolver-classes/obs.json#pm-ctlrel",
-    "pattern-and-key-resolver-classes/obs.json#pm-unique",
-    "pattern-and-key-resolver-classes/obs.json#pv-ctl",
-    "pattern-and-key-resolver-classes/obs-locus.json#pm-rowlocus",
-    "pattern-and-key-resolver-classes/obs-locus.json#pm-rowlocus-abs",
-    "pattern-and-key-resolver-classes/obs-review.json#pv-unique",
-    "pattern-and-key-resolver-classes/obs-review.json#pv-rowlocus",
-    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pm-Str",
-    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pv-Str",
-    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pm-StrD",
-    "fc2-temporal-operand-gates-2026-11-14/ops-obs.json#pv-StrD"].map (·, "host pattern compiler, SG7")) ++
+  (["comparison-entry-gates/observations.json#regex"].map (·, "host pattern compiler, SG7")) ++
   -- On kernel 31.1.1 the empty-token model's own rules compare against `""`, which is no literal there, so
   -- every row of that batch carries their classes; this projection checks only the requested rule, whose
   -- own refusal of `""` rows s01, s02 and s05 compare.
