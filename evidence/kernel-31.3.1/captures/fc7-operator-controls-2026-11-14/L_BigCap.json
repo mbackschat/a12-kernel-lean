@@ -1,0 +1,203 @@
+{
+ "header": {
+  "id": "L_BigCap_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "L_BigCap_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 150,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/Rows/Z",
+           "name": "Z",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NGF",
+        "name": "NGF",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "NGF",
+         "errorCondition": "FieldFilled(T) And NoGroupFilled(Rows*/X Having FieldNotFilled(Rows/Y))",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NFF",
+        "name": "NFF",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "NFF",
+         "errorCondition": "FieldFilled(T) And NoFieldFilled(Rows*/X Having FieldNotFilled(Rows/Y))",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NFF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ALOG",
+        "name": "ALOG",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "ALOG",
+         "errorCondition": "FieldFilled(T) And AtLeastOneGroupFilled(Rows*/X Having FieldNotFilled(Rows/Y))",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ALOG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ALOF",
+        "name": "ALOF",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "ALOF",
+         "errorCondition": "FieldFilled(T) And AtLeastOneFieldFilled(Rows*/X Having FieldNotFilled(Rows/Y))",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ALOF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SotF",
+        "name": "SotF",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "SotF",
+         "errorCondition": "FieldFilled(T) And SumOfTerms(Rows* Having FieldNotFilled(Rows/X), [Rows/Y] + 1) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SotF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SotU",
+        "name": "SotU",
+        "Rule": {
+         "errorEntityRelPath": "../T",
+         "errorCode": "SotU",
+         "errorCondition": "FieldFilled(T) And SumOfTerms(Rows*, [Rows/Y] + 1) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SotU"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

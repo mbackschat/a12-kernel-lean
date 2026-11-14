@@ -23,7 +23,8 @@ irreducible explanation: each does but `ReqK` beside `GqNo` and `CatU`, whose `N
 empty root. The mixed-list models measure the group-list pair beside its field-fill twin over
 the same list: a starred field beside a fixed group, a plain field, a starred group or another group's
 starred field, filtered or not. The pair and its twin agree in codes, types and both pointer lists on
-every document. The eight computation models carry the same shapes as computation operations and
+every document. L_BigCap repeats the filtered pair, its twin and the filtered `SumOfTerms` over a
+capacity-150 group, above the reopened product of 100 where a filter may skip unoccupied slots. The eight computation models carry the same shapes as computation operations and
 preconditions. Every row agrees with the Kernel on its codes through the Lean document route, and every
 computation row on its computed outcomes, both strategies agreeing. -/
 
@@ -164,6 +165,10 @@ private def admitted : List (String × Capture) := [
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/VadSat.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/request-VadSat.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/artifact-VadSat.json" }),
+  ("L_BigCap",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/L_BigCap.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/request-L_BigCap.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/artifact-L_BigCap.json" }),
   ("M_ALOFmix",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/M_ALOFmix.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc7-operator-controls-2026-11-14/request-M_ALOFmix.json"
@@ -228,15 +233,15 @@ private def admitted : List (String × Capture) := [
 private def allRows : Option (List (String × List (String × String × List String × List String))) :=
   admitted.mapM fun (name, capture) => (rows capture).map (name, ·)
 
-/-- Every row of the 48 rule models has the Kernel's codes on the Lean document route. -/
+/-- Every row of the 49 rule models has the Kernel's codes on the Lean document route. -/
 example : (allRows.map fun ms => (ms.map (·.2.length), ms.all (·.2.all fun (_, _, k, l) => k == l))) =
-    some ([8, 8, 8, 8, 8, 8, 8, 6, 6, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 5, 5, 5, 5, 7, 6, 6, 7, 7, 5, 7, 7, 5, 5, 7, 7, 5, 5, 7, 7, 7, 5], true) := by
+    some ([8, 8, 8, 8, 8, 8, 8, 6, 6, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 5, 5, 5, 5, 7, 6, 6, 7, 7, 7, 5, 7, 7, 5, 5, 7, 7, 5, 5, 7, 7, 7, 5], true) := by
   native_decide
 
 /-- The names of each control's accepted rows, those with no message. -/
 private def accepted : Option (List (String × List String)) :=
   allRows.map (·.filterMap fun (model, rs) =>
-    if model.startsWith "M_" then none
+    if model.startsWith "M_" || model.startsWith "L_" then none
     else some (model, rs.filterMap fun (name, _, codes, _) => if codes.isEmpty then some name else none))
 
 /-- Each contradictory control accepts no listed document, each removal of an explanation member accepts
@@ -286,6 +291,20 @@ private def codesOf (model : String) : Option (List (List String)) := do
 example : [("NGFmix", "NFFmix"), ("ALOmix", "ALOFmix"), ("NGFmixU", "NFFmixU"), ("ALOmixU", "ALOFmixU"),
     ("NGFsg", "NFFsg"), ("ALOsg", "ALOFsg"), ("NGF2", "NFF2")].all
     (fun (pair, twin) => (codesOf ("M_" ++ pair)).isSome && codesOf ("M_" ++ pair) == codesOf ("M_" ++ twin)) := by
+  native_decide
+
+/-- Per row of the capacity-150 model, its name and Kernel codes. -/
+private def bigRows : Option (List (String × List String)) := do
+  let (_, rs) ← (← allRows).find? (·.1 == "L_BigCap")
+  pure (rs.map fun (name, _, codes, _) => (name, codes))
+
+/-- Above a reopened product of 100 the pair still fires exactly where its twin does, and the filtered
+`SumOfTerms` adds only instantiated rows: one row with `Y` 0 sums 1, where 150 slots would sum 150. -/
+example : (bigRows.map fun rs => (rs.all fun (_, k) =>
+      k.contains "NGF" == k.contains "NFF" && k.contains "ALOG" == k.contains "ALOF",
+    rs.map fun (name, k) => (name, k.contains "SotF"))) =
+    some (true, [("empty", false), ("oneY0", false), ("oneZ", false), ("x", false), ("xY", false),
+      ("row120x", true), ("row120xy", true)]) := by
   native_decide
 
 private def computations : List (String × Capture) := [

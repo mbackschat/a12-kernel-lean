@@ -67,7 +67,10 @@ namespace CheckedSumOfTerms
 
 /-- The in-capacity rows the term is evaluated at. An unfiltered entity keeps every row of its
 topology. A filtered one keeps the candidates the filter selects that lie in capacity: a row beyond the
-declared repeatability is never kept, even by a filter that would keep it. -/
+declared repeatability is never kept, even by a filter that would keep it. The filter scans densely up
+to a reopened product of 100 and skips unoccupied slots above it; either way only the topology's rows
+are kept, as the Kernel adds only instantiated rows over a capacity-150 group (FC7 control capture,
+2026-11-14). -/
 private def validationRows (checked : CheckedSumOfTerms model) (document : CheckedDocument model)
     (outer : Env) (topology : ResolvedStarTopology) (world : Option World) :
     Except CheckedAddressingError (List Env) := do
@@ -75,7 +78,7 @@ private def validationRows (checked : CheckedSumOfTerms model) (document : Check
   | none => pure topology.environments
   | some filter => do
       let traversal ← (model.filterTraversal checked.source.path
-        (document.filterRows.getD document.source.instantiatedRows) outer .requireSmall).mapError .addressing
+        (document.filterRows.getD document.source.instantiatedRows) outer .sparse).mapError .addressing
       let selected ← filter.condition.selectEnvironmentsResolving
         (document.resolvingCorrelationContextWithRead document.readDeclared world) outer
         traversal.candidates traversal.occupancy
