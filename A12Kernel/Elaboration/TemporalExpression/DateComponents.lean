@@ -52,6 +52,7 @@ def elaborateScalarDateLeaf (model : FlatModel) (rowGroup : GroupPath)
 
 def scalarDateFault : ConstructedDateEvaluationFault → ScalarTemporalEvaluationFault
   | .stringNotConvertible _ _ => .componentNumberInvalid
+  | .dateOutOfRange _ => .temporalValueFailure
   | _ => .calendarUnavailable
 
 def readScalarDateLeaf (phase : Phase) (context : ScalarComputationContext) :

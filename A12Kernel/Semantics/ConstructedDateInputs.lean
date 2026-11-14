@@ -26,6 +26,9 @@ inductive ConstructedDateComponentFault where
   | nowWorldRequired
   | nowUnavailable (zoneId : String)
   | profileDateUnsupported (zoneId : String) (parts : DateParts)
+  /-- A real label whose local midnight lies outside the runtime's millisecond `Date`: a reached runtime
+  failure, not an unreal Date (spec/05 §3.1). -/
+  | dateOutOfRange (parts : DateParts)
   deriving Repr, DecidableEq
 
 /-- A checked component before cause-free construction classification. -/
@@ -310,27 +313,40 @@ def ResolvedConstructedDateComponents.evaluateComponentsWith [Monad m] (checked 
                 (availableAmount? day) (availableAmount? month)
                 (availableAmount? year))
 
+/-- The constructor calendar's largest year. That calendar refuses a later one before forming any
+instant, so it reads as unreal rather than failing; a host calendar source reading, unmeasured on the
+Kernel since only the extensible String alternative reaches it (spec/05 §3.1). -/
+def constructedDateMaxYear : Int := 292278994
+
+/-- Resolve a real label at local midnight in the selected profile: `none` when the zone skips that
+midnight or the year exceeds `constructedDateMaxYear`, either leaving the Date unreal, and a runtime
+failure when the instant leaves the millisecond `Date`, as a construction past year 292278994's
+August 17 does (spec/05 §3.1). -/
 def ResolvedConstructedDateComponents.resolveFreshInstant (checked : ResolvedConstructedDateComponents Source)
-    (parts : DateParts) : Option Instant :=
-  (checked.profile.resolveCalendarLabel? {
-    parts, time := { hour := 0, minute := 0, second := 0, valid := by decide } }).filter fun instant =>
-      decide (-9223372036854775808 ≤ instant.epochMillis ∧ instant.epochMillis ≤ 9223372036854775807)
+    (parts : DateParts) : Except ConstructedDateComponentFault (Option Instant) :=
+  if constructedDateMaxYear < parts.year then pure none else
+  match checked.profile.resolveCalendarLabel? {
+      parts, time := { hour := 0, minute := 0, second := 0, valid := by decide } } with
+  | none => pure none
+  | some instant => if instant.fitsRuntimeDate then pure (some instant) else throw (.dateOutOfRange parts)
 
 def ResolvedConstructedDateComponents.applyProfileReality (checked : ResolvedConstructedDateComponents Source) :
-    ConstructedDateObservation → ConstructedDateObservation
-  | .resolved (.real parts) => if (checked.resolveFreshInstant parts).isSome then .resolved (.real parts) else .resolved .unreal
-  | observation => observation
+    ConstructedDateObservation → Except ConstructedDateComponentFault ConstructedDateObservation
+  | .resolved (.real parts) => do
+      pure (if (← checked.resolveFreshInstant parts).isSome then .resolved (.real parts) else .resolved .unreal)
+  | observation => pure observation
 
 /-- Preserve incomplete versus unreal provenance when turning a constructed label into a Date
 value; the selected instant is resolved once for all consumers (spec/05 §3). -/
 def ResolvedConstructedDateComponents.finishValue (checked : ResolvedConstructedDateComponents Source) :
-    ConstructedDateObservation → ConstructedDateValue
-  | .unavailable cause => .unavailable cause
-  | .resolved (.real parts) => match checked.resolveFreshInstant parts with
-      | some instant => .value instant parts false
-      | none => .noValue false
-  | .resolved .incomplete => .noValue true
-  | .resolved .unreal => .noValue false
-  | .resolved .unknown => .unavailable .malformed
+    ConstructedDateObservation → Except ConstructedDateComponentFault ConstructedDateValue
+  | .unavailable cause => pure (.unavailable cause)
+  | .resolved (.real parts) => do
+      match ← checked.resolveFreshInstant parts with
+      | some instant => pure (.value instant parts false)
+      | none => pure (.noValue false)
+  | .resolved .incomplete => pure (.noValue true)
+  | .resolved .unreal => pure (.noValue false)
+  | .resolved .unknown => pure (.unavailable .malformed)
 
 end A12Kernel

@@ -136,7 +136,9 @@ private def evalConstructedDateAddressed
     read := fun field => ((cells.find? (·.1 == field)).map (·.2)).getD malformedCheckedCell
     world := context.scalar.fields.world }
   let observation ← (source.evaluateScalarValidity .validation selected
-    (filtered := OrderedNumericValidationAtom.filteredAmountReader context)).mapError (fun _ => .temporalUnavailable)
+    (filtered := OrderedNumericValidationAtom.filteredAmountReader context)).mapError (fun
+      | .temporalValueFailure => .temporalValueFailure
+      | _ => .temporalUnavailable)
   pure ((observation.validityVerdict operation).toOption.getD .unknown)
 
 /-- Partial relevance is independent of String omission: an unavailable operand never becomes

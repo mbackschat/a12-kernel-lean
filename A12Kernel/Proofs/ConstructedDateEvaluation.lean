@@ -55,10 +55,14 @@ theorem checkedConstructedDateComponents_evaluateValue_real
     CheckedConstructedDateComponents.evaluateValueWith
   unfold CheckedConstructedDateComponents.evaluateComponents at observed
   rw [observed]
-  simp only [bind, Except.bind, CheckedConstructedDateComponents.finishValue]
-  have h := Except.ok.inj resolved
-  simp only [ResolvedConstructedDateComponents.finishValue, h]
-  rfl
+  unfold CheckedConstructedDateComponents.resolveFreshInstant at resolved
+  cases h : checked.resolved.resolveFreshInstant parts with
+  | error error => simp [h, Except.mapError] at resolved
+  | ok found =>
+      simp only [h, Except.mapError, Except.ok.injEq] at resolved
+      subst resolved
+      simp [bind, Except.bind, CheckedConstructedDateComponents.finishValue,
+        ResolvedConstructedDateComponents.finishValue, h, Except.mapError, pure, Except.pure]
 
 /-- A checked Base-Year extraction delegates to its configured direct or range-selected Date source and cannot consult document state. -/
 theorem checkedConstructedDateBaseYearExtractor_read

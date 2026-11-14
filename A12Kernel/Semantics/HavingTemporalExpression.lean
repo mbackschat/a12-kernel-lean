@@ -228,7 +228,7 @@ private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option In
       | .unavailable cause => pure (.unknown cause)
       | _ =>
           if relevance == .nonRelevant then pure (.value .nonRelevant true)
-          else pure (components.finishValue observation).asScalarTemporalOperand
+          else pure (← (components.finishValue observation).mapError context.constructedDateFault).asScalarTemporalOperand
   | .timeLiteral value => pure (.value (.time value) true)
   | .dateTimeLiteral value => do
       let some instant := profile.resolveStoredLabel? value | throw context.temporalValueFailure
@@ -354,7 +354,7 @@ def observeConstructedDate (source : HavingConstructedDate) (phase : Phase)
   | .unavailable cause => pure (.unavailable cause)
   | _ =>
       if relevance == .nonRelevant then pure (.resolved .unknown)
-      else pure (source.components.applyProfileReality observation)
+      else (source.components.applyProfileReality observation).mapError context.constructedDateFault
 
 def readNumeric (source : HavingTemporalExpression) (part : TemporalNumericPart) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame)

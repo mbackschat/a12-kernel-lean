@@ -312,6 +312,20 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: `AddYears` only; era-crossing `AddMonths` and `AddDays`, DateTime sources, component-omitting Date targets and the exact millisecond bound are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-boundary-2026-11-14/MANIFEST.sha256) SHA-256 `9f188773d21cbc4268832fc24948ccb44d371f3d841494e620d1a46661d990ef`.
 
+<a id="src-fc2-constructor-boundaries"></a>
+#### On kernel 31.3.1 a constructed Date starts at year 1 and fails where its midnight leaves the millisecond range, measured 2026-11-14
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; ten `:adapter:kernelProbe` requests of one row each observing `validateFull` at the clock `2000-01-01T00:00:00Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`:
+  - `origin`: the seven `year-…` and `boundary-…` models and requests are a12-dmkits' FC2 constructor probes from its message `a12-dmkits-agent-20261114T161844Z-fc2-constructor-boundaries`, measured there on an uncommitted source and re-run unchanged on the pin; the three others are authored by script after them.
+  - `year`: `year-y-true` and `year-y-false` hold a Number `Year` at y 0 and 1 and the rule `Valid(Date("01", "01", Year))` or `Invalid(…)`.
+  - `boundary`: for `Day` `2024-06-01` and a Number `MonthDay` 31 under UTC, `boundary-less`, `boundary-valid` and `boundary-invalid` construct `Date(MonthDay, "12", YearFromDate(AddYears(Day, 292276970)))`, December 31 of year 292278994, under `< [Day]`, `Valid` and `Invalid`.
+  - `edge`: `edge-in` and `edge-out` construct `Date(MonthDay, "08", …)` of the same year under `Valid` with `MonthDay` 17 and 18, and `unreal-past` `Date(MonthDay, "09", …)` with 31; a first draft with constant Day and Month was refused `MVK_ONLY_CONSTANTS_USED` by the model check and is not retained.
+- `runtime`: year 0 is unreal and year 1 real; `edge-in` fires through its condition, referencing `Day` and `MonthDay`; the three `boundary-…` rows and `edge-out` raise during evaluation and fire `VALUE` with empty reference and fill lists; `unreal-past` fires nothing, its label unreal.
+- `local`: Lean read every real label whose midnight left the range as unreal, so `<` and `Valid` fired nothing and `Invalid` fired through its condition; the construction now raises the reached value failure ([`ConstructedDateInputs`](../../A12Kernel/Semantics/ConstructedDateInputs.lean)), and [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) locks every row's messages and their runtime-failure origin.
+- `limits`: UTC only; the computation arm, other zones, years below 1 other than 0 and years above 292278994, which no model the probe can author reaches, are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/MANIFEST.sha256) SHA-256 `5f1e3ddf66d86d83a1f06f89b15cd4ae355f44541b91a1b71b672cf1d20f89f1`.
+
 <a id="src-fc6-global-role"></a>
 #### On kernel 31.3.1 the global role leaves full validation unchanged, measured 2026-11-14
 

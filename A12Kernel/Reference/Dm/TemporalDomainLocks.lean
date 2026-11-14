@@ -55,17 +55,21 @@ private def worlds : List Capture := [
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomU1500.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU1500.json" }]
 
-/-- The formal finding codes and then the message codes of the authored rules and of each computation's
-generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
-as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
-def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
-  let language ← Language.ofCode? dm.conditionLanguage
+/-- One document fully validated on the Lean document route; `none` where Lean refuses it. -/
+private def validatedDocument (world : World) (dm : DmModel) (doc : Json) : Option (CheckedDocument dm.flat) := do
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
   let locale ← (localeKey "en_US").toOption
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let checked ← (checkDocument prepared locale input.data).toOption
-  let validated ← checked.fullValidationDocument.toOption
+  checked.fullValidationDocument.toOption
+
+/-- The formal finding codes and then the message codes of the authored rules and of each computation's
+generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
+as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
+def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+  let language ← Language.ofCode? dm.conditionLanguage
+  let validated ← validatedDocument world dm doc
   let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
     match finding with
     | .leadingOrTrailingSpace => some "blank"
@@ -431,6 +435,92 @@ landing at year -2000 stores `2001-06-01` and one at year 0 errors as year 1. -/
 example : (eraShifts.mapM baseYearRows).map (·.map fun rows => (rows.length, rows.all fun (_, codes, outcomes) =>
       codes == some true && outcomes)) =
     some [(16, true), (16, true), (8, true), (8, true)] := by
+  native_decide
+
+
+/-! ## Date construction past the first year and past the millisecond range
+
+The [constructor capture](../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/MANIFEST.sha256)
+constructs, under UTC, `Date("01", "01", Year)` at years 0 and 1, and a Date whose year is that of
+`2024-06-01` shifted by 292276970 years, 292278994, on December 31 under `<`, `Valid` and `Invalid`, on
+August 17 and 18, the last day whose midnight fits the millisecond `Date` and the first that does not, and
+on the unreal September 31. -/
+
+private def constructions : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/year-0-true.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-year-0-true.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-year-0-true.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/year-0-false.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-year-0-false.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-year-0-false.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/year-1-true.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-year-1-true.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-year-1-true.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/year-1-false.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-year-1-false.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-year-1-false.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/boundary-less.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-boundary-less.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-boundary-less.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/boundary-valid.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-boundary-valid.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-boundary-valid.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/boundary-invalid.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-boundary-invalid.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-boundary-invalid.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/edge-in.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-edge-in.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-edge-in.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/edge-out.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-edge-out.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-edge-out.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/unreal-past.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/request-unreal-past.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-constructor-boundaries-2026-11-14/artifact-unreal-past.json" }]
+
+/-- Per row: its name and the authored rules' messages on the Kernel and in Lean, each as its code and
+whether it reports a runtime failure. The Kernel reports one with empty reference and fill lists, and
+every captured condition reads a field, which a message of the condition names. -/
+private def constructionRows (c : Capture) :
+    Option (List (String × List (String × Bool) × List (String × Bool))) := do
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let request ← (Json.parse c.request).toOption
+  let artifact ← (Json.parse c.artifact).toOption
+  let world := SampleAcceptanceCapture.requestWorld request
+  let language ← Language.ofCode? dm.conditionLanguage
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    if (kernelRow.getObjValAs? Bool "enginesAgree").toOption != some true then none
+    let engine ← (kernelRow.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
+    let kernel ← (engine.getObjValAs? (Array Json) "messages").toOption >>= (·.toList.mapM fun message => do
+      let referenced ← (message.getObjValAs? (Array Json) "referenced").toOption
+      let fill ← (message.getObjValAs? (Array Json) "fillToFix").toOption
+      pure ((← (message.getObjValAs? String "code").toOption), referenced.isEmpty && fill.isEmpty))
+    let validated ← validatedDocument world dm doc
+    let lean ← dm.rules.flatMapM fun rule => do
+      let checkedRule ← (checkValidationRule dm language rule world).toOption
+      let messages ← (runValidationRule world validated checkedRule).toOption
+      pure (messages.map fun message => (message.errorCode, message.origin == .runtimeFailure))
+    pure (name, kernel, lean)
+
+/-- Year 0 is unreal and year 1 real; a real label whose midnight leaves the millisecond `Date` fails every
+rule reaching it, whatever the operator, while the day before it is real and an unreal label past it stays
+unreal, so reality is judged before the range. -/
+example : (constructions.mapM constructionRows == some [
+    [("year-0-true", [], [])],
+    [("year-0-false", [("DATE_REALITY", false)], [("DATE_REALITY", false)])],
+    [("year-1-true", [("DATE_REALITY", false)], [("DATE_REALITY", false)])],
+    [("year-1-false", [], [])],
+    [("boundary-less", [("RANGE_BOUNDARY", true)], [("RANGE_BOUNDARY", true)])],
+    [("boundary-valid", [("RANGE_BOUNDARY", true)], [("RANGE_BOUNDARY", true)])],
+    [("boundary-invalid", [("RANGE_BOUNDARY", true)], [("RANGE_BOUNDARY", true)])],
+    [("edge-in", [("RANGE_BOUNDARY", false)], [("RANGE_BOUNDARY", false)])],
+    [("edge-out", [("RANGE_BOUNDARY", true)], [("RANGE_BOUNDARY", true)])],
+    [("unreal-past", [], [])]]) = true := by
   native_decide
 
 end A12Kernel.Dm.TemporalDomainLocks

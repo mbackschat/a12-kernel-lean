@@ -27,6 +27,7 @@ inductive ConstructedDateEvaluationFault where
   | nowWorldRequired
   | nowUnavailable (zoneId : String)
   | profileDateUnsupported (zoneId : String) (parts : DateParts)
+  | dateOutOfRange (parts : DateParts)
   deriving Repr, DecidableEq
 
 def ConstructedDateComponentFault.toEvaluationFault : ConstructedDateComponentFault → ConstructedDateEvaluationFault
@@ -40,6 +41,7 @@ def ConstructedDateComponentFault.toEvaluationFault : ConstructedDateComponentFa
   | .nowWorldRequired => .nowWorldRequired
   | .nowUnavailable zone => .nowUnavailable zone
   | .profileDateUnsupported zone parts => .profileDateUnsupported zone parts
+  | .dateOutOfRange parts => .dateOutOfRange parts
 
 namespace CheckedConstructedDateNumberField
 
@@ -217,7 +219,7 @@ namespace CheckedConstructedDateComponents
     parts and resolving it again at a later boundary. -/
 def resolveFreshInstant (checked : CheckedConstructedDateComponents model Source)
     (parts : DateParts) : Except ConstructedDateEvaluationFault (Option Instant) :=
-  pure (checked.resolved.resolveFreshInstant parts)
+  (checked.resolved.resolveFreshInstant parts).mapError ConstructedDateComponentFault.toEvaluationFault
 
 /-- Decide whether one already real proleptic Date also resolves at local midnight in the
     selected profile. The calendar label remains independent of the stored-Date floor,
@@ -266,7 +268,7 @@ def evaluate (checked : CheckedConstructedDateComponents model)
     consumers receive that retained instant rather than resolving `parts` again. -/
 def finishValue (checked : CheckedConstructedDateComponents model Source)
     (observation : ConstructedDateObservation) : Except ConstructedDateEvaluationFault ConstructedDateValue :=
-  pure (checked.resolved.finishValue observation)
+  (checked.resolved.finishValue observation).mapError ConstructedDateComponentFault.toEvaluationFault
 
 def evaluateValueWith (checked : CheckedConstructedDateComponents model Source)
     (readSource : Source → Except ConstructedDateEvaluationFault CheckedConstructedDateComponent)

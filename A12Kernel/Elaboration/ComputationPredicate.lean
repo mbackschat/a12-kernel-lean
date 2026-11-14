@@ -598,7 +598,7 @@ def evalChecked (predicate : CheckedComputationPredicate model)
       let observation ← match source.directComponents? with
         | some direct => (direct.evaluateComponentsWith (fun component =>
             component.readWith .computation context.read context.storedText context.world) >>= direct.applyProfileReality)
-              |>.mapError (fun | .stringNotConvertible _ _ => .valueFailure | _ => .temporalUnavailable)
+              |>.mapError (fun | .stringNotConvertible _ _ | .dateOutOfRange _ => .valueFailure | _ => .temporalUnavailable)
         | none => (source.evaluateScalarValidity .computation context
             (filtered := context.filteredAmountReader model)).mapError (fun
             | .componentNumberInvalid | .temporalValueFailure => .valueFailure

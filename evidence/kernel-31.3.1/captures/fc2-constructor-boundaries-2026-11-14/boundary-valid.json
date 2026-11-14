@@ -1,0 +1,128 @@
+{
+  "header" : {
+    "id" : "parcel-construction-range",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "parcel-construction-range",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "UTC",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Parcel",
+        "name" : "Parcel",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Parcel/Day",
+            "name" : "Day",
+            "Field" : {
+              "fieldType" : {
+                "type" : "DateType",
+                "DateType" : {
+                  "format" : "yyyy-MM-dd"
+                }
+              },
+              "requirednessConfig" : {
+                "mode" : "absoluteOrRelativeToNextRepAncestor"
+              }
+            }
+          }, {
+            "type" : "Field",
+            "id" : "/Parcel/MonthDay",
+            "name" : "MonthDay",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0,
+                  "minValue" : 31,
+                  "maxValue" : 31
+                }
+              },
+              "requirednessConfig" : {
+                "mode" : "absoluteOrRelativeToNextRepAncestor"
+              }
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/KeepYear",
+            "name" : "KeepYear",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "KEEP_Year",
+              "errorCondition" : "YearFromDate(Day) != 2024",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Keep the source date."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/KeepMonth",
+            "name" : "KeepMonth",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "KEEP_Month",
+              "errorCondition" : "MonthFromDate(Day) != 6",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Keep the source date."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/KeepDay",
+            "name" : "KeepDay",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "KEEP_Day",
+              "errorCondition" : "DayFromDate(Day) != 1",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Keep the source date."
+              } ]
+            }
+          }, {
+            "type" : "Rule",
+            "id" : "/Parcel/RangeBoundary",
+            "name" : "RangeBoundary",
+            "Rule" : {
+              "errorEntityRelPath" : "../Day",
+              "errorCode" : "RANGE_BOUNDARY",
+              "errorCondition" : "Valid(Date(MonthDay, \"12\", YearFromDate(AddYears(Day, 292276970))))",
+              "severity" : "ERROR",
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Observe the constructed date."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

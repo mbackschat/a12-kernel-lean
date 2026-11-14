@@ -105,6 +105,7 @@ theorem ValidationEvaluationContext.resolveNumericValidationAtom_withoutGroups
 handler catches that failure outside the Boolean tree (spec/05 §3), unlike a missing host input. -/
 def ValidationCondition.addressedValueFailure? : CheckedAddressingError → Option ScalarTemporalEvaluationFault
   | .constructedDate (.stringNotConvertible _ _) => some .componentNumberInvalid
+  | .constructedDate (.dateOutOfRange _) => some .temporalValueFailure
   | .temporalValueFailure => some .temporalValueFailure
   | .typeValidityValueFailure => some (.addressing .typeValidityValueFailure)
   | .stringExpression .emptyPattern => some (.addressing (.stringExpression .emptyPattern))
