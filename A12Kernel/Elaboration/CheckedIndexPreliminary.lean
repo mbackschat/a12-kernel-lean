@@ -371,7 +371,7 @@ private def withoutIndexFindings (checked : CheckedDocument model) : CheckedDocu
 private def applyIndexPreliminaryForGroups
     (checked : CheckedDocument model)
     (selected : FieldId → Bool) (stageNonrepeatable : Bool)
-    (contentField : FieldId → Bool := fun _ => true) :
+    (contentField : Option (FieldId → Bool) := none) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
   let checked := checked.withoutIndexFindings
   let groups := model.repeatableGroups.filter fun group => group.indexField.any selected
@@ -379,10 +379,20 @@ private def applyIndexPreliminaryForGroups
   -- would fire, in every instance of its group; an absent or empty group instance is unaffected, and
   -- the S-value is read there instead (fc3-index-default-2026-11-14, `DNest` and `DRoot`). Every
   -- nomination is affected whether or not this call checks it. `contentField` names the fields whose
-  -- cells count as the nominating group's content: all of them in validation, the referenced ones in a
-  -- compute call, where `DComp`'s key read alone therefore stays a clean empty.
-  let nonrepeatable ← checked.nonrepeatableIndexFindings .full checked.source.instantiatedRows
-    (checked.checkedCells.filter (contentField ·.address.field))
+  -- cells count as the nominating group's content: all of them in validation, where it is absent, the
+  -- referenced ones in a compute call, where `DComp`'s key read alone therefore stays a clean empty.
+  -- A repeatable row below the nomination counts likewise only where `contentField` names a field of
+  -- its group, an empty row included (fc1b-index-layouts-2026-11-15, `LayRowsKey` and `LayRowsRef`).
+  let (rows, cells) := match contentField with
+    | none => (checked.source.instantiatedRows, checked.checkedCells)
+    | some counts =>
+        (checked.source.instantiatedRows.filter fun (row : RowAddr) =>
+          match model.repeatableGroups.find? (fun (group : RepeatableGroupDecl) => group.level == row.group) with
+          | some group => model.fields.any fun (field : FlatFieldDecl) =>
+              counts field.id && group.path.isPrefixOf field.groupPath
+          | none => true,
+         checked.checkedCells.filter fun (placement : CheckedCellPlacement) => counts placement.address.field)
+  let nonrepeatable ← checked.nonrepeatableIndexFindings .full rows cells
   let staged := nonrepeatable.filterMap fun finding => do
     let declaration ← (model.lookupUniqueId finding.address.field).toOption
     let stored ← declaration.indexDefaultStored?
@@ -418,7 +428,7 @@ def applyComputationIndexPreliminary (checked : CheckedDocument model)
     (selectedIndexFields : List FieldId) (referenced : FieldId → Bool) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
   checked.applyIndexPreliminaryForGroups selectedIndexFields.contains (stageNonrepeatable := true)
-    (contentField := referenced)
+    (contentField := some referenced)
 
 end CheckedDocument
 

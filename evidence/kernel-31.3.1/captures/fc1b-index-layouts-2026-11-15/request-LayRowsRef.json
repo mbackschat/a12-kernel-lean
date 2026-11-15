@@ -1,0 +1,48 @@
+{
+ "model": "LayRowsRef.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "empty-row",
+   "documentInline": {
+    "Probe": {
+     "Anc": "h",
+     "N": {
+      "Rows": [
+       {}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "filled-row",
+   "documentInline": {
+    "Probe": {
+     "Anc": "h",
+     "N": {
+      "Rows": [
+       {
+        "X": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "no-row",
+   "documentInline": {
+    "Probe": {
+     "Anc": "h",
+     "N": {}
+    }
+   }
+  }
+ ]
+}

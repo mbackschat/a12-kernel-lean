@@ -46,7 +46,14 @@ beside an unreferenced filled field reads as a clean empty, with no finding, wha
 place; a referenced filled field, through an operation, a precondition, group presence, a subgroup or an operand no
 scan reaches, draws `mandatoryField` and poisons the key; a referenced empty field draws nothing; and a declared
 default is staged where the check would fire, so `GateDefault` computes `A` where `GateDefaultKey`, reading only
-the key, stores nothing. Every row agrees with the Kernel's computed outcomes and formal-error channel on both
+the key, stores nothing.
+
+The [layout capture](../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/MANIFEST.sha256) measures
+the other layouts `indexRoles` admits. A fixed nomination inside a repeatable row, its key read by a computation
+declared in that row, draws the finding beside a filled field of the nomination that no computation references, as
+Lean's account of the row computation's implicit reads predicts; the measurement does not isolate that cause. A repeatable row below
+a fixed nomination counts as content, an empty row included, only when a computation references a field of its group.
+A computed field inside the nomination never counts, read or not, since the call's checks run on its input. Every row agrees with the Kernel's computed outcomes and formal-error channel on both
 strategies; each answer is then judged by Lean alone over the same run of the model. -/
 
 namespace A12Kernel.Dm.ComputationTableAdmissionLocks
@@ -207,6 +214,37 @@ example : [
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-admission-2026-11-15/request-GateNoDefault.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-admission-2026-11-15/artifact-GateNoDefault.json")
     ] == List.replicate 12 true := by
+  native_decide
+
+/-- Each layout model agrees with the Kernel's computed outcomes and formal-error channel on every row, so Lean
+counts a nested nomination's row fields, a row below a nomination only through a referenced field of its group, and
+no computed field. -/
+example : [
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayNestKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayNestKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayNestKey.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayNestOther.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayNestOther.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayNestOther.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayRowsKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayRowsKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayRowsKey.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayRowsRef.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayRowsRef.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayRowsRef.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayCompKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayCompKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayCompKey.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayCompRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayCompRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayCompRead.json")
+    ] == List.replicate 6 true := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableAdmissionLocks

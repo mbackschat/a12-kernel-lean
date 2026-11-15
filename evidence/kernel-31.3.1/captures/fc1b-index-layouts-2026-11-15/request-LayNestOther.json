@@ -1,0 +1,70 @@
+{
+ "model": "LayNestOther.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "row-content-key-absent",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "N": {
+        "Alt": 5,
+        "V": "v"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rows-content-key-empty-filled",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "N": {
+        "Alt": 5,
+        "V": "v",
+        "K": ""
+       }
+      },
+      {
+       "N": {
+        "Alt": 5,
+        "K": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "row-group-empty",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "N": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "row-no-group",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {}
+     ]
+    }
+   }
+  }
+ ]
+}
