@@ -1,0 +1,57 @@
+{
+ "model": "PUnk.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "aV",
+   "documentInline": {
+    "P": {
+     "V": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "aVW",
+   "documentInline": {
+    "P": {
+     "V": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "awVW",
+   "documentInline": {
+    "P": {
+     "V": "a",
+     "W": 1
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  }
+ ]
+}

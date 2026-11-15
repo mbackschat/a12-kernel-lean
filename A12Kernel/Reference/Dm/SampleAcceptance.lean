@@ -73,4 +73,40 @@ def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : 
   pure { messageFree := !builtin && messages.isEmpty
          errorFree := !builtin && messages.all (·.severity != .error) }
 
+/-- Both acceptance relations of `doc` under one partial call over `relevant`, the Kernel adding every
+Global field first ([spec/10 §5.1](../../../spec/10-validation-and-polarity.md#51-the-relevant-set)). The
+built-in messages are the formal findings of covered cells, the generated requirements and the index
+findings the call's own preliminary reports; every rule runs through its partial plan, which skips a
+filtered rule, admits a rule by its error field and reads an uncovered cell as UNKNOWN (§5.2, §5.3). The
+relations are `none` where `sampleAcceptance`'s are, and also where a filled cell of an unregistered type
+reaches its validator, since the probe faults on full validation first and leaves the partial call
+unobserved. -/
+def sampleAcceptancePartial (world : World) (dm : DmModel) (doc : Lean.Json)
+    (relevant : List RelevantEntityPattern) (locale : String := "en_US")
+    (registry : CustomValidationRegistry dm.flat := {}) : Option SampleAcceptance := do
+  if !dm.refusals.isEmpty then none
+  let language ← Language.ofCode? dm.conditionLanguage
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let locale ← (localeKey locale).toOption
+  let unregistered : RegisteredCustomFieldValidator := fun _ _ => some { projectCode := unregisteredMarker }
+  let lookup := fun name => (world.customFieldValidator? name).getD unregistered
+  let standIn : World := { world with customFieldValidator? := fun name => some (lookup name) }
+  let prepared ← (prepareFlatStringContext standIn builtinStringPatternCompiler dm.flat).toOption
+  let checked ← (checkDocument prepared locale input.data).toOption
+  if checked.checkedCells.any (fun placement => placement.cell.findings.any fun
+      | .registeredCustomValidation rejection => rejection.projectCode == unregisteredMarker
+      | _ => false) then none
+  let preliminary ← (checked.applyPartialGeneratedPreliminary relevant).toOption
+  let formal := checked.checkedCells.any fun placement =>
+    preliminary.isAddressRelevant placement.address && !placement.cell.findings.isEmpty
+  let builtin := formal || !(RequiredEvaluation.mandatoryAddresses preliminary.required).isEmpty ||
+    !preliminary.index.findings.isEmpty
+  let generated ← dm.computations.mapM (·.generatedRule? language)
+  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
+    let checkedRule ← (checkValidationRule dm language rule world).toOption
+    (runRulePartial world checked relevant checkedRule registry).toOption
+  pure { messageFree := !builtin && messages.isEmpty
+         errorFree := !builtin && messages.all (·.severity != .error) }
+
 end A12Kernel.Dm

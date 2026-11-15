@@ -1,0 +1,57 @@
+{
+ "model": "PUnreg.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "sV",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "sSV",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "s0",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": []
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

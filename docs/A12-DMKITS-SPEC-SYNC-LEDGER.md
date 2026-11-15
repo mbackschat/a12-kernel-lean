@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-15-02"></a>
+### SPEC-2026-11-15-02 — A Global field joins even an empty relevant set
+
+- `status`: pending
+- `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where)'s first item.
+- `delta`: the empty set reports nothing only for a model without a Global field; the Global fields join the set before the test, so an empty set beside a required Global field reports that field's rule. The former wording excluded every rule from an empty call.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC10 partial controls](sources/kernel-31-calibration-probes.md#src-fc10-partial-controls) (`PGlobal`, `a0`, beside `PEmpty`).
+- `acceptance`: a12-dmkits' interpreter reports `PGlobal`'s `a0` row as the Kernel does, and its partial messages agree with the partial controls' observed rows.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-15-01"></a>
 ### SPEC-2026-11-15-01 — A full validation that fails as a call accepts the document under neither relation
 

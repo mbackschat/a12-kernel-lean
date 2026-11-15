@@ -1,0 +1,98 @@
+{
+ "model": "PReqRow.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "rows13",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Label": "x"
+      },
+      {
+       "Qty": 1
+      },
+      {
+       "Label": "x"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Label",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Label",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "row2",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Label": "x"
+      },
+      {
+       "Qty": 1
+      },
+      {
+       "Label": "x"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Label",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Label": "x"
+      },
+      {
+       "Qty": 1
+      },
+      {
+       "Label": "x"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Label"
+    }
+   ]
+  }
+ ]
+}

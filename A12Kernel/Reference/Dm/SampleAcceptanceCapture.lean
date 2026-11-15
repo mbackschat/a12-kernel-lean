@@ -50,18 +50,33 @@ def requestWorld (request : Json) : World :=
     modelZoneRules := ModelZone.concreteRules
     customFieldValidator? := (DeclaredCallbacks.fieldTypes request).toOption.getD fun _ => none }
 
-/-- The acceptance the Kernel's messages imply for one artifact row, `none` when the engines disagree. A
-full validation that raised leaves no message set and accepts the row under neither relation. -/
-def kernelAcceptance (row : Json) : Option SampleAcceptance := do
+/-- The acceptance the Kernel's messages on `channel` imply for one artifact row, `messages` for full
+validation and `partialMessages` for the row's partial call, `none` when the engines disagree. A full
+validation that raised leaves no message set and accepts the row under neither relation; it also leaves the
+partial call unobserved, which is then `none`. -/
+def kernelAcceptance (row : Json) (channel : String := "messages") : Option SampleAcceptance := do
   if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
   let engines ← (row.getObjValAs? (Array Json) "engines").toOption
   let engine ← engines[0]?
   if let .ok fault := engine.getObjVal? "fault" then
-    if (fault.getObjValAs? String "observation").toOption == some "validateFull" then
+    if channel == "messages" && (fault.getObjValAs? String "observation").toOption == some "validateFull" then
       return { messageFree := false, errorFree := false }
-  let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
+  let messages ← (engine.getObjValAs? (Array Json) channel).toOption
   let severities := messages.toList.map fun message => (message.getObjValAs? String "severity").toOption
   pure { messageFree := messages.isEmpty, errorFree := severities.all (· != some "ERROR") }
+
+/-- A request row's `relevant` coverage as patterns: each entry's `path`, with `reps` one coordinate per
+path part, `0` the wildcard, or every part wildcarded when `reps` is omitted, as the probe reads it; `none`
+when the row has no coverage or an entry is malformed. -/
+def relevantSet (row : Json) : Option (List RelevantEntityPattern) := do
+  let entries ← (row.getObjValAs? (Array Json) "relevant").toOption
+  entries.toList.mapM fun entry => do
+    let path := ((← (entry.getObjValAs? String "path").toOption).splitOn "/").filter (· != "")
+    match (entry.getObjValAs? (Array Nat) "reps").toOption with
+    | none => pure (RelevantEntityPattern.allInstances path)
+    | some reps =>
+        if reps.size != path.length then none
+        else pure { path, indices := reps.toList.map fun n => if n == 0 then .all else .concrete n }
 
 /-- The inline documents of a request's rows, in request order. -/
 def requestDocuments (requestText : String) : Option (List Json) := do
@@ -91,6 +106,35 @@ def rows (modelText requestText artifactText : String) :
 Kernel; `none` otherwise. -/
 def agreed (modelText requestText artifactText : String) : Option (List (Bool × Bool)) := do
   let rows ← rows modelText requestText artifactText
+  rows.mapM fun (lean, kernel) => do
+    let lean ← lean
+    let kernel ← kernel
+    if lean != kernel then none
+    pure (lean.messageFree, lean.errorFree)
+
+/-- Each request row's Lean and Kernel acceptance under the row's partial call, in request order. -/
+def rowsPartial (modelText requestText artifactText : String) :
+    Option (List (Option SampleAcceptance × Option SampleAcceptance)) := do
+  let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
+  let request ← (Json.parse requestText).toOption
+  let artifact ← (Json.parse artifactText).toOption
+  let locale := (request.getObjValAs? String "locale").toOption.getD "en_US"
+  let registry ← (DeclaredCallbacks.conditions dm.flat request).toOption
+  let _ ← (DeclaredCallbacks.fieldTypes request).toOption
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let document ← (row.getObjVal? "documentInline").toOption
+    let relevant ← relevantSet row
+    let kernel := (observed.find? fun o => (o.getObjValAs? String "name").toOption == some name).bind
+      (kernelAcceptance · "partialMessages")
+    pure (sampleAcceptancePartial (requestWorld request) dm document relevant locale registry, kernel)
+
+/-- `(message-free, error-free)` per row under its partial call when every row is decided on both sides and
+Lean agrees with the Kernel; `none` otherwise. -/
+def agreedPartial (modelText requestText artifactText : String) : Option (List (Bool × Bool)) := do
+  let rows ← rowsPartial modelText requestText artifactText
   rows.mapM fun (lean, kernel) => do
     let lean ← lean
     let kernel ← kernel

@@ -247,6 +247,7 @@ import A12Kernel.Reference.Dm.OperatorShapeLocks
 import A12Kernel.Reference.Dm.OperatorControlLocks
 import A12Kernel.Reference.Dm.PatternControlLocks
 import A12Kernel.Reference.Dm.CallbackControlLocks
+import A12Kernel.Reference.Dm.PartialSampleControlLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 
@@ -376,18 +377,6 @@ private def kernelMessages (row : Json) (channel : String := "messages") :
            pointer := ← (message.getObjValAs? String "field").toOption
            messageType := ← (message.getObjValAs? String "type").toOption
            severity := (message.getObjValAs? String "severity").toOption.getD "ERROR" })
-
-/-- A row's relevant set in the probe's spelling: a model path, and one repetition per path part
-with `0` for every instance, all of them when `reps` is omitted. -/
-private def relevantSet (row : Json) : Option (List RelevantEntityPattern) := do
-  let entries ← (row.getObjValAs? (Array Json) "relevant").toOption
-  entries.toList.mapM fun entry => do
-    let path := ((← (entry.getObjValAs? String "path").toOption).splitOn "/").filter (· != "")
-    match (entry.getObjValAs? (Array Nat) "reps").toOption with
-    | none => pure (RelevantEntityPattern.allInstances path)
-    | some reps =>
-        if reps.size != path.length then none
-        else pure { path, indices := reps.toList.map fun n => if n == 0 then .all else .concrete n }
 
 /-- Each message's reference channels as the first engine reported them. -/
 private def kernelReferences (row : Json) : List ObservedReferences := Id.run do
@@ -630,7 +619,7 @@ private def replayRequest (requestPath : System.FilePath) : IO Unit := do
                   line name ruleName "references" status.tier status.detail
             -- The partial channel reports under the code `partial`, as the reference channels do.
             if (row.getObjVal? "relevant").toOption.isSome then
-              match relevantSet row, observedRow.bind (kernelMessages · "partialMessages") with
+              match Dm.SampleAcceptanceCapture.relevantSet row, observedRow.bind (kernelMessages · "partialMessages") with
               | none, _ => line name "-" "partial" "tier2" "Request\tunreadable relevant set"
               | some _, none => pure ()
               | some relevant, some (_, partialKernel) =>

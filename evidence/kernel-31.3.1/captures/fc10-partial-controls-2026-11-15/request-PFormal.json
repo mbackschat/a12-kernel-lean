@@ -1,0 +1,55 @@
+{
+ "model": "PFormal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "badV",
+   "documentInline": {
+    "P": {
+     "V": "a",
+     "N": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "badVN",
+   "documentInline": {
+    "P": {
+     "V": "a",
+     "N": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "badN",
+   "documentInline": {
+    "P": {
+     "N": "abc"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  }
+ ]
+}

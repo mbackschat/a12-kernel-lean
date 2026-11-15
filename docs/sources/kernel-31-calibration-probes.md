@@ -365,6 +365,20 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one nonrepeatable root, line breaks in one position.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256) SHA-256 `08218d48a95472b856e25e535ee5214850b77ac55815ff5e1bc583d92dd10e57`.
 
+<a id="src-fc10-partial-controls"></a>
+#### On kernel 31.3.1 a partial call's acceptance follows its coverage, and a Global field joins even the empty set, measured 2026-11-15
+
+- `producer`: as the [callback controls](#src-fc9-callback-controls), measured 2026-11-15; 11 `:adapter:kernelProbe` requests observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, 34 rows each with its own `relevant` set, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored for FC10 over a root `P`: `PEmpty`, `PUnk`, `PFormal`, `PFilter`, `PPhantom`, `PGlobal`, `PUnreg`, `PReq`, `PReqRow`, `PRow` and `PGroupT`, each separating one mechanism of spec/10 §5.
+- `empty`: the empty set reports nothing under `PEmpty`, whose required `V` and rule on a filled `V` reject every document fully; under `PGlobal` it reports the required Global `G`'s rule, as a set naming only `V` does.
+- `reads`: under `PUnk`, `FieldFilled(V) And FieldNotFilled(W)` stays silent while `W` is uncovered and fires once it is covered.
+- `built-in`: a malformed Number reports its finding only when covered; a declared required `V` reports `mandatoryField` only when covered; with three rows and row 2's required `Label` missing, rows 1 and 3 covered report nothing and row 2 covered reports it.
+- `rules`: a rule holding a `Having` filter is skipped and a rule reporting on a group reports nothing; `[Qty] > 5`, failing only in row 1, stays silent with row 2 alone covered; `[Qty] < 100` over two declared rows fires at a row the document lacks, so only two filled rows of 100 pass where full validation accepts the empty document.
+- `fault`: under `PUnreg` every row's filled cell of an unregistered type faults `validateFull`, and the probe then records no partial call.
+- `local`: Lean judged every observed row as the Kernel did once [`sampleAcceptancePartial`](../../A12Kernel/Reference/Dm/SampleAcceptance.lean) composed the existing partial preliminary and rule plans; spec/10 §5.2's first item, which excluded every rule from an empty call, is corrected. [`PartialSampleControlLocks`](../../A12Kernel/Reference/Dm/PartialSampleControlLocks.lean) locks every row.
+- `limits`: one nonrepeatable root and one repeatable group of two or three rows; multi-cell operators, keyed reads, parallel rules, computations and custom conditions under a partial call are not observed here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/MANIFEST.sha256) SHA-256 `9cededdb548d208c063c12d098edbd330e03ae6871bcf28b3a55c1e35448b70d`.
+
 <a id="src-fc9-callback-gates"></a>
 #### On kernel 31.3.1 `Valid` and `Invalid` hand a String's normalized read to the validator, and a blank or charset finding stands before an unregistered type's lookup, measured 2026-11-15
 

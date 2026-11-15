@@ -1,0 +1,81 @@
+{
+ "model": "PRow.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "row2",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 9
+      },
+      {
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "row1",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 9
+      },
+      {
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 9
+      },
+      {
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  }
+ ]
+}
