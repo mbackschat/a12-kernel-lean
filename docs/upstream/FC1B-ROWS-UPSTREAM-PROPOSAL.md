@@ -6,12 +6,12 @@
 
 The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tables across row scopes, as [FC1b `rows`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-rows) bounds them:
 - **placement:** a declaration whose group lies in another row scope than its target, refused today as `declaration row scope`, where the Kernel model check admits the placement;
-- **stars:** a star ranging over the rows of a repeatable group, another group's or the table's own, refused today as `outside-row read` where the group lies in another row scope and as `row-ranging star` where it is the table's own; a group star expanding to its fields included. The operator reading the star is `Sum`, `MaxValue`, `MinValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `AllFieldsFilled`, each of which a control below reads, `MaxValue` and `MinValue` over a Number field only.
+- **stars:** a star ranging over the rows of a repeatable group, another group's or the table's own, refused today as `outside-row read` where the group lies in another row scope and as `row-ranging star` where it is the table's own. The operator reading the star is `Sum`, `MaxValue`, `MinValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `AllFieldsFilled`, each of which a control below reads, `MaxValue` and `MinValue` over a Number field only.
 
 "Another" row scope is judged against the target's row scope, as `RootDeclT`'s `[R/X]` requires. These stay refused as Q3 draws them today:
 - an unstarred field, category or entity read of another repeatable scope, a group named without a star, and `CurrentRepetition` of another scope, their keyed forms following in FC1b's `joins` request;
 - a star over a repeatable group's rows carrying a `Having` filter, another group's or the table's own, and `SumOfTerms` over such a star, whose leaves read each candidate row, following in FC1b's `filters` request;
-- any other operator over such a star, and a group count or group-presence operator over one, the first following FC1b's `star-operators` item once each has a control, the second following `containing`, since the replay places probe fields in the group it counts;
+- a group star expanding to its fields, whose expansion order no control reads, and any other operator over such a star, and a group count or group-presence operator over one, the first following FC1b's `star-operators` item once each has a control, the second following `containing`, since the replay places probe fields in the group it counts;
 - nested repetition, which Q3 refuses with every model holding computations, so a star spans one repeatable level.
 
 Every other refusal stays as Q3 draws it.
@@ -32,7 +32,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short:
 - A computation runs over its target's rows, a fixed target once, wherever its declaration lies; a combined table keeps the model's element walk order across declarations in different groups.
 - A star spans every row of its group in row order, an absent cell reading as its kind's empty value, and a computed cell in any row counts as computed. Each operator keeps its own reach across those rows, as [spec/14's traversal column](../../spec/14-operator-reference.md#traversal) assigns it: `Sum`, `MaxValue`, `MinValue` and `NumberOfFilledFields` read every instantiated row, `AtLeastOneFieldFilled` stops at the first filled one, as [spec/09 §3.2](../../spec/09-computations.md#32-an-invalidity-clear-poisons)'s scans stop, and `AllFieldsFilled` reads every declared slot, a missing one unfilled; a rejected or poisoned cell the operator reaches, in any row, aborts every scan reaching the star, in every row of a same-group star.
-- The replay already declares each probe in its source declaration's group and needs no change. The [unequal-rows capture](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams)'s `QPlace` shows the Kernel admitting that placement for every probe the replay declares, the status and target-status probes included, with `QRows`' outcomes unchanged on all 125 documents.
+- The replay already declares each probe in its source declaration's group and needs no change. The [unequal-rows capture](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams)'s `QPlace` shows the Kernel admitting that placement for every probe the replay declares for the two cross-scope tables, the status and target-status probes included, with `QRows`' outcomes unchanged on all 125 documents.
 
 The pointers decide where this summary is shorter.
 
@@ -69,7 +69,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `AnyET`, `QSeams`, in the root | yes | yes, yes | yes | no | no |
    | `AllTT`, `QSeams`, in the root | yes | no, yes | no | no | no |
 
-   The models' other computed targets (`C`, `E`, `T`'s `C` and `D`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated. `QSeams`' filtered tables stay refused until FC1b's `filters` request lands, and are not gated here.
+   The models' other computed targets (`C`, `E`, `T`'s `C` and `D`, and each gated table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated. `QSeams`' filtered tables stay refused until FC1b's `filters` request lands, and are not gated here.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [row-scope capture](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15) and of `QSeams` in the [unequal-rows capture](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15), read from this repository at the pinned revision. Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.

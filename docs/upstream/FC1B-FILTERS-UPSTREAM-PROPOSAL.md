@@ -74,7 +74,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `AnyLookT`, `QSeams` | yes | yes, yes | yes | no | no |
    | `AnyRow2T`, `QSeams` | yes | yes, yes | yes | no | yes |
 
-   The model's other computed targets (`C`, `D`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
+   The models' other computed targets (`C`, `D`, `QSeams`' `E`, and each gated table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [filter capture](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15) and of `QSeams` in the [unequal-rows capture](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15), read from this repository at the pinned revision. Equality is required. For these rows this is the acceptance of [SPEC-2026-11-15-05](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-05).
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.

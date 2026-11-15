@@ -200,7 +200,7 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
 <a id="fc1b-star-operators"></a>
 ### `star-operators` (open)
 
-- `open`: the operators over a star over a repeatable group's rows that `rows` and `filters` leave refused, among them `NumberOfValueInFields`, `MoreThanOneFieldFilled`, `NoFieldFilled`, filtered `MinValue` and filtered `AllFieldsFilled`; each is admitted once a control on kernel 31.3.1, locked in Lean, separates its traversal of spec/14 from reading the first or every instantiated row. Its sequencing is in [the programme](PLAN.md#q2-full-coverage-programme).
+- `open`: the operators over a star over a repeatable group's rows that `rows` and `filters` leave refused, among them `NumberOfValueInFields`, `MoreThanOneFieldFilled`, `NoFieldFilled`, filtered `MinValue`, filtered `AllFieldsFilled` and a group star expanding to its fields, whose expansion order decides which cell a stop-at-first scan reaches; each is admitted once a control on kernel 31.3.1, locked in Lean, separates its traversal of spec/14 from reading the first or every instantiated row. Its sequencing is in [the programme](PLAN.md#q2-full-coverage-programme).
 
 <a id="fc2-dates-and-times"></a>
 ## FC2 dates and times: `test-data-v3`

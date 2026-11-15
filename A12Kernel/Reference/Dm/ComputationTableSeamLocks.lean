@@ -62,8 +62,8 @@ private def seams : Option (List Answers × Bool) := do
   pure (root ++ perRow.flatten, follows.all id)
 
 /-- `QSeams.json` agrees with the Kernel on every row. `Spread`, `Count` and `CorrRow` select their first
-alternative only through two rows; `MaxOnly`'s, `MinOnly`'s and `AllT`'s first alternatives never hold, since every declared slot of `T`
-counts; `AnyE`, `FirstOne` and `AnyLook` never abort, while `AnyRow2` and row 1's `StarOther` do; the filtered
+alternative only through two rows; `MaxOnly`'s and `MinOnly`'s first alternatives never hold, since a row's `X`
+lies in 0 to 9, and `AllT`'s never does, since every declared slot of `T` counts; `AnyE`, `FirstOne` and `AnyLook` never abort, while `AnyRow2` and row 1's `StarOther` do; the filtered
 `MaxFilt`, `CountFilt`, `AnyFilt` and `FirstFilt` overlap; and `DeclRow` selects its first alternative at `R[2]` alone. -/
 example : seams == some ([
     answer true [true, true] false false false, answer true [true, true] false false false,
