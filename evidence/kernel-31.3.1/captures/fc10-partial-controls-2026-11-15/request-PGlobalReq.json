@@ -1,0 +1,38 @@
+{
+ "model": "PGlobalReq.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none0",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": []
+  },
+  {
+   "name": "noneV",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "g0",
+   "documentInline": {
+    "P": {
+     "G": "g"
+    }
+   },
+   "relevant": []
+  }
+ ]
+}

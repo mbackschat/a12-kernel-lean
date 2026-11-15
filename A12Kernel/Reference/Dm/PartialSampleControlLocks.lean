@@ -109,6 +109,10 @@ example : controls.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.r
 /-- The capture's controls whose answer flips between the full and the partial account, with their
 single-removal models. -/
 private def flips : List (String × Capture) := [
+  ("PGlobalReq",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGlobalReq.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGlobalReq.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGlobalReq.json" }),
   ("PPhantomU",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PPhantomU.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PPhantomU.json"
@@ -181,10 +185,11 @@ private def flips : List (String × Capture) := [
 /-- Under the partial call every declared row of `PPhantomU` fires one of its two rules, a missing row
 included, and `PGlobalU`'s Global field contradicts every set; `PUnkU` rejects every document once `W` is
 covered and accepts `V` alone while it is not; `PFilterU` and `PGroupTU`, contradictory fully, pass a partial
-call that skips the filtered rule and the group target. Each removal model accepts a row, so every dropped
+call that skips the filtered rule and the group target. `PGlobalReq`'s declared-required Global field
+reports its requirement under the empty set as under a set naming another field. Each removal model accepts a row, so every dropped
 member belongs to its control's explanation under the partial call. -/
 example : flips.map (fun (name, c) => (name, acceptedPartial c)) = [
-    ("PPhantomU", []), ("PPhantomU-noR1", ["none"]), ("PPhantomU-noR2", ["both"]),
+    ("PGlobalReq", ["g0"]), ("PPhantomU", []), ("PPhantomU-noR1", ["none"]), ("PPhantomU-noR2", ["both"]),
     ("PGlobalU", []), ("PGlobalU-noReqG", ["none0", "aV"]), ("PGlobalU-noRG", ["g0", "agV"]),
     ("PUnkU", ["aV"]), ("PUnkU-noReqV", ["aV", "noneVW"]), ("PUnkU-noR", ["aV", "aVW"]), ("PUnkU-noR2", ["aV", "awVW"]),
     ("PFilterU", ["a", "a1"]), ("PFilterU-noReqV", ["a", "a1"]), ("PFilterU-noR", ["a", "a1"]),
