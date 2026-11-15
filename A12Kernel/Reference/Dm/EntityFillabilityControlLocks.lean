@@ -9,7 +9,7 @@ public meta import A12Kernel.Reference.Dm.ExplainedUnsatControlLocks
 
 /-! # The entity fillability controls (FC11) against retained Kernel rows
 
-[FC11](../../../docs/PLAN.md#full-coverage-programme) extends [Q2-P10](FillabilityControlLocks.lean)'s
+[FC11](../../../docs/PLAN.md#q2-full-coverage-programme) extends [Q2-P10](FillabilityControlLocks.lean)'s
 question, whether a model accepts a document in which one field is filled, to every group and to the
 fields of a repeatable root group. Each is asked of a goal model: the model plus one ERROR goal rule that
 fires when the entity has no content. A group has content as `GroupFilled` reads it
