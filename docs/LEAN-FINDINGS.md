@@ -2831,3 +2831,21 @@ Lean treatment: [the module conventions](ARCHITECTURE.md#module-system-conventio
 - A private name cannot appear in a public theorem's statement.
 
 **Expect a code edit in a hub to cost about two thirds of a legacy cascade; only a per-family split of the validation evaluator would let a lock skip code it never runs.**
+
+## LF227 — precompiled modules speed slow locks but double a code edit's cost
+
+Lake's `precompileModules` compiles each module to a shared library that `native_decide` and `#eval` then run natively instead of through the IR interpreter. A scratch spike on 2026-11-15 on Lean 4.34.1, eight cores, under `nice` beside another project's build, measured it on this repository:
+
+| Measure | Plain | Precompiled |
+|---|---|---|
+| `ComputationTableClassLocks` | 116 s | 8 s |
+| `SelectedFirstFilledLocks` | 35 s | 9.5 s |
+| `NestedGroupCountLocks` | 23 s | 7.6 s |
+| `PowerScaleRangeLocks` | 64 s | 47 s |
+| The umbrellas `A12Kernel`, `Proofs`, `Conformance` | about 1 s each | 51 s, 73 s, 123 s |
+| A definition appended to `Semantics/FlatValidation.lean`, 1,412 modules | 464 s wall, about 27 CPU-minutes | 895 s wall, about 64 CPU-minutes |
+| `.lake` | 2.8 GB | 3.4 GB |
+
+Every rebuilt module also compiles its C and links a library, and every importer loads its imports' libraries, which the umbrellas pay for hundreds of modules. Those costs outweigh the faster locks on the edits that matter, so the project does not precompile.
+
+**Speed a slow lock by changing its algorithm or its imports, as the `ComputationTableClassLocks` lowering cache did, not by precompiling the library.**
