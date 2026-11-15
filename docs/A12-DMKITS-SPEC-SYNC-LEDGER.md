@@ -41,10 +41,10 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 ### SPEC-2026-11-15-01 — A full validation that fails as a call accepts the document under neither relation
 
 - `status`: pending
-- `canonical`: [spec/10 §2](../spec/10-validation-and-polarity.md#2-severity-is-metadata)'s failed-call paragraph.
-- `delta`: a filled cell of a custom field type the host does not register makes full validation raise, so the document is neither message-free nor error-free; a reached unregistered `CustomCondition`, and `Valid` or `Invalid` naming an unregistered type, fail only their own rule, which reports its message.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [callback controls](sources/kernel-31-calibration-probes.md#src-fc9-callback-controls).
-- `acceptance`: a12-dmkits' sample acceptance treats a raised full validation as accepting under neither relation, and agrees with the callback controls' 59 rows under each request's declared callbacks.
+- `canonical`: [spec/10 §2](../spec/10-validation-and-polarity.md#2-severity-is-metadata)'s failed-call paragraph and [spec/06 A.3](../spec/06-strings-and-enumerations.md#a3-custom-field-type-validation)'s kernel 31.3.1 measured scope.
+- `delta`: a filled cell of a custom field type the host does not register makes full validation raise, so the document is neither message-free nor error-free; a reached unregistered `CustomCondition`, and `Valid` or `Invalid` naming an unregistered type, fail only their own rule, which reports its message; a registered validator receives the stored text before CR LF normalization, with no line-break finding ahead of it.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [callback controls](sources/kernel-31-calibration-probes.md#src-fc9-callback-controls) and [callback text](sources/kernel-31-calibration-probes.md#src-fc9-callback-text).
+- `acceptance`: a12-dmkits' sample acceptance treats a raised full validation as accepting under neither relation, and agrees with the callback controls' 59 rows and the callback text's 20 under each request's declared callbacks.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.

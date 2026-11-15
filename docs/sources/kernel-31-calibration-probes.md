@@ -354,6 +354,17 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one nonrepeatable root and one repeatable group of two; partial validation, computations and a callback's other payload members are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc9-callback-controls-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc9-callback-controls-2026-11-15/MANIFEST.sha256) SHA-256 `7d24d03ddc1312a687dc19b829b50795026e5017836d03893e071f55cd97bf48`.
 
+<a id="src-fc9-callback-text"></a>
+#### On kernel 31.3.1 a custom field validator reads the stored text before CR LF normalization, with no line-break finding ahead of it, measured 2026-11-15
+
+- `producer`: as the [callback controls](#src-fc9-callback-controls), measured 2026-11-15; five `:adapter:kernelProbe` requests observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, 20 rows with both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored for FC9's request: `CtWholeU`, a required `S` of type `Code` (pattern `[A-Z]{2}[0-9]`) with the field's minimum 4, and its removals of the requiredness and the minimum; `CtCrlf` and `CtLf`, a required `S` whose type's pattern is `a` CR LF `b` or `a` LF `b`.
+- `whole`: under `CtWholeU`, `AB1` draws `field.minLength` and `xAB1` and `AB1x` draw `customFieldType.pattern`, so no filled value is accepted; without the minimum `AB1` is. The probe's declared pattern matches the whole value.
+- `text`: `a` CR LF `b` meets only the CR LF pattern and `a` LF `b` only the LF one, `a` CR CR LF `b` neither, and no row draws `stringMitNewline`: the validator receives the stored text unnormalized, and the line-break clause does not run for a Custom field.
+- `local`: Lean agreed with every row before any change; [`CallbackControlLocks`](../../A12Kernel/Reference/Dm/CallbackControlLocks.lean) locks acceptance and codes.
+- `limits`: one nonrepeatable root, line breaks in one position.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256) SHA-256 `08218d48a95472b856e25e535ee5214850b77ac55815ff5e1bc583d92dd10e57`.
+
 <a id="src-fc8-pattern-sweep"></a>
 #### On kernel 31.3.1 a declared pattern matches the whole normalized value as a Java `Pattern` with default flags, measured 2026-11-14
 

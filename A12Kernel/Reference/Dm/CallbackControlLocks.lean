@@ -12,7 +12,8 @@ run Q2 sample controls over a root `P` whose host callbacks the request declares
 a custom condition answers a constant or whether one named cell holds a stored text, and a custom field type
 checks a whole-value pattern and its length bounds. Lean reads the same declarations through
 [`DeclaredCallbacks`](DeclaredCallbacks.lean), so each control's model, documents and callbacks are the
-captured bytes.
+captured bytes. The [text capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256)
+adds whole-value matching and the text the validator reads.
 
 | Control | Mechanism | Accepted |
 |---|---|---|
@@ -27,6 +28,8 @@ captured bytes.
 | CtUnreg | a field type the host does not register | none; a filled cell fails the whole full validation |
 | CtInvalid | `Invalid` over a registered type | `AB` |
 | CtValidMissing | `Valid` naming an unregistered type | none; the call fails its rule |
+| CtWholeU | CtSat's type beside the field's minimum 4 | none, the pattern matching whole values |
+| CtCrlf, CtLf | a type pattern naming CR LF or LF | the stored text that matches it unnormalized |
 
 A removal model drops the requiredness, the rule or the field's own bound; each accepts a listed document, so
 every dropped member belongs to its control's explanation. -/
@@ -160,6 +163,39 @@ a generated requirement, and the declared type's rejection naming its failed gat
 `CtUnreg` have no message set to compare. -/
 example : (controls.filter (!·.1.startsWith "CtUnreg")).all fun (_, c) =>
     ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true := by
+  native_decide
+
+/-- One run of the [text capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256). -/
+private def text : List (String × Capture) := [
+  ("CtWholeU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/CtWholeU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/request-CtWholeU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/artifact-CtWholeU.json" }),
+  ("CtWholeU-noReqS",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/CtWholeU-noReqS.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/request-CtWholeU-noReqS.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/artifact-CtWholeU-noReqS.json" }),
+  ("CtWholeU-noFieldMin",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/CtWholeU-noFieldMin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/request-CtWholeU-noFieldMin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/artifact-CtWholeU-noFieldMin.json" }),
+  ("CtCrlf",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/CtCrlf.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/request-CtCrlf.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/artifact-CtCrlf.json" }),
+  ("CtLf",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/CtLf.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/request-CtLf.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/artifact-CtLf.json" })]
+
+/-- A declared type's pattern matches the whole value, so under `CtWholeU` the field's minimum 4 leaves no
+filled value, while `xAB1` would pass a substring match. The validator reads the stored text before any CR LF
+normalization, and the Kernel adds no line-break finding ahead of it: `a\r\nb` meets only a CR LF pattern
+and `a\nb` only an LF one. -/
+example : text.map (fun (name, c) => (name, accepted c)) = [
+    ("CtWholeU", []), ("CtWholeU-noReqS", ["none"]), ("CtWholeU-noFieldMin", ["AB1"]),
+    ("CtCrlf", ["crlf"]), ("CtLf", ["lf"])].map (fun (name, rows) => (name, some rows)) ∧
+    text.all fun (_, c) => ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true := by
   native_decide
 
 end A12Kernel.Dm.CallbackControlLocks

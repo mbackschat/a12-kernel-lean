@@ -1,0 +1,45 @@
+{
+ "model": "CtCrlf.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "crlf",
+   "documentInline": {
+    "P": {
+     "S": "a\r\nb"
+    }
+   }
+  },
+  {
+   "name": "lf",
+   "documentInline": {
+    "P": {
+     "S": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "crcrlf",
+   "documentInline": {
+    "P": {
+     "S": "a\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Br": {
+   "pattern": "a\r\nb"
+  }
+ }
+}

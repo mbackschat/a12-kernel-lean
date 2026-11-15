@@ -1,0 +1,45 @@
+{
+ "model": "CtWholeU-noFieldMin.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "AB1",
+   "documentInline": {
+    "P": {
+     "S": "AB1"
+    }
+   }
+  },
+  {
+   "name": "xAB1",
+   "documentInline": {
+    "P": {
+     "S": "xAB1"
+    }
+   }
+  },
+  {
+   "name": "AB1x",
+   "documentInline": {
+    "P": {
+     "S": "AB1x"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]{2}[0-9]"
+  }
+ }
+}
