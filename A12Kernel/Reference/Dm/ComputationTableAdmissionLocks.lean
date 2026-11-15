@@ -63,9 +63,6 @@ namespace A12Kernel.Dm.ComputationTableAdmissionLocks
 
 open Lean SampleAcceptanceCapture ComputeCapture ComputationTableControlLocks
 
-private def answer (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
-  { guarded, selected, overlap, gap, aborts }
-
 /-- Whether `Cf` holds `true` exactly where its own scan selects an alternative and stays unset otherwise. -/
 private def confirmFollowsScan (all : List (List ComputedOutcome)) : Option Bool := do
   let checks ← all.mapM fun o => do
@@ -96,15 +93,6 @@ example : admit == some (
       answer true [true, true] false false false, answer true [true, true] false false false].map (·, true),
     answer true [true, true] false true false, true) := by
   native_decide
-
-/-- The outcomes at one row of `R`, renamed to the root's spelling, for each document holding that row. -/
-private def rowOutcomes (all : List (List ComputedOutcome)) (row : String) : List (List ComputedOutcome) :=
-  all.filterMap fun outcomes =>
-    let renamed := outcomes.filterMap fun o =>
-      if o.pointer.startsWith s!"Probe/{row}/" then
-        some { o with pointer := "Probe/" ++ (o.pointer.drop s!"Probe/{row}/".length).toString }
-      else none
-    if renamed.any (·.pointer == "Probe/RTGuardS") then some renamed else none
 
 private def indexModel : String :=
   include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-admission-2026-11-15/QIndex.json"
@@ -140,9 +128,9 @@ private def index : Option (Bool × List Answers × Bool) := do
   let searched := (all.zip flags).filterMap fun (o, _, s) => if s then some o else none
   let over (docs : List (List ComputedOutcome)) : Option (List Answers) := do
     pure ([← answersOver docs "NT"] ++
-      (← ["R", "R[2]"].mapM fun row => answersOver (rowOutcomes docs row) "RT"))
+      (← ["R", "R[2]"].mapM fun row => answersOver (rowOutcomes docs row "RTGuardS") "RT"))
   let follows ← ([followsScanOver all "NT"] ++ ["R", "R[2]"].map fun row =>
-    followsScanOver (rowOutcomes all row) "RT").mapM id
+    followsScanOver (rowOutcomes all row "RTGuardS") "RT").mapM id
   pure (flags.all (·.1), (← over all) ++ (← over searched), follows.all id)
 
 /-- `QIndex.json` agrees with the Kernel's computed outcomes on every row and with its validation codes, and

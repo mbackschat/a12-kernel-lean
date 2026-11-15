@@ -53,17 +53,6 @@ namespace A12Kernel.Dm.ComputationTableClassLocks
 
 open Lean SampleAcceptanceCapture ComputeCapture ComputationTableControlLocks
 
-/-- The outcomes at one row of `R`, renamed to the root's spelling, for each document holding that row. -/
-private def rowOutcomes (all : List (List ComputedOutcome)) (row : String) : List (List ComputedOutcome) :=
-  all.filterMap fun outcomes =>
-    let renamed := outcomes.filterMap fun o =>
-      if o.pointer.startsWith s!"Probe/{row}/" then
-        some { o with pointer := "Probe/" ++ (o.pointer.drop s!"Probe/{row}/".length).toString }
-      else none
-    if renamed.any (·.pointer == "Probe/RowTGuardS") then some renamed else none
-
-private def answer (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
-  { guarded, selected, overlap, gap, aborts }
 
 /-- Only the first alternative is ever selected, and some document falls through both. -/
 private def firstWithGap : Answers × Bool := (answer true [true, false] false true false, true)
@@ -103,7 +92,8 @@ private def table2 : Option (List (Answers × Bool) × List (Answers × Bool) ×
     (include_str "../../../evidence/kernel-31.3.1/captures/q3b-controls-2026-11-14/artifact-QTable2.json")
   let root ← tables.mapM fun t => do pure (← answersOver all t, ← followsScanOver all t)
   let rows ← ["R", "R[2]"].mapM fun row =>
-    do pure (← answersOver (rowOutcomes all row) "RowT", ← followsScanOver (rowOutcomes all row) "RowT")
+    do pure (← answersOver (rowOutcomes all row "RowTGuardS") "RowT",
+      ← followsScanOver (rowOutcomes all row "RowTGuardS") "RowT")
   let cross ← all.mapM crossFollowsScan
   pure (root, rows, ← crossAnswers all, cross.all id)
 

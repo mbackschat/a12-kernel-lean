@@ -136,6 +136,21 @@ these controls, and no value when the scan aborts or selects nothing. -/
       | _ => none
   pure (checks.all id)
 
+/-- A table's answers, spelled positionally in the order of `Answers`' fields. -/
+def answer (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
+  { guarded, selected, overlap, gap, aborts }
+
+/-- The outcomes at one row of a root-level repeatable group, `row` naming it as `R` or `R[2]`, renamed to the
+root's spelling, for each document whose row holds the probe `marker`, so a row table's answers are judged
+with the root's. -/
+def rowOutcomes (all : List (List ComputedOutcome)) (row marker : String) : List (List ComputedOutcome) :=
+  all.filterMap fun outcomes =>
+    let renamed := outcomes.filterMap fun o =>
+      if o.pointer.startsWith s!"Probe/{row}/" then
+        some { o with pointer := "Probe/" ++ (o.pointer.drop s!"Probe/{row}/".length).toString }
+      else none
+    if renamed.any (·.pointer == s!"Probe/{marker}") then some renamed else none
+
 /-- Each table's answers and whether its target follows its scan on every request document, judged by Lean
 alone; every document is computed once. -/
 def judged (modelText requestText : String) (tables : List String) : Option (List (Answers × Bool)) := do
@@ -159,9 +174,6 @@ private def tables : List String :=
 example : ComputeCapture.agreed capturedModel capturedRequest
     (include_str "../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13/artifact-QTable.json") = true := by
   native_decide
-
-private def answer (guarded : Bool) (selected : List Bool) (overlap gap aborts : Bool) : Answers :=
-  { guarded, selected, overlap, gap, aborts }
 
 /-- Each table's answers, judged by Lean alone over the listed documents, and its target following the scan
 its probes report on every one of them. -/
