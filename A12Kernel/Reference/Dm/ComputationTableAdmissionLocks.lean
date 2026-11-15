@@ -53,7 +53,10 @@ the other layouts `indexRoles` admits. A fixed nomination inside a repeatable ro
 declared in that row, draws the finding beside a filled field of the nomination that no computation references, as
 Lean's account of the row computation's implicit reads predicts; the measurement does not isolate that cause. A repeatable row below
 a fixed nomination counts as content, an empty row included, only when a computation references a field of its group.
-A computed field inside the nomination never counts, read or not, since the call's checks run on its input. Every row agrees with the Kernel's computed outcomes and formal-error channel on both
+A computed field inside the nomination never counts, read or not; the
+[inner capture](../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/MANIFEST.sha256) adds that field
+inside a nomination in a repeatable row and computed by a declaration inside the nomination itself, at the root and in
+the row, with the same result. Every row agrees with the Kernel's computed outcomes and formal-error channel on both
 strategies; each answer is then judged by Lean alone over the same run of the model. -/
 
 namespace A12Kernel.Dm.ComputationTableAdmissionLocks
@@ -244,6 +247,37 @@ example : [
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/LayCompRead.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/request-LayCompRead.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/artifact-LayCompRead.json")
+    ] == List.replicate 6 true := by
+  native_decide
+
+/-- Each inner-layout model agrees with the Kernel's computed outcomes and formal-error channel on every row, so
+Lean counts no computed field inside a nomination, whether the nomination lies in a repeatable row or the
+declaration lies inside the nomination. -/
+example : [
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/LayNestCompKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/request-LayNestCompKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/artifact-LayNestCompKey.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/LayNestCompRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/request-LayNestCompRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/artifact-LayNestCompRead.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/LayDeclKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/request-LayDeclKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/artifact-LayDeclKey.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/LayDeclRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/request-LayDeclRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/artifact-LayDeclRead.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/LayNestDeclKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/request-LayNestDeclKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/artifact-LayNestDeclKey.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/LayNestDeclRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/request-LayNestDeclRead.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/artifact-LayNestDeclRead.json")
     ] == List.replicate 6 true := by
   native_decide
 
