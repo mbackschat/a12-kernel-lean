@@ -30,7 +30,7 @@ holds Q2 sample controls over a root `P`:
 | PatSat | a declared shape beside a forbidden prefix | `AB12` only |
 | PatU | two pattern conditions covering every nonempty value | none, `V` being required |
 | PatDeclU | the declared `[0-9]+` against a rule demanding a letter | none; the declared pattern is a member |
-| PatDotNl, PatDotU | a dot that must fail between `a` and `b` | each line terminator; with line breaks refused only NEL and LS of those tried |
+| PatDotNl, PatDotU | a dot that must fail between `a` and `b` | each line terminator; with line breaks refused NEL, LS and PS |
 | PatCrlfU | a declared `a\r\nb` | `a` CR CR LF `b` only, one normalization pass leaving its CR LF |
 | PatAsciiU | a declared `\d+` beside a ban on ASCII digits | none, `\d` being ASCII |
 | PatViolEmpty | `PatternViolated` over a value that must stay empty | the empty document |
@@ -251,16 +251,21 @@ private def compositions : List (String × Capture) := [
   ("PatCompV",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/PatCompV.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/request-PatCompV.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/artifact-PatCompV.json" })]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/artifact-PatCompV.json" }),
+  ("PatDotU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/PatDotU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/request-PatDotU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/artifact-PatDotU.json" })]
 
 /-- PatCrlfU is satisfiable: `a` CR CR LF `b` normalizes in one pass to `a` CR LF `b`, which matches, while
 `a` CR LF `b` and `a` CR CR `b` do not; no other stored text normalizes to the pattern's one value, so this
 is its only witness. PatCompV's generated rule fires `SetFlag` whenever a filled `Flag` other than 1 stands
 beside a `V` matching `x.*`, `x` alone included, so validation alone accepts `ya` and `x` NEL, the dot
-refusing NEL. Every row agrees with the Kernel's codes. -/
+refusing NEL. PatDotU, line breaks refused, accepts PS as it does NEL, since only CR and LF draw the
+line-break finding. Every row agrees with the Kernel's codes. -/
 example : compositions.all (fun (_, c) => ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true) ∧
     compositions.map (fun (name, c) => (name, (accepted c).getD [])) =
-      [("PatCrlfU", ["crcrlf"]), ("PatCompV", ["ya2", "xnel2"])] := by
+      [("PatCrlfU", ["crcrlf"]), ("PatCompV", ["ya2", "xnel2"]), ("PatDotU", ["ps", "nel"])] := by
   native_decide
 
 private def computation : Capture :=

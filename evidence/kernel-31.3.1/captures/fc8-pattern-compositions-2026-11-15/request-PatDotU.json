@@ -1,0 +1,26 @@
+{
+ "model": "PatDotU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ps",
+   "documentInline": {
+    "P": {
+     "V": "a b"
+    }
+   }
+  },
+  {
+   "name": "nel",
+   "documentInline": {
+    "P": {
+     "V": "ab"
+    }
+   }
+  }
+ ]
+}

@@ -240,7 +240,8 @@ end
 
 end JavaPatternParse
 
-/-- Read a nonempty source into the fragment, or `none` when any part lies outside it. -/
+/-- Read a source into the fragment, the empty source as one empty alternative, or `none` when any part lies
+outside it. -/
 @[no_expose] def JavaPattern.parse? (source : String) : Option JavaPattern :=
   let chars := source.toList
   match JavaPatternParse.alternation (4 * chars.length + 4) true chars with
