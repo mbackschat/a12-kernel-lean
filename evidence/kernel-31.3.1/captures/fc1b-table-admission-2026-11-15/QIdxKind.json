@@ -1,0 +1,943 @@
+{
+ "header": {
+  "id": "QIdxKind_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QIdxKind_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/NS",
+        "name": "NS",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/NS/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/NS/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/OpS",
+        "name": "OpS",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/OpSComp",
+        "name": "OpSComp",
+        "Computation": {
+         "computedFieldRelPath": "../OpS",
+         "computationAlternatives": [
+          {
+           "operation": "[NS/K]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "OpSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreST",
+        "name": "PreST",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSComp",
+        "name": "PreSComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreST",
+         "computationAlternatives": [
+          {
+           "precondition": "[NS/K] == \"a\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "[NS/K] != \"a\"",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreSGuard",
+        "name": "PreSGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSGuardComp",
+        "name": "PreSGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreSGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreSGuardS",
+        "name": "PreSGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSGuardSComp",
+        "name": "PreSGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreSGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[PreSGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreSAlt1",
+        "name": "PreSAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSAlt1Comp",
+        "name": "PreSAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../PreSAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[NS/K] == \"a\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreSAlt1S",
+        "name": "PreSAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSAlt1SComp",
+        "name": "PreSAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreSAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[PreSAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreSAlt2",
+        "name": "PreSAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSAlt2Comp",
+        "name": "PreSAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../PreSAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[NS/K] != \"a\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreSAlt2S",
+        "name": "PreSAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreSAlt2SComp",
+        "name": "PreSAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreSAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[PreSAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreSAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/NN",
+        "name": "NN",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/NN/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/NN/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/OpN",
+        "name": "OpN",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/OpNComp",
+        "name": "OpNComp",
+        "Computation": {
+         "computedFieldRelPath": "../OpN",
+         "computationAlternatives": [
+          {
+           "operation": "[NN/K] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "OpNComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNT",
+        "name": "PreNT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNComp",
+        "name": "PreNComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNT",
+         "computationAlternatives": [
+          {
+           "precondition": "[NN/K] == 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[NN/K] != 1",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNGuard",
+        "name": "PreNGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNGuardComp",
+        "name": "PreNGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNGuardS",
+        "name": "PreNGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNGuardSComp",
+        "name": "PreNGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[PreNGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNAlt1",
+        "name": "PreNAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNAlt1Comp",
+        "name": "PreNAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[NN/K] == 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNAlt1S",
+        "name": "PreNAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNAlt1SComp",
+        "name": "PreNAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[PreNAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNAlt2",
+        "name": "PreNAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNAlt2Comp",
+        "name": "PreNAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[NN/K] != 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreNAlt2S",
+        "name": "PreNAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreNAlt2SComp",
+        "name": "PreNAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreNAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[PreNAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreNAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/NE",
+        "name": "NE",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/NE/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/NE/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/OpE",
+        "name": "OpE",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "A"
+            },
+            {
+             "value": "B"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/OpEComp",
+        "name": "OpEComp",
+        "Computation": {
+         "computedFieldRelPath": "../OpE",
+         "computationAlternatives": [
+          {
+           "operation": "[NE/K]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "OpEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreET",
+        "name": "PreET",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEComp",
+        "name": "PreEComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreET",
+         "computationAlternatives": [
+          {
+           "precondition": "[NE/K] == \"A\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "[NE/K] != \"A\"",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreEGuard",
+        "name": "PreEGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEGuardComp",
+        "name": "PreEGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreEGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreEGuardS",
+        "name": "PreEGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEGuardSComp",
+        "name": "PreEGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreEGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[PreEGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreEAlt1",
+        "name": "PreEAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEAlt1Comp",
+        "name": "PreEAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../PreEAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[NE/K] == \"A\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreEAlt1S",
+        "name": "PreEAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEAlt1SComp",
+        "name": "PreEAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreEAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[PreEAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreEAlt2",
+        "name": "PreEAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEAlt2Comp",
+        "name": "PreEAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../PreEAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[NE/K] != \"A\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/PreEAlt2S",
+        "name": "PreEAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/PreEAlt2SComp",
+        "name": "PreEAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../PreEAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[PreEAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PreEAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

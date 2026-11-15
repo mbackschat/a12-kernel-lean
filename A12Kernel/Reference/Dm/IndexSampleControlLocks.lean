@@ -61,17 +61,6 @@ private def captures : List Capture := [
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/request-IKey.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/artifact-IKey.json" }]
 
-/-- The formal findings, the full index preliminary's findings and the authored rules' messages. -/
-private def codes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
-  let base ← leanCodes world dm doc
-  let input ← (readDocument dm doc).toOption
-  let locale ← (localeKey "en_US").toOption
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared locale input.data).toOption
-  let validated ← checked.fullValidationDocument.toOption
-  let preliminary ← validated.applyFullIndexPreliminary.toOption
-  pure (base ++ preliminary.findings.map (·.kind.errorCode))
-
 /-- Per row: its name and its sorted Kernel and Lean codes. -/
 private def codeRows (c : Capture) : Option (List (String × List String × List String)) := do
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
@@ -85,7 +74,7 @@ private def codeRows (c : Capture) : Option (List (String × List String × List
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (name, sort (← kernelCodes kernelRow), sort (← codes world dm doc))
+    pure (name, sort (← kernelCodes kernelRow), sort (← leanCodesWithIndex world dm doc))
 
 private def allRows : Option (List (List (String × List String × List String))) := captures.mapM codeRows
 

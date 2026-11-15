@@ -140,14 +140,14 @@ def findingsIncludingPreliminary
     List ComputationFormalInputFinding :=
   plan.findings preliminary.base ++ plan.preliminaryFindings preliminary
 
-/-- Prepare one computation call by collecting cached findings first, staging full-call index defaults, and running preliminary rules only for selected index operands. -/
+/-- Prepare one computation call by collecting cached findings first, staging full-call index defaults, and running preliminary rules only for selected index operands, a non-repeatable nomination's content judged over the plan's operand fields alone. -/
 def prepare (plan : CheckedComputationFormalInputPlan model)
     (input : CheckedDocument model) :
     Except CheckedIndexPreliminaryError
       (ComputationFormalInputPreparation model) := do
   let cached := plan.findings input
   let preliminary ←
-    input.applySelectedFullIndexPreliminary plan.selectedFields
+    input.applyComputationIndexPreliminary plan.selectedFields plan.operandFields.contains
   pure {
     preliminary
     formalErrorsInOperands := cached ++ plan.preliminaryFindings preliminary

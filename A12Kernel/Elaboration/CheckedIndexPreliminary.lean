@@ -9,7 +9,7 @@ public section
 
 /-! # Checked full and partial generated-preliminary findings
 
-This boundary derives generated index mandatory and uniqueness findings from one immutable checked document. One declaration/row/cell eligibility projection stages an Enumeration S-value only in the full validation view and turns the same address into cause-free silent unavailability in partial validation. The partial view selects index candidates before duplicate construction and combines the generated required evaluator without merging their roles. An empty ordinary required field remains computation-ignored, while an empty index key carries `indexRequired`, which a computation reading it treats as poison and reports among its formal operand errors.
+This boundary derives generated index mandatory and uniqueness findings from one immutable checked document. One declaration/row/cell eligibility projection stages an Enumeration S-value in the full validation view, and in a computation call where that call's own non-repeatable check fires, and turns the same address into cause-free silent unavailability in partial validation. The partial view selects index candidates before duplicate construction and combines the generated required evaluator without merging their roles. An empty ordinary required field remains computation-ignored, while an empty index key carries `indexRequired`, which a computation reading it treats as poison and reports among its formal operand errors.
 -/
 
 namespace A12Kernel
@@ -249,7 +249,9 @@ uniqueness arm exists there. Measured on the three-engine
 `Detail` with an empty key fires, a repeated `DetailKey` and an absent `Detail` do not. A present group
 holding nothing, or only the key as `null`, fires nothing either, and a computation reading the empty key
 of a group holding other content reports the finding among its operand errors and stores nothing
-(runtime-open-cells-2026-10-28, `hold-*`). The `.indexRequired` cell annotation is the repeatable index
+(runtime-open-cells-2026-10-28, `hold-*`), when a computation references that content: a compute call
+passes only the cells of referenced fields here (fc1b-table-admission-2026-11-15, the `Gate` models). The
+`.indexRequired` cell annotation is the repeatable index
 arm's, applied here unchanged. `rows` and `cells` are the call's group-presence slice, as
 `requiredEvaluations` takes them; `selected` names the index fields the call checks. -/
 private def CheckedDocument.nonrepeatableIndexFindings (checked : CheckedDocument model)
@@ -368,17 +370,19 @@ private def withoutIndexFindings (checked : CheckedDocument model) : CheckedDocu
 
 private def applyIndexPreliminaryForGroups
     (checked : CheckedDocument model)
-    (selected : FieldId → Bool) (stageNonrepeatable : Bool) :
+    (selected : FieldId → Bool) (stageNonrepeatable : Bool)
+    (contentField : FieldId → Bool := fun _ => true) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
   let checked := checked.withoutIndexFindings
   let groups := model.repeatableGroups.filter fun group => group.indexField.any selected
   -- A non-repeatable nomination with an S-value draws no generated mandatory finding where that check
-  -- would fire, in every instance of its group; an absent or empty group instance is unaffected. Full
-  -- validation reads the S-value there, while a computation reads the key as a clean empty, neither the
-  -- S-value nor poison, unlike a repeatable default (fc3-index-default-2026-11-14, `DNest`, `DRoot` and
-  -- `DComp`). Every nomination is affected whether or not this call checks it.
+  -- would fire, in every instance of its group; an absent or empty group instance is unaffected, and
+  -- the S-value is read there instead (fc3-index-default-2026-11-14, `DNest` and `DRoot`). Every
+  -- nomination is affected whether or not this call checks it. `contentField` names the fields whose
+  -- cells count as the nominating group's content: all of them in validation, the referenced ones in a
+  -- compute call, where `DComp`'s key read alone therefore stays a clean empty.
   let nonrepeatable ← checked.nonrepeatableIndexFindings .full checked.source.instantiatedRows
-    checked.checkedCells
+    (checked.checkedCells.filter (contentField ·.address.field))
   let staged := nonrepeatable.filterMap fun finding => do
     let declaration ← (model.lookupUniqueId finding.address.field).toOption
     let stored ← declaration.indexDefaultStored?
@@ -398,11 +402,23 @@ def applyFullIndexPreliminary (checked : CheckedDocument model) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
   checked.applyIndexPreliminaryForGroups (fun _ => true) (stageNonrepeatable := true)
 
-/-- Stage the full-call index defaults while deriving preliminary findings only for groups whose index field is selected. This is the computation prepass boundary: unused indexes keep their transient defaults but do not run mandatory or uniqueness checks, and a non-repeatable nomination's S-value only withholds its mandatory finding. -/
+/-- Stage the full-call index defaults while deriving preliminary findings only for groups whose index field is selected. Keyed and semantic-index reads use this boundary: unused indexes keep their transient defaults but do not run mandatory or uniqueness checks, and a non-repeatable nomination's S-value only withholds its mandatory finding. -/
 def applySelectedFullIndexPreliminary (checked : CheckedDocument model)
     (selectedIndexFields : List FieldId) :
     Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
   checked.applyIndexPreliminaryForGroups selectedIndexFields.contains (stageNonrepeatable := false)
+
+/-- The compute call's prepass: findings for the selected index fields, a non-repeatable nomination's
+group holding content only through cells of fields `referenced` names, since the call's checks see only
+the cells its computations reference, and its S-value staged where that check would fire. So a key read
+beside an unreferenced filled field is a clean empty with no finding, while one beside a referenced
+filled field, read or not, draws the finding and poisons the key, or reads the S-value
+(fc1b-table-admission-2026-11-15, `QIdxKind` and the `Gate` models). -/
+def applyComputationIndexPreliminary (checked : CheckedDocument model)
+    (selectedIndexFields : List FieldId) (referenced : FieldId → Bool) :
+    Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
+  checked.applyIndexPreliminaryForGroups selectedIndexFields.contains (stageNonrepeatable := true)
+    (contentField := referenced)
 
 end CheckedDocument
 

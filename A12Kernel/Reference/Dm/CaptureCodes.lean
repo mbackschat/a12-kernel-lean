@@ -56,6 +56,14 @@ as its `mandatoryField` message, as `sampleAcceptance` runs full validation with
     (runValidationRule world validated checkedRule (registry := registry)).toOption
   pure (findings ++ messages.map (·.errorCode))
 
+/-- `leanCodes` with the full index preliminary's generated `mandatoryField` and `uniqueIndex` findings
+added, which `leanCodes` leaves out. -/
+@[no_expose] def leanCodesWithIndex (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+  let base ← leanCodes world dm doc
+  let (_, validated) ← validatedDocument world dm doc
+  let preliminary ← validated.applyFullIndexPreliminary.toOption
+  pure (base ++ preliminary.findings.map (·.kind.errorCode))
+
 /-- The codes of one artifact row's first engine, both blank codes as `blank`; `none` when the engines
 disagree. -/
 def kernelCodes (row : Json) : Option (List String) := do

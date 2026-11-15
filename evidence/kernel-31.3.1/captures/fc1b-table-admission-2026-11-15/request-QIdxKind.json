@@ -1,0 +1,79 @@
+{
+ "model": "QIdxKind.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "key-absent",
+   "documentInline": {
+    "Probe": {
+     "NS": {
+      "V": "v"
+     },
+     "NN": {
+      "V": "v"
+     },
+     "NE": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "key-empty",
+   "documentInline": {
+    "Probe": {
+     "NS": {
+      "V": "v",
+      "K": ""
+     },
+     "NN": {
+      "V": "v",
+      "K": ""
+     },
+     "NE": {
+      "V": "v",
+      "K": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "key-filled",
+   "documentInline": {
+    "Probe": {
+     "NS": {
+      "V": "v",
+      "K": "a"
+     },
+     "NN": {
+      "V": "v",
+      "K": 1
+     },
+     "NE": {
+      "V": "v",
+      "K": "A"
+     }
+    }
+   }
+  },
+  {
+   "name": "groups-empty",
+   "documentInline": {
+    "Probe": {
+     "NS": {},
+     "NN": {},
+     "NE": {}
+    }
+   }
+  }
+ ]
+}
