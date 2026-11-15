@@ -329,6 +329,18 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one zone and one clock; `Today` and `Now` in an operation, a Date target from a constant or `Today`, the other shifts and extractors, DateRange targets beyond a copy and DateTime targets beyond a copy are unmeasured here, each covered by the [spec/09 §4](../../spec/09-computations.md#4-the-stored-form--a-computed-value-lands-as-a-string-in-the-targets-shape) account its own checkpoints measure.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-temporal-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-temporal-2026-11-15/MANIFEST.sha256) SHA-256 `6675be4fb69a4b484b48290be02b4de84d8ed56103e527cbcac92ac81aaef9c3`.
 
+<a id="src-fc1b-table-rows"></a>
+#### On kernel 31.3.1 a computation table reads a star over computed rows as every row, aborts at a rejected row anywhere, and runs a declaration placed outside its target's row scope over the target's rows, measured 2026-11-15
+
+- `producer`: as the [table admission](#src-fc1b-table-admission); one `:adapter:kernelProbe` request observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: `QRows`, authored by script for [FC1b](../PLAN.md#q2-full-coverage-programme)'s `rows` request with [Q3's](#src-q3-computation-table-controls) probe tables, 125 rows over a root Number `A` from 0 to 9, a two-slot repeatable `R` absent or with one or two rows of a Number `X` from 0 to 9, each row computing `C := [X] + [../A]` into a Number bounded by 9, and a two-slot repeatable `R2` of a Number `Y`. The tables: `RootAgg` at the root and `RowStar` in `R` over `Sum(R*/C)`, `RowOther` in `R` over `Sum(../R2*/Y)`, `CRead` in `R` over `[C]`, `RootDecl` for a target in `R` declared at the root over `[R/X]`, and `FixedInRow` for a root target declared in `R` over `Sum(../R*/X)`, each probe declared where its source is.
+- `runtime`:
+  - `stars`: `C` above 9 is the rejected attempt it computes, `10` for `X` 5 and `A` 5, and every star over `C` aborts, `RowStar` in both rows, while the other row's own `CRead` still selects. A star sums every row, an absent `X` reading as 0.
+  - `placement`: `RootDecl` computes at each row of `R` from that row's `X`, and `FixedInRow` computes once from every row's `X`.
+- `local`: Lean agrees with every row's computed outcomes, formal-error channel and validation codes with no change; [`ComputationTableRowLocks`](../../A12Kernel/Reference/Dm/ComputationTableRowLocks.lean) locks each table's answers.
+- `limits`: one root group with two repeatable siblings of two slots; Number targets and `Sum` only; keyed joins are `joins`' and group reads `containing`'s.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/MANIFEST.sha256) SHA-256 `a6508a110dfc6782973a435f50485828043a131a76d9b49864fd2327b6d90f7f`.
+
 <a id="src-fc2-base-year-bounds"></a>
 #### On kernel 31.3.1 a Base Year below 1 faults each read completing a month-only year, and one above 9999 refuses a stored day and month, measured 2026-11-14
 
