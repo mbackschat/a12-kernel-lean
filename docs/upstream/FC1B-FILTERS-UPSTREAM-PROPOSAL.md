@@ -1,0 +1,87 @@
+# FC1b: filtered stars and `SumOfTerms` in a12-dmkits' computation-table analysis
+
+> **Status:** temporary upstream proposal, the `filters` request of item FC1b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+
+## Request
+
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to filtered stars and `SumOfTerms` over a repeatable group's rows, as [FC1b `filters`](../PLAN.md#q2-full-coverage-programme) bounds them:
+- **filters:** a star over a repeatable group's rows, another group's or the table's own, carrying a `Having` filter, which FC1b's `rows` request leaves refused;
+- **terms:** `SumOfTerms` over such a star, filtered or not, refused today as `row-ranging star`, `outside-row read` or, filtered, by the profile's operator check.
+
+A filter's leaves read the candidate row where unmarked and the target's row where `$`-marked, so Q3 admits in a filter, beside the leaves `rows` admits, an unmarked read or `CurrentRepetition` of the level the star reopens and a `$`-marked read of the target's row scope. A term reads the row it is added for. A placement, filter or term the Kernel model check refuses keeps that refusal. Every other refusal stays as Q3 draws it after FC1b's `rows` request, keyed joins following in FC1b's `joins` request.
+
+The work builds on FC1b's `admission`, `index`, `temporal` and `rows` requests, sent as `a12-kernel-lean-agent-20261115T072524Z-fc1b-admission`, `a12-kernel-lean-agent-20261115T080800Z-fc1b-index`, `a12-kernel-lean-agent-20261115T091053Z-fc1b-temporal` and `a12-kernel-lean-agent-20261115T094844Z-fc1b-rows`; it starts from the revision that lands them, or rebases on it if it starts earlier. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
+
+The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
+
+## The contract, by pointer
+
+| Item | Owner of the statement | Executable check |
+|---|---|---|
+| Which table, the questions, the searched documents, the result | [Q2-P12](../PLAN.md#q2-preparation-checklist) and FC1 `tables`, as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
+| What is admitted, and why it is sound | [FC1b `filters`](../PLAN.md#q2-full-coverage-programme) | — |
+| What a filter keeps, `$`, the kept-successor lookahead and `SumOfTerms` | [spec/07 §3.2](../../spec/07-repetition-and-iteration.md#32-correlation--and-currentrepetition), [§3.3](../../spec/07-repetition-and-iteration.md#33-selection-what-a-filter-keeps), [§3.4](../../spec/07-repetition-and-iteration.md#34-aggregation-consumes-an-ordered-stream), [§3.10](../../spec/07-repetition-and-iteration.md#310-sumofterms), [SPEC-2026-11-15-05](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-05) | [`ComputationTableFilterLocks`](../../A12Kernel/Reference/Dm/ComputationTableFilterLocks.lean) |
+| Controls | [filter tables](../sources/kernel-31-calibration-probes.md#src-fc1b-table-filters) | the same |
+
+In short:
+- A filter decides each candidate row in row order by that row's cells, a `$`-marked read reading the target's row. A row is kept only where the filter is known true; an absent operand reads as its kind's empty value.
+- In a computation a rejected or poisoned cell the filter reaches aborts the scan, where validation would drop the row. A dropped row's target or term is never read; a kept row's is read as an unfiltered star reads it.
+- A stop-at-first consumer such as `FirstFilledValue` reads its kept successor's filter before the current row's target, so a poisoned filter in the next kept row aborts even when the current row's target is filled.
+- `SumOfTerms` adds its term for each kept row, the term reading that row.
+
+The pointers decide where this summary is shorter.
+
+## Responsibilities
+
+- **Admission.** A table outside the widened fragment keeps the `computationConstruct` refusal, its detail naming the target and the refused construct, as today. A construct the interpreter does not evaluate in a computation is refused as Q3 draws it today, and the handback lists each such construct.
+- **a12-dmkits** encodes the questions over filtered stars and `SumOfTerms` and replays each witness, as for Q3. Where its interpreter's account differs from the capture below, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
+- **This repository** owns the semantics in `spec/` and the contract in FC1b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
+
+## Versioned bytes of a result
+
+Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. A newly admitted target's result has Q3's per-target layout. Nothing else changes, the generator's own results and their `profile` included.
+
+## Acceptance gates
+
+1. **Controls.** For the retained model [`QFilters.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/QFilters.json), at the clock `2026-11-14T23:30:00.700Z`, each target answers as the table states, "yes" being `verifiedSat` and "no" `solverReportedUnsatWithinBounds`. The generator answers once per target, a row target's witness naming a row; the lock judges each row of `R` apart, both answering alike. The lock judges the 365 captured documents, every one searched, which hold a witness for every "yes"; they cover `A` absent and at 0, 5 and 9, and `R` absent or with one or two rows, each row an empty one or one of `X` 9 with `K` 5, 0 or 9, `X` 1 with `K` 9, `X` 5 with `K` 4, `X` 9 or 0 alone, or `K` 9 alone.
+
+   | Target, in the root unless stated | `guarded` | `selected(1)`, `selected(2)` | `overlap(1, 2)` | `gap` | `aborts` |
+   |---|---|---|---|---|---|
+   | `RootFiltT` | yes | yes, yes | yes | yes | no |
+   | `RowCorrT`, in `R` | yes | yes, yes | no | no | no |
+   | `FiltPoisonT` | yes | yes, yes | no | no | yes |
+   | `SumDropT` | yes | yes, yes | no | no | no |
+   | `TermsT` | yes | yes, yes | no | no | no |
+   | `TermsFiltT` | yes | yes, yes | no | no | yes |
+   | `TermsDropT` | yes | yes, yes | no | no | no |
+   | `FirstLookT` | yes | yes, yes | no | no | yes |
+
+   The model's other computed targets (`C`, `D`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
+2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
+3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15), read from this repository at the pinned revision. Equality is required. For these rows this is the acceptance of [SPEC-2026-11-15-05](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-05).
+4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.
+   - A filtered star over a repeatable group's rows still refused: killed by `RootFiltT`; `SumOfTerms` over one still refused: killed by `TermsT`.
+   - A filter evaluated once for every row, at the first row or outside every row: killed by `RootFiltT`'s `overlap`, which needs two rows kept by different filters.
+   - A `$`-marked read taken from the candidate row: killed by `RowCorrT`'s `selected(1)`, since no row's `K` exceeds itself.
+   - A rejected cell the filter reads dropping its row, as validation drops it: killed by `FiltPoisonT`'s `aborts`.
+   - A dropped row's target read: killed by `SumDropT`'s `aborts`; a dropped row's term read: killed by `TermsDropT`'s `aborts`. Each filter drops every row whose `C` can be rejected.
+   - A kept row's rejected term read as empty: killed by `TermsFiltT`'s `aborts`.
+   - A term added for the first row only: killed by `TermsT`'s `selected(1)`, which only two rows reach.
+   - A stop-at-first consumer reading the current row's target before its kept successor's filter: killed by `FirstLookT`'s `aborts`. Its filter keeps row 1 without reading `C`, and its `D` is always filled, so only that lookahead reaches row 2's `C`.
+
+   Two seams need not change any control's answer, and each stays unguarded; whatever answer one does change is reported:
+   - A `$`-marked read taken from the first row rather than the target's row, since Q3's answer is existential over rows and row 1 reads correctly. Gate 3 holds the interpreter to the Kernel's per-row reading; the handback states how the encoding binds `$`.
+   - Filtered aggregates other than `Sum`, filtered counts and quantifiers, and their stop-at-first scans, which no control reads beyond `FirstLookT`'s `FirstFilledValue`. The handback states how each reads a filter across rows.
+
+## Handback
+
+The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. It reports:
+- per control target, each answer and its witness;
+- the mutation kill table;
+- the list of constructs refused for want of interpreter support;
+- per SPEC entry of gate 3, the interpreter's agreement or correction;
+- any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
+
+## Excluded
+
+The rest of [FC1b](../PLAN.md#q2-full-coverage-programme): keyed joins (`joins`), the group reads the replay disturbs (`containing`), Custom targets, and constructs the profile refuses in a table's own preconditions and operations. Also excluded: nested repetition; documents holding formally invalid values or leaving a required cell empty; a computed field's stored value; partial validation; and certified UNSAT.
