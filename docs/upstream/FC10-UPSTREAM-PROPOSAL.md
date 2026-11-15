@@ -12,7 +12,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 ## The relevant set
 
-The three operations take one new option, `--relevant <json>`, in `model eval --relevant`'s spelling and meaning: a JSON array of field or group instance paths, `[0]` the wildcard and `[n]` one 1-based row, an omitted index refused on a repeatable segment. The empty array is the empty set. The option's refusals are `model eval`'s. With the option, the generator's question becomes whether some document, within the row bounds, is message-free or error-free under the one `validatePart` call over that set, and each witness replays through `validatePart` with the same set.
+The three operations take one new option, `--relevant <json>`, in `model eval --relevant`'s spelling and meaning: a JSON array of field or group instance paths, `[0]` the wildcard and `[n]` one 1-based row, an omitted index refused on a repeatable segment. The empty array is the empty set. The option's refusals are `model eval`'s. With the option, the generator's question becomes whether some document, within the row bounds, is message-free or error-free under the one `validatePart` call over that set, and each witness replays through `validatePart` with the same set. A covered row the document lacks is evaluated up to the group's declared capacity whatever the row bound, so a bound below capacity cannot hide it. `model detect-dead-rules` asks whether the rule fires among the call's messages, so a filtered or group-target rule is dead under every set.
 
 ## The contract, by pointer
 
@@ -35,29 +35,32 @@ The pointers decide where this summary is shorter.
 ## Responsibilities
 
 - **a12-dmkits** encodes the partial call exactly within the admitted fragment, so that the solver's model agrees with the interpreter's `validatePart` under the same set; how it represents it is its choice. Where its interpreter's partial account differs from the capture below, it is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** Without `--relevant` nothing changes. With it, a model `test-data-v9` admits is admitted unless it holds a construct whose partial account FC10 does not settle; such a model is refused under a new token, `partialOutsideFragment`, with a detail naming the first such construct in the admission's iteration order (FC10b). The constructs are:
-  - in a rule that runs, a filtered rule and a group-target rule being skipped whatever they hold, or in a computation's generated rule: an operator over more than one cell, a field-fill or group quantifier, an aggregate, a count, a value list, `RepetitionNotUnique`, a keyed read, a `CustomCondition`, and `Valid` or `Invalid`;
-  - a parallel rule, a semantic-index nomination and a Custom field.
+- **Admission.** Without `--relevant` nothing changes. With it, whatever the set, a model `test-data-v9` admits is admitted unless it holds a construct whose partial account FC10 does not settle; such a model is refused under a new token, `partialOutsideFragment`, with a detail naming the first such construct in the admission's iteration order as `field <path>`, `rule <path>` or `computation <path>`, declarations before rules (FC10b). The constructs are:
+  - `rules`: in any rule other than one holding a `Having` filter or reporting on a group other than the root, both of which a partial call skips whatever they hold: an operator whose [spec/14](../../spec/14-operator-reference.md) X cell is not `n/a`; an operand that names a group, is starred, is keyed or reads a semantic index; `RepetitionNotUnique`, `CustomCondition`, `Valid` and `Invalid`;
+  - `targets`: a rule reporting on the root, whose partial handling spec/10 §5.2 leaves unmeasured;
+  - `declarations`: a computation, a parallel rule, a semantic-index nomination and a Custom field.
+
+  Every other refusal and `interpreterSupport` stay as `test-data-v9` draws them. The option's JSON-shape refusals come first; its path and index refusals, which need the model, come after the 31.3.1 model check.
 - **Contradiction members** stay `test-data-v9`'s; an explanation is irreducible under the same partial call.
 - **Reach.** The capture measures one root, one repeatable group of capacity two or three, a nonrepeatable group, the default charset and the zone `Europe/Berlin`. Other compositions the admission reaches, temporal, pattern and nested reads among them, rest on the pointers' general clauses.
 - **Profile and bytes.** `test-data-v10` replaces `test-data-v9`, which retires.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v10`;
     - the generator result's and Q2-P9's explanation's `contractRevision`, which read the a12-kernel-lean revision the sending message pins;
-    - a new member `"relevant"` of the generator result, of Q2-P9's explanation and of Q2-P11's reachability result: the option's array as given, or `null` without the option; Q2-P10's result carries it only inside the results it nests;
+    - a new member `"relevant"` of the generator result, of Q2-P9's explanation and of Q2-P11's reachability result: the option's array re-serialized compactly, its order and duplicates kept, or `null` without the option; Q2-P10's result carries it only inside the results it nests;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals;
     - the token table of a12-dmkits' model-analysis specification, which gains `partialOutsideFragment`, and the CLI specification's option list and the three operations' help, which gain `--relevant`.
 
     Q2-P10's and Q2-P11's own contract-revision fields keep their pins, as does Q3's `computationContractRevision`. Schema descriptions follow.
-  - `unchanged`: for every input without `--relevant`, every byte `test-data-v9` gives stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version), the `relevant` member, which reads `null`, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+  - `unchanged`: for every input without `--relevant`, every byte `test-data-v9` gives stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), the `relevant` member, which reads `null`, and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: [SPEC-2026-11-15-02](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-02) is this request's semantic basis. Gate 3 requires the interpreter's agreement on its rows; the handback states whether the interpreter agreed or was corrected.
-  - `fail-closed fixture`: Q2's fail-closed gate-4 fixtures gain one for `partialOutsideFragment`, a kernel-admitted model with a `Sum` over a starred field asked with a relevant set; the handback names it.
+  - `fail-closed fixture`: Q2's fail-closed gate-4 fixtures gain one for `partialOutsideFragment`, a kernel-admitted model whose unfiltered rule holds a `Sum` over a starred field, asked with the set naming that rule's error field; the handback names it.
 - **This repository** owns the semantics in `spec/` and the contract in FC10, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
 ## Acceptance gates
 
-Each control's relevant sets are its capture rows' `relevant` coverages, written in the `--relevant` spelling: a request entry `{"path": p}` without `reps` is `p` with `[0]` at each repeatable segment, and one with `reps` names those rows. The table lists them in that spelling, `[]` the empty set.
+Each control's relevant sets are its capture rows' `relevant` coverages, written in the `--relevant` spelling: a request entry `{"path": p}` without `reps` is `p` with `[0]` at each repeatable segment, and one with `reps` names those rows. The two spellings differ at non-repeatable segments, the request's `1` against the option's `0`, and are cover-equivalent on every listed set under spec/10 §5.1 and §5.2; gate 2 replays with the request's spelling. The table lists the sets in the option's spelling, `[]` the empty set.
 
 1. **Controls.** Run the models of the [partial-control capture](../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15) the table names, at the clock `2026-11-14T23:30:00.700Z`, through the table's two operations under both acceptance relations, once per listed set:
 
@@ -69,7 +72,7 @@ Each control's relevant sets are its capture rows' `relevant` coverages, written
    | `PFormal` | `["/P/V"]`, `["/P/V","/P/N"]`, `["/P/N"]` | `verifiedSat` | no contradiction |
    | `PFilter`, `PFilterU` | `["/P/V","/P/Rows[0]/Qty"]` | `verifiedSat` | no contradiction |
    | `PPhantom` | `["/P/Rows[0]/Qty"]`, `[]` | `verifiedSat` | no contradiction |
-   | `PGlobal` | `["/P/V"]`, `[]` | `verifiedSat` | no contradiction |
+   | `PGlobal`, `PGlobalReq` | `["/P/V"]`, `[]` | `verifiedSat` | no contradiction |
    | `PReq` | `["/P/W"]`, `["/P/V"]`, `[]` | `verifiedSat` | no contradiction |
    | `PReqRow` | `["/P/Rows[1]/Label","/P/Rows[3]/Label"]`, `["/P/Rows[2]/Label"]`, `["/P/Rows[0]/Label"]` | `verifiedSat` | no contradiction |
    | `PRow` | `["/P/Rows[2]/Qty"]`, `["/P/Rows[1]/Qty"]`, `["/P/Rows[0]/Qty"]` | `verifiedSat` | no contradiction |
@@ -80,10 +83,10 @@ Each control's relevant sets are its capture rows' `relevant` coverages, written
    | `PPhantomU` | `["/P/Rows[0]/Qty"]` | `solverReportedUnsatWithinBounds` | a verified explanation whose members are the rules `/P/Rows/R1` and `/P/Rows/R2` |
    | `PGlobalU` | `[]`, `["/P/V"]` | `solverReportedUnsatWithinBounds` | a verified explanation whose members are the rules `/P/ReqG` and `/P/RG` |
 
-   Each single-removal model of `PUnkU`, `PPhantomU` and `PGlobalU` answers `verifiedSat` under `model generate-test-data` under both relations with its control's contradictory set, and each explanation's irreducibility is verified on the generator's own reduced models. Witness constraints: `PPhantom`'s under `["/P/Rows[0]/Qty"]` holds two rows whose `Qty` is at least 100; `PGlobal`'s holds `G` under both sets; `PReq`'s under `["/P/V"]` holds `V`; `PFilterU`'s holds `V` and no row whose `Qty` exceeds 5; `PGroupTU`'s holds `X`; `PUnkU`'s under `["/P/V"]` holds `V`. Without `--relevant`, `PFilterU` and `PGroupTU` answer `solverReportedUnsatWithinBounds` and `PPhantomU` answers `verifiedSat`.
+   Each single-removal model of `PUnkU`, `PPhantomU` and `PGlobalU` answers `verifiedSat` under `model generate-test-data` under both relations with its control's contradictory set, and each explanation's irreducibility is verified on the generator's own reduced models. Witness constraints: `PPhantom`'s under `["/P/Rows[0]/Qty"]` holds two rows whose `Qty` is at least 100; `PGlobal`'s and `PGlobalReq`'s hold `G` under both sets; `PReq`'s under `["/P/V"]` holds `V`; `PFilterU`'s holds `V` and no row whose `Qty` exceeds 5; `PGroupTU`'s holds `X`; `PUnkU`'s under `["/P/V"]` holds `V`. Without `--relevant`, `PFilterU` and `PGroupTU` answer `solverReportedUnsatWithinBounds` and `PPhantomU` answers `verifiedSat`.
 
 2. **Witness agreement.** Every witness gate 1 returns is accepted under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both strategies agreeing. This includes the single-removal models' witnesses.
-3. **Evaluation.** Read the capture from this repository at the pinned revision. On every row (91), the interpreter's full messages and, for each row but `PUnreg`'s three, whose full validation faults first, its partial messages under the row's set equal the Kernel's in codes and multiplicity.
+3. **Evaluation.** Read the capture from this repository at the pinned revision. On every row (94), under each request's declared registry, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity, except on `PUnreg`'s three rows, where the interpreter reports the failed full validation and makes no partial call, as the probe does.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's encoding, is killed by a control answer. A kill is any answer other than the expected one, a changed witness value and `replayRejected` included.
    - A covered row the document lacks left unevaluated: killed by `PPhantomU`.
    - The Global fields left out of the set: killed by `PGlobalU` under `["/P/V"]`.
