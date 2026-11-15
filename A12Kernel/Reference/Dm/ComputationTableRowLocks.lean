@@ -26,9 +26,8 @@ target computing its alternative's number:
 | `FixedInRow` | the root, `R` | `Sum(../R*/X)` above 9 or not | a declaration in `R`'s rows for a fixed target runs once |
 
 Each threshold above 9 needs two rows, a row's `C`, `X` or `Y` being at most 9, so a star reading only one row
-selects no first alternative. The guard and alternative probes of `RootDecl` and `FixedInRow` are declared where their source is, their
-status probes beside their fields. Full
-validation draws no finding on any row, so Q3 searches every document. Every row agrees with the Kernel's
+selects no first alternative. The guard and alternative probes of `RootDecl` and `FixedInRow` are declared where
+their source is, their status probes beside their fields. Full validation draws no finding on any row, so Q3 searches every document. Every row agrees with the Kernel's
 computed outcomes and formal-error channel on both strategies; each answer is then judged by Lean alone over
 the same run of the model. -/
 
