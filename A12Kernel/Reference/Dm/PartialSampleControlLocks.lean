@@ -25,7 +25,9 @@ relevant set. [`sampleAcceptancePartial`](SampleAcceptance.lean) judges each row
 | PRow | `[Qty] > 5` failing in row 1 only | row 2 covered alone |
 | PGroupT | a rule reporting on a group | every row: a group target reports nothing |
 
-The full channel of the same rows agrees with [`sampleAcceptance`](SampleAcceptance.lean) too. -/
+`PPhantomU`, `PGlobalU`, `PUnkU`, `PFilterU` and `PGroupTU` flip an answer between the two accounts, each with
+its single-removal models. The full channel of every row agrees with [`sampleAcceptance`](SampleAcceptance.lean)
+too. -/
 
 namespace A12Kernel.Dm.PartialSampleControlLocks
 
@@ -102,6 +104,93 @@ example : ((controls.lookup "PUnreg").bind fun c =>
 /-- The same rows' full validation agrees with `sampleAcceptance`, so each partial answer departs from a
 full one the Lean route already holds. -/
 example : controls.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+/-- The capture's controls whose answer flips between the full and the partial account, with their
+single-removal models. -/
+private def flips : List (String × Capture) := [
+  ("PPhantomU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PPhantomU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PPhantomU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PPhantomU.json" }),
+  ("PPhantomU-noR1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PPhantomU-noR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PPhantomU-noR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PPhantomU-noR1.json" }),
+  ("PPhantomU-noR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PPhantomU-noR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PPhantomU-noR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PPhantomU-noR2.json" }),
+  ("PGlobalU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGlobalU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGlobalU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGlobalU.json" }),
+  ("PGlobalU-noReqG",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGlobalU-noReqG.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGlobalU-noReqG.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGlobalU-noReqG.json" }),
+  ("PGlobalU-noRG",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGlobalU-noRG.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGlobalU-noRG.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGlobalU-noRG.json" }),
+  ("PUnkU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PUnkU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PUnkU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PUnkU.json" }),
+  ("PUnkU-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PUnkU-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PUnkU-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PUnkU-noReqV.json" }),
+  ("PUnkU-noR",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PUnkU-noR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PUnkU-noR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PUnkU-noR.json" }),
+  ("PUnkU-noR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PUnkU-noR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PUnkU-noR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PUnkU-noR2.json" }),
+  ("PFilterU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PFilterU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PFilterU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PFilterU.json" }),
+  ("PFilterU-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PFilterU-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PFilterU-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PFilterU-noReqV.json" }),
+  ("PFilterU-noR",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PFilterU-noR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PFilterU-noR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PFilterU-noR.json" }),
+  ("PFilterU-noR4",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PFilterU-noR4.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PFilterU-noR4.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PFilterU-noR4.json" }),
+  ("PGroupTU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGroupTU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGroupTU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGroupTU.json" }),
+  ("PGroupTU-noReqX",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGroupTU-noReqX.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGroupTU-noReqX.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGroupTU-noReqX.json" }),
+  ("PGroupTU-noRG",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/PGroupTU-noRG.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGroupTU-noRG.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGroupTU-noRG.json" })]
+
+/-- Under the partial call every declared row of `PPhantomU` fires one of its two rules, a missing row
+included, and `PGlobalU`'s Global field contradicts every set; `PUnkU` rejects every document once `W` is
+covered and accepts `V` alone while it is not; `PFilterU` and `PGroupTU`, contradictory fully, pass a partial
+call that skips the filtered rule and the group target. Each removal model accepts a row, so every dropped
+member belongs to its control's explanation under the partial call. -/
+example : flips.map (fun (name, c) => (name, acceptedPartial c)) = [
+    ("PPhantomU", []), ("PPhantomU-noR1", ["none"]), ("PPhantomU-noR2", ["both"]),
+    ("PGlobalU", []), ("PGlobalU-noReqG", ["none0", "aV"]), ("PGlobalU-noRG", ["g0", "agV"]),
+    ("PUnkU", ["aV"]), ("PUnkU-noReqV", ["aV", "noneVW"]), ("PUnkU-noR", ["aV", "aVW"]), ("PUnkU-noR2", ["aV", "awVW"]),
+    ("PFilterU", ["a", "a1"]), ("PFilterU-noReqV", ["a", "a1"]), ("PFilterU-noR", ["a", "a1"]),
+    ("PFilterU-noR4", ["a", "a9", "a1"]), ("PGroupTU", ["x"]), ("PGroupTU-noReqX", ["x", "none"]),
+    ("PGroupTU-noRG", ["x"])].map (fun (name, rows) => (name, some rows)) ∧
+    flips.all (fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome) := by
   native_decide
 
 end A12Kernel.Dm.PartialSampleControlLocks

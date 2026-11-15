@@ -1,0 +1,69 @@
+{
+ "model": "PFilterU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "V": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "a9",
+   "documentInline": {
+    "P": {
+     "V": "a",
+     "Rows": [
+      {
+       "Qty": 9
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "a1",
+   "documentInline": {
+    "P": {
+     "V": "a",
+     "Rows": [
+      {
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  }
+ ]
+}

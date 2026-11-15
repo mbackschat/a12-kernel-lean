@@ -1,0 +1,423 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "PPhantomU.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "partialMessages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows/Qty"
+              ]
+            },
+            {
+              "code" : "R1",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows[2]/Qty"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "partialMessages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows/Qty"
+              ]
+            },
+            {
+              "code" : "R1",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows[2]/Qty"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "one",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows[2]/Qty"
+              ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows[2]/Qty"
+              ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows[2]/Qty"
+              ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [
+                "P/Rows[2]/Qty"
+              ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "two",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R1",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "both",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R2",
+              "field" : "P/Rows/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows/Qty"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "R2",
+              "field" : "P/Rows[2]/Qty",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Rows[2]/Qty"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

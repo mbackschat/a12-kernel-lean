@@ -1,0 +1,79 @@
+{
+ "model": "PPhantomU-noR1.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 100
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 5
+      },
+      {
+       "Qty": 100
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 100
+      },
+      {
+       "Qty": 100
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "model": "PGlobalU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none0",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": []
+  },
+  {
+   "name": "g0",
+   "documentInline": {
+    "P": {
+     "G": "g"
+    }
+   },
+   "relevant": []
+  },
+  {
+   "name": "aV",
+   "documentInline": {
+    "P": {
+     "V": "a"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "agV",
+   "documentInline": {
+    "P": {
+     "V": "a",
+     "G": "g"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  }
+ ]
+}

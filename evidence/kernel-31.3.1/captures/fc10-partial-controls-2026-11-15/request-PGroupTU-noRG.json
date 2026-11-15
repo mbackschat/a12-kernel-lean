@@ -1,0 +1,37 @@
+{
+ "model": "PGroupTU-noRG.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "Box": {
+      "X": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Box/X"
+    }
+   ]
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Box/X"
+    }
+   ]
+  }
+ ]
+}
