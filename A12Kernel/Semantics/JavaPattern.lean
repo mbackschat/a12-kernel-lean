@@ -79,8 +79,10 @@ private def distinctPositions (size : Nat) (positions : List Nat) : List Nat :=
 
 /-- Close `reached` under `step` for at most `rounds` further rounds. `step` distributes over a union of
 start sets, so each round applies it only to the positions the previous round added; a position first
-reached in a later round is never revisited, which keeps an unbounded repetition linear in the rounds it
-needs instead of rescanning every reached position each round. -/
+reached in a later round is never revisited, so no round rescans every reached position. A body that
+deduplicates its own ends, an alternation or a repetition, still allocates one position array per round, so
+an unbounded repetition of such a body takes time quadratic in the value's length (measured 2026-11-15:
+`(a|b)*` interpreted over 16k characters in 0.27 s). -/
 private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → List Nat → List Nat → List Nat
   | 0, _, reached, _ => reached
   | rounds + 1, seen, reached, frontier =>

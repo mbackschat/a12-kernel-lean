@@ -270,7 +270,7 @@ private def reviewNumber : Capture := review
   (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/request-PatFvn.json")
   (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/artifact-PatFvn.json")
 
-/-- One cell reports at most one formal finding, the charset ahead of the pattern ahead of the length bound:
+/-- On these pairs one cell reports one formal finding, the charset ahead of the pattern ahead of the length bound:
 `bbb` breaks `L`'s pattern `a+` and its length bound 2 and draws only the pattern finding, `aaa` only the
 length finding, and three astral characters only the charset finding on each of `L`, `M` and `D`. Every
 row agrees field by field. -/
@@ -307,9 +307,6 @@ private def admissionModels : List (String × String) := [
   ("PAdm-AEmojiClass", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiClass.json"),
   ("PAdm-AEmojiEsc", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiEsc.json")]
 
-private def sortedPairs (pairs : List (String × String)) : List (String × String) :=
-  (pairs.toArray.qsort fun a b => a.2 < b.2 || (a.2 == b.2 && a.1 < b.1)).toList
-
 /-- One retained case's notifications as `(label, element)` pairs. -/
 private def retainedCase (name : String) : Option (List (String × String)) := do
   let json ← (Json.parse retainedAdmission).toOption
@@ -329,7 +326,7 @@ character in a declared pattern draws the field's repertoire notification and wi
 `U+10FFFF` and the uncompilable `(` before U+1F600 included; the unclosed `(` alone draws the
 invalid-pattern class; the escape `\x{1F600}` is admitted. -/
 example : admissionModels.all (fun (name, model) =>
-      ((labels model).map sortedPairs) == ((retainedCase name).map sortedPairs)) ∧
+      ((labels model).map sortPairs) == ((retainedCase name).map sortPairs)) ∧
     admissionModels.map (fun (name, _) => (name, ((retainedCase name).map List.length))) = [
       ("PAdm", some 5), ("PAdm-AEmoji", some 1), ("PAdm-AMax", some 1), ("PAdm-AEmojiBad", some 1),
       ("PAdm-ABad", some 1), ("PAdm-AEmojiClass", some 1), ("PAdm-AEmojiEsc", some 0)] := by

@@ -9,8 +9,8 @@ public meta import A12Kernel.Elaboration.JavaPatternParse
 
 Each row reads one source through `JavaPattern.parse?` and matches one value against the whole. The oracle
 is not the Kernel: it is `Pattern.compile(source).matcher(value).matches()` on OpenJDK 21.0.13, run locally
-on 2026-11-15, the class of compiler the Kernel runs
-([spec/06](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)). The rows cover what the
+on 2026-11-15; the Kernel runs Java's `Pattern`
+([spec/06](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)), its JVM version unrecorded. The rows cover what the
 [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) leaves out:
 negated predefined classes inside a class, class escapes and escaped range ends, a single-member class, a
 trailing dash after a range, `\f`, the braced hex escape, an empty group, `{0,m}`, `{n,}` above two and the
