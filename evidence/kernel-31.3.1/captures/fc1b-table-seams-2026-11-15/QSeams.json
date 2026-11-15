@@ -1059,6 +1059,699 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/MaxOnlyT",
+        "name": "MaxOnlyT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyComp",
+        "name": "MaxOnlyComp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyT",
+         "computationAlternatives": [
+          {
+           "precondition": "MaxValue(R*/X) < 5 And Sum(R*/X) > 8",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MaxOnlyGuard",
+        "name": "MaxOnlyGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyGuardComp",
+        "name": "MaxOnlyGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MaxOnlyGuardS",
+        "name": "MaxOnlyGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyGuardSComp",
+        "name": "MaxOnlyGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[MaxOnlyGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MaxOnlyAlt1",
+        "name": "MaxOnlyAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyAlt1Comp",
+        "name": "MaxOnlyAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "MaxValue(R*/X) < 5 And Sum(R*/X) > 8",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MaxOnlyAlt1S",
+        "name": "MaxOnlyAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyAlt1SComp",
+        "name": "MaxOnlyAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[MaxOnlyAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MaxOnlyAlt2",
+        "name": "MaxOnlyAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyAlt2Comp",
+        "name": "MaxOnlyAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MaxOnlyAlt2S",
+        "name": "MaxOnlyAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MaxOnlyAlt2SComp",
+        "name": "MaxOnlyAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../MaxOnlyAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[MaxOnlyAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxOnlyAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyT",
+        "name": "MinOnlyT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyComp",
+        "name": "MinOnlyComp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyT",
+         "computationAlternatives": [
+          {
+           "precondition": "MinValue(R*/X) > 4 And Sum(R*/X) < 10 And NumberOfFilledFields(R*/X) > 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyGuard",
+        "name": "MinOnlyGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyGuardComp",
+        "name": "MinOnlyGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyGuardS",
+        "name": "MinOnlyGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyGuardSComp",
+        "name": "MinOnlyGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[MinOnlyGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyAlt1",
+        "name": "MinOnlyAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyAlt1Comp",
+        "name": "MinOnlyAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "MinValue(R*/X) > 4 And Sum(R*/X) < 10 And NumberOfFilledFields(R*/X) > 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyAlt1S",
+        "name": "MinOnlyAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyAlt1SComp",
+        "name": "MinOnlyAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[MinOnlyAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyAlt2",
+        "name": "MinOnlyAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyAlt2Comp",
+        "name": "MinOnlyAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/MinOnlyAlt2S",
+        "name": "MinOnlyAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/MinOnlyAlt2SComp",
+        "name": "MinOnlyAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../MinOnlyAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[MinOnlyAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinOnlyAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltT",
+        "name": "FirstFiltT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltComp",
+        "name": "FirstFiltComp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltT",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(R*/X Having [R/K] > 4) > 5",
+           "operation": "1"
+          },
+          {
+           "precondition": "FirstFilledValue(R*/X Having [R/K] <= 4) > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltGuard",
+        "name": "FirstFiltGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltGuardComp",
+        "name": "FirstFiltGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltGuardS",
+        "name": "FirstFiltGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltGuardSComp",
+        "name": "FirstFiltGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FirstFiltGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltAlt1",
+        "name": "FirstFiltAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltAlt1Comp",
+        "name": "FirstFiltAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(R*/X Having [R/K] > 4) > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltAlt1S",
+        "name": "FirstFiltAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltAlt1SComp",
+        "name": "FirstFiltAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FirstFiltAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltAlt2",
+        "name": "FirstFiltAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltAlt2Comp",
+        "name": "FirstFiltAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(R*/X Having [R/K] <= 4) > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FirstFiltAlt2S",
+        "name": "FirstFiltAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FirstFiltAlt2SComp",
+        "name": "FirstFiltAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FirstFiltAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FirstFiltAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FirstFiltAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/AllTT",
         "name": "AllTT",
         "Field": {

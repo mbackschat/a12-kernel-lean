@@ -307,6 +307,30 @@
        },
        {
         "type": "Computation",
+        "id": "/Probe/RootDeclTSComp",
+        "name": "RootDeclTSComp",
+        "Computation": {
+         "computedFieldRelPath": "../R/RootDeclTS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(R/RootDeclT)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(R/RootDeclT)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RootDeclTSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
         "id": "/Probe/RootDeclGuardComp",
         "name": "RootDeclGuardComp",
         "Computation": {
@@ -425,6 +449,19 @@
         "type": "Field",
         "id": "/Probe/FixedInRowT",
         "name": "FixedInRowT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FixedInRowTS",
+        "name": "FixedInRowTS",
         "Field": {
          "fieldType": {
           "type": "NumberType",
@@ -1276,6 +1313,19 @@
           },
           {
            "type": "Field",
+           "id": "/Probe/R/RootDeclTS",
+           "name": "RootDeclTS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
            "id": "/Probe/R/RootDeclGuard",
            "name": "RootDeclGuard",
            "Field": {
@@ -1372,6 +1422,30 @@
              {
               "locale": "en_US",
               "text": "FixedInRowComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/FixedInRowTSComp",
+           "name": "FixedInRowTSComp",
+           "Computation": {
+            "computedFieldRelPath": "../../FixedInRowTS",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(../FixedInRowT)",
+              "operation": "2"
+             },
+             {
+              "precondition": "FieldNotFilled(../FixedInRowT)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "FixedInRowTSComp"
              }
             ]
            }
