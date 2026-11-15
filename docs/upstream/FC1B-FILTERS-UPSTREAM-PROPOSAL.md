@@ -4,8 +4,8 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to filtered stars and `SumOfTerms` over a repeatable group's rows, as [FC1b `filters`](../PLAN.md#q2-full-coverage-programme) bounds them:
-- **filters:** a star over a repeatable group's rows, another group's or the table's own, carrying a `Having` filter, which FC1b's `rows` request leaves refused, read by `Sum`, `MaxValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `FirstFilledValue`, each of which a control below reads;
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to filtered stars and `SumOfTerms` over a repeatable group's rows, as [FC1b `filters`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-filters) bounds them:
+- **filters:** a star over a repeatable group's rows, another group's or the table's own, carrying a `Having` filter, which FC1b's `rows` request leaves refused, read by `Sum`, `MaxValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `FirstFilledValue`, each of which a control below reads, `MaxValue` over a Number field only;
 - **terms:** `SumOfTerms` over such a star, filtered or not, refused at a12-dmkits `05f7fa490` as `row-ranging star`, `outside-row read` or, filtered, by the profile's `filteredSumOfTerms`. Once `rows` lands, an unfiltered `SumOfTerms` over the table's own group passes its row-scope check; this request owns its encoding, the term added for every row.
 
 As [spec/07 §3.2](../../spec/07-repetition-and-iteration.md#32-correlation--and-currentrepetition)'s level table states, an unmarked filter leaf reads the candidate row only at the level the star reopens and the same cell for every candidate elsewhere, and a `$`-marked leaf, `CurrentRepetition($G)` included, reads the target's row. So Q3 admits in a filter, beside the leaves `rows` admits, an unmarked read or `CurrentRepetition` of the level the star reopens and a `$`-marked read of the target's row scope. A term reads the row it is added for. A placement, filter or term the Kernel model check refuses keeps that refusal.
@@ -26,8 +26,8 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 | Item | Owner of the statement | Executable check |
 |---|---|---|
-| Which table, the questions, the searched documents, the result | [Q2-P12](../PLAN.md#q2-preparation-checklist) and FC1 `tables`, as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
-| What is admitted, and why it is sound | [FC1b `filters`](../PLAN.md#q2-full-coverage-programme) | — |
+| Which table, the questions, the searched documents, the result | [Q3](../MODEL-ANALYSIS-CONTRACT.md#q3-computation-tables) and [FC1 `tables`](../MODEL-ANALYSIS-CONTRACT.md#fc1-tables), as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
+| What is admitted, and why it is sound | [FC1b `filters`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-filters) and [`seams`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) | — |
 | What a filter keeps, `$`, the coordinates it visits, the kept-successor lookahead and `SumOfTerms` | [spec/07 §3.2](../../spec/07-repetition-and-iteration.md#32-correlation--and-currentrepetition), [§3.3](../../spec/07-repetition-and-iteration.md#33-selection-what-a-filter-keeps), [§3.4](../../spec/07-repetition-and-iteration.md#34-aggregation-consumes-an-ordered-stream), [§3.9](../../spec/07-repetition-and-iteration.md#39-filter-traversal) with [spec/14's traversal column](../../spec/14-operator-reference.md#traversal), [§3.10](../../spec/07-repetition-and-iteration.md#310-sumofterms), [SPEC-2026-11-15-05](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-05) | [`ComputationTableFilterLocks`](../../A12Kernel/Reference/Dm/ComputationTableFilterLocks.lean) |
 | Controls | [filter tables](../sources/kernel-31-calibration-probes.md#src-fc1b-table-filters), [unequal rows](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams) | the same, and [`ComputationTableSeamLocks`](../../A12Kernel/Reference/Dm/ComputationTableSeamLocks.lean) |
 
@@ -51,7 +51,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
 ## Acceptance gates
 
-1. **Controls.** For the retained models [`QFilters.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/QFilters.json) and [`QSeams.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/QSeams.json), at the clock `2026-11-14T23:30:00.700Z` and a row bound of at least 3, which each group's declared capacity clips, each target answers as the tables state, "yes" being `verifiedSat` and "no" `solverReportedUnsatWithinBounds`. The generator answers once per target, a row target's witness naming a row; the lock judges each row of `R` apart, both answering alike.
+1. **Controls.** For the retained models [`QFilters.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/QFilters.json) and [`QSeams.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/QSeams.json), at the clock `2026-11-14T23:30:00.700Z` and a row bound of at least 3, which each group's declared capacity clips, each target answers as the tables state, "yes" being `verifiedSat` and "no" `solverReportedUnsatWithinBounds`. The generator answers once per target, a row target's witness naming a row; the lock judges each row of `R` apart, and a table entry is the union over its rows, as the generator answers.
 
    The lock judges the 365 captured documents, every one searched, which hold a witness for every "yes"; they cover a document without the root group, `A` absent and at 0, 5 and 9, and `R` absent or with one or two rows, each row an empty one or one of `X` 9 with `K` 5, 0 or 9, `X` 1 with `K` 9, `X` 5 with `K` 4, `X` 9 or 0 alone, or `K` 9 alone. `QSeams`' 329 documents are described with [FC1b `rows`](FC1B-ROWS-UPSTREAM-PROPOSAL.md)' gate 1, which gates its other tables.
 
@@ -70,6 +70,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `MaxFiltT`, `QSeams` | yes | yes, yes | yes | yes | no |
    | `CountFiltT`, `QSeams` | yes | yes, yes | yes | yes | no |
    | `AnyFiltT`, `QSeams` | yes | yes, yes | yes | yes | no |
+   | `FirstFiltT`, `QSeams` | yes | yes, yes | yes | yes | no |
    | `AnyLookT`, `QSeams` | yes | yes, yes | yes | no | no |
    | `AnyRow2T`, `QSeams` | yes | yes, yes | yes | no | yes |
 
@@ -87,7 +88,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - A stop-at-first consumer reading the current row's target before its kept successor's filter: killed by `FirstLookT`'s `aborts`. Its filter keeps row 1 without reading `C`, and its `D` is always filled, so only that lookahead reaches row 2's `C`.
    - A `$`-marked read taken from the first row rather than the target's row: killed by `CorrRowT`'s `selected(1)`, which only row 2's `$` reaches.
    - Every filter evaluated up front rather than through the one kept successor: killed by `FirstOneT`'s and `AnyLookT`'s `aborts`, since `T`'s rows 1 and 2 are kept without reading `C` and only an eager scan reaches row 3's rejected `C`.
-   - `MaxValue`, `NumberOfFilledFields` or `AtLeastOneFieldFilled` evaluating its filter once for every row: killed by `MaxFiltT`'s, `CountFiltT`'s or `AnyFiltT`'s `overlap`.
+   - `MaxValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `FirstFilledValue` evaluating its filter once for every row: killed by `MaxFiltT`'s, `CountFiltT`'s, `AnyFiltT`'s or `FirstFiltT`'s `overlap`.
    - A rejected cell a filtered quantifier reaches read as unfilled: killed by `AnyRow2T`'s `aborts`.
 
 ## Handback

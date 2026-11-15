@@ -4,9 +4,9 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tables across row scopes, as [FC1b `rows`](../PLAN.md#q2-full-coverage-programme) bounds them:
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tables across row scopes, as [FC1b `rows`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-rows) bounds them:
 - **placement:** a declaration whose group lies in another row scope than its target, refused today as `declaration row scope`, where the Kernel model check admits the placement;
-- **stars:** a star ranging over the rows of a repeatable group, another group's or the table's own, refused today as `outside-row read` where the group lies in another row scope and as `row-ranging star` where it is the table's own; a group star expanding to its fields included. The operator reading the star is `Sum`, `MaxValue`, `MinValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `AllFieldsFilled`, each of which a control below reads.
+- **stars:** a star ranging over the rows of a repeatable group, another group's or the table's own, refused today as `outside-row read` where the group lies in another row scope and as `row-ranging star` where it is the table's own; a group star expanding to its fields included. The operator reading the star is `Sum`, `MaxValue`, `MinValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled` or `AllFieldsFilled`, each of which a control below reads, `MaxValue` and `MinValue` over a Number field only.
 
 "Another" row scope is judged against the target's row scope, as `RootDeclT`'s `[R/X]` requires. These stay refused as Q3 draws them today:
 - an unstarred field, category or entity read of another repeatable scope, a group named without a star, and `CurrentRepetition` of another scope, their keyed forms following in FC1b's `joins` request;
@@ -24,15 +24,15 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 | Item | Owner of the statement | Executable check |
 |---|---|---|
-| Which table, the questions, the searched documents, the result | [Q2-P12](../PLAN.md#q2-preparation-checklist) and FC1 `tables`, as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
-| What is admitted, and why it is sound | [FC1b `rows`](../PLAN.md#q2-full-coverage-programme) | — |
+| Which table, the questions, the searched documents, the result | [Q3](../MODEL-ANALYSIS-CONTRACT.md#q3-computation-tables) and [FC1 `tables`](../MODEL-ANALYSIS-CONTRACT.md#fc1-tables), as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
+| What is admitted, and why it is sound | [FC1b `rows`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-rows) and [`seams`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) | — |
 | Where a computation runs, and what a star reads | [spec/09 §5.1](../../spec/09-computations.md#51-operand-reach-scope-the-level-walk-and-placement), [§5.3](../../spec/09-computations.md#53-selection-across-alternatives-and-declarations), [spec/07](../../spec/07-repetition-and-iteration.md) | [`ComputationTableRowLocks`](../../A12Kernel/Reference/Dm/ComputationTableRowLocks.lean) |
 | Controls | [row scopes](../sources/kernel-31-calibration-probes.md#src-fc1b-table-rows), [unequal rows](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams) | the same, and [`ComputationTableSeamLocks`](../../A12Kernel/Reference/Dm/ComputationTableSeamLocks.lean) |
 
 In short:
 - A computation runs over its target's rows, a fixed target once, wherever its declaration lies; a combined table keeps the model's element walk order across declarations in different groups.
 - A star spans every row of its group in row order, an absent cell reading as its kind's empty value, and a computed cell in any row counts as computed. Each operator keeps its own reach across those rows, as [spec/14's traversal column](../../spec/14-operator-reference.md#traversal) assigns it: `Sum`, `MaxValue`, `MinValue` and `NumberOfFilledFields` read every instantiated row, `AtLeastOneFieldFilled` stops at the first filled one, as [spec/09 §3.2](../../spec/09-computations.md#32-an-invalidity-clear-poisons)'s scans stop, and `AllFieldsFilled` reads every declared slot, a missing one unfilled; a rejected or poisoned cell the operator reaches, in any row, aborts every scan reaching the star, in every row of a same-group star.
-- The replay already declares each probe in its source declaration's group and needs no change. The [unequal-rows capture](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams)'s `QPlace` shows the Kernel admitting that placement for every probe, status probes included, with `QRows`' outcomes unchanged.
+- The replay already declares each probe in its source declaration's group and needs no change. The [unequal-rows capture](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams)'s `QPlace` shows the Kernel admitting that placement for every probe the replay declares, the status and target-status probes included, with `QRows`' outcomes unchanged on all 125 documents.
 
 The pointers decide where this summary is shorter.
 
@@ -48,7 +48,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
 ## Acceptance gates
 
-1. **Controls.** For the retained models [`QRows.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/QRows.json) and [`QSeams.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/QSeams.json), at the clock `2026-11-14T23:30:00.700Z` and a row bound of at least 3, which each group's declared capacity clips, each target answers as the tables state, "yes" being `verifiedSat` and "no" `solverReportedUnsatWithinBounds`. The generator answers once per target, a row target's witness naming a row; the lock judges each row of `R` apart, both answering alike.
+1. **Controls.** For the retained models [`QRows.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/QRows.json) and [`QSeams.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/QSeams.json), at the clock `2026-11-14T23:30:00.700Z` and a row bound of at least 3, which each group's declared capacity clips, each target answers as the tables state, "yes" being `verifiedSat` and "no" `solverReportedUnsatWithinBounds`. The generator answers once per target, a row target's witness naming a row; the lock judges each row of `R` apart, and a table entry is the union over its rows, as the generator answers.
 
    The lock judges the 125 captured documents, every one searched, which hold a witness for every "yes"; they cover `A` absent and at 0, 5 and 9, `R` absent and with one or two rows of `X` absent and at 0, 4, 5 and 9, and `R2` absent, with one row of `Y` absent, 3 or 6, or with two rows both 3 or both 6. For `QSeams` the lock judges its 329 captured documents, every one searched; they cover `A` absent and at 0, 5 and 9, `R` absent or with one or two rows drawn from eight `X`/`K` cells, and `T` absent or with one to three rows of `X` absent, 0, 5 or 9.
 
@@ -64,6 +64,8 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `DeclRowT`, `QSeams`, in `R`, declared in the root | yes | yes, yes | no | no | no |
    | `SpreadT`, `QSeams`, in the root | yes | yes, yes | no | no | no |
    | `CountT`, `QSeams`, in the root | yes | yes, yes | no | no | no |
+   | `MaxOnlyT`, `QSeams`, in the root | yes | no, yes | no | no | no |
+   | `MinOnlyT`, `QSeams`, in the root | yes | no, yes | no | no | no |
    | `AnyET`, `QSeams`, in the root | yes | yes, yes | yes | no | no |
    | `AllTT`, `QSeams`, in the root | yes | no, yes | no | no | no |
 
@@ -76,8 +78,9 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - A star reading only the first row, or only the reading row: killed by `RootAggT`'s, `RowStarT`'s, `RowOtherT`'s or `FixedInRowT`'s `selected(1)`, which only two rows reach.
    - A rejected computed cell read through a star as empty: killed by `RootAggT`'s `aborts`.
    - A same-group star aborting only at the reading row's own rejected cell: killed by `StarOtherT`'s `aborts`, since row 1's own `E` is never rejected.
-   - A declaration in another row scope encoded at one row only, or once: killed by `DeclRowT`'s `selected(1)`, which only `R[2]` reaches.
-   - `MaxValue`, `MinValue` or `NumberOfFilledFields` reading only the first row: killed by `SpreadT`'s or `CountT`'s `selected(1)`, which only two rows reach.
+   - A declaration in another row scope encoded at one row only, or once: killed by `DeclRowT`'s `selected(1)`, which only `R[2]` reaches, or `selected(2)`, which only row 1 reaches.
+   - `NumberOfFilledFields` reading only the first row: killed by `CountT`'s `selected(1)`, which only two rows reach.
+   - `MaxValue` or `MinValue` reading only one row, alone or together: killed by `MaxOnlyT`'s or `MinOnlyT`'s `selected(1)`, which reading every row leaves unreachable whichever witness is found.
    - `AtLeastOneFieldFilled` reading every row before it decides: killed by `AnyET`'s `aborts`, since row 1's `E` is always filled and row 2's can be rejected, a rejection the quantifier reaches aborting it as `QSeams`' `AnyRow2` shows.
    - `AllFieldsFilled` reading only the instantiated rows: killed by `AllTT`'s `selected(1)`, which two filled rows of `T`'s three slots would reach.
 
