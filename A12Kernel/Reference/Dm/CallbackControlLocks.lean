@@ -13,7 +13,9 @@ a custom condition answers a constant or whether one named cell holds a stored t
 checks a whole-value pattern and its length bounds. Lean reads the same declarations through
 [`DeclaredCallbacks`](DeclaredCallbacks.lean), so each control's model, documents and callbacks are the
 captured bytes. The [text capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256)
-adds whole-value matching and the text the validator reads.
+adds whole-value matching and the text the validator reads, and the
+[gate capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/MANIFEST.sha256) the text
+`Valid` and `Invalid` hand over and the gates ahead of an unregistered type.
 
 | Control | Mechanism | Accepted |
 |---|---|---|
@@ -206,6 +208,60 @@ example : text.map (fun (name, c) => (name, accepted c)) = [
     ("CtWholeU", []), ("CtWholeU-noReqS", ["none"]), ("CtWholeU-noFieldMin", ["AB1"]),
     ("CtCrlf", ["crlf"]), ("CtLf", ["lf"])].map (fun (name, rows) => (name, some rows)) ∧
     text.all fun (_, c) => ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true := by
+  native_decide
+
+/-- One run of the [gate capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/MANIFEST.sha256). -/
+private def gates : List (String × Capture) := [
+  ("CtValidBr",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/CtValidBr.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/request-CtValidBr.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/artifact-CtValidBr.json" }),
+  ("CtValidLf",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/CtValidLf.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/request-CtValidLf.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/artifact-CtValidLf.json" }),
+  ("CtUnregGate",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/CtUnregGate.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/request-CtUnregGate.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/artifact-CtUnregGate.json" })]
+
+/-- `Valid` and `Invalid` hand the validator a line-break String's CR LF-normalized read, unlike a Custom
+field's own check: under `CtValidBr` only `a\r\r\nb` meets the CR LF pattern, and under `CtValidLf` both CR LF
+and LF meet the LF one. A filled cell of an unregistered type behind a failing blank or charset gate reports
+that gate's finding beside the other rule's message, and only a cell passing every gate fails the call. -/
+example : gates.map (fun (name, c) => (name, accepted c)) =
+    [("CtValidBr", ["crcrlf"]), ("CtValidLf", ["crlf", "lf"]), ("CtUnregGate", [])].map
+      (fun (name, rows) => (name, some rows)) ∧
+    (gates.filter (·.1 != "CtUnregGate")).all (fun (_, c) =>
+      ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true) := by
+  native_decide
+
+/-- Per row of `c`, its Kernel codes, `none` where full validation raised, beside Lean's codes with every
+unregistered type stood in as `sampleAcceptance` stands it in. -/
+private def standInCodes (c : Capture) : Option (List (String × Option (List String) × List String)) := do
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let request ← (Lean.Json.parse c.request).toOption
+  let artifact ← (Lean.Json.parse c.artifact).toOption
+  let declared := SampleAcceptanceCapture.requestWorld request
+  let unregistered : RegisteredCustomFieldValidator := fun _ _ => some { projectCode := unregisteredMarker }
+  let lookup := fun name => (declared.customFieldValidator? name).getD unregistered
+  let world : World := { declared with customFieldValidator? := fun name => some (lookup name) }
+  let requested ← (request.getObjValAs? (Array Lean.Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Lean.Json) "rows").toOption
+  let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    pure (name, (kernelCodes kernelRow).map sort, sort (← leanCodes world dm doc))
+
+/-- `CtUnregGate`'s gate-failing rows keep the other rule's message beside the gate's finding, as Lean
+reports them, and its one faulting row is the one where Lean's stand-in validator is reached. -/
+example : ((gates.lookup "CtUnregGate").bind standInCodes).map (·.map fun (name, kernel, lean) =>
+      (name, match kernel with
+        | some codes => codes == lean
+        | none => lean.contains unregisteredMarker)) =
+    some [("lead", true), ("trail", true), ("astral", true), ("plain", true), ("none", true)] := by
   native_decide
 
 end A12Kernel.Dm.CallbackControlLocks

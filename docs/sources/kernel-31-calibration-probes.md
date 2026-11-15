@@ -365,6 +365,17 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one nonrepeatable root, line breaks in one position.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256) SHA-256 `08218d48a95472b856e25e535ee5214850b77ac55815ff5e1bc583d92dd10e57`.
 
+<a id="src-fc9-callback-gates"></a>
+#### On kernel 31.3.1 `Valid` and `Invalid` hand a String's normalized read to the validator, and a blank or charset finding stands before an unregistered type's lookup, measured 2026-11-15
+
+- `producer`: as the [callback controls](#src-fc9-callback-controls), measured 2026-11-15; three `:adapter:kernelProbe` requests observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, 13 rows with both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored for FC9's second dry run: `CtValidBr` and `CtValidLf`, a required String `T` with line breaks permitted and a rule `FieldFilled(T) And Invalid(T, …)` over a type whose pattern is `a` CR LF `b` or `a` LF `b`; `CtUnregGate`, an `S` of the unregistered type `Nope` beside a rule firing on an empty `V`.
+- `predicates`: under `CtValidBr` only `a` CR CR LF `b` passes, and under `CtValidLf` both `a` CR LF `b` and `a` LF `b` do, `a` CR CR LF `b` firing the rule: the validator receives the text after one CR LF normalization pass, where a Custom field's own check [receives it raw](#src-fc9-callback-text).
+- `gates`: `S` holding a leading or trailing blank or an astral character reports `fuehrendesBlank`, `nachfolgendesBlank` or `ZeichenNichtImZeichensatz` beside the rule's message, and only `a` raises out of `validateFull`.
+- `local`: Lean agreed with every row before any change, [`asTypeValidityText`](../../A12Kernel/Semantics/CustomFieldValidity.lean) already handing over the checked text; [`CallbackControlLocks`](../../A12Kernel/Reference/Dm/CallbackControlLocks.lean) locks acceptance, the predicates' codes and the gate rows' codes.
+- `limits`: one nonrepeatable root; `Valid` itself is not observed over line breaks, its result being `Invalid`'s complement.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc9-callback-gates-2026-11-15/MANIFEST.sha256) SHA-256 `54e044f940c9f80fd519ce22990ed2a62efcc398658add58e09aeaf7741c196d`.
+
 <a id="src-fc8-pattern-sweep"></a>
 #### On kernel 31.3.1 a declared pattern matches the whole normalized value as a Java `Pattern` with default flags, measured 2026-11-14
 

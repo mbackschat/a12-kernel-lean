@@ -1,0 +1,45 @@
+{
+ "model": "CtValidLf.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "crlf",
+   "documentInline": {
+    "P": {
+     "T": "a\r\nb"
+    }
+   }
+  },
+  {
+   "name": "lf",
+   "documentInline": {
+    "P": {
+     "T": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "crcrlf",
+   "documentInline": {
+    "P": {
+     "T": "a\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Lf": {
+   "pattern": "a\nb"
+  }
+ }
+}

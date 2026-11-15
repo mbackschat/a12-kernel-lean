@@ -1,0 +1,53 @@
+{
+ "model": "CtUnregGate.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "lead",
+   "documentInline": {
+    "P": {
+     "S": " a"
+    }
+   }
+  },
+  {
+   "name": "trail",
+   "documentInline": {
+    "P": {
+     "S": "a "
+    }
+   }
+  },
+  {
+   "name": "astral",
+   "documentInline": {
+    "P": {
+     "S": "😀"
+    }
+   }
+  },
+  {
+   "name": "plain",
+   "documentInline": {
+    "P": {
+     "S": "a"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}
