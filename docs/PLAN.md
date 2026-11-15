@@ -6,13 +6,13 @@ This is the cross-session resumption packet: the active programme, its open item
 ## Next action and accepted baseline
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
-- `in-flight`: FC1b `seams`, the amendment of the sent `rows` and `filters` requests; then `star-operators`, `joins` (blocked on FC3c) and `containing`, as FC1b below states.
+- `in-flight`: FC1b `star-operators`, then `joins` (blocked on FC3c) and `containing`, as FC1b below states.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `admission`: [proposal](upstream/FC1B-ADMISSION-UPSTREAM-PROPOSAL.md).
   - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
-  - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), its `seams` amendment pending.
-  - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), its `seams` amendment pending.
+  - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
+  - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
   - FC5 and FC6: [proposal](upstream/FC5-FC6-UPSTREAM-PROPOSAL.md).
   - FC7: [proposal](upstream/FC7-UPSTREAM-PROPOSAL.md).
   - FC8: [proposal](upstream/FC8-UPSTREAM-PROPOSAL.md).
@@ -41,7 +41,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `decomposition`: decided 2026-11-15, in this order: `admission`, `index`, `temporal`, `rows`, `filters`, `joins` (spec/09 §5.4's keyed parallel joins) and `containing` (the group reads the replay disturbs). Custom targets follow FC9, and constructs the profile refuses follow their items, beside FC7d.
   - `order`: `filters` went ahead of `joins` on 2026-11-15, since a keyed join needs a second indexed repeatable group, which Q2 admits only once FC3c lands.
   - `sent`: `admission`, `index`, `temporal`, `rows` and `filters`, each awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
-  - `seams`: the owner asked on 2026-11-15 that the sent `rows` and `filters` requests leave no seam unguarded; the amendment of both proposals carries the [`seams`](MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) controls and operator restriction. Next: dry-run the statements changed to answer the amendment's dry run, then send both amendments under `send`.
+  - `seams`: closed 2026-11-15: the owner asked that the sent `rows` and `filters` requests leave no seam unguarded; both proposals now carry the [`seams`](MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) controls and operator restriction and await the handback.
   - `star-operators`: after `seams`, the [open operators](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) over a star.
   - `joins`: blocked on FC3c.
   - `containing`: a group-presence operator or group count over a group the replay places a probe in or an ancestor of one; it needs a replay that leaves every original group's content and the original schedule unchanged, measured first.

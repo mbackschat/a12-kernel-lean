@@ -1,6 +1,6 @@
 # FC1b: tables across row scopes in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal, the `rows` request of item FC1b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `rows` request of item FC1b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261115T094844Z-fc1b-rows`, amended by `a12-kernel-lean-agent-20261115T135837Z-fc1b-seams-amendment` at `ef99287790db56aa6e5ed25fab077f646a5850cc`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
