@@ -1,0 +1,78 @@
+# FC1b: tables across row scopes in a12-dmkits' computation-table analysis
+
+> **Status:** temporary upstream proposal, the `rows` request of item FC1b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+
+## Request
+
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tables across row scopes, as [FC1b `rows`](../PLAN.md#q2-full-coverage-programme) bounds them:
+- **placement:** a declaration whose group lies in another row scope than its target, refused today as `declaration row scope`, where the Kernel model check admits the placement;
+- **stars:** a starred read of another repeatable group, refused today as `outside-row read`, and a star ranging over the rows of a repeatable group, the table's own included, refused today as `row-ranging star`.
+
+An unstarred read of another repeatable scope stays refused, its keyed form following in FC1b's `joins` request. Every other refusal stays as Q3 draws it.
+
+The work builds on FC1b's `admission`, `index` and `temporal` requests, sent as `a12-kernel-lean-agent-20261115T072524Z-fc1b-admission`, `a12-kernel-lean-agent-20261115T080800Z-fc1b-index` and `a12-kernel-lean-agent-20261115T091053Z-fc1b-temporal`; it starts from the revision that lands them, or rebases on it if it starts earlier. Q3's five questions, the scan account and the result's layout stay unchanged in meaning; the derived-model replay changes only as below.
+
+The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
+
+## The contract, by pointer
+
+| Item | Owner of the statement | Executable check |
+|---|---|---|
+| Which table, the questions, the searched documents, the result | [Q2-P12](../PLAN.md#q2-preparation-checklist) and FC1 `tables`, as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
+| What is admitted, and why it is sound | [FC1b `rows`](../PLAN.md#q2-full-coverage-programme) | — |
+| Where a computation runs, and what a star reads | [spec/09 §5.1](../../spec/09-computations.md#51-operand-reach-scope-the-level-walk-and-placement), [§5.3](../../spec/09-computations.md#53-selection-across-alternatives-and-declarations), [spec/07](../../spec/07-repetition-and-iteration.md) | [`ComputationTableRowLocks`](../../A12Kernel/Reference/Dm/ComputationTableRowLocks.lean) |
+| Controls | [row scopes](../sources/kernel-31-calibration-probes.md#src-fc1b-table-rows) | the same |
+
+In short:
+- A computation runs over its target's rows, a fixed target once, wherever its declaration lies; a combined table keeps the model's element walk order across declarations in different groups.
+- A star spans every row of its group, an absent cell reading as its kind's empty value, and a computed cell in any row counts as computed. A rejected or poisoned cell in any row aborts every scan reaching the star, in every row of a same-group star.
+- In the replay, each probe declaration lies where its source declaration lies, its probe field beside the target as today.
+
+The pointers decide where this summary is shorter.
+
+## Responsibilities
+
+- **Admission.** A table outside the widened fragment keeps the `computationConstruct` refusal, its detail naming the target and the refused construct, as today. A placement the Kernel model check refuses keeps that refusal. A construct the interpreter does not evaluate in a computation is refused as Q3 draws it today, and the handback lists each such construct.
+- **a12-dmkits** encodes the questions across row scopes and replays each witness, as for Q3. Where its interpreter's account differs from the capture below, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
+- **This repository** owns the semantics in `spec/` and the contract in FC1b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
+
+## Versioned bytes of a result
+
+Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. A newly admitted target's result has Q3's per-target layout. Nothing else changes, the generator's own results and their `profile` included.
+
+## Acceptance gates
+
+1. **Controls.** For the retained model [`QRows.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/QRows.json), at the clock `2026-11-14T23:30:00.700Z`, each target answers as the table states, "yes" being `verifiedSat` and "no" `solverReportedUnsatWithinBounds`, a row target answering at each row of `R`. The lock judges the 125 captured documents, every one searched, which hold a witness for every "yes"; they cover `A` absent and at 0, 5 and 9, `R` absent and with one or two rows of `X` absent and at 0, 4, 5 and 9, and `R2` absent and with one or two rows of `Y` absent, 3 or 6.
+
+   | Target | `guarded` | `selected(1)`, `selected(2)` | `overlap(1, 2)` | `gap` | `aborts` |
+   |---|---|---|---|---|---|
+   | `RootAggT`, in the root | yes | yes, yes | no | no | yes |
+   | `FixedInRowT`, in the root, declared in `R` | yes | yes, yes | no | no | no |
+   | `RowStarT`, in `R` | yes | yes, yes | no | no | yes |
+   | `RowOtherT`, in `R` | yes | yes, yes | no | no | no |
+   | `CReadT`, in `R` | yes | yes, yes | no | no | yes |
+   | `RootDeclT`, in `R`, declared in the root | yes | yes, yes | no | no | no |
+
+   The model's other computed targets (`C`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
+2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
+3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15), read from this repository at the pinned revision. Equality is required.
+4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.
+   - A declaration in another row scope still refused: killed by `RootDeclT` and `FixedInRowT`.
+   - A star over another group still refused: killed by `RowOtherT`; a row-ranging star still refused: killed by `RootAggT`.
+   - A star reading only the first row, or only the reading row: killed by `RootAggT`'s, `RowStarT`'s, `RowOtherT`'s or `FixedInRowT`'s `selected(1)`, which only two rows reach.
+   - A rejected computed cell read through a star as empty: killed by `RootAggT`'s `aborts`.
+   - A declaration above its target's rows run once rather than per row: killed by `RootDeclT` at `R[2]`.
+
+   One seam changes no control's answer: a same-group star aborting only at the reading row's own rejected cell, since that row's `RowStarT` still aborts through its own cell. It stays unguarded, and the handback states how the encoding reads a star over computed cells.
+
+## Handback
+
+The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. It reports:
+- per control target, each answer and its witness;
+- the mutation kill table;
+- the list of constructs refused for want of interpreter support;
+- any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
+
+## Excluded
+
+The rest of [FC1b](../PLAN.md#q2-full-coverage-programme): keyed joins (`joins`), the group reads the replay disturbs (`containing`), Custom targets, and constructs the profile refuses in a table's own preconditions and operations. Also excluded: documents holding formally invalid values or leaving a required cell empty; a computed field's stored value; partial validation; and certified UNSAT.
