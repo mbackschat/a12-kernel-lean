@@ -9,7 +9,7 @@ The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tab
 - **targets:** a Date, Time, DateTime or DateRange target, refused today as `target kind`;
 - **world:** Q3 takes a clock as Q2's operations do, the fixed default when none is given, and runs its encoding and its replay at that clock in the model's zone and Base Year.
 
-The `DateRange` constructor and `ValueAsDate` stay refused, as in Q2, until FC7, and a Base Year outside 1 to 9999 until FC2b. Every other refusal stays as Q3 draws it.
+A date fragment counts as a Date. The `DateRange` constructor and `ValueAsDate` stay refused, as in Q2, until FC7. A Base Year outside 1 to 9999, or a model zone the interpreter lacks, refuses as `computationConstruct` each table that reads or computes a temporal value, not the model, until FC2b. Two stored forms [spec/09 §4.2](../../spec/09-computations.md#42-temporal-targets) leaves unstated stay refused per table the same way: a Time-valued operation into a target other than a TIME field in `HH:mm:ss`, and a DateRange target, or a computed DateRange operand, declaring an interpretation of year in a model without a Base Year. Every other refusal stays as Q3 draws it.
 
 The work builds on FC1b's `admission` and `index` requests, sent as `a12-kernel-lean-agent-20261115T072524Z-fc1b-admission` and `a12-kernel-lean-agent-20261115T080800Z-fc1b-index`, and on the generator's temporal account as FC2's handback left it at `853d6eca7`; it starts from the revision that lands both requests, or rebases on it if it starts earlier. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning except as below.
 
@@ -27,7 +27,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short:
 - `Today` is the clock's day in the model zone, `Now` the clock's instant. Q3's searched documents keep FC2's temporal domains, each temporal cell unfilled or holding a stored text the model's world admits.
-- A temporal read follows the generator's temporal account, as Q2's rules do. A shift, or a constructed Date whose model-zone midnight leaves the runtime range, is a runtime failure: a precondition reaching it aborts the scan, and an operation reaching it clears the target with `berechnungsWertFehler`. An unreal constructed Date is no value.
+- A temporal read follows the generator's temporal account, as Q2's rules do, an empty temporal operand falling through rather than poisoning. A shift, or a constructed Date whose model-zone midnight leaves the runtime range, is a runtime failure: a precondition reaching it aborts the scan, and an operation reaching it clears the target with `berechnungsWertFehler`, a reader of that target reading poison, as the capture's status probes show. An unreal constructed Date is no value. Q2's temporal sample-safety check does not apply, since Q3 searches no computed cell.
 - A computed temporal target stores its value in its declared format, and a reader reads that stored form, a yearless one completed from the Base Year rather than from the expression. A value the target's format cannot hold, such as a five-digit year, is a rejected attempt, poison to its readers.
 
 The pointers decide where this summary is shorter.
@@ -40,7 +40,7 @@ The pointers decide where this summary is shorter.
 
 ## Versioned bytes of a result
 
-Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. Each per-target result records its run's `clock` as Q2's results record it; nothing else in Q3's per-target layout changes. The generator's own results, their `profile` included, are unchanged.
+Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. Each per-target result, a refused one included, records its run's `clock` as Q2's results record it, and the result schema requires it; nothing else in Q3's per-target layout changes. The generator's own results, their `profile` included, are unchanged.
 
 ## Acceptance gates
 
@@ -72,7 +72,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - A computed Time stored as no value: killed by `TmReadT`'s `selected`.
    - A reader of a yearless target reading the expression's year: killed by `YlReadT`'s `selected(2)`.
 
-   Two seams change no control's answer. A clock ignored in favour of the host's changes `DayT`'s answers only on a host day before 15 November 2026, and a witness only through its replay. An inverted DateRange copied into a target is excluded by validation from every searched document. Both stay unguarded, and the handback states how the clock reaches the encoding and the replay.
+   Two seams change no control's answer deterministically. A clock ignored in favour of the host's changes `DayT`'s answers only on a host day before 15 November 2026, and on a later one only through a witness's replay. An inverted DateRange copied into a target is excluded by validation from every searched document. Both stay unguarded, and the handback states how the clock reaches the encoding and the replay.
 
 ## Handback
 
