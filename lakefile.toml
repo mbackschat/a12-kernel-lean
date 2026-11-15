@@ -36,3 +36,7 @@ needs = ["a12-bounded-process-relay"]
 [[lean_exe]]
 name = "a12-kernel-replay"
 root = "A12Kernel.ReplayMain"
+
+[[lean_exe]]
+name = "checkScaling"
+root = "A12Kernel.ScalingMain"

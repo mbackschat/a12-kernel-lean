@@ -45,20 +45,40 @@ structure SampleAcceptance where
 project code a host registers can. -/
 def unregisteredMarker : String := "\x00unregistered"
 
-/-- Both acceptance relations of `doc` under `dm` in full validation, rendering messages for `locale`, with
-the host's custom conditions `registry` and its custom field validators in `world`. -/
-def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : String := "en_US")
-    (registry : CustomValidationRegistry dm.flat := {}) : Option SampleAcceptance := do
+/-- The document-independent part of both acceptance checks, made once per model: the string context under the stand-in world and
+every rule checked. Checking every rule per document made a many-document run cost rules ×
+the model's size per document ([performance programme](../../../docs/PLAN.md#performance-and-scalability)).
+`rules` is `none` when a rule or a computation's generated rule is refused, which a document then answers
+only where `sampleAcceptance` reached its rules. -/
+structure PreparedAcceptance (dm : DmModel) where
+  world : World
+  locale : String
+  prepared : PreparedFlatStringContext dm.flat builtinStringPatternCompiler
+  rules : Option (List (CheckedDmValidationRule dm.flat))
+  registry : CustomValidationRegistry dm.flat
+
+/-- Prepare both acceptance checks of `dm` in `world`, rendering messages for `locale`, with the host's
+custom conditions `registry` and its custom field validators in `world`; `none` when a declaration or rule
+is refused before any document is read, or the condition language or locale is unknown. -/
+def prepareAcceptance (world : World) (dm : DmModel) (locale : String := "en_US")
+    (registry : CustomValidationRegistry dm.flat := {}) : Option (PreparedAcceptance dm) := do
   if !dm.refusals.isEmpty then none
   let language ← Language.ofCode? dm.conditionLanguage
-  let input ← (readDocument dm doc).toOption
-  if !input.refusals.isEmpty then none
   let locale ← (localeKey locale).toOption
   let unregistered : RegisteredCustomFieldValidator := fun _ _ => some { projectCode := unregisteredMarker }
   let lookup := fun name => (world.customFieldValidator? name).getD unregistered
   let standIn : World := { world with customFieldValidator? := fun name => some (lookup name) }
   let prepared ← (prepareFlatStringContext standIn builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared locale input.data).toOption
+  let rules := do
+    let generated ← dm.computations.mapM (·.generatedRule? language)
+    (dm.rules ++ generated).mapM fun rule => (checkValidationRule dm language rule world).toOption
+  pure { world, locale, prepared, rules, registry }
+
+/-- Both acceptance relations of `doc` in full validation under a preparation made once. -/
+def PreparedAcceptance.full (acceptance : PreparedAcceptance dm) (doc : Lean.Json) : Option SampleAcceptance := do
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let checked ← (checkDocument acceptance.prepared acceptance.locale input.data).toOption
   let validated ← checked.fullValidationDocument.toOption
   let failedCall := validated.checkedCells.any fun placement => placement.cell.findings.any fun
     | .registeredCustomValidation rejection => rejection.projectCode == unregisteredMarker
@@ -66,12 +86,39 @@ def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : 
   if failedCall then return { messageFree := false, errorFree := false }
   let preliminary ← validated.applyFullIndexPreliminary.toOption
   let builtin := validated.checkedCells.any (!·.cell.findings.isEmpty) || !preliminary.findings.isEmpty
-  let generated ← dm.computations.mapM (·.generatedRule? language)
-  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
-    let checkedRule ← (checkValidationRule dm language rule world).toOption
-    (runValidationRule world validated checkedRule (registry := registry)).toOption
+  let rules ← acceptance.rules
+  let messages ← rules.flatMapM fun rule =>
+    (runValidationRule acceptance.world validated rule (registry := acceptance.registry)).toOption
   pure { messageFree := !builtin && messages.isEmpty
          errorFree := !builtin && messages.all (·.severity != .error) }
+
+/-- Both acceptance relations of `doc` under one partial call over `relevant` under a preparation made
+once. -/
+def PreparedAcceptance.partialCall (acceptance : PreparedAcceptance dm) (doc : Lean.Json)
+    (relevant : List RelevantEntityPattern) : Option SampleAcceptance := do
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let checked ← (checkDocument acceptance.prepared acceptance.locale input.data).toOption
+  if checked.checkedCells.any (fun placement => placement.cell.findings.any fun
+      | .registeredCustomValidation rejection => rejection.projectCode == unregisteredMarker
+      | _ => false) then none
+  let preliminary ← (checked.applyPartialGeneratedPreliminary relevant).toOption
+  let formal := checked.checkedCells.any fun placement =>
+    preliminary.isAddressRelevant placement.address && !placement.cell.findings.isEmpty
+  let builtin := formal || !(RequiredEvaluation.mandatoryAddresses preliminary.required).isEmpty ||
+    !preliminary.index.findings.isEmpty
+  let rules ← acceptance.rules
+  let messages ← rules.flatMapM fun rule =>
+    (runRulePartial acceptance.world checked relevant rule acceptance.registry).toOption
+  pure { messageFree := !builtin && messages.isEmpty
+         errorFree := !builtin && messages.all (·.severity != .error) }
+
+/-- Both acceptance relations of `doc` under `dm` in full validation, rendering messages for `locale`, with
+the host's custom conditions `registry` and its custom field validators in `world`. A caller checking many
+documents prepares once with `prepareAcceptance`. -/
+def sampleAcceptance (world : World) (dm : DmModel) (doc : Lean.Json) (locale : String := "en_US")
+    (registry : CustomValidationRegistry dm.flat := {}) : Option SampleAcceptance := do
+  (← prepareAcceptance world dm locale registry).full doc
 
 /-- Both acceptance relations of `doc` under one partial call over `relevant`, the Kernel adding every
 Global field first ([spec/10 §5.1](../../../spec/10-validation-and-polarity.md#51-the-relevant-set)). The
@@ -84,29 +131,6 @@ unobserved. -/
 def sampleAcceptancePartial (world : World) (dm : DmModel) (doc : Lean.Json)
     (relevant : List RelevantEntityPattern) (locale : String := "en_US")
     (registry : CustomValidationRegistry dm.flat := {}) : Option SampleAcceptance := do
-  if !dm.refusals.isEmpty then none
-  let language ← Language.ofCode? dm.conditionLanguage
-  let input ← (readDocument dm doc).toOption
-  if !input.refusals.isEmpty then none
-  let locale ← (localeKey locale).toOption
-  let unregistered : RegisteredCustomFieldValidator := fun _ _ => some { projectCode := unregisteredMarker }
-  let lookup := fun name => (world.customFieldValidator? name).getD unregistered
-  let standIn : World := { world with customFieldValidator? := fun name => some (lookup name) }
-  let prepared ← (prepareFlatStringContext standIn builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared locale input.data).toOption
-  if checked.checkedCells.any (fun placement => placement.cell.findings.any fun
-      | .registeredCustomValidation rejection => rejection.projectCode == unregisteredMarker
-      | _ => false) then none
-  let preliminary ← (checked.applyPartialGeneratedPreliminary relevant).toOption
-  let formal := checked.checkedCells.any fun placement =>
-    preliminary.isAddressRelevant placement.address && !placement.cell.findings.isEmpty
-  let builtin := formal || !(RequiredEvaluation.mandatoryAddresses preliminary.required).isEmpty ||
-    !preliminary.index.findings.isEmpty
-  let generated ← dm.computations.mapM (·.generatedRule? language)
-  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
-    let checkedRule ← (checkValidationRule dm language rule world).toOption
-    (runRulePartial world checked relevant checkedRule registry).toOption
-  pure { messageFree := !builtin && messages.isEmpty
-         errorFree := !builtin && messages.all (·.severity != .error) }
+  (← prepareAcceptance world dm locale registry).partialCall doc relevant
 
 end A12Kernel.Dm

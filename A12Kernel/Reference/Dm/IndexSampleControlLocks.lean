@@ -70,11 +70,12 @@ private def codeRows (c : Capture) : Option (List (String × List String × List
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (l : List String) := (l.toArray.qsort (· < ·)).toList
+  let codes := prepareCodes world dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (name, sort (← kernelCodes kernelRow), sort (← leanCodesWithIndex world dm doc))
+    pure (name, sort (← kernelCodes kernelRow), sort (← codes.bind (·.codesWithIndex doc)))
 
 private def allRows : Option (List (List (String × List String × List String))) := captures.mapM codeRows
 

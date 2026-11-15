@@ -156,9 +156,11 @@ example : declarations.all (fun d => match d.dm.bind field with
 nonnegative scale: a refused value leaves a built-in finding, an admitted one none. -/
 example : declarations.all (fun d => match d.dm with
     | none => false
-    | some dm => (values.filter (·.scale ≥ 0)).all fun v =>
+    | some dm =>
+      let acceptance := prepareAcceptance world dm
+      (values.filter (·.scale ≥ 0)).all fun v =>
         let doc := Json.mkObj [("Probe", Json.mkObj [("F", Json.num (num v.unscaled v.scale.toNat))])]
-        (sampleAcceptance world dm doc).map (·.messageFree) == some (admittedDecimal d v)) := by
+        (acceptance.bind (·.full doc)).map (·.messageFree) == some (admittedDecimal d v)) := by
   native_decide
 
 /-- The matrix is not vacuous: every declaration-specific row the decimal read text reaches refuses
@@ -249,8 +251,10 @@ private def kindModel : DmModel :=
       { id := 6, name := "C", groupPath := form, policy.kind := .confirm }] }
     rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
 
+private def kindAcceptance : Option (PreparedAcceptance kindModel) := prepareAcceptance world kindModel
+
 private def admitted (field text : String) : Option Bool :=
-  (sampleAcceptance world kindModel (Json.mkObj [("Form", Json.mkObj [(field, Json.str text)])])).map
+  (kindAcceptance.bind (·.full (Json.mkObj [("Form", Json.mkObj [(field, Json.str text)])]))).map
     (·.messageFree)
 
 /-- spec/06's sequence: the maximum and minimum lengths, both blanks, a line break where none is

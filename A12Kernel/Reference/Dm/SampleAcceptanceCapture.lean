@@ -95,12 +95,13 @@ def rows (modelText requestText artifactText : String) :
   let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let acceptance := prepareAcceptance (requestWorld request) dm locale registry
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
     let kernel := (observed.find? fun o => (o.getObjValAs? String "name").toOption == some name).bind
       kernelAcceptance
-    pure (sampleAcceptance (requestWorld request) dm document locale registry, kernel)
+    pure (acceptance.bind (·.full document), kernel)
 
 /-- `(message-free, error-free)` per row when every row is decided on both sides and Lean agrees with the
 Kernel; `none` otherwise. -/
@@ -123,13 +124,14 @@ def rowsPartial (modelText requestText artifactText : String) :
   let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let acceptance := prepareAcceptance (requestWorld request) dm locale registry
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
     let relevant ← relevantSet row
     let kernel := (observed.find? fun o => (o.getObjValAs? String "name").toOption == some name).bind
       (kernelAcceptance · "partialMessages")
-    pure (sampleAcceptancePartial (requestWorld request) dm document relevant locale registry, kernel)
+    pure (acceptance.bind (·.partialCall document relevant), kernel)
 
 /-- `(message-free, error-free)` per row under its partial call when every row is decided on both sides and
 Lean agrees with the Kernel; `none` otherwise. -/

@@ -751,6 +751,24 @@ def runCheckedComputations (world : World) (prepared : PreparedFlatStringContext
   let result ← elaborated "ComputationRun" (plan.executeResultWithFormalInputs world prepared.patterns checked)
   pure (plan, result)
 
+/-- The model's computation plan, certified and prepared once. It depends on the lowered computations
+alone, so a caller running many documents plans once: certifying the schedule and selecting its operands per
+document cost steps² and fields² × steps per document ([performance programme](../../../docs/PLAN.md#performance-and-scalability)).
+A selection that does not bind is refused as `runCheckedComputations` refuses it. -/
+def planLoweredComputations (lowered : List (LoweredComputation model)) :
+    Lowering (PreparedMixedComputationPlan model compilePattern) := do
+  let steps := lowered.map (·.toMixedStep compilePattern)
+  let plan ← elaborated "ComputationPlan" (certifyAuthoredMixedComputationPlan steps)
+  elaborated "ComputationRun" (plan.prepare.mapError
+    (ComputationFormalInputRunFault.formalInput (Cause := MixedComputationPlanFault)))
+
+/-- Run a prepared plan over one checked document; `executeResult_eq` keeps its result
+`runCheckedComputations`'. -/
+def runPreparedComputations (world : World) (prepared : PreparedFlatStringContext model compilePattern)
+    (checked : CheckedDocument model) (plan : PreparedMixedComputationPlan model compilePattern) :
+    Lowering MixedComputationCheckedResult :=
+  elaborated "ComputationRun" (plan.executeResult world prepared.patterns checked)
+
 /-- The change projection of one checked call's outcomes. -/
 @[no_expose] def projectOutcomes (checked : CheckedDocument model) (result : MixedComputationCheckedResult) :
     List ComputedOutcome :=

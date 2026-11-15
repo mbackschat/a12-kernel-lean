@@ -49,12 +49,13 @@ private def searchedFlags (modelText requestText artifactText : String) : Option
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  let codes := CaptureCodes.prepareCodes world dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let kernel := sort (← CaptureCodes.kernelCodes kernelRow)
-    pure (kernel == sort (← CaptureCodes.leanCodes world dm doc), kernel.isEmpty)
+    pure (kernel == sort (← codes.bind (·.codes doc)), kernel.isEmpty)
 
 /-- Each table's answers over the searched documents and whether its target follows its scan on every
 document, from one agreeing run; `none` unless every row's codes agree. -/

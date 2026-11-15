@@ -547,6 +547,32 @@ def withComputationFilterRows (checked : CheckedDocument model)
   { checked with filterRows := some (checked.source.instantiatedRows.filter fun row =>
       model.fields.any fun field => relevant field.id && field.repeatableScope.contains row.group) }
 
+/-- The repeatable levels of the fields `relevant` selects, whose instantiated rows
+`withComputationFilterRows` keeps. They depend on the model and the selection alone, so a caller running
+many documents computes them once: asking `relevant` of every field for every row made the row view cost
+rows × fields × the selection per document ([performance programme](../../docs/PLAN.md#performance-and-scalability)). -/
+def computationFilterLevels (model : FlatModel) (relevant : FieldId → Bool) : List RepeatableLevel :=
+  (model.fields.filter (relevant ·.id)).flatMap (·.repeatableScope)
+
+/-- `withComputationFilterRows` over levels computed beforehand by `computationFilterLevels`. -/
+def withComputationFilterLevels (checked : CheckedDocument model)
+    (levels : List RepeatableLevel) : CheckedDocument model :=
+  if checked.filterRows.isSome then checked else
+  { checked with filterRows := some (checked.source.instantiatedRows.filter fun row =>
+      levels.contains row.group) }
+
+theorem withComputationFilterRows_eq_levels (checked : CheckedDocument model) (relevant : FieldId → Bool) :
+    checked.withComputationFilterRows relevant =
+      checked.withComputationFilterLevels (computationFilterLevels model relevant) := by
+  unfold withComputationFilterRows withComputationFilterLevels computationFilterLevels
+  split
+  · rfl
+  · congr 2
+    apply List.filter_congr
+    intro row _
+    apply Bool.eq_iff_iff.mpr
+    simp [List.any_eq_true, List.mem_flatMap, List.mem_filter, and_assoc]
+
 /-- Read a placement using the address declaration supplied by the validation gate. This common
 body is exposed so overlay laws can unfold the lookup without duplicating the two read views. -/
 def readValidatedAddress (checked : CheckedDocument model) (declaration : FlatFieldDecl)

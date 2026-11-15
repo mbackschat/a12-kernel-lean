@@ -26,41 +26,64 @@ structure Capture where
   request : String
   artifact : String
 
-/-- One document fully validated on the Lean document route, with the String context it was checked
-against; `none` where Lean refuses it. -/
-def validatedDocument (world : World) (dm : DmModel) (doc : Json) :
-    Option (PreparedFlatStringContext dm.flat builtinStringPatternCompiler × CheckedDocument dm.flat) := do
-  let input ← (readDocument dm doc).toOption
-  if !input.refusals.isEmpty then none
+/-- The document-independent part of the Lean document route, made once per model: the String context and
+every authored rule and computation's generated rule checked. Preparing both for every document made a
+many-row lock cost rules × the model's size per row
+([performance programme](../../../docs/PLAN.md#performance-and-scalability)). `rules` is `none` when the
+condition language is unknown or a rule is refused, which a document then answers only where it reaches its
+rules. -/
+structure PreparedCodes (dm : DmModel) where
+  world : World
+  locale : String
+  prepared : PreparedFlatStringContext dm.flat builtinStringPatternCompiler
+  rules : Option (List (CheckedDmValidationRule dm.flat))
+  registry : CustomValidationRegistry dm.flat
+
+/-- Prepare the Lean document route for `dm` in `world`, with the host's custom conditions `registry`;
+`none` where every document would be refused before it is read. -/
+def prepareCodes (world : World) (dm : DmModel) (registry : CustomValidationRegistry dm.flat := {}) :
+    Option (PreparedCodes dm) := do
   let locale ← (localeKey "en_US").toOption
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared locale input.data).toOption
-  pure (prepared, ← checked.fullValidationDocument.toOption)
+  let rules := do
+    let language ← Language.ofCode? dm.conditionLanguage
+    let generated ← dm.computations.mapM (·.generatedRule? language)
+    (dm.rules ++ generated).mapM fun rule => (checkValidationRule dm language rule world).toOption
+  pure { world, locale, prepared, rules, registry }
 
-/-- The formal finding codes and then the message codes of the authored rules and of each computation's
-generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
-as its `mandatoryField` message, as `sampleAcceptance` runs full validation with the host's custom conditions `registry`. -/
-@[no_expose] def leanCodes (world : World) (dm : DmModel) (doc : Json)
-    (registry : CustomValidationRegistry dm.flat := {}) : Option (List String) := do
-  let language ← Language.ofCode? dm.conditionLanguage
-  let (prepared, validated) ← validatedDocument world dm doc
+/-- One document fully validated on the Lean document route; `none` where Lean refuses it. -/
+def PreparedCodes.validated (codes : PreparedCodes dm) (doc : Json) : Option (CheckedDocument dm.flat) := do
+  let input ← (readDocument dm doc).toOption
+  if !input.refusals.isEmpty then none
+  let checked ← (checkDocument codes.prepared codes.locale input.data).toOption
+  checked.fullValidationDocument.toOption
+
+/-- `codes` of an already validated document. -/
+def PreparedCodes.codesOf (codes : PreparedCodes dm) (validated : CheckedDocument dm.flat) :
+    Option (List String) := do
   let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
     match finding with
     | .leadingOrTrailingSpace => some "blank"
     | .required => some "mandatoryField"
     | other => other.fixedFormalErrorCode? <|>
-        recomputedFormalCode dm.flat prepared.patterns placement other
-  let generated ← dm.computations.mapM (·.generatedRule? language)
-  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
-    let checkedRule ← (checkValidationRule dm language rule world).toOption
-    (runValidationRule world validated checkedRule (registry := registry)).toOption
+        recomputedFormalCode dm.flat codes.prepared.patterns placement other
+  let rules ← codes.rules
+  let messages ← rules.flatMapM fun rule =>
+    (runValidationRule codes.world validated rule (registry := codes.registry)).toOption
   pure (findings ++ messages.map (·.errorCode))
 
-/-- `leanCodes` with the full index preliminary's generated `mandatoryField` and `uniqueIndex` findings
-added, which `leanCodes` leaves out. -/
-@[no_expose] def leanCodesWithIndex (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
-  let base ← leanCodes world dm doc
-  let (_, validated) ← validatedDocument world dm doc
+/-- The formal finding codes and then the message codes of the authored rules and of each computation's
+generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
+as its `mandatoryField` message, as `sampleAcceptance` runs full validation with the host's custom
+conditions. -/
+def PreparedCodes.codes (codes : PreparedCodes dm) (doc : Json) : Option (List String) := do
+  codes.codesOf (← codes.validated doc)
+
+/-- `codes` with the full index preliminary's generated `mandatoryField` and `uniqueIndex` findings added,
+which `codes` leaves out. -/
+def PreparedCodes.codesWithIndex (codes : PreparedCodes dm) (doc : Json) : Option (List String) := do
+  let validated ← codes.validated doc
+  let base ← codes.codesOf validated
   let preliminary ← validated.applyFullIndexPreliminary.toOption
   pure (base ++ preliminary.findings.map (·.kind.errorCode))
 
@@ -85,6 +108,7 @@ def rows (w : Capture) : Option (List (String × String × List String × List S
   let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let codes := prepareCodes world dm registry
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
@@ -95,6 +119,6 @@ def rows (w : Capture) : Option (List (String × String × List String × List S
       | _ => ""
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
-    pure (name, text, sort (← kernelCodes kernelRow), sort (← leanCodes world dm doc registry))
+    pure (name, text, sort (← kernelCodes kernelRow), sort (← codes.bind (·.codes doc)))
 
 end A12Kernel.Dm.CaptureCodes

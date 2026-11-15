@@ -249,11 +249,12 @@ private def standInCodes (c : Capture) : Option (List (String × Option (List St
   let requested ← (request.getObjValAs? (Array Lean.Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Lean.Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  let codes := prepareCodes world dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (name, (kernelCodes kernelRow).map sort, sort (← leanCodes world dm doc))
+    pure (name, (kernelCodes kernelRow).map sort, sort (← codes.bind (·.codes doc)))
 
 /-- `CtUnregGate`'s gate-failing rows keep the other rule's message beside the gate's finding, as Lean
 reports them, and its one faulting row is the one where Lean's stand-in validator is reached. -/

@@ -1,0 +1,142 @@
+import Lean.Data.Json
+import A12Kernel.Reference.Dm.ComputeCapture
+import A12Kernel.Reference.Dm.SampleAcceptance
+
+/-! # The scaling guard
+
+Owner direction of 2026-11-15 made performance and scalability the top priority, after the 407-field capture
+model `QStarOps` cost over a minute per document in the native reference while the 119-field `QSeams` cost
+about two seconds ([PLAN](../docs/PLAN.md#performance-and-scalability)). A capture model's size grows with
+the controls it carries, so a cost superlinear in the model's size turns a larger model into a lock that never
+finishes.
+
+This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
+Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
+unfiltered and filtered, a root chain step reading the previous block's, and one validation rule. Only the size
+varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
+phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
+and planning its computations and checking its rules; per document, the computations with their formal-error
+channel and full validation's acceptance. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
+on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
+
+namespace A12Kernel.Scaling
+
+open Lean A12Kernel A12Kernel.Dm ComputeCapture
+
+private def number (maximum : Nat) : Json :=
+  Json.mkObj [("fieldType", Json.mkObj [("type", "NumberType"), ("NumberType", Json.mkObj [
+    ("maxFractionalDigits", (0 : Nat)), ("minValue", (0 : Nat)), ("maxValue", maximum)])])]
+
+private def field (group name : String) (maximum : Nat := 9999) : Json :=
+  Json.mkObj [("type", "Field"), ("id", s!"{group}/{name}"), ("name", name), ("Field", number maximum)]
+
+private def computation (group name target : String) (alternatives : List (Option String × String)) : Json :=
+  Json.mkObj [("type", "Computation"), ("id", s!"{group}/{name}"), ("name", name), ("Computation", Json.mkObj [
+    ("computedFieldRelPath", s!"../{target}"),
+    ("computationAlternatives", Json.arr (alternatives.map fun (guard, operation) =>
+      Json.mkObj ((guard.map fun text => [("precondition", Json.str text)]).getD [] ++
+        [("operation", Json.str operation)])).toArray),
+    ("errorMessage", Json.arr #[Json.mkObj [("locale", "en_US"), ("text", name)]])])]
+
+private def rule (group name target condition : String) : Json :=
+  Json.mkObj [("type", "Rule"), ("id", s!"{group}/{name}"), ("name", name), ("Rule", Json.mkObj [
+    ("errorEntityRelPath", s!"../{target}"), ("errorCode", name), ("errorCondition", condition),
+    ("severity", "ERROR"), ("errorMessage", Json.arr #[Json.mkObj [("locale", "en_US"), ("text", name)]])])]
+
+/-- Block `i`'s elements in the root group `/P`. -/
+private def block (i : Nat) : List Json :=
+  let r := s!"R{i}"
+  let previous := if i == 1 then "[A]" else s!"[C{i - 1}]"
+  [Json.mkObj [("type", "Group"), ("id", s!"/P/{r}"), ("name", r), ("Group", Json.mkObj [
+      ("repeatability", (3 : Nat)), ("elements", Json.arr #[field s!"/P/{r}" "X" 99, field s!"/P/{r}" "K" 99,
+        field s!"/P/{r}" "Z", computation s!"/P/{r}" "ZComp" "Z" [(none, "[X] + 1")]])])],
+    field "/P" s!"S{i}", field "/P" s!"M{i}", field "/P" s!"C{i}",
+    computation "/P" s!"S{i}Comp" s!"S{i}" [(none, s!"Sum({r}*/X)")],
+    computation "/P" s!"M{i}Comp" s!"M{i}" [(some s!"NoFieldFilled({r}*/X)", "0"),
+      (some s!"MaxValue({r}*/X Having [{r}/K] > 4) > 4", "1")],
+    computation "/P" s!"C{i}Comp" s!"C{i}" [(none, s!"{previous} + 1")],
+    rule "/P" s!"v{i}" s!"S{i}" s!"FieldFilled(S{i}) And [S{i}] > 250"]
+
+/-- The model of `size` blocks, as model JSON text. -/
+def modelText (size : Nat) : String :=
+  let elements := field "/P" "A" :: (List.range size).flatMap (block ·.succ)
+  (Json.mkObj [
+    ("header", Json.mkObj [("id", "Scaling_DM"), ("modelType", "document"), ("modelVersion", "29.8.0"),
+      ("locales", Json.arr #[Json.mkObj [("code", "en_US")]]), ("labels", Json.arr #[]),
+      ("annotations", Json.arr #[]), ("modelReferences", Json.arr #[])]),
+    ("content", Json.mkObj [
+      ("modelInfo", Json.mkObj [("name", "Scaling_DM"), ("variant", "cockpit"), ("revision", "Arbeitsversion"),
+        ("immutable", false)]),
+      ("modelConfig", Json.mkObj [("decimalSeparator", "."), ("timeZone", "Europe/Berlin"),
+        ("conditionLanguage", Json.mkObj [("code", "en_US")])]),
+      ("modelRoot", Json.mkObj [("rootGroups", Json.arr #[Json.mkObj [("type", "Group"), ("id", "/P"),
+        ("name", "P"), ("Group", Json.mkObj [("repeatability", (1 : Nat)),
+          ("elements", Json.arr elements.toArray)])]])])])]).compress
+
+/-- A document filling every block's group with two rows, one kept and one dropped by the filter. -/
+def document (size : Nat) : Json :=
+  Json.mkObj [("P", Json.mkObj (("A", (1 : Nat)) :: (List.range size).map fun i =>
+    (s!"R{i + 1}", Json.arr #[Json.mkObj [("X", (i % 50 : Nat)), ("K", (5 : Nat))],
+      Json.mkObj [("X", (7 : Nat)), ("K", (2 : Nat))]])))]
+
+/-- One phase's time at each size, in milliseconds, the fastest of `repeats` runs. -/
+structure Sample where
+  phase : String
+  millis : List Float
+
+/-- The run takes its input as an argument, so the compiler cannot hoist the pure work out of the loop. -/
+private def fastest (repeats : Nat) (input : α) (run : α → IO Bool) : IO Float := do
+  let mut best : Option Nat := none
+  for _ in [0:repeats] do
+    let start ← IO.monoNanosNow
+    if !(← run input) then throw (IO.userError "a phase did not produce a result")
+    let elapsed := (← IO.monoNanosNow) - start
+    best := some (best.elim elapsed (min elapsed))
+  pure ((best.getD 0).toFloat / 1000000)
+
+/-- Each phase's time at `size`: per model, reading, lowering and planning the computations, and checking
+the rules; per document, the computations and full validation. -/
+def measure (size repeats : Nat) : IO (List (String × Float)) := do
+  let text := modelText size
+  let doc := document size
+  let read ← fastest repeats text fun text =>
+    pure ((parseModelJson text).bind (readModel ·)).toBool
+  let .ok dm := (parseModelJson text).bind (readModel ·) | throw (IO.userError "the model does not read")
+  let plan ← fastest repeats dm fun dm => pure (planned? dm).isSome
+  let some planned := planned? dm | throw (IO.userError "the model does not plan")
+  let check ← fastest repeats dm fun dm => pure (prepareAcceptance fixedWorld dm).isSome
+  let some acceptance := prepareAcceptance fixedWorld dm | throw (IO.userError "the rules do not check")
+  let compute ← fastest repeats doc fun doc => pure (leanOutcomesPlanned dm planned doc).isSome
+  let validate ← fastest repeats doc fun doc => pure (acceptance.full doc).isSome
+  pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate)]
+
+/-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
+def ratioBound : Float := 2.5
+
+/-- The time below which a ratio is not judged, in milliseconds. -/
+def measurableMillis : Float := 20
+
+end A12Kernel.Scaling
+
+open A12Kernel.Scaling in
+def main (arguments : List String) : IO UInt32 := do
+  let sizes := match arguments.filterMap String.toNat? with
+    | [] => [8, 16, 32]
+    | given => given
+  let repeats := 3
+  let mut rows : List (Nat × List (String × Float)) := []
+  for size in sizes do
+    let phases ← measure size repeats
+    IO.println s!"size {size}: {", ".intercalate (phases.map fun (name, ms) => s!"{name} {ms.toString} ms")}"
+    rows := rows ++ [(size, phases)]
+  let mut failed := false
+  for ((small, smallPhases), (large, largePhases)) in rows.zip rows.tail do
+    for ((name, smallMs), (_, largeMs)) in smallPhases.zip largePhases do
+      let bound := ratioBound * (large.toFloat / small.toFloat) / 2
+      let ratio := largeMs / (max smallMs 0.001)
+      if largeMs >= measurableMillis && ratio > bound then
+        failed := true
+        IO.println s!"FAIL {name}: {small} -> {large} grows {ratio.toString}x, bound {bound.toString}x"
+  if failed then return 1
+  IO.println "scaling: every phase within its growth bound"
+  return 0

@@ -113,12 +113,13 @@ private def indexSearched : Option (List (Bool × Bool)) := do
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  let codes := CaptureCodes.prepareCodes world dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let kernel := sort (← CaptureCodes.kernelCodes kernelRow)
-    pure (kernel == sort (← CaptureCodes.leanCodesWithIndex world dm doc),
+    pure (kernel == sort (← codes.bind (·.codesWithIndex doc)),
       !kernel.any fun code => code == "mandatoryField" || code == "uniqueIndex")
 
 /-- `NT` and `RT` in each row of `R`, over every document and over the searched ones, from one agreeing run. -/

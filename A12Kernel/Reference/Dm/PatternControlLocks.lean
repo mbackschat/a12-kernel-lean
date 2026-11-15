@@ -59,13 +59,13 @@ private def sortPairs (pairs : List (String × String)) : List (String × String
   (pairs.toArray.qsort fun a b => a.1 < b.1 || (a.1 == b.1 && a.2 < b.2)).toList
 
 /-- Per field, the formal finding codes of one fully checked document on the Lean document route. -/
-private def leanFieldCodes (world : World) (dm : DmModel) (doc : Json) : Option (List (String × String)) := do
-  let (prepared, validated) ← validatedDocument world dm doc
+private def leanFieldCodes (codes : PreparedCodes dm) (doc : Json) : Option (List (String × String)) := do
+  let validated ← codes.validated doc
   validated.checkedCells.flatMapM fun placement => do
     let declaration ← dm.flat.fields.find? (·.id == placement.address.field)
     placement.cell.findings.mapM fun finding => do
       let code ← finding.fixedFormalErrorCode? <|>
-        recomputedFormalCode dm.flat prepared.patterns placement finding
+        recomputedFormalCode dm.flat codes.prepared.patterns placement finding
       pure (declaration.name, code)
 
 /-- Per field, the codes of an artifact row's first engine; `none` when the engines disagree. -/
@@ -87,13 +87,14 @@ private def fieldAgreement (c : Capture) : Option (List (String × Bool × Nat))
   let world := SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let codes := prepareCodes world dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let .obj cells ← (doc.getObjVal? "P").toOption | none
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let kernel ← kernelFieldCodes kernelRow
-    let lean ← leanFieldCodes world dm doc
+    let lean ← codes.bind (leanFieldCodes · doc)
     pure (name, sortPairs kernel == sortPairs lean, cells.toList.length)
 
 /-- Every sweep row agrees field by field: 48 patterns over ten rows, 152 filled cells. -/

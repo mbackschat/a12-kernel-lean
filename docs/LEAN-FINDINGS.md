@@ -2849,3 +2849,22 @@ Lake's `precompileModules` compiles each module to a shared library that `native
 Every rebuilt module also compiles its C and links a library, and every importer loads its imports' libraries, which the umbrellas pay for hundreds of modules. Those costs outweigh the faster locks on the edits that matter, so the project does not precompile.
 
 **Speed a slow lock by changing its algorithm or its imports, as the `ComputationTableClassLocks` lowering cache did, not by precompiling the library.**
+
+## LF228 — work that does not depend on its input belongs outside the loop over it, and small fixtures hide the cost
+
+The reference scaled with the model's size in four ways that no lock or conformance case noticed, because their fixtures stay below about 120 fields. The 407-field, 395-computation capture model `QStarOps` exposed all four on 2026-11-15: over a minute per document in the native replay, against about two seconds for the 119-field `QSeams`, and a lock still running after an hour in the IR interpreter. Native profiles named each locus:
+
+| Class | Locus | Cost |
+|---|---|---|
+| Plan work per document | `runCheckedComputations` certified the schedule, and `formalInputPlan` and `filterInput` selected operands, for every document | steps², and fields × steps × fields through `computationImplicitOperand`'s two field scans per call |
+| Rule checking per document | `sampleAcceptance`, and `CaptureCodes.leanCodes` beside it, ran `checkValidationRule` for every rule and document | rules × elaboration |
+| Quadratic whole-model check | `FlatModel.validate`'s pairwise passes, `duplicatePath?` and `entityHierarchyCollision?` foremost | fields² per call |
+| Whole-model check per call | elaborators gate each resolution with `model.validate` | about 25 calls per computation or rule |
+
+Two earlier sessions met instances and fixed each where it showed: the filter rows once per document rather than per step (`QTable2`, 2026-11-14), and lowering once per model in one lock module (`ComputationTableClassLocks`). Each fix cheapened one instance while leaving the work inside a loop it did not depend on, so the class stayed. The fix is to move the work to the level where it stops depending on the loop's input, once per model or once per plan, and to prove the moved form equal to the original, as `PreparedMixedComputationPlan.executeResult_eq`, `CheckedMixedComputationPlan.operandFieldIds_eq` and `CheckedDocument.withComputationFilterRows_eq_levels` do.
+
+Cheapening the work in place is not the fix either. Sorting `FlatModel.validate`'s passes made each call n log n, but its well-founded `mergeSort` and `binSearch` block kernel reduction, and 19 conformance `rfl` cases that reduce through `validate` failed in the full gate on 2026-11-15; the rewrite was reverted. Run once per model, the quadratic passes cost nothing measurable, so the class fix is to stop calling them per resolution.
+
+A small fixture cannot show a cost's growth, only its size. The scaling guard (`scripts/check-scaling.sh`) builds one block of fields, computations and a rule `size` times and judges each phase's time ratio as the size doubles, so a superlinear phase fails at any machine speed.
+
+**Before running work per document, per call or per field, ask whether it depends on that input; if not, compute it once above the loop and prove the hoisted form equal. When a profile names an instance, fix its class, and let the scaling guard, not a small fixture, judge.**

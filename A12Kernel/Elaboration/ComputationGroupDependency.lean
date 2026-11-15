@@ -80,6 +80,42 @@ def FlatModel.computationImplicitOperand (model : FlatModel) (target : FieldId)
             conditions (some false)
           !explicitlyProtected && (model.groupSubtreeFields row.path).any (·.id == field)
 
+/-- The fields `computationImplicitOperand` admits, as one list. Its target lookup and group subtree scan
+every field, so asking it of every field cost fields² per target; a caller asking of many fields computes
+this list once ([performance programme](../../docs/PLAN.md#performance-and-scalability)). -/
+def FlatModel.computationImplicitOperands (model : FlatModel) (target : FieldId)
+    (groupLeaf : Leaf → Option (GroupPresenceOperator × ResolvedGroupReference))
+    (conditions : List (Option (ConditionTree Leaf))) : List FieldId :=
+  match model.lookupUniqueId target with
+  | .error _ => []
+  | .ok declaration =>
+      match declaration.repeatableScope.getLast? >>= model.repeatableGroupAtLevel? with
+      | none => []
+      | some row =>
+          let explicitlyProtected := ComputationGroupDependency.alternativesProtect (fun leaf =>
+            (groupLeaf leaf).any fun (operator, reference) =>
+              model.hasGroupPath reference.path &&
+                reference.protectsComputationGroup operator declaration.groupPath row.path)
+            conditions (some false)
+          if explicitlyProtected then [] else (model.groupSubtreeFields row.path).map (·.id)
+
+theorem FlatModel.computationImplicitOperand_eq_contains (model : FlatModel) (target : FieldId)
+    (groupLeaf : Leaf → Option (GroupPresenceOperator × ResolvedGroupReference))
+    (conditions : List (Option (ConditionTree Leaf))) (field : FieldId) :
+    model.computationImplicitOperand target groupLeaf conditions field =
+      (model.computationImplicitOperands target groupLeaf conditions).contains field := by
+  unfold computationImplicitOperand computationImplicitOperands
+  cases model.lookupUniqueId target with
+  | error _ => rfl
+  | ok declaration =>
+      simp only
+      cases declaration.repeatableScope.getLast? >>= model.repeatableGroupAtLevel? with
+      | none => rfl
+      | some row =>
+          simp only
+          generalize ComputationGroupDependency.alternativesProtect _ _ _ = protected_
+          cases protected_ <;> simp [List.any_eq, @eq_comm _ field]
+
 /-- Combine authored operands with the implicit guard's expansion. Keep this inventory separate
 from producer requirements: conditional group reads include operands whose scheduling edges are
 exempt (`spec/09` §1.1 and formal-input scope). -/
@@ -90,6 +126,24 @@ def computationOperandField (model : FlatModel) (target : FieldId)
   references field || model.computationImplicitOperand target (fun leaf => match leaf with
     | .predicate source => predicateReference source
     | leaf => leaf.groupReference?) conditions field
+
+/-- The implicit operands `computationOperandField` admits beside the authored references, as one list
+computed once per target. -/
+def computationOperandImplicits (model : FlatModel) (target : FieldId)
+    (conditions : List (Option (ComputationConditionOf Atom Predicate)))
+    (predicateReference : Predicate → Option (GroupPresenceOperator × ResolvedGroupReference) := fun _ => none) :
+    List FieldId :=
+  model.computationImplicitOperands target (fun leaf => match leaf with
+    | .predicate source => predicateReference source
+    | leaf => leaf.groupReference?) conditions
+
+theorem computationOperandField_eq_implicits (model : FlatModel) (target : FieldId)
+    (references : FieldId → Bool) (conditions : List (Option (ComputationConditionOf Atom Predicate)))
+    (field : FieldId) (predicateReference : Predicate → Option (GroupPresenceOperator × ResolvedGroupReference)) :
+    computationOperandField model target references conditions field predicateReference =
+      (references field || (computationOperandImplicits model target conditions predicateReference).contains field) := by
+  unfold computationOperandField computationOperandImplicits
+  rw [FlatModel.computationImplicitOperand_eq_contains]
 
 /-- Positive reads of a containing group are exempt from the computed-target reference ban;
 negative reads retain it, as `spec/09` §5's paired group controls establish. -/

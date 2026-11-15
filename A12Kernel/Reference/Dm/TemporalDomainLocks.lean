@@ -290,13 +290,15 @@ private def baseYearRows (c : Capture) : Option (List (String × Option Bool × 
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  let codes := prepareCodes world dm
+  let planned := ComputeCapture.planned? dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let kernel ← kernelCodes kernelRow
-    pure (name, (leanCodes world dm doc).map (sort · == sort kernel),
-      ComputeCapture.leanOutcomes dm doc == ComputeCapture.kernelOutcomes kernelRow)
+    pure (name, (codes.bind (·.codes doc)).map (sort · == sort kernel),
+      planned.bind (ComputeCapture.leanOutcomesPlanned dm · doc) == ComputeCapture.kernelOutcomes kernelRow)
 
 /-- From Base Year 1 to 9999 every row agrees, codes and computations, and a stored `MM-dd` draws the
 format error under 10000 as under -1 and 0. Under a Base Year below 1 Lean does not represent a document
@@ -429,6 +431,8 @@ private def constructionRows (c : Capture) :
   let language ← Language.ofCode? dm.conditionLanguage
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let codes := prepareCodes world dm
+  let checkedRules := dm.rules.mapM fun rule => (checkValidationRule dm language rule world).toOption
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
@@ -439,9 +443,8 @@ private def constructionRows (c : Capture) :
       let referenced ← (message.getObjValAs? (Array Json) "referenced").toOption
       let fill ← (message.getObjValAs? (Array Json) "fillToFix").toOption
       pure ((← (message.getObjValAs? String "code").toOption), referenced.isEmpty && fill.isEmpty))
-    let (_, validated) ← validatedDocument world dm doc
-    let lean ← dm.rules.flatMapM fun rule => do
-      let checkedRule ← (checkValidationRule dm language rule world).toOption
+    let validated ← codes.bind (·.validated doc)
+    let lean ← (← checkedRules).flatMapM fun checkedRule => do
       let messages ← (runValidationRule world validated checkedRule).toOption
       pure (messages.map fun message => (message.errorCode, message.origin == .runtimeFailure))
     pure (name, kernel, lean)

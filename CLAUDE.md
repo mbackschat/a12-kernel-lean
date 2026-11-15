@@ -51,6 +51,16 @@ Resolve tiers through the active CLI's global [model mappings](https://github.co
 
 Before final trust/hygiene checks and commit, perform the [same-context assessment](docs/TESTING.md#same-context-capsule-closure-assessment). Run [cold review](docs/TESTING.md#trigger-based-cold-review) only at its named triggers, over the frozen family slice including checkpoints, with a fresh read-only context at the implementing session's tier and no implementor rationale. Ordinary clean-room work alone is not a trigger. Apply [review convergence and landing](docs/TESTING.md#review-convergence-and-landing-gate): stop and repartition after two consecutive rounds add net-new blockers or any round changes the denominator. Fix same-unit defects and rerun only invalidated gates. A clean assessment creates no report or extra verifier.
 
+## ⚠️ HARD RULE — performance and scalability come first
+
+Owner direction of 2026-11-15: performance and scalability are the top priority, ahead of every other item; the [performance programme](docs/PLAN.md#performance-and-scalability) owns the sweep. A unit that makes a reference phase grow superlinearly in a model's size is not done, however green its locks are: locks and conformance cases run small fixtures, which show a cost's size, never its growth ([LF228](docs/LEAN-FINDINGS.md)).
+
+- Do per document only the work that depends on the document. Lower, plan, check and select once per model through `planned?`, `PreparedMixedComputationPlan` and `prepareAcceptance`, and keep every many-document caller on those paths.
+- Never repeat a whole-model check or scan per call, per field or per step on a hot path, and never scan pairwise over fields: compute it once and pass it, sort it or index it. Prove a hoisted or reindexed form equal to the definition proofs and kernel-reduced (`rfl`, `decide`) cases use, rather than changing that definition: well-founded recursion such as `mergeSort` or `binSearch` blocks that reduction.
+- When a profile names an instance, fix its class at the level where the work stops depending on its input; making one instance cheaper while it stays in the loop is incomplete.
+- Guardrails: [`check-build-budget.sh`](scripts/check-build-budget.sh) over the saved build and test logs runs in every Tier 1 gate, and [`check-scaling.sh`](scripts/check-scaling.sh) joins it once it is first green, which closes the programme's `P5`. A failure blocks the commit like a proof failure. Never raise a bound or budget to go green; changing one needs owner approval.
+- Before capturing a large model, estimate its lock's cost from the scaling guard's per-phase times; bring a lock over budget within it by fixing the algorithm first and splitting the model second.
+
 ## ⚠️ HARD RULE — clean-room reimplementation; never link, call, or transcribe the kernel
 
 Never link, call or ship the kernel or a JS-kernel binding from this project; never transcribe a kernel source expression into Lean. Read kernel and peer source to learn behavior, then write original Lean and focused cases/laws. **Copy the mechanism, never the expression.** This project's [MIT license](LICENSE) and the kernel's EUPL-1.2/commercial boundary require this separation; see the peer's [licensing rationale](../a12-rulekit/docs/LICENSING.md).

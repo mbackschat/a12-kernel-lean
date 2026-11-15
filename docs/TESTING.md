@@ -109,6 +109,15 @@ The marked entries below are the exact machine-read reviewed-exception map. `rev
 
 The trust audit invokes this guard. The pre-push publication updater and CI both invoke that audit, so documentation hygiene is checked locally before publication and again remotely without a duplicate workflow step. Fix the owning record instead of adding path or line exceptions.
 
+### Scaling and build-budget guards
+
+The owner made performance and scalability the top priority on 2026-11-15 ([CLAUDE.md](../CLAUDE.md#%EF%B8%8F-hard-rule--performance-and-scalability-come-first), [programme](PLAN.md#performance-and-scalability)). Two guards measure what small fixtures cannot ([LF228](LEAN-FINDINGS.md)):
+
+- [`check-build-budget.sh`](../scripts/check-build-budget.sh) reads a saved `lake build` or `lake test` log and fails when a module took longer than its budget, 120 seconds by default, to build. A lock runs its model in the IR interpreter ([LF227](LEAN-FINDINGS.md)), so a superlinear cost shows first as a slow lock. It runs in every Tier 1 gate.
+- [`check-scaling.sh`](../scripts/check-scaling.sh) builds the native benchmark [`checkScaling`](../A12Kernel/ScalingMain.lean), which runs synthetic models of doubling size through the reader's real route and fails when a phase grows faster than its bound: per model, reading, lowering and planning, and rule checking; per document, the computations and full validation. It joins the Tier 1 gate once it is first green.
+
+Fix a failure in the algorithm or the model's split; never raise a bound or budget to pass, and change one only with the owner's approval.
+
 ## Default assurance cadence
 
 The accepted evidence consolidation divides work into three tiers. Tier 1 is the default for a semantic capsule: red/green executable examples, the smallest total definition, proof spine, nearest non-law, assumptions, trust audit, and an explicit evidence status. Tier 2 batches related clauses into one focused external calibration family and replays a compact retained semantic account from an existing suitable route or an accepted purpose-specific handback. Tier 3 runs protocol, independent-candidate, mutation, packaging, and release qualification only for a real shipment or consumer. [`SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md`](SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md) owns the exact trust split, budgets, migration, and stop conditions.
@@ -359,11 +368,13 @@ When coordinating an authorized peer handoff or reconciling a returned result, r
 
 **Iterate on the narrowest target and run the full gate once, before the commit.** `lake build A12Kernel.<Module>` while a capsule is still red is seconds; the whole Tier 1 sequence is minutes, and running it after every intermediate edit buys nothing a module build has not already told you. The full sequence is a landing gate, not a feedback loop. The one case that genuinely needs the umbrella build earlier is a change to a shared type or a diagnostic registry, where the fallout is precisely what you are trying to see.
 
-Run this Tier 1 gate for an internal semantic capsule:
+Run this Tier 1 gate for an internal semantic capsule, saving the build and test output to logs:
 
 ```sh
 lake build
 lake test
+./scripts/check-build-budget.sh <saved build log>
+./scripts/check-build-budget.sh <saved test log>
 ./scripts/check-lean-trust.sh
 git diff --check
 ./scripts/check-spec-sync.sh

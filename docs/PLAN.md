@@ -6,7 +6,8 @@ This is the cross-session resumption packet: the active programme, its open item
 ## Next action and accepted baseline
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
-- `in-flight`: FC1b `star-operators`, then `joins` (blocked on FC3c) and `containing`, as FC1b below states.
+- `priority`: by owner direction of 2026-11-15, the [performance and scalability programme](#performance-and-scalability) comes before every other item.
+- `in-flight`: the [performance and scalability programme](#performance-and-scalability); FC1b `star-operators` resumes once its lock fits the budget, then `joins` (blocked on FC3c) and `containing`, as FC1b below states.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `admission`: [proposal](upstream/FC1B-ADMISSION-UPSTREAM-PROPOSAL.md).
   - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
@@ -22,6 +23,17 @@ This is the cross-session resumption packet: the active programme, its open item
 - `owner-blocked`: [IV-P8b and IV-P8c](#interpreter-verification-checklist) wait for the owner's hand-off of their [proposal](upstream/INTERPRETER-COMPUTATION-LAWS-PROPOSAL.md).
 - `baseline`: the committed Lean state passes the integrated build, `lake test` and the trust audit of the [tier gates](TESTING.md#tier-gates); the population replay follows its [cadence](TESTING.md#population-replay-cadence).
 - `stop`: stop the programme at its `finish` rule. A genuine blocker keeps its item unchecked. Do not append an automatic conformance-tail programme.
+
+<a id="performance-and-scalability"></a>
+## Performance and scalability programme
+
+Owner direction of 2026-11-15: performance and scalability are the top priority; sweeps and reviews find and fix existing issues, and guardrails keep them from returning. The trigger: `QStarOps`, a 407-field, 395-computation capture model, costs over a minute per document in the native reference and does not finish its lock in an hour, while the 119-field `QSeams` costs about 2.5 seconds per document. A native profile names the cause: the mixed computation plan recomputes, for every document, which fields each step reads, through two full field scans per field and step.
+
+- [x] `P1 scaling guard`: [`check-scaling.sh`](../scripts/check-scaling.sh) runs [`checkScaling`](../A12Kernel/ScalingMain.lean), which lowers, plans and runs synthetic models of doubling size and fails when a phase grows more than 2.5 times per doubling; red, as intended, until P3 and P4 close.
+- [x] `P2 per-document plan work`: the plan is certified, and its operand selections and filter levels made, once per model (`PreparedMixedComputationPlan`, `planned?`), with the moved forms proved equal; rules are checked once per model (`prepareAcceptance`, and `PreparedCodes` for the locks comparing capture rows, which the first build budget run caught at 127 seconds in `ComputationTableTemporalLocks`, 8.7 after); the per-document `leanOutcomes` was removed.
+- [ ] `P3 per-model checks`: elaborators gate about 25 resolutions per computation or rule with `FlatModel.validate`, whose passes are pairwise, 84% of lowering and 93% of rule checking at size 48; validate once per model and pass the evidence. `validate` must stay kernel-reducible ([LF228](LEAN-FINDINGS.md)); its witnesses are locked in [`ModelValidation`](../A12Kernel/Conformance/Elaboration/ModelValidation.lean).
+- [ ] `P4 sweep`: the per-document classes the profile names next: `overlayCells` rebuilds every cell per step, `fullValidationRowEnvironments` recomputes rule-independent rows per rule and `readCell` scans every cell per read; `ReplayMain.replayComputations` lowers every computation twice per document and closes its fed set quadratically; `PowerScaleRangeLocks` builds for about 93 seconds; then a static sweep for the same classes, starting with the lock modules that check rules or prepare a string context inside a loop over rows, and a cold review of the changes.
+- [ ] `P5 guardrails`: [LF228](LEAN-FINDINGS.md) and the CLAUDE.md rule state the classes; [`check-build-budget.sh`](../scripts/check-build-budget.sh) runs in every [Tier 1 gate](TESTING.md#tier-gates); the scaling guard joins the gate once it is first green, which closes this item.
 
 <a id="q2-full-coverage-programme"></a>
 ## Q2 full-coverage programme

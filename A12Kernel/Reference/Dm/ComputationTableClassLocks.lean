@@ -142,11 +142,12 @@ private def valueCodes : Option (List (List String × List String)) := do
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  let codes := CaptureCodes.prepareCodes world dm
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (sort (← CaptureCodes.kernelCodes kernelRow), sort (← CaptureCodes.leanCodes world dm doc))
+    pure (sort (← CaptureCodes.kernelCodes kernelRow), sort (← codes.bind (·.codes doc)))
 
 /-- `QValue.json` agrees with the Kernel's computed outcomes and formal-error channel on every row, and its
 validation codes on each of its 8 rows: an empty field reads as 0 in every field form, and the four `== 0`

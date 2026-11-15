@@ -91,7 +91,8 @@ private def world : World := { now := { epochMillis := 0 } }
 model is not read or a document is not decided. -/
 private def satisfiable (model : Json) (documents : List Json) (strict : Bool) : Option Bool := do
   let dm ← (readModel model).toOption
-  let accepted ← documents.mapM (sampleAcceptance world dm)
+  let acceptance := prepareAcceptance world dm
+  let accepted ← documents.mapM fun doc => acceptance.bind (·.full doc)
   pure (accepted.any fun acceptance => if strict then acceptance.messageFree else acceptance.errorFree)
 
 private def subsets : List α → List (List α)

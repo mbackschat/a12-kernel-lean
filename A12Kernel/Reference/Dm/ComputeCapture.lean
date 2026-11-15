@@ -29,21 +29,33 @@ def lowered? (dm : DmModel) : Option (List (LoweredComputation dm.flat)) := do
   if !dm.refusals.isEmpty then none
   (lowerModelComputations dm .english).toOption
 
-/-- The computed outcomes of `doc` under already lowered computations and the call's formal-error channel,
-each sorted, in `world`; `none` when the document is not represented. -/
-@[no_expose] def leanOutcomesLowered (dm : DmModel) (lowered : List (LoweredComputation dm.flat)) (doc : Json)
-    (world : World := fixedWorld) : Option (List ComputedOutcome × List ComputedMessage) := do
+/-- A model's computations lowered and planned, and its string context prepared, once for one world: none of
+them depends on the document, and making them per document dominated a many-document run
+([performance programme](../../../docs/PLAN.md#performance-and-scalability)). -/
+structure PlannedComputations (dm : DmModel) where
+  world : World
+  prepared : PreparedFlatStringContext dm.flat builtinStringPatternCompiler
+  /-- `none` when the model computes nothing. -/
+  plan : Option (PreparedMixedComputationPlan dm.flat builtinStringPatternCompiler)
+
+/-- Plan the model's computations in `world`; `none` when the model is not represented. -/
+def planned? (dm : DmModel) (world : World := fixedWorld) : Option (PlannedComputations dm) := do
+  let lowered ← lowered? dm
+  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
+  let plan ← if lowered.isEmpty then pure none else some <$> (planLoweredComputations lowered).toOption
+  pure { world, prepared, plan }
+
+/-- The computed outcomes of `doc` and the call's formal-error channel, each sorted, under a plan made
+once; `none` when the document is not represented. -/
+@[no_expose] def leanOutcomesPlanned (dm : DmModel) (planned : PlannedComputations dm) (doc : Json) :
+    Option (List ComputedOutcome × List ComputedMessage) := do
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared "en_US" input.data).toOption
-  let (outcomes, messages) ← (runLoweredComputationsWithMessages dm world prepared checked lowered).toOption
+  let checked ← (checkDocument planned.prepared "en_US" input.data).toOption
+  let some plan := planned.plan | pure ([], [])
+  let (outcomes, messages) ← (runPreparedComputationsWithMessages dm planned.world planned.prepared checked
+    plan).toOption
   pure (sorted outcomes, sorted messages)
-
-/-- The computed outcomes of `doc` and the call's formal-error channel, each sorted; `none` when the model
-or document is not represented. -/
-def leanOutcomes (dm : DmModel) (doc : Json) : Option (List ComputedOutcome × List ComputedMessage) := do
-  leanOutcomesLowered dm (← lowered? dm) doc
 
 /-- One artifact row's computed outcomes in `ComputedOutcome`'s spelling and its formal-error channel by
 pointer and code, each sorted; `none` when the engines disagree. -/
@@ -76,13 +88,12 @@ def agreedOutcomes (modelText requestText artifactText : String) : Option (List 
   let artifact ← (Json.parse artifactText).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  let lowered ← lowered? dm
-  let world := SampleAcceptanceCapture.requestWorld request
+  let planned ← planned? dm (SampleAcceptanceCapture.requestWorld request)
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    let lean ← leanOutcomesLowered dm lowered document world
+    let lean ← leanOutcomesPlanned dm planned document
     if lean != (← kernelOutcomes kernelRow) then none
     pure lean.1
 
