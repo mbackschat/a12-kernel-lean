@@ -358,6 +358,21 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one repeatable group of two slots; Number targets, `Sum`, `SumOfTerms` and one `FirstFilledValue`; other filtered aggregates, counts and quantifiers are unread.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/), no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/MANIFEST.sha256) SHA-256 `125fa4164fec438a19b5b3970bdf7d9347b69d0da2d848ae6a0d4e7a3a6e7b46`.
 
+<a id="src-fc1b-table-seams"></a>
+#### On kernel 31.3.1 a computation table over rows made unequal reads every row of a star, stops a quantifier at its first filled row, reads every declared slot for `AllFieldsFilled`, and admits the replay's probe placement, measured 2026-11-15
+
+- `producer`: as the [table admission](#src-fc1b-table-admission); two `:adapter:kernelProbe` requests observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`:
+  - `QSeams`: authored by script for [FC1b](../PLAN.md#q2-full-coverage-programme)'s `rows` and `filters` requests with [Q3's](#src-q3-computation-table-controls) probe tables, 329 rows over a root Number `A`, a two-slot repeatable `R` of Numbers `X` and `K` computing `E`, 0 at row 1 and `X + A` at row 2, into a Number bounded by 9, and a three-slot repeatable `T` of a Number `X` computing `C := [X] + [../A]`, bounded by 9, and `D := [X] + 0`. [`ComputationTableSeamLocks`](../../A12Kernel/Reference/Dm/ComputationTableSeamLocks.lean) lists its tables.
+  - `QPlace`: [`QRows`](#src-fc1b-table-rows) with the status probes of `RootDecl` and `FixedInRow` declared in their source declaration's group, as a12-dmkits' derived-model replay declares them, over the first 41 of its documents.
+- `runtime`:
+  - `rows`: row 1's `StarOther` aborts through row 2's rejected `E` alone; `DeclRow`, declared at the root, selects its first alternative at `R[2]` alone; `Spread` and `Count` reach their first alternative only through two rows; `AnyE` stops at row 1's filled `E` and never aborts, while `AnyRow2`, reading only row 2's `E`, aborts where it is rejected; `AllT`'s first alternative never holds, since every declared slot of `T` counts.
+  - `filters`: `CorrRow` at row 2 sums row 1's `X` through `$`; `FirstOne` and `AnyLook` stop at the kept row 2 and never read row 3's rejected `C`; `MaxFilt`, `CountFilt` and `AnyFilt` keep each row by its own `K`.
+  - `placement`: the Kernel admits `QPlace`, and its computed outcomes equal `QRows`' on every compared row.
+- `local`: Lean agrees with every `QSeams` row's computed outcomes, formal-error channel and validation codes with no change; `QPlace` is retained for the placement alone.
+- `limits`: Number targets; `Sum`, `MaxValue`, `MinValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled`, `AllFieldsFilled` and `FirstFilledValue` only.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/), no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/MANIFEST.sha256) SHA-256 `0a8689865f1f4f68cc0e34b0f3b3b888b06fcaed762298f503b15cb1c5438124`.
+
 <a id="src-fc2-base-year-bounds"></a>
 #### On kernel 31.3.1 a Base Year below 1 faults each read completing a month-only year, and one above 9999 refuses a stored day and month, measured 2026-11-14
 
