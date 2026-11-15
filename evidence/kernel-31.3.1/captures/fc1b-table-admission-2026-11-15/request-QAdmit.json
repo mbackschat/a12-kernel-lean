@@ -12,13 +12,21 @@
    "documentInline": {}
   },
   {
-   "name": "A-absent.S-absent.D-absent",
+   "name": "A-absent.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {}
    }
   },
   {
-   "name": "A-absent.S-absent.D-past",
+   "name": "A-absent.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "D": "2020-01-01"
@@ -26,7 +34,16 @@
    }
   },
   {
-   "name": "A-absent.S-empty.D-absent",
+   "name": "A-absent.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "S": ""
@@ -34,7 +51,16 @@
    }
   },
   {
-   "name": "A-absent.S-empty.D-past",
+   "name": "A-absent.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "",
@@ -43,7 +69,17 @@
    }
   },
   {
-   "name": "A-absent.S-A.D-absent",
+   "name": "A-absent.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "A"
@@ -51,7 +87,16 @@
    }
   },
   {
-   "name": "A-absent.S-A.D-past",
+   "name": "A-absent.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "A",
@@ -60,7 +105,17 @@
    }
   },
   {
-   "name": "A-absent.S-B.D-absent",
+   "name": "A-absent.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "B"
@@ -68,7 +123,16 @@
    }
   },
   {
-   "name": "A-absent.S-B.D-past",
+   "name": "A-absent.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "B",
@@ -77,7 +141,17 @@
    }
   },
   {
-   "name": "A-absent.S-x.D-absent",
+   "name": "A-absent.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "x"
@@ -85,7 +159,16 @@
    }
   },
   {
-   "name": "A-absent.S-x.D-past",
+   "name": "A-absent.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "S": "x",
@@ -94,7 +177,17 @@
    }
   },
   {
-   "name": "A-empty.S-absent.D-absent",
+   "name": "A-absent.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": ""
@@ -102,7 +195,16 @@
    }
   },
   {
-   "name": "A-empty.S-absent.D-past",
+   "name": "A-empty.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -111,7 +213,17 @@
    }
   },
   {
-   "name": "A-empty.S-empty.D-absent",
+   "name": "A-empty.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -120,7 +232,17 @@
    }
   },
   {
-   "name": "A-empty.S-empty.D-past",
+   "name": "A-empty.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -130,7 +252,18 @@
    }
   },
   {
-   "name": "A-empty.S-A.D-absent",
+   "name": "A-empty.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -139,7 +272,17 @@
    }
   },
   {
-   "name": "A-empty.S-A.D-past",
+   "name": "A-empty.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -149,7 +292,18 @@
    }
   },
   {
-   "name": "A-empty.S-B.D-absent",
+   "name": "A-empty.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -158,7 +312,17 @@
    }
   },
   {
-   "name": "A-empty.S-B.D-past",
+   "name": "A-empty.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -168,7 +332,18 @@
    }
   },
   {
-   "name": "A-empty.S-x.D-absent",
+   "name": "A-empty.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -177,7 +352,17 @@
    }
   },
   {
-   "name": "A-empty.S-x.D-past",
+   "name": "A-empty.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-empty.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": "",
@@ -187,7 +372,18 @@
    }
   },
   {
-   "name": "A-0.S-absent.D-absent",
+   "name": "A-empty.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": "",
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0
@@ -195,7 +391,16 @@
    }
   },
   {
-   "name": "A-0.S-absent.D-past",
+   "name": "A-0.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -204,7 +409,17 @@
    }
   },
   {
-   "name": "A-0.S-empty.D-absent",
+   "name": "A-0.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -213,7 +428,17 @@
    }
   },
   {
-   "name": "A-0.S-empty.D-past",
+   "name": "A-0.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -223,7 +448,18 @@
    }
   },
   {
-   "name": "A-0.S-A.D-absent",
+   "name": "A-0.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -232,7 +468,17 @@
    }
   },
   {
-   "name": "A-0.S-A.D-past",
+   "name": "A-0.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -242,7 +488,18 @@
    }
   },
   {
-   "name": "A-0.S-B.D-absent",
+   "name": "A-0.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -251,7 +508,17 @@
    }
   },
   {
-   "name": "A-0.S-B.D-past",
+   "name": "A-0.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -261,7 +528,18 @@
    }
   },
   {
-   "name": "A-0.S-x.D-absent",
+   "name": "A-0.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -270,7 +548,17 @@
    }
   },
   {
-   "name": "A-0.S-x.D-past",
+   "name": "A-0.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-0.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 0,
@@ -280,7 +568,18 @@
    }
   },
   {
-   "name": "A-1.S-absent.D-absent",
+   "name": "A-0.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1
@@ -288,7 +587,16 @@
    }
   },
   {
-   "name": "A-1.S-absent.D-past",
+   "name": "A-1.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -297,7 +605,17 @@
    }
   },
   {
-   "name": "A-1.S-empty.D-absent",
+   "name": "A-1.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -306,7 +624,17 @@
    }
   },
   {
-   "name": "A-1.S-empty.D-past",
+   "name": "A-1.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -316,7 +644,18 @@
    }
   },
   {
-   "name": "A-1.S-A.D-absent",
+   "name": "A-1.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -325,7 +664,17 @@
    }
   },
   {
-   "name": "A-1.S-A.D-past",
+   "name": "A-1.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -335,7 +684,18 @@
    }
   },
   {
-   "name": "A-1.S-B.D-absent",
+   "name": "A-1.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -344,7 +704,17 @@
    }
   },
   {
-   "name": "A-1.S-B.D-past",
+   "name": "A-1.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -354,7 +724,18 @@
    }
   },
   {
-   "name": "A-1.S-x.D-absent",
+   "name": "A-1.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -363,7 +744,17 @@
    }
   },
   {
-   "name": "A-1.S-x.D-past",
+   "name": "A-1.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-1.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 1,
@@ -373,7 +764,18 @@
    }
   },
   {
-   "name": "A-2.S-absent.D-absent",
+   "name": "A-1.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2
@@ -381,7 +783,16 @@
    }
   },
   {
-   "name": "A-2.S-absent.D-past",
+   "name": "A-2.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -390,7 +801,17 @@
    }
   },
   {
-   "name": "A-2.S-empty.D-absent",
+   "name": "A-2.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -399,7 +820,17 @@
    }
   },
   {
-   "name": "A-2.S-empty.D-past",
+   "name": "A-2.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -409,7 +840,18 @@
    }
   },
   {
-   "name": "A-2.S-A.D-absent",
+   "name": "A-2.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -418,7 +860,17 @@
    }
   },
   {
-   "name": "A-2.S-A.D-past",
+   "name": "A-2.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -428,7 +880,18 @@
    }
   },
   {
-   "name": "A-2.S-B.D-absent",
+   "name": "A-2.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -437,7 +900,17 @@
    }
   },
   {
-   "name": "A-2.S-B.D-past",
+   "name": "A-2.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -447,7 +920,18 @@
    }
   },
   {
-   "name": "A-2.S-x.D-absent",
+   "name": "A-2.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -456,7 +940,17 @@
    }
   },
   {
-   "name": "A-2.S-x.D-past",
+   "name": "A-2.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-2.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 2,
@@ -466,7 +960,18 @@
    }
   },
   {
-   "name": "A-3.S-absent.D-absent",
+   "name": "A-2.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 2,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3
@@ -474,7 +979,16 @@
    }
   },
   {
-   "name": "A-3.S-absent.D-past",
+   "name": "A-3.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -483,7 +997,17 @@
    }
   },
   {
-   "name": "A-3.S-empty.D-absent",
+   "name": "A-3.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -492,7 +1016,17 @@
    }
   },
   {
-   "name": "A-3.S-empty.D-past",
+   "name": "A-3.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -502,7 +1036,18 @@
    }
   },
   {
-   "name": "A-3.S-A.D-absent",
+   "name": "A-3.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -511,7 +1056,17 @@
    }
   },
   {
-   "name": "A-3.S-A.D-past",
+   "name": "A-3.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -521,7 +1076,18 @@
    }
   },
   {
-   "name": "A-3.S-B.D-absent",
+   "name": "A-3.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -530,7 +1096,17 @@
    }
   },
   {
-   "name": "A-3.S-B.D-past",
+   "name": "A-3.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -540,7 +1116,18 @@
    }
   },
   {
-   "name": "A-3.S-x.D-absent",
+   "name": "A-3.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -549,7 +1136,17 @@
    }
   },
   {
-   "name": "A-3.S-x.D-past",
+   "name": "A-3.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-3.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 3,
@@ -559,7 +1156,18 @@
    }
   },
   {
-   "name": "A-4.S-absent.D-absent",
+   "name": "A-3.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4
@@ -567,7 +1175,16 @@
    }
   },
   {
-   "name": "A-4.S-absent.D-past",
+   "name": "A-4.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -576,7 +1193,17 @@
    }
   },
   {
-   "name": "A-4.S-empty.D-absent",
+   "name": "A-4.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -585,7 +1212,17 @@
    }
   },
   {
-   "name": "A-4.S-empty.D-past",
+   "name": "A-4.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -595,7 +1232,18 @@
    }
   },
   {
-   "name": "A-4.S-A.D-absent",
+   "name": "A-4.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -604,7 +1252,17 @@
    }
   },
   {
-   "name": "A-4.S-A.D-past",
+   "name": "A-4.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -614,7 +1272,18 @@
    }
   },
   {
-   "name": "A-4.S-B.D-absent",
+   "name": "A-4.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -623,7 +1292,17 @@
    }
   },
   {
-   "name": "A-4.S-B.D-past",
+   "name": "A-4.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -633,7 +1312,18 @@
    }
   },
   {
-   "name": "A-4.S-x.D-absent",
+   "name": "A-4.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -642,7 +1332,17 @@
    }
   },
   {
-   "name": "A-4.S-x.D-past",
+   "name": "A-4.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-4.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 4,
@@ -652,7 +1352,18 @@
    }
   },
   {
-   "name": "A-5.S-absent.D-absent",
+   "name": "A-4.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 4,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5
@@ -660,7 +1371,16 @@
    }
   },
   {
-   "name": "A-5.S-absent.D-past",
+   "name": "A-5.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -669,7 +1389,17 @@
    }
   },
   {
-   "name": "A-5.S-empty.D-absent",
+   "name": "A-5.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -678,7 +1408,17 @@
    }
   },
   {
-   "name": "A-5.S-empty.D-past",
+   "name": "A-5.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -688,7 +1428,18 @@
    }
   },
   {
-   "name": "A-5.S-A.D-absent",
+   "name": "A-5.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -697,7 +1448,17 @@
    }
   },
   {
-   "name": "A-5.S-A.D-past",
+   "name": "A-5.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -707,7 +1468,18 @@
    }
   },
   {
-   "name": "A-5.S-B.D-absent",
+   "name": "A-5.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -716,7 +1488,17 @@
    }
   },
   {
-   "name": "A-5.S-B.D-past",
+   "name": "A-5.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -726,7 +1508,18 @@
    }
   },
   {
-   "name": "A-5.S-x.D-absent",
+   "name": "A-5.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -735,7 +1528,17 @@
    }
   },
   {
-   "name": "A-5.S-x.D-past",
+   "name": "A-5.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-5.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 5,
@@ -745,7 +1548,18 @@
    }
   },
   {
-   "name": "A-6.S-absent.D-absent",
+   "name": "A-5.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 5,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6
@@ -753,7 +1567,16 @@
    }
   },
   {
-   "name": "A-6.S-absent.D-past",
+   "name": "A-6.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -762,7 +1585,17 @@
    }
   },
   {
-   "name": "A-6.S-empty.D-absent",
+   "name": "A-6.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -771,7 +1604,17 @@
    }
   },
   {
-   "name": "A-6.S-empty.D-past",
+   "name": "A-6.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -781,7 +1624,18 @@
    }
   },
   {
-   "name": "A-6.S-A.D-absent",
+   "name": "A-6.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -790,7 +1644,17 @@
    }
   },
   {
-   "name": "A-6.S-A.D-past",
+   "name": "A-6.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -800,7 +1664,18 @@
    }
   },
   {
-   "name": "A-6.S-B.D-absent",
+   "name": "A-6.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -809,7 +1684,17 @@
    }
   },
   {
-   "name": "A-6.S-B.D-past",
+   "name": "A-6.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -819,7 +1704,18 @@
    }
   },
   {
-   "name": "A-6.S-x.D-absent",
+   "name": "A-6.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -828,7 +1724,17 @@
    }
   },
   {
-   "name": "A-6.S-x.D-past",
+   "name": "A-6.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-6.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 6,
@@ -838,7 +1744,18 @@
    }
   },
   {
-   "name": "A-7.S-absent.D-absent",
+   "name": "A-6.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 6,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7
@@ -846,7 +1763,16 @@
    }
   },
   {
-   "name": "A-7.S-absent.D-past",
+   "name": "A-7.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -855,7 +1781,17 @@
    }
   },
   {
-   "name": "A-7.S-empty.D-absent",
+   "name": "A-7.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -864,7 +1800,17 @@
    }
   },
   {
-   "name": "A-7.S-empty.D-past",
+   "name": "A-7.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -874,7 +1820,18 @@
    }
   },
   {
-   "name": "A-7.S-A.D-absent",
+   "name": "A-7.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -883,7 +1840,17 @@
    }
   },
   {
-   "name": "A-7.S-A.D-past",
+   "name": "A-7.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -893,7 +1860,18 @@
    }
   },
   {
-   "name": "A-7.S-B.D-absent",
+   "name": "A-7.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -902,7 +1880,17 @@
    }
   },
   {
-   "name": "A-7.S-B.D-past",
+   "name": "A-7.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -912,7 +1900,18 @@
    }
   },
   {
-   "name": "A-7.S-x.D-absent",
+   "name": "A-7.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -921,7 +1920,17 @@
    }
   },
   {
-   "name": "A-7.S-x.D-past",
+   "name": "A-7.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-7.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 7,
@@ -931,7 +1940,18 @@
    }
   },
   {
-   "name": "A-8.S-absent.D-absent",
+   "name": "A-7.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 7,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8
@@ -939,7 +1959,16 @@
    }
   },
   {
-   "name": "A-8.S-absent.D-past",
+   "name": "A-8.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -948,7 +1977,17 @@
    }
   },
   {
-   "name": "A-8.S-empty.D-absent",
+   "name": "A-8.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -957,7 +1996,17 @@
    }
   },
   {
-   "name": "A-8.S-empty.D-past",
+   "name": "A-8.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -967,7 +2016,18 @@
    }
   },
   {
-   "name": "A-8.S-A.D-absent",
+   "name": "A-8.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -976,7 +2036,17 @@
    }
   },
   {
-   "name": "A-8.S-A.D-past",
+   "name": "A-8.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -986,7 +2056,18 @@
    }
   },
   {
-   "name": "A-8.S-B.D-absent",
+   "name": "A-8.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -995,7 +2076,17 @@
    }
   },
   {
-   "name": "A-8.S-B.D-past",
+   "name": "A-8.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -1005,7 +2096,18 @@
    }
   },
   {
-   "name": "A-8.S-x.D-absent",
+   "name": "A-8.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -1014,7 +2116,17 @@
    }
   },
   {
-   "name": "A-8.S-x.D-past",
+   "name": "A-8.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-8.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 8,
@@ -1024,7 +2136,18 @@
    }
   },
   {
-   "name": "A-9.S-absent.D-absent",
+   "name": "A-8.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 8,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-absent.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9
@@ -1032,7 +2155,16 @@
    }
   },
   {
-   "name": "A-9.S-absent.D-past",
+   "name": "A-9.S-absent.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-absent.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1041,7 +2173,17 @@
    }
   },
   {
-   "name": "A-9.S-empty.D-absent",
+   "name": "A-9.S-absent.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-empty.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1050,7 +2192,17 @@
    }
   },
   {
-   "name": "A-9.S-empty.D-past",
+   "name": "A-9.S-empty.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-empty.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1060,7 +2212,18 @@
    }
   },
   {
-   "name": "A-9.S-A.D-absent",
+   "name": "A-9.S-empty.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-A.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1069,7 +2232,17 @@
    }
   },
   {
-   "name": "A-9.S-A.D-past",
+   "name": "A-9.S-A.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "A",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-A.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1079,7 +2252,18 @@
    }
   },
   {
-   "name": "A-9.S-B.D-absent",
+   "name": "A-9.S-A.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "A",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-B.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1088,7 +2272,17 @@
    }
   },
   {
-   "name": "A-9.S-B.D-past",
+   "name": "A-9.S-B.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "B",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-B.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1098,7 +2292,18 @@
    }
   },
   {
-   "name": "A-9.S-x.D-absent",
+   "name": "A-9.S-B.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "B",
+     "D": "2020-01-01",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-x.D-absent.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
@@ -1107,12 +2312,33 @@
    }
   },
   {
-   "name": "A-9.S-x.D-past",
+   "name": "A-9.S-x.D-absent.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "x",
+     "C0": true
+    }
+   }
+  },
+  {
+   "name": "A-9.S-x.D-past.C0-absent",
    "documentInline": {
     "Probe": {
      "A": 9,
      "S": "x",
      "D": "2020-01-01"
+    }
+   }
+  },
+  {
+   "name": "A-9.S-x.D-past.C0-true",
+   "documentInline": {
+    "Probe": {
+     "A": 9,
+     "S": "x",
+     "D": "2020-01-01",
+     "C0": true
     }
    }
   }
