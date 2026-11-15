@@ -14,7 +14,7 @@ These stay refused as Q3 draws them today, each without a control:
 - a filter leaf reading a computed cell outside the level the star reopens, since the filter also runs at a coordinate with no stored row;
 - a filtered star whose group's row bound exceeds 100, where [spec/07 §3.9](../../spec/07-repetition-and-iteration.md#39-filter-traversal)'s sparse scan can begin;
 - a filtered group count or group-presence operator, such as `NumberOfFilledGroups(R* Having …)`, and the profile's `filteredGroupQuantifier`;
-- a star naming a repeatable group's rows that expands to the group's fields, filtered or not, whose expansion order decides which cell a stop-at-first scan reaches and no control reads, following FC1b's `star-operators` item; `SumOfTerms`' iteration entity, such as `R*`, is not one, since it names the rows its term reads;
+- a starred operand naming a group, the repeatable group itself or a group inside its rows, which expands to that group's fields, whatever operator reads it, since its expansion order decides which cell a stop-at-first scan reaches and no control reads it, following FC1b's `star-operators` item; neither `SumOfTerms`' iteration entity, such as `R*`, which names the rows its term reads, nor a group count's or group-presence operator's operand, which follows `containing`, is one;
 - any other operator over a filtered star, following FC1b's `star-operators` item once each has a control.
 
 Every other refusal stays as Q3 draws it after FC1b's `rows` request, keyed joins following in FC1b's `joins` request.

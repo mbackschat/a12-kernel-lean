@@ -10,9 +10,9 @@ The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tab
 
 "Another" row scope is judged against the target's row scope, as `RootDeclT`'s `[R/X]` requires. These stay refused as Q3 draws them today:
 - an unstarred field, category or entity read of another repeatable scope, a group named without a star, and `CurrentRepetition` of another scope, their keyed forms following in FC1b's `joins` request;
-- a star over a repeatable group's rows carrying a `Having` filter, another group's or the table's own, and `SumOfTerms` over such a star, whose leaves read each candidate row, following in FC1b's `filters` request;
-- a star naming a repeatable group's rows that expands to the group's fields, filtered or not, whose expansion order decides which cell a stop-at-first scan reaches and no control reads, following FC1b's `star-operators` item; `SumOfTerms`' iteration entity, such as `R*`, is not one, since it names the rows its term reads;
-- any other operator over a star over a repeatable group's rows, following FC1b's `star-operators` item once each has a control;
+- a star over a repeatable group's rows carrying a `Having` filter, another group's or the table's own, and `SumOfTerms` over a star over a repeatable group's rows, filtered or not, whose leaves and terms read each candidate row, following in FC1b's `filters` request;
+- a starred operand naming a group, the repeatable group itself or a group inside its rows, which expands to that group's fields, whatever operator reads it, since its expansion order decides which cell a stop-at-first scan reaches and no control reads it, following FC1b's `star-operators` item; neither `SumOfTerms`' iteration entity, such as `R*`, which names the rows its term reads, nor a group count's or group-presence operator's operand, which follows `containing`, is one;
+- any other operator over a star over a repeatable group's rows, group counts and group presence aside, following FC1b's `star-operators` item once each has a control;
 - a group count or group-presence operator over such a star, following `containing`, since the replay places probe fields in the group it counts;
 - nested repetition, which Q3 refuses with every model holding computations, so a star spans one repeatable level.
 
