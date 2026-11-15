@@ -1,0 +1,37 @@
+{
+ "model": "CtValidMissing.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "AB",
+   "documentInline": {
+    "P": {
+     "T": "AB"
+    }
+   }
+  },
+  {
+   "name": "ab",
+   "documentInline": {
+    "P": {
+     "T": "ab"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Up": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

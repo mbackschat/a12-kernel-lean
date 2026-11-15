@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-15-01"></a>
+### SPEC-2026-11-15-01 — A full validation that fails as a call accepts the document under neither relation
+
+- `status`: pending
+- `canonical`: [spec/10 §2](../spec/10-validation-and-polarity.md#2-severity-is-metadata)'s failed-call paragraph.
+- `delta`: a filled cell of a custom field type the host does not register makes full validation raise, so the document is neither message-free nor error-free; a reached unregistered `CustomCondition`, and `Valid` or `Invalid` naming an unregistered type, fail only their own rule, which reports its message.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [callback controls](sources/kernel-31-calibration-probes.md#src-fc9-callback-controls).
+- `acceptance`: a12-dmkits' sample acceptance treats a raised full validation as accepting under neither relation, and agrees with the callback controls' 59 rows under each request's declared callbacks.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-14-17"></a>
 ### SPEC-2026-11-14-17 — A declared pattern runs under Java's default flags; a supplementary character in its source draws the repertoire notification; the charset finding preempts pattern and maximum-length findings
 

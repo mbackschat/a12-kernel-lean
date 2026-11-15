@@ -4,6 +4,7 @@ public import Lean.Data.Json
 public import A12Kernel.Reference.Dm.SampleAcceptance
 public import A12Kernel.Reference.Dm.LoneSurrogate
 public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Reference.Dm.DeclaredCallbacks
 
 @[expose] public section
 
@@ -42,16 +43,22 @@ def clockMillis? (text : String) : Option Int := do
 
 /-- The fixed world a request names: its clock, epoch 0 when it names none, and the measured model-zone
 rules, so `Today`, `Now` and every zone-dependent temporal reading match the run that produced the
-artifact. -/
+artifact, and the custom field validators the request declares; a request whose declaration the reader
+refuses registers none, and [`rows`](#rows) refuses it. -/
 def requestWorld (request : Json) : World :=
   { now := { epochMillis := ((request.getObjValAs? String "clock").toOption.bind clockMillis?).getD 0 }
-    modelZoneRules := ModelZone.concreteRules }
+    modelZoneRules := ModelZone.concreteRules
+    customFieldValidator? := (DeclaredCallbacks.fieldTypes request).toOption.getD fun _ => none }
 
-/-- The acceptance the Kernel's messages imply for one artifact row, `none` when the engines disagree. -/
+/-- The acceptance the Kernel's messages imply for one artifact row, `none` when the engines disagree. A
+full validation that raised leaves no message set and accepts the row under neither relation. -/
 def kernelAcceptance (row : Json) : Option SampleAcceptance := do
   if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
   let engines ← (row.getObjValAs? (Array Json) "engines").toOption
   let engine ← engines[0]?
+  if let .ok fault := engine.getObjVal? "fault" then
+    if (fault.getObjValAs? String "observation").toOption == some "validateFull" then
+      return { messageFree := false, errorFree := false }
   let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
   let severities := messages.toList.map fun message => (message.getObjValAs? String "severity").toOption
   pure { messageFree := messages.isEmpty, errorFree := severities.all (· != some "ERROR") }
@@ -69,6 +76,8 @@ def rows (modelText requestText artifactText : String) :
   let request ← (Json.parse requestText).toOption
   let artifact ← (Json.parse artifactText).toOption
   let locale := (request.getObjValAs? String "locale").toOption.getD "en_US"
+  let registry ← (DeclaredCallbacks.conditions dm.flat request).toOption
+  let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   requested.toList.mapM fun row => do
@@ -76,7 +85,7 @@ def rows (modelText requestText artifactText : String) :
     let document ← (row.getObjVal? "documentInline").toOption
     let kernel := (observed.find? fun o => (o.getObjValAs? String "name").toOption == some name).bind
       kernelAcceptance
-    pure (sampleAcceptance (requestWorld request) dm document locale, kernel)
+    pure (sampleAcceptance (requestWorld request) dm document locale registry, kernel)
 
 /-- `(message-free, error-free)` per row when every row is decided on both sides and Lean agrees with the
 Kernel; `none` otherwise. -/

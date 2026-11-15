@@ -238,6 +238,7 @@ import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks
 import A12Kernel.Reference.Dm.TemporalDomainLocks
+import A12Kernel.Reference.Dm.DeclaredCallbacks
 import A12Kernel.Reference.Dm.TemporalSampleControlLocks
 import A12Kernel.Reference.Dm.NestedSampleControlLocks
 import A12Kernel.Reference.Dm.RequirednessSampleControlLocks
@@ -245,6 +246,7 @@ import A12Kernel.Reference.Dm.GlobalRoleLocks
 import A12Kernel.Reference.Dm.OperatorShapeLocks
 import A12Kernel.Reference.Dm.OperatorControlLocks
 import A12Kernel.Reference.Dm.PatternControlLocks
+import A12Kernel.Reference.Dm.CallbackControlLocks
 
 /-! # A12Kernel.ReplayMain — replay retained `kernelProbe` requests through Lean
 
@@ -538,48 +540,6 @@ private def replayComputations (line : String → String → String → String �
             if lean == kernelMessages then line "call" "operands" "match" ""
             else line "call" "operands" "tier1" s!"Divergence\tlean={lean} kernel={kernelMessages}"
 
-/-- One concrete cell in A12's `DocumentPointer` spelling, `Form/Rows[2]/Label` with each omitted
-repetition `[1]`, as the probe's `whenFilled` names it; a wildcard `[0]` names no cell. -/
-private def pointerCell (model : FlatModel) (pointer : String) : Option CellAddr := do
-  let parts ← (pointer.splitOn "/").mapM fun segment =>
-    match segment.splitOn "[" with
-    | [name] => some (name, 1)
-    | [name, index] => do
-        let n ← (index.dropEndWhile (· == ']')).toString.toNat?
-        if n == 0 then none else some (name, n)
-    | _ => none
-  let names := parts.map (·.1)
-  let field ← model.fields.find? fun declaration => declaration.groupPath ++ [declaration.name] == names
-  let path ← field.repeatableScope.mapM fun level => do
-    let group ← model.repeatableGroups.find? (·.level == level)
-    (parts[group.path.length - 1]?).map (·.2)
-  pure { field := field.id, path }
-
-/-- The request's declared custom conditions as the host's one factory: `returns` answers a constant,
-`whenFilled` whether the named cell holds a stored text, and any other name is unregistered
-(a12-dmkits `DeclarativeCustomConditions` at the measurement pin). A placed empty or blank text counts
-as filled, since the callback's data view hands it over where only an absent cell reads as none
-(k22-static-s6-2026-10-24, `when-filled`); a repeatable cell reads the same way whatever the call's
-relevant set (k22-runtime-r7-2026-10-24, `rB`). -/
-private def declaredConditions (model : FlatModel) (request : Json) :
-    Except String (CustomValidationRegistry model) := do
-  let .ok declared := request.getObjVal? "customConditions" | pure {}
-  let .obj entries := declared | throw "customConditions is no object"
-  let answers ← entries.toList.mapM fun (name, spec) => do
-    -- An answer key this replay does not know would otherwise be read as one it does.
-    let .obj members := spec | throw s!"{name} is no object"
-    if let some key := members.toList.find? (!["returns", "whenFilled"].contains ·.1) then
-      throw s!"{name} declares an unknown key {key.1}"
-    match spec.getObjValAs? Bool "returns", spec.getObjValAs? String "whenFilled" with
-    | .ok value, .error _ => pure (name, fun (_ : CustomValidationInvocation model) => value)
-    | .error _, .ok pointer =>
-        match pointerCell model pointer with
-        | some cell => pure (name, fun (input : CustomValidationInvocation model) =>
-            (input.data.storedTextAt cell).isSome)
-        | none => throw s!"whenFilled {pointer} names no cell"
-    | _, _ => throw s!"{name} must declare exactly one of returns and whenFilled"
-  pure { configured := some fun name => (answers.find? (·.1 == name)).map (·.2) }
-
 private def replayRequest (requestPath : System.FilePath) : IO Unit := do
   let line (row rule code tier rest : String) :=
     IO.println s!"{requestPath}\t{row}\t{rule}\t{code}\t{tier}\t{rest.replace "\n" " "}"
@@ -596,14 +556,18 @@ private def replayRequest (requestPath : System.FilePath) : IO Unit := do
     line "-" "-" "-" "tier2" s!"Model\t{"/".intercalate path}: {reason}"; return
   let some language := Language.ofCode? model.conditionLanguage
     | line "-" "-" "-" "tier2" s!"Language\t{model.conditionLanguage}"
-  let registry ← match declaredConditions model.flat request with
+  let registry ← match Dm.DeclaredCallbacks.conditions model.flat request with
     | .ok registry => pure registry
     | .error reason => do line "-" "-" "-" "tier2" s!"Request\tcustomConditions: {reason}"; return
   let locale ← match Dm.localeKey ((request.getObjValAs? String "locale").toOption.getD "en_US") with
     | .ok locale => pure locale
     | .error reason => do line "-" "-" "-" "tier2" s!"Request\tlocale: {reason}"; return
   let clock? := (request.getObjValAs? String "clock").toOption.bind Dm.SampleAcceptanceCapture.clockMillis?
-  let world : World := { now := { epochMillis := clock?.getD 0 }, modelZoneRules := ModelZone.concreteRules }
+  let validators ← match Dm.DeclaredCallbacks.fieldTypes request with
+    | .ok validators => pure validators
+    | .error reason => do line "-" "-" "-" "tier2" s!"Request\tcustomFieldTypes: {reason}"; return
+  let world : World := { now := { epochMillis := clock?.getD 0 }, modelZoneRules := ModelZone.concreteRules
+                         customFieldValidator? := validators }
   let artifactFile := artifactPath requestPath
   let artifact ← if ← artifactFile.pathExists then
       try pure (some (← readJson artifactFile)) catch error => do

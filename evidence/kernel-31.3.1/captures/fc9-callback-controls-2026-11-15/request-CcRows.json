@@ -1,0 +1,55 @@
+{
+ "model": "CcRows.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "q1",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "q1l2",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Qty": 1
+      },
+      {
+       "Label": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "l2",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {},
+      {
+       "Label": "x"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "customConditions": {
+  "W2": {
+   "whenFilled": "P/Rows[2]/Label"
+  }
+ }
+}

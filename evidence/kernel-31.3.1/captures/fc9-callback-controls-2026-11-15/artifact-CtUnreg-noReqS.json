@@ -1,0 +1,149 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "CtUnreg-noReqS.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "AB1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "fault" : {
+            "observation" : "validateFull",
+            "chain" : [
+              {
+                "type" : "com.mgmtp.a12.model.repository.FaultException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              },
+              {
+                "type" : "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "fault" : {
+            "observation" : "validateFull",
+            "chain" : [
+              {
+                "type" : "com.mgmtp.a12.model.repository.FaultException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              },
+              {
+                "type" : "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "ab1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "fault" : {
+            "observation" : "validateFull",
+            "chain" : [
+              {
+                "type" : "com.mgmtp.a12.model.repository.FaultException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              },
+              {
+                "type" : "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "fault" : {
+            "observation" : "validateFull",
+            "chain" : [
+              {
+                "type" : "com.mgmtp.a12.model.repository.FaultException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              },
+              {
+                "type" : "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "abcd",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "fault" : {
+            "observation" : "validateFull",
+            "chain" : [
+              {
+                "type" : "com.mgmtp.a12.model.repository.FaultException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              },
+              {
+                "type" : "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "fault" : {
+            "observation" : "validateFull",
+            "chain" : [
+              {
+                "type" : "com.mgmtp.a12.model.repository.FaultException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              },
+              {
+                "type" : "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    }
+  ]
+}

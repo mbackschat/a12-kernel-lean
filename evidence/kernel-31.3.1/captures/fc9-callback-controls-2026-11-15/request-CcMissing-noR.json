@@ -1,0 +1,29 @@
+{
+ "model": "CcMissing-noR.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "V": "a"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customConditions": {
+  "Other": {
+   "returns": false
+  }
+ }
+}

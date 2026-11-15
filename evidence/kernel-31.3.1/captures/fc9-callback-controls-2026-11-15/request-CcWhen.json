@@ -1,0 +1,41 @@
+{
+ "model": "CcWhen.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "absent",
+   "documentInline": {
+    "P": {
+     "Title": "t"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "Title": "t",
+     "Memo": ""
+    }
+   }
+  },
+  {
+   "name": "filled",
+   "documentInline": {
+    "P": {
+     "Title": "t",
+     "Memo": "x"
+    }
+   }
+  }
+ ],
+ "customConditions": {
+  "W": {
+   "whenFilled": "P/Memo"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "model": "CtUnreg-noReqS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "AB1",
+   "documentInline": {
+    "P": {
+     "S": "AB1"
+    }
+   }
+  },
+  {
+   "name": "ab1",
+   "documentInline": {
+    "P": {
+     "S": "ab1"
+    }
+   }
+  },
+  {
+   "name": "abcd",
+   "documentInline": {
+    "P": {
+     "S": "abcd"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}

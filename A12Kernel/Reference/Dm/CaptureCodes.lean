@@ -39,8 +39,9 @@ def validatedDocument (world : World) (dm : DmModel) (doc : Json) :
 
 /-- The formal finding codes and then the message codes of the authored rules and of each computation's
 generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
-as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
-@[no_expose] def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
+as its `mandatoryField` message, as `sampleAcceptance` runs full validation with the host's custom conditions `registry`. -/
+@[no_expose] def leanCodes (world : World) (dm : DmModel) (doc : Json)
+    (registry : CustomValidationRegistry dm.flat := {}) : Option (List String) := do
   let language ← Language.ofCode? dm.conditionLanguage
   let (prepared, validated) ← validatedDocument world dm doc
   let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
@@ -52,7 +53,7 @@ as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
   let generated ← dm.computations.mapM (·.generatedRule? language)
   let messages ← (dm.rules ++ generated).flatMapM fun rule => do
     let checkedRule ← (checkValidationRule dm language rule world).toOption
-    (runValidationRule world validated checkedRule).toOption
+    (runValidationRule world validated checkedRule (registry := registry)).toOption
   pure (findings ++ messages.map (·.errorCode))
 
 /-- The codes of one artifact row's first engine, both blank codes as `blank`; `none` when the engines
@@ -66,12 +67,14 @@ def kernelCodes (row : Json) : Option (List String) := do
     pure (if code == "fuehrendesBlank" || code == "nachfolgendesBlank" then "blank" else code)
 
 /-- Per row: its name, its one stored value's text (empty for an empty row) and its Kernel and Lean codes,
-each sorted, in request order. -/
+each sorted, in request order, under the custom conditions and field types the request declares. -/
 def rows (w : Capture) : Option (List (String × String × List String × List String)) := do
   let dm ← ((parseModelJson w.model).bind (readModel ·)).toOption
   let request ← (Json.parse w.request).toOption
   let artifact ← (Json.parse w.artifact).toOption
   let world := SampleAcceptanceCapture.requestWorld request
+  let registry ← (DeclaredCallbacks.conditions dm.flat request).toOption
+  let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   requested.toList.mapM fun row => do
@@ -84,6 +87,6 @@ def rows (w : Capture) : Option (List (String × String × List String × List S
       | _ => ""
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
-    pure (name, text, sort (← kernelCodes kernelRow), sort (← leanCodes world dm doc))
+    pure (name, text, sort (← kernelCodes kernelRow), sort (← leanCodes world dm doc registry))
 
 end A12Kernel.Dm.CaptureCodes
