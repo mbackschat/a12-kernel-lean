@@ -1,0 +1,159 @@
+{
+ "header": {
+  "id": "RRoot_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "RRoot_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 2,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/E",
+        "name": "E",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/F",
+        "name": "F",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Sub",
+        "name": "Sub",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Sub/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ForbidF",
+        "name": "ForbidF",
+        "Rule": {
+         "errorEntityRelPath": "../F",
+         "errorCode": "ForbidF",
+         "errorCondition": "FieldFilled(F)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ForbidF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ForbidX",
+        "name": "ForbidX",
+        "Rule": {
+         "errorEntityRelPath": "../Sub/X",
+         "errorCode": "ForbidX",
+         "errorCondition": "FieldFilled(Sub/X)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ForbidX"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/TwoE",
+        "name": "TwoE",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "TwoE",
+         "errorCondition": "NumberOfFilledFields(/P*/E) > 0 And NumberOfFilledGroups(/P*) < 2",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "TwoE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/GoalE",
+        "name": "GoalE",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "GoalE",
+         "errorCondition": "NumberOfFilledFields(/P*/E) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GoalE"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

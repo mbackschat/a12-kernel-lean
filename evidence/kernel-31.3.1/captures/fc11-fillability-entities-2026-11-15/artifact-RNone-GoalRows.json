@@ -1,0 +1,535 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "RNone-GoalRows.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "rows0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "e",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "row",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "y",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "eEmpty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            },
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "AllE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [
+                "/P[0]/E"
+              ]
+            },
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ee",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ForbidE",
+              "field" : "P[2]/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ForbidE",
+              "field" : "P[2]/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/E"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "GoalRows",
+              "field" : "P/Rows",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Rows[0]/Y"
+              ],
+              "fillToFix" : [
+                "/P[0]/Rows[0]/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "eY",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ForbidE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/E"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

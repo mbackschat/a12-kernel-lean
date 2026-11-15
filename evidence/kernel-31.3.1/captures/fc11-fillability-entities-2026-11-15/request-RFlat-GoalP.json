@@ -1,0 +1,71 @@
+{
+ "model": "RFlat-GoalP.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "rows0",
+   "documentInline": {
+    "P": []
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": [
+     {}
+    ]
+   }
+  },
+  {
+   "name": "e",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty2",
+   "documentInline": {
+    "P": [
+     {},
+     {}
+    ]
+   }
+  },
+  {
+   "name": "eEmpty",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     },
+     {}
+    ]
+   }
+  },
+  {
+   "name": "ee",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     },
+     {
+      "E": 1
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -467,15 +467,15 @@ inductive CheckedDmValidationRule (model : FlatModel) where
   | parallel (rule : CheckedParallelFieldRule model)
 
 /-- The class the ordered admission walk raises for a rule's condition, its reads bound at the error
-field's group: the Kernel checks each read as its bracket closes, ahead of the construct around it
+entity's group: the Kernel checks each read as its bracket closes, ahead of the construct around it
 (spec/08 §3), and an admitted walk leaves the whole-rule gates that precede iteration, raw `Length`
 among them (spec/07 §3). `none` when neither raises a class. -/
 private def orderedAdmissionClass? (model : DmModel) (language : Language) (rule : DmRule) :
     Option String := do
   let text ← (parseValidationText language rule.condition).toOption
-  let errorField ← (errorFieldOf language model.flat rule).toOption
-  let declaration ← (model.flat.lookupUniqueId errorField).toOption
-  match checkRawConditionBeforeGlobals model.flat rule.group declaration.groupPath text.body
+  -- A group target binds its reads at its own group, as a field target does at the field's.
+  let errorGroup ← (errorEntityOf language model.flat rule >>= errorGroupOf model.flat).toOption
+  match checkRawConditionBeforeGlobals model.flat rule.group errorGroup text.body
       (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") with
   | .ok facts => facts.beforeIterationRefusal?.map (·.kernelCode)
   | .error refusal => refusal.kernelClass?

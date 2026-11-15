@@ -1,0 +1,142 @@
+{
+ "model": "RRoot-GoalF-without-rule-TwoE.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "rows0",
+   "documentInline": {
+    "P": []
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": [
+     {}
+    ]
+   }
+  },
+  {
+   "name": "e",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "f",
+   "documentInline": {
+    "P": [
+     {
+      "F": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "sub",
+   "documentInline": {
+    "P": [
+     {
+      "Sub": {}
+     }
+    ]
+   }
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": [
+     {
+      "Sub": {
+       "X": "x"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "empty2",
+   "documentInline": {
+    "P": [
+     {},
+     {}
+    ]
+   }
+  },
+  {
+   "name": "eEmpty",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     },
+     {}
+    ]
+   }
+  },
+  {
+   "name": "emptyE",
+   "documentInline": {
+    "P": [
+     {},
+     {
+      "E": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "ee",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     },
+     {
+      "E": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "fE",
+   "documentInline": {
+    "P": [
+     {
+      "F": 1
+     },
+     {
+      "E": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "xE",
+   "documentInline": {
+    "P": [
+     {
+      "Sub": {
+       "X": "x"
+      }
+     },
+     {
+      "E": 1
+     }
+    ]
+   }
+  }
+ ]
+}

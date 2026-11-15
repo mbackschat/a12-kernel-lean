@@ -26,14 +26,20 @@ inductive FieldFillRuleElabError where
 
 namespace CheckedValidationCondition
 
-/-- A field-fill quantifier over an entity list, at the rule group. -/
+/-- A field-fill quantifier over an entity list, at the rule group. `NoFieldFilled` and
+`AtLeastOneFieldFilled` admit one fixed field, as their group-list twins admit one group; the other
+five refuse it with the arity class
+([FC11 arity rows](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)). -/
 def fromFieldFill (model : FlatModel) (rowGroup : GroupPath) (operator : FieldFillQuantifier)
     (authored : SurfaceFieldEntitySource) (bindingGroup : GroupPath := rowGroup) :
     Except FieldFillRuleElabError (CheckedValidationCondition model) :=
   match hModel : model.validate with
   | .error error => .error (.invalidModel error)
   | .ok () => do
-      let source ← (elaborateFieldFillList model rowGroup authored bindingGroup .quantifier).mapError .source
+      let arity : EntityListArity := match operator with
+        | .noFieldFilled | .atLeastOneFieldFilled => .soleAllowed
+        | _ => .manyRequired
+      let source ← (elaborateFieldFillList model rowGroup authored bindingGroup .quantifier arity).mapError .source
       (checkCore model bindingGroup (.leaf (.fieldFill operator source)) (by rw [hModel]; rfl) rowGroup)
         |>.mapError fun _ => .incoherent
 

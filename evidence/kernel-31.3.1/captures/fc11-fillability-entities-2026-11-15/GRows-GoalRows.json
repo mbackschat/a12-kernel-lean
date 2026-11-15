@@ -1,0 +1,116 @@
+{
+ "header": {
+  "id": "GRows_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "GRows_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Rows/RF",
+           "name": "RF",
+           "Rule": {
+            "errorEntityRelPath": "../X",
+            "errorCode": "RF",
+            "errorCondition": "FieldFilled(X)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RF"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RAll",
+        "name": "RAll",
+        "Rule": {
+         "errorEntityRelPath": "../Rows",
+         "errorCode": "RAll",
+         "errorCondition": "NumberOfFilledGroups(Rows*) > NumberOfFilledFields(Rows*/X)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RAll"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/GoalRows",
+        "name": "GoalRows",
+        "Rule": {
+         "errorEntityRelPath": "../Rows",
+         "errorCode": "GoalRows",
+         "errorCondition": "NumberOfFilledGroups(Rows*) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GoalRows"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

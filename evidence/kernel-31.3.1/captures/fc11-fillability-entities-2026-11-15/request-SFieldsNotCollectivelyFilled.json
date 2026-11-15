@@ -1,0 +1,41 @@
+{
+ "model": "SFieldsNotCollectivelyFilled.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xx",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "x"
+      },
+      {
+       "X": "y"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

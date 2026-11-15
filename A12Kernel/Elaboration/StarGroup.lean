@@ -384,12 +384,20 @@ def referencesField (operand : CheckedGroupCountOperand model)
       | .ok declaration => operand.groupPath.isPrefixOf declaration.groupPath
       | .error _ => false
 
-/-- Whether the operand names a root group, which every group-count carrier refuses. A starred
-    operand's own group path carries the same rule as a fixed reference's. -/
+/-- Whether the operand names a root group, which every group-count carrier refuses beside another
+    operand; the validation carrier admits a lone starred repeatable root. A starred operand's own
+    group path carries the same rule as a fixed reference's. -/
 def isRoot (operand : CheckedGroupCountOperand model) : Bool :=
   match operand with
   | .fixed reference => reference.isRoot
   | .starred _ | .starredPresence _ => operand.groupPath.length == 1
+
+/-- Whether a validation list passes the root gate: a root beside another operand is refused, while a
+    lone operand is judged by arity alone, so a lone starred repeatable root is admitted and counts the
+    root's rows ([FC11 capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)). -/
+def admittedRoots : List (CheckedGroupCountOperand model) → Bool
+  | [_] => true
+  | operands => !operands.any isRoot
 
 /-- One slot for a fixed group, and the product of reopened capacities for either starred terminal form (spec/10 §4.1). An absent finite capacity leaves the count without a known extent; it does not invent a bound. -/
 @[no_expose] def declaredExtent? (operand : CheckedGroupCountOperand model) : Option Nat :=

@@ -1,0 +1,45 @@
+{
+ "model": "FRoot-GoalP.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "p",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "e",
+   "documentInline": {
+    "P": {
+     "E": 1
+    }
+   }
+  },
+  {
+   "name": "f",
+   "documentInline": {
+    "P": {
+     "F": 1
+    }
+   }
+  },
+  {
+   "name": "ef",
+   "documentInline": {
+    "P": {
+     "E": 1,
+     "F": 1
+    }
+   }
+  }
+ ]
+}

@@ -491,7 +491,7 @@ duplicates, containment and arity, with the rule's iteration binding its unstarr
 group operand is then elaborated by the group source, which owns its rule-bound reference. -/
 def elaborateFieldFillList (model : FlatModel) (rowGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) (bindingGroup : GroupPath := rowGroup)
-    (consumer : FieldFillListConsumer := .count) :
+    (consumer : FieldFillListConsumer := .count) (arity : EntityListArity := .manyRequired) :
     Except FieldFillListElabError (CheckedFieldFillList model) := do
   -- Keep the sole-group source's existing admission and error projection; mixed lists run the
   -- shared duplicate and overlap gates with the same rule-bound resolution.
@@ -504,7 +504,7 @@ def elaborateFieldFillList (model : FlatModel) (rowGroup : GroupPath)
         rowGroup { group } bindingGroup).mapError .group)] }
   | _ => pure ()
   let shape ← (elaborateFieldEntityShapeIn model rowGroup (model.repeatableScopeForGroupPath bindingGroup)
-    authored .manyRequired none bindingGroup
+    authored arity none bindingGroup
     (categoryGate := if consumer == .quantifier then .behindRootGate else .aheadOfRepeat)
     (groupReadScope := .fieldFillRow)).mapError .shape
   let operands ← ((authored.first :: authored.rest).zip shape.operands).mapM fun

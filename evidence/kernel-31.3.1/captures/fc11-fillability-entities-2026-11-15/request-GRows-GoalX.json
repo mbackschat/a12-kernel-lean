@@ -1,0 +1,89 @@
+{
+ "model": "GRows-GoalX.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "p",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "rows0",
+   "documentInline": {
+    "P": {
+     "Rows": []
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty2",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {},
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "xEmpty",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "x"
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "xx",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "X": "x"
+      },
+      {
+       "X": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

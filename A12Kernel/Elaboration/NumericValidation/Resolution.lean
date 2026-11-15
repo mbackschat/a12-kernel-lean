@@ -77,7 +77,9 @@ def checkMixedFilledGroupCountOperands (model : FlatModel) (rowGroup : GroupPath
   | some (left, right) => throw (.overlappingGroupCountOperands left right)
   | none =>
       match checked.find? CheckedGroupCountOperand.isRoot with
-      | some operand => throw (.rootGroupInGroupCount operand.groupPath)
+      | some operand =>
+          if CheckedGroupCountOperand.admittedRoots checked then pure checked
+          else throw (.rootGroupInGroupCount operand.groupPath)
       | none => pure checked
 
 /-- Admit one filled-group count whose operand list carries at least one star, as a comparison

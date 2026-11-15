@@ -1,0 +1,96 @@
+{
+ "model": "GSub.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "p",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "row",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "sub",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Sub": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Sub": {
+        "X": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x2",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {},
+      {
+       "Sub": {
+        "X": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "y",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Y": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ySub",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Y": "y",
+       "Sub": {}
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

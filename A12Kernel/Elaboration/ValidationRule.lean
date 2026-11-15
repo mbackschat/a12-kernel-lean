@@ -93,10 +93,18 @@ private def assembleResolvedRule (allowRepeatableOnce : Bool)
 /-- The condition leaves a rule reporting on a group admits. The [group-target checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join)
 measures field and group presence and a starred `Sum`; the other flat and ordered numeric leaves
 reuse its first-row read of the unindexed level unmeasured. A custom condition is admitted and fails
-when reached ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-k22-group-target-custom-abort)). -/
+when reached ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-k22-group-target-custom-abort)).
+A group-list quantifier and a fixed filled-group count are measured reporting on a group they name
+([FC11 capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)); a fixed
+count is admitted only beside literals, its other numeric reads unmeasured on a group target. -/
 private def ValidationConditionLeaf.supportsGroupTarget : ValidationConditionLeaf model → Bool
   | .flat _ | .repeatableFieldPresence _ _ | .groupPresence _ _ | .orderedNumeric _ _
-  | .customCondition _ => true
+  | .customCondition _ | .groupList _ _ => true
+  | .numeric _ comparison =>
+      let groupCount : NumericValidationAtom → Bool
+        | .filledGroupCount _ => true
+        | _ => false
+      comparison.left.allAtoms groupCount && comparison.right.allAtoms groupCount
   | _ => false
 
 /-- The levels a rule does not iterate because the error field's key selection fixes them
@@ -129,11 +137,16 @@ def RuleErrorEntity.selectionBound (condition : ValidationCondition model) :
         if path == condition.declaringGroup then .error (.groupErrorTarget path .declaringGroup)
         else assembledRule.bind fun rule =>
           -- A nonrepeatable root target referenced by the root's own presence is measured
-          -- ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-root-error-target));
-          -- a repeating root, and a lower target referenced only through the root, are not.
-          let measuredRoot := path.length == 1 && (model.repeatableScopeForGroupPath path).isEmpty
+          -- ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-root-error-target)),
+          -- and a repeating root referenced through its own star
+          -- ([FC11 capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities));
+          -- a repeating root's unstarred presence, and a lower target referenced only through the
+          -- root, are not.
+          let (rootOnly, starredOnly) := condition.core.rootOnlyGroupTargetReference path
+          let repeatingRoot := !(model.repeatableScopeForGroupPath path).isEmpty
+          let measuredRoot := path.length == 1 && (!repeatingRoot || starredOnly)
           if !condition.core.allLeaves ValidationConditionLeaf.supportsGroupTarget ||
-              (condition.core.rootOnlyGroupTargetReference path && !measuredRoot) then
+              (rootOnly && !measuredRoot) then
             .error (.groupErrorTarget path .unsupported)
           else .ok rule
   -- The walk's refusal, measured only where the error field binds the level ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-24c-group-operand-walk)),

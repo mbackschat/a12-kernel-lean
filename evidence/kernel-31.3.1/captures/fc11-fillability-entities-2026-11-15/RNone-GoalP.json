@@ -1,0 +1,129 @@
+{
+ "header": {
+  "id": "RNone_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "RNone_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 2,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/E",
+        "name": "E",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Rows/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Rows/GoalP",
+           "name": "GoalP",
+           "Rule": {
+            "errorEntityRelPath": "../..",
+            "errorCode": "GoalP",
+            "errorCondition": "NumberOfFilledGroups(/P*) == 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GoalP"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ForbidE",
+        "name": "ForbidE",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "ForbidE",
+         "errorCondition": "FieldFilled(E)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ForbidE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/AllE",
+        "name": "AllE",
+        "Rule": {
+         "errorEntityRelPath": "../E",
+         "errorCode": "AllE",
+         "errorCondition": "NumberOfFilledGroups(/P*) > NumberOfFilledFields(/P*/E)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AllE"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

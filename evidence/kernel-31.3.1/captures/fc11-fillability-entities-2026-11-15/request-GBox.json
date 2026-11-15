@@ -1,0 +1,59 @@
+{
+ "model": "GBox.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "p",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "box",
+   "documentInline": {
+    "P": {
+     "Box": {}
+    }
+   }
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "Box": {
+      "X": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "y",
+   "documentInline": {
+    "P": {
+     "Box": {
+      "Y": "y"
+     }
+    }
+   }
+  },
+  {
+   "name": "xy",
+   "documentInline": {
+    "P": {
+     "Box": {
+      "X": "x",
+      "Y": "y"
+     }
+    }
+   }
+  }
+ ]
+}

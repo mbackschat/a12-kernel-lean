@@ -1,0 +1,581 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "RRoot-GoalSub-without-rule-ForbidF.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "rows0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "e",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            },
+            {
+              "code" : "TwoE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            },
+            {
+              "code" : "TwoE",
+              "field" : "P/E",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/E"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "f",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "sub",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "x",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ForbidX",
+              "field" : "P/Sub/X",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Sub/X"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ForbidX",
+              "field" : "P/Sub/X",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Sub/X"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "eEmpty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "emptyE",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ee",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "fE",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GoalSub",
+              "field" : "P/Sub",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[0]/Sub[1]/X"
+              ],
+              "fillToFix" : [
+                "/P[0]/Sub[1]/X"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xE",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ForbidX",
+              "field" : "P/Sub/X",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Sub/X"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ForbidX",
+              "field" : "P/Sub/X",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Sub/X"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

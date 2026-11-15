@@ -1,0 +1,38 @@
+{
+ "model": "T12.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "rows0",
+   "documentInline": {
+    "P": []
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": [
+     {}
+    ]
+   }
+  },
+  {
+   "name": "e",
+   "documentInline": {
+    "P": [
+     {
+      "E": 1
+     }
+    ]
+   }
+  }
+ ]
+}

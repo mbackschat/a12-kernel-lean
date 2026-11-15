@@ -275,6 +275,8 @@ Admission is decided per carrier. Each carrier below has a condition table and t
 
 The order-2 rows answer ahead of the walk, measured on the unbound segment itself and on a later one: both examples draw their class although `Claims` is unbound. Row 4's root class is measured on a fixed root spelled `..` from the group below it, on the repeatable root a rule sits in, and on a starred repeatable root read from another root. Row 5 is measured on relative spellings from the rule group and behind an up-step, and holds inside a `Having` body too, where the unstarred spelling is admitted.
 
+**Field-fill quantifier arity.** One fixed field is admitted by `NoFieldFilled` and `AtLeastOneFieldFilled`, which then read it as `FieldNotFilled` and `FieldFilled` do, and refused `MVK_PARAMSIZE_INVALIDN` by the other five quantifiers; one starred field is admitted by all seven. Measured on kernel 31.3.1 in rules reporting on a nonrepeatable root field, the starred field a capacity-two group's ([FC11 capture](../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities), `arity`); the computation arm is unmeasured.
+
 **Group-list quantifiers and `NumberOfFilledGroups`.** Columns: the multi-operand trio `AllGroupsFilled`, `NotAllGroupsFilled`, `GroupsNotCollectivelyFilled`; the singleton-admitting pair `NoGroupFilled`, `AtLeastOneGroupFilled`; scalar `GroupFilled` and `GroupNotFilled`; and the count. "—" means the chapter states no class.
 
 | Condition | Trio | Pair | `GroupFilled` | `NumberOfFilledGroups` |
@@ -288,7 +290,7 @@ The order-2 rows answer ahead of the walk, measured on the unbound segment itsel
 | the same unstarred path twice | `MVK_DUPLICATE_PARAM1` | `MVK_DUPLICATE_PARAM1` | — | `MVK_DUPLICATE_PARAM1`, also for one group named once starred and once unstarred, in either order: only two starred operands escape duplicate checking |
 | strict containment between two operands, a root beside its own descendant included | `MVK_DUPLICATE_PARAM2` | `MVK_DUPLICATE_PARAM2` | — | `MVK_DUPLICATE_PARAM2`, also for a fixed group beside a star strictly inside it and a star beside a star strictly inside it, in either order |
 | the same starred path twice | (star refused) | admitted: duplicate checking skips wildcarded operands, so each is an authored occurrence | — | admitted, counted once per position |
-| a starred repeatable operand | `MVK_NO_WILDCARDS_G_ALLOWED` | admitted | `MVK_NO_WILDCARDS_ALLOWED` | admitted in rules and computations, alone or in a mixed list such as `(G*, Fixed)` |
+| a starred repeatable operand | `MVK_NO_WILDCARDS_G_ALLOWED` | admitted | `MVK_NO_WILDCARDS_ALLOWED` | admitted in rules and computations, alone or in a mixed list such as `(G*, Fixed)`; a lone starred repeatable root is admitted in a rule and counts the root's rows, its computation arm unmeasured |
 | a fixed group below a star, such as `Rows*/Seal` | `MVK_NO_WILDCARDS_G_ALLOWED`, measured beside a fixed group | admitted | `MVK_NO_WILDCARDS_ALLOWED` | — |
 | a `Having` filter on a starred group, such as `Rows* Having [Rows/Y] > 0` | `MVK_NO_GROUPS_ALLOWED` at `Having`, measured beside a fixed group | `MVK_NO_GROUPS_ALLOWED` at `Having`, alone and below a star | `MVK_NO_GROUPS_ALLOWED` at `Having`, under `GroupNotFilled` too | — |
 | a star on a non-repeatable group, such as an ordinary root | — | — | — | `MVK_INVALID_WILDCARD` |
@@ -315,7 +317,7 @@ Known gate orders:
 
 The iteration gate and its positive-guard lift are owned by [§9 §1.8](07-repetition-and-iteration.md#negative-condition-guard).
 
-**A repeatable root is walked like any group.** Read from another root it draws `MVK_NO_WILDCARD` alone on every measured carrier. From a rule inside it the walk passes and each carrier meets its root classes: `AllGroupsFilled` draws `MVK_ROOT_GROUP_REFERENCED`, a sole `AtLeastOneGroupFilled` or `GroupFilled` is admitted, another root beside it draws `MVK_ROOT_GROUP_WITH_OTHER_PARAMETERS`, and a sole count draws `MVK_PARAMSIZE_INVALIDGN`.
+**A repeatable root is walked like any group.** Read from another root it draws `MVK_NO_WILDCARD` alone on every measured carrier. From a rule inside it the walk passes and each carrier meets its root classes: `AllGroupsFilled` draws `MVK_ROOT_GROUP_REFERENCED`, a sole `AtLeastOneGroupFilled` or `GroupFilled` is admitted, another root beside it draws `MVK_ROOT_GROUP_WITH_OTHER_PARAMETERS`, and a sole count draws `MVK_PARAMSIZE_INVALIDGN`. Starred and read absolutely, the root passes the walk from a rule inside it: `NumberOfFilledGroups(/P*)` and `NoGroupFilled(/P*)` are admitted alone and count or test its rows, while the relative spelling `P*` names no entity and draws `MVK_INVALID_ENTITY` ([FC11 capture](../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)).
 
 **A sole bound `NumberOfFilledGroups(R)`: the class follows the error field.**
 

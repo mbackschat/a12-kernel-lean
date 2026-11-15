@@ -485,14 +485,55 @@ a plain group read containing the field does
     Option Bool :=
   errorReferenceFor? condition field { kind := .unstarred (model.fieldRepeatableScope field) }
 
-/-- The group presence leaves that reference a group error target: the group itself or a group
-containing it. A field inside the group does not reference it, and neither does any other read
-([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join),
-`group-level` rows `t3`–`t6`). -/
-private def groupTargetReferences : ValidationCondition model → GroupPath → List ResolvedGroupReference
-  | .leaf (.groupPresence _ reference), target =>
-      if reference.path.isPrefixOf target then [reference] else []
-  | .leaf _, _ => []
+/-- One group operand naming a group error target: the operand's group, the repeatable levels it
+binds, which stop at its first star, and whether it is starred. -/
+private structure GroupTargetReference where
+  path : GroupPath
+  binds : List RepeatableLevel
+  starred : Bool
+
+private def fixedGroupTargetReference (model : FlatModel) (reference : ResolvedGroupReference) :
+    GroupTargetReference :=
+  { path := reference.path, binds := model.repeatableScopeForGroupPath reference.path, starred := false }
+
+private def groupListTargetReference? (model : FlatModel) :
+    ResolvedGroupListOperand model → Option GroupTargetReference
+  | .group reference => some (fixedGroupTargetReference model reference)
+  | .starredGroup source => some { path := source.group.path, binds := source.path.bindingScope, starred := true }
+  | .starredGroupPresence source => some { path := source.groupPath, binds := source.path.bindingScope, starred := true }
+  | .indexed _ | .keyed _ | .field _ => none
+
+private def groupCountTargetReference (model : FlatModel) :
+    CheckedGroupCountOperand model → GroupTargetReference
+  | .fixed reference => fixedGroupTargetReference model reference
+  | operand => { path := operand.groupPath, binds := operand.bindingScope, starred := true }
+
+private def orderedGroupCountReferences (model : FlatModel) :
+    OrderedNumericValidationAtom model → List GroupTargetReference
+  | .ordinary (.filledGroupCount groups) => groups.map (fixedGroupTargetReference model)
+  | .filledGroupCountMixed operands => operands.map (groupCountTargetReference model)
+  | _ => []
+
+/-- The group operands that reference a group error target: a group presence, a group-list
+quantifier's group operand or a filled-group count's operand, fixed or starred, naming the target or
+a group containing it. A field inside the group does not reference it, nor does a group inside it, nor
+any other read ([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join),
+`group-level` rows `t3`–`t6`; [FC11 targets](../../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities),
+`targets`). -/
+private def groupTargetReferences : ValidationCondition model → GroupPath → List GroupTargetReference
+  | .leaf leaf, target =>
+      let operands := match leaf with
+        | .groupPresence _ reference => [fixedGroupTargetReference model reference]
+        | .groupList _ operands => operands.filterMap (groupListTargetReference? model)
+        | .numeric _ comparison =>
+            (comparison.left.atoms ++ comparison.right.atoms).flatMap fun (atom : NumericValidationAtom) =>
+              match atom with
+              | .filledGroupCount groups => groups.map (fixedGroupTargetReference model)
+              | _ => []
+        | .orderedNumeric _ comparison =>
+            (comparison.left.atoms ++ comparison.right.atoms).flatMap (orderedGroupCountReferences model)
+        | _ => []
+      operands.filter (·.path.isPrefixOf target)
   | .and left right, target | .or left right, target =>
       groupTargetReferences left target ++ groupTargetReferences right target
 
@@ -500,15 +541,20 @@ private def groupTargetReferences : ValidationCondition model → GroupPath → 
 @[no_expose] def referencesGroupTarget (condition : ValidationCondition model) (target : GroupPath) : Bool :=
   !(groupTargetReferences condition target).isEmpty
 
-/-- Whether only the root group references `target`. Measured only where `target` is the root itself
-([root-target checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-root-error-target)). -/
-@[no_expose] def rootOnlyGroupTargetReference (condition : ValidationCondition model) (target : GroupPath) : Bool :=
-  (groupTargetReferences condition target).all (·.isRoot)
+/-- Whether only the root group references `target`, and whether every reference is starred. A
+nonrepeatable root referenced by its own presence is measured
+([root-target checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-root-error-target)), and
+a repeatable root by its own starred count or starred `NoGroupFilled`
+([FC11 capture](../../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)). -/
+@[no_expose] def rootOnlyGroupTargetReference (condition : ValidationCondition model) (target : GroupPath) :
+    Bool × Bool :=
+  let references := groupTargetReferences condition target
+  (references.all (·.path.length == 1), references.all (·.starred))
 
-/-- Whether some reference to the group error target binds `level`. -/
+/-- Whether some reference to the group error target binds `level`; a starred operand binds only the
+levels above its first star. -/
 @[no_expose] def groupTargetReferenceAt (condition : ValidationCondition model) (target : GroupPath)
     (level : RepeatableLevel) : Bool :=
-  (groupTargetReferences condition target).any fun reference =>
-    (model.repeatableScopeForGroupPath reference.path).contains level
+  (groupTargetReferences condition target).any (·.binds.contains level)
 
 end A12Kernel.ValidationCondition

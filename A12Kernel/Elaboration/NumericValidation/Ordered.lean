@@ -198,7 +198,7 @@ def requiresAddressedValidation : OrderedNumericValidationAtom model → Bool
   | .filledGroupCountMixed operands =>
       (scope == .modelWideCheckedComputation || scope == .sameGroupAddressed) &&
         CheckedGroupCountOperand.admittedArity operands &&
-        !operands.any CheckedGroupCountOperand.isRoot
+        CheckedGroupCountOperand.admittedRoots operands
   | .filledFieldCount source =>
       (scope == .modelWideCheckedComputation || scope == .sameGroupAddressed) &&
         source.rowBoundBool (model.repeatableScopeForGroupPath rowGroup)

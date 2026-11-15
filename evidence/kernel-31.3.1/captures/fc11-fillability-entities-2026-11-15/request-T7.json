@@ -1,0 +1,61 @@
+{
+ "model": "T7.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "row",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "subX",
+   "documentInline": {
+    "P": {
+     "Rows": [
+      {
+       "Sub": {
+        "X": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "Box": {
+      "A": "a"
+     }
+    }
+   }
+  },
+  {
+   "name": "ab",
+   "documentInline": {
+    "P": {
+     "Box": {
+      "A": "a"
+     },
+     "Box2": {
+      "B": "b"
+     }
+    }
+   }
+  }
+ ]
+}
