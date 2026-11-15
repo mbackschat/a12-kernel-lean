@@ -165,6 +165,16 @@ example : (controls.filter (!·.1.startsWith "CtUnreg")).all fun (_, c) =>
     ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true := by
   native_decide
 
+/-- A `whenFilled` pointer names one cell: an index stands only on a repeatable level, closed by its bracket
+and at least 1, an omitted one reading `[1]`, and one beyond the group's capacity still names its cell,
+which the callback's view reads. Over `CcRows`, whose root `P` is not repeatable and whose `Rows` holds two. -/
+example : (((controls.lookup "CcRows").map fun c => (parseModelJson c.model).bind readModel).bind
+      (·.toOption)).map (fun dm => ["P/Rows[2]/Label", "P/Rows/Label", "P/Rows[3]/Label", "P[2]/Rows/Label",
+        "P[1]/Rows/Label", "P/Rows[2/Label", "P/Rows[0]/Label", "P/Rows/Label[1]", "P/Missing"].map
+        fun pointer => (DeclaredCallbacks.pointerCell dm.flat pointer).map (·.path)) =
+    some [some [2], some [1], some [3], none, none, none, none, none, none] := by
+  native_decide
+
 /-- One run of the [text capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-text-2026-11-15/MANIFEST.sha256). -/
 private def text : List (String × Capture) := [
   ("CtWholeU",

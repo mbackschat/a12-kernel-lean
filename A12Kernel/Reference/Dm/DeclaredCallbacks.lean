@@ -23,20 +23,25 @@ namespace A12Kernel.Dm.DeclaredCallbacks
 open Lean
 
 /-- One concrete cell in A12's `DocumentPointer` spelling, `Form/Rows[2]/Label` with each omitted
-repetition `[1]`, as the probe's `whenFilled` names it; a wildcard `[0]` names no cell. -/
+repetition `[1]`, as the probe's `whenFilled` names it. An index stands only on a repeatable group and is
+closed by its bracket; a wildcard `[0]` names no cell. An index beyond the group's capacity still names its
+cell, since the callback's view reads such a row (spec/11 B.3). -/
 def pointerCell (model : FlatModel) (pointer : String) : Option CellAddr := do
   let parts ← (pointer.splitOn "/").mapM fun segment =>
     match segment.splitOn "[" with
-    | [name] => some (name, 1)
+    | [name] => some (name, none)
     | [name, index] => do
-        let n ← (index.dropEndWhile (· == ']')).toString.toNat?
-        if n == 0 then none else some (name, n)
+        if !index.endsWith "]" then none
+        let n ← (index.dropEnd 1).toString.toNat?
+        if n == 0 then none else some (name, some n)
     | _ => none
-  let names := parts.map (·.1)
-  let field ← model.fields.find? fun declaration => declaration.groupPath ++ [declaration.name] == names
-  let path ← field.repeatableScope.mapM fun level => do
-    let group ← model.repeatableGroups.find? (·.level == level)
-    (parts[group.path.length - 1]?).map (·.2)
+  let field ← model.fields.find? fun declaration =>
+    declaration.groupPath ++ [declaration.name] == parts.map (·.1)
+  let repeatableDepths ← field.repeatableScope.mapM fun level =>
+    (model.repeatableGroups.find? (·.level == level)).map (·.path.length)
+  if parts.zipIdx.any fun ((_, index), position) => index.isSome && !repeatableDepths.contains (position + 1) then
+    none
+  let path ← repeatableDepths.mapM fun depth => (parts[depth - 1]?).map (·.2.getD 1)
   pure { field := field.id, path }
 
 /-- The request's declared custom conditions as the host's one factory: `returns` answers a constant,
@@ -63,8 +68,8 @@ def conditions (model : FlatModel) (request : Json) : Except String (CustomValid
   pure { configured := some fun name => (answers.find? (·.1 == name)).map (·.2) }
 
 /-- One declared type's check, in the probe's order: the whole value against the type's pattern, then the
-type's length bounds, then the bounds the Kernel hands the call, which a `Valid` or `Invalid` call leaves
-absent. Lengths count UTF-16 code units, as `String.length` does on the JVM. A rejection's project code names
+type's length bounds, then the field's effective bounds the Kernel hands the call, its declared ones or 1
+and 999 (spec/06 A.3), which a `Valid` or `Invalid` call leaves absent. Lengths count UTF-16 code units, as `String.length` does on the JVM. A rejection's project code names
 the failed gate, `customFieldType.pattern` through `field.maxLength`. -/
 private def typeCheck (matcher : Option (String → Bool)) (typeMin typeMax : Option Nat) :
     RegisteredCustomFieldValidator := fun value context =>
