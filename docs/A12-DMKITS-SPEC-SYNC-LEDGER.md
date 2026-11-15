@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-15-05"></a>
+### SPEC-2026-11-15-05 — A computed `SumOfTerms` reads a row's term only where its filter keeps the row, measured
+
+- `status`: pending
+- `canonical`: [spec/07 §3.10](../spec/07-repetition-and-iteration.md#310-sumofterms)'s evaluation paragraph.
+- `delta`: Adds, for a computation, that the filter decides each row before its term is read, so a dropped row's rejected computed term leaves the sum computed while a kept row's aborts the computation.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [filter tables](sources/kernel-31-calibration-probes.md#src-fc1b-table-filters) (`terms`).
+- `acceptance`: a12-dmkits' interpreter agrees with the filter-table capture's computed outcomes and operand errors.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-15-04"></a>
 ### SPEC-2026-11-15-04 — A computation reaching a constructed Date's runtime-range failure clears its target, measured
 

@@ -341,6 +341,23 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one root group with two repeatable siblings of two slots; Number targets and `Sum` only; keyed joins are `joins`' and group reads `containing`'s.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-rows-2026-11-15/MANIFEST.sha256) SHA-256 `a6508a110dfc6782973a435f50485828043a131a76d9b49864fd2327b6d90f7f`.
 
+<a id="src-fc1b-table-filters"></a>
+#### On kernel 31.3.1 a computation table's filtered star keeps each row by that row's filter, aborts at a rejected cell its filter or a kept row reads, and never reads a dropped row, measured 2026-11-15
+
+- `producer`: as the [table admission](#src-fc1b-table-admission); one `:adapter:kernelProbe` request observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: `QFilters`, authored by script for [FC1b](../PLAN.md#q2-full-coverage-programme)'s `filters` request with [Q3's](#src-q3-computation-table-controls) probe tables, 365 rows over a root Number `A` absent or at 0, 5 and 9 and a two-slot repeatable `R` absent or with one or two rows drawn from nine `X`/`K` pairs, each row computing `C := [X] + [../A]` into a Number bounded by 9 and `D := [X] + 0`, always filled.
+- `tables`:
+  - `stars`: `RootFilt` over `Sum(R*/X Having [R/K] > 4)` against the same sum with `<= 4`, `RowCorr` in `R` over `Sum(/Probe/R*/X Having [/Probe/R/K] > [$/Probe/R/K])`, `FiltPoison` over `Sum(R*/X Having [R/C] > 3)` and `SumDrop` over `Sum(R*/C Having [R/X] == 0)`.
+  - `terms`: `Terms` over `SumOfTerms(R*, [R/X] * [R/K])`, `TermsFilt` over `SumOfTerms(R* Having [R/K] > 4, [R/C])` and `TermsDrop` over `SumOfTerms(R* Having [R/X] == 0, [R/C])`.
+  - `first`: `FirstLook` over `FirstFilledValue(R*/D Having CurrentRepetition(R) == 1 Or [R/C] > 3)`.
+- `runtime`:
+  - `filters`: each row is kept by its own `K`, so `RootFilt`'s two filtered sums both exceed 5 where the rows' `K` differ; `$` reads the target's row and the unmarked read each candidate, so `RowCorr` sums the other row's `X` where its `K` is greater; a rejected `C` the filter reads aborts `FiltPoison` rather than dropping its row.
+  - `terms`: `SumOfTerms` adds its term over every row; a kept row's rejected `C` aborts `TermsFilt`, while a row the filter drops leaves its rejected `C` unread, so `SumDrop` and `TermsDrop` compute at `A` 5 beside a row with `X` 9.
+  - `lookahead`: `FirstLook` keeps row 1 without reading its `C` and selects its filled `D`, yet aborts on every document whose row 2 holds a rejected `C`, and on no document where only row 1's is rejected: the kept-successor lookahead reads row 2's filter before row 1's `D`.
+- `local`: Lean agrees with every row's computed outcomes, formal-error channel and validation codes with no change; [`ComputationTableFilterLocks`](../../A12Kernel/Reference/Dm/ComputationTableFilterLocks.lean) locks each table's answers.
+- `limits`: one repeatable group of two slots; Number targets, `Sum`, `SumOfTerms` and one `FirstFilledValue`; other filtered aggregates, counts and quantifiers are unread.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/), no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-filters-2026-11-15/MANIFEST.sha256) SHA-256 `125fa4164fec438a19b5b3970bdf7d9347b69d0da2d848ae6a0d4e7a3a6e7b46`.
+
 <a id="src-fc2-base-year-bounds"></a>
 #### On kernel 31.3.1 a Base Year below 1 faults each read completing a month-only year, and one above 9999 refuses a stored day and month, measured 2026-11-14
 
