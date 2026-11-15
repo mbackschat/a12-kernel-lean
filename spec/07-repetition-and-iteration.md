@@ -107,7 +107,7 @@ So a `Having` body's unmarked read does not reference the error field: `Sum(/Shi
 
 - Measured on kernel 31.3.1 from the root of a model holding the fixed groups `Box` and `Box2` and a repeatable `Rows` with a fixed `Sub` ([FC11 capture](../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities), `targets`). Admitted: `NumberOfFilledGroups(Rows*) == 0` and `NoGroupFilled(Rows*)` reporting on `Rows/Sub`; `NumberOfFilledGroups(Box, Box2) == 0`, `NumberOfFilledGroups(Box, Box2) > 1`, `NoGroupFilled(Box, Box2)` and `AllGroupsFilled(Box, Box2)` reporting on `Box`; `AtLeastOneGroupFilled(Rows*)` and `NumberOfFilledGroups(Rows*, Box) == 0` reporting on `Rows`, and the latter reporting on `Box`.
 - Refused with the reference class: `NumberOfFilledGroups(Rows*) == 0 And FieldNotFilled(E)` reporting on `Box`.
-- The same capture's fillability goals add starred counts over a fixed group below one or two repeatable levels, over a repeatable group below another, and over a repeatable root.
+- The same capture's fillability goals add starred counts over a fixed group below one repeatable level, over a repeatable group below another, and over a repeatable root.
 
 Sources: [inbound 2026-09-26d reference set](../docs/sources/inbound-handbacks.md#inbound-2026-09-26d-reference-set), [scoped-reference grid](../docs/sources/having-filter-probes.md#src-having-reference-scope), [handback rows 2026-10-23](../docs/sources/model-structure-and-declaration-probes.md#src-handback-rows-2026-10-23) (`peer-rows`, rows `ogt005`, `ogt006`), [inbound 2026-10-23](../docs/sources/inbound-handbacks.md#src-inbound-2026-10-23) (KF601).
 
