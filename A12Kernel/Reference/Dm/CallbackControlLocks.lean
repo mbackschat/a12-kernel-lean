@@ -264,4 +264,20 @@ example : ((gates.lookup "CtUnregGate").bind standInCodes).map (·.map fun (name
     some [("lead", true), ("trail", true), ("astral", true), ("plain", true), ("none", true)] := by
   native_decide
 
+/-- One run of the [empty capture](../../../evidence/kernel-31.3.1/captures/fc9-callback-empty-2026-11-15/MANIFEST.sha256). -/
+private def empty : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-empty-2026-11-15/CtUnregEmpty.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-empty-2026-11-15/request-CtUnregEmpty.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc9-callback-empty-2026-11-15/artifact-CtUnregEmpty.json" }
+
+/-- A placed empty text in a cell of an unregistered type never reaches the lookup, so it is accepted as an
+absent cell is, while a filled one fails the call. -/
+example : accepted empty = some ["emptyV", "absentV"] ∧
+    (standInCodes empty).map (·.map fun (name, kernel, lean) =>
+      (name, match kernel with
+        | some codes => codes == lean
+        | none => lean.contains unregisteredMarker)) =
+    some [("emptyV", true), ("absentV", true), ("plainV", true)] := by
+  native_decide
+
 end A12Kernel.Dm.CallbackControlLocks

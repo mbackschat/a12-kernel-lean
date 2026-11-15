@@ -1,0 +1,41 @@
+{
+ "model": "CtUnregEmpty.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "emptyV",
+   "documentInline": {
+    "P": {
+     "S": "",
+     "V": "v"
+    }
+   }
+  },
+  {
+   "name": "absentV",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   }
+  },
+  {
+   "name": "plainV",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ }
+}
