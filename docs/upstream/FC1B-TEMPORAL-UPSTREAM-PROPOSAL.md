@@ -9,7 +9,9 @@ The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to tab
 - **targets:** a Date, Time, DateTime or DateRange target, refused today as `target kind`;
 - **world:** Q3 takes a clock as Q2's operations do, the fixed default when none is given, and runs its encoding and its replay at that clock in the model's zone and Base Year.
 
-A date fragment counts as a Date. The `DateRange` constructor and `ValueAsDate` stay refused, as in Q2, until FC7. A Base Year outside 1 to 9999, or a model zone the interpreter lacks, refuses as `computationConstruct` each table that reads or computes a temporal value, not the model, until FC2b. Two stored forms [spec/09 §4.2](../../spec/09-computations.md#42-temporal-targets) leaves unstated stay refused per table the same way: a Time-valued operation into a target other than a TIME field in `HH:mm:ss`, and a DateRange target, or a computed DateRange operand, declaring an interpretation of year in a model without a Base Year. Every other refusal stays as Q3 draws it.
+A date fragment counts as a Date. The `DateRange` constructor and `ValueAsDate` stay refused, as in Q2, until FC7. A model zone the interpreter lacks refuses the model, as Q2 does, `interpreterSupport` with the detail `timeZone:<id>`. A Base Year outside 1 to 9999 refuses as `computationConstruct` each table that reads or computes a temporal value, not the model, until FC2b. Every other refusal stays as Q3 draws it, but for four stored forms that stay refused per table the same way, for a table whose target or a computed operand it reads takes one:
+- two that [spec/09 §4.2](../../spec/09-computations.md#42-temporal-targets) leaves unstated: a Time-valued operation into a target whose effective format is not `HH:mm:ss`, and a DateRange target declaring an interpretation of year in a model without a Base Year;
+- two whose rendering [spec/05](../../spec/05-dates-and-time.md) states fails the whole compute call: a Date target computed through a shift whose amount is negative or not a constant, which can land on 29 February of a common year of era ([§2.7](../../spec/05-dates-and-time.md#27-calendar-basis)), and a day-month Date target under a common Base Year fed by a year-bearing Date ([§3.1](../../spec/05-dates-and-time.md#31-date)).
 
 The work builds on FC1b's `admission` and `index` requests, sent as `a12-kernel-lean-agent-20261115T072524Z-fc1b-admission` and `a12-kernel-lean-agent-20261115T080800Z-fc1b-index`, and on the generator's temporal account as FC2's handback left it at `853d6eca7`; it starts from the revision that lands both requests, or rebases on it if it starts earlier. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning except as below.
 
@@ -28,7 +30,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short:
 - `Today` is the clock's day in the model zone, `Now` the clock's instant. Q3's searched documents keep FC2's temporal domains, each temporal cell unfilled or holding a stored text the model's world admits.
 - A temporal read follows the generator's temporal account, as Q2's rules do, an empty temporal operand falling through rather than poisoning. A shift, or a constructed Date whose model-zone midnight leaves the runtime range, is a runtime failure: a precondition reaching it aborts the scan, and an operation reaching it clears the target with `berechnungsWertFehler`, a reader of that target reading poison, as the capture's status probes show. An unreal constructed Date is no value. Q2's temporal sample-safety check does not apply, since Q3 searches no computed cell.
-- A computed temporal target stores its value in its declared format, and a reader reads that stored form, a yearless one completed from the Base Year rather than from the expression. A value the target's format cannot hold, such as a five-digit year, is a rejected attempt, poison to its readers.
+- A computed temporal target stores its value in its declared format, and a reader reads that stored form, a yearless one completed as spec/05 completes a stored text, from the Base Year where one is declared, never from the expression. A value the target's format cannot hold, such as a five-digit year, is a rejected attempt, poison to its readers.
 
 The pointers decide where this summary is shorter.
 
@@ -63,7 +65,9 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes and formal-error channel, and its validation codes, equal the Kernel's on every row of the [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-temporal-2026-11-15)'s two models, each read from this repository at the pinned revision. Equality is required; the ledger's per-row record of a differing account does not suffice here. For these rows this is the acceptance of [SPEC-2026-11-15-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-04).
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.
-   - A table still refused for a temporal read or target: killed by `DayT`.
+   - A table still refused for a temporal read: killed by `DayT`.
+   - A table still refused for a temporal target: killed by `EReadT`.
+   - The run's clock replaced by a fixed default, such as the encoder's own: killed by `DayT`'s `overlap`, since no `D` both precedes that default's day and follows 15 November 2026.
    - `Today` taken as the clock's UTC day rather than the model zone's: killed by `DayT`'s `overlap`.
    - A shift leaving the runtime range read as a value: killed by `ShiftT`'s `aborts`.
    - A constructed Date leaving the runtime range read as unreal: killed by `CtorT`'s `aborts`.
@@ -72,7 +76,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - A computed Time stored as no value: killed by `TmReadT`'s `selected`.
    - A reader of a yearless target reading the expression's year: killed by `YlReadT`'s `selected(2)`.
 
-   Two seams change no control's answer deterministically. A clock ignored in favour of the host's changes `DayT`'s answers only on a host day before 15 November 2026, and on a later one only through a witness's replay. An inverted DateRange copied into a target is excluded by validation from every searched document. Both stay unguarded, and the handback states how the clock reaches the encoding and the replay.
+   Two seams change no control's answer deterministically. A clock ignored in favour of the host's changes `DayT`'s answers only on a host day before 15 November 2026, and on a later one only through a witness's replay; the clock reaches the encoder, the support audit and the replay alike. An inverted DateRange copied into a target is excluded by validation from every searched document. Both stay unguarded, and the handback states how the clock reaches the encoding and the replay.
 
 ## Handback
 
