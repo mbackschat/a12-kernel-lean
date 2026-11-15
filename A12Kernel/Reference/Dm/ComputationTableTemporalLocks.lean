@@ -22,7 +22,7 @@ target computing its alternative's number:
 | `Day` | `[D] <= Today`, `[D] >= "15.11.2026"` | an overlap only where `Today` is the model-zone day |
 | `Now` | `[DT1] < Now`, `[DT1] >= Now` | a stored wall time against the request instant |
 | `Shift` | `AddYears(D, 292276970)` against `[D]` | an abort where the shift leaves the millisecond range |
-| `Ctor` | `Date(Dd, "08", …)` of that shifted year against `[D]` | an abort where the constructed midnight leaves it |
+| `Ctor` | `Date(Dd, "08", …)` of that shifted year against `[D]`, behind `[D] <= "17.08.2024"` | an abort where the constructed midnight leaves it, the shift itself in range |
 | `Unreal` | `Date(Dd, "02", YearFromDate(D))` against `[D]` | no abort at an unreal day: it falls through |
 | `ERead` | the Date `E`, computed `AddDays(D, 1)`, against `"01.03.2024"` | an abort where `E`'s year leaves its format |
 | `TmRead` | the Time `Tm`, computed `Time(H)`, against `"12:00:00"` | a computed Time target read back |

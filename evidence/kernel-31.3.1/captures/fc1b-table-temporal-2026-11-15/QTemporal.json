@@ -942,11 +942,11 @@
          "computedFieldRelPath": "../CtorT",
          "computationAlternatives": [
           {
-           "precondition": "Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) > [D]",
+           "precondition": "[D] <= \"17.08.2024\" And Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) > [D]",
            "operation": "1"
           },
           {
-           "precondition": "Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) <= [D]",
+           "precondition": "[D] <= \"17.08.2024\" And Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) <= [D]",
            "operation": "2"
           }
          ],
@@ -1043,7 +1043,7 @@
          "computedFieldRelPath": "../CtorAlt1",
          "computationAlternatives": [
           {
-           "precondition": "Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) > [D]",
+           "precondition": "[D] <= \"17.08.2024\" And Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) > [D]",
            "operation": "1"
           }
          ],
@@ -1108,7 +1108,7 @@
          "computedFieldRelPath": "../CtorAlt2",
          "computationAlternatives": [
           {
-           "precondition": "Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) <= [D]",
+           "precondition": "[D] <= \"17.08.2024\" And Date(Dd, \"08\", YearFromDate(AddYears(D, 292276970))) <= [D]",
            "operation": "1"
           }
          ],
