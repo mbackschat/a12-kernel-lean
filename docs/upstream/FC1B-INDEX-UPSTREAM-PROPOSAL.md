@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to models whose index nominations the generator's `indexRoles` admits, which Q3's model-level admission refuses today. [FC1b `index`](../PLAN.md#q2-full-coverage-programme) owns the boundary. A model whose rule holds a keyed or semantic-index read, a computation's generated rule included, keeps its `indexRoles` refusal, as the generator's own check reads (FC3c). So does a model nominating a computation's target as a key, whose reading in a compute call is unmeasured. Every other refusal stays as Q3 draws it, `nestedRepetition` included: at `d1cbfecb39caddb7831e7eea6bef62ad35b93e2b` one `admitIndices` flag admits both index nominations and nested repetition, and Q3 lifts only the first.
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to models whose index nominations the generator's `indexRoles` admits, which Q3's model-level admission refuses today. [FC1b `index`](../PLAN.md#q2-full-coverage-programme) owns the boundary. A model whose rule holds a keyed or semantic-index read, a computation's generated rule included, keeps its `indexRoles` refusal, as the generator's own check reads (FC3c). So does a model nominating a computation's target as a key, and a model with a computation declared inside a fixed nomination, or inside a row below one, that reads that nomination's key: a compute call's reading of either is unmeasured. Every other refusal stays as Q3 draws it, `nestedRepetition` included: at `d1cbfecb39caddb7831e7eea6bef62ad35b93e2b` one `admitIndices` flag admits both index nominations and nested repetition, and Q3 lifts only the first.
 
 The work builds on FC1b's `admission` request, sent as `a12-kernel-lean-agent-20261115T072524Z-fc1b-admission`; it starts from the revision that lands it, or rebases on it if it starts earlier. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
 
@@ -21,14 +21,14 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short:
 - Q3's searched documents hold every index's generated checks, as Q2-P11's do: an instantiated row's key is filled and unique, and a fixed nomination's key is filled wherever its group holds content, as validation judges content.
-- A compute call reads a key by spec/03 §B.4. An empty or duplicated row key is poison. A fixed nomination's empty key draws `mandatoryField` and is poison only where its group holds content as the compute call judges it: through referenced filled fields, inside a repeatable row whose computation reads the key through any filled field, a row below it only through a referenced field of that row's group, and never through a computed field, wherever its declaration lies.
-- That judgement counts no more stored content than validation's in each layout `indexRoles` admits, so within the searched documents a key read is filled wherever either check would fire, a table placed in a nominating group included.
+- A compute call reads a key by spec/03 §B.4. An empty or duplicated row key is poison. A fixed nomination's empty key draws `mandatoryField` and is poison only where its group holds content as the compute call judges it: through referenced filled fields, or, for a nomination inside a repeatable row whose computation reads its key, through any filled field of the nomination; a row below it only through a referenced field of that row's group, and never through a computed field, wherever its declaration lies.
+- That judgement counts no more stored content than validation's in each layout `indexRoles` admits, so within the searched documents a key read is filled wherever either check would fire, a table placed in a nominating group included, the replay's probes there adding no content.
 
 The pointers decide where this summary is shorter.
 
 ## Responsibilities
 
-- **Admission.** A model `indexRoles` refuses keeps that refusal, its detail as today. A construct the interpreter does not evaluate in a computation is refused as Q3 draws it today, and the handback lists each such construct.
+- **Admission.** A model `indexRoles` refuses keeps that refusal, with no detail, as today. A construct the interpreter does not evaluate in a computation is refused as Q3 draws it today, and the handback lists each such construct.
 - **a12-dmkits** encodes the questions over index models and replays each witness, as for Q3. Where its interpreter's account differs from the captures below, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
 - **This repository** owns the semantics in `spec/` and the contract in FC1b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
@@ -45,9 +45,9 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `NTT` | yes | yes, yes | no | yes | no |
    | `RTT`, in `R` | yes | yes, yes | no | no | no |
 
-   The model's probe targets (`XGuard`, `XAlt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
+   The model's probe targets (`NTGuard`, `NTAlt<i>`, `RTGuard`, `RTAlt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute`, under kernel 31.3.1, both strategies agreeing.
-3. **Interpreter agreement.** The interpreter's computed outcomes and formal-error channel equal the Kernel's on every row of the [layout capture](../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15)'s six models and the [inner capture](../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15)'s six, and its validation codes on `QIndex`'s rows, each read from this repository at the pinned revision. Equality is required; the ledger's per-row record of a differing account does not suffice here. For these rows this is the acceptance of [SPEC-2026-11-14-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04).
+3. **Interpreter agreement.** The interpreter's computed outcomes and formal-error channel equal the Kernel's on every row of the [layout capture](../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15)'s six models and the [inner capture](../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15)'s six, and its computed outcomes, formal-error channel and validation codes on `QIndex`'s rows, each read from this repository at the pinned revision. Equality is required; the ledger's per-row record of a differing account does not suffice here. For these rows this is the acceptance of [SPEC-2026-11-14-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04).
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.
    - A model still refused for its index nominations: killed by `NTT`.
    - The index's generated checks left out of the searched documents: killed by `RTT`'s `gap`, a witness at an empty row key that the replay rejects, or by its `aborts`, depending on how the encoding reads an unchecked key.
