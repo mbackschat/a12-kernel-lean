@@ -4,7 +4,7 @@ Operating contract for **a12-kernel-lean**, a clean-room Lean 4 formal theory an
 
 ## What this is
 
-A12 Kernel evaluates bilingual EN/DE rules and derived fields against form Documents. Validation rules state the error condition: true means invalid. This project models observed behavior, with executable clauses, a required proof spine, selected higher-level laws, and purpose-specific semantic shipments. The target is kernel **31.3.1 (A12 2026.06-ext2)**; version transitions and frozen accounts belong to [the migration plan](docs/PLAN.md#kernel-313-migration).
+A12 Kernel evaluates bilingual EN/DE rules and derived fields against form Documents. Validation rules state the error condition: true means invalid. This project models observed behavior, with executable clauses, a required proof spine, selected higher-level laws, and purpose-specific semantic shipments. The target is kernel **31.3.1 (A12 2026.06-ext2)**; version transitions follow [the upgrade playbook](docs/KERNEL-UPGRADE-PLAYBOOK.md), and frozen accounts are tagged as [`README.md`](README.md) states.
 
 Use these task routes; [`docs/README.md`](docs/README.md) is the full documentation registry.
 

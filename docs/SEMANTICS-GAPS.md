@@ -1,12 +1,12 @@
 # Residual semantic obligations
 
-This is the open-only inventory of residual obligations toward conformance with A12 Kernel 30.8.1. [K01–K22](PLAN.md#remaining-conformance-checklist) is the owner-requested closure checklist, followed by [Rust and SMT consumer development](PLAN.md#consumer-development). C01–C22 and R01–R03 are completed baselines. Historical D identifiers in the shards no longer exclude required work: the [current routing table](PLAN.md#remaining-gap-routing) assigns every family and former exclusion. Broad coverage and calibration do not close all compositions.
+This is the open-only inventory of residual obligations toward conformance with A12 Kernel 31.3.1. The [Q2 full-coverage programme](PLAN.md#q2-full-coverage-programme) selects the closure work, and its [routing table](PLAN.md#remaining-gap-routing) assigns every family to its FC owner. K01–K22, C01–C22 and R01–R03 are completed baselines, kept in [Historical navigation](PLAN.md#historical-navigation). Historical D identifiers in the shards no longer exclude required work. Broad coverage and calibration do not close all compositions.
 
 ## Query contract
 
 [`IMPLEMENTATION-MAP.md`](IMPLEMENTATION-MAP.md) owns implemented/proved/evidenced behavior, [`SOURCES.md`](SOURCES.md) owns provenance and [`PLAN.md`](PLAN.md) owns selection. This hub preserves stable links to the family records in six shards. The shards retain only residual distinctions and links to their owners; completed milestones are removed.
 
-- `remaining` and `diagnostics` identify residual behavior or exact output distinctions, bounded by the record's scope/exclusion links. Since the K19 disposition (2026-10-14), a `remaining` bullet is an evaluator omission its owning task in the [conformance checklist](PLAN.md#remaining-conformance-checklist) closes, and `diagnostics` and `evidence-needed` are correspondence work for K22.
+- `remaining` and `diagnostics` identify residual behavior or exact output distinctions, bounded by the record's scope/exclusion links. A `remaining` bullet is an evaluator omission its FC owner closes, and `diagnostics` and `evidence-needed` are correspondence work, FC13's where no Q2 answer reads them.
 - `evidence-needed` means additional correspondence is missing; it does not by itself mean executable support is absent.
 - `calibration` names further carriers, depths or profiles of a mechanism whose separating rows are already measured or source-settled. It is the finite correspondence breadth [SG12](gaps/conformance-evidence.md#gap-sg12) owns, not a K22 obligation; its record's `reopen-when` trigger governs it.
 - `host-boundary` and `representation-boundary` preserve caller requirements or explicit limits of a named API. Every host input the account takes is a row of the [host-input contract](IMPLEMENTER-GUIDE.md#host-input-contract). They are not permission to silently produce a wrong result.

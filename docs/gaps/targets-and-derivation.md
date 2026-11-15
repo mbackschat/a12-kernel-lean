@@ -1,6 +1,6 @@
 # Target and derivation residuals
 
-[K01–K22](../PLAN.md#remaining-conformance-checklist) selects the required closure work. The [routing table](../PLAN.md#remaining-gap-routing) maps every family and historical D exclusion to its current task or consumer phase. D labels below describe the former C scope, not a reason to skip a K obligation. The [gap index](../SEMANTICS-GAPS.md) defines residual status; implemented behavior stays in the linked capability owners. Task selection supersedes conditional reopening language for its named acceptance cases.
+The [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme) selects the closure work: its FC0 item assigns each open bullet to the FC item whose constructs it touches, and the [routing table](../PLAN.md#remaining-gap-routing) records each family's FC owner. D labels below are historical scope labels, defined at the revision that table links, never a reason to skip an obligation. The [gap index](../SEMANTICS-GAPS.md) defines residual status; implemented behavior stays in the linked capability owners. Task selection supersedes conditional reopening language for its named acceptance cases.
 
 <a id="sg15--bare-constant-target-families"></a>
 <a id="gap-sg15"></a>

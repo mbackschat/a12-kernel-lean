@@ -1,6 +1,6 @@
 # Kernel upgrade playbook
 
-This playbook owns the routine for moving the theory from one A12 kernel release to the next. It was worked once, from kernel 30.8.1 to 31.1.1 between 2026-11-02 and 2026-11-04; that upgrade's decisions, batches and close are recorded in [the migration section of the plan](PLAN.md#kernel-31-migration), which is the worked example to read beside this routine. A later upgrade gets its own section in [`PLAN.md`](PLAN.md) for its sequencing; this document owns only the steps and the traps that recur.
+This playbook owns the routine for moving the theory from one A12 kernel release to the next. It was worked once, from kernel 30.8.1 to 31.1.1 between 2026-11-02 and 2026-11-04; that upgrade's decisions, batches and close are the worked example to read beside this routine, reached through [its Historical navigation entry](PLAN.md#kernel-31-migration) in the plan. A later upgrade gets its own section in [`PLAN.md`](PLAN.md) for its sequencing; this document owns only the steps and the traps that recur.
 
 ## Rules that hold throughout
 
@@ -72,7 +72,7 @@ Each step names the surface it changes; together they are the close commit set.
 7. **Measurement checkout.** Re-pin the [measurement checkout](sources/cross-layer-routes.md#src-measurement-checkout-route) when the first measurement on the new kernel runs, not before, and say in its record meanwhile that the pinned launcher measures the old kernel.
 8. **Peer reply.** Send a12-dmkits a pointer-based reply: record anchors, the closing revision and pending ledger entries, not a fresh account.
 9. **Consumers.** Move consumer handovers, such as the evaluator kit's packet, to the new version when their next packet is assembled. Frozen packets keep the version they were built on.
-10. **Retire.** Delete upgrade-specific proposals once their items have graduated to their owners, and mark the plan section closed.
+10. **Retire.** Delete upgrade-specific proposals once their items have graduated to their owners, and collapse the plan section to its anchor and a pointer to the revision that last held it.
 
 ## 5. First calibration on the new kernel
 
