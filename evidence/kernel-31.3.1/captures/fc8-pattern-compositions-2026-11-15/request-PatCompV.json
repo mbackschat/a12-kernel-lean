@@ -1,0 +1,63 @@
+{
+ "model": "PatCompV.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ya2",
+   "documentInline": {
+    "P": {
+     "V": "ya",
+     "Flag": 2
+    }
+   }
+  },
+  {
+   "name": "xa2",
+   "documentInline": {
+    "P": {
+     "V": "xa",
+     "Flag": 2
+    }
+   }
+  },
+  {
+   "name": "xa1",
+   "documentInline": {
+    "P": {
+     "V": "xa",
+     "Flag": 1
+    }
+   }
+  },
+  {
+   "name": "ya",
+   "documentInline": {
+    "P": {
+     "V": "ya"
+    }
+   }
+  },
+  {
+   "name": "xnel2",
+   "documentInline": {
+    "P": {
+     "V": "x",
+     "Flag": 2
+    }
+   }
+  },
+  {
+   "name": "x2",
+   "documentInline": {
+    "P": {
+     "V": "x",
+     "Flag": 2
+    }
+   }
+  }
+ ]
+}

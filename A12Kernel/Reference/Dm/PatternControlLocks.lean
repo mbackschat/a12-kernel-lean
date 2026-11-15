@@ -31,12 +31,13 @@ holds Q2 sample controls over a root `P`:
 | PatU | two pattern conditions covering every nonempty value | none, `V` being required |
 | PatDeclU | the declared `[0-9]+` against a rule demanding a letter | none; the declared pattern is a member |
 | PatDotNl, PatDotU | a dot that must fail between `a` and `b` | each line terminator; with line breaks refused only NEL and LS of those tried |
-| PatCrlfU | a declared pattern requiring CR LF | none, CR LF being normalized first |
+| PatCrlfU | a declared `a\r\nb` | `a` CR CR LF `b` only, one normalization pass leaving its CR LF |
 | PatAsciiU | a declared `\d+` beside a ban on ASCII digits | none, `\d` being ASCII |
 | PatViolEmpty | `PatternViolated` over a value that must stay empty | the empty document |
 | PatEmptyU | an empty condition pattern reached behind a true guard | none, the reached call failing its rule |
 | PatHaving | pattern conditions inside two `Having` filters | one `A1` row |
 | PatComp | a pattern condition as a computation's precondition | both values; the outcome differs |
+| PatCompV | PatComp with `Flag` required, so validation alone needs `V` outside `x.*` | `ya` and `x` NEL with `Flag` 2 |
 | PatFvn | `FieldValueAsNumber` over a String declared `[0-9]+` of length at most 3, required to be 12 and three long | `012` only |
 
 A removal model drops one rule, the requiredness or the declared pattern with its message; each leaves
@@ -239,6 +240,27 @@ example : controls.map (fun (name, c) => (name, (accepted c).getD [])) = [
     ("PatEmptyU-noEmptyPat", ["wOnly", "wv"]),
     ("PatHaving", ["code"]),
     ("PatFvn", ["s012"])] := by
+  native_decide
+
+/-- One run of the [composition capture](../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/MANIFEST.sha256). -/
+private def compositions : List (String × Capture) := [
+  ("PatCrlfU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/PatCrlfU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/request-PatCrlfU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/artifact-PatCrlfU.json" }),
+  ("PatCompV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/PatCompV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/request-PatCompV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-compositions-2026-11-15/artifact-PatCompV.json" })]
+
+/-- PatCrlfU is satisfiable: `a` CR CR LF `b` normalizes in one pass to `a` CR LF `b`, which matches, while
+`a` CR LF `b` and `a` CR CR `b` do not; no other stored text normalizes to the pattern's one value, so this
+is its only witness. PatCompV's generated rule fires `SetFlag` whenever a filled `Flag` other than 1 stands
+beside a `V` matching `x.*`, `x` alone included, so validation alone accepts `ya` and `x` NEL, the dot
+refusing NEL. Every row agrees with the Kernel's codes. -/
+example : compositions.all (fun (_, c) => ((rows c).map (·.all fun (_, _, k, l) => k == l)) == some true) ∧
+    compositions.map (fun (name, c) => (name, (accepted c).getD [])) =
+      [("PatCrlfU", ["crcrlf"]), ("PatCompV", ["ya2", "xnel2"])] := by
   native_decide
 
 private def computation : Capture :=
