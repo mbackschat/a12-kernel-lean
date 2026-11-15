@@ -1,0 +1,53 @@
+{
+ "model": "QTemporalBy.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "Ys-absent",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "Ys-31.12.",
+   "documentInline": {
+    "Probe": {
+     "Ys": "31.12."
+    }
+   }
+  },
+  {
+   "name": "Ys-28.02.",
+   "documentInline": {
+    "Probe": {
+     "Ys": "28.02."
+    }
+   }
+  },
+  {
+   "name": "Ys-29.02.",
+   "documentInline": {
+    "Probe": {
+     "Ys": "29.02."
+    }
+   }
+  },
+  {
+   "name": "Ys-01.06.",
+   "documentInline": {
+    "Probe": {
+     "Ys": "01.06."
+    }
+   }
+  }
+ ]
+}

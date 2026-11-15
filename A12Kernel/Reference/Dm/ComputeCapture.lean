@@ -18,7 +18,8 @@ namespace A12Kernel.Dm.ComputeCapture
 
 open Lean
 
-private def world : World := { now := { epochMillis := 0 } }
+/-- The world of a document run outside a capture: the epoch clock and no model-zone rules. -/
+def fixedWorld : World := { now := { epochMillis := 0 } }
 
 private def sorted [Ord α] (entries : List α) : List α := entries.mergeSort (compare · · != Ordering.gt)
 
@@ -29,9 +30,9 @@ def lowered? (dm : DmModel) : Option (List (LoweredComputation dm.flat)) := do
   (lowerModelComputations dm .english).toOption
 
 /-- The computed outcomes of `doc` under already lowered computations and the call's formal-error channel,
-each sorted; `none` when the document is not represented. -/
-@[no_expose] def leanOutcomesLowered (dm : DmModel) (lowered : List (LoweredComputation dm.flat)) (doc : Json) :
-    Option (List ComputedOutcome × List ComputedMessage) := do
+each sorted, in `world`; `none` when the document is not represented. -/
+@[no_expose] def leanOutcomesLowered (dm : DmModel) (lowered : List (LoweredComputation dm.flat)) (doc : Json)
+    (world : World := fixedWorld) : Option (List ComputedOutcome × List ComputedMessage) := do
   let input ← (readDocument dm doc).toOption
   if !input.refusals.isEmpty then none
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
@@ -66,8 +67,9 @@ pointer and code, each sorted; `none` when the engines disagree. -/
   pure (sorted spelled, sorted channel)
 
 /-- Lean's computed outcomes per request row, in request order, when they and the formal-error channel equal
-the Kernel's on every row, and `none` otherwise. A lock judging answers over these outcomes reuses this one
-run of the model rather than running it again per check, which dominates such a module's build. -/
+the Kernel's on every row, and `none` otherwise. Lean runs in the request's world, its clock and the model
+zone's rules, as the Kernel's run did. A lock judging answers over these outcomes reuses this one run of the
+model rather than running it again per check, which dominates such a module's build. -/
 def agreedOutcomes (modelText requestText artifactText : String) : Option (List (List ComputedOutcome)) := do
   let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
   let request ← (Json.parse requestText).toOption
@@ -75,11 +77,12 @@ def agreedOutcomes (modelText requestText artifactText : String) : Option (List 
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let lowered ← lowered? dm
+  let world := SampleAcceptanceCapture.requestWorld request
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    let lean ← leanOutcomesLowered dm lowered document
+    let lean ← leanOutcomesLowered dm lowered document world
     if lean != (← kernelOutcomes kernelRow) then none
     pure lean.1
 

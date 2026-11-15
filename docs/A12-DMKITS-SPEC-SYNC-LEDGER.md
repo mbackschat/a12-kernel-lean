@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-15-04"></a>
+### SPEC-2026-11-15-04 — A computation reaching a constructed Date's runtime-range failure clears its target, measured
+
+- `status`: pending
+- `canonical`: [spec/05 §3.1](../spec/05-dates-and-time.md#31-date)'s runtime-instant paragraph.
+- `delta`: States as measured, where it was assumed, that a computation reaching a constructed Date whose model-zone midnight leaves the runtime range clears its target with `berechnungsWertFehler`, and adds that a precondition reaching it poisons its computation's scan and that under `Europe/Berlin` August 18 of 292278994 fails while August 17 constructs.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [temporal tables](sources/kernel-31-calibration-probes.md#src-fc1b-table-temporal) (`faults`).
+- `acceptance`: a12-dmkits' interpreter agrees with the temporal-table capture's computed outcomes and operand errors.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-15-03"></a>
 ### SPEC-2026-11-15-03 — A group operand of a quantifier or count references a group target it names or contains; a lone starred root count and one fixed field under the admitting pair are admitted
 

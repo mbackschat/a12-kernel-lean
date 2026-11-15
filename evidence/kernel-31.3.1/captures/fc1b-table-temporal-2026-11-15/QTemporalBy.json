@@ -1,0 +1,321 @@
+{
+ "header": {
+  "id": "QTemporalBy_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QTemporalBy_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "2024"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/Ys",
+        "name": "Ys",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM."
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/Yl",
+        "name": "Yl",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM."
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlComp",
+        "name": "YlComp",
+        "Computation": {
+         "computedFieldRelPath": "../Yl",
+         "computationAlternatives": [
+          {
+           "operation": "AddDays(Ys, 1)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadT",
+        "name": "YlReadT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadComp",
+        "name": "YlReadComp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadT",
+         "computationAlternatives": [
+          {
+           "precondition": "YearFromDate(Yl) == 2024",
+           "operation": "1"
+          },
+          {
+           "precondition": "YearFromDate(Yl) == 2025",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadGuard",
+        "name": "YlReadGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadGuardComp",
+        "name": "YlReadGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadGuardS",
+        "name": "YlReadGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadGuardSComp",
+        "name": "YlReadGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[YlReadGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadAlt1",
+        "name": "YlReadAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadAlt1Comp",
+        "name": "YlReadAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "YearFromDate(Yl) == 2024",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadAlt1S",
+        "name": "YlReadAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadAlt1SComp",
+        "name": "YlReadAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[YlReadAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadAlt2",
+        "name": "YlReadAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadAlt2Comp",
+        "name": "YlReadAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "YearFromDate(Yl) == 2025",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/YlReadAlt2S",
+        "name": "YlReadAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/YlReadAlt2SComp",
+        "name": "YlReadAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../YlReadAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[YlReadAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YlReadAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
