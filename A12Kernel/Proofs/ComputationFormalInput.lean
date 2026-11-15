@@ -40,13 +40,13 @@ theorem computationFormalInputPreliminaryFinding_selected
   obtain ⟨generated, _, member⟩ := member
   by_cases kept : (plan.includesField generated.address.field &&
       !preliminary.base.carriesFindingAt generated.address) = true
-  · rw [if_pos kept, Option.some.injEq] at member
+  · rw [ite_eq_left kept, Option.some.injEq] at member
     subst finding
     have included : plan.includesField generated.address.field = true := by
       simp only [Bool.and_eq_true] at kept
       exact kept.1
     simpa [CheckedComputationFormalInputPlan.includesField] using included
-  · rw [if_neg kept] at member
+  · rw [ite_eq_right kept] at member
     cases member
 
 /-- Cached and generated findings in the combined preparation inventory share one selected noncomputed field invariant. -/
