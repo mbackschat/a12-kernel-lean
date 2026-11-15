@@ -36,8 +36,7 @@ private def overRepetitionCode : OverRepetitionCode → String
   | .rowNumberTooLarge => AddressRefusal.rowTooLarge.code
   | .contextNumberTooLarge => AddressRefusal.contextTooLarge.code
 
-/-- The code a cause without a fixed code carries: the charset refusal's, or a declaration-dependent
-one recomputed from the placement's stored input. -/
+/-- The code a declaration-dependent cause carries, recomputed from the placement's stored input. -/
 def recomputedFormalCode (model : FlatModel)
     (patterns : PreparedFlatStringPatterns model compilePattern) (placement : CheckedCellPlacement) :
     FormalCause → Option String
@@ -60,7 +59,6 @@ def recomputedFormalCode (model : FlatModel)
       | .enumeration => some StringFieldError.pattern.errorCode
       | _ => none
   | .registeredCustomValidation rejection => some rejection.projectCode
-  | .unsupportedCharacter => some UniversalFormalRefusal.characterNotInCharset.errorCode
   | _ => none
 
 /-- A cell finding's message, or none for the coarse over-repetition entry the structural findings
@@ -71,7 +69,6 @@ private def findingMessage (model : FlatModel) (patterns : PreparedFlatStringPat
     | .overRepetition => none
     | .indexRequired => some IndexPreliminaryKind.mandatory.errorCode
     | .duplicateIndex => some IndexPreliminaryKind.unique.errorCode
-    | .unsupportedCharacter => some UniversalFormalRefusal.characterNotInCharset.errorCode
     | cause =>
       let placement? := checked.checkedCells.find? fun (placement : CheckedCellPlacement) =>
         placement.address == finding.address

@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "route": ":adapter:kernelProbe model check",
+  "kernel": "31.3.1",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "measured": "2026-11-15"
+ },
+ "note": "Each refused model's notifications as the Kernel's model check reported them: an MVK code where the Kernel names one, else this repository's label for the codeless class; the Kernel's sentences are not retained.",
+ "cases": [
+  {
+   "case": "PAdm",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AEmoji"
+    },
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AMax"
+    },
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AEmojiClass"
+    },
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AEmojiBad"
+    },
+    {
+     "code": "MVK_PATTERN_INVALID",
+     "at": "/P/ABad"
+    }
+   ]
+  },
+  {
+   "case": "PAdm-AEmoji",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm-AEmoji.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AEmoji"
+    }
+   ]
+  },
+  {
+   "case": "PAdm-AMax",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm-AMax.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AMax"
+    }
+   ]
+  },
+  {
+   "case": "PAdm-AEmojiBad",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm-AEmojiBad.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AEmojiBad"
+    }
+   ]
+  },
+  {
+   "case": "PAdm-ABad",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm-ABad.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "MVK_PATTERN_INVALID",
+     "at": "/P/ABad"
+    }
+   ]
+  },
+  {
+   "case": "PAdm-AEmojiClass",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm-AEmojiClass.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "codeless:supplementary-character",
+     "at": "/P/AEmojiClass"
+    }
+   ]
+  },
+  {
+   "case": "PAdm-AEmojiEsc",
+   "model": "../fc8-pattern-controls-2026-11-14/PAdm-AEmojiEsc.json",
+   "admitted": true,
+   "notifications": []
+  },
+  {
+   "case": "PatFvn-noPattern",
+   "model": "PatFvn-noPattern.json",
+   "admitted": false,
+   "notifications": [
+    {
+     "code": "MVK_NO_CONVERT_IN_NUMBER",
+     "at": "/P/NotTwelve"
+    }
+   ]
+  }
+ ]
+}

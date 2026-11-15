@@ -322,6 +322,7 @@ public import A12Kernel.Conformance.PartialGroupCount
 public import A12Kernel.Conformance.PartialGroupList
 public import A12Kernel.Conformance.PartialValidation
 public import A12Kernel.Conformance.PatternAdmission
+public import A12Kernel.Conformance.JavaPattern
 public import A12Kernel.Conformance.RawString
 public import A12Kernel.Conformance.RepeatableNumberAggregateCascade
 public import A12Kernel.Conformance.RepeatableNumberAggregateCascadeRelation

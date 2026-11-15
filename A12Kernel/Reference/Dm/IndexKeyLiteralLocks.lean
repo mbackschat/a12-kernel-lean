@@ -30,16 +30,21 @@ private def model (minimum maximum : Nat) (custom : Bool := false) : FlatModel :
       policy := { kind := .number { scale := 0, signed := true } } }]
   repeatableGroups := [{ level := 10, path := ["Form", "Rows"], repeatability := some 4, indexField := some 2 }] }
 
-private def diagnostic (minimum maximum : Nat) (key : String) (ordered : Bool)
-    (custom : Bool := false) : Option String :=
+/-- The refusal one keyed read draws in `flat`, as its construct and detail; `ordered` reads the key through
+`FirstFilledValue`, which the ordered walk admits, and otherwise as a plain semantic-index read. -/
+private def diagnosticIn (flat : FlatModel) (key : String) (ordered : Bool) : Option String :=
   let selected := "Rows/Amount For \"" ++ key ++ "\""
   let expression := if ordered then "FirstFilledValue(" ++ selected ++ ", Error)" else "[" ++ selected ++ "]"
-  match checkRule { flat := model minimum maximum custom, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+  match checkRule { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
     .english {
       group := ["Form"], name := "KeyLiteral", errorCode := "KEY", errorEntityRelPath := "../Error",
       severity := "ERROR", condition := "FieldFilled(Error) And " ++ expression ++ " > 0" } with
   | .ok _ => none
   | .error error => some (error.construct ++ ": " ++ error.detail)
+
+private def diagnostic (minimum maximum : Nat) (key : String) (ordered : Bool)
+    (custom : Bool := false) : Option String :=
+  diagnosticIn (model minimum maximum custom) key ordered
 
 private def admitted (minimum maximum : Nat) (key : String) (ordered : Bool)
     (custom : Bool := false) : Bool :=
@@ -69,6 +74,23 @@ example : [false, true].all (fun custom =>
     diagnostic 4 0 "A\r\nB" true custom == some "Having: MVK_INDEX_VALUE_INVALID" &&
     diagnostic 4 0 "AB" true custom == some "Having: MVK_INDEX_VALUE_INVALID" &&
     diagnostic 0 4 "A\r\r\nB" true custom == none) = true := by native_decide
+
+/-- `model 0 0` with `pattern` declared on its index field `Key`. -/
+private def patterned (pattern : String) : FlatModel :=
+  { model 0 0 with fields := (model 0 0).fields.map fun field =>
+      if field.id == 2 then { field with stringPatternSource := some pattern } else field }
+
+/-- A literal key fits a declared pattern of the regular Java fragment as the declared-pattern matcher
+answers, on the plain semantic-index read and on the ordered walk alike: `[a-c]+` admits `ab` and refuses
+`ad`, the latter with the ordered walk's index-value class. A source outside the fragment, the lookahead
+`a(?=b)`, stays a host limit on both rather than a verdict on the key. The key-pattern arm is measured with
+other patterns (spec/08 §4); this lock covers the wiring of the fragment's matcher into both sites. -/
+example : [false, true].all (fun ordered => (diagnosticIn (patterned "[a-c]+") "ab" ordered).isNone) ∧
+    diagnosticIn (patterned "[a-c]+") "ad" false = some "Comparison: invalid key shape" ∧
+    diagnosticIn (patterned "[a-c]+") "ad" true = some "Having: MVK_INDEX_VALUE_INVALID" ∧
+    diagnosticIn (patterned "a(?=b)") "ab" false = some "Comparison: unsupported key pattern" ∧
+    diagnosticIn (patterned "a(?=b)") "ab" true = some "Having: unsupported index pattern" := by
+  native_decide
 
 private def readCustom (minimum maximum : Option Nat) : Option CustomFieldTypeDeclaration :=
   let body := Json.mkObj ([("name", toJson "Code")] ++

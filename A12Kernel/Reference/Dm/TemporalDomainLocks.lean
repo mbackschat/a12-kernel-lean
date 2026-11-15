@@ -2,10 +2,8 @@ module
 
 public import Lean.Data.Json
 public meta import Lean.Data.Json
-public import A12Kernel.Reference.Dm.SampleAcceptanceCapture
-public meta import A12Kernel.Reference.Dm.SampleAcceptanceCapture
-public import A12Kernel.Reference.Dm.ComputeCapture
-public meta import A12Kernel.Reference.Dm.ComputeCapture
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -24,20 +22,11 @@ The [fixed-world capture](../../../evidence/kernel-31.3.1/captures/fc2-fixed-wor
 runs `Today`, `Now` and `BaseYear` rules under `Europe/Berlin` and UTC, each at a request clock half an
 hour before UTC midnight, which is after Berlin midnight, and at one carrying a millisecond remainder.
 Its rows add the rules' codes on both sides, the Lean world being the request's clock and the model
-zone's rules ([`requestWorld`](SampleAcceptanceCapture.lean)).
-
-Lean names one cause for a leading or a trailing blank where the Kernel names `fuehrendesBlank` or
-`nachfolgendesBlank`; the comparison folds both into that cause, which decides no acceptance. -/
+zone's rules ([`requestWorld`](SampleAcceptanceCapture.lean)). The comparison is [`CaptureCodes.rows`](CaptureCodes.lean). -/
 
 namespace A12Kernel.Dm.TemporalDomainLocks
 
-open Lean
-
-/-- One captured model, request and artifact, as their retained bytes. -/
-structure Capture where
-  model : String
-  request : String
-  artifact : String
+open Lean CaptureCodes
 
 private def worlds : List Capture := [
   { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomB.json"
@@ -61,65 +50,6 @@ private def worlds : List Capture := [
   { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/DomU1500.json"
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/request-DomU1500.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2-stored-text-domain-2026-11-14/artifact-DomU1500.json" }]
-
-/-- One document fully validated on the Lean document route; `none` where Lean refuses it. -/
-private def validatedDocument (world : World) (dm : DmModel) (doc : Json) : Option (CheckedDocument dm.flat) := do
-  let input ← (readDocument dm doc).toOption
-  if !input.refusals.isEmpty then none
-  let locale ← (localeKey "en_US").toOption
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared locale input.data).toOption
-  checked.fullValidationDocument.toOption
-
-/-- The formal finding codes and then the message codes of the authored rules and of each computation's
-generated rule for one document on the Lean document route, a blank as `blank` and a generated requirement
-as its `mandatoryField` message, as `sampleAcceptance` runs full validation. -/
-@[no_expose] def leanCodes (world : World) (dm : DmModel) (doc : Json) : Option (List String) := do
-  let language ← Language.ofCode? dm.conditionLanguage
-  let validated ← validatedDocument world dm doc
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let findings ← validated.checkedCells.flatMapM fun placement => placement.cell.findings.mapM fun finding =>
-    match finding with
-    | .leadingOrTrailingSpace => some "blank"
-    | .required => some "mandatoryField"
-    | other => other.fixedFormalErrorCode? <|>
-        recomputedFormalCode dm.flat prepared.patterns placement other
-  let generated ← dm.computations.mapM (·.generatedRule? language)
-  let messages ← (dm.rules ++ generated).flatMapM fun rule => do
-    let checkedRule ← (checkValidationRule dm language rule world).toOption
-    (runValidationRule world validated checkedRule).toOption
-  pure (findings ++ messages.map (·.errorCode))
-
-/-- The codes of one artifact row's first engine, both blank codes as `blank`; `none` when the engines
-disagree. -/
-def kernelCodes (row : Json) : Option (List String) := do
-  if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
-  let engine ← (row.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
-  let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
-  messages.toList.mapM fun message => do
-    let code ← (message.getObjValAs? String "code").toOption
-    pure (if code == "fuehrendesBlank" || code == "nachfolgendesBlank" then "blank" else code)
-
-/-- Per row: its name, its one stored value's text (empty for an empty row) and its Kernel and Lean codes,
-each sorted, in request order. -/
-def rows (w : Capture) : Option (List (String × String × List String × List String)) := do
-  let dm ← ((parseModelJson w.model).bind (readModel ·)).toOption
-  let request ← (Json.parse w.request).toOption
-  let artifact ← (Json.parse w.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
-  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
-  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  requested.toList.mapM fun row => do
-    let name ← (row.getObjValAs? String "name").toOption
-    let doc ← (row.getObjVal? "documentInline").toOption
-    let .obj cells ← (doc.getObjVal? "P").toOption | none
-    let text := match cells.toList with
-      | [(_, .str text)] => text
-      | [(_, value)] => value.compress
-      | _ => ""
-    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
-    pure (name, text, sort (← kernelCodes kernelRow), sort (← leanCodes world dm doc))
 
 private def allRows : Option (List (List (String × String × List String × List String))) :=
   worlds.mapM rows
@@ -509,7 +439,7 @@ private def constructionRows (c : Capture) :
       let referenced ← (message.getObjValAs? (Array Json) "referenced").toOption
       let fill ← (message.getObjValAs? (Array Json) "fillToFix").toOption
       pure ((← (message.getObjValAs? String "code").toOption), referenced.isEmpty && fill.isEmpty))
-    let validated ← validatedDocument world dm doc
+    let (_, validated) ← validatedDocument world dm doc
     let lean ← dm.rules.flatMapM fun rule => do
       let checkedRule ← (checkValidationRule dm language rule world).toOption
       let messages ← (runValidationRule world validated checkedRule).toOption

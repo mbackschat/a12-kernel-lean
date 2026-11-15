@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -27,7 +27,7 @@ then judged by Lean alone over the listed documents. -/
 
 namespace A12Kernel.Dm.TemporalSampleControlLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def controls : List (String × Capture) := [
   ("TToday",

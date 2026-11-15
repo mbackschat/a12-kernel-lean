@@ -67,35 +67,37 @@ namespace JavaPattern
 /-- One code point of the pattern's own text. -/
 def literal (c : Char) : JavaPattern := .charClass false [.single c]
 
-private def insertPosition (position : Nat) (positions : List Nat) : List Nat :=
-  if positions.contains position then positions else position :: positions
+/-- The positions of `candidates` not yet marked in `seen`, each once, with `seen` updated to mark them.
+Positions never exceed the input's size, so `seen` is allocated one longer than the input. -/
+private def freshPositions (seen : Array Bool) (candidates : List Nat) : Array Bool × List Nat :=
+  candidates.foldl (fun (seen, fresh) position =>
+    if seen.getD position false then (seen, fresh) else (seen.set! position true, position :: fresh)) (seen, [])
 
-private def unionPositions (left right : List Nat) : List Nat :=
-  right.foldl (fun acc position => insertPosition position acc) left
+/-- The distinct positions of `positions`. -/
+private def distinctPositions (size : Nat) (positions : List Nat) : List Nat :=
+  (freshPositions (Array.replicate (size + 1) false) positions).2
 
-/-- Iterate `step` from `start` at most `rounds` times, keeping every position reached; it stops early
-once a round adds nothing. -/
-private def closeUnder (step : List Nat → List Nat) : Nat → List Nat → List Nat
-  | 0, reached => reached
-  | rounds + 1, reached =>
-      let next := unionPositions reached (step reached)
-      if next.length == reached.length then reached else closeUnder step rounds next
+/-- Close `reached` under `step` for at most `rounds` further rounds. `step` distributes over a union of
+start sets, so each round applies it only to the positions the previous round added; a position first
+reached in a later round is never revisited, which keeps an unbounded repetition linear in the rounds it
+needs instead of rescanning every reached position each round. -/
+private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → List Nat → List Nat → List Nat
+  | 0, _, reached, _ => reached
+  | rounds + 1, seen, reached, frontier =>
+      let (seen, fresh) := freshPositions seen (step frontier)
+      if fresh.isEmpty then reached else closeUnder step rounds seen (fresh ++ reached) fresh
 
-/-- The end positions reachable by matching the pattern from any of `starts` in `input`. -/
+/-- The end positions reachable by matching the pattern from any of `starts` in `input`, each once when
+`starts` holds each position once. -/
 @[no_expose] def ends (input : Array Char) : JavaPattern → List Nat → List Nat
   | .empty, starts => starts
   | .dot, starts =>
-      starts.foldl (fun acc i =>
-        match input[i]? with
-        | some c => if javaLineTerminator c then acc else insertPosition (i + 1) acc
-        | none => acc) []
+      starts.filterMap fun i => input[i]?.bind fun c => if javaLineTerminator c then none else some (i + 1)
   | .charClass negated items, starts =>
-      starts.foldl (fun acc i =>
-        match input[i]? with
-        | some c => if items.any (·.contains c) != negated then insertPosition (i + 1) acc else acc
-        | none => acc) []
+      starts.filterMap fun i => input[i]?.bind fun c =>
+        if items.any (·.contains c) != negated then some (i + 1) else none
   | .seq first second, starts => ends input second (ends input first starts)
-  | .alt left right, starts => unionPositions (ends input left starts) (ends input right starts)
+  | .alt left right, starts => distinctPositions input.size (ends input left starts ++ ends input right starts)
   | .repetition body min max, starts =>
       let step := ends input body
       let mandatory := (List.range min).foldl (fun reached _ => step reached) starts
@@ -104,7 +106,8 @@ private def closeUnder (step : List Nat → List Nat) : Nat → List Nat → Lis
       let rounds := match max with
         | some bound => bound - min
         | none => input.size + 1
-      closeUnder step rounds mandatory
+      let (seen, reached) := freshPositions (Array.replicate (input.size + 1) false) mandatory
+      closeUnder step rounds seen reached reached
 
 /-- Java's `Matcher.matches()`: some match spans the complete value. -/
 def matchesWhole (pattern : JavaPattern) (value : String) : Bool :=

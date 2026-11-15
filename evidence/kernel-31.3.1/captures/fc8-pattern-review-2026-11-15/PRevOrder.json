@@ -1,0 +1,100 @@
+{
+ "header": {
+  "id": "PRevOrder_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PRevOrder_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/L",
+        "name": "L",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a+",
+           "maxLength": 2,
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "L"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 2,
+           "lineBreaksPermitted": true
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D",
+        "name": "D",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": ".{2}",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "D"
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

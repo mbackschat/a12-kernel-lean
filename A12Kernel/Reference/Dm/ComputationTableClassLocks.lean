@@ -4,8 +4,8 @@ public import Lean.Data.Json
 public meta import Lean.Data.Json
 public import A12Kernel.Reference.Dm.ComputationTableControlLocks
 public meta import A12Kernel.Reference.Dm.ComputationTableControlLocks
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -156,7 +156,7 @@ private def valueCodes : Option (List (List String × List String)) := do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (sort (← TemporalDomainLocks.kernelCodes kernelRow), sort (← TemporalDomainLocks.leanCodes world dm doc))
+    pure (sort (← CaptureCodes.kernelCodes kernelRow), sort (← CaptureCodes.leanCodes world dm doc))
 
 /-- `QValue.json` agrees with the Kernel's computed outcomes and formal-error channel on every row, and its
 validation codes on each of its 8 rows: an empty field reads as 0 in every field form, and the four `== 0`

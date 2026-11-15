@@ -23,9 +23,10 @@ it as host-unsupported. The accepted grammar is deliberately narrow:
 - `^` may open and `$` may close a top-level alternative, where whole-value matching makes both inert;
   anywhere else they are outside the fragment.
 
-The [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) runs every
-construct but `\f`, the braced hex escape, an empty group, `{n,}` above two and the reluctant `??` and `+?`,
-whose meanings rest on Java's `Pattern` documentation.
+The [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) runs the
+Kernel over most constructs. Those it leaves out, from negated predefined classes inside a class and escaped
+range ends to `{0,m}` and the reluctant `{n}?`, `{n,}?`, `??` and `+?`, rest on a local JDK 21 run instead,
+listed with their rows in [the fragment's conformance cases](../Conformance/JavaPattern.lean).
 -/
 
 namespace A12Kernel

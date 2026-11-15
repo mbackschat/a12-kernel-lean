@@ -1,0 +1,62 @@
+module
+
+public import A12Kernel.Elaboration.JavaPatternParse
+public meta import A12Kernel.Elaboration.JavaPatternParse
+
+@[expose] public section
+
+/-! # Parsing and whole-value matching of fragment constructs the Kernel sweep never ran
+
+Each row reads one source through `JavaPattern.parse?` and matches one value against the whole. The oracle
+is not the Kernel: it is `Pattern.compile(source).matcher(value).matches()` on OpenJDK 21.0.13, run locally
+on 2026-11-15, the class of compiler the Kernel runs
+([spec/06](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)). The rows cover what the
+[pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) leaves out:
+negated predefined classes inside a class, class escapes and escaped range ends, a single-member class, a
+trailing dash after a range, `\f`, the braced hex escape, an empty group, `{0,m}`, `{n,}` above two and the
+reluctant `{n}?`, `{n,}?`, `??` and `+?`. -/
+
+namespace A12Kernel.Conformance.JavaPattern
+
+open A12Kernel
+
+private def matches? (source value : String) : Option Bool :=
+  (JavaPattern.parse? source).map (·.matchesWhole value)
+
+private def astral : String := String.singleton (Char.ofNat 0x1F600)
+
+private def rows : List (String × String × Bool) := [
+  ("[\\D]+", "ab", true), ("[\\D]+", "1", false), ("[\\D]+", "a1", false),
+  ("[\\S]+", "x", true), ("[\\S]+", " ", false), ("[\\S]+", "x y", false),
+  ("[\\W]+", "-", true), ("[\\W]+", "_", false), ("[\\W]+", "a", false),
+  ("[\\t]", "\t", true), ("[\\t]", "t", false),
+  ("[\\x41-\\x43]+", "ABC", true), ("[\\x41-\\x43]+", "D", false), ("[\\x41-\\x43]+", "@", false),
+  ("[A]", "A", true), ("[A]", "B", false),
+  ("a{2}?", "aa", true), ("a{2}?", "a", false), ("a{2}?", "aaa", false),
+  ("a{2,}?", "aaa", true), ("a{2,}?", "aa", true), ("a{2,}?", "a", false),
+  ("a{0,2}", "", true), ("a{0,2}", "aa", true), ("a{0,2}", "aaa", false),
+  ("[a-c-]+", "a-c", true), ("[a-c-]+", "-", true), ("[a-c-]+", "d", false),
+  ("\\f", "\x0c", true), ("\\f", "f", false),
+  ("\\x{1F600}", astral, true), ("\\x{1F600}", "x", false),
+  ("a()b", "ab", true), ("a()b", "a", false),
+  ("a{3,}", "aaa", true), ("a{3,}", "aaaa", true), ("a{3,}", "aa", false),
+  ("a??b", "ab", true), ("a??b", "b", true), ("a??b", "aab", false),
+  ("a+?", "aaa", true), ("a+?", "", false)]
+
+/-- Every row parses and matches as JDK 21 answers. -/
+example : rows.all (fun (source, value, expected) => matches? source value == some expected) := by
+  native_decide
+
+/-- The default-flag classes at the code points the laws in `Proofs.JavaPattern` quantify over: the
+Arabic-Indic digit one is no `\d`, the vertical tab and form feed are `\s` but the no-break space is not,
+`é` is no `\w`, and the dot refuses LF, CR, NEL, LS and PS but accepts VT and the no-break space. -/
+example :
+    matches? "\\d" "١" = some false ∧ matches? "\\d" "1" = some true ∧
+    matches? "\\s" "\x0b" = some true ∧ matches? "\\s" " " = some false ∧
+    matches? "\\s" "\x0c" = some true ∧
+    matches? "\\w" "é" = some false ∧ matches? "\\w" "_" = some true ∧
+    ["\n", "\r", "\u0085", " ", " "].all (matches? "." · == some false) ∧
+    ["\x0b", " "].all (matches? "." · == some true) := by
+  native_decide
+
+end A12Kernel.Conformance.JavaPattern

@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -25,7 +25,7 @@ generated `mandatoryField` findings included, through the Lean document route, b
 
 namespace A12Kernel.Dm.RequirednessSampleControlLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def controls : List (String × Capture) := [
   ("RFixedRel",

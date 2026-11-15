@@ -1,0 +1,116 @@
+{
+ "header": {
+  "id": "PatFvn_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PatFvn_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/S",
+        "name": "S",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "[0-9]+",
+           "maxLength": 3,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "digits"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqS",
+        "name": "ReqS",
+        "Rule": {
+         "errorEntityRelPath": "../S",
+         "errorCode": "ReqS",
+         "errorCondition": "FieldNotFilled(S)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqS"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NotTwelve",
+        "name": "NotTwelve",
+        "Rule": {
+         "errorEntityRelPath": "../S",
+         "errorCode": "NotTwelve",
+         "errorCondition": "FieldValueAsNumber(S) != 12",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NotTwelve"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NotShort",
+        "name": "NotShort",
+        "Rule": {
+         "errorEntityRelPath": "../S",
+         "errorCode": "NotShort",
+         "errorCondition": "Length(S) < 3",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NotShort"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "model": "PatFvn-noPattern.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "plus",
+   "documentInline": {
+    "P": {
+     "S": "+12"
+    }
+   }
+  },
+  {
+   "name": "dot",
+   "documentInline": {
+    "P": {
+     "S": "12."
+    }
+   }
+  },
+  {
+   "name": "e",
+   "documentInline": {
+    "P": {
+     "S": "1e1"
+    }
+   }
+  },
+  {
+   "name": "zero",
+   "documentInline": {
+    "P": {
+     "S": "012"
+    }
+   }
+  },
+  {
+   "name": "letter",
+   "documentInline": {
+    "P": {
+     "S": "1a"
+    }
+   }
+  }
+ ]
+}

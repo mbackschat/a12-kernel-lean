@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -28,7 +28,7 @@ document route, both strategies agreeing. -/
 
 namespace A12Kernel.Dm.OperatorShapeLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def admitted : List (String × Capture) := [
   ("S_NGFfilt",

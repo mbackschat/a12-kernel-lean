@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -35,7 +35,7 @@ computation row on its computed outcomes, both strategies agreeing. -/
 
 namespace A12Kernel.Dm.OperatorControlLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def admitted : List (String × Capture) := [
   ("CatFirst",

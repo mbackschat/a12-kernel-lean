@@ -2,8 +2,8 @@ module
 
 public import Lean.Data.Json
 public meta import Lean.Data.Json
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 public import A12Kernel.Reference.Dm.ComputeCapture
 public meta import A12Kernel.Reference.Dm.ComputeCapture
 
@@ -27,7 +27,7 @@ findings and the authored rules' messages, and its acceptance under both relatio
 
 namespace A12Kernel.Dm.IndexSampleControlLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def captures : List Capture := [
   { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/IUnique.json"

@@ -1,0 +1,114 @@
+{
+ "model": "PRevCond.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "arabic",
+   "documentInline": {
+    "P": {
+     "V": "١٢"
+    }
+   }
+  },
+  {
+   "name": "ascii",
+   "documentInline": {
+    "P": {
+     "V": "12"
+    }
+   }
+  },
+  {
+   "name": "nbsp",
+   "documentInline": {
+    "P": {
+     "V": " "
+    }
+   }
+  },
+  {
+   "name": "space",
+   "documentInline": {
+    "P": {
+     "V": " "
+    }
+   }
+  },
+  {
+   "name": "vt",
+   "documentInline": {
+    "P": {
+     "V": "\u000b"
+    }
+   }
+  },
+  {
+   "name": "eacute",
+   "documentInline": {
+    "P": {
+     "V": "é"
+    }
+   }
+  },
+  {
+   "name": "e",
+   "documentInline": {
+    "P": {
+     "V": "e"
+    }
+   }
+  },
+  {
+   "name": "ps",
+   "documentInline": {
+    "P": {
+     "V": "a b"
+    }
+   }
+  },
+  {
+   "name": "ls",
+   "documentInline": {
+    "P": {
+     "V": "a b"
+    }
+   }
+  },
+  {
+   "name": "nel",
+   "documentInline": {
+    "P": {
+     "V": "ab"
+    }
+   }
+  },
+  {
+   "name": "lf",
+   "documentInline": {
+    "P": {
+     "V": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "cr",
+   "documentInline": {
+    "P": {
+     "V": "a\rb"
+    }
+   }
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "V": "axb"
+    }
+   }
+  }
+ ]
+}

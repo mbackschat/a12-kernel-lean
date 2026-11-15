@@ -236,6 +236,7 @@ public import A12Kernel.Proofs.ParallelPresenceRule
 public import A12Kernel.Proofs.PartialDateInput
 public import A12Kernel.Proofs.PartialValidation
 public import A12Kernel.Proofs.PatternAdmission
+public import A12Kernel.Proofs.JavaPattern
 public import A12Kernel.Proofs.RawString
 public import A12Kernel.Proofs.RepeatableNumberAggregateCascade
 public import A12Kernel.Proofs.RepeatableNumberAggregateCascadeRelation

@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
 public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
 
@@ -15,9 +15,12 @@ every field of a row with one candidate value, so a `stringFalschesMuster` findi
 non-match there. Its rows separate whole-value anchoring, backtracking across alternatives, empty
 iterations, bounded and reluctant quantifiers, the dot's five excluded line terminators, the ASCII-only
 `\d`, `\s` and `\w`, class ranges, negation, edge dashes and escapes, CRLF normalization ahead of the
-match, inert outer anchors, the missing canonical equivalence of a precomposed letter, and a length
-bound read after the pattern. Lean's built-in compiler now runs every one of those sources, and each
-row agrees field by field, charset refusals of the astral candidates included.
+match, inert outer anchors, the missing canonical equivalence of a precomposed letter, and a value
+breaking both a pattern and a length bound. Lean's built-in compiler runs every one of those sources, and
+each row agrees field by field, charset refusals of the astral candidates included. The
+[review capture](../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/MANIFEST.sha256)
+separates the one-finding order on a cell, the default-flag classes in pattern conditions, PatFvn's
+declared pattern, and the Kernel's own admission labels.
 
 The [control capture](../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/MANIFEST.sha256)
 holds Q2 sample controls over a root `P`:
@@ -37,11 +40,12 @@ holds Q2 sample controls over a root `P`:
 | PatFvn | `FieldValueAsNumber` over a String declared `[0-9]+` of length at most 3, required to be 12 and three long | `012` only |
 
 A removal model drops one rule, the requiredness or the declared pattern with its message; each leaves
-a satisfiable model, so every dropped member belongs to its control's irreducible explanation. -/
+a satisfiable model, so every dropped member belongs to its control's irreducible explanation. PatFvn has
+no such removal: its declared pattern is what admits the number read, so dropping it refuses the model. -/
 
 namespace A12Kernel.Dm.PatternControlLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def sweepModel : String :=
   include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/PSweep.json"
@@ -55,12 +59,7 @@ private def sortPairs (pairs : List (String × String)) : List (String × String
 
 /-- Per field, the formal finding codes of one fully checked document on the Lean document route. -/
 private def leanFieldCodes (world : World) (dm : DmModel) (doc : Json) : Option (List (String × String)) := do
-  let input ← (readDocument dm doc).toOption
-  if !input.refusals.isEmpty then none
-  let locale ← (localeKey "en_US").toOption
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let checked ← (checkDocument prepared locale input.data).toOption
-  let validated ← checked.fullValidationDocument.toOption
+  let (prepared, validated) ← validatedDocument world dm doc
   validated.checkedCells.flatMapM fun placement => do
     let declaration ← dm.flat.fields.find? (·.id == placement.address.field)
     placement.cell.findings.mapM fun finding => do
@@ -78,11 +77,12 @@ private def kernelFieldCodes (row : Json) : Option (List (String × String)) := 
     let code ← (message.getObjValAs? String "code").toOption
     pure ((field.splitOn "/").getLastD field, code)
 
-/-- Per sweep row, whether Lean's per-field codes equal the Kernel's, with the number of fields checked. -/
-private def sweepAgreement : Option (List (String × Bool × Nat)) := do
-  let dm ← ((parseModelJson sweepModel).bind (readModel ·)).toOption
-  let request ← (Json.parse sweepRequest).toOption
-  let artifact ← (Json.parse sweepArtifact).toOption
+/-- Per row of a capture, whether Lean's per-field codes equal the Kernel's, with the number of fields
+checked. -/
+private def fieldAgreement (c : Capture) : Option (List (String × Bool × Nat)) := do
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let request ← (Json.parse c.request).toOption
+  let artifact ← (Json.parse c.artifact).toOption
   let world := SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
@@ -96,7 +96,7 @@ private def sweepAgreement : Option (List (String × Bool × Nat)) := do
     pure (name, sortPairs kernel == sortPairs lean, cells.toList.length)
 
 /-- Every sweep row agrees field by field: 48 patterns over ten rows, 152 filled cells. -/
-example : sweepAgreement.map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 152) := by
+example : (fieldAgreement { model := sweepModel, request := sweepRequest, artifact := sweepArtifact }).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 152) := by
   native_decide
 
 private def controls : List (String × Capture) := [
@@ -252,7 +252,54 @@ example : ComputeCapture.agreed computation.model computation.request computatio
     ((rows computation).map (·.all fun (_, _, k, l) => k == l)) == some true := by
   native_decide
 
-private def admission : List (String × String) := [
+/-- One run of the [review capture](../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/MANIFEST.sha256). -/
+private def review (model request artifact : String) : Capture := { model, request, artifact }
+
+private def reviewOrder : Capture := review
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/PRevOrder.json")
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/request-PRevOrder.json")
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/artifact-PRevOrder.json")
+
+private def reviewConditions : Capture := review
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/PRevCond.json")
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/request-PRevCond.json")
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/artifact-PRevCond.json")
+
+private def reviewNumber : Capture := review
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/PatFvn.json")
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/request-PatFvn.json")
+  (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/artifact-PatFvn.json")
+
+/-- One cell reports at most one formal finding, the charset ahead of the pattern ahead of the length bound:
+`bbb` breaks `L`'s pattern `a+` and its length bound 2 and draws only the pattern finding, `aaa` only the
+length finding, and three astral characters only the charset finding on each of `L`, `M` and `D`. Every
+row agrees field by field. -/
+example : (fieldAgreement reviewOrder).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) =
+    some (true, 18) := by
+  native_decide
+
+/-- Pattern conditions read `\d`, `\s` and `\w` as ASCII classes and the dot as excluding all five line
+terminators: the Arabic digits, the no-break space and `é` fire no condition, the vertical tab fires `\s`,
+and `a.b` fails across each terminator and holds over `axb`. PatFvn's `+12`, `12.`, `1e1` and `1a` draw the
+pattern finding and `012` passes. Every row agrees with the Kernel's codes. -/
+example : [reviewConditions, reviewNumber].map (fun c =>
+      (rows c).map fun rs => (rs.all fun (_, _, k, l) => k == l, rs.length)) =
+    [some (true, 13), some (true, 5)] := by
+  native_decide
+
+/-- Java's own decision on each admission model's pattern source, as JDK 21's `Pattern.compile` answers:
+the unclosed groups `(` and `(` followed by U+1F600 throw, and every other source compiles. The built-in
+compiler would refuse Java-valid sources outside its fragment, which the declaration check reports as
+invalid patterns, so it cannot separate the Kernel's invalid-pattern class from a host limit here. The
+matcher is never run. -/
+private def capturedJavaCompilation : StringPatternCompiler := fun source =>
+  if source == "(" || source == "(" ++ toString (Char.ofNat 0x1F600) then .rejected else .compiled fun _ => true
+
+private def retainedAdmission : String :=
+  include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/admission.json"
+
+private def admissionModels : List (String × String) := [
+  ("PAdm", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm.json"),
   ("PAdm-AEmoji", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmoji.json"),
   ("PAdm-AMax", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AMax.json"),
   ("PAdm-AEmojiBad", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiBad.json"),
@@ -260,23 +307,57 @@ private def admission : List (String × String) := [
   ("PAdm-AEmojiClass", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiClass.json"),
   ("PAdm-AEmojiEsc", include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PAdm-AEmojiEsc.json")]
 
-/-- The declaration labels Lean's built-in compiler reports for one admission model. -/
-private def labels (model : String) : Option (List String) := do
-  let json ← (parseModelJson model).toOption
-  let reported ← (fieldTypeDeclarationNotifications json builtinStringPatternCompiler).toOption
-  pure (reported.map (·.1))
+private def sortedPairs (pairs : List (String × String)) : List (String × String) :=
+  (pairs.toArray.qsort fun a b => a.2 < b.2 || (a.2 == b.2 && a.1 < b.1)).toList
 
-/-- A supplementary character in a declared pattern draws the field's repertoire notification and
-withholds the pattern class, `U+10FFFF` included; an unclosed group draws the pattern class, here as a
-source outside the built-in fragment rather than as Java's own rejection; the escape `\x{1F600}` is
-admitted. -/
-example : admission.map (fun (name, model) => (name, labels model)) = [
-    ("PAdm-AEmoji", some ["codeless:supplementary-character"]),
-    ("PAdm-AMax", some ["codeless:supplementary-character"]),
-    ("PAdm-AEmojiBad", some ["codeless:supplementary-character"]),
-    ("PAdm-ABad", some ["MVK_PATTERN_INVALID"]),
-    ("PAdm-AEmojiClass", some ["codeless:supplementary-character"]),
-    ("PAdm-AEmojiEsc", some [])] := by
+/-- One retained case's notifications as `(label, element)` pairs. -/
+private def retainedCase (name : String) : Option (List (String × String)) := do
+  let json ← (Json.parse retainedAdmission).toOption
+  let cases ← (json.getObjValAs? (Array Json) "cases").toOption
+  let entry ← cases.find? fun c => (c.getObjValAs? String "case").toOption == some name
+  let notifications ← (entry.getObjValAs? (Array Json) "notifications").toOption
+  notifications.toList.mapM fun n => do
+    pure ((← (n.getObjValAs? String "code").toOption), ← (n.getObjValAs? String "at").toOption)
+
+/-- The declaration labels and elements Lean reports for one admission model under Java's decisions. -/
+private def labels (model : String) : Option (List (String × String)) := do
+  let json ← (parseModelJson model).toOption
+  (fieldTypeDeclarationNotifications json capturedJavaCompilation).toOption
+
+/-- Each admission model draws the Kernel's retained notifications, element by element: a supplementary
+character in a declared pattern draws the field's repertoire notification and withholds the pattern class,
+`U+10FFFF` and the uncompilable `(` before U+1F600 included; the unclosed `(` alone draws the
+invalid-pattern class; the escape `\x{1F600}` is admitted. -/
+example : admissionModels.all (fun (name, model) =>
+      ((labels model).map sortedPairs) == ((retainedCase name).map sortedPairs)) ∧
+    admissionModels.map (fun (name, _) => (name, ((retainedCase name).map List.length))) = [
+      ("PAdm", some 5), ("PAdm-AEmoji", some 1), ("PAdm-AMax", some 1), ("PAdm-AEmojiBad", some 1),
+      ("PAdm-ABad", some 1), ("PAdm-AEmojiClass", some 1), ("PAdm-AEmojiEsc", some 0)] := by
+  native_decide
+
+/-- The rules Lean's rule check refuses in one model, each as its name and Kernel class. -/
+private def refusedRules (model request : String) : Option (List (String × Option String)) := do
+  let dm ← ((parseModelJson model).bind (readModel ·)).toOption
+  let world := SampleAcceptanceCapture.requestWorld (← (Json.parse request).toOption)
+  let language ← Language.ofCode? dm.conditionLanguage
+  pure (dm.rules.filterMap fun rule => match checkValidationRule dm language rule world with
+    | .ok _ => none
+    | .error refusal => some (rule.name, refusal.kernelClass?))
+
+/-- PatFvn's declared `[0-9]+` is what lets `FieldValueAsNumber` read its String: without the pattern the
+Kernel's model check refuses `NotTwelve` with the number-conversion class, retained in the review
+capture, so the declared pattern is fixed by admission rather than a removable member of the control's
+explanation. -/
+example :
+    refusedRules
+        (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/PatFvn.json")
+        (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/request-PatFvn.json") =
+      some [] ∧
+    refusedRules
+        (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/PatFvn-noPattern.json")
+        (include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/request-PatFvn-noPattern.json") =
+      some [("NotTwelve", some "MVK_NO_CONVERT_IN_NUMBER")] ∧
+    retainedCase "PatFvn-noPattern" = some [("MVK_NO_CONVERT_IN_NUMBER", "/P/NotTwelve")] := by
   native_decide
 
 end A12Kernel.Dm.PatternControlLocks

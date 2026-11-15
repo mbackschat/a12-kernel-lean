@@ -89,6 +89,7 @@ def fixedFormalErrorCode? : FormalCause → Option String
   | .booleanToken => some "feldJaNeinFalsch"
   | .confirmToken => some "feldJaFalsch"
   | .valueTooLong => some UniversalFormalRefusal.valueTooLong.errorCode
+  | .unsupportedCharacter => some UniversalFormalRefusal.characterNotInCharset.errorCode
   | _ => none
 
 end FormalCause

@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.TemporalDomainLocks
-public meta import A12Kernel.Reference.Dm.TemporalDomainLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ reproduces through the document route, both strategies agreeing. -/
 
 namespace A12Kernel.Dm.GlobalRoleLocks
 
-open Lean TemporalDomainLocks
+open Lean CaptureCodes
 
 private def controls : List (String × Capture) := [
   ("GFlat",
