@@ -492,7 +492,7 @@ private def certifyRepetitionKeys (model : FlatModel)
                       if hTopologyLevels : topology.path.axes.map (·.level) =
                           model.repeatableScopeForGroupPath terminalDeclaration.groupPath then
                         if hReferenceOwned :
-                            model.repeatableGroups.contains referenceGroup = true then
+                            model.declaresRepeatableGroup referenceGroup = true then
                           pure {
                             ruleGroup := declaringGroup
                             referenceGroup
@@ -612,6 +612,32 @@ def wellFormedBool (checked : CheckedRepetitionNotUniqueSource model)
     ((checked.topology.path.axes.drop
       checked.topology.path.firstStar).head?.map (·.level)) ==
         some checked.referenceGroup.level
+
+/-- `wellFormedBool` without rerunning the model check, which the source's `modelWellFormed` already proves:
+per source it scanned the whole model, as `A12Kernel.CheckedStarredGroupSource.wellFormedBoolFast` records. -/
+def wellFormedBoolFast (checked : CheckedRepetitionNotUniqueSource model)
+    (rowGroup : GroupPath) : Bool :=
+  checked.ruleGroup == rowGroup &&
+    model.declaresRepeatableGroup checked.referenceGroup &&
+    FieldId.firstDuplicate? (checked.keys.map (·.fieldId)) == none &&
+    checked.keys.any (fun key =>
+      key.source.declaration.groupPath == checked.terminalGroup) &&
+    checked.keys.all (fun key =>
+      key.source.declaration.repeatableScope.isPrefixOf
+        (model.repeatableScopeForGroupPath checked.terminalGroup)) &&
+    checked.keys.all (fun key =>
+      key.source.path.axes ==
+        checked.topology.path.axes.take key.source.path.axes.length) &&
+    checked.topology.path.axes.map (·.level) ==
+      model.repeatableScopeForGroupPath checked.terminalGroup &&
+    ((checked.topology.path.axes.drop
+      checked.topology.path.firstStar).head?.map (·.level)) ==
+        some checked.referenceGroup.level
+
+@[csimp] theorem wellFormedBool_eq_fast : @wellFormedBool = @wellFormedBoolFast := by
+  funext model checked rowGroup
+  rw [wellFormedBool, wellFormedBoolFast, checked.modelWellFormed, Bool.and_true]
+  rfl
 
 /-- Partial relevance admits a row only when every component of its composite key is relevant. -/
 def rowRelevant (checked : CheckedRepetitionNotUniqueSource model)

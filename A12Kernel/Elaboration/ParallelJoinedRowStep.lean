@@ -302,7 +302,7 @@ end CheckedParallelJoinedRowStep
 
 /-- Certify joined alternatives into `targetField`. Each field an operation or a view guard part reads
 beyond the target row draws one key join to its group; a group already joined adds none. -/
-def checkParallelJoinedRowStep (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+def checkParallelJoinedRowStep (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (joined : List GroupPath) (alternatives : List (ParallelJoinedRowAlternative model joined)) :
     Except ParallelJoinedRowStepError (CheckedParallelJoinedRowStep model) := do
   let some first := alternatives.head? | throw .empty

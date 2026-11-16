@@ -316,7 +316,7 @@ private def indexedOperandGroup (model : FlatModel)
         (groups.map (·.path)))
 
 /-- Check the narrow parallel rule plan without passing caller-selected groups or iteration rows. Each operand declaration determines its sole keyed repeatable ancestor; the partner's complete repeatable scope must end at that group, and the error anchor's may continue below it. -/
-def checkParallelFieldPair (model : FlatModel)
+def checkParallelFieldPair (model : FlatModel) [FlatModel.Validity model]
     (leftField rightField errorField : FieldId)
     (errorCode : String) (severity : ValidationSeverity)
     (messagePlan : MessageRenderPlan) (errorGroup : Option GroupPath := none) :

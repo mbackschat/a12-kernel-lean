@@ -446,7 +446,7 @@ private def indexedGroupForParallelComputation (model : FlatModel)
         (groups.map (·.path)))
 
 /-- Check one observed field's key join to a repeatable target of any kind. The target is never an index field; each side's single indexed group must form a checked parallel pair. The source's scope must be exactly its group's; the target's may continue below its joined group, each of its rows then joining its joined row's key ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join), `computations`). -/
-def checkParallelTargetJoin (model : FlatModel)
+def checkParallelTargetJoin (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (targetField : FieldId)
     (sourceReference : SurfaceFieldPath) :
     Except ParallelComputationPlanError
@@ -525,7 +525,7 @@ def checkParallelTargetJoin (model : FlatModel)
               targetDeclaration.path)
 
 /-- Check one kind-neutral observed field as a parallel route to a repeatable Number target: its key join, then the target's Number certificate. The source kind remains with the consuming operation or presence guard. -/
-def checkParallelNumericTargetRoute (model : FlatModel)
+def checkParallelNumericTargetRoute (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (targetField : FieldId)
     (sourceReference : SurfaceFieldPath) :
     Except ParallelComputationPlanError

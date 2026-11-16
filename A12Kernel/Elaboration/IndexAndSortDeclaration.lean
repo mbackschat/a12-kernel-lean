@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.DeclarationAdmission
 public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Elaboration.Flat.Validity
 
 @[expose] public section
 
@@ -159,10 +160,11 @@ Two paths can differ. `../Key` lands on the parent's `Key`, but the local `Key` 
 value-validation switch changes nothing while the local one's decides
 ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-27a-index-and-sort-lookup)). The model
 must validate, which excludes the peer's two same-named siblings told apart only by retired variant
-filters: this model cannot declare two fields at one path. -/
-def FlatModel.nominatedTarget (model : FlatModel) (role : RowFieldRole)
+filters: this model cannot declare two fields at one path. The model check is read from the evidence in
+scope, so a reader judging every group's nominations installs it once. -/
+def FlatModel.nominatedTarget (model : FlatModel) [FlatModel.Validity model] (role : RowFieldRole)
     (group : GroupPath) (written : String) : Except NominationBuildFailure NominatedTarget := do
-  if let .error cause := model.validate then throw (.invalidModel cause)
+  if let .error cause := model.validated then throw (.invalidModel cause)
   if let some failure := nominationFailure? group written then throw (.spelling failure)
   -- An empty sort name names no field, even beside a child named like the group.
   if role == .sortField && written.isEmpty then return .unresolved
@@ -171,6 +173,33 @@ def FlatModel.nominatedTarget (model : FlatModel) (role : RowFieldRole)
   -- No A12 enumeration is a table enumeration (`TableEnumeration.lean`), so the arm stays false.
   | some field => pure (.field field.isRawString false)
   | none => pure (if model.hasGroupPath (group ++ [name]) then .group else .unresolved)
+
+/-- `FlatModel.nominatedTarget` finding the named child through the model's path table: scanning every
+field per nomination made reading a model with an index per group grow with its size squared (scaling
+guard, 2026-11-16). -/
+def FlatModel.nominatedTargetFast (model : FlatModel) [FlatModel.Validity model] (role : RowFieldRole)
+    (group : GroupPath) (written : String) : Except NominationBuildFailure NominatedTarget := do
+  if let .error cause := model.validated then throw (.invalidModel cause)
+  if let some failure := nominationFailure? group written then throw (.spelling failure)
+  if role == .sortField && written.isEmpty then return .unresolved
+  let name := nominationShortName group written
+  match model.fieldAtPath? (group ++ [name]) with
+  | some field => pure (.field field.isRawString false)
+  | none => pure (if model.hasGroupPath (group ++ [name]) then .group else .unresolved)
+
+private theorem childAt_eq (fields : List FlatFieldDecl) (group : GroupPath) (name : String) :
+    fields.find? (fun field => field.groupPath == group && field.name == name) =
+      fields.find? (·.path == group ++ [name]) := by
+  congr 1; funext field
+  rw [FlatFieldDecl.path]
+  cases h : (field.groupPath ++ [field.name] == group ++ [name]) <;>
+    cases h' : (field.groupPath == group && field.name == name) <;> simp_all
+
+@[csimp] theorem FlatModel.nominatedTarget_eq_fast :
+    @FlatModel.nominatedTarget = @FlatModel.nominatedTargetFast := by
+  funext model _ role group written
+  rw [nominatedTarget, nominatedTargetFast]
+  simp only [FlatModel.fieldAtPath?_eq, childAt_eq]
 
 /-- A repeatable group's row-key declarations: at most one index nomination, any number of sort
 nominations, each sort nomination with the name it is written as. -/

@@ -872,7 +872,7 @@ structure ResolvedSingleCorrelatedRule where
 
 def ResolvedSingleCorrelatedRule.wellFormedBool
     (rule : ResolvedSingleCorrelatedRule) (model : FlatModel) : Bool :=
-  model.repeatableGroups.contains rule.group &&
+  model.declaresRepeatableGroup rule.group &&
     model.admitsSingleGroupNumber rule.group rule.errorField &&
     model.admitsSingleGroupNumber rule.group rule.guardField &&
     rule.errorField == rule.guardField &&

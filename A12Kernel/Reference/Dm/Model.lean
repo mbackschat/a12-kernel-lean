@@ -614,25 +614,54 @@ private def readSupportedCharacters (entries : List String)
   (admitSupportedCharacters clustersOf entries).mapError
     (fun error => s!"supportedCharacters definition: {repr error}")
 
+/-- The first entry whose key is `key`, as `List.find?` on the key answers it, read from a table built once:
+the reader resolves every group's nominations by path, level and name, and scanning its lists per group
+made reading a model grow with its size squared (scaling guard, 2026-11-16). -/
+private structure FirstTable (α κ : Type) where
+  keyOf : α → κ
+  slots : Nat
+  table : Array (List α)
+
+/-- Build the table once. A structure rather than a returned closure, because the compiler would give a
+closure the key as one more argument and build the table on every lookup. -/
+private def FirstTable.of [Hashable κ] (xs : List α) (keyOf : α → κ) : FirstTable α κ :=
+  let slots := xs.length + 1
+  { keyOf, slots, table := slotted slots (fun x => (hash (keyOf x)).toNat) xs }
+
+private def FirstTable.find? [BEq κ] [Hashable κ] (table : FirstTable α κ) (key : κ) : Option α :=
+  (table.table.getD ((hash key).toNat % table.slots) []).find? (table.keyOf · == key)
+
+/-- `List.eraseDups` through a `FirstTable`: each key at its first position, in order. -/
+private def firstOccurrences [BEq κ] [Hashable κ] (xs : List κ) : List κ :=
+  let first := FirstTable.of xs.zipIdx (·.1)
+  xs.zipIdx.filterMap fun (x, position) => if (first.find? x).map (·.2) == some position then some x else none
+
 /-- The row-key refusals of every nominating group, each labelled by its Kernel code or, for the
 codeless list-capacity notice, its observed label. A spelling that leaves no model is a refusal
 with its reason, which is how this reader reports a model the Kernel does not build; a nomination on a
 model the flat validation refuses is not judged (spec/03 §B4). -/
 private def nominationRefusals (flat : FlatModel) (state : ReadState) : List (List String × String) :=
+  let validity := flat.checkValidity
+  have : FlatModel.Validity flat := ⟨validity, rfl⟩
+  let groupAtPath := FirstTable.of state.groups.toList (·.path)
+  let groupAtLevel := FirstTable.of state.groups.toList (·.level)
+  let indexAtLevel := FirstTable.of state.indexFields.toList (·.1)
+  let nonrepeatableIndexAt := FirstTable.of state.nonrepeatableIndexFields.toList (·.1)
+  let sortsAt := FirstTable.of state.sortNominations.toList (·.1)
   let indexOf (path : GroupPath) : Option String :=
-    match state.groups.toList.find? (·.path == path) with
-    | some group => (state.indexFields.find? (·.1 == group.level)).map (·.2.2)
-    | none => (state.nonrepeatableIndexFields.find? (·.1 == path)).map (·.2)
-  let paths := ((state.indexFields.toList.filterMap fun (level, _, _) =>
-      (state.groups.toList.find? (·.level == level)).map (·.path)) ++
-    state.nonrepeatableIndexFields.toList.map (·.1) ++ state.sortNominations.toList.map (·.1)).eraseDups
+    match groupAtPath.find? path with
+    | some group => (indexAtLevel.find? group.level).map (·.2.2)
+    | none => (nonrepeatableIndexAt.find? path).map (·.2)
+  let paths := firstOccurrences ((state.indexFields.toList.filterMap fun (level, _, _) =>
+      (groupAtLevel.find? level).map (·.path)) ++
+    state.nonrepeatableIndexFields.toList.map (·.1) ++ state.sortNominations.toList.map (·.1))
   paths.flatMap fun path =>
     let judged (role : RowFieldRole) (written : String) : Except String NominatedTarget :=
       match flat.nominatedTarget role path written with
       | .ok target => .ok target
       | .error (.invalidModel _) => .error s!"nomination {written} is not judged on an invalid model"
       | .error _ => .error s!"nomination {written} leaves no model"
-    let sorts := ((state.sortNominations.find? (·.1 == path)).map (·.2)).getD []
+    let sorts := ((sortsAt.find? path).map (·.2)).getD []
     let failures := ((indexOf path).toList.map (RowFieldRole.indexField, ·) ++
         sorts.map (RowFieldRole.sortField, ·)).filterMap fun (role, written) =>
       match judged role written with | .error reason => some (path, reason) | .ok _ => none
@@ -676,13 +705,14 @@ private def readModelCore (json : Json)
   if (state.rules.toList.map (·.messages) ++ state.computations.toList.map (·.messages)).any
       (undeclaredLocaleBuildFailure declaredLocales) then
     throw "the model build refuses an undeclared locale's message text that no declared text spells"
-  let fieldId (group : GroupPath) (name : String) : Option FieldId :=
-    (state.fields.find? fun field => field.groupPath == group && field.name == name).map (·.id)
+  let fieldAt := FirstTable.of state.fields.toList fun field => (field.groupPath, field.name)
+  let fieldId (group : GroupPath) (name : String) : Option FieldId := (fieldAt.find? (group, name)).map (·.id)
+  let indexAtLevel := FirstTable.of state.indexFields.toList (·.1)
   let baseYear ← intMember? info "baseYear"
   let mut refusals := converted.sentences.map (fun (sentence, path) => (path, sentence.label)) ++
     state.refusals.toList
   let groups := state.groups.toList.map fun group =>
-    let index := (state.indexFields.find? (·.1 == group.level)).bind fun (_, path, nomination) =>
+    let index := (indexAtLevel.find? group.level).bind fun (_, path, nomination) =>
       fieldId path (nominationShortName path nomination)
     { group with indexField := index }
   let nonrepeatableIndexFields := state.nonrepeatableIndexFields.toList.filterMap fun (path, nomination) =>

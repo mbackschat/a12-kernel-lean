@@ -176,7 +176,7 @@ theorem elaborateStarredGroupSource_never_incoherentCore
             have ancestry :=
               elaborateStarPathPlan_ancestry model basePath source.groups
                 group.path plan hPlan
-            simp [member, pathEq, ancestry]
+            simp [FlatModel.declaresRepeatableGroup, member, pathEq, ancestry]
         · simp
 
 /-- The shared star planner's defensive incoherent-core branch is likewise dead, so a group

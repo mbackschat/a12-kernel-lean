@@ -49,7 +49,7 @@ def elaborateNumericStarSource (model : FlatModel) (declaringGroup : GroupPath)
       | none => throw (.repeatabilityUnavailable group.path)
       | some repeatability =>
           if hRepeatability : 0 < repeatability then
-            if hGroup : model.repeatableGroups.contains group = true then
+            if hGroup : model.declaresRepeatableGroup group = true then
               if hField : model.admitsSingleGroupNumber group field = true then
                 pure {
                   group

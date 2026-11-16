@@ -227,11 +227,10 @@ def WellFormed (groups : CheckedParallelIndexGroups model) : Prop :=
 
 end CheckedParallelIndexGroups
 
-/-- Every indexed repeatable ancestor of one model declaration, in model order. Cardinality and consumer-specific scope rules stay with the checked consumer. -/
+/-- Every indexed repeatable ancestor of one model declaration, outermost first (`FlatModel.groupsAbove`). Cardinality and consumer-specific scope rules stay with the checked consumer. -/
 def FlatModel.indexedAncestorGroups (model : FlatModel)
     (declaration : FlatFieldDecl) : List RepeatableGroupDecl :=
-  model.repeatableGroups.filter fun group =>
-    group.path.isPrefixOf declaration.groupPath && group.indexField.isSome
+  (model.groupsAbove declaration.groupPath).filter (·.indexField.isSome)
 
 private structure IndexColumnState where
   entries : List ResolvedCheckedIndexEntry := []
@@ -313,15 +312,15 @@ private def CheckedIndexPreliminary.scanIndexRows
           (← preliminary.addIndexCell declaration scope row.path state)
 
 /-- Check the document-independent parallel group profile once. The indexed groups may share their complete outer repeatable scope or one may add a non-indexed frame suffix; divergent frames are incompatible. Differing nonrepeatable path segments remain transparent. -/
-def checkParallelIndexGroups (model : FlatModel)
+def checkParallelIndexGroups (model : FlatModel) [FlatModel.Validity model]
     (left right : RepeatableGroupDecl) :
     Except CheckedIndexColumnError
       (CheckedParallelIndexGroups model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.model error)
   | .ok () =>
-      if hLeft : model.repeatableGroups.contains left = true then
-        if hRight : model.repeatableGroups.contains right = true then
+      if hLeft : model.declaresRepeatableGroup left = true then
+        if hRight : model.declaresRepeatableGroup right = true then
           if hDistinct : (left.path == right.path) = false then
             let commonParent :=
               parallelCommonParent left.path right.path
@@ -357,7 +356,7 @@ def checkParallelIndexGroups (model : FlatModel)
                           rightGroup := right
                           leftIndexDeclaration := leftIndex
                           rightIndexDeclaration := rightIndex
-                          modelWellFormed := by rw [hModel]; rfl
+                          modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
                           leftGroupOwned := hLeft
                           rightGroupOwned := hRight
                           leftIndexDeclared := hLeftDeclared

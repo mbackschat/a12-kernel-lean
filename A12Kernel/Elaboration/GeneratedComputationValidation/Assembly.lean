@@ -551,7 +551,7 @@ private def generatedGroupStarOperand (model : FlatModel) (rowGroup : GroupPath)
       if hAncestry : path.axes.map (·.level) = model.repeatableScopeForGroupPath source.reference.path then
         if hFirst : path.firstStar < path.axes.length then
           if hPath : path.validate.isOk = true then
-            if hTerminal : model.repeatableGroups.any (fun group => group.path == source.reference.path) = false then
+            if hTerminal : model.isRepeatableGroupPath source.reference.path = false then
               return .starredGroupPresence {
                 declaringGroup := rowGroup, groupPath := source.reference.path, path
                 modelWellFormed := hModel, groupOwned := hOwned, terminalNonrepeatable := hTerminal
@@ -559,7 +559,7 @@ private def generatedGroupStarOperand (model : FlatModel) (rowGroup : GroupPath)
             else
               let group ← (model.lookupUniqueRepeatablePath source.reference.path).mapError
                 GeneratedComputationValidationError.resolve
-              if hGroup : model.repeatableGroups.contains group = true then
+              if hGroup : model.declaresRepeatableGroup group = true then
                 if hPopulated : model.groupContributesField group.path = true then
                   if hGroupAncestry : path.axes.map (·.level) = model.repeatableScopeForGroupPath group.path then
                     return .starredGroup {

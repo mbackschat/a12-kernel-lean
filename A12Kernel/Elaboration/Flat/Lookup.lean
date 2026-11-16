@@ -302,4 +302,144 @@ def FlatModel.repeatableGroupAtLevelFast? (model : FlatModel) (level : Repeatabl
     Option RepeatableGroupDecl :=
   (model.repeatableGroupsAtLevel level).head?
 
+/-- An index-field declaration must identify one direct child of its group with an evaluation value. General repeatable-scope coherence is checked separately; individual consumers may support a narrower scope. -/
+def invalidIndexField? (fields : List FlatFieldDecl) :
+    List RepeatableGroupDecl → Option (GroupPath × FieldId)
+  | [] => none
+  | group :: rest =>
+      match group.indexField with
+      | none => invalidIndexField? fields rest
+      | some field =>
+          match fields.filter (fun declaration => declaration.id == field) with
+          | [declaration] =>
+              if declaration.groupPath == group.path &&
+                  !declaration.isRawString then
+                invalidIndexField? fields rest
+              else
+                some (group.path, field)
+          | _ => some (group.path, field)
+
+/-- `invalidIndexField?` over a model's own lists, the form `validate` checks. -/
+def invalidIndexFieldIn? (model : FlatModel) : Option (GroupPath × FieldId) :=
+  invalidIndexField? model.fields model.repeatableGroups
+
+/-- `invalidIndexField?` reading each index field's declarations from the model's tables: filtering every
+field per indexed group made reading a model with an index per group grow with its size squared, inside
+the model check every elaborator runs (scaling guard, 2026-11-16). -/
+def invalidIndexFieldTabled? (model : FlatModel) :
+    List RepeatableGroupDecl → Option (GroupPath × FieldId)
+  | [] => none
+  | group :: rest =>
+      match group.indexField with
+      | none => invalidIndexFieldTabled? model rest
+      | some field =>
+          match model.fieldsWithId field with
+          | [declaration] =>
+              if declaration.groupPath == group.path &&
+                  !declaration.isRawString then
+                invalidIndexFieldTabled? model rest
+              else
+                some (group.path, field)
+          | _ => some (group.path, field)
+
+theorem invalidIndexFieldTabled?_eq (model : FlatModel) (groups : List RepeatableGroupDecl) :
+    invalidIndexFieldTabled? model groups = invalidIndexField? model.fields groups := by
+  induction groups with
+  | nil => rfl
+  | cons group rest ih =>
+      unfold invalidIndexFieldTabled? invalidIndexField?
+      simp only [model.fieldsWithId_eq, ih]
+
+def invalidIndexFieldInFast? (model : FlatModel) : Option (GroupPath × FieldId) :=
+  invalidIndexFieldTabled? model model.repeatableGroups
+
+@[csimp] theorem invalidIndexFieldIn?_eq_fast : @invalidIndexFieldIn? = @invalidIndexFieldInFast? := by
+  funext model
+  rw [invalidIndexFieldIn?, invalidIndexFieldInFast?, invalidIndexFieldTabled?_eq]
+
+/-- Whether `group` is one of the model's repeatable groups, as a scan; `@[csimp]` compiles it as a test among
+the groups at its path. Elaborators certify every group they resolve as the model's own, which scanned the
+model's groups per operand and per rule (scaling guard, 2026-11-16). -/
+def FlatModel.declaresRepeatableGroup (model : FlatModel) (group : RepeatableGroupDecl) : Bool :=
+  model.repeatableGroups.contains group
+
+/-- `FlatModel.declaresRepeatableGroup` through the tables. -/
+def FlatModel.declaresRepeatableGroupFast (model : FlatModel) (group : RepeatableGroupDecl) : Bool :=
+  (model.repeatableGroupsAtPath group.path).contains group
+
+@[csimp] theorem FlatModel.declaresRepeatableGroup_eq_fast :
+    @declaresRepeatableGroup = @declaresRepeatableGroupFast := by
+  funext model group
+  rw [declaresRepeatableGroup, declaresRepeatableGroupFast, repeatableGroupsAtPath_eq, Bool.eq_iff_iff]
+  simp
+
+/-- `FlatModel.declaresSemanticIndexGroup` testing a repeatable group among those at its path: index columns
+ask it per document and per rule (scaling guard, 2026-11-16). -/
+def FlatModel.declaresSemanticIndexGroupFast (model : FlatModel) : SemanticIndexGroup → Bool
+  | .repeatable group => model.declaresRepeatableGroupFast group
+  | .single path field => model.nonrepeatableIndexFields.contains (path, field)
+
+@[csimp] theorem FlatModel.declaresSemanticIndexGroup_eq_fast :
+    @declaresSemanticIndexGroup = @declaresSemanticIndexGroupFast := by
+  funext model group
+  cases group with
+  | repeatable group => exact congrFun (congrFun declaresRepeatableGroup_eq_fast model) group
+  | single path field => rfl
+
+/-- `FlatModel.semanticIndexGroupAt?` reading the repeatable groups at `path` from the tables. -/
+def FlatModel.semanticIndexGroupAtFast? (model : FlatModel) (path : GroupPath) : Option SemanticIndexGroup :=
+  match (model.repeatableGroupsAtPath path).find? (·.indexField.isSome) with
+  | some group => some (.repeatable group)
+  | none => (model.nonrepeatableIndexFields.find? (·.1 == path)).map fun (path, field) => .single path field
+
+@[csimp] theorem FlatModel.semanticIndexGroupAt?_eq_fast :
+    @semanticIndexGroupAt? = @semanticIndexGroupAtFast? := by
+  funext model path
+  rw [semanticIndexGroupAt?, semanticIndexGroupAtFast?, repeatableGroupsAtPath_eq, List.find?_filter]
+  simp only [Bool.decide_and, Bool.decide_eq_true]
+  -- The two sides differ only in their match auxiliaries.
+  rfl
+
+/-- The repeatable groups whose path is a prefix of `path`, outermost first, those at one path in model
+order. Read by depth rather than filtered from the model's list, because elaborators ask it per operand and
+per rule, and by depth a path's few prefixes are each one table read. A model read from its tree lists a group
+before the groups below it, so there the two orders agree. -/
+def FlatModel.groupsAbove (model : FlatModel) (path : GroupPath) : List RepeatableGroupDecl :=
+  (List.range (path.length + 1)).flatMap fun depth => model.repeatableGroups.filter (·.path == path.take depth)
+
+/-- `FlatModel.groupsAbove` through the tables. -/
+def FlatModel.groupsAboveFast (model : FlatModel) (path : GroupPath) : List RepeatableGroupDecl :=
+  (List.range (path.length + 1)).flatMap fun depth => model.repeatableGroupsAtPath (path.take depth)
+
+@[csimp] theorem FlatModel.groupsAbove_eq_fast : @groupsAbove = @groupsAboveFast := by
+  funext model path
+  simp only [groupsAbove, groupsAboveFast, repeatableGroupsAtPath_eq]
+
+/-- The groups above `path` are exactly the model's groups whose path prefixes it. -/
+theorem FlatModel.mem_groupsAbove (model : FlatModel) (path : GroupPath) (group : RepeatableGroupDecl) :
+    group ∈ model.groupsAbove path ↔
+      group ∈ model.repeatableGroups ∧ GroupPath.isPrefixOf group.path path = true := by
+  rw [GroupPath.isPrefixOf_iff_prefix, List.prefix_iff_eq_take]
+  simp only [groupsAbove, List.mem_flatMap, List.mem_range, List.mem_filter, beq_iff_eq]
+  constructor
+  · rintro ⟨depth, below, owned, same⟩
+    refine ⟨owned, ?_⟩
+    have short : (path.take depth).length = depth := by rw [List.length_take]; omega
+    rw [same, short]
+  · rintro ⟨owned, same⟩
+    refine ⟨group.path.length, ?_, owned, same⟩
+    have length := congrArg List.length same
+    rw [List.length_take] at length
+    omega
+
+/-- Any test over the groups above `path` is that test over the model's groups whose path prefixes it. -/
+theorem FlatModel.any_groupsAbove (model : FlatModel) (path : GroupPath) (p : RepeatableGroupDecl → Bool) :
+    (model.groupsAbove path).any p =
+      model.repeatableGroups.any fun group => GroupPath.isPrefixOf group.path path && p group := by
+  rw [Bool.eq_iff_iff]
+  simp only [List.any_eq_true, mem_groupsAbove, Bool.and_eq_true]
+  constructor
+  · rintro ⟨group, ⟨owned, above⟩, holds⟩; exact ⟨group, owned, above, holds⟩
+  · rintro ⟨group, owned, above, holds⟩; exact ⟨group, ⟨owned, above⟩, holds⟩
+
 end A12Kernel

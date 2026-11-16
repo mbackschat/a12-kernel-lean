@@ -93,7 +93,7 @@ def evalFull (rule : CheckedParallelPresenceRule model)
 end CheckedParallelPresenceRule
 
 /-- Preserve the established presence API while deriving its layout from the shared pair certificate. -/
-def checkParallelPresenceRule (model : FlatModel)
+def checkParallelPresenceRule (model : FlatModel) [FlatModel.Validity model]
     (leftField rightField errorField : FieldId)
     (errorCode : String) (severity : ValidationSeverity) (messagePlan : MessageRenderPlan) :
     Except ParallelPresenceRuleAssemblyError (CheckedParallelPresenceRule model) := do

@@ -12,7 +12,8 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, and one validation rule. Only the size
+unfiltered and filtered, a root chain step reading the previous block's, validation rules over a root field, a
+starred group list and a nonrepeatable group's presence, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
 and planning its computations and checking its rules; per document, the computations with their formal-error
@@ -44,6 +45,12 @@ private def rule (group name target condition : String) : Json :=
     ("errorEntityRelPath", s!"../{target}"), ("errorCode", name), ("errorCondition", condition),
     ("severity", "ERROR"), ("errorMessage", Json.arr #[Json.mkObj [("locale", "en_US"), ("text", name)]])])]
 
+/-- A repeatable group `/P/{name}` indexed by its field `K`, which a parallel rule joins on. -/
+private def keyed (name : String) : Json :=
+  Json.mkObj [("type", "Group"), ("id", s!"/P/{name}"), ("name", name), ("Group", Json.mkObj [
+    ("repeatability", (3 : Nat)), ("indexFieldName", "K"),
+    ("elements", Json.arr #[field s!"/P/{name}" "K" 99, field s!"/P/{name}" "V"])])]
+
 /-- Block `i`'s elements in the root group `/P`. -/
 private def block (i : Nat) : List Json :=
   let r := s!"R{i}"
@@ -60,7 +67,9 @@ private def block (i : Nat) : List Json :=
     rule "/P" s!"g{i}" s!"S{i}" s!"AtLeastOneGroupFilled({r}*) And [S{i}] > 250",
     Json.mkObj [("type", "Group"), ("id", s!"/P/F{i}"), ("name", s!"F{i}"), ("Group", Json.mkObj [
       ("elements", Json.arr #[field s!"/P/F{i}" "Y"])])],
-    rule "/P" s!"f{i}" s!"S{i}" s!"GroupFilled(F{i}) And [S{i}] > 250"]
+    rule "/P" s!"f{i}" s!"S{i}" s!"GroupFilled(F{i}) And [S{i}] > 250",
+    keyed s!"L{i}", keyed s!"Q{i}",
+    rule "/P" s!"j{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And FieldNotFilled(Q{i}/V)"]
 
 /-- The model of `size` blocks, as model JSON text. -/
 def modelText (size : Nat) : String :=
@@ -78,11 +87,15 @@ def modelText (size : Nat) : String :=
         ("name", "P"), ("Group", Json.mkObj [("repeatability", (1 : Nat)),
           ("elements", Json.arr elements.toArray)])]])])])]).compress
 
-/-- A document filling every block's group with two rows, one kept and one dropped by the filter. -/
+/-- A document filling every block's repeatable groups with two rows: the filter keeps one of the first group's,
+and the parallel rule fires on one of the keyed pairs. -/
 def document (size : Nat) : Json :=
-  Json.mkObj [("P", Json.mkObj (("A", (1 : Nat)) :: (List.range size).map fun i =>
+  let block (i : Nat) : List (String × Json) := [
     (s!"R{i + 1}", Json.arr #[Json.mkObj [("X", (i % 50 : Nat)), ("K", (5 : Nat))],
-      Json.mkObj [("X", (7 : Nat)), ("K", (2 : Nat))]])))]
+      Json.mkObj [("X", (7 : Nat)), ("K", (2 : Nat))]]),
+    (s!"L{i + 1}", Json.arr #[Json.mkObj [("K", (1 : Nat)), ("V", (3 : Nat))], Json.mkObj [("K", (2 : Nat))]]),
+    (s!"Q{i + 1}", Json.arr #[Json.mkObj [("K", (1 : Nat))], Json.mkObj [("K", (2 : Nat)), ("V", (4 : Nat))]])]
+  Json.mkObj [("P", Json.mkObj (("A", (1 : Nat)) :: (List.range size).flatMap block))]
 
 /-- The `selected` phase's model: `parents` rows, each holding a key and an indexed group of rows. A rule
 over the parents places its error on the indexed row its key names, so every firing resolves that key

@@ -213,8 +213,8 @@ that contain the anchor, whose rows a nested anchor iterates within its joined r
 private def pairInstanceGroupPaths (model : FlatModel) (left right : FieldId) : List GroupPath :=
   [left, right].flatMap fun anchor => match model.lookupUniqueId anchor with
     | .ok declaration => match (model.indexedAncestorGroups declaration).getLast? with
-      | some joined => (model.repeatableGroups.filter fun group =>
-          joined.path.isPrefixOf group.path && group.path.isPrefixOf declaration.groupPath).map (·.path)
+      | some joined => ((model.groupsAbove declaration.groupPath).filter fun group =>
+          joined.path.isPrefixOf group.path).map (·.path)
       | none => []
     | .error _ => []
 
@@ -351,7 +351,7 @@ private def bindPairCondition (model : FlatModel) (group : GroupPath) (suppress 
       pure (.or a (← bindPairCondition model group suppress left right b))
 
 /-- Resolve topology without inserting the anchors into the condition's authored references. -/
-private def pairAnchors (model : FlatModel) (group : GroupPath) (errorField : FieldId)
+private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (errorField : FieldId)
     (errorGroupTarget : Option GroupPath) (condition : ConditionTree PairSyntaxLeaf) :
     Lowering (FieldId × FieldId) := do
   let errorDeclaration ← elaborated "ParallelRule" (model.lookupUniqueId errorField)
@@ -363,10 +363,15 @@ private def pairAnchors (model : FlatModel) (group : GroupPath) (errorField : Fi
     !errorGroup.path.isPrefixOf field.groupPath && !(model.indexedAncestorGroups field).isEmpty
   -- A keyed group target inside the error side is read beside the join, never joined to it
   -- ([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-keyed-group-beside-join), `admission`).
-  let candidates := model.repeatableGroups.filter fun candidate =>
-    candidate.path != errorGroup.path && some candidate.path != errorGroupTarget && candidate.indexField.isSome &&
-      (far.any (candidate.path.isPrefixOf ·.groupPath) ||
-        (pairGroupReferences group condition).any (candidate.path.isPrefixOf ·))
+  let opposite := fun (candidate : RepeatableGroupDecl) =>
+    candidate.path != errorGroup.path && some candidate.path != errorGroupTarget && candidate.indexField.isSome
+  -- The groups above the far reads, gathered by path: a valid model declares each repeatable path once, so
+  -- this is the set the model's list filtered by the same test holds, without scanning every group per rule.
+  let reached := far.map (·.groupPath) ++ pairGroupReferences group condition
+  let candidates := if model.validated.isOk then
+      ((reached.flatMap model.groupsAbove).eraseDups).filter opposite
+    else model.repeatableGroups.filter fun candidate =>
+      opposite candidate && reached.any (candidate.path.isPrefixOf ·)
   -- A join whose error field sits two index groups deep is refused with its own class
   -- (joined-carrier-limits rows `e01`–`e05`; model-structure checkpoint, two-groups class).
   if 1 < errorGroups.length then
@@ -378,7 +383,7 @@ private def pairAnchors (model : FlatModel) (group : GroupPath) (errorField : Fi
   pure (errorField, right)
 
 /-- Lower field/group conditions onto the checked parallel carrier. The declaring group resolves paths; the condition and error target determine the joined groups and outer dispatch. -/
-@[no_expose] def checkParallelRule (model : DmModel) (language : Language) (rule : DmRule) :
+@[no_expose] def checkParallelRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule) :
     Lowering (CheckedParallelFieldRule model.flat) := do
   let text ← parseValidationText language rule.condition
   if !model.flat.hasGroupPath rule.group then refuse "ParallelRule" "unknown declaring group"
@@ -396,8 +401,8 @@ private def pairAnchors (model : FlatModel) (group : GroupPath) (errorField : Fi
   let ancestry : Lowering (FieldId × Option GroupPath) := match errorEntity with
     | .field field => pure (field, none)
     | .group path =>
-        match model.flat.repeatableGroups.filter fun group =>
-            group.indexField.isSome && group.path.isPrefixOf path && group.path != path with
+        match (model.flat.groupsAbove path).filter fun group =>
+            group.indexField.isSome && group.path != path with
         | [{ indexField := some index, .. }] => pure (index, some path)
         | keyed =>
             -- Only a condition reaching a keyed group off the target's branch, by a field or a
@@ -411,8 +416,7 @@ private def pairAnchors (model : FlatModel) (group : GroupPath) (errorField : Fi
                   offBranch declaration.groupPath
               | .error _ => false) ||
               (pairGroupReferences rule.group parsedCondition).any fun groupPath =>
-                offBranch groupPath && model.flat.repeatableGroups.any fun group =>
-                  group.indexField.isSome && group.path.isPrefixOf groupPath
+                offBranch groupPath && (model.flat.groupsAbove groupPath).any (·.indexField.isSome)
             if !reaches then refuse "ParallelRule" "one indexed error ancestor required"
             else if keyed.isEmpty then refuse "ParallelErrorTarget" KernelStaticDiagnostic.errorFieldNoIndex.kernelCode
             else refuse "ParallelErrorTarget" KernelStaticDiagnostic.multipleIndexFields.kernelCode

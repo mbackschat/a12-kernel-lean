@@ -717,7 +717,7 @@ structure CheckedParallelFieldRule (model : FlatModel) where
   admitted : condition.admitted pair suppressExactScaleWarning = true
 
 /-- Public construction retains the pair's topology certificate and checks the entire condition before any read. -/
-def checkParallelFieldRule (model : FlatModel)
+def checkParallelFieldRule (model : FlatModel) [FlatModel.Validity model]
     (leftField rightField errorField : FieldId) (condition : ParallelFieldCondition model)
     (errorCode : String) (severity : ValidationSeverity) (messagePlan : MessageRenderPlan)
     (suppressExactScaleWarning : Bool := false) (errorGroup : Option GroupPath := none) :

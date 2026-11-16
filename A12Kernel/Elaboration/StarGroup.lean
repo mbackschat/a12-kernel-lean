@@ -177,7 +177,7 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
               match elaborateStarPathPlan model basePath source.groups group.path with
               | .error error => .error (.path error)
               | .ok plan =>
-                  if hGroup : model.repeatableGroups.contains group = true then
+                  if hGroup : model.declaresRepeatableGroup group = true then
                     if hAncestry : plan.path.axes.map (·.level) =
                         model.repeatableScopeForGroupPath group.path then
                       .ok {
@@ -209,7 +209,7 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
       | .ok basePath =>
           let groupPath := basePath ++ source.groups.map (·.name)
           if hRepeatable :
-              model.repeatableGroups.any (fun group => group.path == groupPath) = true then
+              model.isRepeatableGroupPath groupPath = true then
             (elaborateStarredGroupSource model declaringGroup source).map
               .terminalRepeatable
           else if hOwned : model.hasGroupPath groupPath = true then
@@ -225,10 +225,7 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
                     modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
                     groupOwned := hOwned
                     terminalNonrepeatable := by
-                      cases hTerminal :
-                          model.repeatableGroups.any
-                            (fun group => group.path == groupPath) <;>
-                        simp_all
+                      simpa [FlatModel.isRepeatableGroupPath] using hRepeatable
                     ancestryOwned := hAncestry
                     firstStarWithin := plan.firstStarWithin
                     pathValid := plan.pathValid })
@@ -291,7 +288,7 @@ proves: per starred operand it scanned the whole model, so checking a model's ru
 squared (2026-11-16). -/
 def wellFormedBoolFast (checked : CheckedStarredGroupSource model) (rowGroup : GroupPath) : Bool :=
   checked.declaringGroup == rowGroup &&
-    model.repeatableGroups.contains checked.group &&
+    model.declaresRepeatableGroup checked.group &&
     model.groupContributesField checked.group.path &&
     checked.path.axes.map (·.level) ==
       model.repeatableScopeForGroupPath checked.group.path &&
@@ -301,6 +298,7 @@ def wellFormedBoolFast (checked : CheckedStarredGroupSource model) (rowGroup : G
 @[csimp] theorem wellFormedBool_eq_fast : @wellFormedBool = @wellFormedBoolFast := by
   funext model checked rowGroup
   rw [wellFormedBool, wellFormedBoolFast, checked.modelWellFormed, Bool.and_true]
+  rfl
 
 /-- Resolve the canonical nested topology once, retaining its exact terminal-row environments. -/
 def resolvedTopology (checked : CheckedStarredGroupSource model)
@@ -490,7 +488,7 @@ def wellFormedBool (checked : CheckedStarredGroupPresenceSource model)
 def wellFormedBoolFast (checked : CheckedStarredGroupPresenceSource model) (rowGroup : GroupPath) : Bool :=
   checked.declaringGroup == rowGroup &&
     model.hasGroupPath checked.groupPath &&
-    !model.repeatableGroups.any (fun group => group.path == checked.groupPath) &&
+    !model.isRepeatableGroupPath checked.groupPath &&
     checked.path.axes.map (·.level) ==
       model.repeatableScopeForGroupPath checked.groupPath &&
     decide (checked.path.firstStar < checked.path.axes.length) &&
@@ -499,6 +497,7 @@ def wellFormedBoolFast (checked : CheckedStarredGroupPresenceSource model) (rowG
 @[csimp] theorem wellFormedBool_eq_fast : @wellFormedBool = @wellFormedBoolFast := by
   funext model checked rowGroup
   rw [wellFormedBool, wellFormedBoolFast, checked.modelWellFormed, Bool.and_true]
+  rfl
 
 end CheckedStarredGroupPresenceSource
 

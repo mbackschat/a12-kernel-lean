@@ -161,23 +161,6 @@ private def invalidRepeatableGroupPath? : List RepeatableGroupDecl → Option Gr
   | group :: rest =>
       if GroupPath.isValid group.path then invalidRepeatableGroupPath? rest else some group.path
 
-/-- An index-field declaration must identify one direct child of its group with an evaluation value. General repeatable-scope coherence is checked separately; individual consumers may support a narrower scope. -/
-private def invalidIndexField? (fields : List FlatFieldDecl) :
-    List RepeatableGroupDecl → Option (GroupPath × FieldId)
-  | [] => none
-  | group :: rest =>
-      match group.indexField with
-      | none => invalidIndexField? fields rest
-      | some field =>
-          match fields.filter (fun declaration => declaration.id == field) with
-          | [declaration] =>
-              if declaration.groupPath == group.path &&
-                  !declaration.isRawString then
-                invalidIndexField? fields rest
-              else
-                some (group.path, field)
-          | _ => some (group.path, field)
-
 /-- Derive the canonical outer-to-inner repeatable ancestry from declared group paths. -/
 def FlatModel.repeatableScopeForGroupPath (model : FlatModel) (groupPath : GroupPath) :
     List RepeatableLevel :=
@@ -232,8 +215,7 @@ def FieldKind.indexTypeGate (written operand : FieldKind) : ParallelIndexGate :=
     ([`kf371`](../../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf371)). -/
 def FlatModel.parallelIndexGate (model : FlatModel) (writtenGroup : GroupPath)
     (group : RepeatableGroupDecl) : ParallelIndexGate :=
-  let keyedAbove (path : GroupPath) := model.repeatableGroups.filter fun candidate =>
-    GroupPath.isPrefixOf candidate.path path && model.declaresIndex candidate
+  let keyedAbove (path : GroupPath) := (model.groupsAbove path).filter model.declaresIndex
   let operandKeys := keyedAbove group.path
   let writtenKeys := keyedAbove writtenGroup
   let indexDeclaration? (keyed : RepeatableGroupDecl) : Option FlatFieldDecl :=
@@ -266,8 +248,7 @@ def FlatModel.unboundOperandLevel (model : FlatModel) (declaringGroup writtenGro
   let holdsWritten := group?.any fun group => GroupPath.isPrefixOf group.path writtenGroup
   let parallel := !holdsWritten && !(group?.any fun group => GroupPath.isPrefixOf writtenGroup group.path)
   let indexKeyed := group?.any model.declaresIndex
-  let writtenPathKeyed := model.repeatableGroups.any fun group =>
-    GroupPath.isPrefixOf group.path writtenGroup && model.declaresIndex group
+  let writtenPathKeyed := (model.groupsAbove writtenGroup).any model.declaresIndex
   { level, placement, parallel, indexKeyed, writtenPathKeyed
     writtenBound := placement == .contained && holdsWritten
     parallelGate :=
@@ -424,7 +405,7 @@ private def repeatabilityAboveCap? (groups : List RepeatableGroupDecl) :
   | some (path, expected, actual) =>
       throw (.repeatableScopeMismatch path expected actual)
   | none => pure ()
-  match invalidIndexField? model.fields model.repeatableGroups with
+  match invalidIndexFieldIn? model with
   | some (groupPath, field) => throw (.invalidIndexField groupPath field)
   | none => pure ()
 
