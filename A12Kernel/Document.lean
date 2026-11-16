@@ -8,6 +8,7 @@ the row-gate, and repeatable-group quantifiers all misbehave if row existence is
 from non-empty cells. (`spec/01`, `spec/07`; see [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).) -/
 public import A12Kernel.Cell
 public meta import A12Kernel.Cell
+public import A12Kernel.FieldBuckets
 
 @[expose] public section
 
@@ -33,6 +34,189 @@ structure CellAddr where
   path  : List Nat
   deriving Repr, DecidableEq
 
+/-- The slot key of a row address. -/
+def RowAddr.slotKey (row : RowAddr) : Nat := (hash (row.group, row.path)).toNat
+
+/-- A value derived from the structure that carries it, kept only for speed. Every two caches of a type are
+equal, so a cache never distinguishes two documents, and `read` returns the answer it stands for whatever
+the cache holds. -/
+structure Cache (α : Type) where
+  value : Squash α
+
+namespace Cache
+
+def of (value : α) : Cache α := ⟨Squash.mk value⟩
+
+instance : Subsingleton (Cache α) := ⟨fun ⟨first⟩ ⟨second⟩ => congrArg Cache.mk (Subsingleton.elim first second)⟩
+instance : DecidableEq (Cache α) := fun first second => isTrue (Subsingleton.elim first second)
+instance : Repr (Cache α) := ⟨fun _ _ => "⟨cache⟩"⟩
+
+/-- `slow ()`, computed by `fast` from the cached value. `slow` is a function so the work it stands for runs
+only on `fast`'s fallback: an argument is evaluated before the call. -/
+def read (cache : Cache α) (fast : α → β) (slow : Unit → β) (agree : ∀ value, fast value = slow ()) : β :=
+  Quot.lift fast (fun first second _ => (agree first).trans (agree second).symm) cache.value
+
+theorem read_eq (cache : Cache α) (fast : α → β) (slow : Unit → β) agree :
+    cache.read fast slow agree = slow () := by
+  rcases cache with ⟨value⟩
+  induction value using Quot.ind with
+  | mk value => exact agree value
+
+end Cache
+
+/-- A document's instantiated rows filed by level and by address, so a question about one level or one row
+reads one slot instead of scanning every row: star addressing asked both for every resolved operand, which
+grew a computation run with the model's size squared (scaling guard, 2026-11-16). -/
+structure RowTable where
+  rows : List RowAddr
+  slots : Nat
+  slots_pos : 0 < slots
+  byLevel : Array (List RowAddr)
+  byLevel_eq : byLevel = slotted slots (·.group) rows
+  byAddress : Array (List RowAddr)
+  byAddress_eq : byAddress = slotted slots RowAddr.slotKey rows
+
+namespace RowTable
+
+def of (rows : List RowAddr) : RowTable :=
+  let slots := rows.length + 1
+  { rows, slots, slots_pos := Nat.succ_pos _
+    byLevel := slotted slots (·.group) rows, byLevel_eq := rfl
+    byAddress := slotted slots RowAddr.slotKey rows, byAddress_eq := rfl }
+
+/-- Whether `row` is among the table's rows, read from its slot. -/
+def contains (table : RowTable) (row : RowAddr) : Bool :=
+  (table.byAddress.getD (row.slotKey % table.slots) []).contains row
+
+theorem contains_eq (table : RowTable) (row : RowAddr) : table.contains row = table.rows.contains row := by
+  rw [contains, table.byAddress_eq, slotted_contains _ table.slots_pos]
+
+theorem contains_of (rows : List RowAddr) : (RowTable.of rows).contains = rows.contains :=
+  funext fun row => contains_eq _ row
+
+/-- The table was built from `rows`. -/
+def BuiltFrom (table : RowTable) (rows : List RowAddr) : Prop := table.rows = rows
+
+/-- The pointer test answers at once for the table a document built from its own rows; after a structure
+update replaced the rows, the lists are compared. -/
+instance (table : RowTable) (rows : List RowAddr) : Decidable (table.BuiltFrom rows) :=
+  withPtrEqDecEq _ _ fun _ => inferInstance
+
+end RowTable
+
+namespace FilterDepthTable
+
+/-- The model depth of `level` in `depths`. -/
+def depthIn (depths : List (RepeatableLevel × Nat)) (level : RepeatableLevel) : Option Nat :=
+  (depths.find? (·.1 == level)).map (·.2)
+
+/-- Raise the maximum recorded for `depth` to at least `coordinate`; an unrecorded depth starts at one. -/
+def bump : List (Nat × Nat) → Nat → Nat → List (Nat × Nat)
+  | [], depth, coordinate => [(depth, max 1 coordinate)]
+  | (recorded, maximum) :: rest, depth, coordinate =>
+      if recorded == depth then (recorded, max maximum coordinate) :: rest
+      else (recorded, maximum) :: bump rest depth coordinate
+
+/-- The maximum recorded for `depth`, one when none is. -/
+def maximumIn (maxima : List (Nat × Nat)) (depth : Nat) : Nat :=
+  ((maxima.find? (·.1 == depth)).map (·.2)).getD 1
+
+theorem maximumIn_bump (maxima : List (Nat × Nat)) (depth coordinate target : Nat) :
+    maximumIn (bump maxima depth coordinate) target =
+      if depth == target then max (maximumIn maxima target) coordinate else maximumIn maxima target := by
+  induction maxima with
+  | nil => by_cases same : depth = target <;> simp [bump, maximumIn, same]
+  | cons entry rest ih =>
+      obtain ⟨recorded, maximum⟩ := entry
+      simp only [maximumIn] at ih ⊢
+      by_cases here : recorded = depth
+      · subst here
+        by_cases same : recorded = target <;> simp [bump, same]
+      · by_cases hit : recorded = target
+        · subst hit
+          simp [bump, here, Ne.symm here]
+        · simp [bump, here, hit, ih]
+
+/-- The maxima of `rows`, each row raising the maximum of its level's depth to its last coordinate. -/
+def build (depths : List (RepeatableLevel × Nat)) (rows : List RowAddr) : List (Nat × Nat) :=
+  rows.foldl (fun maxima row =>
+    match depthIn depths row.group with
+    | some depth => bump maxima depth (row.path.getLast?.getD 1)
+    | none => maxima) []
+
+/-- `build` with each level's depth read from a table of `depths` filed by level rather than a scan of
+them. -/
+def buildFast (depths : List (RepeatableLevel × Nat)) (rows : List RowAddr) : List (Nat × Nat) :=
+  let slots := depths.length + 1
+  let byLevel := slotted slots (·.1) depths
+  rows.foldl (fun maxima row =>
+    match (((byLevel.getD (row.group % slots) []).find? (·.1 == row.group)).map (·.2)) with
+    | some depth => bump maxima depth (row.path.getLast?.getD 1)
+    | none => maxima) []
+
+@[csimp] theorem build_eq_fast : @build = @buildFast := by
+  funext depths rows
+  unfold build buildFast depthIn
+  congr
+  funext maxima row
+  simp only [← List.head?_filter]
+  rw [slotted_filter _ _ _ (show 0 < depths.length + 1 by omega) (fun _ same => by simpa using same)]
+
+/-- A maximum read from the built table is the fold over the rows it stands for. -/
+theorem maximumIn_build (depths : List (RepeatableLevel × Nat)) (rows : List RowAddr) (target : Nat) :
+    maximumIn (build depths rows) target =
+      rows.foldl (fun maximum row =>
+        match depthIn depths row.group with
+        | some depth => if depth == target then max maximum (row.path.getLast?.getD 1) else maximum
+        | none => maximum) 1 := by
+  suffices general : ∀ (maxima : List (Nat × Nat)), maximumIn (rows.foldl (fun maxima row =>
+        match depthIn depths row.group with
+        | some depth => bump maxima depth (row.path.getLast?.getD 1)
+        | none => maxima) maxima) target =
+      rows.foldl (fun maximum row =>
+        match depthIn depths row.group with
+        | some depth => if depth == target then max maximum (row.path.getLast?.getD 1) else maximum
+        | none => maximum) (maximumIn maxima target) from general []
+  induction rows with
+  | nil => intro _; rfl
+  | cons row rest ih =>
+      intro maxima
+      simp only [List.foldl_cons]
+      rw [ih]
+      congr 1
+      cases depthIn depths row.group with
+      | none => rfl
+      | some depth => exact maximumIn_bump _ _ _ _
+
+end FilterDepthTable
+
+/-- Filter iteration's depth maxima for one model and one row list: each model depth with the largest last
+coordinate among the rows whose level lies at that depth. `depths` lists each repeatable level with its
+model depth, as `FlatModel.levelDepths` does; the elaboration layer owns the semantics the table serves
+(`FlatModel.filterDepthMaximum`). -/
+structure FilterDepthTable where
+  depths : List (RepeatableLevel × Nat)
+  rows : List RowAddr
+  maxima : List (Nat × Nat)
+  maxima_eq : maxima = FilterDepthTable.build depths rows
+
+namespace FilterDepthTable
+
+def of (depths : List (RepeatableLevel × Nat)) (rows : List RowAddr) : FilterDepthTable :=
+  { depths, rows, maxima := build depths rows, maxima_eq := rfl }
+
+/-- The table was built from the model depths `depths` and the rows `rows`. -/
+def BuiltFrom (table : FilterDepthTable) (depths : List (RepeatableLevel × Nat)) (rows : List RowAddr) : Prop :=
+  table.depths = depths ∧ table.rows = rows
+
+/-- The pointer tests answer at once for a table built from the model's cached depths and the document's
+own rows; otherwise the lists are compared. -/
+instance (table : FilterDepthTable) (depths : List (RepeatableLevel × Nat)) (rows : List RowAddr) :
+    Decidable (table.BuiltFrom depths rows) :=
+  @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) (withPtrEqDecEq _ _ fun _ => inferInstance)
+
+end FilterDepthTable
+
 /-- A document instance. `instantiatedRows` is kept **separate** from `rawCells`; a `List`
     (not `Finset`) because ordering is observable (`FirstFilledValue`, computation
     scheduling, poison reads) and to stay dependency-free / `#eval`-able. `rawCells` yields
@@ -47,6 +231,60 @@ structure Document where
   /-- An evaluation view may restrict which stored rows contribute filter-depth maxima.
   Physical addressing still uses `instantiatedRows`; `none` denotes the full input (KF528). -/
   filterRows : Option (List RowAddr) := none
+  /-- The instantiated rows filed by level and by address, built when first read. A read checks that the
+  table was built from `instantiatedRows`, so a structure update replacing the rows falls back to them. -/
+  rowTable : Cache (Thunk RowTable) := .of (Thunk.mk fun _ => .of instantiatedRows)
+  /-- Filter-depth maxima, which need the model and so are set by a model-aware producer; a read checks
+  that the table was built from the reading model's depths and from this document's filter rows. -/
+  filterDepths : Cache (Option (Thunk FilterDepthTable)) := .of none
+
+namespace Document
+
+/-- The rows instantiated at `level`, in document order. -/
+def rowsAtLevel (document : Document) (level : RepeatableLevel) : List RowAddr :=
+  document.instantiatedRows.filter (·.group == level)
+
+/-- `rowsAtLevel` read from the row table. -/
+def rowsAtLevelFast (document : Document) (level : RepeatableLevel) : List RowAddr :=
+  document.rowTable.read
+    (fun table =>
+      if table.get.BuiltFrom document.instantiatedRows then
+        (table.get.byLevel.getD (level % table.get.slots) []).filter (·.group == level)
+      else document.instantiatedRows.filter (·.group == level))
+    (fun _ => document.instantiatedRows.filter (·.group == level)) (by
+      intro table
+      split
+      · next built =>
+          rw [table.get.byLevel_eq, slotted_filter _ _ _ table.get.slots_pos (fun _ same => by simpa using same),
+            built]
+      · rfl)
+
+@[csimp] theorem rowsAtLevel_eq_fast : @rowsAtLevel = @rowsAtLevelFast := by
+  funext document level
+  rw [rowsAtLevelFast, Cache.read_eq, rowsAtLevel]
+
+/-- Whether `row` is instantiated. -/
+def hasRow (document : Document) (row : RowAddr) : Bool :=
+  document.instantiatedRows.contains row
+
+/-- `hasRow` read from the row table. -/
+def hasRowFast (document : Document) (row : RowAddr) : Bool :=
+  document.rowTable.read
+    (fun table =>
+      if table.get.BuiltFrom document.instantiatedRows then
+        (table.get.byAddress.getD (row.slotKey % table.get.slots) []).contains row
+      else document.instantiatedRows.contains row)
+    (fun _ => document.instantiatedRows.contains row) (by
+      intro table
+      split
+      · next built => rw [table.get.byAddress_eq, slotted_contains _ table.get.slots_pos, built]
+      · rfl)
+
+@[csimp] theorem hasRow_eq_fast : @hasRow = @hasRowFast := by
+  funext document row
+  rw [hasRowFast, Cache.read_eq, hasRow]
+
+end Document
 
 /-- The **iteration environment**: each enclosing repeatable level bound to a chosen row
     index. Evaluation happens *at* such a context; iteration produces a set of them.

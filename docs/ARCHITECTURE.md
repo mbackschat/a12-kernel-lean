@@ -17,7 +17,7 @@ Search for the representation or boundary name and read that decision section. T
 
 The executable center is pure Lean:
 
-1. [`Core.lean`](../A12Kernel/Core.lean), [`Cell.lean`](../A12Kernel/Cell.lean), and [`Document.lean`](../A12Kernel/Document.lean) own shared values, observations, addresses, and document primitives.
+1. [`Core.lean`](../A12Kernel/Core.lean), [`Cell.lean`](../A12Kernel/Cell.lean), and [`Document.lean`](../A12Kernel/Document.lean) own shared values, observations, addresses, and document primitives; [`FieldBuckets.lean`](../A12Kernel/FieldBuckets.lean) owns the slot tables their lookups share.
 2. [`Semantics/`](../A12Kernel/Semantics/) owns total meanings over already-resolved inputs.
 3. [`Elaboration/`](../A12Kernel/Elaboration/) owns model validation, name and path resolution, static legality, checked construction, and lowering.
 4. [`Proofs/`](../A12Kernel/Proofs/) states trusted laws over the first three layers; [`Conformance/`](../A12Kernel/Conformance/) contains executable separators and checked non-laws.

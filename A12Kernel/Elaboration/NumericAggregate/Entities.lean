@@ -198,8 +198,8 @@ def resolvedComputationAggregateSide
         (source.checkedValueListCellAt .computation starRead)))
   | .starHaving source => do
       let resolved ← source.source.source.path.resolveInCapacity document outer
-      let traversal ← model.filterTraversal source.source.source.path
-        (document.filterRows.getD document.instantiatedRows) outer traversalMode
+      let traversal ← model.filterTraversalIn source.source.source.path
+        document outer traversalMode
       let filterContext := ({ read := model.filterRead document filterRead, storedText := filterStoredText, numberText := filterNumberText, world := direct.world } : CorrelationContext).withModelComputationGroups model document
       let consume := fun cells environment =>
         match source.source.checkedValueListCellAt .computation

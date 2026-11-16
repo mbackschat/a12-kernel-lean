@@ -107,7 +107,7 @@ source_zone() {
     A12Kernel.lean)
       printf '%s\n' "library-root"
       ;;
-    A12Kernel/Basic.lean|A12Kernel/Core.lean|A12Kernel/Cell.lean|A12Kernel/Document.lean|A12Kernel/Semantics/*|A12Kernel/Elaboration/*|A12Kernel/Proofs.lean|A12Kernel/Proofs/*)
+    A12Kernel/Basic.lean|A12Kernel/Core.lean|A12Kernel/Cell.lean|A12Kernel/FieldBuckets.lean|A12Kernel/Document.lean|A12Kernel/Semantics/*|A12Kernel/Elaboration/*|A12Kernel/Proofs.lean|A12Kernel/Proofs/*)
       printf '%s\n' "logical"
       ;;
     A12Kernel/Conformance.lean|A12Kernel/Conformance/*)

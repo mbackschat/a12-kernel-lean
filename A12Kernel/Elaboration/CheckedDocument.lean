@@ -6,6 +6,7 @@ public import A12Kernel.Elaboration.CheckedCellIndex
 public import A12Kernel.Elaboration.CheckedCellReader
 public import A12Kernel.Elaboration.FullValidationOccupancy
 public import A12Kernel.Elaboration.Flat.Capacity
+public import A12Kernel.Elaboration.Flat.RepeatedKeys
 public import A12Kernel.Elaboration.StringContext
 public import A12Kernel.Elaboration.DateRangeRuntimeInput
 public import A12Kernel.Elaboration.PartialDateInput
@@ -54,6 +55,9 @@ structure DocumentData where
   cells : List ClassifiedCellInput
   /-- Written nonrepeatable group instances. Only structural findings read them; presence semantics derive from rows and admitted content. -/
   groupOccurrences : List GroupOccurrence := []
+  /-- The rows filed by level and by address, built when first read and shared by every document read from
+  this data (`Document.rowTable`). -/
+  rowTable : Cache (Thunk RowTable) := .of (Thunk.mk fun _ => .of instantiatedRows)
   deriving Repr, DecidableEq
 
 namespace DocumentData
@@ -63,6 +67,7 @@ def toDocument (data : DocumentData) : Document where
   instantiatedRows := data.instantiatedRows
   rawCells := fun address =>
     (data.cells.find? fun cell => cell.address == address).map (·.stored)
+  rowTable := data.rowTable
 
 end DocumentData
 
@@ -104,6 +109,10 @@ structure CheckedDocument (model : FlatModel) where
   /-- CalculationCommand retains operand/target ancestor groups before filling its cache.
   This view affects filter bounds, never immutable topology or cell placement (KF528). -/
   filterRows : Option (List RowAddr) := none
+  /-- Filter iteration's depth maxima over this view's filter rows, built when first read and carried into
+  every document read from this one (`Document.filterDepths`). -/
+  filterDepths : Cache (Option (Thunk FilterDepthTable)) :=
+    .of (some (Thunk.mk fun _ => .of model.levelDepths (filterRows.getD source.instantiatedRows)))
   /-- Full validation's occupancy, computed once by `withFullValidationOccupancy`; `none` elsewhere, and
   after an overlay changes the cells it describes. -/
   occupancy? : Option {occupancy : FullValidationOccupancy //
@@ -122,7 +131,7 @@ private def UniversalFormalRefusal.formalCause : UniversalFormalRefusal → Form
   | .characterNotInCharset => .unsupportedCharacter
   | .leadingBlank | .trailingBlank => .leadingOrTrailingSpace
 
-private def firstDuplicateRow? : List RowAddr → Option RowAddr
+def firstDuplicateRow? : List RowAddr → Option RowAddr
   | [] => none
   | row :: rest =>
       if rest.contains row then some row else firstDuplicateRow? rest
@@ -135,13 +144,33 @@ private theorem firstDuplicateRow_none_iff_nodup (rows : List RowAddr) :
       by_cases member : row ∈ remaining <;>
         simp [firstDuplicateRow?, member, inductionHypothesis]
 
-private def firstDuplicateCell? : List ClassifiedCellInput → Option CellAddr
+def firstDuplicateCell? : List ClassifiedCellInput → Option CellAddr
   | [] => none
   | cell :: rest =>
       if rest.any fun candidate => candidate.address == cell.address then
         some cell.address
       else
         firstDuplicateCell? rest
+
+/-- `firstDuplicateRow?`, each row's later occurrences counted in a slot table rather than by scanning the
+rows after it, which cost rows squared per document (scaling guard, 2026-11-16). -/
+def firstDuplicateRowFast? (rows : List RowAddr) : Option RowAddr := firstRepeatedFast? RowAddr.slotKey id rows
+
+@[csimp] theorem firstDuplicateRow?_eq_fast : @firstDuplicateRow? = @firstDuplicateRowFast? := by
+  funext rows
+  rw [firstDuplicateRowFast?,
+    firstRepeatedFast?_eq RowAddr.slotKey id (fun _ _ same => congrArg RowAddr.slotKey same)]
+  refine firstRepeated_eq id firstDuplicateRow? rfl (fun row rest => ?_) rows
+  by_cases member : row ∈ rest <;> simp [firstDuplicateRow?, member]
+
+/-- `firstDuplicateCell?`, each address's later occurrences counted in a slot table. -/
+def firstDuplicateCellFast? (cells : List ClassifiedCellInput) : Option CellAddr :=
+  firstRepeatedFast? (·.address.slotKey) (·.address) cells
+
+@[csimp] theorem firstDuplicateCell?_eq_fast : @firstDuplicateCell? = @firstDuplicateCellFast? := by
+  funext cells
+  rw [firstDuplicateCellFast?, firstRepeatedFast?_eq _ _ (fun _ _ same => by rw [same])]
+  exact firstRepeated_eq (·.address) firstDuplicateCell? rfl (fun _ _ => rfl) cells
 
 private def parentRow? (scope : List RepeatableLevel) (row : RowAddr) :
     Option RowAddr :=
@@ -163,7 +192,7 @@ private def predecessorRow? (row : RowAddr) : Option RowAddr :=
 private structure CheckedRows (rows : List RowAddr) : Type where
   nodup : rows.Nodup
 
-private def validateRows (model : FlatModel) (rows : List RowAddr) :
+private def validateRows (model : FlatModel) (rows : List RowAddr) (hasRow : RowAddr → Bool) :
     Except CheckedDocumentError (CheckedRows rows) := do
   let checkedRows ← match duplicate : firstDuplicateRow? rows with
   | some row => throw (.duplicateRow row)
@@ -182,11 +211,11 @@ private def validateRows (model : FlatModel) (rows : List RowAddr) :
       throw (.zeroRowIndex row)
     match parentRow? scope row with
     | some parent =>
-        if !rows.contains parent then throw (.missingParentRow row parent)
+        if !hasRow parent then throw (.missingParentRow row parent)
     | none => pure ()
     match predecessorRow? row with
     | some predecessor =>
-        if !rows.contains predecessor then throw (.nonprefixRow row predecessor)
+        if !hasRow predecessor then throw (.nonprefixRow row predecessor)
     | none => pure ()
   pure checkedRows
 
@@ -203,7 +232,7 @@ where
         { group := level, path } :: go levels remaining path
     | _, _, _ => []
 
-private def validateGroupOccurrences (model : FlatModel) (rows : List RowAddr)
+private def validateGroupOccurrences (model : FlatModel) (hasRow : RowAddr → Bool)
     (occurrences : List GroupOccurrence) : Except CheckedDocumentError Unit := do
   for (occurrence, index) in occurrences.zipIdx do
     let scope := model.repeatableScopeForGroupPath occurrence.path
@@ -213,7 +242,7 @@ private def validateGroupOccurrences (model : FlatModel) (rows : List RowAddr)
       !(occurrences.take index).contains occurrence &&
       occurrence.coordinates.length == scope.length &&
       !occurrence.coordinates.any (· == 0) &&
-      (repeatableAncestorRowsFor scope occurrence.coordinates).all rows.contains
+      (repeatableAncestorRowsFor scope occurrence.coordinates).all hasRow
     if !coherent then throw (.incoherentGroupOccurrence occurrence)
 
 private def validateCellAddressShape (model : FlatModel)
@@ -303,10 +332,10 @@ private def ClassifiedCellInput.canonicalScalarCoherent
 
 private def checkPlacedCell
     (prepared : PreparedFlatStringContext model compilePattern)
-    (locale : String) (rows : List RowAddr)
+    (locale : String) (hasRow : RowAddr → Bool)
     (input : ClassifiedCellInput) :
     Except CheckedDocumentError CheckedCellPlacement := do
-  let declaration ← validateCellAddress model rows.contains input.address
+  let declaration ← validateCellAddress model hasRow input.address
   let coherent := match declaration.policy.kind with
     | .number info =>
         input.numberCoherent declaration.numericTargetConstraints info
@@ -348,17 +377,17 @@ private def checkPlacedCell
       | _, _ => none
   }
 
-/-- Validate finite placement, suppress scalar checking beneath over-limit ancestry, and cache every placed cell in one exact checked view. -/
-def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
-    (locale : String) (source : DocumentData) :
+/-- `checkDocument` with row membership answered by `hasRow`, which must agree with the document's rows. -/
+def checkDocumentWith (prepared : PreparedFlatStringContext model compilePattern)
+    (locale : String) (source : DocumentData) (hasRow : RowAddr → Bool) :
     Except CheckedDocumentError (CheckedDocument model) := do
-  let checkedRows ← validateRows model source.instantiatedRows
-  validateGroupOccurrences model source.instantiatedRows source.groupOccurrences
+  let checkedRows ← validateRows model source.instantiatedRows hasRow
+  validateGroupOccurrences model hasRow source.groupOccurrences
   match firstDuplicateCell? source.cells with
   | some address => throw (.duplicateCell address)
   | none => pure ()
   let checkedCells ← source.cells.mapM
-    (checkPlacedCell prepared locale source.instantiatedRows)
+    (checkPlacedCell prepared locale hasRow)
   pure {
     source
     cellsThunk := .pure checkedCells
@@ -368,6 +397,23 @@ def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
     rowsNodup := checkedRows.nodup
   }
 
+/-- Validate finite placement, suppress scalar checking beneath over-limit ancestry, and cache every placed cell in one exact checked view. -/
+def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
+    (locale : String) (source : DocumentData) :
+    Except CheckedDocumentError (CheckedDocument model) :=
+  checkDocumentWith prepared locale source source.instantiatedRows.contains
+
+/-- `checkDocument` testing row membership through a row table: each cell's and each row's ancestors were
+tested against every row, which cost cells × rows per document (scaling guard, 2026-11-16). -/
+def checkDocumentFast (prepared : PreparedFlatStringContext model compilePattern)
+    (locale : String) (source : DocumentData) :
+    Except CheckedDocumentError (CheckedDocument model) :=
+  checkDocumentWith prepared locale source (RowTable.of source.instantiatedRows).contains
+
+@[csimp] theorem checkDocument_eq_fast : @checkDocument = @checkDocumentFast := by
+  funext model compilePattern prepared locale source
+  rw [checkDocument, checkDocumentFast, RowTable.contains_of]
+
 namespace CheckedDocument
 
 /-- The placed cells. -/
@@ -375,12 +421,24 @@ namespace CheckedDocument
 
 /-- Project the physical input together with this evaluation view's filter-cache visibility. -/
 def readDocument (checked : CheckedDocument model) : Document :=
-  { checked.source.toDocument with filterRows := checked.filterRows }
+  { checked.source.toDocument with filterRows := checked.filterRows, filterDepths := checked.filterDepths }
 
 /-- Specialize physical-row enumeration to the checked document's immutable topology. -/
 def actualRowEnvironments (checked : CheckedDocument model)
     (scope : List RepeatableLevel) : Except ActualRowEnvironmentError (List Env) :=
   model.actualRowEnvironments checked.source.instantiatedRows scope
+
+/-- `actualRowEnvironments` reading each level's rows from the document's row table: a computation's row
+step listed its target rows by scanning every row of the document (scaling guard, 2026-11-16). -/
+def actualRowEnvironmentsFast (checked : CheckedDocument model)
+    (scope : List RepeatableLevel) : Except ActualRowEnvironmentError (List Env) :=
+  model.actualRowEnvironmentsIn checked.source.toDocument.rowsAtLevel scope
+
+@[csimp] theorem actualRowEnvironments_eq_fast : @actualRowEnvironments = @actualRowEnvironmentsFast := by
+  funext model checked scope
+  simp only [actualRowEnvironments, actualRowEnvironmentsFast, FlatModel.actualRowEnvironments,
+    DocumentData.toDocument]
+  rfl
 
 /-- Whether one target-row environment lies beyond a declared capacity on any of its axes.
 
@@ -542,14 +600,20 @@ def withFullValidationOccupancy (checked : CheckedDocument model) : CheckedDocum
   { checked with
     occupancy? := some ⟨.of model checked.source.instantiatedRows checked.checkedCells, rfl⟩ }
 
+/-- The view whose filter rows are `rows`, with its depth maxima rebuilt over them. -/
+def withFilterRows (checked : CheckedDocument model) (rows : List RowAddr) : CheckedDocument model :=
+  { checked with
+    filterRows := some rows
+    filterDepths := .of (some (Thunk.mk fun _ => .of model.levelDepths rows)) }
+
 /-- Set the whole-program calculation cache's row visibility. Include targets as well as every
 static operand, even an operand behind an unevaluated branch (CalculationCommand). An outer
 programme already owns an explicit view; executing a subplan must not narrow that cache. -/
 def withComputationFilterRows (checked : CheckedDocument model)
     (relevant : FieldId → Bool) : CheckedDocument model :=
   if checked.filterRows.isSome then checked else
-  { checked with filterRows := some (checked.source.instantiatedRows.filter fun row =>
-      model.fields.any fun field => relevant field.id && field.repeatableScope.contains row.group) }
+  checked.withFilterRows (checked.source.instantiatedRows.filter fun row =>
+    model.fields.any fun field => relevant field.id && field.repeatableScope.contains row.group)
 
 /-- The repeatable levels of the fields `relevant` selects, whose instantiated rows
 `withComputationFilterRows` keeps. They depend on the model and the selection alone, so a caller running
@@ -562,8 +626,20 @@ def computationFilterLevels (model : FlatModel) (relevant : FieldId → Bool) : 
 def withComputationFilterLevels (checked : CheckedDocument model)
     (levels : List RepeatableLevel) : CheckedDocument model :=
   if checked.filterRows.isSome then checked else
-  { checked with filterRows := some (checked.source.instantiatedRows.filter fun row =>
-      levels.contains row.group) }
+  checked.withFilterRows (checked.source.instantiatedRows.filter fun row => levels.contains row.group)
+
+/-- `withComputationFilterLevels` testing each row's level against a key set of the levels: testing it
+against the list cost rows × levels per document (scaling guard, 2026-11-16). -/
+def withComputationFilterLevelsFast (checked : CheckedDocument model)
+    (levels : List RepeatableLevel) : CheckedDocument model :=
+  if checked.filterRows.isSome then checked else
+  let kept := KeySet.of levels
+  checked.withFilterRows (checked.source.instantiatedRows.filter fun row => kept.contains row.group)
+
+@[csimp] theorem withComputationFilterLevels_eq_fast :
+    @withComputationFilterLevels = @withComputationFilterLevelsFast := by
+  funext model checked levels
+  simp only [withComputationFilterLevels, withComputationFilterLevelsFast, KeySet.contains_of]
 
 theorem withComputationFilterRows_eq_levels (checked : CheckedDocument model) (relevant : FieldId → Bool) :
     checked.withComputationFilterRows relevant =
@@ -571,7 +647,7 @@ theorem withComputationFilterRows_eq_levels (checked : CheckedDocument model) (r
   unfold withComputationFilterRows withComputationFilterLevels computationFilterLevels
   split
   · rfl
-  · congr 2
+  · congr 1
     apply List.filter_congr
     intro row _
     apply Bool.eq_iff_iff.mpr

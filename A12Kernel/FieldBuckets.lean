@@ -7,7 +7,7 @@ module
 A fold of keyed entries into one array slot per key below a bound, so a membership question about one key
 reads one slot instead of scanning the whole list. `mem_bucketsOf` relates a slot back to the list, which
 lets a hot path read the buckets while proofs and kernel-reduced cases keep the list form
-([LF228](../../docs/LEAN-FINDINGS.md)). -/
+([LF228](../docs/LEAN-FINDINGS.md)). -/
 
 namespace A12Kernel
 

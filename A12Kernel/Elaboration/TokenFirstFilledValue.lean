@@ -182,8 +182,8 @@ private def scanCheckedFirstFilledTokenOperand
       let selected ← match source.filter with
         | none => pure resolved.environments
         | some filter => do
-            let candidates ← model.filterEnvironments source.source.path
-              (document.filterRows.getD document.instantiatedRows) outer
+            let candidates ← model.filterEnvironmentsIn source.source.path
+              document outer
             filter.condition.selectEnvironmentsResolving
               ({ read := model.filterRead document starRead, world } : CorrelationContext).asStarResolving outer
               candidates

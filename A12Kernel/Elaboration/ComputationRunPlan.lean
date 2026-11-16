@@ -1,7 +1,7 @@
 module
 
 public import A12Kernel.Document
-public import A12Kernel.Elaboration.FieldBuckets
+public import A12Kernel.FieldBuckets
 
 @[expose] public section
 

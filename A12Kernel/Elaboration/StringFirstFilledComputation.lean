@@ -55,8 +55,8 @@ def computationSelection (document : Document) (outer : Env)
       match source.filter with
       | none => pure (.rows resolved.environments resolved.domain.hasOpenTail classify)
       | some having => do
-          let candidates ← model.filterEnvironments source.source.path
-            (document.filterRows.getD document.instantiatedRows) outer
+          let candidates ← model.filterEnvironmentsIn source.source.path
+            document outer
           let read := model.filterRead document read
           pure (.filtered having.condition
             (({ read, world, storedText := filterStoredText, numberText := filterNumberText } : CorrelationContext).withModelComputationGroups model document) candidates

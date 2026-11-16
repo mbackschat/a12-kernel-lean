@@ -200,7 +200,7 @@ where
       | name :: rest =>
           let path := prefix_ ++ [name]
           if isPartial && leaf.isEmpty && rest.isEmpty then [name]
-          else if model.repeatableGroups.any (·.path == path) then
+          else if model.declaresRepeatableGroupAt path then
             let label := match coordinates.head? with
               | some (.concrete index) => if index == 1 && !isPartial then name else s!"{name}[{index}]"
               | some .wildcard => s!"{name}[0]"

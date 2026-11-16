@@ -1,7 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
-public import A12Kernel.Elaboration.FieldBuckets
+public import A12Kernel.FieldBuckets
 
 @[expose] public section
 
@@ -20,8 +20,6 @@ namespace A12Kernel
 /-- The slot key of a cell address. -/
 def CellAddr.slotKey (address : CellAddr) : Nat := (hash (address.field, address.path)).toNat
 
-/-- The slot key of a row address. -/
-def RowAddr.slotKey (row : RowAddr) : Nat := (hash (row.group, row.path)).toNat
 
 /-- A document's placed cells and instantiated rows, each filed by its address's slot key. -/
 structure CheckedCellIndex where

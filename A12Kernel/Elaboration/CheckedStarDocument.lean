@@ -30,6 +30,23 @@ def FlatModel.filterRead (model : FlatModel) (document : Document)
           if (repeatableAncestorRowsFor declaration.repeatableScope path).all document.instantiatedRows.contains
           then read environment field else checkAdmittedRawCell .empty
 
+/-- `filterRead` testing each ancestor row through the document's row table: a filtered star read every
+candidate's ancestors against every row of the document (scaling guard, 2026-11-16). -/
+def FlatModel.filterReadFast (model : FlatModel) (document : Document)
+    (read : Env → FieldId → CheckedCell) (environment : Env) (field : FieldId) : CheckedCell :=
+  match (model.lookupUniqueId field).toOption with
+  | none => malformedCheckedCell
+  | some declaration => match (environment.pathForScope declaration.repeatableScope).toOption with
+      | none => malformedCheckedCell
+      | some path =>
+          if (repeatableAncestorRowsFor declaration.repeatableScope path).all document.hasRow
+          then read environment field else checkAdmittedRawCell .empty
+
+@[csimp] theorem FlatModel.filterRead_eq_fast : @filterRead = @filterReadFast := by
+  funext model document read environment field
+  simp only [filterRead, filterReadFast, Document.hasRow]
+  rfl
+
 
 /-- Raw-document consumers retain filter failures in their existing addressing channel. Missing
 capabilities refuse at the reached leaf rather than turning a failed filter into UNKNOWN. -/
@@ -664,16 +681,14 @@ require that coordinate to be a stored row. -/
 def filterEnvironments (source : CheckedStarFieldPath model)
     (checked : CheckedDocument model) (outer : Env) (sparse : Bool := true) :
     Except CheckedAddressingError (List Env) :=
-  model.filterEnvironments source.path
-    (checked.filterRows.getD checked.source.instantiatedRows) outer sparse |>.mapError .addressing
+  model.filterEnvironmentsIn source.path checked.readDocument outer sparse |>.mapError .addressing
 
 /-- Sparse-capable consumers retain the policy alongside candidates so filter rejection can
 preserve initialization/reset search rather than collapsing to occupied physical leaves. -/
 def filterTraversal (source : CheckedStarFieldPath model)
     (checked : CheckedDocument model) (outer : Env) (mode : FilterTraversalMode := .sparse) :
     Except CheckedAddressingError FilterTraversal :=
-  model.filterTraversal source.path
-    (checked.filterRows.getD checked.source.instantiatedRows) outer mode |>.mapError .addressing
+  model.filterTraversalIn source.path checked.readDocument outer mode |>.mapError .addressing
 
 /-- The caller selects traversal policy and payload consumption; the shared iterator owns
 successor lookahead. Uniqueness and membership use the same addressed validation reads. -/

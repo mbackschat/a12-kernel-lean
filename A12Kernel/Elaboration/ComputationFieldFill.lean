@@ -96,8 +96,8 @@ private def scanStar (traversalMode : FilterTraversalMode) (kind : ScanKind) (co
             let some rows ← (path.declaredEnvironments? context.row).mapError .addressing
               | throw .declaredCapacityRequired
             pure { candidates := rows }
-        | _ => (model.filterTraversal path
-            (addressed.document.filterRows.getD addressed.document.instantiatedRows) context.row traversalMode).mapError .addressing
+        | _ => (model.filterTraversalIn path
+            addressed.document context.row traversalMode).mapError .addressing
       let read := model.filterRead addressed.document
       filter.condition.scanComputationResolving
         (({

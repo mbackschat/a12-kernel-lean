@@ -2,7 +2,7 @@ module
 
 public import Lean.Data.Json
 public import A12Kernel.Elaboration.DeclarationAdmission
-public import A12Kernel.Elaboration.FieldBuckets
+public import A12Kernel.FieldBuckets
 public import A12Kernel.Reference.Dm.ElementBinding
 public import A12Kernel.Reference.Dm.ModelFrame
 

@@ -33,8 +33,8 @@ private def CheckedFieldFillOperand.countComputation (operand : CheckedFieldFill
       if let some filter := source.filter then
         let some addressed := context.addressed
           | throw (.guardBinding (.fieldFill .contextRequired))
-        let traversal ← (model.filterTraversal source.source.path
-          (addressed.document.filterRows.getD addressed.document.instantiatedRows) context.row).mapError
+        let traversal ← (model.filterTraversalIn source.source.path
+          addressed.document context.row).mapError
           (NumericComputationFault.guardBinding ∘ ComputationConditionError.fieldFill ∘ ComputationFillError.addressing)
         let result ← (filter.condition.scanComputationResolving
           (({

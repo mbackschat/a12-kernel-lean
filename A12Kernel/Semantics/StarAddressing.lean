@@ -249,15 +249,41 @@ end ResolvedStarTopology
 
 namespace Document
 
-private def rowWithWrongDepth? (document : Document) (axis : StarAxis) (depth : Nat) : Option RowAddr :=
+@[no_expose] def rowWithWrongDepth? (document : Document) (axis : StarAxis) (depth : Nat) : Option RowAddr :=
   document.instantiatedRows.find? fun row => row.group == axis.level && row.path.length != depth
 
-private def orphanRow? (document : Document) (axis : StarAxis) (parentLevel : RepeatableLevel) (depth : Nat) : Option RowAddr :=
+@[no_expose] def orphanRow? (document : Document) (axis : StarAxis) (parentLevel : RepeatableLevel) (depth : Nat) : Option RowAddr :=
   document.instantiatedRows.find? fun row =>
     row.group == axis.level && !document.instantiatedRows.contains {
       group := parentLevel
       path := row.path.take (depth - 1)
     }
+
+/-- `rowWithWrongDepth?` over the rows at the axis's level. Validating an operand's rows scanned every row
+of the document per axis, and a computation run resolves operands per step (scaling guard, 2026-11-16). -/
+@[no_expose] def rowWithWrongDepthFast? (document : Document) (axis : StarAxis) (depth : Nat) : Option RowAddr :=
+  (document.rowsAtLevel axis.level).find? (·.path.length != depth)
+
+@[csimp] theorem rowWithWrongDepth?_eq_fast : @rowWithWrongDepth? = @rowWithWrongDepthFast? := by
+  funext document axis depth
+  simp only [rowWithWrongDepth?, rowWithWrongDepthFast?, Document.rowsAtLevel, List.find?_filter]
+  congr 1
+  funext row
+  by_cases atLevel : row.group = axis.level <;> by_cases same : row.path.length = depth <;>
+    simp [atLevel, same]
+
+/-- `orphanRow?` over the rows at the axis's level, testing each parent through the row table. -/
+@[no_expose] def orphanRowFast? (document : Document) (axis : StarAxis) (parentLevel : RepeatableLevel) (depth : Nat) :
+    Option RowAddr :=
+  (document.rowsAtLevel axis.level).find? fun row =>
+    !document.hasRow { group := parentLevel, path := row.path.take (depth - 1) }
+
+@[csimp] theorem orphanRow?_eq_fast : @orphanRow? = @orphanRowFast? := by
+  funext document axis parentLevel depth
+  simp only [orphanRow?, orphanRowFast?, Document.rowsAtLevel, Document.hasRow, List.find?_filter]
+  congr 1
+  funext row
+  by_cases atLevel : row.group = axis.level <;> simp [atLevel]
 
 private def validateRows (document : Document) :
     List StarAxis → Nat → Option RepeatableLevel → Except StarAddressingError Unit
@@ -274,7 +300,7 @@ private def validateRows (document : Document) :
           | none => pure ()
       validateRows document axes (depth + 1) (some axis.level)
 
-private def coordinatesAt (document : Document) (level : RepeatableLevel) (parent : List Nat) : List Nat :=
+@[no_expose] def coordinatesAt (document : Document) (level : RepeatableLevel) (parent : List Nat) : List Nat :=
   document.instantiatedRows.filterMap fun row =>
     if row.group == level && row.path.take parent.length == parent then
       match row.path.drop parent.length with
@@ -282,6 +308,23 @@ private def coordinatesAt (document : Document) (level : RepeatableLevel) (paren
       | _ => none
     else
       none
+
+/-- `coordinatesAt` over the rows at `level`. -/
+@[no_expose] def coordinatesAtFast (document : Document) (level : RepeatableLevel) (parent : List Nat) : List Nat :=
+  (document.rowsAtLevel level).filterMap fun row =>
+    if row.path.take parent.length == parent then
+      match row.path.drop parent.length with
+      | [coordinate] => some coordinate
+      | _ => none
+    else
+      none
+
+@[csimp] theorem coordinatesAt_eq_fast : @coordinatesAt = @coordinatesAtFast := by
+  funext document level parent
+  simp only [coordinatesAt, coordinatesAtFast, Document.rowsAtLevel, List.filterMap_filter]
+  congr
+  funext row
+  by_cases atLevel : row.group == level <;> simp [atLevel]
 
 private def expectedCoordinates (count : Nat) : List Nat :=
   (List.range count).map (· + 1)
@@ -419,8 +462,7 @@ def StarAxes.resolveOperandExtent (axes : List StarAxis) (document : Document)
   let scope := axes.map (·.level)
   let path ← (outer.pathForScope scope).mapError (·.toStarAddressingError)
   let environment := scope.zip path
-  let instantiated := document.instantiatedRows.any fun row =>
-    row.group == scope.getLast?.getD 0 && row.path == path
+  let instantiated := document.hasRow { group := scope.getLast?.getD 0, path }
   return (if instantiated && !StarAxes.environmentOverLimit axes environment then [environment] else [], false)
 
 /-- A successful checked star resolution constructs its hierarchical tree and ordered leaf environments from the same named axes and exact bound outer prefix. -/

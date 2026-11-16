@@ -493,8 +493,8 @@ private def scanEnumerationFirstFilledOperand
             (state.enterSelection resolved.environments.isEmpty
               resolved.domain.hasOpenTail false))
       | some having => do
-          let candidates ← model.filterEnvironments source.source.path
-            (document.filterRows.getD document.instantiatedRows) outer
+          let candidates ← model.filterEnvironmentsIn source.source.path
+            document outer
           (scanFilteredEnumerationFirstFilledStar document (world := direct.world) source having filterRead
             starRead outer resolved candidates state).mapError (fun
               | .calendarUnavailable => .unsupportedDateCalendar

@@ -115,8 +115,8 @@ private def scanStar (project : Value → Option α) (overlaps : α → α → B
       let mode : FilterTraversalMode := match state with
         | .anyPair _ => .dense
         | .against _ => .sparse
-      let traversal ← (model.filterTraversal path.path
-        (contextRead.document.filterRows.getD contextRead.document.instantiatedRows) context.row mode).mapError .addressing
+      let traversal ← (model.filterTraversalIn path.path
+        contextRead.document context.row mode).mapError .addressing
       let read := fun row => model.filterRead contextRead.document contextRead.read row field
       having.scanComputationResolving
         (({

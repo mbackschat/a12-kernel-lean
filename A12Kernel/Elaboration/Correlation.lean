@@ -832,8 +832,8 @@ def resolvedValidationHavingValueListSide (checked : CheckedStarFieldPath model)
     (world : Option World := none) (traversalMode : FilterTraversalMode := .requireSmall) :
     Except StarAddressingError (ResolvedValueListSide kind) := do
   let resolved ← checked.path.resolveInCapacity document outer
-  let traversal ← model.filterTraversal checked.path
-    (document.filterRows.getD document.instantiatedRows) outer traversalMode
+  let traversal ← model.filterTraversalIn checked.path
+    document outer traversalMode
   let selected ← having.selectEnvironmentsResolving
     ({ read := model.filterRead document filterRead, world } : CorrelationContext).asStarResolving outer traversal.candidates traversal.occupancy
   pure {

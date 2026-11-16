@@ -1,7 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
-public import A12Kernel.Elaboration.FieldBuckets
+public import A12Kernel.FieldBuckets
 
 public section
 

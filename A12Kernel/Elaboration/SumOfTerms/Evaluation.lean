@@ -81,8 +81,8 @@ private def validationRows (checked : CheckedSumOfTerms model) (document : Check
   match checked.filter with
   | none => pure topology.environments
   | some filter => do
-      let traversal ← (model.filterTraversal checked.source.path
-        (document.filterRows.getD document.source.instantiatedRows) outer .sparse).mapError .addressing
+      let traversal ← (model.filterTraversalIn checked.source.path document.readDocument outer .sparse).mapError
+        .addressing
       let selected ← filter.condition.selectEnvironmentsResolving
         (document.resolvingCorrelationContextWithRead document.readDeclared world) outer
         traversal.candidates traversal.occupancy
@@ -179,8 +179,8 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
         | .inr result => return result
       pure (.value total)
   | some filter =>
-      let traversal ← (model.filterTraversal checked.source.path
-        (document.filterRows.getD document.instantiatedRows) outer .requireSmall).mapError addressing
+      let traversal ← (model.filterTraversalIn checked.source.path
+        document outer .requireSmall).mapError addressing
       match ← filter.condition.scanComputationResolving filterContext outer step traversal.candidates 0
           traversal.occupancy with
       | .exhausted total => pure (.value total)

@@ -10,7 +10,7 @@ public import A12Kernel.Semantics.CheckedEnumeration
 public import A12Kernel.Semantics.StringFieldPolicy
 public import A12Kernel.Semantics.NumericTarget
 public import A12Kernel.Elaboration.NumericScale
-public import A12Kernel.Elaboration.FieldBuckets
+public import A12Kernel.FieldBuckets
 
 @[expose] public section
 
@@ -472,6 +472,10 @@ structure FlatLookup where
   byGroupPath_eq : byGroupPath = slotted slots (fun group => (hash group.path).toNat) repeatableGroups
   byLevel : Array (List RepeatableGroupDecl)
   byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
+  /-- Each repeatable group's level with its model depth, in declaration order; one list per model, so a
+  table built from it can be recognised by a pointer test (`FilterDepthTable`). -/
+  levelDepths : List (RepeatableLevel × Nat)
+  levelDepths_eq : levelDepths = repeatableGroups.map fun group => (group.level, group.path.length)
   /-- Every field under each prefix of its group path, so a group's subtree reads one slot. -/
   subtreeFields : Array (List (GroupPath × FlatFieldDecl))
   subtreeFields_eq : subtreeFields = slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.groupPath) fields)
@@ -491,6 +495,8 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   byGroupPath_eq := rfl
   byLevel := _
   byLevel_eq := rfl
+  levelDepths := _
+  levelDepths_eq := rfl
   subtreeFields := _
   subtreeFields_eq := rfl
 

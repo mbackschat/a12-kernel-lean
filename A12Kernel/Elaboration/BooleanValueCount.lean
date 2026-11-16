@@ -688,8 +688,8 @@ def resolvedComputationSide
           pure (.inl (resolved.toResolvedSide
             (starCellAt source .computation starRead)))
       | some having =>
-          let traversal ← model.filterTraversal source.source.path
-            (document.filterRows.getD document.instantiatedRows) outer .dense
+          let traversal ← model.filterTraversalIn source.source.path
+            document outer .dense
           let filterContext := ({ read := model.filterRead document filterRead, storedText := filterStoredText, numberText := filterNumberText, world } : CorrelationContext).withModelComputationGroups model document
           let consume := fun cells environment =>
             match starCellAt source .computation (model.filterRead document starRead) environment with

@@ -517,7 +517,8 @@ theorem checkedStarFieldPath_havingFailureBeforeClassification
     (failure : having.selectEnvironmentsResolving
       ({ read := model.filterRead document read, world } : CorrelationContext).asStarResolving outer candidates = .error error) :
     checked.resolvedValidationHavingValueListSide document outer having read classify world = .error error := by
-  simp only [CheckedStarFieldPath.resolvedValidationHavingValueListSide, topology, domain, bind, Except.bind]
+  simp only [CheckedStarFieldPath.resolvedValidationHavingValueListSide, topology, FlatModel.filterTraversalIn_eq,
+    domain, bind, Except.bind]
   rw [failure]
 
 private theorem correlatedKeeps_eq_true_iff (star : SingleCorrelatedStar)

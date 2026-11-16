@@ -650,8 +650,8 @@ private def computationSide (operation : CheckedTemporalDistinctCountRun model)
       match filter with
       | none => pure (.inl (resolved.toResolvedSide read))
       | some having => do
-          let traversal ← model.filterTraversal path.path
-            (document.filterRows.getD document.instantiatedRows) outer
+          let traversal ← model.filterTraversalIn path.path
+            document outer
           let read := fun environment => project (model.filterRead document starRead environment source.declaration.id)
           let consume := fun cells environment => match read environment with
             | .unknown cause => .inr cause

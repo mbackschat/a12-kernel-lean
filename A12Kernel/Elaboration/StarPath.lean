@@ -27,19 +27,83 @@ def FlatModel.filterDepthMaximum (model : FlatModel) (rows : List RowAddr)
           max maximum (row.path.getLast?.getD 1) else maximum
       | none => maximum) 1
 
+theorem FlatModel.depthIn_levelDepths (model : FlatModel) (level : RepeatableLevel) :
+    FilterDepthTable.depthIn model.levelDepths level = (model.repeatableGroupAtLevel? level).map (·.path.length) := by
+  rw [levelDepths_eq]
+  simp [FilterDepthTable.depthIn, repeatableGroupAtLevel?, List.find?_map, Function.comp_def]
+
+/-- `filterDepthMaximum` read from the maxima built over the model's level depths. -/
+theorem FlatModel.filterDepthMaximum_eq_table (model : FlatModel) (rows : List RowAddr) (level : RepeatableLevel) :
+    model.filterDepthMaximum rows level =
+      match model.repeatableGroupAtLevel? level with
+      | none => 1
+      | some group => FilterDepthTable.maximumIn (FilterDepthTable.build model.levelDepths rows) group.path.length := by
+  unfold filterDepthMaximum
+  cases model.repeatableGroupAtLevel? level with
+  | none => rfl
+  | some group =>
+      simp only
+      rw [FilterDepthTable.maximumIn_build]
+      congr 1
+      funext maximum row
+      rw [depthIn_levelDepths]
+      cases model.repeatableGroupAtLevel? row.group <;> rfl
+
+/-- `filterDepthMaximum` over a document's filter rows: its evaluation view's, or else all its rows. -/
+def FlatModel.filterDepthMaximumIn (model : FlatModel) (document : Document) (level : RepeatableLevel) : Nat :=
+  model.filterDepthMaximum (document.filterRows.getD document.instantiatedRows) level
+
+/-- `filterDepthMaximumIn` read from the document's depth table when it was built for this model's depths and
+the document's filter rows. A consumer resolving a filtered star per step or per row folded over every row of
+the document per call, which grew a computation run with the model's size squared (scaling guard,
+2026-11-16). -/
+def FlatModel.filterDepthMaximumInFast (model : FlatModel) (document : Document) (level : RepeatableLevel) : Nat :=
+  document.filterDepths.read
+    (fun cached =>
+      match cached with
+      | some table =>
+          if table.get.BuiltFrom model.levelDepths (document.filterRows.getD document.instantiatedRows) then
+            match model.repeatableGroupAtLevel? level with
+            | none => 1
+            | some group => FilterDepthTable.maximumIn table.get.maxima group.path.length
+          else model.filterDepthMaximum (document.filterRows.getD document.instantiatedRows) level
+      | none => model.filterDepthMaximum (document.filterRows.getD document.instantiatedRows) level)
+    (fun _ => model.filterDepthMaximum (document.filterRows.getD document.instantiatedRows) level) (by
+      intro cached
+      split
+      · next table =>
+          split
+          · next built => rw [table.get.maxima_eq, built.1, built.2, filterDepthMaximum_eq_table]
+          · rfl
+      · rfl)
+
+@[csimp] theorem FlatModel.filterDepthMaximumIn_eq_fast : @filterDepthMaximumIn = @filterDepthMaximumInFast := by
+  funext model document level
+  rw [filterDepthMaximumInFast, Cache.read_eq, filterDepthMaximumIn]
+
 def FlatModel.filterEnvironments (model : FlatModel) (path : StarPath)
     (rows : List RowAddr) (outer : Env) (sparse : Bool := false) :
     Except StarAddressingError (List Env) :=
   path.boundedFilterEnvironments outer (model.filterDepthMaximum rows) sparse
 
-/-- Construct the consumer's traversal before evaluating its filter. Sparse consumers retain
-occupancy for the predicate-dependent cursor; unresolved policies refuse large domains. -/
-def FlatModel.filterTraversal (model : FlatModel) (path : StarPath)
+/-- `filterEnvironments` over a document's filter rows, its depth maxima read from the document's table. -/
+def FlatModel.filterEnvironmentsIn (model : FlatModel) (path : StarPath)
+    (document : Document) (outer : Env) (sparse : Bool := false) :
+    Except StarAddressingError (List Env) :=
+  path.boundedFilterEnvironments outer (model.filterDepthMaximumIn document) sparse
+
+theorem FlatModel.filterEnvironmentsIn_eq (model : FlatModel) (path : StarPath) (document : Document)
+    (outer : Env) (sparse : Bool) :
+    model.filterEnvironmentsIn path document outer sparse =
+      model.filterEnvironments path (document.filterRows.getD document.instantiatedRows) outer sparse := rfl
+
+/-- `filterTraversal` with its depth maxima supplied. -/
+def FlatModel.filterTraversalWith (model : FlatModel) (path : StarPath) (maximum : RepeatableLevel → Nat)
     (rows : List RowAddr) (outer : Env) (mode : FilterTraversalMode := .sparse) :
     Except StarAddressingError FilterTraversal := do
   if mode == .requireSmall then
-    return { candidates := ← model.filterEnvironments path rows outer true }
-  let candidates ← model.filterEnvironments path rows outer
+    return { candidates := ← path.boundedFilterEnvironments outer maximum true }
+  let candidates ← path.boundedFilterEnvironments outer maximum false
   if mode == .dense || candidates.length ≤ 100 then return { candidates }
   let some axis := path.axes.getLast? | throw (.unsupportedGroupOperand [])
   let some group := model.repeatableGroupAtLevel? axis.level
@@ -51,6 +115,25 @@ def FlatModel.filterTraversal (model : FlatModel) (path : StarPath)
     pure (model.groupCoordinates rowGroup.path
       ((model.repeatableScopeForGroupPath rowGroup.path).zip row.path))
   pure { candidates, occupancy := some { levels, occupied } }
+
+/-- Construct the consumer's traversal before evaluating its filter. Sparse consumers retain
+occupancy for the predicate-dependent cursor; unresolved policies refuse large domains. -/
+def FlatModel.filterTraversal (model : FlatModel) (path : StarPath)
+    (rows : List RowAddr) (outer : Env) (mode : FilterTraversalMode := .sparse) :
+    Except StarAddressingError FilterTraversal :=
+  model.filterTraversalWith path (model.filterDepthMaximum rows) rows outer mode
+
+/-- `filterTraversal` over a document's filter rows, its depth maxima read from the document's table. -/
+def FlatModel.filterTraversalIn (model : FlatModel) (path : StarPath)
+    (document : Document) (outer : Env) (mode : FilterTraversalMode := .sparse) :
+    Except StarAddressingError FilterTraversal :=
+  model.filterTraversalWith path (model.filterDepthMaximumIn document)
+    (document.filterRows.getD document.instantiatedRows) outer mode
+
+theorem FlatModel.filterTraversalIn_eq (model : FlatModel) (path : StarPath) (document : Document)
+    (outer : Env) (mode : FilterTraversalMode) :
+    model.filterTraversalIn path document outer mode =
+      model.filterTraversal path (document.filterRows.getD document.instantiatedRows) outer mode := rfl
 
 /-- One decoded group-path segment with its authored wildcard marker. -/
 structure SurfaceStarGroupSegment where

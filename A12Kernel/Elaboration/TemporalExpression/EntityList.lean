@@ -84,7 +84,7 @@ private def readStar (phase : Phase) (context : ScalarComputationContext)
   let resolved ← (source.path.resolveInCapacity contextRead.document context.row).mapError (fun _ => .calendarUnavailable)
   let fieldRead := if filter.isSome then model.filterRead contextRead.document contextRead.read else contextRead.read
   let traversal ← if filter.isSome then
-      (model.filterTraversal source.path (contextRead.document.filterRows.getD contextRead.document.instantiatedRows) context.row).mapError
+      (model.filterTraversalIn source.path contextRead.document context.row).mapError
         (ScalarTemporalEvaluationFault.addressing ∘ CheckedAddressingError.addressing)
     else pure ({ candidates := resolved.environments } : FilterTraversal)
   let read := fun row => readField model phase source.declaration (fieldRead row source.declaration.id)

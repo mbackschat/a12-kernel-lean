@@ -51,6 +51,17 @@ theorem FlatModel.viaLookup_eq (model : FlatModel) (fast : FlatLookup → β) (s
       · next built => exact agree _ built.1 built.2
       · rfl
 
+/-- Each repeatable group's level with its model depth, in declaration order. -/
+def FlatModel.levelDepths (model : FlatModel) : List (RepeatableLevel × Nat) :=
+  model.viaLookup (·.levelDepths)
+    (fun _ => model.repeatableGroups.map fun group => (group.level, group.path.length)) (by
+      intro tables _ groups
+      rw [tables.levelDepths_eq, groups])
+
+theorem FlatModel.levelDepths_eq (model : FlatModel) :
+    model.levelDepths = model.repeatableGroups.map fun group => (group.level, group.path.length) :=
+  viaLookup_eq ..
+
 /-- The fields declaring `id`, in declaration order. -/
 def FlatModel.fieldsWithId (model : FlatModel) (id : FieldId) : List FlatFieldDecl :=
   model.viaLookup (fun tables => (tables.byId.getD (id % tables.slots) []).filter (·.id == id))

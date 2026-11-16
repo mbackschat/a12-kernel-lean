@@ -136,8 +136,8 @@ private def scanCheckedFirstFilledNumberOperandWith
           resolved.domain.hasOpenTail false))
   | .starHaving source => do
       let resolved ← source.source.source.path.resolveInCapacity document outer
-      let candidates ← model.filterEnvironments source.source.source.path
-        (document.filterRows.getD document.instantiatedRows) outer
+      let candidates ← model.filterEnvironmentsIn source.source.source.path
+        document outer
       let selected ← source.having.selectEnvironmentsResolving
         ({ read := model.filterRead document filterRead, world := direct.world } : CorrelationContext).asStarResolving
         outer candidates
@@ -212,8 +212,8 @@ private def CheckedNumberEntityOperand.computationSelection
         (source.checkedValueListCellAt .computation starRead))
   | .starHaving source => do
       let resolved ← source.source.source.path.resolveInCapacity document outer
-      let candidates ← model.filterEnvironments source.source.source.path
-        (document.filterRows.getD document.instantiatedRows) outer
+      let candidates ← model.filterEnvironmentsIn source.source.source.path
+        document outer
       pure (.filtered source.having (({ read := model.filterRead document filterRead, storedText := filterStoredText, numberText := filterNumberText, world := direct.world } : CorrelationContext).withModelComputationGroups model document) candidates
         resolved.domain.hasOpenTail (source.source.checkedValueListCellAt .computation (model.filterRead document starRead)))
   -- The group's cells in the shared walk's declaration-major index order: every row of one

@@ -294,8 +294,8 @@ private def scanNumber (context : ScalarComputationContext)
       pure (scanCells consume side.cells state)
   | .starHaving source =>
       let addressed ← addressed context
-      let traversal ← (model.filterTraversal source.source.source.path
-        (addressed.document.filterRows.getD addressed.document.instantiatedRows) context.row traversalMode).mapError .addressing
+      let traversal ← (model.filterTraversalIn source.source.source.path
+        addressed.document context.row traversalMode).mapError .addressing
       (source.having.scanComputation (({ read := model.filterRead addressed.document filterRead, storedText := filterStoredText, numberText := filterNumberText, world := context.world } : CorrelationContext).withModelComputationGroups model addressed.document) context.row
         (fun state environment => consume state
           (source.source.checkedValueListCellAt .computation (model.filterRead addressed.document addressed.read) environment))
@@ -324,8 +324,8 @@ private def scanToken (context : ScalarComputationContext)
       | none => pure (scanCells consume
           (resolved.toResolvedSide (source.valueListCellAt .computation addressed.read)).cells state)
       | some having => do
-          let traversal ← (model.filterTraversal source.source.path
-            (addressed.document.filterRows.getD addressed.document.instantiatedRows) context.row traversalMode).mapError .addressing
+          let traversal ← (model.filterTraversalIn source.source.path
+            addressed.document context.row traversalMode).mapError .addressing
           (having.condition.scanComputation (({ read := model.filterRead addressed.document filterRead, storedText := filterStoredText, numberText := filterNumberText, world := context.world } : CorrelationContext).withModelComputationGroups model addressed.document) context.row
           (fun state environment => consume state
             (source.valueListCellAt .computation (model.filterRead addressed.document addressed.read) environment))
@@ -397,8 +397,8 @@ private def firstSelectedComparison (context : ScalarComputationContext)
           | none => ordinary ()
           | some having => do
               let addressed ← addressed context
-              let traversal ← (model.filterTraversal source.source.path
-                (addressed.document.filterRows.getD addressed.document.instantiatedRows) context.row .dense).mapError .addressing
+              let traversal ← (model.filterTraversalIn source.source.path
+                addressed.document context.row .dense).mapError .addressing
               let scanned ← (having.condition.scanComputation
                 (({ read := model.filterRead addressed.document filterRead, storedText := filterStoredText,
                     numberText := filterNumberText, world := context.world } : CorrelationContext).withModelComputationGroups model addressed.document) context.row
@@ -485,8 +485,8 @@ private def scanTemporal (context : ScalarComputationContext)
       match filter with
       | none => scanTemporalSlots read resolved.environments seen
       | some having => do
-          let candidates ← (model.filterEnvironments path.path
-            (contextRead.document.filterRows.getD contextRead.document.instantiatedRows) context.row requireSmall).mapError .addressing
+          let candidates ← (model.filterEnvironmentsIn path.path
+            contextRead.document context.row requireSmall).mapError .addressing
           let read := fun row => temporalIdentity source.declaration.id
             (model.filterRead contextRead.document contextRead.read row source.declaration.id) (contextRead.storedText row source.declaration.id)
           having.scanComputationResolving
