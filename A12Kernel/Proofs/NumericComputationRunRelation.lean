@@ -4,12 +4,10 @@ public import A12Kernel.Elaboration.NumericComputation.RunRelation
 public import A12Kernel.Proofs.ComputationRunPlan
 public import A12Kernel.Proofs.ComputationGroupDependency
 public import A12Kernel.Proofs.NumericComputationRun
-public import A12Kernel.Proofs.FieldId
 import all A12Kernel.Elaboration.NumericComputation.RunRelation
 import all A12Kernel.Proofs.ComputationRunPlan
 import all A12Kernel.Proofs.ComputationGroupDependency
 import all A12Kernel.Proofs.NumericComputationRun
-import all A12Kernel.Proofs.FieldId
 
 @[expose] public section
 

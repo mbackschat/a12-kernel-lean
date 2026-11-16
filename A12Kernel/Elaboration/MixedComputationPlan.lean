@@ -136,6 +136,8 @@ structure MixedProducerMemo (dependencies : MixedComputationStep model compilePa
   step : MixedComputationStep model compilePattern
   producers : Option KeySet
   agree : ∀ set, producers = some set → dependencies step = set.contains
+  producerIds : Option (List FieldId)
+  idsAgree : ∀ ids, producerIds = some ids → dependencies step = ids.contains
 
 namespace MixedProducerMemo
 
@@ -155,12 +157,20 @@ def of (steps : List (MixedComputationStep model compilePattern)) (step : MixedC
     MixedProducerMemo (mixedComputationDependencies steps) :=
   match listed : step.producerIds? with
   | some ids =>
-      { step, producers := some (KeySet.of ids)
+      { step, producers := some (KeySet.of ids), producerIds := some ids
         agree := fun set same => by
           cases same; funext field
           rw [KeySet.contains_of]
+          exact MixedComputationStep.requiresProducer_eq_producerIds listed _ field
+        idsAgree := fun ids' same => by
+          cases same; funext field
           exact MixedComputationStep.requiresProducer_eq_producerIds listed _ field }
-  | none => { step, producers := none, agree := fun _ same => by cases same }
+  | none => { step, producers := none, agree := fun _ same => by cases same
+              producerIds := none, idsAgree := fun _ same => by cases same }
+
+theorem requires_listed (memo : MixedProducerMemo dependencies) (ids : List FieldId)
+    (listed : memo.producerIds = some ids) (field : FieldId) : memo.requires field = ids.contains field := by
+  rw [memo.requires_eq, memo.idsAgree ids listed]
 
 theorem map_of_step (steps listed : List (MixedComputationStep model compilePattern)) :
     (listed.map (of steps)).map (·.step) = listed := by
@@ -178,15 +188,20 @@ def mixedComputationOrder (steps : List (MixedComputationStep model compilePatte
     List (MixedComputationStep model compilePattern) :=
   computationAuthoredOrder MixedComputationStep.targetField (mixedComputationDependencies steps) steps.length steps
 
+/-- `mixedComputationOrder` over the steps' memos, testing a listed step against the pending targets' counts. -/
 def mixedComputationOrderFast (steps : List (MixedComputationStep model compilePattern)) :
     List (MixedComputationStep model compilePattern) :=
-  (computationAuthoredOrder (MixedComputationStep.targetField ∘ MixedProducerMemo.step) MixedProducerMemo.requires
-    steps.length (steps.map (MixedProducerMemo.of steps))).map (·.step)
+  let memos := steps.map (MixedProducerMemo.of steps)
+  (computationAuthoredOrderFast (MixedComputationStep.targetField ∘ MixedProducerMemo.step) MixedProducerMemo.requires
+    MixedProducerMemo.producerIds (computationTargetCounts (MixedComputationStep.targetField ∘ MixedProducerMemo.step) memos)
+    steps.length memos).map (·.step)
 
 @[csimp] theorem mixedComputationOrder_eq_fast : @mixedComputationOrder = @mixedComputationOrderFast := by
   funext model compilePattern steps
   unfold mixedComputationOrder mixedComputationOrderFast
-  rw [← computationAuthoredOrder_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
+  dsimp only
+  rw [computationAuthoredOrderFast_eq (fun memo => memo.requires_listed) _ _ _ (computationTargetCounts_counts _ _),
+    ← computationAuthoredOrder_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
     MixedProducerMemo.map_of_step]
 
 /-- The first step of `execution` that reads a target of a later one. -/
@@ -204,6 +219,43 @@ def mixedForwardDependencyFast? (steps execution : List (MixedComputationStep mo
   unfold mixedForwardDependency? mixedForwardDependencyFast?
   rw [← firstForwardComputationDependency?_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
     MixedProducerMemo.map_of_step]
+
+/-- The first forward read left in the plan's execution order, which certification refuses. -/
+def mixedOrderedForward? (steps : List (MixedComputationStep model compilePattern)) : Option (FieldId × FieldId) :=
+  mixedForwardDependency? steps (mixedComputationOrder steps)
+
+/-- With distinct targets only the steps the order could not run are tested
+(`firstForwardComputationDependency?_order`): testing every step against every later one grew with the
+steps squared (scaling guard, 2026-11-16). Repeated targets keep the full test. -/
+def mixedOrderedForwardFast? (steps : List (MixedComputationStep model compilePattern)) : Option (FieldId × FieldId) :=
+  match FieldId.firstDuplicate? (steps.map (·.targetField)) with
+  | none =>
+      let memos := steps.map (MixedProducerMemo.of steps)
+      firstForwardComputationDependency? (MixedComputationStep.targetField ∘ MixedProducerMemo.step)
+        MixedProducerMemo.requires
+        (computationStuckStepsFast (MixedComputationStep.targetField ∘ MixedProducerMemo.step) MixedProducerMemo.requires
+          MixedProducerMemo.producerIds
+          (computationTargetCounts (MixedComputationStep.targetField ∘ MixedProducerMemo.step) memos)
+          steps.length memos)
+  | some _ => mixedForwardDependency? steps (mixedComputationOrder steps)
+
+@[csimp] theorem mixedOrderedForward?_eq_fast : @mixedOrderedForward? = @mixedOrderedForwardFast? := by
+  funext model compilePattern steps
+  unfold mixedOrderedForward? mixedOrderedForwardFast?
+  split
+  · next unique =>
+      have distinct : ((steps.map (MixedProducerMemo.of steps)).map
+          (MixedComputationStep.targetField ∘ MixedProducerMemo.step)).Nodup := by
+        rw [← List.map_map, MixedProducerMemo.map_of_step]
+        exact (fieldId_firstDuplicate_none_iff_nodup _).mp unique
+      dsimp only
+      rw [computationStuckStepsFast_eq (fun memo => memo.requires_listed) _ _ _ (computationTargetCounts_counts _ _),
+        ← firstForwardComputationDependency?_order _ _ _ _ distinct]
+      unfold mixedForwardDependency? mixedComputationOrder
+      rw [← firstForwardComputationDependency?_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
+        ← computationAuthoredOrder_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
+        MixedProducerMemo.map_of_step]
+  · rfl
 
 
 /-- One reported outcome. A Number keeps its sourced change projection; a String and a whole-document
@@ -248,7 +300,7 @@ def certifyMixedComputationPlan (steps : List (MixedComputationStep model compil
   match hDuplicate : FieldId.firstDuplicate? (steps.map (·.targetField)) with
   | some target => .error (.duplicateTarget target)
   | none =>
-      match hForward : mixedForwardDependency? steps (mixedComputationOrder steps) with
+      match hForward : mixedOrderedForward? steps with
       | some (step, reads) => .error (.cycle step reads)
       | none => .ok { authored := steps, execution := _, executionOrdered := rfl
                       uniqueTargets := hDuplicate, dependenciesOrdered := hForward }
@@ -324,11 +376,100 @@ private def insertMixedComputationStep (incoming : MixedComputationStep model co
             | none => throw (.duplicateTarget current.targetField)
       else pure (current :: (← insertMixedComputationStep incoming rest))
 
+private theorem insertMixedComputationStep_new (incoming : MixedComputationStep model compilePattern) :
+    ∀ grouped : List (MixedComputationStep model compilePattern),
+      grouped.any (·.targetField == incoming.targetField) = false →
+        insertMixedComputationStep incoming grouped = pure (grouped ++ [incoming])
+  | [], _ => rfl
+  | current :: rest, absent => by
+      simp only [List.any_cons, Bool.or_eq_false_iff, beq_eq_false_iff_ne] at absent
+      rw [insertMixedComputationStep, dite_eq_right_of_eq_false (eq_false (Ne.symm absent.1)),
+        insertMixedComputationStep_new incoming rest absent.2]
+      rfl
+
+/-- Marks the target of every step in `grouped`, within `size`. -/
+private def markGroupedTargets (size : Nat) (grouped : List (MixedComputationStep model compilePattern)) : Array Bool :=
+  grouped.foldl (fun marks step => marks.setIfInBounds step.targetField true) (Array.replicate size false)
+
+/-- A target `marks` reads as unmarked, out-of-bounds ones reading as marked, is no grouped step's. -/
+private def MarksAbsent (marks : Array Bool) (grouped : List (MixedComputationStep model compilePattern)) : Prop :=
+  ∀ target, marks.getD target true = false → grouped.any (·.targetField == target) = false
+
+private theorem marked_getD :
+    ∀ (grouped : List (MixedComputationStep model compilePattern)) (marks : Array Bool) (target : FieldId),
+      (grouped.foldl (fun marks step => marks.setIfInBounds step.targetField true) marks).getD target true = false →
+        marks.getD target true = false ∧ grouped.any (·.targetField == target) = false
+  | [], _, _, unmarked => ⟨unmarked, rfl⟩
+  | step :: rest, marks, target, unmarked => by
+      obtain ⟨before, later⟩ := marked_getD rest _ target unmarked
+      have apart : step.targetField ≠ target := by
+        intro same; subst same
+        simp only [Array.getD_eq_getD_getElem?, Array.getElem?_setIfInBounds_self] at before
+        split at before <;> simp at before
+      refine ⟨?_, by simp [later, apart]⟩
+      simpa [Array.getD_eq_getD_getElem?, apart] using before
+
+private theorem markGroupedTargets_absent (size : Nat) (grouped : List (MixedComputationStep model compilePattern)) :
+    MarksAbsent (markGroupedTargets size grouped) grouped := fun target unmarked =>
+  (marked_getD grouped _ target unmarked).2
+
+/-- Group same-target steps as `insertMixedComputationStep` does, appending a step whose target no grouped
+step has without scanning them: inserting into the list scanned and rebuilt it per step, which grew
+with the steps squared (scaling guard, 2026-11-16). A merge keeps the definitional insert. -/
+private def groupMixedComputationSteps (grouped : Array (MixedComputationStep model compilePattern))
+    (marks : Array Bool) : List (MixedComputationStep model compilePattern) →
+      Except MixedComputationPlanError (List (MixedComputationStep model compilePattern))
+  | [] => pure grouped.toList
+  | incoming :: rest =>
+      if marks.getD incoming.targetField true = false then
+        groupMixedComputationSteps (grouped.push incoming) (marks.setIfInBounds incoming.targetField true) rest
+      else do
+        let merged ← insertMixedComputationStep incoming grouped.toList
+        groupMixedComputationSteps merged.toArray (markGroupedTargets marks.size merged) rest
+
+private theorem groupMixedComputationSteps_eq :
+    ∀ (grouped : Array (MixedComputationStep model compilePattern)) (marks : Array Bool)
+      (steps : List (MixedComputationStep model compilePattern)), MarksAbsent marks grouped.toList →
+      groupMixedComputationSteps grouped marks steps =
+        steps.foldlM (fun grouped incoming => insertMixedComputationStep incoming grouped) grouped.toList
+  | _, _, [], _ => rfl
+  | grouped, marks, incoming :: rest, absent => by
+      rw [groupMixedComputationSteps, List.foldlM_cons]
+      split
+      · next unmarked =>
+          rw [insertMixedComputationStep_new incoming _ (absent _ unmarked), pure_bind, ← Array.toList_push]
+          apply groupMixedComputationSteps_eq
+          intro target unmarkedNow
+          have apart : incoming.targetField ≠ target := by
+            intro same; subst same
+            have inside : incoming.targetField < marks.size := by
+              apply Classical.byContradiction; intro outside
+              simp [Array.getD_eq_getD_getElem?, Array.getElem?_eq_none (Nat.le_of_not_lt outside)] at unmarked
+            simp [Array.getD_eq_getD_getElem?, inside] at unmarkedNow
+          have before : marks.getD target true = false := by
+            simpa [Array.getD_eq_getD_getElem?, apart] using unmarkedNow
+          simp [absent target before, apart]
+      · congr 1; funext merged
+        have := groupMixedComputationSteps_eq merged.toArray (markGroupedTargets marks.size merged) rest
+          (by simpa using markGroupedTargets_absent marks.size merged)
+        simpa using this
+
 /-- Preserve authored alternative order before certifying one execution step per target. -/
 def certifyAuthoredMixedComputationPlan (steps : List (MixedComputationStep model compilePattern)) :
     Except MixedComputationPlanError (CheckedMixedComputationPlan model compilePattern) := do
   let grouped ← steps.foldlM (fun grouped incoming => insertMixedComputationStep incoming grouped) []
   certifyMixedComputationPlan grouped
+
+def certifyAuthoredMixedComputationPlanFast (steps : List (MixedComputationStep model compilePattern)) :
+    Except MixedComputationPlanError (CheckedMixedComputationPlan model compilePattern) := do
+  let grouped ← groupMixedComputationSteps #[] (Array.replicate (keyBound (steps.map (·.targetField))) false) steps
+  certifyMixedComputationPlan grouped
+
+@[csimp] theorem certifyAuthoredMixedComputationPlan_eq_fast :
+    @certifyAuthoredMixedComputationPlan = @certifyAuthoredMixedComputationPlanFast := by
+  funext model compilePattern steps
+  unfold certifyAuthoredMixedComputationPlan certifyAuthoredMixedComputationPlanFast
+  rw [groupMixedComputationSteps_eq _ _ _ (fun _ _ => rfl)]
 
 /-- What the plan has completed: fixed targets through the scalar plan's completion, which owns each
 family's String and Number read cells and its placement, and row targets as placements. -/

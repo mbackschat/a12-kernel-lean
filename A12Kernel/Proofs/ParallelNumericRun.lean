@@ -2,11 +2,9 @@ module
 
 public import A12Kernel.Elaboration.ParallelNumericRun
 public import A12Kernel.Proofs.ComputationRunPlan
-public import A12Kernel.Proofs.FieldId
 public import A12Kernel.Proofs.ParallelNumericAlternativeTable
 import all A12Kernel.Elaboration.ParallelNumericRun
 import all A12Kernel.Proofs.ComputationRunPlan
-import all A12Kernel.Proofs.FieldId
 import all A12Kernel.Proofs.ParallelNumericAlternativeTable
 
 @[expose] public section

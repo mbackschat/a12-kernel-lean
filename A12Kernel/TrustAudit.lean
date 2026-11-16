@@ -2165,7 +2165,6 @@ run_cmd do
 #print axioms A12Kernel.stringComputationTable_evaluateCompletion_faultTarget
 #print axioms A12Kernel.stringComputationRun_evaluateTable_faultTarget
 #print axioms A12Kernel.stringComputationRun_execute_faultTarget
-#print axioms A12Kernel.fieldId_firstDuplicate_none_iff_nodup
 #print axioms A12Kernel.checkedStringComputationTable_excludes_target
 #print axioms A12Kernel.stringComputationRun_evaluateTable_target
 #print axioms A12Kernel.stringComputationRun_executeTables_trace
@@ -2464,9 +2463,6 @@ run_cmd do
 #print axioms A12Kernel.firstForwardComputationDependency_none_tail
 #print axioms A12Kernel.firstForwardComputationDependency_none_suffix
 #print axioms A12Kernel.firstForwardComputationDependency_none_head
-#print axioms A12Kernel.firstReadyComputationStep_perm
-#print axioms A12Kernel.computationAuthoredOrder_perm
-#print axioms A12Kernel.firstReadyComputationStep_ready
 #print axioms A12Kernel.firstReadyComputationStep_none
 #print axioms A12Kernel.computationAuthoredOrder_forward_readClosed
 #print axioms A12Kernel.computationSteps_not_readClosed

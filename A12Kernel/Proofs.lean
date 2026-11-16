@@ -164,7 +164,6 @@ public import A12Kernel.Proofs.EnumerationFirstFilledComputation
 public import A12Kernel.Proofs.EnumerationRepetitionNotUnique
 public import A12Kernel.Proofs.EnumerationValueList
 public import A12Kernel.Proofs.ExactTokenComputationResult
-public import A12Kernel.Proofs.FieldId
 public import A12Kernel.Proofs.FilledFieldGroupCount
 public import A12Kernel.Proofs.MixedFilledGroupCount
 public import A12Kernel.Proofs.FirstFilledValue

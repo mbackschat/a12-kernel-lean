@@ -2,13 +2,11 @@ module
 
 public import A12Kernel.Elaboration.ScalarComputationRunRelation
 public import A12Kernel.Proofs.ComputationRunPlan
-public import A12Kernel.Proofs.FieldId
 public import A12Kernel.Proofs.NumericComputationRunRelation
 public import A12Kernel.Proofs.ScalarComputationRun
 public import A12Kernel.Proofs.StringComputationRunRelation
 import all A12Kernel.Elaboration.ScalarComputationRunRelation
 import all A12Kernel.Proofs.ComputationRunPlan
-import all A12Kernel.Proofs.FieldId
 import all A12Kernel.Proofs.NumericComputationRunRelation
 import all A12Kernel.Proofs.ScalarComputationRun
 import all A12Kernel.Proofs.StringComputationRunRelation

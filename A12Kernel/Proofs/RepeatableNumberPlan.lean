@@ -2,10 +2,8 @@ module
 
 public import A12Kernel.Elaboration.RepeatableNumberPlan
 public import A12Kernel.Proofs.ComputationRunPlan
-public import A12Kernel.Proofs.FieldId
 import all A12Kernel.Elaboration.RepeatableNumberPlan
 import all A12Kernel.Proofs.ComputationRunPlan
-import all A12Kernel.Proofs.FieldId
 import all A12Kernel.Elaboration.AddressedNumberField
 
 @[expose] public section
