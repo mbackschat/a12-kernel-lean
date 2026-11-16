@@ -25,7 +25,7 @@ was refused by the read itself. Returns the repeatable levels the entity's rows 
 def sumOfTermsEntityLevels (model : FlatModel) (entity : Reference) (read : RawListRead) :
     Lowering (List RepeatableLevel) := do
   let .inr path := read.entity | refuse "SumOfTerms" KernelStaticDiagnostic.noFieldsAllowed.kernelCode
-  if !model.repeatableGroups.any (·.path == path) then
+  if !model.isRepeatableGroupPath path then
     refuse "SumOfTerms" KernelStaticDiagnostic.groupNotRepeatable.kernelCode
   if !(entity.path.segments.getLast?.any (·.star)) then
     refuse "SumOfTerms" KernelStaticDiagnostic.wildcardAtLowestLevelRequired.kernelCode

@@ -121,7 +121,7 @@ def checkRepetitionReferenceAdmission (model : FlatModel) (ruleGroup : GroupPath
       if let some outside := declarations.find? (!ruleGroup.isPrefixOf ·.groupPath) then
         throw (.keyOutsideRuleGroup outside.path)
       let repeatableRoot := ruleGroup.length == 1 &&
-        model.repeatableGroups.any (·.path == ruleGroup) &&
+        model.isRepeatableGroupPath ruleGroup &&
         declarations.all (·.groupPath.length == 1)
       if !repeatableRoot then
         if let some key := declarations.find? (fun key =>

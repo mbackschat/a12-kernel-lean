@@ -368,7 +368,7 @@ private def repetitionStarSegments (model : FlatModel)
   | _, [] => []
   | pathPrefix, name :: remaining =>
       let path := pathPrefix ++ [name]
-      let repeatable := model.repeatableGroups.any fun group => group.path == path
+      let repeatable := model.isRepeatableGroupPath path
       { name, starred := repeatable && referenceGroup.isPrefixOf path } ::
         repetitionStarSegments model referenceGroup path remaining
 
@@ -667,9 +667,10 @@ def resolvedRowsChecked
     ((if fullDomain then document.repetitionKeyRowEnvironments levels bound
       else document.validationRowEnvironments levels))
       |>.mapError .rowEnvironment
+  let inTopology := SlotSet.of topology.environments
   let implicitRows := validationRows.filter fun environment =>
     environment.take bound.length == bound &&
-      !topology.environments.contains environment
+      !inTopology.contains environment
   let environments := if fullDomain then
     validationRows.filter (fun environment => environment.take bound.length == bound)
     else topology.environments ++ implicitRows

@@ -34,7 +34,7 @@ namespace RelevantEntityPattern
     so that equal instances compare equal. -/
 private def normalized (model : FlatModel) (entity : RelevantEntityPattern) : RelevantEntityPattern :=
   { entity with indices := (List.range entity.path.length).zip entity.indices |>.map fun (depth, index) =>
-      if model.repeatableGroups.any (·.path == entity.path.take (depth + 1)) then index else .all }
+      if model.isRepeatableGroupPath (entity.path.take (depth + 1)) then index else .all }
 
 /-- The common instances of two patterns of one path, if any: a wildcard meets anything, and two
     concrete coordinates meet only when equal. -/
@@ -90,7 +90,7 @@ private def whollyRelevant (model : FlatModel) (fields : List RelevantEntityPatt
     let own :=
       if model.fields.any (·.path == member) then fields.filter (·.path == member)
       else
-        let repeatable := model.repeatableGroups.any (·.path == member)
+        let repeatable := model.isRepeatableGroupPath member
         (whollyRelevant model fields depth member).filter fun entity =>
           !repeatable || entity.indices.getLast? == some .all
     own.map fun entity => { path := groupPath, indices := entity.indices.take groupPath.length }

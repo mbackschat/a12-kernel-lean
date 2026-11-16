@@ -24,7 +24,7 @@ def HavingGroupCountOperand.wellFormed (operand : HavingGroupCountOperand) (mode
     match operand.source.starPath with
     | none => operand.kind == .content
     | some _ =>
-        let terminalRepeatable := model.repeatableGroups.any (·.path == operand.source.reference.path)
+        let terminalRepeatable := model.isRepeatableGroupPath operand.source.reference.path
         (operand.kind == .rows) == terminalRepeatable &&
           (!terminalRepeatable || model.groupContributesField operand.source.reference.path)
 

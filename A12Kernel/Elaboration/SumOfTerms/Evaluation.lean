@@ -86,7 +86,8 @@ private def validationRows (checked : CheckedSumOfTerms model) (document : Check
       let selected ← filter.condition.selectEnvironmentsResolving
         (document.resolvingCorrelationContextWithRead document.readDeclared world) outer
         traversal.candidates traversal.occupancy
-      pure (selected.filter topology.environments.contains)
+      let inTopology := SlotSet.of topology.environments
+      pure (selected.filter inTopology.contains)
 
 /-- The sum over `rows`, each read through `context`. The sum is fixed only when every declared row of
 the topology is among the kept rows and the declared tail is closed. -/
@@ -96,8 +97,9 @@ private def foldRows (checked : CheckedSumOfTerms model)
     Except CheckedAddressingError SumOfTermsRowOutcome := do
   let outcomes ← rows.mapM fun row =>
     sumOfTermsRowValidation checked.term context { innerEnv := row, outerEnv := outer }
+  let kept := SlotSet.of rows
   let start : SumOfTermsFold :=
-    { fillability := if topology.domain.hasOpenTail || !topology.environments.all rows.contains
+    { fillability := if topology.domain.hasOpenTail || !topology.environments.all kept.contains
         then .both else .fixed }
   pure ((outcomes.foldlM SumOfTermsFold.step start).map (·.outcome))
 
@@ -160,11 +162,12 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
     (addressing : StarAddressingError → Error) : Except Error NumericComputationResult := do
   let topology ← (checked.source.path.resolveInCapacity document outer).mapError addressing
   let lowered := checked.term.lowerForEvaluation
+  let inTopology := SlotSet.of topology.environments
   -- One kept row: add a value, add nothing for a division by zero, stop on poison. A power's raise ends
   -- the computation instead (`SumT` of the raise-placement checkpoint). A row beyond the capacity is
   -- never consumed, though the filter reads it.
   let step (total : Rat) (row : Env) : Except Error (Rat ⊕ NumericComputationResult) := do
-    if !topology.environments.contains row then return .inl total
+    if !inTopology.contains row then return .inl total
     match ← lowered.evalComputation (some termContext.powerScaleRangeFailure)
         (HavingNumericAtom.readComputationResolving termContext { innerEnv := row, outerEnv := outer }) with
     | .value amount => pure (.inl (NumericArithmeticOp.add.eval total amount))

@@ -465,9 +465,10 @@ private def scanFilteredEnumerationFirstFilledStar (document : Document)
     (resolved : ResolvedStarTopology) (candidates : List Env) (state : FirstFilledScanState)
     (world : Option World := none) :
     Except CorrelationRuntimeFault (FirstFilledScanState ⊕ FirstFilledTokenResult) := do
+  let inCapacity := SlotSet.of resolved.environments
   match ← scanFilteredComputationFirstFilled having.condition
       (({ read := model.filterRead document filterRead, world } : CorrelationContext).withModelComputationGroups model document) outer
-      (fun row => if resolved.environments.contains row then source.valueListCellAt .computation starRead row else .empty)
+      (fun row => if inCapacity.contains row then source.valueListCellAt .computation starRead row else .empty)
       candidates resolved.domain.hasOpenTail state with
   | .inl next => pure (.inl next)
   | .inr result => pure (.inr result.asToken)

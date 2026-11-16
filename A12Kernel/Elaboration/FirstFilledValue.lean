@@ -141,8 +141,9 @@ private def scanCheckedFirstFilledNumberOperandWith
       let selected ← source.having.selectEnvironmentsResolving
         ({ read := model.filterRead document filterRead, world := direct.world } : CorrelationContext).asStarResolving
         outer candidates
+      let inCapacity := SlotSet.of resolved.environments
       pure (source.source.scanPartialValidationFirstFilledStateWith scope
-        (fun row => if resolved.environments.contains row then classifyStar source.source row else .empty) selected
+        (fun row => if inCapacity.contains row then classifyStar source.source row else .empty) selected
         (state.enterSelection selected.isEmpty resolved.domain.hasOpenTail true))
   | .group slot => .error (.unsupportedGroupOperand slot.groupPath)
 

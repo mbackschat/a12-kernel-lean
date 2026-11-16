@@ -248,7 +248,7 @@ private def resolveNumericAtom (model : FlatModel) [FlatModel.Validity model] (r
             else throw (.groupReference (.unboundOperandLevel path unbound))
         | .error error => throw (.groupReference error)
       if let [sole] := groups then
-        if model.repeatableGroups.any (·.path == sole.path) && !soleArityMeasured sole.path then
+        if model.isRepeatableGroupPath sole.path && !soleArityMeasured sole.path then
           throw (.groupReference (.walkedRepeatableGroupUnsupported sole.path))
       if groups.length < 2 then
         throw .groupCountNeedsMultipleOperands

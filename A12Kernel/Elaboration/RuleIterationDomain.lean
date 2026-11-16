@@ -164,7 +164,7 @@ def repetitionKeyRowEnvironments (checked : CheckedDocument model)
   let occupied := checked.validationOccupiedCoordinates
   let bounds := (List.range (group.path.length - depth)).map fun offset =>
     let index := depth + offset
-    if model.repeatableGroups.any (·.path == group.path.take (index + 1)) then
+    if model.isRepeatableGroupPath (group.path.take (index + 1)) then
       occupied.foldl (fun upper path => max upper (path[index]?.getD 1)) 1
     else 1
   let environments := (RuleIterationDomain.descend true occupied stem bounds).map fun path =>
@@ -172,7 +172,9 @@ def repetitionKeyRowEnvironments (checked : CheckedDocument model)
       let index := (model.repeatableGroupAtLevel? level).map (·.path.length - 1) |>.getD 0
       (level, path[index]?.getD 1)
   let physical ← checked.actualRowEnvironments scope
-  pure (physical.filter environments.contains ++ environments.filter (!physical.contains ·))
+  let inDomain := SlotSet.of environments
+  let inPhysical := SlotSet.of physical
+  pure (physical.filter inDomain.contains ++ environments.filter (!inPhysical.contains ·))
 
 end CheckedDocument
 end A12Kernel

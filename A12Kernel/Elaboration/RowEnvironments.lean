@@ -111,7 +111,9 @@ def FlatModel.fullValidationRowEnvironmentsBy (model : FlatModel) (rows : List R
           | some declaration => pure declaration
         pure (level, path[declaration.path.length - 1]?.getD 1)
       let physical ← model.actualRowEnvironmentsIn rowsAt scope
-      pure (physical.filter environments.contains ++ environments.filter (!physical.contains ·))
+      let inDomain := SlotSet.of environments
+      let inPhysical := SlotSet.of physical
+      pure (physical.filter inDomain.contains ++ environments.filter (!inPhysical.contains ·))
 
 /-- `CheckedDocument.fullValidationRowEnvironments` over the document's rows, its occupied coordinates and
 its root dispatch, which own the account: `RuleIterationDomain.coordinates_eq_with` makes the tests over

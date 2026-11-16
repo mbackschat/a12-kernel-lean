@@ -836,8 +836,9 @@ def resolvedValidationHavingValueListSide (checked : CheckedStarFieldPath model)
     document outer traversalMode
   let selected ← having.selectEnvironmentsResolving
     ({ read := model.filterRead document filterRead, world } : CorrelationContext).asStarResolving outer traversal.candidates traversal.occupancy
+  let inCapacity := SlotSet.of resolved.environments
   pure {
-    cells := selected.map fun row => if resolved.environments.contains row then classify row else .empty
+    cells := selected.map fun row => if inCapacity.contains row then classify row else .empty
     hasUninstantiatedTail := resolved.domain.hasOpenTail
     hasHaving := true }
 

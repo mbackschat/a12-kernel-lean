@@ -100,7 +100,7 @@ def HavingRepetitionRef.scope? (reference : HavingRepetitionRef) (model : FlatMo
       (model.repeatableGroupAtLevel? level).map fun group =>
         model.repeatableScopeForGroupPath group.path
   | .fixed path =>
-      if model.hasGroupPath path && !model.repeatableGroups.any (fun group => group.path == path)
+      if model.hasGroupPath path && !model.isRepeatableGroupPath path
       then some (model.repeatableScopeForGroupPath path)
       else none
 

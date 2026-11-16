@@ -212,7 +212,7 @@ def repeatableDescendantShape? (reference : ResolvedGroupReference) (model : Fla
 def boundInstanceOperand (reference : ResolvedGroupReference) (model : FlatModel) : Bool :=
   model.hasGroupPath reference.path &&
     !(model.repeatableScopeForGroupPath reference.path).isEmpty &&
-    !model.repeatableGroups.any (·.path == reference.path)
+    !model.isRepeatableGroupPath reference.path
 
 /-- Whether the computation arm admits this group as a count operand at all.
 
@@ -352,7 +352,7 @@ private def FlatModel.resolveFixedGroupReferenceWith (model : FlatModel)
           -- Every list pairing a root with another operand meets a root gate before its core is
           -- checked, so admitting a bound repeatable root reaches no executable list the core
           -- predicate refuses.
-          if model.repeatableGroups.any (fun group => group.path == resolved.path) &&
+          if model.isRepeatableGroupPath resolved.path &&
               !((policy matches .validationBound || policy matches .groupCountRow) &&
                 resolved.path.length == 1) then
             if (policy matches .fieldFillRow || policy matches .groupCountRow) &&

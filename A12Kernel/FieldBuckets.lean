@@ -163,6 +163,24 @@ def KeySet.contains (set : KeySet) (key : Nat) : Bool :=
 theorem KeySet.contains_of (keys : List Nat) : (KeySet.of keys).contains = keys.contains :=
   funext fun key => slotted_contains id (Nat.succ_pos keys.length) keys key
 
+/-- A set of hashable values filed by hash, one slot per value and one more, for a caller testing many values
+against one list: `List.contains` per test scans the list, which made a test per row of a group cost the
+group's rows squared (2026-11-16). A value, not a closure, for the reason `KeySet` gives. -/
+structure SlotSet (α : Type) where
+  slots : Nat
+  buckets : Array (List α)
+
+def SlotSet.of [Hashable α] (xs : List α) : SlotSet α :=
+  let slots := xs.length + 1
+  ⟨slots, slotted slots (fun x => (hash x).toNat) xs⟩
+
+def SlotSet.contains [BEq α] [Hashable α] (set : SlotSet α) (x : α) : Bool :=
+  (set.buckets.getD ((hash x).toNat % set.slots) []).contains x
+
+theorem SlotSet.contains_of [BEq α] [LawfulBEq α] [Hashable α] (xs : List α) :
+    (SlotSet.of xs).contains = xs.contains :=
+  funext fun x => slotted_contains (fun x => (hash x).toNat) (Nat.succ_pos xs.length) xs x
+
 /-- `xs` without repeats, first occurrences kept, skipping what `seen` marks; each key marks its slot as it
 is kept, so the pass reads one slot per key rather than scanning the keys kept before it. -/
 def dedupMarked (seen : Array Bool) : List Nat → List Nat

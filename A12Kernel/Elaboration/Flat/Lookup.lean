@@ -273,6 +273,16 @@ def FlatModel.repeatableScopeForGroupPathFast (model : FlatModel) (groupPath : G
   (List.range groupPath.length).filterMap fun offset =>
     (model.repeatableGroupsAtPath (groupPath.take (offset + 1))).head?.map (·.level)
 
+/-- Whether a repeatable group is declared at `path`, as a scan; `@[csimp]` compiles it as the table read
+`declaresRepeatableGroupAt`. Elaborators asked it per operand and per rule, which cost the model's groups per
+call (2026-11-16). -/
+def FlatModel.isRepeatableGroupPath (model : FlatModel) (path : GroupPath) : Bool :=
+  model.repeatableGroups.any (·.path == path)
+
+@[csimp] theorem FlatModel.isRepeatableGroupPath_eq_fast : @isRepeatableGroupPath = @declaresRepeatableGroupAt := by
+  funext model path
+  rw [isRepeatableGroupPath, declaresRepeatableGroupAt_eq]
+
 /-- The first repeatable group declared at `path`. Elaboration asks it per operand, per error placement and
 per message coordinate of every rule and computation, so its list scan made lowering a model cost groups ×
 operands: at 4,096 scaling blocks it held half of lowering's samples (2026-11-16). -/
