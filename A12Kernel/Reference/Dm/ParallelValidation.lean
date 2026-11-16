@@ -508,7 +508,7 @@ and withholds every class the condition would draw
 ([checkpoint](../../../docs/sources/model-structure-and-declaration-probes.md#src-declaration-report-withholding-k14);
 kernel 31.1.1 rows of a12-dmkits `CheckerExecutableAsReferenceAgreementTest` and
 `CheckerConverterSentenceAgreementTest`). -/
-@[no_expose] def checkValidationRule (model : DmModel) (language : Language) (rule : DmRule)
+@[no_expose] def checkValidationRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule)
     (world : World := { now := { epochMillis := 0 } }) : Lowering (CheckedDmValidationRule model.flat) :=
   if errorTargetAbsent language model.flat rule then
     .error { construct := "ErrorTarget"

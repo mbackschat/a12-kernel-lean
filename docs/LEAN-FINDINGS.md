@@ -2852,6 +2852,8 @@ Every rebuilt module also compiles its C and links a library, and every importer
 
 ## LF228 — work that does not depend on its input belongs outside the loop over it, and small fixtures hide the cost
 
+> Date: 2026-11-15. Sections: cross-cutting performance. Basis: native `sample` profiles of `a12-kernel-replay` and `checkScaling` over `QStarOps`, `QSeams` and the synthetic scaling models; the full gate of 2026-11-15.
+
 The reference scaled with the model's size in four ways that no lock or conformance case noticed, because their fixtures stay below about 120 fields. The 407-field, 395-computation capture model `QStarOps` exposed all four on 2026-11-15: over a minute per document in the native replay, against about two seconds for the 119-field `QSeams`, and a lock still running after an hour in the IR interpreter. Native profiles named each locus:
 
 | Class | Locus | Cost |
@@ -2868,3 +2870,26 @@ Cheapening the work in place is not the fix either. Sorting `FlatModel.validate`
 A small fixture cannot show a cost's growth, only its size. The scaling guard (`scripts/check-scaling.sh`) builds one block of fields, computations and a rule `size` times and judges each phase's time ratio as the size doubles, so a superlinear phase fails at any machine speed.
 
 **Before running work per document, per call or per field, ask whether it depends on that input; if not, compute it once above the loop and prove the hoisted form equal. When a profile names an instance, fix its class, and let the scaling guard, not a small fixture, judge.**
+
+## LF229 — instance evidence is evaluated once only when the compiler cannot copy it
+
+> Date: 2026-11-16. Sections: cross-cutting performance. Basis: scratch probes on Lean 4.34.1 through `#eval` (the IR interpreter), each counting evaluations of an instance field with `dbgTrace`; a structure-update probe; the build of [`Validity`](../A12Kernel/Elaboration/Flat/Validity.lean) and of `CaptureCodes` on 2026-11-16.
+
+Passing a whole-model check's outcome to elaborators as an instance, so that a caller checks once and every elaborator reads the outcome ([LF228](#lf228--work-that-does-not-depend-on-its-input-belongs-outside-the-loop-over-it-and-small-fixtures-hide-the-cost)), works only when the compiler keeps the instance a value. Six behaviours decided the design:
+
+| Behaviour | Probe | Consequence |
+|---|---|---|
+| The compiler specializes a function on its instance arguments and copies the instance's term into the specialized body | a function mapping three iterations through an instance-reading helper ran the instance's computation three times, both with the default instance synthesized at the call and with a `let`-bound instance passed explicitly through `@` | mark an evidence class `@[nospecialize]`; then each installed instance ran its computation once |
+| A `let` of class type is not a local instance | the `let`-bound instance drew an unused-variable warning and the default instance was synthesized instead | install evidence with `have`, or receive it through a function parameter; both ran the computation once |
+| A specialized loop copies the term of an instance that its lambda closes over, despite `@[nospecialize]` | `have : V n := V.run n` followed by `(List.range 3).mapM fun i => use n i` ran the computation three times, and so did a `let`-bound instance re-installed with `have`; binding the outcome first (`let outcome := compute n`, then `have : V n := ⟨outcome⟩`) ran it once, as did passing the instance to a function that loops over its own parameter; the native profile of `prepareAcceptance` showed the same per-rule check on 2026-11-16 | install evidence from a bound outcome, so that the copied term is a constructor over a variable |
+| Two syntheses of the same default instance in one function ran its computation once | `many n ++ many n` | common-subexpression elimination within one function, which does not reach across functions |
+| A dependent `match h : e with` also rewrites `e` in the result type | `checkValidity` returning `PLift (model.validate = .ok ())` failed to typecheck `⟨h⟩` | state the function over a variable outcome (`checkedOutcome`) and apply it to `e` |
+| A structure field whose type mentions another field breaks every update of that field | `{ m with xs := zs }` fails when a certificate field's type mentions `xs` | a validity certificate stored in `FlatModel` is sound but breaks its 370 `{ model with fields := … }` updates, so the evidence travels beside the model |
+
+A `private def` named `PreparedCodes.codesOf` in a module's public section was also not found through dot notation in its own file (`Invalid field`); a public definition was.
+
+Lean treatment: [`FlatModel.Validity`](../A12Kernel/Elaboration/Flat/Validity.lean) is a `@[nospecialize]` class whose `check_eq` makes every instance equal to the check, with a low-priority default that runs it. A caller elaborating a whole model binds `let validity := model.checkValidity` and installs `⟨validity, rfl⟩` once with `have`; a function that does not pass the evidence on is slower, never different.
+
+Limit: the evaluation counts were measured in the IR interpreter; natively, only the loop-copy behaviour was observed, in a `sample` profile. Native compilation runs the same specializer before code generation; the scaling guard measures the native result.
+
+**Before passing computed evidence as an instance, mark its class `@[nospecialize]`, bind its outcome with `let` and install the instance built from it with `have`, never install a computing instance directly, and count its evaluations in a probe.**

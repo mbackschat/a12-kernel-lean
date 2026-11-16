@@ -12,7 +12,7 @@ namespace A12Kernel
 /-- Resolve ordinary numeric operands at any scope bound by the rule group. Fixed fields in another
 subgroup or root use the same declaration certificates and evaluator as repeatable addressed reads. -/
 def elaborateBoundNumericComparison
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceNumericComparison) (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError
       (CheckedOrderedNumericComparison model) := do
@@ -35,7 +35,7 @@ def elaborateBoundNumericComparison
 
 /-- Preserve the addressed-only entry point for consumers selecting a repeatable interpretation. -/
 def elaborateRepeatableNumericComparison
-    (model : FlatModel) (rowGroup : GroupPath) (surface : SurfaceNumericComparison) :
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (surface : SurfaceNumericComparison) :
     Except NumericValidationElabError (CheckedOrderedNumericComparison model) := do
   let checked ← elaborateBoundNumericComparison model rowGroup surface
   if !checked.core.requiresAddressedValidation then throw .unsupportedExpression

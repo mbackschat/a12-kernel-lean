@@ -133,7 +133,7 @@ private def lowerFilteredShiftAmount (model : FlatModel) (rowGroup : GroupPath) 
 
 /-- Field spelling depends on the grammar position (spec/12 §3): value expressions use
 brackets, while temporal source slots take an entity. Keep that distinction until lowering. -/
-private partial def lowerScalarTemporalExpressionAt (model : FlatModel) (rowGroup : GroupPath)
+private partial def lowerScalarTemporalExpressionAt (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (position : TemporalExpressionPosition) (expression : Expr) (suppress : Bool := false) :
     Lowering SurfaceScalarTemporalExpression := do
   let lowerSourceSlot (source : Expr) : Lowering SurfaceScalarTemporalExpression :=
@@ -278,11 +278,11 @@ private partial def lowerScalarTemporalExpressionAt (model : FlatModel) (rowGrou
       pure (.extremum operator (← lowerEntitySource model rowGroup operands (suppress := suppress)))
   | expression => refuse "TemporalExpression" expression.construct
 
-@[no_expose] def lowerScalarTemporalExpression (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def lowerScalarTemporalExpression (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (expression : Expr) (suppress : Bool := false) : Lowering SurfaceScalarTemporalExpression :=
   lowerScalarTemporalExpressionAt model rowGroup .value expression suppress
 
-def lowerScalarDateComponents (model : FlatModel) (rowGroup : GroupPath)
+def lowerScalarDateComponents (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (arguments : List Argument) (suppress : Bool := false) :
     Lowering (SurfaceConstructedDateComponents SurfaceScalarDateComponent) := do
   let .dateConstruction components ← lowerScalarTemporalExpression model rowGroup (.call "Date" arguments none none) suppress
@@ -291,7 +291,7 @@ def lowerScalarDateComponents (model : FlatModel) (rowGroup : GroupPath)
 
 /-- Reuse established numeric atoms first; recursive temporal operands retain the common source
 syntax and enter the same checked projection on both numeric arms. -/
-@[no_expose] def lowerCompleteComputationNumericAtom (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def lowerCompleteComputationNumericAtom (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (expression : Expr) (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) :
     Lowering SurfaceNumericComputationAtom := do
   let surface ← lower

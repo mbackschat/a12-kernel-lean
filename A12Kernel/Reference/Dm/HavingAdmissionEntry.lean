@@ -95,7 +95,7 @@ private def admitRawStarHaving (model : FlatModel) (declaringGroup : GroupPath)
 
 /-- A reader with a known caller binding checks the raw body before returning the existing
 surface tree. Callers without that context retain their deferred typed admission. -/
-@[no_expose] def lowerAdmittedHaving (model : FlatModel) (group : GroupPath) (path : SurfaceStarFieldPath)
+@[no_expose] def lowerAdmittedHaving (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (path : SurfaceStarFieldPath)
     (expression : Expr) (bindingGroup? : Option GroupPath) (suppress : Bool := false) :
     Lowering SurfaceCorrelatedHaving := do
   match bindingGroup? with

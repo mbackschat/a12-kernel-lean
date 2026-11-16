@@ -69,7 +69,7 @@ private def lowerIndexKey (model : FlatModel) (group : GroupPath) (index : FlatF
     | .reference _ => refuse "SemanticIndex" "key modifiers"
   pure key
 
-@[no_expose] def lowerIndexedSource (model : FlatModel) (group : GroupPath)
+@[no_expose] def lowerIndexedSource (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (path : Path) (key : IndexKey) : Lowering SurfaceSemanticIndex := do
   let some target := path.toFieldPath? | refuse "SemanticIndex" "target path"
   let declaration ← elaborated "SemanticIndex" (model.resolveFieldDeclarationUnchecked group target)
@@ -105,7 +105,7 @@ private def lowerKeyedExtent (model : FlatModel) (group : GroupPath)
   pure { target, key := ← lowerIndexKey model group index key }
 
 /-- One entity-list operand. -/
-@[no_expose] def lowerEntityOperand (model : FlatModel) (group : GroupPath) (argument : Argument)
+@[no_expose] def lowerEntityOperand (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (argument : Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceFieldEntityOperand := do
   let authored ← lower argument
   if let some bindingGroup := bindingGroup? then
@@ -156,7 +156,7 @@ where
           | none, none => refuse "EntityOperand" "path"
     | .mk expr _ => refuse "EntityOperand" expr.construct
 
-def lowerEntitySource (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+def lowerEntitySource (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceFieldEntitySource := do
   -- Each contextual read finishes before a later list can enter a filter (spec/07 §3).
   let first :: rest ← arguments.mapM (fun argument => lowerEntityOperand model group argument bindingGroup? suppress) | refuse "EntityOperand" "empty"

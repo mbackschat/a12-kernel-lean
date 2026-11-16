@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.CustomField
 public import A12Kernel.Elaboration.StringPattern
+public import A12Kernel.Elaboration.Flat.Validity
 
 @[expose] public section
 
@@ -48,12 +49,12 @@ def checkContext
 
 end PreparedFlatStringContext
 
-/-- Validate once, then prepare every ordinary declared matcher and registered custom validator against that exact model. -/
+/-- Read the model check from the evidence in scope (`FlatModel.Validity`), then prepare every ordinary declared matcher and registered custom validator against that exact model. -/
 def prepareFlatStringContext (world : World)
-    (compilePattern : StringPatternCompiler) (model : FlatModel) :
+    (compilePattern : StringPatternCompiler) (model : FlatModel) [FlatModel.Validity model] :
     Except FlatStringContextPreparationError
       (PreparedFlatStringContext model compilePattern) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.model error)
   | .ok () =>
       match prepareDeclaredStringPatterns compilePattern model.fields with
@@ -63,7 +64,7 @@ def prepareFlatStringContext (world : World)
           | .error error => .error (.custom error)
           | .ok customFields =>
               let modelWellFormed : model.validate.isOk = true := by
-                rw [hModel]
+                rw [FlatModel.validate_of_validated hModel]
                 rfl
               .ok {
                 world

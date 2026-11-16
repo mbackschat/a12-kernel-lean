@@ -489,7 +489,7 @@ def CheckedFilledFieldCountGroupSource.asFieldFillList
 /-- Elaborate a field-fill list at the rule group. The shared entity-list shape runs the list gates,
 duplicates, containment and arity, with the rule's iteration binding its unstarred levels; each
 group operand is then elaborated by the group source, which owns its rule-bound reference. -/
-def elaborateFieldFillList (model : FlatModel) (rowGroup : GroupPath)
+def elaborateFieldFillList (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) (bindingGroup : GroupPath := rowGroup)
     (consumer : FieldFillListConsumer := .count) (arity : EntityListArity := .manyRequired) :
     Except FieldFillListElabError (CheckedFieldFillList model) := do
@@ -527,7 +527,7 @@ def elaborateFieldFillList (model : FlatModel) (rowGroup : GroupPath)
 /-- Computation list admission uses the target scope, through the shared entity-list binding
 and multiplicity gates (`spec/09` §5). Resolved group expansions retain that binding instead of
 re-entering validation's rule-group resolver. -/
-def elaborateComputationFieldFillList (model : FlatModel)
+def elaborateComputationFieldFillList (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup targetGroup : GroupPath) (authored : SurfaceFieldEntitySource)
     (_consumer : FieldFillListConsumer := .quantifier) :
     Except FieldFillListElabError (CheckedFieldFillList model) := do

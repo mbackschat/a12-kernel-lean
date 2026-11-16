@@ -30,26 +30,26 @@ namespace CheckedValidationCondition
 `AtLeastOneFieldFilled` admit one fixed field, as their group-list twins admit one group; the other
 five refuse it with the arity class
 ([FC11 arity rows](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)). -/
-def fromFieldFill (model : FlatModel) (rowGroup : GroupPath) (operator : FieldFillQuantifier)
+def fromFieldFill (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (operator : FieldFillQuantifier)
     (authored : SurfaceFieldEntitySource) (bindingGroup : GroupPath := rowGroup) :
     Except FieldFillRuleElabError (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let arity : EntityListArity := match operator with
         | .noFieldFilled | .atLeastOneFieldFilled => .soleAllowed
         | _ => .manyRequired
       let source ← (elaborateFieldFillList model rowGroup authored bindingGroup .quantifier arity).mapError .source
-      (checkCore model bindingGroup (.leaf (.fieldFill operator source)) (by rw [hModel]; rfl) rowGroup)
+      (checkCore model bindingGroup (.leaf (.fieldFill operator source)) (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup)
         |>.mapError fun _ => .incoherent
 
 end CheckedValidationCondition
 
 /-- `NumberOfFilledFields(list) op threshold` at the rule group. -/
-def elaborateFilledFieldCountComparison (model : FlatModel) (rowGroup : GroupPath)
+def elaborateFilledFieldCountComparison (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) (op : NumericComparisonOp) (threshold : Int) :
     Except FieldFillRuleElabError (CheckedOrderedNumericComparison model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let source ← (elaborateFieldFillList model rowGroup authored).mapError .source
@@ -59,7 +59,7 @@ def elaborateFilledFieldCountComparison (model : FlatModel) (rowGroup : GroupPat
         right := .literal { value := (threshold : Rat), authoredScale := 0 } }
       if hCore : core.wellFormedInBool rowGroup .sameGroupAddressed = true then
         pure { rowGroup, operandScope := .sameGroupAddressed, core
-               modelWellFormed := by rw [hModel]; rfl, wellFormed := hCore }
+               modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl, wellFormed := hCore }
       else throw .incoherent
 
 end A12Kernel

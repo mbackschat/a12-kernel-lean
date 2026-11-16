@@ -354,7 +354,7 @@ def FlatModel.requireOperandLevelsBound (model : FlatModel)
   | some unbound => throw (.unboundOperandLevel unbound)
 
 @[no_expose] def FlatModel.elaborateNumericComputationAtom
-    (model : FlatModel) (declaringGroup targetGroup : GroupPath) :
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath) :
     SurfaceNumericComputationAtom →
       Except NumericComputationElabError (CheckedNumericComputationAtom model)
     | .indexedString source operation =>
@@ -631,7 +631,7 @@ def FlatModel.requireOperandLevelsBound (model : FlatModel)
                 | none => pure (.filledGroupCountMixed checked)
 
 private def FlatModel.resolveNumericComputationAtoms
-    (model : FlatModel) (declaringGroup targetGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath)
     (expression : AuthoredNumericExpr SurfaceNumericComputationAtom) :
     Except NumericComputationElabError
       (AuthoredNumericExpr (CheckedNumericComputationAtom model)) :=
@@ -640,7 +640,7 @@ private def FlatModel.resolveNumericComputationAtoms
 /-- The type one operand contributes to the operation's typing walk: a field read by its declaration,
 and every other operand, once it elaborates, a Number. -/
 def FlatModel.numericComputationAtomType
-    (model : FlatModel) (declaringGroup targetGroup : GroupPath) :
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath) :
     SurfaceNumericComputationAtom → Except NumericComputationElabError NumericOperandType
   | .numeric (.field reference) => do
       let declaration ←
@@ -654,7 +654,7 @@ it at the first failing node, or where its well-typed result is not a Number, ah
 and the target's read
 ([checkpoint](../../../docs/sources/computation-placement-and-constant-probes.md#src-number-operation-node-gates)). -/
 def FlatModel.checkNumericOperationNodes
-    (model : FlatModel) (declaringGroup targetGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath)
     (expression : AuthoredNumericExpr SurfaceNumericComputationAtom) :
     Except NumericComputationElabError Unit :=
   match A12Kernel.checkNumericOperationNodes (model.numericComputationAtomType declaringGroup targetGroup)
@@ -690,13 +690,13 @@ private def FlatModel.checkNumericCopyComparison (model : FlatModel) (declaringG
 
 /-- Resolve and check the complete numeric computation surface, including checked entity-list atoms and the distinct row-aligned `SumOfProducts` source, through the one shared numeric expression tree. -/
 @[no_expose] def elaborateCompleteNumericComputationOperation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (expression : AuthoredNumericExpr SurfaceNumericComputationAtom)
     (suppressExactScaleWarning : Bool := false)
     (targetScope : ComputationTargetScope := .fixed) :
     Except NumericComputationElabError
       (CheckedNumericComputationOperation model) := do
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => throw (.invalidModel error)
   | .ok () => do
       let checkedDeclaringGroup ←
@@ -740,7 +740,7 @@ private def FlatModel.checkNumericCopyComparison (model : FlatModel) (declaringG
           core
           declaringGroupValid := checkedDeclaringGroup.property
           modelWellFormed := by
-            rw [hModel]
+            rw [FlatModel.validate_of_validated hModel]
             rfl
           wellFormed := hCore }
       else

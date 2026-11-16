@@ -10,7 +10,7 @@ namespace A12Kernel.Dm
 its stale stored value; dropping another declaration for the same target would truncate its
 alternative table (spec/09 §§1, 3.1). `runComputations`
 remains a fragment evaluator and cannot certify completeness against a DM model. -/
-def lowerModelComputations (model : DmModel) (language : Language) :
+def lowerModelComputations (model : DmModel) [FlatModel.Validity model.flat] (language : Language) :
     Lowering (List (LoweredComputation model.flat)) := do
   admitDeclarations model.declarations
   if !model.refusals.isEmpty then

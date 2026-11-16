@@ -19,7 +19,7 @@ private def FlatModel.resolveNumericComputationTargetPolicy
 
 /-- Resolve the complete computation surface and attach the target declaration's complete Number policy in one checked construction. -/
 @[no_expose] def elaborateCompleteNumericTargetComputationOperation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (expression : AuthoredNumericExpr SurfaceNumericComputationAtom)
     (suppressExactScaleWarning : Bool := false)
     (targetScope : ComputationTargetScope := .fixed) :

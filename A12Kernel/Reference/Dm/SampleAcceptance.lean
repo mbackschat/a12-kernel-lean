@@ -68,6 +68,10 @@ def prepareAcceptance (world : World) (dm : DmModel) (locale : String := "en_US"
   let unregistered : RegisteredCustomFieldValidator := fun _ _ => some { projectCode := unregisteredMarker }
   let lookup := fun name => (world.customFieldValidator? name).getD unregistered
   let standIn : World := { world with customFieldValidator? := fun name => some (lookup name) }
+  -- Check the model once for everything elaborated below (`FlatModel.Validity`). The outcome is bound
+  -- before the instance so that the compiler cannot copy the check into a loop (LF229).
+  let validity := dm.flat.checkValidity
+  have : FlatModel.Validity dm.flat := ⟨validity, rfl⟩
   let prepared ← (prepareFlatStringContext standIn builtinStringPatternCompiler dm.flat).toOption
   let rules := do
     let generated ← dm.computations.mapM (·.generatedRule? language)

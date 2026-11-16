@@ -68,7 +68,7 @@ it is resolved by segment and never lexed: a rule reporting on a field or group 
 character draws no lexer class, unlike a computed field
 ([October 21 letter](../../../docs/sources/inbound-handbacks.md#src-inbound-2026-10-21), §2.13). Only
 a path naming no declared entity meets the path grammar. -/
-def errorEntityOf (language : Language) (model : FlatModel) (rule : DmRule) :
+def errorEntityOf (language : Language) (model : FlatModel) [FlatModel.Validity model] (rule : DmRule) :
     Lowering RuleErrorEntity := do
   let lexical := lexicalErrorPath rule.group rule.errorEntityRelPath
   if let some named := lexical then
@@ -96,13 +96,13 @@ def errorEntityOf (language : Language) (model : FlatModel) (rule : DmRule) :
   | .error error, none => elaborated "ErrorEntity" (.error error)
 
 /-- The field an error-entity path names, for a carrier that reports on fields only. -/
-def errorFieldOf (language : Language) (model : FlatModel) (rule : DmRule) : Lowering FieldId := do
+def errorFieldOf (language : Language) (model : FlatModel) [FlatModel.Validity model] (rule : DmRule) : Lowering FieldId := do
   match ← errorEntityOf language model rule with
   | .field field => pure field
   | .group _ => refuse "ErrorEntity" "group target outside the ordinary rule carrier"
 
 /-- The group an error entity's static reads are judged from: a field's group, or the group itself. -/
-def errorGroupOf (model : FlatModel) : RuleErrorEntity → Lowering GroupPath
+def errorGroupOf (model : FlatModel) [FlatModel.Validity model] : RuleErrorEntity → Lowering GroupPath
   | .field field => do
       let declaration ← elaborated "ErrorEntity" (model.lookupUniqueId field)
       pure declaration.groupPath
@@ -133,7 +133,7 @@ def _root_.A12Kernel.FlatRuleAssemblyError.refusalDetail (error : FlatRuleAssemb
 /-- Lower and assemble one admitted rule from its parsed `text`, retaining named-type validity
 resolution from the supplied world. Replay supplies the same registry used to prepare and evaluate
 the document. -/
-private def checkRuleWith (useErrorBinding : Bool) (model : DmModel) (language : Language) (rule : DmRule)
+private def checkRuleWith (useErrorBinding : Bool) (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule)
     (text : Text) (world : World := { now := { epochMillis := 0 } }) :
     Lowering (CheckedResolvedValidationRule model.flat) := do
   let suppress := text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES"
@@ -155,7 +155,7 @@ private def checkRuleWith (useErrorBinding : Bool) (model : DmModel) (language :
 /-- Ordered authored admission uses the error field's scope from the first attempt, including refused reads.
 Other rules retain the compatibility fallback; the declaring-group attempt resolves paths at the
 declaring group. -/
-@[no_expose] def checkRule (model : DmModel) (language : Language) (rule : DmRule)
+@[no_expose] def checkRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule)
     (world : World := { now := { epochMillis := 0 } }) :
     Lowering (CheckedResolvedValidationRule model.flat) := do
   -- Admission and parsing do not depend on the attempt, so both attempts share them.
@@ -181,7 +181,7 @@ declaring group. -/
           else .error refusal
 
 /-- The retained probe's message-address contract uses canonical text for exact pointers and its tool-owned fallback for partially known pointers (`KernelRuntimeProbe.address`, `A12Pointers.canonical`). A group entity renders its own path bare, its own first row included; a partially known one writes no coordinate for its own level, as the fallback writes none for a pointer's last segment (`formatPointer`). An unresolved root or fixed-group instance makes the pointer partial and writes `-5` at its group, `[1]` at every other nonrepeatable one. -/
-def renderPointer (model : FlatModel) (pointer : RulePointer) (unresolvedInstance : Option GroupPath := none) :
+def renderPointer (model : FlatModel) [FlatModel.Validity model] (pointer : RulePointer) (unresolvedInstance : Option GroupPath := none) :
     String :=
   match pointer.entity with
   | .group path => renderAt path []
@@ -214,10 +214,10 @@ where
       "/".intercalate (walk [] groupPath pointer.coordinates ++ leaf)
 
 /-- A field pointer's canonical text, as a message's reference channels carry it. -/
-def renderFieldPointer (model : FlatModel) (pointer : MessagePointer) : String :=
+def renderFieldPointer (model : FlatModel) [FlatModel.Validity model] (pointer : MessagePointer) : String :=
   renderPointer model pointer pointer.unresolvedInstance
 
-def observe (model : FlatModel) (message : FlatRuleMessage) : ObservedMessage :=
+def observe (model : FlatModel) [FlatModel.Validity model] (message : FlatRuleMessage) : ObservedMessage :=
   { code := message.errorCode, pointer := renderPointer model message.errorAddress
     messageType := match message.messageType with
       | .value => "VALUE_ERROR"

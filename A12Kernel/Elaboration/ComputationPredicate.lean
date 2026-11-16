@@ -698,7 +698,7 @@ private def elaborateEntityMembership (model : FlatModel) (declaringGroup target
         { quantifier := source.quantifier, fields := source.fields, values := source.values }
         (targetGroup? := some targetGroup)).mapError .token
 
-@[no_expose] def FlatModel.elaborateComputationPredicate (model : FlatModel)
+@[no_expose] def FlatModel.elaborateComputationPredicate (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup targetGroup : GroupPath) (surface : SurfaceComputationPredicate)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) :
     Except ComputationPredicateElabError (CheckedComputationPredicate model) := do

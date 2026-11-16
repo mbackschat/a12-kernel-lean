@@ -114,11 +114,11 @@ def fromFlat (condition : CheckedFlatCondition model) :
     condition.modelWellFormed
 
 /-- Compose either constructed-Date validity projection using the existing component certificate. -/
-def fromConstructedDateValidity (model : FlatModel) (rowGroup : GroupPath)
+def fromConstructedDateValidity (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (operation : ConstructedDateValidityOp) (surface : SurfaceConstructedDateComponents SurfaceScalarDateComponent)
     (bindingGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) := do
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => throw (.invalidModel error)
   | .ok () =>
       let source ← (elaborateScalarDateValidityComponents model rowGroup surface bindingGroup).mapError (fun
@@ -129,17 +129,17 @@ def fromConstructedDateValidity (model : FlatModel) (rowGroup : GroupPath)
             (model.repeatableScopeForGroupPath bindingGroup)).isSome) then
         throw .incoherentCore
       checkCore model bindingGroup (.leaf (.constructedDateValidity operation source))
-        (by rw [hModel]; rfl) rowGroup
+        (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
 /-- Assemble one explicit `Valid`/`Invalid` predicate at a rule group.
 
     Names resolve at the declaring group; the error field's group binds ordinary repeated reads
     under spec/07's validation scope rule. Leaf refusals retain the generic incoherent-core class. -/
-def fromCustomFieldValidity (model : FlatModel) (rowGroup : GroupPath)
+def fromCustomFieldValidity (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (world : World) (source : FieldId) (name : String)
     (operation : CustomFieldValidityOp) (bindingGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () =>
       match elaborateCustomFieldValidityLeaf model world source name operation with
@@ -149,33 +149,33 @@ def fromCustomFieldValidity (model : FlatModel) (rowGroup : GroupPath)
               (model.repeatableScopeForGroupPath bindingGroup)).isSome then
             throw .incoherentCore
           checkCore model bindingGroup (ValidationCondition.customFieldValidity leaf)
-            (by rw [hModel]; rfl) rowGroup
+            (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
-def fromIndexedCustomFieldValidity (model : FlatModel) (rowGroup : GroupPath)
+def fromIndexedCustomFieldValidity (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (world : World) (source : SurfaceSemanticIndex) (name : String) (operation : CustomFieldValidityOp)
     (bindingGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () =>
       match elaborateIndexedCustomFieldValidityLeaf model rowGroup world source name operation
           (some (model.repeatableScopeForGroupPath bindingGroup)) with
       | .error _ => .error .incoherentCore
-      | .ok leaf => checkCore model bindingGroup (.leaf (.indexedCustomFieldValidity leaf)) (by rw [hModel]; rfl) rowGroup
+      | .ok leaf => checkCore model bindingGroup (.leaf (.indexedCustomFieldValidity leaf)) (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
 /-- Assemble one `PatternMatched`/`PatternViolated` leaf at a rule group, keeping the compiler that
     admitted its pattern beside the checked condition. -/
-def fromStringPattern (model : FlatModel) (rowGroup : GroupPath)
+def fromStringPattern (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (compilePattern : StringPatternCompiler) (surface : SurfaceStringPatternCondition)
     (writtenGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let condition ← (elaborateStringPatternCondition compilePattern model rowGroup surface writtenGroup).mapError
         .stringPattern
       checkCore model writtenGroup (.leaf (.stringPattern { compilePattern, condition }))
-        (by rw [hModel]; rfl) rowGroup
+        (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
 def fromIndexedStringPattern (model : FlatModel) (rowGroup : GroupPath)
     (compilePattern : StringPatternCompiler) (surface : SurfaceIndexedStringPatternCondition)
@@ -239,10 +239,10 @@ def fromOrderedNumeric
     comparison.modelWellFormed declaringGroup
 
   /-- Resolve and certify one group-presence predicate against the same model and declaring group used by the surrounding rule. Repeatable ancestry is retained for the addressed whole-rule route rather than rejected as a fixed-list operand. -/
-def fromGroupPresence (model : FlatModel) (rowGroup : GroupPath)
+def fromGroupPresence (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (reference : SurfaceGroupReference) (operator : GroupPresenceOperator) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let resolved ← reference.resolveAgainst rowGroup
@@ -251,15 +251,15 @@ def fromGroupPresence (model : FlatModel) (rowGroup : GroupPath)
         throw (.groupReference (model.unknownGroupError resolved.path))
       checkCore model rowGroup
         (ValidationCondition.groupPresence operator resolved)
-        (by rw [hModel]; rfl)
+        (by rw [FlatModel.validate_of_validated hModel]; rfl)
 
 /-- Resolve one ordinary non-starred repeatable field presence reference. The declaration itself is the checked source; no wildcard topology or caller-supplied environment is manufactured here. -/
-def fromRepeatableFieldPresence (model : FlatModel) (rowGroup : GroupPath)
+def fromRepeatableFieldPresence (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (operator : RepeatableFieldPresenceOperator)
     (reference : SurfaceFieldPath) (writtenGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError
       (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let declaration ←
@@ -270,7 +270,7 @@ def fromRepeatableFieldPresence (model : FlatModel) (rowGroup : GroupPath)
         throw (.repeatableFieldRequired declaration.path)
       checkCore model rowGroup
         (ValidationCondition.repeatableFieldPresence operator declaration)
-        (by rw [hModel]; rfl)
+        (by rw [FlatModel.validate_of_validated hModel]; rfl)
 
 /-- Resolve one DateRange condition whose operands the rule's own iteration may cross. The reading
 scope is the rule group's, so the locus decides admission exactly as the Kernel's does, and an
@@ -280,13 +280,13 @@ only rule-level owner.
 
 The resolved operand paths are supplied by each member's own front end; this shared step owns only
 the locus scope and the checked-core certification. -/
-private def fromIteratedDateRange (model : FlatModel) (rowGroup : GroupPath)
+private def fromIteratedDateRange (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (build : List RepeatableLevel →
       Except IteratedDateRangeConditionElabError
         (IteratedDateRangeCondition model)) (bindingGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError
       (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let condition ←
@@ -311,7 +311,7 @@ private def fromIteratedDateRange (model : FlatModel) (rowGroup : GroupPath)
               .fieldReference error
           | error => .iteratedDateRange error
       checkCore model bindingGroup (.leaf (.iteratedDateRange condition))
-        (by rw [hModel]; rfl) rowGroup
+        (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
 /-- Resolve two authored field references at the rule group without deciding their repetition. -/
 private def resolveIteratedOperand (model : FlatModel) (rowGroup : GroupPath)
@@ -450,12 +450,12 @@ def fromRepetitionNotUnique (model : FlatModel) (rowGroup : GroupPath)
 
 /-- Resolve the exact measured nonrepeatable-root `CurrentRepetition` condition. The surface accepts an ordinary group path only; the checked leaf keeps its direct filled guard and equality tag indivisible. -/
 def fromGuardedRootCurrentRepetition
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (guard : SurfaceFieldPath) (group : SurfaceGroupPath)
     (comparison : RootCurrentRepetitionComparison) :
     Except ValidationConditionAssemblyError
       (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let declaration ←
@@ -468,16 +468,16 @@ def fromGuardedRootCurrentRepetition
       checkCore model rowGroup
         (ValidationCondition.guardedRootCurrentRepetition
           declaration resolved comparison)
-        (by rw [hModel]; rfl)
+        (by rw [FlatModel.validate_of_validated hModel]; rfl)
 
 /-- Resolve the maintained same-group repeatable `CurrentRepetition` condition. The direct filled guard supplies the iteration scope; the group declaration supplies the exact coordinate identity. -/
 @[no_expose] def fromGuardedRepeatableCurrentRepetition
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (guard : SurfaceFieldPath) (group : SurfaceGroupPath)
     (comparison : RepeatableCurrentRepetitionComparison) :
     Except ValidationConditionAssemblyError
       (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let declaration ←
@@ -491,7 +491,7 @@ def fromGuardedRootCurrentRepetition
       checkCore model rowGroup
         (ValidationCondition.guardedRepeatableCurrentRepetition
           declaration source comparison)
-        (by rw [hModel]; rfl)
+        (by rw [FlatModel.validate_of_validated hModel]; rfl)
 
 private def resolveGroupListOperand (model : FlatModel) (rowGroup writtenGroup : GroupPath) :
     SurfaceGroupListOperand →
@@ -577,12 +577,12 @@ private def singletonGroupListCondition? (operator : GroupFillQuantifier) :
   | .starredGroup _ | .starredGroupPresence _ => none
 
 /-- Resolve one field/group entity list and enforce the kernel's shared duplicate/overlap checks plus its operator-specific arity, root-group, and wildcard gates. The two count-zero/count-positive members retain checked starred-group topology beside plain operands. -/
-@[no_expose] def fromGroupList (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def fromGroupList (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (operator : GroupFillQuantifier)
     (operands : List SurfaceGroupListOperand) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.invalidModel error)
   | .ok () => do
       let resolved ← resolveGroupListOperands model rowGroup writtenGroup operands
@@ -610,15 +610,15 @@ private def singletonGroupListCondition? (operator : GroupFillQuantifier) :
           if operand.isStarred then
             checkCore model bindingGroup
               (ValidationCondition.groupList operator resolved)
-              (by rw [hModel]; rfl) rowGroup
+              (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
           else
             match singletonGroupListCondition? operator operand with
             | some condition =>
-                checkCore model bindingGroup condition (by rw [hModel]; rfl) rowGroup
+                checkCore model bindingGroup condition (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
             | none => throw .groupListNeedsMultipleOperands
       | _ =>
           checkCore model bindingGroup (ValidationCondition.groupList operator resolved)
-            (by rw [hModel]; rfl) rowGroup
+            (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
 private def combine (constructor : ValidationCondition model →
     ValidationCondition model → ValidationCondition model)

@@ -393,7 +393,7 @@ end CheckedFieldEntityShape
     advancing to the next operand, while Having defers candidate binding until after list admission.
     Target placement and index classes retain the shared computation-binding decision
     ([checkpoint](../../docs/sources/group-list-and-capacity-probes.md#src-computation-star-binding-gate)). -/
-def resolveFieldEntityOperandIn (model : FlatModel)
+def resolveFieldEntityOperandIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel) (authored : SurfaceFieldEntityOperand)
     (fixedTargetGroup? : Option GroupPath := none) (writtenGroup : GroupPath)
     (groupReadScope : FixedGroupReadScope := .scalar) :
@@ -477,7 +477,7 @@ def resolveFieldEntityOperandIn (model : FlatModel)
 
 /-- Computation lists check each operand's binding before the next read. Having uses the
 lower-level resolver because its candidate-scope gate follows list admission (spec/07 §3). -/
-def resolveFieldEntityListOperandIn (model : FlatModel)
+def resolveFieldEntityListOperandIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel) (authored : SurfaceFieldEntityOperand)
     (fixedTargetGroup? : Option GroupPath := none) (writtenGroup : GroupPath)
     (groupReadScope : FixedGroupReadScope := .scalar) :
@@ -500,7 +500,7 @@ def resolveFieldEntityOperandUnchecked (model : FlatModel)
 /-- Read every operand in authored order, each through `resolveFieldEntityOperandIn`, so the first
     that cannot be read answers. A carrier with a gate of its own ahead of the shared list gates
     reads the list with this first. -/
-def resolveFieldEntityOperands (model : FlatModel)
+def resolveFieldEntityOperands (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel) (fixedTargetGroup? : Option GroupPath)
     (writtenGroup : GroupPath) (authored : List SurfaceFieldEntityOperand)
     (groupReadScope : FixedGroupReadScope := .scalar) :
@@ -519,14 +519,14 @@ def resolveFieldEntityOperands (model : FlatModel)
     Path resolution precedes the whole-list gates and the kind scan follows them. Every exact non-wildcard identity shares one scan, independent of field/group class; strict ancestor overlap follows it. Cardinality is structurally separate on this typed surface: its singleton direct-field input cannot also contain a repeated or overlapping pair, and a root slot is already-many, so the root gate and cardinality never both fire.
 
     The root gate is measured on `Sum`, the extrema, `FirstFilledValue`, `NumberOfDifferentValues`, `FieldValuesNotUnique`, `DateRangesOverlap`, and `NumberOfValueInFields` on the validation arm ([checkpoint](../../docs/sources/inbound-handbacks.md#inbound-2026-09-23-entity-list-root-group-gate)), and on the value-list quantifier and a String-target computation `FirstFilledValue` ([checkpoint](../../docs/sources/static-admission-and-class-probes.md#src-entity-list-kind-empty-and-root-carriers)), all three quantifiers and both value-list spellings ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-24b-dispositions)). `AtLeastOneDateRangeOverlaps` and the Enumeration and DateRange first-filled computations inherit it across a target-kind boundary no row crosses, which refuses rather than admits where no row decides — the same loud direction `EntityListArity` takes. -/
-def elaborateFieldEntityShapeIn (model : FlatModel)
+def elaborateFieldEntityShapeIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceFieldEntitySource)
     (arity : EntityListArity := .manyRequired) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath) (categoryGate : EntityListCategoryGate := .absent)
     (groupReadScope : FixedGroupReadScope := .scalar) :
     Except FieldEntityShapeElabError (CheckedFieldEntityShape model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let first ←
@@ -558,7 +558,7 @@ def elaborateFieldEntityShapeIn (model : FlatModel)
                     pure {
                       first
                       rest
-                      modelWellFormed := by rw [hModel]; rfl
+                      modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
                       arity
                       requiredMultiplicity := hMultiplicity
                       uniqueExactOperands := hDuplicate

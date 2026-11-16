@@ -66,7 +66,7 @@ private def lowerScalarMembership (operator : ValueListMembershipOp)
       let some fields := members.mapM Expr.textFieldValue? | refuse "Guard/Membership" "bracketed members"
       pure (.scalarMembership operator subject (.fields fields))
 
-private def lowerPatternGuard (model : FlatModel) (group : GroupPath)
+private def lowerPatternGuard (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (op : StringPatternOp) (left right : Expr) :
     Lowering (SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) := do
   let .value { path, index, category := none, filter := none } := left | refuse "Guard/Pattern" "field value"
@@ -80,7 +80,7 @@ private def lowerPatternGuard (model : FlatModel) (group : GroupPath)
       pure (.predicate (.pattern { op, field, source }))
 
 /-- Lower typed guards into the shared computation condition tree. Unsupported atoms remain explicit refusals during model resolution. -/
-@[no_expose] partial def lowerGuard (model : FlatModel) (group : GroupPath) (suppress : Bool := false)
+@[no_expose] partial def lowerGuard (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool := false)
     (expression : Expr) (targetGroup? : Option GroupPath := none) :
     Lowering (SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) :=
   let filterBinding? := if expression.hasHaving then some (targetGroup?.getD group) else none
@@ -297,7 +297,7 @@ private def Refusal.orGuardBan (ordinary joined : Refusal) : Refusal :=
   if joined.construct == "ParallelGuard" then joined else ordinary
 
 /-- Parse, syntax-check and lower one guard text against `model`. -/
-private def guardSurface (language : Language) (model : FlatModel) (computation : DmComputation)
+private def guardSurface (language : Language) (model : FlatModel) [FlatModel.Validity model] (computation : DmComputation)
     (target : FlatFieldDecl) (suppress : Bool) (text : String) :
     Lowering (SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) := do
   let guard := (← parsed language text).body
@@ -312,7 +312,7 @@ private def guardRefusal (error : CheckedComputationConditionElabError) : Refusa
 
 /-- The resolved common precondition and every alternative's own guard, kept apart because the
 tables judge an alternative's guardedness by its own guard alone. -/
-private def guards (language : Language) (model : FlatModel) (computation : DmComputation)
+private def guards (language : Language) (model : FlatModel) [FlatModel.Validity model] (computation : DmComputation)
     (target : FlatFieldDecl) (suppress : Bool) :
     Lowering (Option (CheckedComputationCondition model) × List (Option (CheckedComputationCondition model))) := do
   let resolve (text : String) : Lowering (CheckedComputationCondition model) := do
@@ -536,7 +536,7 @@ private def checkComputationOrderedAdmission (language : Language) (model : Flat
     refuse "Computation" KernelStaticDiagnostic.errorSemanticIndexOrCategoryForErrorField.kernelCode
 
 private def lowerComputationWith (allowParallelGuards : Bool)
-    (model : FlatModel) (language : Language) (computation : DmComputation) :
+    (model : FlatModel) [FlatModel.Validity model] (language : Language) (computation : DmComputation) :
     Lowering (FlatFieldDecl × LoweredComputation model) := do
   let target ← targetOf language model computation
   let texts := computation.commonPrecondition.toList ++ computation.alternatives.flatMap
@@ -678,7 +678,7 @@ private def lowerComputationWith (allowParallelGuards : Bool)
 /-- Lower one computation onto its checked carrier. A parallel guard contributes admission only
 when the complete computation checks; a failed fallback keeps the original guard refusal unless
 the joined route reached its guard's target ban. -/
-@[no_expose] def lowerComputation (model : FlatModel) (language : Language) (computation : DmComputation) :
+@[no_expose] def lowerComputation (model : FlatModel) [FlatModel.Validity model] (language : Language) (computation : DmComputation) :
     Lowering (FlatFieldDecl × LoweredComputation model) := do
   admitDeclarations [computation.declaration]
   let lowered : Lowering (FlatFieldDecl × LoweredComputation model) :=

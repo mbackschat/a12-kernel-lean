@@ -96,7 +96,7 @@ def lowerValidationNumericAtom : Expr → Lowering SurfaceNumericAtom :=
 
 /-- A computation operation's atom, whose aggregates, counts and `FirstFilledValue` range over
 entity lists. -/
-def lowerComputationNumericAtom (model : FlatModel) (group : GroupPath) (expression : Expr)
+def lowerComputationNumericAtom (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (expression : Expr)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceNumericComputationAtom := match expression with
   | .call "Length" [.mk (.entity { path, index := some key, category := none, filter := none }) none] none none =>
       (fun source => .indexedString source .length) <$> lowerIndexedSource model group path key

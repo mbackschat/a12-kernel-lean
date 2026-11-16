@@ -178,7 +178,7 @@ private def suppressedEnumerationText (model : FlatModel) (group : GroupPath) (t
   refuse "EnumerationComputation" CalculationRefusal.invalidEnumCalculation.catalogKey
 
 /-- Retain each admitted operation certificate before certifying row-local selection. -/
-@[no_expose] def lowerRowAlternativeOperation (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
+@[no_expose] def lowerRowAlternativeOperation (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl)
     (expression : Expr) (suppress : Bool := false) (suppressCalculation : Bool := false) :
     Lowering (CheckedRowComputationOperation model) := do
   if let .call "FirstFilledValue" arguments none none := expression then

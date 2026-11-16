@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.NumericValidation.Core
+public import A12Kernel.Elaboration.Flat.Validity
 
 @[expose] public section
 
@@ -87,11 +88,11 @@ private def resolveFieldValueAsNumberAtom
   | .ok source => pure (.fieldValueAsNumber source)
   | .error error => throw (.fieldValueAsNumberSource declaration.path error)
 
-private def resolveNumericAtom (model : FlatModel) (rowGroup writtenGroup : GroupPath) :
+private def resolveNumericAtom (model : FlatModel) [FlatModel.Validity model] (rowGroup writtenGroup : GroupPath) :
     SurfaceNumericAtom → Except NumericValidationElabError NumericValidationAtom
   | .field reference => do
       let declaration ← (do
-        model.validate
+        model.validated
         model.resolveFieldValueRead rowGroup reference writtenGroup).mapError .resolve
       if declaration.groupPath != rowGroup then
         throw (.fieldOutsideRowGroup declaration.path rowGroup)
@@ -123,7 +124,7 @@ private def resolveNumericAtom (model : FlatModel) (rowGroup writtenGroup : Grou
       pure (.temporalFieldPart field part (model.temporalNumericPartialFormat field.id))
   | .dateRangeBoundPart reference bound part => do
       let declaration ← (do
-        model.validate
+        model.validated
         model.resolveEntityRead rowGroup reference writtenGroup).mapError .resolve
       if declaration.groupPath != rowGroup then
         throw (.fieldOutsideRowGroup declaration.path rowGroup)
@@ -134,7 +135,7 @@ private def resolveNumericAtom (model : FlatModel) (rowGroup writtenGroup : Grou
         throw (.dateRangeBoundPartNotExposed declaration.path part)
   | .stringLength reference => do
       let declaration ← (do
-        model.validate
+        model.validated
         model.resolveEntityRead rowGroup reference writtenGroup).mapError .resolve
       if declaration.groupPath != rowGroup then
         throw (.fieldOutsideRowGroup declaration.path rowGroup)
@@ -143,7 +144,7 @@ private def resolveNumericAtom (model : FlatModel) (rowGroup writtenGroup : Grou
       | none => throw (.lengthOperandNotEvaluatedString declaration.path)
   | .stringRange reference start finish => do
       let declaration ← (do
-        model.validate
+        model.validated
         model.resolveEntityRead rowGroup reference writtenGroup).mapError .resolve
       if declaration.groupPath != rowGroup then
         throw (.fieldOutsideRowGroup declaration.path rowGroup)
@@ -154,7 +155,7 @@ private def resolveNumericAtom (model : FlatModel) (rowGroup writtenGroup : Grou
       | none => throw (.rangeOperandNotString declaration.path)
   | .fieldValueAsNumber surface => do
       let declaration ← (do
-        model.validate
+        model.validated
         model.resolveEntityRead rowGroup surface.reference writtenGroup).mapError .resolve
       if declaration.groupPath != rowGroup then
         throw (.fieldOutsideRowGroup declaration.path rowGroup)
@@ -261,7 +262,7 @@ private def resolveNumericAtom (model : FlatModel) (rowGroup writtenGroup : Grou
 
 /-- Resolve an addressed operand with `resolved`, then refuse a field the row group's scope does not
     cover as this fragment's boundary. -/
-private def resolveAddressedNumericDeclaration (model : FlatModel)
+private def resolveAddressedNumericDeclaration (model : FlatModel) [FlatModel.Validity model]
     (rowGroup : GroupPath) (reference : SurfaceFieldPath)
     (resolved : Except ResolveError FlatFieldDecl :=
       model.resolveFieldDeclarationUnchecked rowGroup reference) :
@@ -275,12 +276,12 @@ private def resolveAddressedNumericDeclaration (model : FlatModel)
 /-- The group gate a field read and an operator's field parameter ask first here: a bracket read's value gates follow it,
     while an operator parameter meets its operator's own gates instead
     ([checkpoint](../../../docs/sources/field-value-read-probes.md#src-field-value-read-predictions)). -/
-private def addressedEntityResolution (model : FlatModel) (declaringGroup rowGroup : GroupPath)
+private def addressedEntityResolution (model : FlatModel) [FlatModel.Validity model] (declaringGroup rowGroup : GroupPath)
     (reference : SurfaceFieldPath) : Except ResolveError FlatFieldDecl :=
   displaceGroupRead (model.resolveFieldDeclarationUnchecked declaringGroup reference)
     (model.ruleGroupRead declaringGroup rowGroup reference)
 
-private def resolveAddressedNumericAtomIn (model : FlatModel)
+private def resolveAddressedNumericAtomIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup rowGroup : GroupPath) :
     SurfaceNumericAtom → Except NumericValidationElabError NumericValidationAtom
   | .currentRepetition reference =>
@@ -408,12 +409,12 @@ private def resolveAddressedNumericAtomIn (model : FlatModel)
         throw .incompatibleDateDifference
   | source => resolveNumericAtom model declaringGroup rowGroup source
 
-private def resolveAddressedNumericAtom (model : FlatModel) (rowGroup : GroupPath) :=
+private def resolveAddressedNumericAtom (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) :=
   resolveAddressedNumericAtomIn model rowGroup rowGroup
 
 /-- Resolve one ordinary same-group numeric atom through the established validation source boundary. -/
 @[no_expose] def resolveNumericValidationAtom
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceNumericAtom) (writtenGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError NumericValidationAtom :=
   resolveNumericAtom model rowGroup writtenGroup surface
@@ -421,20 +422,20 @@ private def resolveAddressedNumericAtom (model : FlatModel) (rowGroup : GroupPat
 /-- Resolve one ordinary operand of an addressed comparison, the reading
 `elaborateRepeatableNumericComparison` gives each of its atoms. -/
 @[no_expose] def resolveAddressedNumericValidationAtom
-    (model : FlatModel) (rowGroup : GroupPath) (surface : SurfaceNumericAtom)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (surface : SurfaceNumericAtom)
     (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError NumericValidationAtom :=
   resolveAddressedNumericAtomIn model declaringGroup rowGroup surface
 
 private def elaborateNumericValidationExpressionWith
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (scope : NumericOperandScope)
     (resolveAtom : SurfaceNumericAtom →
       Except NumericValidationElabError NumericValidationAtom)
     (surface : AuthoredNumericExpr SurfaceNumericAtom) :
     Except NumericValidationElabError
       (CheckedNumericValidationExpression model) := do
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => throw (.resolve error)
   | .ok () =>
       if !GroupPath.isValid rowGroup then
@@ -455,7 +456,7 @@ private def elaborateNumericValidationExpressionWith
           operandScope := scope
           core
           modelWellFormed := by
-            rw [hModel]
+            rw [FlatModel.validate_of_validated hModel]
             rfl
           wellFormed := hCore
         }
@@ -464,7 +465,7 @@ private def elaborateNumericValidationExpressionWith
 
 /-- Resolve and certify one standalone same-group numeric operation. Comparison-only data-dependency and cross-side scale rules do not apply to an operation-valued consumer. -/
 @[no_expose] def elaborateNumericValidationExpression
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : AuthoredNumericExpr SurfaceNumericAtom) :
     Except NumericValidationElabError
       (CheckedNumericValidationExpression model) :=
@@ -473,7 +474,7 @@ private def elaborateNumericValidationExpressionWith
 
 /-- Resolve one standalone numeric operation at a repeatable authoring group. Each direct field may live at that group or an outer scope, while runtime addressing remains a consumer responsibility. -/
 @[no_expose] def elaborateRepeatableNumericValidationExpression
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : AuthoredNumericExpr SurfaceNumericAtom) (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError
       (CheckedNumericValidationExpression model) :=
@@ -481,13 +482,13 @@ private def elaborateNumericValidationExpressionWith
     (resolveAddressedNumericAtomIn model declaringGroup rowGroup) surface
 
 private def elaborateNumericComparisonWith
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (scope : NumericOperandScope)
     (resolveAtom : SurfaceNumericAtom →
       Except NumericValidationElabError NumericValidationAtom)
     (surface : SurfaceNumericComparison) :
     Except NumericValidationElabError (CheckedNumericComparison model) := do
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => throw (.resolve error)
   | .ok () =>
       if !GroupPath.isValid rowGroup then
@@ -526,7 +527,7 @@ private def elaborateNumericComparisonWith
           operandScope := scope
           core
           modelWellFormed := by
-            rw [hModel]
+            rw [FlatModel.validate_of_validated hModel]
             rfl
           wellFormed := hCore
         }
@@ -534,7 +535,7 @@ private def elaborateNumericComparisonWith
         throw .incoherentCore
 
 /-- Resolve and check both nonrepeatable operands before performing their one-pass lowering at evaluation time. -/
-@[no_expose] def elaborateNumericComparison (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def elaborateNumericComparison (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceNumericComparison) (writtenGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError (CheckedNumericComparison model) :=
   elaborateNumericComparisonWith model rowGroup .sameGroup
@@ -542,7 +543,7 @@ private def elaborateNumericComparisonWith
 
 /-- Resolve the scalar numeric core at a bound scope before an addressed consumer chooses its leaf carrier. -/
 @[no_expose] def elaborateAddressedNumericComparisonCore
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceNumericComparison) (declaringGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError (CheckedNumericComparison model) :=
   elaborateNumericComparisonWith model rowGroup .sameGroupAddressed

@@ -50,7 +50,7 @@ private def plain : Argument → Option Expr
 
 /-- A group-list operand: a field when the path resolves to one, otherwise a group, starred when any
 segment carries the star. -/
-private def groupListOperand? (model : FlatModel) (rowGroup : GroupPath) :
+private def groupListOperand? (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) :
     Expr → Option SurfaceGroupListOperand
   | expression@(.entity { index := some _, filter := none, .. }) => do
       match ← (lowerEntityOperand model rowGroup (.mk expression none)).toOption with
@@ -72,7 +72,7 @@ private def groupListOperand? (model : FlatModel) (rowGroup : GroupPath) :
 
 /-- Whether an operand is a starred field, filtered or not: a path below a star whose last segment names
 a declared field, with neither index nor category. -/
-private def starredFieldOperand (model : FlatModel) (rowGroup : GroupPath) : Argument → Bool
+private def starredFieldOperand (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) : Argument → Bool
   | .mk (.entity { path, index := none, category := none, .. }) none =>
       !path.correlated && path.segments.any (·.star) &&
         match ({ path with segments := path.segments.map fun (segment : Segment) => { segment with star := false } } : Path).toFieldPath? with
@@ -84,7 +84,7 @@ private def starredFieldOperand (model : FlatModel) (rowGroup : GroupPath) : Arg
 the field-fill quantifier of the same polarity over the whole list, groups and starred groups included, in
 codes, types and both pointer lists, in a rule and in a computation guard alike (FC7 group-list pair and
 control captures, 2026-11-14); a list holding no starred field keeps the group-list reading. -/
-@[no_expose] def starredFieldFillTwin? (model : FlatModel) (rowGroup : GroupPath) (id : String)
+@[no_expose] def starredFieldFillTwin? (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (id : String)
     (arguments : List Argument) : Option FieldFillQuantifier := do
   let twin ← match id with
     | "NoGroupFilled" => some FieldFillQuantifier.noFieldFilled
@@ -101,14 +101,14 @@ private def climbingGroupRead (rowGroup : GroupPath) : Expr → Bool
   | _ => false
 
 /-- A comparison both of whose sides are numeric operations. -/
-def lowerNumericComparison (model : FlatModel) (rowGroup : GroupPath) (op : CompareOp) (left right : Expr) (suppress : Bool) :
+def lowerNumericComparison (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (op : CompareOp) (left right : Expr) (suppress : Bool) :
     Lowering SurfaceNumericComparison := do
   let some op := op.toNumeric? | refuse "Comparison" "operator"
   pure { op, left := ← lowerNumericExpr lowerValidationNumericAtom (lowerNumericFieldAtom model rowGroup lowerValidationNumericAtom) left
          right := ← lowerNumericExpr lowerValidationNumericAtom (lowerNumericFieldAtom model rowGroup lowerValidationNumericAtom) right
          suppressExactScaleWarning := suppress }
 
-def lowerTokenComparisonOperand (model : FlatModel) (rowGroup : GroupPath)
+def lowerTokenComparisonOperand (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (bindingGroup? : Option GroupPath) (expression : Expr) (suppress : Bool := false) :
     Lowering SurfaceTokenComparisonOperand := do
   if let some bindingGroup := bindingGroup? then
@@ -125,7 +125,7 @@ def lowerTokenComparisonOperand (model : FlatModel) (rowGroup : GroupPath)
       | some field => pure (.field field)
       | none => refuse "TokenComparison" expression.construct
 
-def lowerFirstFilledComparisonOperand (model : FlatModel) (rowGroup : GroupPath)
+def lowerFirstFilledComparisonOperand (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (bindingGroup? : Option GroupPath) (expression : Expr) (suppress : Bool := false) :
     Lowering SurfaceFirstFilledComparisonOperand := do
   if let some bindingGroup := bindingGroup? then
@@ -144,7 +144,7 @@ def lowerFirstFilledComparisonOperand (model : FlatModel) (rowGroup : GroupPath)
       | none => (.temporal ·) <$> lowerScalarTemporalExpression model rowGroup expression suppress
 
 /-- The carriers tried for one leaf, in order; the first to admit it answers. -/
-private def leafCarriers (model : FlatModel) (rowGroup : GroupPath) (world : World)
+private def leafCarriers (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (world : World)
     (suppress : Bool) (leaf : Expr) (bindingGroup : GroupPath) :
     List (Lowering (CheckedValidationCondition model)) :=
   let filterBinding? := if leaf.hasHaving then some bindingGroup else none
@@ -159,9 +159,9 @@ private def leafCarriers (model : FlatModel) (rowGroup : GroupPath) (world : Wor
                 (model.resolveFieldDeclarationUnchecked rowGroup)
                 (fun path => checkFieldValueRead (model.resolveFieldDeclarationUnchecked rowGroup path)
                   (model.ruleGroupRead rowGroup bindingGroup path)) operator source)
-            if h : model.validate.isOk = true then
+            if h : model.validated.isOk = true then
               elaborated "DateRangeComparison" (CheckedValidationCondition.checkCore model bindingGroup
-                (.leaf (.iteratedDateRange checked.toValidation)) h rowGroup)
+                (.leaf (.iteratedDateRange checked.toValidation)) (FlatModel.isOk_of_validated h) rowGroup)
             else refuse "DateRangeComparison" "invalid model"]
     | _ => []
   let flat := match lowerFlat model rowGroup leaf with
@@ -293,8 +293,8 @@ private def leafCarriers (model : FlatModel) (rowGroup : GroupPath) (world : Wor
     | .compare .. => [do
         let some surface := lowerFlat model rowGroup leaf | refuse leaf.construct "direct text comparison"
         let condition ← elaborated leaf.construct (BoundTextComparison.elaborate model rowGroup bindingGroup surface)
-        if hModel : model.validate.isOk = true then
-          elaborated leaf.construct (CheckedValidationCondition.checkCore model bindingGroup (.leaf (.flat condition)) hModel rowGroup)
+        if hModel : model.validated.isOk = true then
+          elaborated leaf.construct (CheckedValidationCondition.checkCore model bindingGroup (.leaf (.flat condition)) (FlatModel.isOk_of_validated hModel) rowGroup)
         else refuse leaf.construct "invalid model"]
     | _ => []
   -- Scalar membership is the one-subject quantifier (spec/06 §B.4); a keyed subject, which the flat
@@ -312,8 +312,8 @@ private def leafCarriers (model : FlatModel) (rowGroup : GroupPath) (world : Wor
     | .call "FieldValueNotIncludedInValueList" _ none none => if keyedMembership?.isSome then [] else [do
         let some surface := lowerFlat model rowGroup leaf | refuse leaf.construct "scalar membership operands"
         let condition ← elaborated leaf.construct (BoundScalarMembership.elaborate model rowGroup bindingGroup surface)
-        if hModel : model.validate.isOk = true then
-          elaborated leaf.construct (CheckedValidationCondition.checkCore model bindingGroup (.leaf (.flat condition)) hModel rowGroup)
+        if hModel : model.validated.isOk = true then
+          elaborated leaf.construct (CheckedValidationCondition.checkCore model bindingGroup (.leaf (.flat condition)) (FlatModel.isOk_of_validated hModel) rowGroup)
         else refuse leaf.construct "invalid model"]
     | _ => []
   let valueListCall? : Option (String × List Argument × List Argument × ValueListQuantifier) :=
@@ -484,9 +484,9 @@ private def leafCarriers (model : FlatModel) (rowGroup : GroupPath) (world : Wor
         if BoundBooleanComparison.readsBooleanField model rowGroup surface then [do
           let condition ← elaborated "BooleanComparison"
             (BoundBooleanComparison.elaborate model rowGroup bindingGroup surface)
-          if hModel : model.validate.isOk = true then
+          if hModel : model.validated.isOk = true then
             elaborated "BooleanComparison"
-              (CheckedValidationCondition.checkCore model bindingGroup (.leaf (.flat condition)) hModel rowGroup)
+              (CheckedValidationCondition.checkCore model bindingGroup (.leaf (.flat condition)) (FlatModel.isOk_of_validated hModel) rowGroup)
           else refuse "BooleanComparison" "invalid model"] else []
     | _, _ => []
   -- A read of the group a climb reaches meets the read's group gate, which answers at its bracket
@@ -520,7 +520,7 @@ private def firstAdmitted (construct : String) :
 /-- The first comparison whose sides' decimal places the exact-scale gate refuses, unless the
 preamble suppresses it. The flat carrier has no scale gate of its own, so the gate runs here over
 every comparison before any carrier admits one. -/
-private partial def scaleRefusal? (model : FlatModel) (rowGroup : GroupPath) (suppress : Bool) :
+private partial def scaleRefusal? (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (suppress : Bool) :
     Expr → Option Refusal
   | .parens body => scaleRefusal? model rowGroup suppress body
   | .logic _ parts => parts.findSome? (scaleRefusal? model rowGroup suppress)
@@ -533,7 +533,7 @@ private partial def scaleRefusal? (model : FlatModel) (rowGroup : GroupPath) (su
       | .error _ => none
   | _ => none
 
-private def lowerIndexedPresence (model : FlatModel) (rowGroup bindingGroup : GroupPath)
+private def lowerIndexedPresence (model : FlatModel) [FlatModel.Validity model] (rowGroup bindingGroup : GroupPath)
     (operator : RepeatableFieldPresenceOperator) (path : Path) (key : IndexKey) :
     Lowering (CheckedValidationCondition model) := do
   let source ← lowerIndexedSource model rowGroup path key
@@ -545,7 +545,7 @@ private def lowerIndexedPresence (model : FlatModel) (rowGroup bindingGroup : Gr
   elaborated "SemanticIndex" (CheckedValidationCondition.checkCore model bindingGroup
     (.leaf (.indexedFieldPresence operator checked)) checked.modelWellFormed rowGroup)
 
-private def lowerKeyedGroupPresence (model : FlatModel) (rowGroup bindingGroup : GroupPath)
+private def lowerKeyedGroupPresence (model : FlatModel) [FlatModel.Validity model] (rowGroup bindingGroup : GroupPath)
     (operator : GroupPresenceOperator) (argument : Argument) : Lowering (CheckedValidationCondition model) := do
   let .keyed source .stored ← lowerEntityOperand model rowGroup argument | refuse "SemanticIndex" "group operand"
   let checked ← elaborated "SemanticIndex" (elaborateKeyedEntityExtent model rowGroup source
@@ -555,7 +555,7 @@ private def lowerKeyedGroupPresence (model : FlatModel) (rowGroup bindingGroup :
     (.leaf (.keyedGroupPresence operator checked)) checked.selection.indexSource.modelWellFormed rowGroup)
 
 /-- Lower a rule condition at its rule group. `suppress` is the `@SuppressWarning` preamble. -/
-@[no_expose] partial def lowerCondition (model : FlatModel) (rowGroup : GroupPath) (suppress : Bool) (condition : Expr)
+@[no_expose] partial def lowerCondition (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (suppress : Bool) (condition : Expr)
     (world : World := { now := { epochMillis := 0 } })
     (bindingGroup : GroupPath := rowGroup) :
     Lowering (CheckedValidationCondition model) :=
@@ -595,9 +595,9 @@ private def lowerKeyedGroupPresence (model : FlatModel) (rowGroup bindingGroup :
       let spelling := if quoted then CustomConditionNameSpelling.quoted name else .unquoted name
       let some checkedName := checkCustomConditionName (fun _ => false) spelling
         | refuse "CustomCondition" "invalid name"
-      if h : model.validate.isOk = true then
+      if h : model.validated.isOk = true then
         elaborated "CustomCondition" (CheckedValidationCondition.checkCore model bindingGroup
-          (.leaf (.customCondition checkedName)) h rowGroup)
+          (.leaf (.customCondition checkedName)) (FlatModel.isOk_of_validated h) rowGroup)
       else refuse "CustomCondition" "invalid model"
   | none, .parens body => lowerCondition model rowGroup suppress body world bindingGroup
   | none, .logic op (first :: rest) => do

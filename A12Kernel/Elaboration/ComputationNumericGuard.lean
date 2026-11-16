@@ -162,7 +162,7 @@ def ofLegacy (model : FlatModel) (alternative : ComputationAlternative Operation
 
 end CheckedComputationAlternative
 
-private def FlatModel.elaborateCheckedNumericGuard (model : FlatModel)
+private def FlatModel.elaborateCheckedNumericGuard (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup targetGroup : GroupPath)
     (surface : NumericComparisonOf SurfaceNumericComputationAtom) :
     Except CheckedComputationConditionElabError (CheckedComputationCondition model) := do
@@ -187,7 +187,7 @@ private def FlatModel.liftPrimitiveComputationGuard (model : FlatModel)
   CheckedComputationCondition.ofLegacy model condition
 
 /-- Resolve every target family's guards through one checked numeric and primitive boundary. -/
-@[no_expose] def FlatModel.elaborateCheckedComputationCondition (model : FlatModel)
+@[no_expose] def FlatModel.elaborateCheckedComputationCondition (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup targetGroup : GroupPath) :
     SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate →
       Except CheckedComputationConditionElabError (CheckedComputationCondition model)

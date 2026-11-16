@@ -3,6 +3,7 @@ module
 public import A12Kernel.Semantics.FlatLiteralMembership
 public import A12Kernel.Elaboration.Flat.Condition.SurfaceSupport
 public import A12Kernel.Elaboration.Flat.FieldValueRead
+public import A12Kernel.Elaboration.Flat.Validity
 
 @[expose] public section
 
@@ -643,13 +644,13 @@ private def elaborateCore (model : FlatModel) (declaringGroup writtenGroup : Gro
 
 /-- Checked surface-to-core lowering. Later consumers receive the proof-bearing wrapper,
     not a caller-asserted field/policy pairing. -/
-@[no_expose] def elaborate (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborate (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (condition : SurfaceCondition) (writtenGroup : GroupPath := declaringGroup) :
     Except ElabError (CheckedFlatCondition model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let core ← elaborateCore model declaringGroup writtenGroup condition
-      core.checkAgainstValidatedModel model declaringGroup hModel
+      core.checkAgainstValidatedModel model declaringGroup (FlatModel.validate_of_validated hModel)
 
 end A12Kernel

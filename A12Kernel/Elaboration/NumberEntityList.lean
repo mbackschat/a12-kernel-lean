@@ -588,7 +588,7 @@ def certifyNumberEntityShape (model : FlatModel)
 /-- Resolve and certify a Number list under its consumer’s arity rule. Aggregates keep the
 many-required default; entity-valued membership uses the sole-allowed rule
 ([checkpoint](../../docs/sources/group-list-and-capacity-probes.md#src-group-capacity-consumers)). -/
-def elaborateNumberEntitySource (model : FlatModel)
+def elaborateNumberEntitySource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceNumberEntitySource)
     (fixedTargetGroup? : Option GroupPath := none) (writtenGroup : GroupPath := declaringGroup)
     (arity : EntityListArity := .manyRequired) (bindingGroup? : Option GroupPath := none)

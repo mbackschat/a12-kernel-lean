@@ -19,7 +19,7 @@ namespace CheckedComputationFieldFill
 open FieldFillQuantifier
 
 /-- Resolve the common list once, retaining the certificates for both phases. -/
-def elaborate (model : FlatModel) (declaringGroup targetGroup : GroupPath)
+def elaborate (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath)
     (surface : SurfaceFieldEntitySource) : Except FieldFillListElabError (CheckedComputationFieldFill model) :=
   (fun source => ⟨source⟩) <$> elaborateComputationFieldFillList model declaringGroup targetGroup surface
 

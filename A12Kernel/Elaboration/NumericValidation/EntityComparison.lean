@@ -67,7 +67,7 @@ private def SurfaceNumericAtom.ofEntityAtom? :
   | .dayDifference left right => some (.dayDifference left right)
   | .aggregate _ _ | .filledGroupCount _ => none
 
-private def resolveEntityAtom (model : FlatModel) (rowGroup bindingGroup : GroupPath) :
+private def resolveEntityAtom (model : FlatModel) [FlatModel.Validity model] (rowGroup bindingGroup : GroupPath) :
     SurfaceNumericComputationAtom →
       Except EntityNumericComparisonElabError (OrderedNumericValidationAtom model)
   | .indexedString source operation =>
@@ -130,11 +130,11 @@ private def resolveEntityAtom (model : FlatModel) (rowGroup bindingGroup : Group
       (elaborateSumOfTerms model rowGroup source bindingGroup).map .sumOfTerms |>.mapError .sumOfTermsSource
 
 /-- Elaborate a rule comparison whose operations read entity lists, at the rule group. -/
-@[no_expose] def elaborateEntityNumericComparison (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def elaborateEntityNumericComparison (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (op : NumericValidationOp) (left right : AuthoredNumericExpr SurfaceNumericComputationAtom)
     (suppressExactScaleWarning : Bool := false) (bindingGroup : GroupPath := rowGroup) :
     Except EntityNumericComparisonElabError (CheckedOrderedNumericComparison model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.ordinary (.resolve error))
   | .ok () => do
       -- A comparison reading no entity list belongs to the ordinary carriers, so this carrier never
@@ -150,7 +150,7 @@ private def resolveEntityAtom (model : FlatModel) (rowGroup bindingGroup : Group
         right := ← right.mapM (resolveEntityAtom model rowGroup bindingGroup) }
       if hCore : core.wellFormedInBool bindingGroup .sameGroupAddressed = true then
         pure { rowGroup := bindingGroup, operandScope := .sameGroupAddressed, core
-               modelWellFormed := by rw [hModel]; rfl, wellFormed := hCore }
+               modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl, wellFormed := hCore }
       else throw .incoherent
 
 end A12Kernel

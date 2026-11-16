@@ -44,6 +44,10 @@ structure PreparedCodes (dm : DmModel) where
 def prepareCodes (world : World) (dm : DmModel) (registry : CustomValidationRegistry dm.flat := {}) :
     Option (PreparedCodes dm) := do
   let locale ← (localeKey "en_US").toOption
+  -- Check the model once for everything elaborated below (`FlatModel.Validity`). The outcome is bound
+  -- before the instance so that the compiler cannot copy the check into a loop (LF229).
+  let validity := dm.flat.checkValidity
+  have : FlatModel.Validity dm.flat := ⟨validity, rfl⟩
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let rules := do
     let language ← Language.ofCode? dm.conditionLanguage

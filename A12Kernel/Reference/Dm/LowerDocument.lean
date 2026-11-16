@@ -74,7 +74,7 @@ private def firstFilledStep (model : FlatModel) (group : GroupPath) (target : Fl
   | .number => refuse "FirstFilledValue" "target kind"
 
 /-- One unguarded operation onto its whole-document step, or a refusal naming its construct. -/
-@[no_expose] def lowerDocumentStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
+@[no_expose] def lowerDocumentStep (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
     Expr → Lowering (CheckedDocumentComputationStep model)
   | .string text => do
       let some source := authoredDateLiteral? text | return ← temporal (.string text)

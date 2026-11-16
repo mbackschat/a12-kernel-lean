@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ValidationRelevance
+public import A12Kernel.Elaboration.Flat.Validity
 public import A12Kernel.Semantics.GroupPresence
 public import A12Kernel.Semantics.StarAddressing
 
@@ -497,10 +498,10 @@ private theorem resolveStarFieldDeclaration_resolved
   split at resolved <;> first | (cases resolved; assumption) | cases resolved
 
 /-- Resolve a legal starred field path into the exact model-owned ancestry consumed by `StarAddressing`. A relative turning point may precede later stars; the first star and every deeper repeatable level must be explicitly starred. -/
-def elaborateStarFieldPath (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateStarFieldPath (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : SurfaceStarFieldPath) :
     Except StarPathElabError (CheckedStarFieldPath model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let declaration ← resolveStarFieldDeclaration model declaringGroup source
@@ -513,7 +514,7 @@ def elaborateStarFieldPath (model : FlatModel) (declaringGroup : GroupPath)
           pure {
             declaration
             path := plan.path
-            modelWellFormed := by rw [hModel]; rfl
+            modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
             declarationOwned := hDeclaration
             ancestryOwned := hAncestry
             firstStarWithin := plan.firstStarWithin

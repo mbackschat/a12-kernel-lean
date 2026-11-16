@@ -166,7 +166,7 @@ at the first alternative judged. Warning suppression is the whole computation's 
 scale gate, which a banded alternative never meets: its band replaces the `!=` comparison the gate
 judges, so kernel 31.3.1 admits a finer operation beside a band and refuses it without one (spec/09 §6,
 [Q3 target-class checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes)). -/
-private def elaborateNumericTargetComputationTableWith (model : FlatModel) (declaringGroup : GroupPath)
+private def elaborateNumericTargetComputationTableWith (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives : List (Except CheckedComputationConditionElabError (Option (CheckedComputationCondition model)) ×
       AuthoredNumericExpr SurfaceNumericComputationAtom))
@@ -208,7 +208,7 @@ and the value counts included, whose guards the caller has already resolved. A g
 model field meets it as an unadmitted guard, asked in its alternative's place. `targetScope` names the
 targets the caller's executor addresses: a row table only for the repeatable plan. `banded` marks, in
 authored order, the alternatives declaring a tolerance band, which meet no scale gate. -/
-@[no_expose] def elaborateCompleteNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateCompleteNumericTargetComputationTable (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives :
       List (Option (CheckedComputationCondition model) × AuthoredNumericExpr SurfaceNumericComputationAtom))
@@ -223,7 +223,7 @@ authored order, the alternatives declaring a tolerance band, which meet no scale
 
 /-- Elaborate a whole Number computation over ordinary numeric atoms, whose guards the caller has
 already resolved. -/
-@[no_expose] def elaborateNumericTargetComputationTable (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateNumericTargetComputationTable (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives : List (Option (CheckedComputationCondition model) × AuthoredNumericExpr SurfaceNumericAtom))
     (suppressExactScaleWarning : Bool := false)

@@ -25,7 +25,7 @@ private def sorted [Ord α] (entries : List α) : List α := entries.mergeSort (
 
 /-- The model's computations lowered once, for running many documents; `none` when the model is not
 represented. -/
-def lowered? (dm : DmModel) : Option (List (LoweredComputation dm.flat)) := do
+def lowered? (dm : DmModel) [FlatModel.Validity dm.flat] : Option (List (LoweredComputation dm.flat)) := do
   if !dm.refusals.isEmpty then none
   (lowerModelComputations dm .english).toOption
 
@@ -40,6 +40,10 @@ structure PlannedComputations (dm : DmModel) where
 
 /-- Plan the model's computations in `world`; `none` when the model is not represented. -/
 def planned? (dm : DmModel) (world : World := fixedWorld) : Option (PlannedComputations dm) := do
+  -- Check the model once for everything elaborated below (`FlatModel.Validity`). The outcome is bound
+  -- before the instance so that the compiler cannot copy the check into a loop (LF229).
+  let validity := dm.flat.checkValidity
+  have : FlatModel.Validity dm.flat := ⟨validity, rfl⟩
   let lowered ← lowered? dm
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let plan ← if lowered.isEmpty then pure none else some <$> (planLoweredComputations lowered).toOption
