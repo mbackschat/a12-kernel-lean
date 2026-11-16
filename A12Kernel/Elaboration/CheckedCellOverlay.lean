@@ -80,4 +80,31 @@ private theorem overlayKeptIndexed_keeps (hidden : List FieldId) (placements : L
   funext hidden placements cells
   exact List.filter_congr fun cell _ => (overlayKeptIndexed_keeps hidden placements cell).symm
 
+/-- `overlayKept` with the hidden fields given as a key set built once by the caller, for a caller that
+overlays the same hidden fields many times. A cell at a placement's address has that placement's field,
+so only a placement outside the hidden fields needs the address test; a computation plan hides every
+target its placements fill, so none does. -/
+def overlayKeptWith (hidden : KeySet) (placements : List CheckedCellPlacement)
+    (cells : List CheckedCellPlacement) : List CheckedCellPlacement :=
+  let outside := placements.filter fun placement => !hidden.contains placement.address.field
+  cells.filter fun cell => !hidden.contains cell.address.field && !outside.any (·.address == cell.address)
+
+theorem overlayKeptWith_eq (hidden : List FieldId) (placements cells : List CheckedCellPlacement) :
+    overlayKeptWith (KeySet.of hidden) placements cells = overlayKept hidden placements cells := by
+  unfold overlayKeptWith overlayKept
+  rw [KeySet.contains_of]
+  apply List.filter_congr
+  intro cell _
+  by_cases hiddenCell : hidden.contains cell.address.field = true
+  · have member : cell.address.field ∈ hidden := by simpa using hiddenCell
+    simp [member]
+  · simp only [hiddenCell, Bool.not_false, Bool.true_and]
+    congr 1
+    apply Bool.eq_iff_iff.mpr
+    simp only [List.any_eq_true, List.mem_filter, beq_iff_eq]
+    constructor
+    · rintro ⟨placement, ⟨member, _⟩, same⟩; exact ⟨placement, member, same⟩
+    · rintro ⟨placement, member, same⟩
+      exact ⟨placement, ⟨member, by rw [same]; simpa using hiddenCell⟩, same⟩
+
 end A12Kernel

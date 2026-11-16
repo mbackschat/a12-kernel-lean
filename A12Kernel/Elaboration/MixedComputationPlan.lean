@@ -138,6 +138,9 @@ structure CheckedMixedComputationPlan (model : FlatModel) (compilePattern : Stri
   uniqueTargets : FieldId.firstDuplicate? (authored.map (·.targetField)) = none
   dependenciesOrdered : firstForwardComputationDependency? MixedComputationStep.targetField
     (mixedComputationDependencies authored) execution = none
+  /-- The targets as a key set, built once per plan for the overlay every step reads. -/
+  targetSet : KeySet := KeySet.of (authored.map (·.targetField))
+  targetSet_eq : targetSet = KeySet.of (authored.map (·.targetField)) := by rfl
 
 def certifyMixedComputationPlan (steps : List (MixedComputationStep model compilePattern)) :
     Except MixedComputationPlanError (CheckedMixedComputationPlan model compilePattern) :=
@@ -295,6 +298,18 @@ def filterInput (plan : CheckedMixedComputationPlan model compilePattern)
 def documentFor (plan : CheckedMixedComputationPlan model compilePattern)
     (state : MixedComputationState) (input : CheckedDocument model) : CheckedDocument model :=
   (plan.filterInput input).overlayCells plan.targetFields (state.fixed ++ state.rows)
+
+/-- `documentFor` reading the targets through the plan's key set. Hiding every target through a scan of
+the target list cost targets × cells per step, which dominated a 395-step capture model's run
+(`QStarOps`, native profile of 2026-11-16). -/
+def documentForFast (plan : CheckedMixedComputationPlan model compilePattern)
+    (state : MixedComputationState) (input : CheckedDocument model) : CheckedDocument model :=
+  (plan.filterInput input).overlayCellsWith plan.targetSet (state.fixed ++ state.rows)
+
+@[csimp] theorem documentFor_eq_fast : @documentFor = @documentForFast := by
+  funext model compilePattern plan state input
+  unfold documentFor documentForFast targetFields
+  rw [plan.targetSet_eq, CheckedDocument.overlayCellsWith_eq]
 
 /-- The document overlay owns both fixed and row-table completions, including fixed targets
 executed by row tables. Its String projection also preserves Number formal-read text (spec/09 §3.1). -/

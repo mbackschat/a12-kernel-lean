@@ -544,6 +544,19 @@ def overlayCells (checked : CheckedDocument model) (hidden : List FieldId)
       overlayKept hidden placements checked.checkedCells ++ placements
     occupancy? := none }
 
+/-- `overlayCells` with its hidden fields given as a key set built once by the caller. -/
+def overlayCellsWith (checked : CheckedDocument model) (hidden : KeySet)
+    (placements : List CheckedCellPlacement) : CheckedDocument model :=
+  { checked with
+    checkedCells := overlayKeptWith hidden placements checked.checkedCells ++ placements
+    occupancy? := none }
+
+theorem overlayCellsWith_eq (checked : CheckedDocument model) (hidden : List FieldId)
+    (placements : List CheckedCellPlacement) :
+    checked.overlayCellsWith (KeySet.of hidden) placements = checked.overlayCells hidden placements := by
+  unfold overlayCellsWith overlayCells
+  rw [overlayKeptWith_eq]
+
 /-- The same document carrying its full-validation occupancy, which every later full-validation read
 reuses. -/
 def withFullValidationOccupancy (checked : CheckedDocument model) : CheckedDocument model :=
