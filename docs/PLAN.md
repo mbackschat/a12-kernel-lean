@@ -7,7 +7,7 @@ This is the cross-session resumption packet: the active programme, its open item
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
 - `priority`: by owner direction of 2026-11-15, the [performance and scalability programme](#performance-and-scalability) comes before every other item.
-- `in-flight`: the [performance and scalability programme](#performance-and-scalability); FC1b `star-operators` resumes once its lock fits the budget, then `joins` (blocked on FC3c) and `containing`, as FC1b below states.
+- `in-flight`: the [performance and scalability programme](#performance-and-scalability); FC1b `star-operators` is sent; `lists`, `joins` (blocked on FC3c) and `containing` follow, as FC1b below states.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `admission`: [proposal](upstream/FC1B-ADMISSION-UPSTREAM-PROPOSAL.md).
   - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
@@ -58,7 +58,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `order`: `filters` went ahead of `joins` on 2026-11-15, since a keyed join needs a second indexed repeatable group, which Q2 admits only once FC3c lands.
   - `sent`: `admission`, `index`, `temporal`, `rows` and `filters`, each awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
   - `seams`: closed 2026-11-15: the owner asked that the sent `rows` and `filters` requests leave no seam unguarded; both proposals now carry the [`seams`](MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) controls and operator restriction and await the handback.
-  - `star-operators`: the [operators over a star](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) the `rows` and `filters` requests leave refused, with controls captured, their answers judged and locked; its [proposal](upstream/FC1B-STAR-OPERATORS-UPSTREAM-PROPOSAL.md) is drafted, narrowed to single-star operands on 2026-11-16 after two dry runs in a row added blockers to the mixed-list mechanism. Next: the dry run of the narrowed statements and the send under `send`.
+  - `star-operators`: the [operators over a star](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) the `rows` and `filters` requests leave refused, with controls captured, their answers judged and locked; its [proposal](upstream/FC1B-STAR-OPERATORS-UPSTREAM-PROPOSAL.md), narrowed to single-star field lists, is sent and awaits a handback.
   - `lists`: an operand list mixing a star with other operands, split from `star-operators` on 2026-11-16 ([`lists`](MODEL-ANALYSIS-CONTRACT.md#fc1b-lists)); the star-operator capture's `Mix…` tables read its order through eight operators, and it needs controls for `FirstFilledValue` over an unfiltered star and for a list holding a filtered star before its request.
   - `joins`: blocked on FC3c.
   - `containing`: a group-presence operator or group count over a group the replay places a probe in or an ancestor of one; it needs a replay that leaves every original group's content and the original schedule unchanged, measured first.
