@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
+public import A12Kernel.Elaboration.CheckedCellOverlay
 public import A12Kernel.Elaboration.FullValidationOccupancy
 public import A12Kernel.Elaboration.Flat.Capacity
 public import A12Kernel.Elaboration.StringContext
@@ -540,9 +541,7 @@ def overlayCells (checked : CheckedDocument model) (hidden : List FieldId)
     (placements : List CheckedCellPlacement) : CheckedDocument model :=
   { checked with
     checkedCells :=
-      (checked.checkedCells.filter fun placement =>
-        !hidden.contains placement.address.field &&
-          !placements.any (·.address == placement.address)) ++ placements
+      overlayKept hidden placements checked.checkedCells ++ placements
     occupancy? := none }
 
 /-- The same document carrying its full-validation occupancy, which every later full-validation read

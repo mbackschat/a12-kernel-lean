@@ -2893,3 +2893,22 @@ Lean treatment: [`FlatModel.Validity`](../A12Kernel/Elaboration/Flat/Validity.le
 Limit: the evaluation counts were measured in the IR interpreter; natively, only the loop-copy behaviour was observed, in a `sample` profile. Native compilation runs the same specializer before code generation; the scaling guard measures the native result.
 
 **Before passing computed evidence as an instance, mark its class `@[nospecialize]`, bind its outcome with `let` and install the instance built from it with `have`, never install a computing instance directly, and count its evaluations in a probe.**
+
+## LF230 — a compiled fast form pays off only when the compiler cannot move its work back into the call
+
+> Date: 2026-11-16. Sections: cross-cutting performance. Basis: the scaling guard at size 128 (`checkScaling 16 32 64 128`, native, load average about 9, 2026-11-16); a `#eval` probe timing 20 rounds of `lookupUniqueId` over every field of the 769-field size-128 model; `#eval` probes of `FlatModel`'s cache field under structure updates and of the pointer test on a literal-built model, all on Lean 4.34.1.
+
+The model lookups and the computation plan's per-step overlay keep their list definitions for proofs and kernel-reduced cases and gain `@[csimp]` fast forms ([LF228](#lf228--work-that-does-not-depend-on-its-input-belongs-outside-the-loop-over-it-and-small-fixtures-hide-the-cost)). Twice a fast form proved equal to its definition ran no faster or slower, because the compiler evaluated its work on every call:
+
+| Behaviour | Measurement | Consequence |
+|---|---|---|
+| A definition of the shape `def p (keys) := let table := build keys; fun key => …` is eta-expanded, so its table is rebuilt on every call of `p keys key` | an operand-membership predicate of that shape, passed to the per-document index prepass, raised compute from 205 to 1,565 ms; the same table held as a value in the plan (`CheckedComputationFormalInputPlan.operandSet`) brought it to 90 ms | build a table as a value the caller binds or a structure holds, or inside a function that receives the whole collection it serves (`overlayKeptIndexed`), never as a closure returned by a definition |
+| An argument is evaluated before the call, so a fallback passed as a value runs even when the fast branch is taken | `viaLookup fast slow` with `slow` the list scan took 1,473 ms against 1,544 for the bare scan; with `slow : Unit → β` it took 21 ms | pass a fallback as a function of `Unit` |
+
+A per-model table also needs a home every lookup can reach without new parameters. A certificate field whose type mentions `fields` breaks every `{ model with fields := … }` update ([LF229](#lf229--instance-evidence-is-evaluated-once-only-when-the-compiler-cannot-copy-it)); a field of type `Squash (Thunk FlatLookup)` does not, since its type mentions no other field, and a `Squash` is a subsingleton, so derived `DecidableEq` and kernel-reduced model equalities are unchanged and `Repr` prints it as `_`. A copy made by a structure update keeps the old tables, so a lookup uses them only after `withPtrEqDecEq` finds them built from the model's current lists, comparing the lists when the pointers differ. A literal `{ fields := xs.toList }` shares its list with the default's closure, so the pointer test passes on a model as built.
+
+Lean treatment: [`FlatModel.lookup`](../A12Kernel/Elaboration/Flat/Types.lean), [`FlatModel.viaLookup`](../A12Kernel/Elaboration/Flat/Lookup.lean) and the `@[csimp]` theorems beside `lookupUniqueId`, `lookupUniqueRepeatablePath`, `lookupPath?` and `repeatableScopeForGroupPath` in [`Model`](../A12Kernel/Elaboration/Flat/Model.lean); [`overlayKept`](../A12Kernel/Elaboration/CheckedCellOverlay.lean). Once the lookups read the tables, rule checking at size 128 fell from 495 to 207 ms, planning from 447 to 281, full validation from 131 to 82 and the computations from 82 to 67.
+
+Limit: the per-call evaluations were inferred from timings and, for the lookups, confirmed by a native profile that showed the full list filtered under `fieldsWithId`; the compiler's output was not read. A model whose lists a structure update replaced compares them on every lookup, which is no faster than the scan; no hot path builds such a model in the scaling model, and the guard would show one that did.
+
+**Before trusting a fast form, time it against its definition on a large input: build its tables as values, pass fallbacks as functions of `Unit`, and check that the tables are the ones the call reads.**

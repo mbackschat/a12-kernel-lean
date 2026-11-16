@@ -41,6 +41,9 @@ structure CheckedComputationFormalInputPlan (model : FlatModel) where
   private mk ::
   operandFields : List FieldId
   computedFields : List FieldId
+  /-- The operand fields as a key set, built once per plan for the per-document index prepass. -/
+  operandSet : KeySet := KeySet.of operandFields
+  operandSet_eq : operandSet = KeySet.of operandFields := by rfl
 
 /-- One computation-call input preparation. The preliminary view supplies transient index defaults to execution while the finding inventory remains a separate eager public channel. -/
 structure ComputationFormalInputPreparation (model : FlatModel) where
@@ -147,7 +150,9 @@ def prepare (plan : CheckedComputationFormalInputPlan model)
       (ComputationFormalInputPreparation model) := do
   let cached := plan.findings input
   let preliminary ←
-    input.applyComputationIndexPreliminary plan.selectedFields plan.operandFields.contains
+    -- The row and cell filters test every row's fields and every cell against the operand fields; a scan
+    -- of the list per test made the prepass cubic in the model's size (scaling guard, 2026-11-16).
+    input.applyComputationIndexPreliminary plan.selectedFields plan.operandSet.contains
   pure {
     preliminary
     formalErrorsInOperands := cached ++ plan.preliminaryFindings preliminary

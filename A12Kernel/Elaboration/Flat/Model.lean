@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.Flat.Types
 public import A12Kernel.Elaboration.Flat.AuthoredPath
+public import A12Kernel.Elaboration.Flat.Lookup
 
 @[expose] public section
 
@@ -586,12 +587,30 @@ def FlatModel.groupSubtreeSlotCapacity? (model : FlatModel) (path : GroupPath) :
   model.declarationsSlotCapacity? (model.repeatableScopeForGroupPath path).length
     (model.groupSubtreeFields path)
 
-private def FlatModel.lookupPath? (model : FlatModel) (path : List String) :
+/-- The field declared at exactly `path`, if any; two fields at one path are ambiguous. -/
+def FlatModel.lookupPath? (model : FlatModel) (path : List String) :
     Except ResolveError (Option FlatFieldDecl) :=
   match model.fields.filter (fun declaration => declaration.path == path) with
   | [] => .ok none
   | [declaration] => .ok (some declaration)
   | _ => .error (.ambiguousEntity path)
+
+-- The compiled lookups read the model's tables (`A12Kernel.Elaboration.Flat.Lookup`).
+@[csimp] theorem FlatModel.lookupUniqueId_eq_fast : @lookupUniqueId = @lookupUniqueIdFast := by
+  funext model id; unfold lookupUniqueId lookupUniqueIdFast; rw [fieldsWithId_eq]; rfl
+
+@[csimp] theorem FlatModel.lookupUniqueRepeatablePath_eq_fast :
+    @lookupUniqueRepeatablePath = @lookupUniqueRepeatablePathFast := by
+  funext model path; unfold lookupUniqueRepeatablePath lookupUniqueRepeatablePathFast
+  rw [repeatableGroupsAtPath_eq]; rfl
+
+@[csimp] theorem FlatModel.lookupPath?_eq_fast : @lookupPath? = @lookupPathFast? := by
+  funext model path; unfold lookupPath? lookupPathFast?; rw [fieldsAtPath_eq]; rfl
+
+@[csimp] theorem FlatModel.repeatableScopeForGroupPath_eq_fast :
+    @repeatableScopeForGroupPath = @repeatableScopeForGroupPathFast := by
+  funext model groupPath; unfold repeatableScopeForGroupPath repeatableScopeForGroupPathFast
+  simp only [repeatableGroupsAtPath_eq, List.head?_filter]
 
 private def SurfaceFieldPath.hasValidShape (reference : SurfaceFieldPath) : Bool :=
   validName reference.field && reference.groups.all validName &&

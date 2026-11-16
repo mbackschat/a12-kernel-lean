@@ -10,6 +10,7 @@ public import A12Kernel.Semantics.CheckedEnumeration
 public import A12Kernel.Semantics.StringFieldPolicy
 public import A12Kernel.Semantics.NumericTarget
 public import A12Kernel.Elaboration.NumericScale
+public import A12Kernel.Elaboration.FieldBuckets
 
 @[expose] public section
 
@@ -439,6 +440,38 @@ def parentScope (group : SemanticIndexGroup) (indexScope : List RepeatableLevel)
 
 end SemanticIndexGroup
 
+/-- Tables over a model's field and repeatable-group lists, so a lookup by field id or by path reads one
+slot instead of scanning a list. Each table's equation ties it to the lists it was built from, which is
+what lets a lookup through it be proved equal to the list scan it replaces. -/
+structure FlatLookup where
+  fields : List FlatFieldDecl
+  repeatableGroups : List RepeatableGroupDecl
+  slots : Nat
+  slots_pos : 0 < slots
+  byId : Array (List FlatFieldDecl)
+  byId_eq : byId = slotted slots (·.id) fields
+  byPath : Array (List FlatFieldDecl)
+  byPath_eq : byPath = slotted slots (fun declaration => (hash declaration.path).toNat) fields
+  byGroupPath : Array (List RepeatableGroupDecl)
+  byGroupPath_eq : byGroupPath = slotted slots (fun group => (hash group.path).toNat) repeatableGroups
+
+def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup where
+  fields
+  repeatableGroups
+  slots := fields.length + repeatableGroups.length + 1
+  slots_pos := Nat.succ_pos _
+  byId := _
+  byId_eq := rfl
+  byPath := _
+  byPath_eq := rfl
+  byGroupPath := _
+  byGroupPath_eq := rfl
+
+/-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
+instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)
+
+instance : Repr (Squash α) := ⟨fun _ _ => "_"⟩
+
 structure FlatModel where
   /-- Every field in the model's depth-first declaration order, so a subgroup's fields stand at the
   subgroup's declared position. A group operand's expansion is this list filtered to its subtree, and
@@ -474,6 +507,12 @@ structure FlatModel where
   baseYear : Option Int := none
   /-- Exact legacy zone id already admitted by the upstream model checker. Absent model configuration is normalized to UTC. -/
   timeZoneId : String := "UTC"
+  /-- Lookup tables over `fields` and `repeatableGroups`, built on first use and shared by every copy of
+  the model. It carries no meaning: a `Squash` holds one value, so it never separates two models, and a
+  lookup reads it only after checking that it was built from the model's current lists, falling back to
+  the list scan when a structure update replaced them (`FlatModel.viaLookup`). A model whose lookups
+  scanned its lists grew its lowering with its size squared (scaling guard, 2026-11-16). -/
+  lookup : Squash (Thunk FlatLookup) := Squash.mk (Thunk.mk fun _ => FlatLookup.of fields repeatableGroups)
   deriving Repr, DecidableEq
 
 def FlatModel.hasBaseYear (model : FlatModel) : Bool := model.baseYear.isSome

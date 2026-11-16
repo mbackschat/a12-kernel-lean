@@ -233,7 +233,10 @@ def certifyAuthoredMixedComputationPlan (steps : List (MixedComputationStep mode
 /-- What the plan has completed: fixed targets through the scalar plan's completion, which owns each
 family's String and Number read cells and its placement, and row targets as placements. -/
 structure MixedComputationState where
-  fixed : List ScalarComputationCompletion := []
+  /-- Each completed fixed target's placement, rendered once when it completes: every later step overlays
+  it, and rendering it per step cost a Number rendering per completed target per step (scaling guard,
+  2026-11-16). -/
+  fixed : List CheckedCellPlacement := []
   rows : List CheckedCellPlacement := []
   outcomes : List MixedComputationOutcome := []
 
@@ -291,7 +294,7 @@ def filterInput (plan : CheckedMixedComputationPlan model compilePattern)
 /-- The overlaid document every step reads. -/
 def documentFor (plan : CheckedMixedComputationPlan model compilePattern)
     (state : MixedComputationState) (input : CheckedDocument model) : CheckedDocument model :=
-  (plan.filterInput input).overlayCells plan.targetFields (state.fixed.map (·.placement) ++ state.rows)
+  (plan.filterInput input).overlayCells plan.targetFields (state.fixed ++ state.rows)
 
 /-- The document overlay owns both fixed and row-table completions, including fixed targets
 executed by row tables. Its String projection also preserves Number formal-read text (spec/09 §3.1). -/
@@ -317,7 +320,7 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       if table.readingScope.isEmpty then
         let outcome ← (CheckedRepeatableNumberPlan.executeFixed table world current current.read current.computationFillContext.numberText).mapError .number
         let outcome := { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
-        pure { state with fixed := state.fixed ++ [numberCompletion outcome]
+        pure { state with fixed := state.fixed ++ [(numberCompletion outcome).placement]
                           outcomes := state.outcomes ++ [.number outcome] }
       else
         let outcomes ← (CheckedRepeatableNumberPlan.executeRows table world current current.read current.computationFillContext.numberText).mapError .number
@@ -337,12 +340,12 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       let completion ← (table.evaluateCompletion patterns (plan.stringContext state input)
         (current.scalarComputationContext world)
         (some (current.resolveSemanticIndexColumnWith current.read))).mapError .string
-      pure { state with fixed := state.fixed ++ [.string completion]
+      pure { state with fixed := state.fixed ++ [(ScalarComputationCompletion.string completion).placement]
                         outcomes := state.outcomes ++ [.string completion.targetField completion.outcome] }
   | .document step => do
       let (outcome, cell) ← (step.run world patterns.targetMatcher? (plan.documentFor state input)).mapError
         (.document step.target)
-      pure { state with fixed := state.fixed ++ [.document step.target outcome cell]
+      pure { state with fixed := state.fixed ++ [(ScalarComputationCompletion.document step.target outcome cell).placement]
                         outcomes := state.outcomes ++ [.document { field := step.target, path := [] } outcome] }
   | .rows step => do
       let results ← (step.run world patterns (plan.documentFor state input)).mapError (.rows step.target)
