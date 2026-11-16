@@ -54,10 +54,13 @@ private def standInEscape : List Char := "\\uDBFF\\uDFFF".toList
 /-- The escape pair of `U+10FFFE`, which an authored `U+10FFFF` is read as. -/
 private def authoredMaximumEscape : List Char := "\\uDBFF\\uDFFE".toList
 
-private partial def rewrite : List Char → List Char
+/-- The rewritten text appended to `out`. Every call is a tail call, so the scan runs in constant stack
+depth: written as `head :: rewrite rest`, it held one frame per character and overflowed the stack on the
+47 MB artifact of `QStarOps` (2026-11-16). -/
+private partial def rewriteInto (out : Array Char) : List Char → Array Char
   | '\\' :: 'u' :: rest =>
       match hexFour? rest with
-      | none => '\\' :: 'u' :: rewrite rest
+      | none => rewriteInto ((out.push '\\').push 'u') rest
       | some (digits, code, afterFirst) =>
           if isHigh code then
             match afterFirst with
@@ -65,20 +68,21 @@ private partial def rewrite : List Char → List Char
                 match hexFour? afterEscape with
                 | some (lowDigits, low, remaining) =>
                     if isLow low then
-                      if code == 0xDBFF && low == 0xDFFF then authoredMaximumEscape ++ rewrite remaining
-                      else ['\\', 'u'] ++ digits ++ ['\\', 'u'] ++ lowDigits ++ rewrite remaining
-                    else standInEscape ++ rewrite afterFirst
-                | none => standInEscape ++ rewrite afterFirst
-            | _ => standInEscape ++ rewrite afterFirst
-          else if isLow code then standInEscape ++ rewrite afterFirst
-          else ['\\', 'u'] ++ digits ++ rewrite afterFirst
-  | '\\' :: other :: rest => '\\' :: other :: rewrite rest
+                      if code == 0xDBFF && low == 0xDFFF then rewriteInto (out ++ authoredMaximumEscape) remaining
+                      else rewriteInto (out ++ ['\\', 'u'] ++ digits ++ ['\\', 'u'] ++ lowDigits) remaining
+                    else rewriteInto (out ++ standInEscape) afterFirst
+                | none => rewriteInto (out ++ standInEscape) afterFirst
+            | _ => rewriteInto (out ++ standInEscape) afterFirst
+          else if isLow code then rewriteInto (out ++ standInEscape) afterFirst
+          else rewriteInto (out ++ ['\\', 'u'] ++ digits) afterFirst
+  | '\\' :: other :: rest => rewriteInto ((out.push '\\').push other) rest
   | character :: rest =>
-      (if character == loneSurrogateStandIn then Char.ofNat 0x10FFFE else character) :: rewrite rest
-  | [] => []
+      rewriteInto (out.push (if character == loneSurrogateStandIn then Char.ofNat 0x10FFFE else character)) rest
+  | [] => out
 
 /-- The text with every escaped lone surrogate replaced by the escape pair of `loneSurrogateStandIn`. -/
-@[no_expose] def replaceLoneSurrogates (text : String) : String := String.ofList (rewrite text.toList)
+@[no_expose] def replaceLoneSurrogates (text : String) : String :=
+  String.ofList (rewriteInto #[] text.toList).toList
 
 /-- Parse a DM-JSON file's text, keeping a lone surrogate visible as `loneSurrogateStandIn` and a number
 token's kind as `respellExponentTokens` keeps it. -/

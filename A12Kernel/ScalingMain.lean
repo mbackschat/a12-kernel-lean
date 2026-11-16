@@ -121,6 +121,19 @@ the per-document phases became linear every phase of the earlier default sizes 8
 passed whatever the growth; from 256 on each phase is measurable (2026-11-16). -/
 def defaultSizes : List Nat := [256, 512, 1024]
 
+/-- The characters of the one text the guard reads to bound the reader's stack depth. A pre-parse pass of
+the model reader recursed once per character without a tail call, so it held a stack frame per character and
+overflowed the compiled replay's 8 MB main-thread stack on the 47 MB artifact of `QStarOps` (2026-11-16).
+Growth ratios cannot show a stack's depth; in a run-mode probe at the default stack, that pass overflowed on
+4,000,000 characters and its tail-recursive replacement did not. -/
+def stackDepthChars : Nat := 4000000
+
+/-- Whether the model reader reads a string member of `stackDepthChars` characters back whole. -/
+def readsLongText : Bool :=
+  match parseModelJson ("\"" ++ String.ofList (List.replicate stackDepthChars 'a') ++ "\"") with
+  | .ok (.str text) => text.length == stackDepthChars
+  | _ => false
+
 end A12Kernel.Scaling
 
 open A12Kernel.Scaling in
@@ -128,6 +141,9 @@ def main (arguments : List String) : IO UInt32 := do
   let sizes := match arguments.filterMap String.toNat? with
     | [] => defaultSizes
     | given => given
+  if !readsLongText then
+    IO.println s!"FAIL read: a string member of {stackDepthChars} characters does not read back whole"
+    return 1
   let repeats := 3
   let mut rows : List (Nat × List (String × Float)) := []
   for size in sizes do

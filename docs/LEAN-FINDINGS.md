@@ -2915,3 +2915,13 @@ Lean treatment: [`FlatModel.lookup`](../A12Kernel/Elaboration/Flat/Types.lean), 
 Limit: the per-call evaluations were inferred from timings and, for the lookups, confirmed by a native profile that showed the full list filtered under `fieldsWithId`; the compiler's output was not read. A model whose lists a structure update replaced compares them on every lookup, which is no faster than the scan; no hot path builds such a model in the scaling model, and the guard would show one that did.
 
 **Before trusting a fast form, time it against its definition on a large input: build its tables as values, pass fallbacks as functions of `Unit`, and check that the tables are the ones the call reads.**
+
+## LF231 — a recursion over input text needs a tail call, and an elaborated example cannot show the stack it uses
+
+> Date: 2026-11-16. Sections: cross-cutting performance, reference adapters. Basis: `a12-kernel-replay` over `QStarOps` (47 MB artifact) aborting with a stack overflow at the default 8 MB stack and running with a 64 MB one; a `lake env lean --run` probe at the default stack over 4,000,000 characters; a `native_decide` example over 1,000,000 characters; all on Lean 4.34.1.
+
+The model reader's lone-surrogate pass, a `partial def` over the file's characters written as `head :: rewrite rest`, kept one stack frame per character. Its examples were short strings and passed, and so did a `native_decide` example over a million characters, because elaboration evaluates with a much larger stack than a compiled executable's main thread. The compiled replay overflowed on the 47 MB artifact of `QStarOps`; in a run-mode probe at the default stack the same shape overflowed on four million characters while an accumulator version finished. `partial` removes the termination check that would otherwise make the recursion's shape visible, and the trust audit bans it only in trusted source, so a reference adapter's recursion is reviewed for its answer alone.
+
+Lean treatment: [`rewriteInto`](../A12Kernel/Reference/Dm/LoneSurrogate.lean) appends to an `Array` and makes every recursive call a tail call; [`checkScaling`](../A12Kernel/ScalingMain.lean) reads a four-million-character string member through `parseModelJson` before it measures, at the default stack. The other `partial` definitions that read whole files, StrictJson's scanners, the document and model readers and the process loops, either call themselves only in tail position or recurse only as deep as the input's nesting.
+
+**Write a pass over input text or rows with an accumulator and tail calls, and test its stack in a compiled executable at the default stack, not in an elaborated example.**
