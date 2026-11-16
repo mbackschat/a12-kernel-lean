@@ -151,10 +151,10 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
   else throw (.invalidGroupReference reference)
 
 /-- Resolve one legal terminal-repeatable starred group through the same model-derived star planner used by checked field stars. -/
-@[no_expose] def elaborateStarredGroupSource (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateStarredGroupSource (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : SurfaceStarGroupPath) :
     Except StarredGroupElabError (CheckedStarredGroupSource model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () =>
       match source.resolveBase declaringGroup with
@@ -184,7 +184,7 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
                         declaringGroup
                         group
                         path := plan.path
-                        modelWellFormed := by rw [hModel]; rfl
+                        modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
                         groupOwned := hGroup
                         groupPopulated := hPopulated
                         ancestryOwned := hAncestry
@@ -198,10 +198,10 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
                 .error (.groupHasNoFields group.path)
 
 /-- Resolve one starred group operand and retain whether its terminal is a structural repeatable row or an ordinary descendant-derived group product. -/
-@[no_expose] def elaborateStarredGroupOperandSource (model : FlatModel)
+@[no_expose] def elaborateStarredGroupOperandSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (source : SurfaceStarGroupPath) :
     Except StarredGroupElabError (CheckedStarredGroupOperandSource model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () =>
       match source.resolveBase declaringGroup with
@@ -222,7 +222,7 @@ private def SurfaceStarGroupPath.resolveBase (reference : SurfaceStarGroupPath)
                     declaringGroup
                     groupPath
                     path := plan.path
-                    modelWellFormed := by rw [hModel]; rfl
+                    modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
                     groupOwned := hOwned
                     terminalNonrepeatable := by
                       cases hTerminal :
@@ -285,6 +285,22 @@ def wellFormedBool (checked : CheckedStarredGroupSource model)
       model.repeatableScopeForGroupPath checked.group.path &&
     decide (checked.path.firstStar < checked.path.axes.length) &&
     checked.path.validate.isOk
+
+/-- `wellFormedBool` without rerunning the model check, which the source's `modelWellFormed` already
+proves: per starred operand it scanned the whole model, so checking a model's rules grew with its size
+squared (2026-11-16). -/
+def wellFormedBoolFast (checked : CheckedStarredGroupSource model) (rowGroup : GroupPath) : Bool :=
+  checked.declaringGroup == rowGroup &&
+    model.repeatableGroups.contains checked.group &&
+    model.groupContributesField checked.group.path &&
+    checked.path.axes.map (·.level) ==
+      model.repeatableScopeForGroupPath checked.group.path &&
+    decide (checked.path.firstStar < checked.path.axes.length) &&
+    checked.path.validate.isOk
+
+@[csimp] theorem wellFormedBool_eq_fast : @wellFormedBool = @wellFormedBoolFast := by
+  funext model checked rowGroup
+  rw [wellFormedBool, wellFormedBoolFast, checked.modelWellFormed, Bool.and_true]
 
 /-- Resolve the canonical nested topology once, retaining its exact terminal-row environments. -/
 def resolvedTopology (checked : CheckedStarredGroupSource model)
@@ -469,6 +485,21 @@ def wellFormedBool (checked : CheckedStarredGroupPresenceSource model)
     decide (checked.path.firstStar < checked.path.axes.length) &&
     checked.path.validate.isOk
 
+/-- `wellFormedBool` without rerunning the model check the source proves, as
+`A12Kernel.CheckedStarredGroupSource.wellFormedBoolFast` does. -/
+def wellFormedBoolFast (checked : CheckedStarredGroupPresenceSource model) (rowGroup : GroupPath) : Bool :=
+  checked.declaringGroup == rowGroup &&
+    model.hasGroupPath checked.groupPath &&
+    !model.repeatableGroups.any (fun group => group.path == checked.groupPath) &&
+    checked.path.axes.map (·.level) ==
+      model.repeatableScopeForGroupPath checked.groupPath &&
+    decide (checked.path.firstStar < checked.path.axes.length) &&
+    checked.path.validate.isOk
+
+@[csimp] theorem wellFormedBool_eq_fast : @wellFormedBool = @wellFormedBoolFast := by
+  funext model checked rowGroup
+  rw [wellFormedBool, wellFormedBoolFast, checked.modelWellFormed, Bool.and_true]
+
 end CheckedStarredGroupPresenceSource
 
 /-- A starred group operand resolves only against a representable declaring group.
@@ -478,7 +509,7 @@ end CheckedStarredGroupPresenceSource
     definition to state the lemma elsewhere would expose the base walk for no consumer. Every other
     operand kind's guard is already public, so this is the one arm that needs a local statement. -/
 theorem elaborateStarredGroupOperandSource_declaringGroupValid
-    {model : FlatModel} {declaringGroup : GroupPath} {source : SurfaceStarGroupPath}
+    {model : FlatModel} [FlatModel.Validity model] {declaringGroup : GroupPath} {source : SurfaceStarGroupPath}
     {checked : CheckedStarredGroupOperandSource model}
     (resolved :
       elaborateStarredGroupOperandSource model declaringGroup source = .ok checked) :

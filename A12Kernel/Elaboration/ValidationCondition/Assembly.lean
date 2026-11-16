@@ -493,7 +493,7 @@ def fromGuardedRootCurrentRepetition
           declaration source comparison)
         (by rw [FlatModel.validate_of_validated hModel]; rfl)
 
-private def resolveGroupListOperand (model : FlatModel) (rowGroup writtenGroup : GroupPath) :
+private def resolveGroupListOperand (model : FlatModel) [FlatModel.Validity model] (rowGroup writtenGroup : GroupPath) :
     SurfaceGroupListOperand →
       Except ValidationConditionAssemblyError
         (ResolvedGroupListOperand model)
@@ -535,7 +535,7 @@ private def resolveGroupListOperand (model : FlatModel) (rowGroup writtenGroup :
       | .terminalRepeatable checked => pure (.starredGroup checked)
       | .terminalPresence checked => pure (.starredGroupPresence checked)
 
-private def resolveGroupListOperands (model : FlatModel) (rowGroup writtenGroup : GroupPath) :
+private def resolveGroupListOperands (model : FlatModel) [FlatModel.Validity model] (rowGroup writtenGroup : GroupPath) :
     List SurfaceGroupListOperand →
       Except ValidationConditionAssemblyError
         (List (ResolvedGroupListOperand model))

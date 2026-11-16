@@ -149,7 +149,7 @@ private theorem lookupUniqueRepeatablePath_owned (model : FlatModel) (path : Gro
     repeatable lookup already establishes model ownership, and the shared planner already
     establishes the model-derived ancestry the constructor re-checks. -/
 theorem elaborateStarredGroupSource_never_incoherentCore
-    (model : FlatModel) (declaringGroup : GroupPath) (source : SurfaceStarGroupPath) :
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (source : SurfaceStarGroupPath) :
     elaborateStarredGroupSource model declaringGroup source ≠
       .error .incoherentCore := by
   unfold elaborateStarredGroupSource
@@ -182,7 +182,7 @@ theorem elaborateStarredGroupSource_never_incoherentCore
 /-- The shared star planner's defensive incoherent-core branch is likewise dead, so a group
     operand cannot surface it through the mapped `path` channel either. -/
 theorem elaborateStarredGroupSource_never_path_incoherentCore
-    (model : FlatModel) (declaringGroup : GroupPath) (source : SurfaceStarGroupPath) :
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (source : SurfaceStarGroupPath) :
     elaborateStarredGroupSource model declaringGroup source ≠
       .error (.path .incoherentCore) := by
   unfold elaborateStarredGroupSource
@@ -214,7 +214,7 @@ theorem elaborateStarredGroupSource_never_path_incoherentCore
 
 /-- General starred-group lowering cannot expose its own defensive incoherent-core branch for either terminal interpretation. -/
 theorem elaborateStarredGroupOperandSource_never_incoherentCore
-    (model : FlatModel) (declaringGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : SurfaceStarGroupPath) :
     elaborateStarredGroupOperandSource model declaringGroup source ≠
       .error .incoherentCore := by
@@ -246,7 +246,7 @@ theorem elaborateStarredGroupOperandSource_never_incoherentCore
 
 /-- The shared planner's dead incoherent branch also remains unreachable through the general starred-group operand elaborator. -/
 theorem elaborateStarredGroupOperandSource_never_path_incoherentCore
-    (model : FlatModel) (declaringGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : SurfaceStarGroupPath) :
     elaborateStarredGroupOperandSource model declaringGroup source ≠
       .error (.path .incoherentCore) := by

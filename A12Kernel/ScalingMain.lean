@@ -56,7 +56,8 @@ private def block (i : Nat) : List Json :=
     computation "/P" s!"M{i}Comp" s!"M{i}" [(some s!"NoFieldFilled({r}*/X)", "0"),
       (some s!"MaxValue({r}*/X Having [{r}/K] > 4) > 4", "1")],
     computation "/P" s!"C{i}Comp" s!"C{i}" [(none, s!"{previous} + 1")],
-    rule "/P" s!"v{i}" s!"S{i}" s!"FieldFilled(S{i}) And [S{i}] > 250"]
+    rule "/P" s!"v{i}" s!"S{i}" s!"FieldFilled(S{i}) And [S{i}] > 250",
+    rule "/P" s!"g{i}" s!"S{i}" s!"AtLeastOneGroupFilled({r}*) And [S{i}] > 250"]
 
 /-- The model of `size` blocks, as model JSON text. -/
 def modelText (size : Nat) : String :=
