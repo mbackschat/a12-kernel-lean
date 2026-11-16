@@ -443,6 +443,8 @@ fi
 imported_modules=$'\n'"$(awk '/^[[:space:]]*(public[[:space:]]+)?(meta[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?[A-Za-z_][A-Za-z0-9_.]*[[:space:]]*$/ { print $NF }' "${tracked_files[@]}" | sort -u)"$'\n'
 if [[ -f lakefile.toml ]]; then
   imported_modules+="$(sed -n 's/^root = "\(.*\)"$/\1/p' lakefile.toml)"$'\n'
+  # A library's roots, as `roots = ["A", "B"]`.
+  imported_modules+="$(sed -n 's/^roots = \[\(.*\)\]$/\1/p' lakefile.toml | tr ',' '\n' | tr -d ' "')"$'\n'
 fi
 unreached_modules=()
 for source in "${tracked_files[@]}"; do

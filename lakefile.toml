@@ -1,10 +1,14 @@
 name = "a12-kernel-lean"
 version = "0.1.0"
-defaultTargets = ["A12Kernel", "a12-kernel-reference", "a12-kernel-replay"]
+defaultTargets = ["A12Kernel", "A12KernelReferenceLocks", "a12-kernel-reference", "a12-kernel-replay"]
 testDriver = "checkKernelEvidence"
 
 [[lean_lib]]
 name = "A12Kernel"
+
+[[lean_lib]]
+name = "A12KernelReferenceLocks"
+roots = ["A12Kernel.Reference.Locks"]
 
 [[lean_exe]]
 name = "checkKernelEvidence"
