@@ -24,61 +24,28 @@ def overlayKept (hidden : List FieldId) (placements : List CheckedCellPlacement)
   cells.filter fun placement =>
     !hidden.contains placement.address.field && !placements.any (·.address == placement.address)
 
-/-- `overlayKept` reading the hidden fields and the placements' addresses through one bucket per field id. -/
+/-- `overlayKept` reading the hidden fields from a key set and the placements' addresses from a slot table,
+each sized by its own entries: sized by the largest field id, every call cost the model's whole id range,
+once per document for the index preliminary and the required findings (2026-11-16). -/
 def overlayKeptIndexed (hidden : List FieldId) (placements : List CheckedCellPlacement)
     (cells : List CheckedCellPlacement) : List CheckedCellPlacement :=
-  let bound := keyBound (hidden ++ placements.map (·.address.field))
-  let hiddenAt := bucketsOf bound (hidden.map ((·, ())))
-  let placedAt := bucketsOf bound (placements.map fun placement => (placement.address.field, placement.address.path))
+  let hiddenSet := KeySet.of hidden
+  let slots := placements.length + 1
+  let placedAt := slotted slots (·.address.field) placements
   cells.filter fun placement =>
-    (hiddenAt.getD placement.address.field []).isEmpty &&
-      !(placedAt.getD placement.address.field []).contains placement.address.path
-
-/-- The cell `overlayKept` keeps is the one `overlayKeptIndexed` keeps, its buckets read below their bound
-and empty above it. -/
-private theorem overlayKeptIndexed_keeps (hidden : List FieldId) (placements : List CheckedCellPlacement)
-    (cell : CheckedCellPlacement) :
-    (((bucketsOf (keyBound (hidden ++ placements.map (·.address.field))) (hidden.map ((·, ())))).getD
-        cell.address.field []).isEmpty &&
-      !((bucketsOf (keyBound (hidden ++ placements.map (·.address.field)))
-        (placements.map fun placement => (placement.address.field, placement.address.path))).getD
-          cell.address.field []).contains cell.address.path) =
-    (!hidden.contains cell.address.field && !placements.any (·.address == cell.address)) := by
-  have sameAddress : ∀ (left right : CellAddr), (left.field = right.field ∧ left.path = right.path) ↔ left = right := by
-    intro left right; cases left; cases right; simp
-  by_cases inside : cell.address.field < keyBound (hidden ++ placements.map (·.address.field))
-  · have hiddenIff : (cell.address.field, ()) ∈ hidden.map ((·, ())) ↔ hidden.contains cell.address.field := by
-      simp
-    have placedIff : (cell.address.field, cell.address.path) ∈
-        placements.map (fun placement => (placement.address.field, placement.address.path)) ↔
-          placements.any (·.address == cell.address) := by
-      simp only [List.mem_map, List.any_eq_true, beq_iff_eq, Prod.mk.injEq, sameAddress]
-    have hiddenEmpty : ((bucketsOf (keyBound (hidden ++ placements.map (·.address.field)))
-        (hidden.map ((·, ())))).getD cell.address.field []).isEmpty =
-        !hidden.contains cell.address.field := by
-      rw [Bool.eq_iff_iff, List.isEmpty_iff, Bool.not_eq_true', ← Bool.not_eq_true, ← hiddenIff,
-        ← mem_bucketsOf inside, List.eq_nil_iff_forall_not_mem]
-      exact ⟨fun h member => h () member, fun h value member => h (by cases value; exact member)⟩
-    have placedEq : ((bucketsOf (keyBound (hidden ++ placements.map (·.address.field)))
-        (placements.map fun placement => (placement.address.field, placement.address.path))).getD
-          cell.address.field []).contains cell.address.path = placements.any (·.address == cell.address) := by
-      rw [Bool.eq_iff_iff, List.contains_iff_mem, mem_bucketsOf inside, placedIff]
-    rw [hiddenEmpty, placedEq]
-  · have outside := Nat.le_of_not_lt inside
-    rw [bucketsOf_getD_of_le outside, bucketsOf_getD_of_le outside]
-    have notHidden : hidden.contains cell.address.field = false := by
-      rw [Bool.eq_false_iff]; intro member
-      exact inside (lt_keyBound (List.mem_append_left _ (List.contains_iff_mem.mp member)))
-    have notPlaced : placements.any (·.address == cell.address) = false := by
-      rw [Bool.eq_false_iff]; intro member
-      obtain ⟨placement, inList, same⟩ := List.any_eq_true.mp member
-      exact inside (lt_keyBound (List.mem_append_right _
-        (List.mem_map.mpr ⟨placement, inList, by simp [beq_iff_eq.mp same]⟩)))
-    rw [notHidden, notPlaced]; rfl
+    !hiddenSet.contains placement.address.field &&
+      ((placedAt.getD (placement.address.field % slots) []).filter (·.address == placement.address)).isEmpty
 
 @[csimp] theorem overlayKept_eq_indexed : @overlayKept = @overlayKeptIndexed := by
   funext hidden placements cells
-  exact List.filter_congr fun cell _ => (overlayKeptIndexed_keeps hidden placements cell).symm
+  unfold overlayKept overlayKeptIndexed
+  dsimp only
+  rw [KeySet.contains_of]
+  apply List.filter_congr
+  intro cell _
+  rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same])]
+  congr 1
+  rw [Bool.eq_iff_iff, List.isEmpty_iff, List.filter_eq_nil_iff, Bool.not_eq_true', List.any_eq_false]
 
 /-- `overlayKept` with the hidden fields given as a key set built once by the caller, for a caller that
 overlays the same hidden fields many times. A cell at a placement's address has that placement's field,
