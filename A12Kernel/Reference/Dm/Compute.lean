@@ -84,6 +84,10 @@ private def lowerPatternGuard (model : FlatModel) [FlatModel.Validity model] (gr
     (expression : Expr) (targetGroup? : Option GroupPath := none) :
     Lowering (SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) :=
   let filterBinding? := if expression.hasHaving then some (targetGroup?.getD group) else none
+  let split? := match expression with
+    | .call id arguments none none => starredGroupPairSplit? model group id arguments
+    | _ => none
+  if let some split := split? then lowerGuard model group suppress split targetGroup? else
   match expression with
   | .custom _ _ => refuse "CustomCondition" CalculationRefusal.invalidLanguageFeature.catalogKey
   | .call "RepetitionNotUnique" _ none _ =>

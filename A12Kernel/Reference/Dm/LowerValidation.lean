@@ -80,10 +80,11 @@ private def starredFieldOperand (model : FlatModel) [FlatModel.Validity model] (
         | none => false
   | _ => false
 
-/-- `NoGroupFilled` and `AtLeastOneGroupFilled` whose list holds a starred field, filtered or not, read as
-the field-fill quantifier of the same polarity over the whole list, groups and starred groups included, in
-codes, types and both pointer lists, in a rule and in a computation guard alike (FC7 group-list pair and
-control captures, 2026-11-14); a list holding no starred field keeps the group-list reading. -/
+/-- `NoGroupFilled` and `AtLeastOneGroupFilled` whose list holds a starred field, filtered or not, read its
+fields and fixed groups as the field-fill quantifier of the same polarity, in codes, types and both pointer
+lists, in a rule and in a computation guard alike (FC7 group-list pair and control captures, 2026-11-14); a
+list holding no starred field keeps the group-list reading. A starred group in such a list is read by its
+rows instead, which `starredGroupPairSplit?` routes before this twin is consulted. -/
 @[no_expose] def starredFieldFillTwin? (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (id : String)
     (arguments : List Argument) : Option FieldFillQuantifier := do
   let twin ← match id with
@@ -91,6 +92,35 @@ control captures, 2026-11-14); a list holding no starred field keeps the group-l
     | "AtLeastOneGroupFilled" => some .atLeastOneFieldFilled
     | _ => none
   if arguments.any (starredFieldOperand model rowGroup) then some twin else none
+
+/-- Whether an operand is a starred repeatable group, `Rows*`: a path ending in a star, with neither index,
+category nor filter. A fixed group below a star, `Rows*/Sub`, is not one. -/
+private def starredGroupOperand : Argument → Bool
+  | .mk (.entity { path, index := none, category := none, filter := none }) none =>
+      !path.correlated && (path.segments.getLast?.map (·.star)).getD false
+  | _ => false
+
+/-- Split the group-list pair over a starred field that also holds a starred group into the same pair over
+the starred groups alone, read first, joined to the field-fill twin over the whole list: `Or` for
+`AtLeastOneGroupFilled`, `And` for `NoGroupFilled`. A starred group thus counts a created row as filled
+however empty, and an invalid cell inside the row neither unfills nor poisons it, while the twin keeps
+the message's type and pointer lists, since every carrier names a group slot by its fields
+(`CheckedEntityGroupSource.referencePointers`). Reading the groups first is forced by the composition
+capture: a precondition over an invalid cell in a created row of the starred group computes, where the
+twin alone poisons. Measured with each starred group ahead of the starred field; an operand that poisons
+ahead of a starred group is unmeasured
+([empty-row](../../../docs/sources/kernel-31-calibration-probes.md#src-fc7-group-list-empty-row) and
+[composition](../../../docs/sources/kernel-31-calibration-probes.md#src-fc7-group-list-composition)
+captures). -/
+@[no_expose] def starredGroupPairSplit? (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
+    (id : String) (arguments : List Argument) : Option Expr := do
+  let twin ← starredFieldFillTwin? model rowGroup id arguments
+  let groups := arguments.filter starredGroupOperand
+  guard !groups.isEmpty
+  let (connective, twinId) := match twin with
+    | .atLeastOneFieldFilled => (LogicOp.or, "AtLeastOneFieldFilled")
+    | _ => (LogicOp.and, "NoFieldFilled")
+  pure (.logic connective [.call id groups none none, .call twinId arguments none none])
 
 /-- Whether `expression` is a bracketed read whose path only climbs, so that it names the ancestor
 group the climb reaches. -/
@@ -609,6 +639,9 @@ private def lowerKeyedGroupPresence (model : FlatModel) [FlatModel.Validity mode
         result ← elaborated "Connective" (join result (← lowerCondition model rowGroup suppress part world bindingGroup))
       pure result
   | none, leaf => do
+      if let .call id arguments none none := leaf then
+        if let some split := starredGroupPairSplit? model rowGroup id arguments then
+          return ← lowerCondition model rowGroup suppress split world bindingGroup
       let construct := match leaf with
         | .compare _ _ _ => (leaf.leadingCall?.map ("Comparison/" ++ ·)).getD leaf.construct
         | _ => leaf.construct

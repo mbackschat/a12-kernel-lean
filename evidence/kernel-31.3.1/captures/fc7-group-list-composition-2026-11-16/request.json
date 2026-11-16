@@ -1,0 +1,179 @@
+{
+  "model": "model.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull",
+    "compute"
+  ],
+  "rows": [
+    {
+      "name": "extras-empty",
+      "documentInline": {
+        "Inspection": {
+          "Control": "1",
+          "ResultF0A": "9",
+          "ResultF0N": "9",
+          "ResultF1A": "9",
+          "ResultF1N": "9",
+          "ResultF2A": "9",
+          "ResultF2N": "9",
+          "ResultG0A": "9",
+          "ResultG0N": "9",
+          "ResultG1A": "9",
+          "ResultG1N": "9",
+          "ResultG2A": "9",
+          "ResultG2N": "9",
+          "ResultG7N": "9",
+          "ResultG7A": "9",
+          "ResultF7N": "9",
+          "ResultF7A": "9",
+          "ResultG8N": "9",
+          "ResultG8A": "9",
+          "ResultF8N": "9",
+          "ResultF8A": "9",
+          "Extras": [
+            {}
+          ],
+          "Samples": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "other-empty",
+      "documentInline": {
+        "Inspection": {
+          "Control": "1",
+          "ResultF0A": "9",
+          "ResultF0N": "9",
+          "ResultF1A": "9",
+          "ResultF1N": "9",
+          "ResultF2A": "9",
+          "ResultF2N": "9",
+          "ResultG0A": "9",
+          "ResultG0N": "9",
+          "ResultG1A": "9",
+          "ResultG1N": "9",
+          "ResultG2A": "9",
+          "ResultG2N": "9",
+          "ResultG7N": "9",
+          "ResultG7A": "9",
+          "ResultF7N": "9",
+          "ResultF7A": "9",
+          "ResultG8N": "9",
+          "ResultG8A": "9",
+          "ResultF8N": "9",
+          "ResultF8A": "9",
+          "Other": [
+            {}
+          ],
+          "Samples": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "extras-invalid",
+      "documentInline": {
+        "Inspection": {
+          "Control": "1",
+          "ResultF0A": "9",
+          "ResultF0N": "9",
+          "ResultF1A": "9",
+          "ResultF1N": "9",
+          "ResultF2A": "9",
+          "ResultF2N": "9",
+          "ResultG0A": "9",
+          "ResultG0N": "9",
+          "ResultG1A": "9",
+          "ResultG1N": "9",
+          "ResultG2A": "9",
+          "ResultG2N": "9",
+          "ResultG7N": "9",
+          "ResultG7A": "9",
+          "ResultF7N": "9",
+          "ResultF7A": "9",
+          "ResultG8N": "9",
+          "ResultG8A": "9",
+          "ResultF8N": "9",
+          "ResultF8A": "9",
+          "Extras": [
+            {
+              "Value": "abc"
+            }
+          ],
+          "Samples": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "extras-filled",
+      "documentInline": {
+        "Inspection": {
+          "Control": "1",
+          "ResultF0A": "9",
+          "ResultF0N": "9",
+          "ResultF1A": "9",
+          "ResultF1N": "9",
+          "ResultF2A": "9",
+          "ResultF2N": "9",
+          "ResultG0A": "9",
+          "ResultG0N": "9",
+          "ResultG1A": "9",
+          "ResultG1N": "9",
+          "ResultG2A": "9",
+          "ResultG2N": "9",
+          "ResultG7N": "9",
+          "ResultG7A": "9",
+          "ResultF7N": "9",
+          "ResultF7A": "9",
+          "ResultG8N": "9",
+          "ResultG8A": "9",
+          "ResultF8N": "9",
+          "ResultF8A": "9",
+          "Extras": [
+            {
+              "Value": "5"
+            }
+          ],
+          "Samples": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "no-rows",
+      "documentInline": {
+        "Inspection": {
+          "Control": "1",
+          "ResultF0A": "9",
+          "ResultF0N": "9",
+          "ResultF1A": "9",
+          "ResultF1N": "9",
+          "ResultF2A": "9",
+          "ResultF2N": "9",
+          "ResultG0A": "9",
+          "ResultG0N": "9",
+          "ResultG1A": "9",
+          "ResultG1N": "9",
+          "ResultG2A": "9",
+          "ResultG2N": "9",
+          "ResultG7N": "9",
+          "ResultG7A": "9",
+          "ResultF7N": "9",
+          "ResultF7A": "9",
+          "ResultG8N": "9",
+          "ResultG8A": "9",
+          "ResultF8N": "9",
+          "ResultF8A": "9"
+        }
+      }
+    }
+  ]
+}

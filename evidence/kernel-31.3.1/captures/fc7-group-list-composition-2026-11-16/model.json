@@ -1,0 +1,1545 @@
+{
+  "header": {
+    "id": "inspection-fill-3",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "inspection-fill-3",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/Inspection",
+          "name": "Inspection",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF2A",
+                "name": "ComputeF2A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF2A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF2N",
+                "name": "ComputeF2N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF2N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG2A",
+                "name": "ComputeG2A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG2A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneGroupFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG2N",
+                "name": "ComputeG2N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG2N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoGroupFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF1A",
+                "name": "ComputeF1A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF1A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneFieldFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF1N",
+                "name": "ComputeF1N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF1N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoFieldFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG1A",
+                "name": "ComputeG1A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG1A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneGroupFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG1N",
+                "name": "ComputeG1N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG1N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoGroupFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF0A",
+                "name": "ComputeF0A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF0A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneFieldFilled(Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF0N",
+                "name": "ComputeF0N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF0N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoFieldFilled(Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG0A",
+                "name": "ComputeG0A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG0A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneGroupFilled(Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG0N",
+                "name": "ComputeG0N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG0N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoGroupFilled(Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/Control",
+                "name": "Control",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/Direct",
+                "name": "Direct",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/Inspection/Details",
+                "name": "Details",
+                "Group": {
+                  "repeatability": 1,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/Inspection/Details/Value",
+                      "name": "Value",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 0
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/Inspection/Samples",
+                "name": "Samples",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/Inspection/Samples/Reading",
+                      "name": "Reading",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 0
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/Inspection/Samples/Accepted",
+                      "name": "Accepted",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 0
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/Inspection/Extras",
+                "name": "Extras",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/Inspection/Extras/Value",
+                      "name": "Value",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 0
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/Inspection/Other",
+                "name": "Other",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/Inspection/Other/Value",
+                      "name": "Value",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 0
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG0N",
+                "name": "ResultG0N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG0A",
+                "name": "ResultG0A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG1N",
+                "name": "ResultG1N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG1A",
+                "name": "ResultG1A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG2N",
+                "name": "ResultG2N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG2A",
+                "name": "ResultG2A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF0N",
+                "name": "ResultF0N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF0A",
+                "name": "ResultF0A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF1N",
+                "name": "ResultF1N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF1A",
+                "name": "ResultF1A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF2N",
+                "name": "ResultF2N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF2A",
+                "name": "ResultF2A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G0N",
+                "name": "G0N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G0N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G0A",
+                "name": "G0A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G0A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F0N",
+                "name": "F0N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F0N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F0A",
+                "name": "F0A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F0A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G1N",
+                "name": "G1N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G1N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G1A",
+                "name": "G1A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G1A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F1N",
+                "name": "F1N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F1N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F1A",
+                "name": "F1A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F1A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G2N",
+                "name": "G2N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G2N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G2A",
+                "name": "G2A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G2A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F2N",
+                "name": "F2N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F2N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F2A",
+                "name": "F2A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F2A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Details, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G3N",
+                "name": "G3N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G3N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Samples*/Reading Having [Samples/Accepted] > 0, Details)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G3A",
+                "name": "G3A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G3A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Samples*/Reading Having [Samples/Accepted] > 0, Details)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F3N",
+                "name": "F3N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F3N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Samples*/Reading Having [Samples/Accepted] > 0, Details)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F3A",
+                "name": "F3A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F3A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Samples*/Reading Having [Samples/Accepted] > 0, Details)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G4N",
+                "name": "G4N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G4N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Direct, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G4A",
+                "name": "G4A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G4A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Direct, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F4N",
+                "name": "F4N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F4N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Direct, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F4A",
+                "name": "F4A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F4A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Direct, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G5N",
+                "name": "G5N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G5N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G5A",
+                "name": "G5A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G5A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F5N",
+                "name": "F5N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F5N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F5A",
+                "name": "F5A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F5A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G6N",
+                "name": "G6N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G6N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Other*/Value, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G6A",
+                "name": "G6A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G6A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Other*/Value, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F6N",
+                "name": "F6N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F6N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Other*/Value, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F6A",
+                "name": "F6A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F6A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Other*/Value, Samples*/Reading Having [Samples/Accepted] > 0)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/GROUP_ONLY",
+                "name": "GROUP_ONLY",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "GROUP_ONLY",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Samples*)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF8A",
+                "name": "ComputeF8A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF8A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneFieldFilled(Extras*, Other*, Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF8N",
+                "name": "ComputeF8N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF8N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoFieldFilled(Extras*, Other*, Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG8A",
+                "name": "ComputeG8A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG8A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneGroupFilled(Extras*, Other*, Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG8N",
+                "name": "ComputeG8N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG8N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoGroupFilled(Extras*, Other*, Samples*/Reading)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF7A",
+                "name": "ComputeF7A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF7A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeF7N",
+                "name": "ComputeF7N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultF7N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoFieldFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG7A",
+                "name": "ComputeG7A",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG7A",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "AtLeastOneGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Computation",
+                "id": "/Inspection/ComputeG7N",
+                "name": "ComputeG7N",
+                "Computation": {
+                  "computedFieldRelPath": "../ResultG7N",
+                  "computationAlternatives": [
+                    {
+                      "precondition": "NoGroupFilled(Extras*, Samples*/Reading Having [Samples/Accepted] > 0)",
+                      "operation": "1"
+                    }
+                  ],
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "x"
+                    },
+                    {
+                      "locale": "de_DE",
+                      "text": "x"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G8N",
+                "name": "G8N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G8N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Extras*, Other*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G8A",
+                "name": "G8A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G8A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Extras*, Other*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F8N",
+                "name": "F8N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F8N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Extras*, Other*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F8A",
+                "name": "F8A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F8A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Extras*, Other*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G9N",
+                "name": "G9N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G9N",
+                  "errorCondition": "FieldFilled(Control) And NoGroupFilled(Details, Extras*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/G9A",
+                "name": "G9A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "G9A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneGroupFilled(Details, Extras*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F9N",
+                "name": "F9N",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F9N",
+                  "errorCondition": "FieldFilled(Control) And NoFieldFilled(Details, Extras*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/Inspection/F9A",
+                "name": "F9A",
+                "Rule": {
+                  "errorEntityRelPath": "../Control",
+                  "errorCode": "F9A",
+                  "errorCondition": "FieldFilled(Control) And AtLeastOneFieldFilled(Details, Extras*, Samples*/Reading)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Check inspection content."
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG7N",
+                "name": "ResultG7N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG7A",
+                "name": "ResultG7A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF7N",
+                "name": "ResultF7N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF7A",
+                "name": "ResultF7A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG8N",
+                "name": "ResultG8N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultG8A",
+                "name": "ResultG8A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF8N",
+                "name": "ResultF8N",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/Inspection/ResultF8A",
+                "name": "ResultF8A",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {
+                      "maxFractionalDigits": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

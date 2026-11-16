@@ -251,6 +251,7 @@ import A12Kernel.Reference.Dm.RequirednessSampleControlLocks
 import A12Kernel.Reference.Dm.GlobalRoleLocks
 import A12Kernel.Reference.Dm.OperatorShapeLocks
 import A12Kernel.Reference.Dm.OperatorControlLocks
+import A12Kernel.Reference.Dm.GroupListPairLocks
 import A12Kernel.Reference.Dm.PatternControlLocks
 import A12Kernel.Reference.Dm.CallbackControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
