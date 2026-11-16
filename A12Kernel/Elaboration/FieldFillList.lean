@@ -106,6 +106,61 @@ def referencesField (operand : CheckedFieldFillOperand model) (field : FieldId)
     | .star source => source.filter.any fun filter => havingReads filter.condition field
     | _ => false
 
+/-- The fields the operand reads, `referencesField`'s support, its filter's reads listed by `havingIds?`;
+a keyed operand does not list them. -/
+def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) (operand : CheckedFieldFillOperand model) :
+    Option (List FieldId) :=
+  (fun extra => operand.declarations.map (·.id) ++ extra) <$> match operand with
+    | .keyed _ => none
+    | .indexed source => some (source.indexDeclaration.id :: match source.key with
+        | .field declaration => [declaration.id]
+        | .literal _ _ => [])
+    | .star source => fieldIdsOfAll? (havingIds? ·.condition) source.filter.toList
+    | .field _ | .group _ => some []
+
+theorem referencesField_eq_fieldIdsWith (operand : CheckedFieldFillOperand model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {ids : List FieldId}
+    (listed : operand.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (havingReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds →
+      havingReads having field = havingIds.contains field) :
+    operand.referencesField field havingReads = ids.contains field := by
+  have declared : (operand.declarations.any fun declaration => declaration.id == field) =
+      (operand.declarations.map (·.id)).contains field := by
+    rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]; simp only [beq_iff_eq]
+  cases operand with
+  | keyed source => simp [fieldIdsWith?] at listed
+  | indexed source =>
+      simp only [fieldIdsWith?, Functor.map, Option.map_some, Option.some.injEq] at listed; subst listed
+      rw [referencesField, declared, List.contains_append]
+      cases source.key <;> simp [FieldId.beq_eq_decide_symm]
+  | star source =>
+      cases filterListed : fieldIdsOfAll? (havingIds? ·.condition) source.filter.toList with
+      | none => simp [fieldIdsWith?, filterListed] at listed
+      | some filterIds =>
+          simp only [fieldIdsWith?, filterListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+          subst listed
+          rw [referencesField, declared, List.contains_append]
+          congr 1
+          rw [← any_eq_of_fieldIdsOfAll?_at field
+            (fun filter _ filterListed' => havingAgree filter.condition _ filterListed') filterListed]
+          cases source.filter <;> simp
+  | field declaration | group source =>
+      simp only [fieldIdsWith?, Functor.map, Option.map_some, Option.some.injEq, List.append_nil] at listed
+      subst listed
+      show (_ || false) = _
+      rw [Bool.or_false, declared]
+
+/-- The fields the operand reads, every filter read included. -/
+def fieldIds? (operand : CheckedFieldFillOperand model) : Option (List FieldId) :=
+  operand.fieldIdsWith? fun having => some having.fieldIds
+
+theorem referencesField_eq_fieldIds (operand : CheckedFieldFillOperand model) {ids : List FieldId}
+    (listed : operand.fieldIds? = some ids) (field : FieldId) (havingReads : CorrelatedHaving → FieldId → Bool)
+    (reads : ∀ having, havingReads having field = having.referencesField field) :
+    operand.referencesField field havingReads = ids.contains field :=
+  operand.referencesField_eq_fieldIdsWith _ listed field havingReads fun having _ filterListed => by
+    cases filterListed; rw [reads]; rfl
 
 private def keyedValidationSelection (source : CheckedKeyedEntityExtent model)
     (document : CheckedDocument model) (outer : Env) :
@@ -314,6 +369,32 @@ where
 def referencesField (list : CheckedFieldFillList model) (field : FieldId)
     (havingReads : CorrelatedHaving → FieldId → Bool := CorrelatedHaving.referencesField) : Bool :=
   list.operands.any (·.referencesField field havingReads)
+
+/-- The fields the list reads, operand by operand, its filters' reads listed by `havingIds?`. -/
+def fieldIdsWith? (list : CheckedFieldFillList model) (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    Option (List FieldId) :=
+  fieldIdsOfAll? (CheckedFieldFillOperand.fieldIdsWith? havingIds?) list.operands
+
+theorem referencesField_eq_fieldIdsWith (list : CheckedFieldFillList model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {ids : List FieldId}
+    (listed : list.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (havingReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds →
+      havingReads having field = havingIds.contains field) :
+    list.referencesField field havingReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field (fun operand _ operandListed =>
+    operand.referencesField_eq_fieldIdsWith havingIds? operandListed field havingReads havingAgree) listed
+
+/-- The fields the list reads, every filter read included. -/
+def fieldIds? (list : CheckedFieldFillList model) : Option (List FieldId) :=
+  list.fieldIdsWith? fun having => some having.fieldIds
+
+theorem referencesField_eq_fieldIds (list : CheckedFieldFillList model) {ids : List FieldId}
+    (listed : list.fieldIds? = some ids) (field : FieldId) (havingReads : CorrelatedHaving → FieldId → Bool)
+    (reads : ∀ having, havingReads having field = having.referencesField field) :
+    list.referencesField field havingReads = ids.contains field :=
+  list.referencesField_eq_fieldIdsWith _ listed field havingReads fun having _ filterListed => by
+    cases filterListed; rw [reads]; rfl
 
 def sum? (capacities : List (Option Nat)) : Option Nat :=
   capacities.foldl (init := some 0) fun total capacity => total.bind fun t => capacity.map (t + ·)

@@ -199,6 +199,32 @@ def ResolvedNumericAtom.referencesFieldWith {Aggregate : Type}
   | .aggregate _ source => referencesAggregate source
   | .filledGroupCount groups => groups.any fun group => group.referencesField model field
 
+/-- The fields one resolved atom reads, `referencesFieldWith`'s support, its aggregate's listed by
+`aggregateIds?`; the differences and group counts do not list theirs. -/
+def ResolvedNumericAtom.fieldIdsWith? {Aggregate : Type} (aggregateIds? : Aggregate → Option (List FieldId)) :
+    ResolvedNumericAtom FlatFieldDecl Aggregate → Option (List FieldId)
+  | .field declaration => some [declaration.id]
+  | .baseYear _ | .fixedCurrentRepetition _ | .boundCurrentRepetition _ | .baseYearDatePart _ _ _ => some []
+  | .temporalFieldPart source _ _ => some [source.id]
+  | .dateRangeBoundPart source _ _ => some [source.id]
+  | .stringLength source | .stringRange source _ _ => some [source.id]
+  | .fieldValueAsNumber source => some [source.fieldId]
+  | .aggregate _ source => aggregateIds? source
+  | .dateDifference .. | .dateTimeDifference .. | .dayDifference .. | .filledGroupCount _ => none
+
+theorem ResolvedNumericAtom.referencesFieldWith_eq_fieldIds {Aggregate : Type} (model : FlatModel)
+    (field : FieldId) (referencesAggregate : Aggregate → Bool) (aggregateIds? : Aggregate → Option (List FieldId))
+    (aggregateAgree : ∀ source ids, aggregateIds? source = some ids → referencesAggregate source = ids.contains field)
+    {atom : ResolvedNumericAtom FlatFieldDecl Aggregate} {ids : List FieldId} (listed : atom.fieldIdsWith? aggregateIds? = some ids) :
+    atom.referencesFieldWith model field referencesAggregate = ids.contains field := by
+  cases atom <;> simp only [fieldIdsWith?, Option.some.injEq, reduceCtorEq] at listed
+  all_goals first
+    | exact aggregateAgree _ _ listed
+    | (subst listed; rfl)
+    | (subst listed
+       simp only [referencesFieldWith, List.contains_cons, List.contains_nil, Bool.or_false]
+       rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm)
+
 /-- The ordinary computation atom's instance of that walk, resolving its aggregate through the
     checked entity-list source. -/
 def NumericComputationAtom.referencesField (model : FlatModel) (field : FieldId)
@@ -230,6 +256,39 @@ def CheckedNumericComputationAtom.references (model : FlatModel) (field : FieldI
     (atom : CheckedNumericComputationAtom model) : Bool :=
   atom.referencesWith model field (·.referencesField field)
 
+/-- The fields one atom reads, `referencesWith`'s support, where the atom is an ordinary numeric source
+and `havingIds?` lists its filters' reads. -/
+def CheckedNumericComputationAtom.fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedNumericComputationAtom model → Option (List FieldId)
+  | .numeric atom => atom.fieldIdsWith? (·.fieldIdsWith? havingIds?)
+  | _ => none
+
+theorem CheckedNumericComputationAtom.referencesWith_eq_fieldIdsWith
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {atom : CheckedNumericComputationAtom model}
+    {ids : List FieldId} (listed : atom.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    atom.referencesWith model field filterReads = ids.contains field := by
+  cases atom with
+  | numeric atom =>
+      exact ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
+        (fun source _ sourceListed => source.referencesField_eq_fieldIdsWith havingIds? sourceListed field _ havingAgree)
+        listed
+  | _ => simp [fieldIdsWith?] at listed
+
+/-- The fields one atom reads, `references`' support, every filter read included. -/
+def CheckedNumericComputationAtom.fieldIds? : CheckedNumericComputationAtom model → Option (List FieldId) :=
+  CheckedNumericComputationAtom.fieldIdsWith? fun having => some having.fieldIds
+
+theorem CheckedNumericComputationAtom.fieldIds?_agree :
+    FieldIdsAgree (fun (atom : CheckedNumericComputationAtom model) field => atom.references model field)
+      CheckedNumericComputationAtom.fieldIds? := fun _ _ listed field =>
+  referencesWith_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by cases filterListed; rfl
+
+/-- The producers one atom requires, `requiresProducer`'s support, where its filters read no group. -/
+def CheckedNumericComputationAtom.producerIds? : CheckedNumericComputationAtom model → Option (List FieldId) :=
+  CheckedNumericComputationAtom.fieldIdsWith? CorrelatedHaving.producerIds?
+
 /-- A filter's complete read inventory does not imply an unconditional self-reference or producer edge (spec/09 §5). -/
 def CheckedNumericComputationAtom.forbidsTarget (model : FlatModel) (field : FieldId)
     (atom : CheckedNumericComputationAtom model) : Bool :=
@@ -238,6 +297,13 @@ def CheckedNumericComputationAtom.forbidsTarget (model : FlatModel) (field : Fie
 def CheckedNumericComputationAtom.requiresProducer (model : FlatModel) (consumer producer : FieldId)
     (protectedGroup : ResolvedGroupReference → Bool) (atom : CheckedNumericComputationAtom model) : Bool :=
   atom.referencesWith model producer (fun having => having.requiresProducer consumer producer protectedGroup)
+
+theorem CheckedNumericComputationAtom.requiresProducer_eq_producerIds {atom : CheckedNumericComputationAtom model}
+    {ids : List FieldId} (listed : atom.producerIds? = some ids) (consumer producer : FieldId)
+    (protectedGroup : ResolvedGroupReference → Bool) :
+    atom.requiresProducer model consumer producer protectedGroup = ids.contains producer :=
+  referencesWith_eq_fieldIdsWith _ listed producer _ fun having _ filterListed =>
+    having.requiresProducer_eq_producerIds filterListed consumer producer protectedGroup
 
 def NumericComputationOperation.wellFormedBool
     (operation : NumericComputationOperation model) : Bool :=

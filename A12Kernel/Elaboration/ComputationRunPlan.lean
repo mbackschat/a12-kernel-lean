@@ -55,6 +55,53 @@ def computationAuthoredOrder
       | some (ready, remaining) =>
           ready :: computationAuthoredOrder targetOf references fuel remaining
 
+/-! Both helpers see a step only through its target and its reference test, so a caller may run them
+over steps carrying a cheaper test that agrees with the original one, such as a precomputed producer
+set, and map the result back. -/
+
+theorem firstForwardComputationDependency?_map (view : Carrier → Step) (targetOf : Step → FieldId)
+    (references : Step → FieldId → Bool) (carried : Carrier → FieldId → Bool)
+    (agree : ∀ carrier, carried carrier = references (view carrier)) (steps : List Carrier) :
+    firstForwardComputationDependency? targetOf references (steps.map view) =
+      firstForwardComputationDependency? (targetOf ∘ view) carried steps := by
+  induction steps with
+  | nil => rfl
+  | cons step rest ih =>
+      simp only [List.map_cons, firstForwardComputationDependency?, List.find?_map, agree, ih, Function.comp_def]
+      cases rest.find? (fun later => references (view step) (targetOf (view later))) <;> rfl
+
+theorem firstReadyComputationStep?_map (view : Carrier → Step) (targetOf : Step → FieldId)
+    (references : Step → FieldId → Bool) (carried : Carrier → FieldId → Bool)
+    (agree : ∀ carrier, carried carrier = references (view carrier)) (pending : List Carrier) :
+    ∀ scan : List Carrier,
+      firstReadyComputationStep? targetOf references (pending.map view) (scan.map view) =
+        (firstReadyComputationStep? (targetOf ∘ view) carried pending scan).map
+          fun (ready, remaining) => (view ready, remaining.map view)
+  | [] => rfl
+  | step :: rest => by
+      simp only [List.map_cons, firstReadyComputationStep?, List.all_map, Function.comp_def, agree]
+      split
+      · rfl
+      · rw [firstReadyComputationStep?_map view targetOf references carried agree pending rest, Option.map_map,
+          Option.map_map]
+        rfl
+
+theorem computationAuthoredOrder_map (view : Carrier → Step) (targetOf : Step → FieldId)
+    (references : Step → FieldId → Bool) (carried : Carrier → FieldId → Bool)
+    (agree : ∀ carrier, carried carrier = references (view carrier)) :
+    ∀ (fuel : Nat) (pending : List Carrier),
+      computationAuthoredOrder targetOf references fuel (pending.map view) =
+        (computationAuthoredOrder (targetOf ∘ view) carried fuel pending).map view
+  | 0, _ => rfl
+  | fuel + 1, pending => by
+      simp only [computationAuthoredOrder]
+      rw [firstReadyComputationStep?_map view targetOf references carried agree pending pending]
+      cases firstReadyComputationStep? (targetOf ∘ view) carried pending pending with
+      | none => rfl
+      | some found =>
+          simp only [Option.map_some, List.map_cons,
+            computationAuthoredOrder_map view targetOf references carried agree fuel found.2]
+
 /-- Steps none of which can run first: the list is nonempty and each member reads the target of
 another member. Following reads inside such a list must revisit a step, so it closes a cycle, and a
 step waiting on a cycle lies in one with it. -/

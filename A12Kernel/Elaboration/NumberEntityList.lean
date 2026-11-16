@@ -257,6 +257,55 @@ def referencesField (field : FieldId)
   | .group source => source.referencesField field
   | .selected source => source.referencesField field
 
+/-- The fields this slot reads, `referencesField`'s support, a filter's reads listed by `havingIds?`; a
+selected slot does not list them. -/
+def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedNumberEntityOperand model → Option (List FieldId)
+  | .field source => some [source.field.id]
+  | .star source => some [source.field.id]
+  | .starHaving source => (source.source.field.id :: ·) <$> havingIds? source.having
+  | .group source => some (source.fields.map (·.id))
+  | .selected _ => none
+
+/-- `fieldIdsWith?` lists the slot's reads under a filter test `havingIds?` agrees with at `field`. -/
+theorem referencesField_eq_fieldIdsWith (operand : CheckedNumberEntityOperand model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {ids : List FieldId}
+    (listed : operand.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds →
+      filterReads having field = havingIds.contains field) :
+    operand.referencesField field filterReads = ids.contains field := by
+  cases operand with
+  | field source | star source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField, List.contains_cons, List.contains_nil, Bool.or_false]
+      rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm
+  | starHaving source =>
+      cases filterListed : havingIds? source.having with
+      | none => simp [fieldIdsWith?, filterListed] at listed
+      | some filterIds =>
+          simp only [fieldIdsWith?, filterListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+          subst listed
+          simp only [referencesField, havingAgree _ _ filterListed, List.contains_cons]
+          rw [Bool.beq_comm (a := source.source.field.id)]
+  | group source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField, CheckedNumberEntityGroup.referencesField]
+      rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]; simp only [beq_iff_eq]
+  | selected source => simp [fieldIdsWith?] at listed
+
+/-- The fields this slot reads, every filter read included. -/
+def fieldIds? (operand : CheckedNumberEntityOperand model) : Option (List FieldId) :=
+  operand.fieldIdsWith? fun having => some having.fieldIds
+
+/-- `fieldIds?` lists the slot's reads under any filter test that reads every field a filter reads. -/
+theorem referencesField_eq_fieldIds (operand : CheckedNumberEntityOperand model) {ids : List FieldId}
+    (listed : operand.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → FieldId → Bool)
+    (reads : ∀ having, filterReads having field = having.referencesField field) :
+    operand.referencesField field filterReads = ids.contains field :=
+  operand.referencesField_eq_fieldIdsWith _ listed field filterReads fun having _ filterListed => by
+    cases filterListed; rw [reads]; rfl
+
 end CheckedNumberEntityOperand
 
 def firstDuplicateDirectNumberEntityField? :
@@ -301,6 +350,32 @@ def referencesField (checked : CheckedNumberEntitySource model)
     (filterReads : CorrelatedHaving → FieldId → Bool := CorrelatedHaving.referencesField) :
     Bool :=
   checked.operands.any (·.referencesField field filterReads)
+
+/-- The fields the list reads, slot by slot, its filters' reads listed by `havingIds?`. -/
+def fieldIdsWith? (checked : CheckedNumberEntitySource model) (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    Option (List FieldId) :=
+  fieldIdsOfAll? (CheckedNumberEntityOperand.fieldIdsWith? havingIds?) checked.operands
+
+theorem referencesField_eq_fieldIdsWith (checked : CheckedNumberEntitySource model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {ids : List FieldId}
+    (listed : checked.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds →
+      filterReads having field = havingIds.contains field) :
+    checked.referencesField field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field (fun operand _ operandListed =>
+    operand.referencesField_eq_fieldIdsWith havingIds? operandListed field filterReads havingAgree) listed
+
+/-- The fields the list reads, every filter read included. -/
+def fieldIds? (checked : CheckedNumberEntitySource model) : Option (List FieldId) :=
+  checked.fieldIdsWith? fun having => some having.fieldIds
+
+theorem referencesField_eq_fieldIds (checked : CheckedNumberEntitySource model) {ids : List FieldId}
+    (listed : checked.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → FieldId → Bool)
+    (reads : ∀ having, filterReads having field = having.referencesField field) :
+    checked.referencesField field filterReads = ids.contains field :=
+  checked.referencesField_eq_fieldIdsWith _ listed field filterReads fun having _ filterListed => by
+    cases filterListed; rw [reads]; rfl
 
 def directFields? (checked : CheckedNumberEntitySource model) :
     Option (FlatNumberField × List FlatNumberField) := do

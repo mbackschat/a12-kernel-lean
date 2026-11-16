@@ -63,6 +63,14 @@ def referencesField (condition : CheckedComputationCondition model) (field : Fie
   ComputationConditionOf.referencesFieldWith condition
     (fun atom field => atom.references model field) (·.referencesField) field
 
+/-- The fields the guard reads, `referencesField`'s support, where every leaf lists its own. -/
+def fieldIds? (condition : CheckedComputationCondition model) : Option (List FieldId) :=
+  ComputationConditionOf.fieldIdsWith? CheckedNumericComputationAtom.fieldIds? CheckedComputationPredicate.fieldIds? condition
+
+theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? :=
+  ComputationConditionOf.fieldIdsWith?_agree CheckedNumericComputationAtom.fieldIds?_agree
+    CheckedComputationPredicate.fieldIds?_agree
+
 def forbidsTarget (condition : CheckedComputationCondition model) (field : FieldId) : Bool :=
   ComputationConditionOf.forbidsTargetWith condition
     (fun atom field => atom.forbidsTarget model field) (·.forbidsTarget) field
@@ -72,6 +80,22 @@ def requiresProducer (condition : CheckedComputationCondition model) (consumer p
   ComputationConditionOf.requiresProducerWith condition
     (fun atom field => atom.requiresProducer model consumer field producerProtected)
     (fun predicate field => predicate.requiresProducer consumer field producerProtected) consumer producer producerProtected
+
+/-- The producers the guard requires, `requiresProducer`'s support, where it tests no group's presence. -/
+def producerIds? (condition : CheckedComputationCondition model) : Option (List FieldId) :=
+  ComputationConditionOf.producerIdsWith? CheckedNumericComputationAtom.producerIds?
+    CheckedComputationPredicate.producerIds? condition
+
+theorem requiresProducer_eq_producerIds (condition : CheckedComputationCondition model) {ids : List FieldId}
+    (listed : condition.producerIds? = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool) :
+    condition.requiresProducer consumer producer producerProtected = ids.contains producer :=
+  ComputationConditionOf.requiresProducerWith_eq_producerIds
+    (fun _ _ atomListed field =>
+      CheckedNumericComputationAtom.requiresProducer_eq_producerIds atomListed consumer field producerProtected)
+    (fun _ _ predicateListed field =>
+      CheckedComputationPredicate.requiresProducer_eq_producerIds predicateListed consumer field producerProtected)
+    condition listed consumer producer producerProtected
 
 def rowBoundBool (condition : CheckedComputationCondition model) (scope : List RepeatableLevel) : Bool :=
   condition.allLeaves fun

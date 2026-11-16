@@ -148,6 +148,39 @@ def referencesWith (predicate : CheckedComputationPredicate model) (field : Fiel
 def referencesField (predicate : CheckedComputationPredicate model) (field : FieldId) : Bool :=
   predicate.referencesWith field (·.referencesField field)
 
+/-- The fields the predicate reads, `referencesWith`'s support, its filters' reads listed by
+`havingIds?`, for the predicates that list them. -/
+def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedComputationPredicate model → Option (List FieldId)
+  | .fieldFill _ source => source.fieldIdsWith? havingIds?
+  | .scalarNumberLiterals _ source _ => some [source.field.id]
+  | .typeValidity _ source _ => some [source.source]
+  | _ => none
+
+theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {predicate : CheckedComputationPredicate model} {ids : List FieldId}
+    (listed : predicate.fieldIdsWith? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    predicate.referencesWith field filterReads = ids.contains field := by
+  cases predicate with
+  | fieldFill _ source =>
+      exact source.referencesField_eq_fieldIdsWith havingIds? listed field _ havingAgree
+  | scalarNumberLiterals _ source _ | typeValidity _ source _ =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp [referencesWith, FieldId.beq_eq_decide_symm]
+  | _ => simp [fieldIdsWith?] at listed
+
+/-- The fields the predicate reads, `referencesField`'s support, every filter read included. -/
+def fieldIds? : CheckedComputationPredicate model → Option (List FieldId) :=
+  fieldIdsWith? fun having => some having.fieldIds
+
+theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := fun _ _ listed field =>
+  referencesWith_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by cases filterListed; rfl
+
+/-- The producers the predicate requires, `requiresProducer`'s support, where its filters read no group. -/
+def producerIds? : CheckedComputationPredicate model → Option (List FieldId) :=
+  fieldIdsWith? CorrelatedHaving.producerIds?
+
 private def keyedGroupDependencyCondition (operator : GroupPresenceOperator)
     (source : CheckedKeyedEntityExtent model) (kind : ComputationGroupDependencyKind) : ComputationCondition :=
   .leaf (.groupPresence operator {
@@ -169,6 +202,17 @@ private def keyedGroupDependencyCondition (operator : GroupPresenceOperator)
       source.selection.indexSource.referencesField producer ||
         (keyedGroupDependencyCondition operator source kind).requiresProducer consumer producer protectedGroup
   | predicate => predicate.referencesWith producer (fun having => having.requiresProducer consumer producer protectedGroup)
+
+theorem requiresProducer_eq_producerIds {predicate : CheckedComputationPredicate model} {ids : List FieldId}
+    (listed : predicate.producerIds? = some ids) (consumer producer : FieldId)
+    (protectedGroup : ResolvedGroupReference → Bool) :
+    predicate.requiresProducer consumer producer protectedGroup = ids.contains producer := by
+  have general := referencesWith_eq_fieldIdsWith _ listed producer
+    (fun having => having.requiresProducer consumer producer protectedGroup)
+    fun having _ filterListed => having.requiresProducer_eq_producerIds filterListed consumer producer protectedGroup
+  cases predicate
+  case keyedGroupPresence => simp [producerIds?, fieldIdsWith?] at listed
+  all_goals exact general
 
 /-- Conditional protection follows authored group identity even for keyed reads; the kernel's
 CalculationOperandsCollector and ConditionalCalculationGroupVisitor classify that same path. -/

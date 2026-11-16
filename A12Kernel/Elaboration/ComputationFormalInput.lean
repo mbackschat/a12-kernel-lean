@@ -67,6 +67,26 @@ def checkComputationFormalInputPlan (model : FlatModel)
     computedFields := computed
   }
 
+def checkComputationFormalInputPlanFast (model : FlatModel)
+    (operandFields computedFields : List FieldId) :
+    Except ComputationFormalInputPlanError
+      (CheckedComputationFormalInputPlan model) := do
+  let operands := eraseDupsFast operandFields
+  let computed := eraseDupsFast computedFields
+  let _ ← operands.mapM fun field =>
+    model.lookupUniqueId field |>.mapError (.operandField field)
+  let _ ← computed.mapM fun field =>
+    model.lookupUniqueId field |>.mapError (.computedField field)
+  pure {
+    operandFields := operands
+    computedFields := computed
+  }
+
+@[csimp] theorem checkComputationFormalInputPlan_eq_fast :
+    @checkComputationFormalInputPlan = @checkComputationFormalInputPlanFast := by
+  funext model operandFields computedFields
+  simp only [checkComputationFormalInputPlan, checkComputationFormalInputPlanFast, eraseDupsFast_eq]
+
 /-- Build the direct-field union and computed-target exclusion set from ordered `(target, dependencies)` operation analyses. -/
 def checkComputationFormalInputOperations (model : FlatModel)
     (operations : List (FieldId × List FieldId)) :

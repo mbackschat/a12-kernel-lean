@@ -83,26 +83,8 @@ def FlatModel.repeatableGroupsAtLevel (model : FlatModel) (level : RepeatableLev
       intro tables _ groups
       rw [tables.byLevel_eq, slotted_filter _ _ level tables.slots_pos (fun _ same => by simpa using same), groups])
 
-/-- Every prefix of every field's group path, the empty one included. -/
-def fieldGroupPrefixes (fields : List FlatFieldDecl) : List GroupPath :=
-  fields.flatMap fun declaration => (List.range (declaration.groupPath.length + 1)).map declaration.groupPath.take
-
-/-- The occurrences of `path` among the prefixes of the fields' group paths. -/
-def FlatModel.groupPrefixesAt (model : FlatModel) (path : GroupPath) : List GroupPath :=
-  model.viaLookup
-    (fun tables => (tables.groupPrefixes.getD ((hash path).toNat % tables.slots) []).filter (· == path))
-    (fun _ => (fieldGroupPrefixes model.fields).filter (· == path)) (by
-      intro tables fields _
-      rw [tables.groupPrefixes_eq,
-        slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), fields]
-      rfl)
-
 theorem FlatModel.repeatableGroupsAtLevel_eq (model : FlatModel) (level : RepeatableLevel) :
     model.repeatableGroupsAtLevel level = model.repeatableGroups.filter (·.level == level) :=
-  model.viaLookup_eq _ _ _
-
-theorem FlatModel.groupPrefixesAt_eq (model : FlatModel) (path : GroupPath) :
-    model.groupPrefixesAt path = (fieldGroupPrefixes model.fields).filter (· == path) :=
   model.viaLookup_eq _ _ _
 
 theorem FlatModel.fieldsWithId_eq (model : FlatModel) (id : FieldId) :
@@ -163,9 +145,64 @@ theorem GroupPath.isPrefixOf_iff_prefix (pre path : GroupPath) : GroupPath.isPre
           simp only [GroupPath.isPrefixOf, Bool.and_eq_true, beq_iff_eq, ih, List.length_cons, List.take_succ_cons,
             List.cons.injEq]
 
-/-- `groupContributesField` through the tables. -/
+/-- One element's prefix entries at `path` leave the element exactly when `path` prefixes its path. -/
+private theorem prefixEntries_at (x : α) : ∀ (groupPath path : GroupPath),
+    (((List.range (groupPath.length + 1)).map fun k => (groupPath.take k, x)).filter (·.1 == path)).map (·.2) =
+      if path.isPrefixOf groupPath then [x] else []
+  | [], path => by cases path <;> simp [GroupPath.isPrefixOf]
+  | segment :: groupPath, path => by
+      rw [List.length_cons, List.range_succ_eq_map]
+      cases path with
+      | nil => simp [GroupPath.isPrefixOf, List.filter_map, Function.comp_def]
+      | cons head path =>
+          have rest := prefixEntries_at x groupPath path
+          simp only [List.filter_map, Function.comp_def, List.map_map] at rest
+          simp only [List.map_cons, List.map_map, List.filter_cons, List.filter_map, Function.comp_def,
+            List.take_zero, List.take_succ_cons, GroupPath.isPrefixOf]
+          by_cases same : head = segment
+          · subst same
+            simpa [Function.comp_def] using rest
+          · simp [same, Ne.symm same]
+
+/-- The entries at `path` are the elements whose path it prefixes, in order. -/
+theorem prefixEntriesBy_at (pathOf : α → GroupPath) (xs : List α) (path : GroupPath) :
+    ((prefixEntriesBy pathOf xs).filter (·.1 == path)).map (·.2) = xs.filter (path.isPrefixOf <| pathOf ·) := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih =>
+      rw [prefixEntriesBy, List.flatMap_cons, List.filter_append, List.map_append, ← prefixEntriesBy, ih,
+        prefixEntries_at, List.filter_cons]
+      split <;> rfl
+
+/-- The fields in `path`'s subtree, in declaration order, through the tables. -/
+def FlatModel.subtreeFieldsAt (model : FlatModel) (path : GroupPath) : List FlatFieldDecl :=
+  model.viaLookup
+    (fun tables => ((tables.subtreeFields.getD ((hash path).toNat % tables.slots) []).filter (·.1 == path)).map (·.2))
+    (fun _ => model.fields.filter (path.isPrefixOf ·.groupPath)) (by
+      intro tables fields _
+      rw [tables.subtreeFields_eq,
+        slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), prefixEntriesBy_at, fields])
+
+theorem FlatModel.subtreeFieldsAt_eq (model : FlatModel) (path : GroupPath) :
+    model.subtreeFieldsAt path = model.fields.filter (path.isPrefixOf ·.groupPath) :=
+  model.viaLookup_eq _ _ _
+
+private theorem any_eq_not_isEmpty_filter (xs : List α) (p : α → Bool) : xs.any p = !(xs.filter p).isEmpty := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih => simp only [List.any_cons, List.filter_cons]; cases p x <;> simp [ih]
+
+/-- `groupContributesField` through the tables, stopping at the first entry: the slot of a shallow
+prefix holds nearly every field, and filtering it whole only to test emptiness made each test linear in
+the model (scaling guard, 2026-11-16). -/
 def FlatModel.groupContributesFieldFast (model : FlatModel) (path : GroupPath) : Bool :=
-  !(model.groupPrefixesAt path).isEmpty
+  model.viaLookup
+    (fun tables => (tables.subtreeFields.getD ((hash path).toNat % tables.slots) []).any (·.1 == path))
+    (fun _ => model.fields.any (path.isPrefixOf ·.groupPath)) (by
+      intro tables fields _
+      rw [any_eq_not_isEmpty_filter, tables.subtreeFields_eq,
+        slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]),
+        ← List.isEmpty_map (f := (·.2)), prefixEntriesBy_at, fields, ← any_eq_not_isEmpty_filter])
 
 /-- The first field declaring `id`, through the tables. -/
 def FlatModel.fieldWithId? (model : FlatModel) (id : FieldId) : Option FlatFieldDecl :=

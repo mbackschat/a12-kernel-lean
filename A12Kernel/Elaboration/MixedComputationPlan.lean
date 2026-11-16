@@ -74,6 +74,17 @@ def protectionConditions : MixedComputationStep model compilePattern → List (O
   | .rows step => step.protectionConditions.map (·.map (·.protectionView))
   | .joinedRows step => step.protectionConditions
 
+/-- The fields the step reads, `referencesField`'s support, for the families that list them. -/
+def fieldIds? : MixedComputationStep model compilePattern → Option (List FieldId)
+  | .number table => table.fieldIds?
+  | _ => none
+
+theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (compilePattern := compilePattern)) fieldIds? := by
+  intro step ids listed field
+  cases step with
+  | number table => exact table.referencesField_eq_fieldIds listed field
+  | _ => simp [fieldIds?] at listed
+
 /-- Expanded operands are independent of the scheduler's conditional producer exemptions. -/
 def operandField (step : MixedComputationStep model compilePattern) (field : FieldId) : Bool :=
   computationOperandField model step.targetField step.referencesField step.protectionConditions
@@ -102,6 +113,97 @@ def mixedComputationProducerProtection (steps : List (MixedComputationStep model
 def mixedComputationDependencies (steps : List (MixedComputationStep model compilePattern)) :
     MixedComputationStep model compilePattern → FieldId → Bool :=
   MixedComputationStep.requiresProducer (mixedComputationProducerProtection steps)
+
+/-- The producers the step requires, `requiresProducer`'s support under every protection, for the
+families that list them. -/
+def MixedComputationStep.producerIds? : MixedComputationStep model compilePattern → Option (List FieldId)
+  | .number table => table.producerIds?
+  | _ => none
+
+theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComputationStep model compilePattern}
+    {ids : List FieldId} (listed : step.producerIds? = some ids)
+    (producerProtected : FieldId → ResolvedGroupReference → Bool) (field : FieldId) :
+    MixedComputationStep.requiresProducer producerProtected step field = ids.contains field := by
+  cases step with
+  | number table => exact table.requiresProducer_eq_producerIds listed producerProtected field
+  | _ => simp [producerIds?] at listed
+
+/-- A step with the producers it requires as a key set, where its family lists them. Ordering tests every
+pending step against every other's target, and walking a step's expressions for each test made planning
+grow with the model's size squared (scaling guard, 2026-11-16); a memo built once per step answers each
+test by one slot read and keeps the walk for the steps that do not list their producers. -/
+structure MixedProducerMemo (dependencies : MixedComputationStep model compilePattern → FieldId → Bool) where
+  step : MixedComputationStep model compilePattern
+  producers : Option KeySet
+  agree : ∀ set, producers = some set → dependencies step = set.contains
+
+namespace MixedProducerMemo
+
+def requires (memo : MixedProducerMemo dependencies) (field : FieldId) : Bool :=
+  match memo.producers with
+  | some set => set.contains field
+  | none => dependencies memo.step field
+
+theorem requires_eq (memo : MixedProducerMemo dependencies) : memo.requires = dependencies memo.step := by
+  funext field
+  unfold requires
+  cases listed : memo.producers with
+  | none => rfl
+  | some set => rw [memo.agree set listed]
+
+def of (steps : List (MixedComputationStep model compilePattern)) (step : MixedComputationStep model compilePattern) :
+    MixedProducerMemo (mixedComputationDependencies steps) :=
+  match listed : step.producerIds? with
+  | some ids =>
+      { step, producers := some (KeySet.of ids)
+        agree := fun set same => by
+          cases same; funext field
+          rw [KeySet.contains_of]
+          exact MixedComputationStep.requiresProducer_eq_producerIds listed _ field }
+  | none => { step, producers := none, agree := fun _ same => by cases same }
+
+theorem map_of_step (steps listed : List (MixedComputationStep model compilePattern)) :
+    (listed.map (of steps)).map (·.step) = listed := by
+  rw [List.map_map]
+  conv => rhs; rw [← List.map_id listed]
+  apply List.map_congr_left
+  intro step _
+  simp only [Function.comp_apply, of]
+  split <;> rfl
+
+end MixedProducerMemo
+
+/-- The plan's execution order: the shared authored-order rule over its producer dependencies. -/
+def mixedComputationOrder (steps : List (MixedComputationStep model compilePattern)) :
+    List (MixedComputationStep model compilePattern) :=
+  computationAuthoredOrder MixedComputationStep.targetField (mixedComputationDependencies steps) steps.length steps
+
+def mixedComputationOrderFast (steps : List (MixedComputationStep model compilePattern)) :
+    List (MixedComputationStep model compilePattern) :=
+  (computationAuthoredOrder (MixedComputationStep.targetField ∘ MixedProducerMemo.step) MixedProducerMemo.requires
+    steps.length (steps.map (MixedProducerMemo.of steps))).map (·.step)
+
+@[csimp] theorem mixedComputationOrder_eq_fast : @mixedComputationOrder = @mixedComputationOrderFast := by
+  funext model compilePattern steps
+  unfold mixedComputationOrder mixedComputationOrderFast
+  rw [← computationAuthoredOrder_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
+    MixedProducerMemo.map_of_step]
+
+/-- The first step of `execution` that reads a target of a later one. -/
+def mixedForwardDependency? (steps execution : List (MixedComputationStep model compilePattern)) :
+    Option (FieldId × FieldId) :=
+  firstForwardComputationDependency? MixedComputationStep.targetField (mixedComputationDependencies steps) execution
+
+def mixedForwardDependencyFast? (steps execution : List (MixedComputationStep model compilePattern)) :
+    Option (FieldId × FieldId) :=
+  firstForwardComputationDependency? (MixedComputationStep.targetField ∘ MixedProducerMemo.step)
+    MixedProducerMemo.requires (execution.map (MixedProducerMemo.of steps))
+
+@[csimp] theorem mixedForwardDependency?_eq_fast : @mixedForwardDependency? = @mixedForwardDependencyFast? := by
+  funext model compilePattern steps execution
+  unfold mixedForwardDependency? mixedForwardDependencyFast?
+  rw [← firstForwardComputationDependency?_map MixedProducerMemo.step _ _ _ MixedProducerMemo.requires_eq,
+    MixedProducerMemo.map_of_step]
 
 
 /-- One reported outcome. A Number keeps its sourced change projection; a String and a whole-document
@@ -133,11 +235,9 @@ structure CheckedMixedComputationPlan (model : FlatModel) (compilePattern : Stri
   private mk ::
   authored : List (MixedComputationStep model compilePattern)
   execution : List (MixedComputationStep model compilePattern)
-  executionOrdered : execution = computationAuthoredOrder MixedComputationStep.targetField
-    (mixedComputationDependencies authored) authored.length authored
+  executionOrdered : execution = mixedComputationOrder authored
   uniqueTargets : FieldId.firstDuplicate? (authored.map (·.targetField)) = none
-  dependenciesOrdered : firstForwardComputationDependency? MixedComputationStep.targetField
-    (mixedComputationDependencies authored) execution = none
+  dependenciesOrdered : mixedForwardDependency? authored execution = none
   /-- The targets as a key set, built once per plan for the overlay every step reads. -/
   targetSet : KeySet := KeySet.of (authored.map (·.targetField))
   targetSet_eq : targetSet = KeySet.of (authored.map (·.targetField)) := by rfl
@@ -148,10 +248,7 @@ def certifyMixedComputationPlan (steps : List (MixedComputationStep model compil
   match hDuplicate : FieldId.firstDuplicate? (steps.map (·.targetField)) with
   | some target => .error (.duplicateTarget target)
   | none =>
-      match hForward : firstForwardComputationDependency? MixedComputationStep.targetField
-          (mixedComputationDependencies steps)
-          (computationAuthoredOrder MixedComputationStep.targetField
-            (mixedComputationDependencies steps) steps.length steps) with
+      match hForward : mixedForwardDependency? steps (mixedComputationOrder steps) with
       | some (step, reads) => .error (.cycle step reads)
       | none => .ok { authored := steps, execution := _, executionOrdered := rfl
                       uniqueTargets := hDuplicate, dependenciesOrdered := hForward }
@@ -460,6 +557,48 @@ theorem operandFieldIds_eq (plan : CheckedMixedComputationPlan model compilePatt
   simp [List.any_map, Function.comp_def, MixedComputationStep.operandField,
     computationOperandField_eq_implicits]
 
+/-- The fields every step reads, from the steps that list theirs, with every step's implicit operands
+and, for `filterLevels`, its target. -/
+private def listedReads (plan : CheckedMixedComputationPlan model compilePattern) (targets : Bool) : KeySet :=
+  KeySet.of ((if targets then plan.authored.map (·.targetField) else []) ++
+    (plan.authored.filterMap (·.fieldIds?)).flatten ++ plan.readers.flatMap (·.2.2))
+
+/-- The steps that do not list their reads, by their reference tests. -/
+private def unlistedReaders (plan : CheckedMixedComputationPlan model compilePattern) : List (FieldId → Bool) :=
+  (plan.authored.filter (·.fieldIds? |>.isNone)).map (·.referencesField)
+
+private theorem any_or (xs : List α) (p q : α → Bool) :
+    xs.any (fun x => p x || q x) = (xs.any p || xs.any q) := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih => simp only [List.any_cons, ih]; cases p x <;> cases q x <;> simp
+
+private theorem contains_flatMap (xs : List α) (f : α → List FieldId) (field : FieldId) :
+    (xs.flatMap f).contains field = xs.any fun x => (f x).contains field := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih => simp only [List.flatMap_cons, List.contains_append, List.any_cons, ih]
+
+private theorem readers_any_eq (plan : CheckedMixedComputationPlan model compilePattern) (targets : Bool)
+    (field : FieldId) :
+    (plan.readers.any fun (target, references, implicits) =>
+        (targets && target == field) || references field || implicits.contains field) =
+      ((plan.listedReads targets).contains field || plan.unlistedReaders.any (· field)) := by
+  unfold listedReads unlistedReaders readers
+  rw [KeySet.contains_of, List.any_map]
+  simp only [Function.comp_def]
+  rw [any_or, any_or, any_eq_listed_or_unlisted MixedComputationStep.fieldIds?_agree field plan.authored]
+  simp only [List.contains_append, List.flatMap_map, contains_flatMap, List.any_map, Function.comp_def]
+  have targeted : (plan.authored.any fun step => targets && step.targetField == field) =
+      (if targets then plan.authored.map (·.targetField) else []).contains field := by
+    cases targets
+    · simp
+    · simp only [Bool.true_and, ↓reduceIte]
+      rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]
+      simp only [beq_iff_eq]
+  rw [targeted]
+  simp only [Bool.or_assoc, Bool.or_comm, Bool.or_left_comm]
+
 /-- The levels `computationFilterLevels` keeps for `filterRelevant`, through the steps' readers. -/
 def filterLevels (plan : CheckedMixedComputationPlan model compilePattern) : List RepeatableLevel :=
   let readers := plan.readers
@@ -474,6 +613,38 @@ theorem filterLevels_eq (plan : CheckedMixedComputationPlan model compilePattern
   funext field
   simp [List.any_map, Function.comp_def, MixedComputationStep.operandField,
     computationOperandField_eq_implicits, Bool.or_assoc]
+
+/-- `operandFieldIds` through the listed reads: testing every field against every step grew planning with
+the model's size squared (scaling guard, 2026-11-16). -/
+def operandFieldIdsFast (plan : CheckedMixedComputationPlan model compilePattern) : List FieldId :=
+  let listed := plan.listedReads false
+  let unlisted := plan.unlistedReaders
+  (model.fields.filter fun field => listed.contains field.id || unlisted.any (· field.id)).map (·.id)
+
+@[csimp] theorem operandFieldIds_eq_fast : @operandFieldIds = @operandFieldIdsFast := by
+  funext model compilePattern plan
+  unfold operandFieldIds operandFieldIdsFast
+  dsimp only
+  congr 1
+  apply List.filter_congr
+  intro field _
+  rw [← readers_any_eq plan false field.id]
+  simp only [Bool.false_and, Bool.false_or]
+
+/-- `filterLevels` through the listed reads. -/
+def filterLevelsFast (plan : CheckedMixedComputationPlan model compilePattern) : List RepeatableLevel :=
+  let listed := plan.listedReads true
+  let unlisted := plan.unlistedReaders
+  CheckedDocument.computationFilterLevels model fun field => listed.contains field || unlisted.any (· field)
+
+@[csimp] theorem filterLevels_eq_fast : @filterLevels = @filterLevelsFast := by
+  funext model compilePattern plan
+  unfold filterLevels filterLevelsFast
+  dsimp only
+  congr 1
+  funext field
+  rw [← readers_any_eq plan true field]
+  simp only [Bool.true_and]
 
 /-- Make the plan's document-independent selections, or report the formal-input plan's refusal. -/
 def prepare (plan : CheckedMixedComputationPlan model compilePattern) :

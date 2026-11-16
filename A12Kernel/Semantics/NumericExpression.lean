@@ -300,6 +300,14 @@ def anyAtom (predicate : Atom → Bool) : AuthoredNumericExpr Atom → Bool
   | .abs body | .extremumCall _ body => body.anyAtom predicate
   | .round _ _ body => body.anyAtom predicate
 
+theorem anyAtom_eq_any_atoms (predicate : Atom → Bool) :
+    ∀ expression : AuthoredNumericExpr Atom, expression.anyAtom predicate = expression.atoms.any predicate
+  | .atom _ => by simp [anyAtom, atoms] | .literal _ => rfl
+  | .group body | .abs body | .extremumCall _ body | .round _ _ body => by
+      simp only [anyAtom, atoms, anyAtom_eq_any_atoms predicate body]
+  | .binary _ left right | .power left right | .extremum _ left right => by
+      simp only [anyAtom, atoms, List.any_append, anyAtom_eq_any_atoms predicate left, anyAtom_eq_any_atoms predicate right]
+
 /-- Preserve one source-level nonempty numeric operand-list call. The explicit list boundary keeps the per-call constant budget distinct from a nested call. -/
 def extremumList (op : NumericExtremumOp)
     (first : AuthoredNumericExpr Atom)

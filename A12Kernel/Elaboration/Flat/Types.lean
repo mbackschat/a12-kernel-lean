@@ -440,6 +440,11 @@ def parentScope (group : SemanticIndexGroup) (indexScope : List RepeatableLevel)
 
 end SemanticIndexGroup
 
+/-- Every element paired with each prefix of its path, the empty one included, in the elements' order:
+filed by the prefix, the entries answer which elements lie under a path by one slot read. -/
+def prefixEntriesBy (pathOf : α → GroupPath) (xs : List α) : List (GroupPath × α) :=
+  xs.flatMap fun x => (List.range ((pathOf x).length + 1)).map fun k => ((pathOf x).take k, x)
+
 /-- Tables over a model's field and repeatable-group lists, so a lookup by field id or by path reads one
 slot instead of scanning a list. Each table's equation ties it to the lists it was built from, which is
 what lets a lookup through it be proved equal to the list scan it replaces. -/
@@ -459,11 +464,9 @@ structure FlatLookup where
   byGroupPath_eq : byGroupPath = slotted slots (fun group => (hash group.path).toNat) repeatableGroups
   byLevel : Array (List RepeatableGroupDecl)
   byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
-  /-- Every prefix of every field's group path, the empty one included. -/
-  groupPrefixes : Array (List GroupPath)
-  groupPrefixes_eq : groupPrefixes = slotted slots (fun path => (hash path).toNat)
-    (fields.flatMap fun declaration =>
-      (List.range (declaration.groupPath.length + 1)).map declaration.groupPath.take)
+  /-- Every field under each prefix of its group path, so a group's subtree reads one slot. -/
+  subtreeFields : Array (List (GroupPath × FlatFieldDecl))
+  subtreeFields_eq : subtreeFields = slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.groupPath) fields)
 
 def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup where
   fields
@@ -480,8 +483,8 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   byGroupPath_eq := rfl
   byLevel := _
   byLevel_eq := rfl
-  groupPrefixes := _
-  groupPrefixes_eq := rfl
+  subtreeFields := _
+  subtreeFields_eq := rfl
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)

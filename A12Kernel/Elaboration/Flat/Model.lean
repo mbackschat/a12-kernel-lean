@@ -485,16 +485,7 @@ def FlatModel.groupContributesField (model : FlatModel) (path : GroupPath) : Boo
 
 @[csimp] theorem FlatModel.groupContributesField_eq_fast : @groupContributesField = @groupContributesFieldFast := by
   funext model path
-  unfold groupContributesField groupContributesFieldFast
-  rw [groupPrefixesAt_eq, Bool.eq_iff_iff]
-  simp only [List.any_eq_true, GroupPath.isPrefixOf_iff_prefix, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem,
-    List.mem_filter, beq_iff_eq, fieldGroupPrefixes, List.mem_flatMap, List.mem_map, List.mem_range]
-  constructor
-  · rintro ⟨declaration, member, pre⟩
-    exact ⟨path, ⟨declaration, member, path.length, by have := pre.length_le; omega,
-      (List.prefix_iff_eq_take.mp pre).symm⟩, rfl⟩
-  · rintro ⟨_, ⟨declaration, member, k, _, taken⟩, rfl⟩
-    exact ⟨declaration, member, taken ▸ List.take_prefix _ _⟩
+  rw [groupContributesFieldFast, viaLookup_eq]; rfl
 
 /-- A group is present in the flattened namespace when it owns or contains a declared field, or has its own repeatable declaration.
 
@@ -533,6 +524,10 @@ def FlatModel.declaresRoot (model : FlatModel) (name : String) : Bool :=
 def FlatModel.groupSubtreeFields (model : FlatModel) (path : GroupPath) :
     List FlatFieldDecl :=
   model.fields.filter fun declaration => path.isPrefixOf declaration.groupPath
+
+@[csimp] theorem FlatModel.groupSubtreeFields_eq_fast : @groupSubtreeFields = @subtreeFieldsAt := by
+  funext model path
+  rw [subtreeFieldsAt_eq]; rfl
 
 /-- Whether some repeatable group declares this field as its index. -/
 def FlatModel.isIndexField (model : FlatModel) (field : FieldId) : Bool :=

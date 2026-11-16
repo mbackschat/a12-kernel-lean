@@ -27,6 +27,20 @@ def referencesField (source : CheckedComputationFieldFill model) (field : FieldI
     (filterReads : CorrelatedHaving → FieldId → Bool := CorrelatedHaving.referencesField) : Bool :=
   source.source.referencesField field filterReads
 
+/-- The fields the quantifier reads, its list's, its filters' reads listed by `havingIds?`. -/
+def fieldIdsWith? (source : CheckedComputationFieldFill model) (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    Option (List FieldId) :=
+  source.source.fieldIdsWith? havingIds?
+
+theorem referencesField_eq_fieldIdsWith (source : CheckedComputationFieldFill model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {ids : List FieldId}
+    (listed : source.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds →
+      filterReads having field = havingIds.contains field) :
+    source.referencesField field filterReads = ids.contains field :=
+  source.source.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
+
 def rowBoundBool (source : CheckedComputationFieldFill model) (scope : List RepeatableLevel) : Bool :=
   source.source.rowBoundBool scope
 

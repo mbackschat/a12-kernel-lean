@@ -170,4 +170,44 @@ theorem KeySet.contains_of (keys : List Nat) : (KeySet.of keys).contains = keys.
       exact inside (lt_keyBound (List.contains_iff_mem.mp member))
     rw [absent]; rfl
 
+/-- `xs` without repeats, first occurrences kept, skipping what `seen` marks; each key marks its slot as it
+is kept, so the pass reads one slot per key rather than scanning the keys kept before it. -/
+def dedupMarked (seen : Array Bool) : List Nat → List Nat
+  | [] => []
+  | x :: rest =>
+      if seen.getD x false then dedupMarked seen rest else x :: dedupMarked (seen.setIfInBounds x true) rest
+
+theorem dedupMarked_eq : ∀ (seen : Array Bool) (xs : List Nat), (∀ x ∈ xs, x < seen.size) →
+    dedupMarked seen xs = (xs.filter fun x => !seen.getD x false).eraseDups
+  | _, [], _ => rfl
+  | seen, x :: rest, bounded => by
+      have restBounded : ∀ y ∈ rest, y < seen.size := fun y member => bounded y (List.mem_cons_of_mem _ member)
+      rw [dedupMarked, List.filter_cons]
+      by_cases marked : seen.getD x false = true
+      · simp only [marked, ↓reduceIte, Bool.not_true, Bool.false_eq_true]
+        exact dedupMarked_eq seen rest restBounded
+      · simp only [marked, ↓reduceIte, Bool.not_false, Bool.false_eq_true]
+        rw [List.eraseDups_cons, dedupMarked_eq _ rest (by simpa using restBounded), List.filter_filter]
+        congr 2
+        apply List.filter_congr
+        intro y _
+        by_cases same : y = x
+        · subst same
+          have inside := bounded y List.mem_cons_self
+          simp [Array.getD_eq_getD_getElem?, inside]
+        · simp [Array.getD_eq_getD_getElem?, Ne.symm same, same]
+
+/-- `List.eraseDups` over keys, marking each kept key in an array: `eraseDups` compares every key with
+every key kept before it, so deduplicating a plan's operands grew with their number squared (scaling
+guard, 2026-11-16). -/
+def eraseDupsFast (xs : List Nat) : List Nat := dedupMarked (Array.replicate (keyBound xs) false) xs
+
+theorem eraseDupsFast_eq (xs : List Nat) : eraseDupsFast xs = xs.eraseDups := by
+  rw [eraseDupsFast, dedupMarked_eq _ _ (fun x member => by simpa using lt_keyBound member)]
+  congr 1
+  rw [List.filter_eq_self]
+  intro x _
+  simp only [Array.getD_eq_getD_getElem?, Array.getElem?_replicate]
+  split <;> rfl
+
 end A12Kernel

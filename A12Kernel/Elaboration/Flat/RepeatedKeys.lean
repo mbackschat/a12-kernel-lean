@@ -72,8 +72,7 @@ theorem firstRepeatedFast?_eq [BEq β] [LawfulBEq β] (slotKey : α → Nat) (ke
   rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => agrees _ _ (beq_iff_eq.mp same))]
 
 /-- Every prefix of each path paired with that path, in the paths' order. -/
-def prefixEntries (paths : List GroupPath) : List (GroupPath × GroupPath) :=
-  paths.flatMap fun path => (List.range (path.length + 1)).map fun length => (path.take length, path)
+def prefixEntries (paths : List GroupPath) : List (GroupPath × GroupPath) := prefixEntriesBy id paths
 
 /-- The table size `prefixTable` files `paths`' prefix entries into. -/
 def prefixSlots (paths : List GroupPath) : Nat := (prefixEntries paths).length + 1
@@ -88,52 +87,14 @@ def firstPrefixedIn (table : Array (List (GroupPath × GroupPath))) (slots : Nat
     Option GroupPath :=
   ((table.getD ((hash leading).toNat % slots) []).find? (·.1 == leading)).map (·.2)
 
-private theorem map_findSome? (f : α → Option β) (g : β → γ) :
-    ∀ xs : List α, (xs.findSome? f).map g = xs.findSome? fun x => (f x).map g
-  | [] => rfl
-  | x :: rest => by
-      rw [List.findSome?_cons, List.findSome?_cons]
-      cases f x <;> simp [map_findSome? f g rest]
-
-private theorem findSome?_ite (p : α → Bool) :
-    ∀ xs : List α, xs.findSome? (fun x => if p x then some x else none) = xs.find? p
-  | [] => rfl
-  | x :: rest => by
-      rw [List.findSome?_cons, List.find?_cons]
-      cases p x <;> simp [findSome?_ite p rest]
-
 theorem firstPrefixedIn_eq (paths : List GroupPath) (leading : GroupPath) :
     firstPrefixedIn (prefixTable paths) (prefixSlots paths) leading =
       paths.find? (GroupPath.isPrefixOf leading ·) := by
   unfold firstPrefixedIn prefixTable prefixSlots
   rw [← List.head?_filter,
-    slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter,
-    prefixEntries, List.find?_flatMap, map_findSome?, ← findSome?_ite]
-  congr 1
-  funext path
-  rw [List.find?_map, Option.map_map]
-  have reaches : ((List.range (path.length + 1)).find? ((·.1 == leading) ∘ fun length =>
-      (path.take length, path))).isSome = GroupPath.isPrefixOf leading path := by
-    rw [Bool.eq_iff_iff, GroupPath.isPrefixOf_iff_prefix, List.prefix_iff_eq_take, Option.isSome_iff_exists]
-    constructor
-    · rintro ⟨length, found⟩
-      have holds := List.find?_some found
-      have member := List.mem_of_find?_eq_some found
-      simp only [Function.comp, beq_iff_eq, List.mem_range] at holds member
-      subst holds; rw [List.length_take, Nat.min_eq_left (by omega)]
-    · intro same
-      cases found : (List.range (path.length + 1)).find? ((·.1 == leading) ∘ fun length =>
-          (path.take length, path)) with
-      | some length => exact ⟨length, rfl⟩
-      | none =>
-          rw [List.find?_eq_none] at found
-          have := found leading.length (List.mem_range.mpr (by
-            have := congrArg List.length same; rw [List.length_take] at this; omega))
-          simp [Function.comp, ← same] at this
-  cases found : (List.range (path.length + 1)).find? ((·.1 == leading) ∘ fun length =>
-      (path.take length, path)) with
-  | none => rw [found] at reaches; simp [← reaches]
-  | some length => rw [found] at reaches; simp [← reaches]
+    slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same]), ← List.head?_map,
+    prefixEntries, prefixEntriesBy_at, List.head?_filter]
+  rfl
 
 /-- The first field id declared again later. -/
 def duplicateId? : List FlatFieldDecl → Option FieldId
@@ -244,5 +205,15 @@ private theorem prefixedGroupPath?_eq (fieldPath : GroupPath) :
   | cons declaration rest ih =>
       rw [entityHierarchyCollision?, List.findSome?_cons, firstPrefixedIn_eq, ← prefixedGroupPath?_eq, ← ih]
       cases prefixedGroupPath? declaration.path groupPaths <;> rfl
+
+/-- `FieldId.firstDuplicate?` counted in each id's slot. -/
+def FieldId.firstDuplicateFast? (fields : List FieldId) : Option FieldId := firstRepeatedFast? id id fields
+
+@[csimp] theorem FieldId.firstDuplicate?_eq_fast : @FieldId.firstDuplicate? = @FieldId.firstDuplicateFast? := by
+  funext fields
+  rw [firstDuplicateFast?, firstRepeatedFast?_eq id id (fun _ _ same => same),
+    firstRepeated_eq id FieldId.firstDuplicate? rfl (fun field rest => by
+      rw [FieldId.firstDuplicate?, List.contains_eq_any_beq]
+      congr 2; apply congrArg; funext candidate; rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm)]
 
 end A12Kernel

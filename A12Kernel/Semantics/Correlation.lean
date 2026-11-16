@@ -224,6 +224,31 @@ def requiresProducer (condition : CorrelatedHaving) (consumer producer : FieldId
         requiresProducer right consumer producer producerProtected
   | leaf => leaf.referencesField producer
 
+/-- The producers the filter requires, `requiresProducer`'s support, where it reads no group: a group
+read's dependency follows the producer's protection, which a list fixed in advance does not see. -/
+def producerIds? : CorrelatedHaving → Option (List FieldId)
+  | .leaf (.groupPresence ..) | .leaf (.groupFill ..) => none
+  | .and left right | .or left right => do pure ((← producerIds? left) ++ (← producerIds? right))
+  | .leaf leaf => some (fieldIds (.leaf leaf))
+
+theorem requiresProducer_eq_producerIds (condition : CorrelatedHaving) {ids : List FieldId}
+    (listed : condition.producerIds? = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool) :
+    condition.requiresProducer consumer producer producerProtected = ids.contains producer := by
+  induction condition generalizing ids with
+  | leaf leaf =>
+      cases leaf <;> simp only [producerIds?, Option.some.injEq, reduceCtorEq] at listed <;> subst listed <;> rfl
+  | and left right leftIH rightIH | or left right leftIH rightIH =>
+      cases leftListed : producerIds? left with
+      | none => simp [producerIds?, leftListed] at listed
+      | some leftIds =>
+      cases rightListed : producerIds? right with
+      | none => simp [producerIds?, leftListed, rightListed] at listed
+      | some rightIds =>
+      simp [producerIds?, leftListed, rightListed] at listed
+      subst listed
+      rw [requiresProducer, leftIH leftListed, rightIH rightListed, List.contains_append]
+
 end CorrelatedHaving
 
 private def HavingOrigin.isInner : HavingOrigin → Bool

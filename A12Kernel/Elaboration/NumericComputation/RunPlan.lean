@@ -51,6 +51,17 @@ def referencesField (operation :
   operation.operation.core.expression.anyAtom
     (CheckedNumericComputationAtom.references model field)
 
+/-- The fields the operation reads, atom by atom. -/
+def fieldIds? (operation : CheckedNumericTargetComputationOperation model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedNumericComputationAtom.fieldIds? operation.operation.core.expression.atoms
+
+theorem referencesField_eq_fieldIds (operation : CheckedNumericTargetComputationOperation model)
+    {ids : List FieldId} (listed : operation.fieldIds? = some ids) (field : FieldId) :
+    operation.referencesField field = ids.contains field := by
+  unfold referencesField
+  rw [AuthoredNumericExpr.anyAtom_eq_any_atoms]
+  exact any_eq_of_fieldIdsOfAll? CheckedNumericComputationAtom.fieldIds?_agree listed field
+
 def forbidsTarget (operation : CheckedNumericTargetComputationOperation model) (field : FieldId) : Bool :=
   operation.operation.core.expression.anyAtom
     (CheckedNumericComputationAtom.forbidsTarget model field)
@@ -59,6 +70,19 @@ def requiresProducer (operation : CheckedNumericTargetComputationOperation model
     (consumer producer : FieldId) (protectedGroup : ResolvedGroupReference → Bool) : Bool :=
   operation.operation.core.expression.anyAtom
     (CheckedNumericComputationAtom.requiresProducer model consumer producer protectedGroup)
+
+/-- The producers the operation requires, atom by atom. -/
+def producerIds? (operation : CheckedNumericTargetComputationOperation model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedNumericComputationAtom.producerIds? operation.operation.core.expression.atoms
+
+theorem requiresProducer_eq_producerIds (operation : CheckedNumericTargetComputationOperation model)
+    {ids : List FieldId} (listed : operation.producerIds? = some ids) (consumer producer : FieldId)
+    (protectedGroup : ResolvedGroupReference → Bool) :
+    operation.requiresProducer consumer producer protectedGroup = ids.contains producer := by
+  unfold requiresProducer
+  rw [AuthoredNumericExpr.anyAtom_eq_any_atoms]
+  exact any_eq_of_fieldIdsOfAll?_at producer (fun _ _ atomListed =>
+    CheckedNumericComputationAtom.requiresProducer_eq_producerIds atomListed consumer producer protectedGroup) listed
 
 end CheckedNumericTargetComputationOperation
 
@@ -88,6 +112,35 @@ def referencesField (table : CheckedNumericComputationTable model)
     alternative.precondition.any (·.referencesField field) ||
       alternative.operation.referencesField field
 
+/-- The fields the table reads, guards and operations, where each lists its own. -/
+def fieldIds? (table : CheckedNumericComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (fun alternative => do
+      let guard ← match alternative.precondition with
+        | none => some []
+        | some condition => condition.fieldIds?
+      pure (guard ++ (← alternative.operation.fieldIds?)))
+    table.selectableAlternatives
+
+theorem referencesField_eq_fieldIds (table : CheckedNumericComputationTable model) {ids : List FieldId}
+    (listed : table.fieldIds? = some ids) (field : FieldId) :
+    table.referencesField field = ids.contains field := by
+  unfold referencesField
+  refine any_eq_of_fieldIdsOfAll?_at field (fun alternative alternativeIds alternativeListed => ?_) listed
+  cases operationListed : alternative.operation.fieldIds? with
+  | none => cases guarded : alternative.precondition <;> simp [guarded, operationListed] at alternativeListed
+  | some operationIds =>
+      rw [alternative.operation.referencesField_eq_fieldIds operationListed field]
+      cases guarded : alternative.precondition with
+      | none =>
+          simp [guarded, operationListed] at alternativeListed; subst alternativeListed; simp
+      | some condition =>
+          cases guardListed : condition.fieldIds? with
+          | none => simp [guarded, guardListed] at alternativeListed
+          | some guardIds =>
+              simp [guarded, guardListed, operationListed] at alternativeListed; subst alternativeListed
+              simp only [Option.any_some, List.contains_append]
+              rw [CheckedComputationCondition.fieldIds?_agree condition guardIds guardListed field]
+
 def protectionConditions (table : CheckedNumericComputationTable model) : List (Option (CheckedComputationCondition model)) :=
   table.selectableAlternatives.map (·.precondition)
 
@@ -101,6 +154,37 @@ def requiresProducer (table : CheckedNumericComputationTable model)
   table.selectableAlternatives.any fun alternative =>
     alternative.precondition.any (·.requiresProducer table.targetField field (producerProtected field)) ||
       alternative.operation.requiresProducer table.targetField field (producerProtected field)
+
+/-- The producers the table requires, guards and operations, where each lists its own: then whether a
+field is required does not depend on its producer's protection. -/
+def producerIds? (table : CheckedNumericComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (fun alternative => do
+      let guard ← match alternative.precondition with
+        | none => some []
+        | some condition => condition.producerIds?
+      pure (guard ++ (← alternative.operation.producerIds?)))
+    table.selectableAlternatives
+
+theorem requiresProducer_eq_producerIds (table : CheckedNumericComputationTable model) {ids : List FieldId}
+    (listed : table.producerIds? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) :
+    table.requiresProducer producerProtected field = ids.contains field := by
+  unfold requiresProducer
+  refine any_eq_of_fieldIdsOfAll?_at field (fun alternative alternativeIds alternativeListed => ?_) listed
+  cases operationListed : alternative.operation.producerIds? with
+  | none => cases guarded : alternative.precondition <;> simp [guarded, operationListed] at alternativeListed
+  | some operationIds =>
+      rw [alternative.operation.requiresProducer_eq_producerIds operationListed]
+      cases guarded : alternative.precondition with
+      | none =>
+          simp [guarded, operationListed] at alternativeListed; subst alternativeListed; simp
+      | some condition =>
+          cases guardListed : condition.producerIds? with
+          | none => simp [guarded, guardListed] at alternativeListed
+          | some guardIds =>
+              simp [guarded, guardListed, operationListed] at alternativeListed; subst alternativeListed
+              simp only [Option.any_some, List.contains_append]
+              rw [condition.requiresProducer_eq_producerIds guardListed]
 
 end CheckedNumericComputationTable
 

@@ -9,6 +9,7 @@ public import A12Kernel.Semantics.Observation
 public import A12Kernel.Semantics.GroupPresence
 public import A12Kernel.Semantics.GroupReference
 public import A12Kernel.Semantics.ComputationGroupDependency
+public import A12Kernel.Semantics.FieldIdsOf
 
 @[expose] public section
 
@@ -173,6 +174,67 @@ def referencesFieldWith (condition : ComputationConditionOf Atom Predicate)
     | .numeric comparison => comparison.left.anyAtom (fun atom => references atom target) ||
         comparison.right.anyAtom (fun atom => references atom target)
 
+/-- The fields one leaf reads, `referencesFieldWith`'s support, given its atoms' and predicates'
+enumerators. -/
+def _root_.A12Kernel.ComputationConditionLeaf.fieldIdsWith? (atomIds? : Atom → Option (List FieldId))
+    (predicateIds? : Predicate → Option (List FieldId)) :
+    ComputationConditionLeaf Atom Predicate → Option (List FieldId)
+  | .predicate source => predicateIds? source
+  | .fieldFilled field | .fieldNotFilled field => some [field]
+  | .fieldFill _ sources => some (sources.map (·.field))
+  | .groupPresence _ source => some source.members
+  | .text comparison | .scalar comparison => some comparison.fieldIds
+  | .numeric comparison => fieldIdsOfAll? atomIds? (comparison.left.atoms ++ comparison.right.atoms)
+
+/-- The fields a condition reads, leaf by leaf. -/
+def fieldIdsWith? (atomIds? : Atom → Option (List FieldId)) (predicateIds? : Predicate → Option (List FieldId)) :
+    ComputationConditionOf Atom Predicate → Option (List FieldId)
+  | .leaf leaf => leaf.fieldIdsWith? atomIds? predicateIds?
+  | .and left right | .or left right => do
+      pure ((← fieldIdsWith? atomIds? predicateIds? left) ++ (← fieldIdsWith? atomIds? predicateIds? right))
+
+theorem fieldIdsWith?_agree {references : Atom → FieldId → Bool} {atomIds? : Atom → Option (List FieldId)}
+    {predicateReferences : Predicate → FieldId → Bool} {predicateIds? : Predicate → Option (List FieldId)}
+    (atomAgree : FieldIdsAgree references atomIds?) (predicateAgree : FieldIdsAgree predicateReferences predicateIds?) :
+    FieldIdsAgree (fun (condition : ComputationConditionOf Atom Predicate) field =>
+      condition.referencesFieldWith references predicateReferences field) (fieldIdsWith? atomIds? predicateIds?) := by
+  intro condition
+  induction condition with
+  | leaf leaf =>
+      intro ids listed field
+      cases leaf with
+      | predicate source => exact predicateAgree source ids listed field
+      | fieldFilled reference | fieldNotFilled reference =>
+          simp only [fieldIdsWith?, ComputationConditionLeaf.fieldIdsWith?, Option.some.injEq] at listed
+          subst listed
+          simp only [referencesFieldWith, ConditionTree.anyLeaf, List.contains_cons, List.contains_nil, Bool.or_false]
+          rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm
+      | fieldFill _ sources =>
+          simp only [fieldIdsWith?, ComputationConditionLeaf.fieldIdsWith?, Option.some.injEq] at listed
+          subst listed
+          simp only [referencesFieldWith, ConditionTree.anyLeaf]
+          rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]
+          simp only [beq_iff_eq]
+      | groupPresence _ source | text comparison | scalar comparison =>
+          simp only [fieldIdsWith?, ComputationConditionLeaf.fieldIdsWith?, Option.some.injEq] at listed
+          subst listed; simp [referencesFieldWith]
+      | numeric comparison =>
+          simp only [referencesFieldWith, ConditionTree.anyLeaf, AuthoredNumericExpr.anyAtom_eq_any_atoms,
+            ← List.any_append]
+          exact any_eq_of_fieldIdsOfAll? atomAgree listed field
+  | and left right leftAgree rightAgree | or left right leftAgree rightAgree =>
+      intro ids listed field
+      cases leftListed : fieldIdsWith? atomIds? predicateIds? left with
+      | none => simp [fieldIdsWith?, leftListed] at listed
+      | some leftIds =>
+      cases rightListed : fieldIdsWith? atomIds? predicateIds? right with
+      | none => simp [fieldIdsWith?, leftListed, rightListed] at listed
+      | some rightIds =>
+      simp [fieldIdsWith?, leftListed, rightListed] at listed
+      subst listed
+      simp only [referencesFieldWith, ConditionTree.anyLeaf, List.contains_append] at leftAgree rightAgree ⊢
+      rw [leftAgree leftIds leftListed field, rightAgree rightIds rightListed field]
+
 def forbidsTargetWith (condition : ComputationConditionOf Atom Predicate)
     (references : Atom → FieldId → Bool) (predicateReferences : Predicate → FieldId → Bool)
     (target : FieldId) : Bool :=
@@ -200,6 +262,41 @@ def requiresProducerWith (condition : ComputationConditionOf Atom Predicate)
       requiresProducerWith left references predicateReferences consumer producer producerProtected ||
         requiresProducerWith right references predicateReferences consumer producer producerProtected
   | leaf => referencesFieldWith leaf references predicateReferences producer
+
+/-- The producers a condition requires, `requiresProducerWith`'s support, leaf by leaf, where it tests
+no group's presence: a presence test's dependency follows the consumer and the producer's protection,
+which a list fixed in advance does not see. -/
+def producerIdsWith? (atomIds? : Atom → Option (List FieldId)) (predicateIds? : Predicate → Option (List FieldId)) :
+    ComputationConditionOf Atom Predicate → Option (List FieldId)
+  | .leaf (.groupPresence ..) => none
+  | .and left right | .or left right => do
+      pure ((← producerIdsWith? atomIds? predicateIds? left) ++ (← producerIdsWith? atomIds? predicateIds? right))
+  | .leaf leaf => leaf.fieldIdsWith? atomIds? predicateIds?
+
+theorem requiresProducerWith_eq_producerIds {references : Atom → FieldId → Bool}
+    {atomIds? : Atom → Option (List FieldId)} {predicateReferences : Predicate → FieldId → Bool}
+    {predicateIds? : Predicate → Option (List FieldId)}
+    (atomAgree : FieldIdsAgree references atomIds?) (predicateAgree : FieldIdsAgree predicateReferences predicateIds?)
+    (condition : ComputationConditionOf Atom Predicate) {ids : List FieldId}
+    (listed : condition.producerIdsWith? atomIds? predicateIds? = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool) :
+    condition.requiresProducerWith references predicateReferences consumer producer producerProtected =
+      ids.contains producer := by
+  induction condition generalizing ids with
+  | leaf leaf =>
+      cases leaf
+      case groupPresence => simp [producerIdsWith?] at listed
+      all_goals exact fieldIdsWith?_agree atomAgree predicateAgree (.leaf _) ids listed producer
+  | and left right leftIH rightIH | or left right leftIH rightIH =>
+      cases leftListed : producerIdsWith? atomIds? predicateIds? left with
+      | none => simp [producerIdsWith?, leftListed] at listed
+      | some leftIds =>
+      cases rightListed : producerIdsWith? atomIds? predicateIds? right with
+      | none => simp [producerIdsWith?, leftListed, rightListed] at listed
+      | some rightIds =>
+      simp [producerIdsWith?, leftListed, rightListed] at listed
+      subst listed
+      rw [requiresProducerWith, leftIH leftListed, rightIH rightListed, List.contains_append]
 
 end ComputationConditionOf
 
