@@ -24,7 +24,7 @@ theorem fullDateTarget_evaluateCivil_beforeGregorianFloor
       .errored (target.format.renderCivil date) .beforeGregorianFloor := by
   simp only [CivilDate.Before] at beforeFloor
   simp [CheckedDateFormatTarget.evaluateCivil, CheckedDateFormatTarget.evaluateParts,
-    FullDateTargetFormat.renderCivil, beforeFloor, civilDate_eraParts]
+    FullDateTargetFormat.renderCivil, beforeFloor]
 
 /-- Every executable computed-Date target carries the FULL-precision authoring certificate. -/
 @[simp] theorem checkedFullDateTarget_precisionFull

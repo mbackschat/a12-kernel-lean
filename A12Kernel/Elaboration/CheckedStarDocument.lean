@@ -44,7 +44,7 @@ def FlatModel.filterReadFast (model : FlatModel) (document : Document)
 
 @[csimp] theorem FlatModel.filterRead_eq_fast : @filterRead = @filterReadFast := by
   funext model document read environment field
-  simp only [filterRead, filterReadFast, Document.hasRow]
+  simp only [filterRead, filterReadFast]
   rfl
 
 

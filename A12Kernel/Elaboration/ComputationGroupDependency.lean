@@ -114,7 +114,7 @@ theorem FlatModel.computationImplicitOperand_eq_contains (model : FlatModel) (ta
       | some row =>
           simp only
           generalize ComputationGroupDependency.alternativesProtect _ _ _ = protected_
-          cases protected_ <;> simp [List.any_eq, @eq_comm _ field]
+          cases protected_ <;> simp [List.any_eq]
 
 /-- Combine authored operands with the implicit guard's expansion. Keep this inventory separate
 from producer requirements: conditional group reads include operands whose scheduling edges are
