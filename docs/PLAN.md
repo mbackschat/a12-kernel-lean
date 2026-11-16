@@ -14,7 +14,6 @@ This is the cross-session resumption packet: the active programme, its open item
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
   - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
-  - FC8: [proposal](upstream/FC8-UPSTREAM-PROPOSAL.md).
   - FC9: [proposal](upstream/FC9-UPSTREAM-PROPOSAL.md).
   - FC10: [proposal](upstream/FC10-UPSTREAM-PROPOSAL.md).
   - FC11: [proposal](upstream/FC11-UPSTREAM-PROPOSAL.md).
@@ -96,7 +95,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
 - [x] `FC7 refused operator shapes`: closed 2026-11-16; accepted by the [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b), `test-data-v7`; contract [FC7](MODEL-ANALYSIS-CONTRACT.md#fc7-operator-shapes). The request file was then deleted, its last text being at `f568e0e4a`. The spec/14 T cells still `not stated` on refused operator shapes are FC7's.
 - [ ] `FC7c nested power base`: `nestedPowerBase` stays refused until [SG5](gaps/numeric-and-temporal.md#gap-sg5)'s nested power base has a Lean representation and a decided runtime account.
 - [ ] `FC7d computation-table shapes`: Q3's `model analyze-computations` admits FC7's shapes and FC8's pattern conditions once each lands, with Q3 controls built on the operator-control capture's computation models and `PatComp`.
-- [ ] `FC8 patterns` (1): sent, awaiting a12-dmkits' handback; [proposal](upstream/FC8-UPSTREAM-PROPOSAL.md), contract [FC8](MODEL-ANALYSIS-CONTRACT.md#fc8-patterns).
+- [x] `FC8 patterns` (1): closed 2026-11-16; accepted by the [FC8 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16c), `test-data-v8`; contract [FC8](MODEL-ANALYSIS-CONTRACT.md#fc8-patterns). The request file was then deleted, its last text being at `adfc0fcba`.
 - [ ] `FC8b patterns outside the fragment`: lookaround, backreferences, boundaries, inline flags, Unicode properties, `\R`, `\h`, `\v` and class intersections, each measured on kernel 31.3.1 and given a Lean meaning before `patternOutsideFragment` retires; a backreference is not regular, so its exact account needs its own representation.
 - [ ] `FC9 custom conditions and validators` (2): the callback registry decided by the owner on 2026-11-15; sent, awaiting a12-dmkits' handback; [proposal](upstream/FC9-UPSTREAM-PROPOSAL.md), contract [FC9](MODEL-ANALYSIS-CONTRACT.md#fc9-callbacks).
 - [ ] `FC9b callbacks in computations`: a computation reading or writing a Custom field or holding `Valid` or `Invalid`, measured on kernel 31.3.1 through compute and the generated rule before `customFieldInComputation` retires.

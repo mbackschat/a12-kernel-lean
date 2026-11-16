@@ -9,7 +9,7 @@
 - `trust`: replay and tabulation run through the a12-dmkits interpreter, so the trust anchor is that calibrated interpreter rather than the Lean theory, which stays the semantic reference the encoding is checked against. Results carry the result labels of the [U03 kit](IMPLEMENTER-KIT-SMT.md#encoding-rules).
 - `strength`: answer strength is not coverage: an UNSAT answer stays a solver report within the searched row bounds, which may be set to a group's declared capacity, and contradiction detection returns one explanation.
 - `profile`: each request that widens admission names the next profile version, so a result's bytes never change meaning under one name; the result's contract revision is the a12-kernel-lean revision the request pins.
-- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) and `test-data-v7` ([FC7](#fc7-operator-shapes)); the sent requests name `test-data-v8` (FC8) to `test-data-v11` (FC11).
+- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) `test-data-v7` ([FC7](#fc7-operator-shapes)) and `test-data-v8` ([FC8](#fc8-patterns)); the sent requests name `test-data-v9` (FC9) to `test-data-v11` (FC11).
 
 <a id="q2-generate-test-data"></a>
 ## Q2 accepted samples: `model generate-test-data`
@@ -279,11 +279,12 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
 - `controls`: the [operator-control capture](sources/kernel-31-calibration-probes.md#src-fc7-operator-controls) gives each retired token a separating sample control, locked by [`OperatorControlLocks`](../A12Kernel/Reference/Dm/OperatorControlLocks.lean): the pair over any starred field is the field-fill quantifier, mixed lists included, a filter on a starred group is refused, the scalar value-list forms refuse a star, and a capacity-150 group shows the pair and the filtered `SumOfTerms` unchanged above a reopened product of 100.
 
 <a id="fc8-patterns"></a>
-## FC8 patterns (sent)
+## FC8 patterns: `test-data-v8`
 
 - `semantics`: a declared pattern and both pattern conditions match the whole normalized value as a Java `Pattern` with default flags ([spec/06 §7](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)); a supplementary character in a declared pattern draws the field's repertoire notification ([spec/01 §1.1](../spec/01-data-model.md#the-models-own-texts-meet-the-default-charset)).
 - `fragment`: the request admits exactly the regular Java fragment Lean reads ([`JavaPatternParse`](../A12Kernel/Elaboration/JavaPatternParse.lean)), whose whole-value matching is language membership ([`JavaPattern`](../A12Kernel/Semantics/JavaPattern.lean)) and which the [pattern sweep](sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) agrees with field by field; `patternOutsideFragment` refuses the rest (FC8b).
-- `constraints`: the declared pattern is a removable member of `PatDeclU` and `PatAsciiU` and fixed by admission in `PatFvn`, whose number read the model check refuses without it.
+- `carriers`: a pattern in the fragment is admitted in a declaration, an authored rule, a `Having` filter and the validation generated from a computation, its precondition included; a model the model check admits that carries one outside it is refused under `patternOutsideFragment`, whose detail names the first such field or rule, or `computation <path>`, and Q3's `model analyze-computations` keeps refusing patterns (FC7d). A `FieldValueAsNumber` over a String declared `[0-9]+` is admitted.
+- `constraints`: the declared pattern, kind `pattern` at the String field's expanded path and removed with its pattern message, is a removable member of `PatDeclU` and `PatAsciiU` and fixed by admission in `PatFvn`, whose number read the model check refuses without it.
 - `controls`: the [pattern-control](sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls), [review](sources/kernel-31-calibration-probes.md#src-fc8-pattern-review) and [composition](sources/kernel-31-calibration-probes.md#src-fc8-pattern-compositions) captures, locked by [`PatternControlLocks`](../A12Kernel/Reference/Dm/PatternControlLocks.lean); `PatCompV`'s validation alone isolates a pattern precondition, since the generator runs no computation.
 
 <a id="fc9-callbacks"></a>
@@ -338,7 +339,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | operator shapes, `DateRange` constructor, `ValueAsDate` | admitted, `test-data-v7` | FC7 |
 | `nestedPowerBase` | refused | FC7c |
 | FC7's shapes and FC8's pattern conditions in Q3 | refused | FC7d |
-| patterns | request sent | FC8 |
+| patterns in the fragment | admitted, `test-data-v8` | FC8 |
 | `patternOutsideFragment` | refused | FC8b |
 | custom conditions and validators | request sent | FC9 |
 | `customFieldInComputation` | refused | FC9b |
