@@ -2,6 +2,7 @@ module
 
 public import Lean.Data.Json
 public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.Elaboration.FieldBuckets
 public import A12Kernel.Reference.Dm.ElementBinding
 public import A12Kernel.Reference.Dm.ModelFrame
 
@@ -111,19 +112,51 @@ private def groupChildren (element : Json) : List Json :=
   | .ok body => (groupElements body).toOption.getD []
   | .error _ => []
 
-/-- The element a path of names reaches, taking the first element of each name below the one before. -/
-private def descend : Option Json → List String → Option Json
-  | found, [] => found
-  | none, _ => none
-  | some element, name :: rest =>
-      if kindOf element == some "Group" then
-        descend ((groupChildren element).find? (elementName · == name)) rest
-      else none
+/-- Names seen among one group's children, filed by hash: a group's children were tested against a list of
+the names kept before them, which grew with the children squared (scaling guard, 2026-11-16). -/
+private structure NameSet where
+  buckets : Array (List String)
 
-private def resolveField (roots : List Json) : List String → Option Json
-  | [] => none
-  | name :: rest =>
-      (descend (roots.find? (elementName · == name)) rest).filter (kindOf · == some "Field")
+private def NameSet.empty (size : Nat) : NameSet := ⟨Array.replicate (size + 1) []⟩
+
+private def NameSet.slot (set : NameSet) (name : String) : Nat := (hash name).toNat % set.buckets.size
+
+private def NameSet.contains (set : NameSet) (name : String) : Bool :=
+  (set.buckets.getD (set.slot name) []).contains name
+
+private def NameSet.insert (set : NameSet) (name : String) : NameSet :=
+  ⟨set.buckets.modify (set.slot name) (name :: ·)⟩
+
+/-- Every element a path of names reaches with its path, in document order: a path takes the first element
+of each name among the roots or a group's children, below a group that is itself first of its name. -/
+private def firstPaths : Nat → List String → List Json → Array (List String × Json) → Array (List String × Json)
+  | 0, _, _, found => found
+  | fuel + 1, holder, elements, found =>
+      (elements.foldl (fun (found, seen) element =>
+        let name := elementName element
+        if seen.contains name then (found, seen)
+        else
+          let path := holder ++ [name]
+          let found := found.push (path, element)
+          let found := if kindOf element == some "Group" then
+            firstPaths fuel path (groupChildren element) found else found
+          (found, seen.insert name)) (found, NameSet.empty elements.length)).1
+
+/-- The elements a path of names reaches, filed by path once per model: resolving every computation's target
+by walking the roots' children by name grew with the model's size squared (scaling guard, 2026-11-16). -/
+private structure PathIndex where
+  slots : Nat
+  table : Array (List (List String × Json))
+
+private def PathIndex.of (fuel : Nat) (roots : List Json) : PathIndex :=
+  let entries := (firstPaths fuel [] roots #[]).toList
+  let slots := entries.length + 1
+  { slots, table := slotted slots (fun entry => (hash entry.1).toNat) entries }
+
+/-- The field a path of names reaches, if it reaches a field. -/
+private def PathIndex.resolveField (index : PathIndex) (path : List String) : Option Json :=
+  ((index.table.getD ((hash path).toNat % index.slots) []).find? (·.1 == path)).bind fun (_, element) =>
+    if kindOf element == some "Field" then some element else none
 
 /-- The names a computed-field path spells, or `none` for a spelling this reading does not know. The first
 `..` climbs from the computation to its group, and a path that climbs above the document or holds an empty
@@ -150,7 +183,7 @@ private inductive ComputationOutcome where
   | dropped
   | kept (target : Option (List String))
 
-private def convertComputation (authored : List Json) (holder path : List String) (body : Json) :
+private def convertComputation (authored : PathIndex) (holder path : List String) (body : Json) :
     StateM Drawn ComputationOutcome := do
   let text := (body.getObjValAs? String "computedFieldRelPath").toOption.getD ""
   if text.isEmpty then
@@ -161,7 +194,7 @@ private def convertComputation (authored : List Json) (holder path : List String
       if climbsPastModelRoot holder text then modify fun drawn => { drawn with pastModelRoot := true }
       return .kept none
   | some names =>
-      if (resolveField authored names).isNone then
+      if (authored.resolveField names).isNone then
         draw .computedFieldNotFound path
         return .dropped
       return .kept (some names)
@@ -186,12 +219,12 @@ private def withChildren (group body : Json) (children : Array Json) : Json :=
 
 /-- The converted children of a group, in order. `fuel` bounds the nesting depth, which never exceeds the
 characters of the text that holds the model. -/
-private def convertChildren (definitions : List String) (authored : List Json) :
+private def convertChildren (definitions : List String) (authored : PathIndex) :
     Nat → List String → List Json → StateM Drawn (Array Json)
   | 0, _, _ => pure #[]
   | fuel + 1, holder, children => do
       let mut kept : Array Json := #[]
-      let mut names : List String := []
+      let mut names := NameSet.empty children.length
       for child in children do
         let name := elementName child
         let some kind := (kindOf child).filter elementKinds.contains | do kept := kept.push child; continue
@@ -217,13 +250,14 @@ private def convertChildren (definitions : List String) (authored : List Json) :
           draw .childNameDuplicate path kind
           continue
         kept := kept.push converted
-        names := names ++ [name]
+        names := names.insert name
         if let some resolved := target then
           modify fun drawn => { drawn with targets := drawn.targets.push resolved }
       pure kept
 
 private def convertRoots (definitions : List String) (authored : List Json) (fuel : Nat) :
     StateM Drawn (Array Json) := do
+  let index := PathIndex.of (fuel + 1) authored
   let mut kept : Array Json := #[]
   for root in authored do
     let name := elementName root
@@ -232,7 +266,7 @@ private def convertRoots (definitions : List String) (authored : List Json) (fue
       continue
     if kindOf root != some "Group" then kept := kept.push root; continue
     let body := (elementBody root "Group").toOption.getD (Json.mkObj [])
-    kept := kept.push (withChildren root body (← convertChildren definitions authored fuel [name] (groupChildren root)))
+    kept := kept.push (withChildren root body (← convertChildren definitions index fuel [name] (groupChildren root)))
   pure kept
 
 /-- Whether a root group's authored subtree holds a rule, a computation, or a group ordering its rows. A
@@ -262,7 +296,8 @@ private def holdsOrderedMember : Nat → Json → Bool
   let (roots, drawn) := (convertRoots definitions authored fuel).run {}
   let emptyNamedRoot := authored.any fun root =>
     (match root.getObjVal? "name" with | .ok (.str "") => true | _ => false) && holdsOrderedMember fuel root
-  let strandedTarget := drawn.targets.any fun path => (resolveField roots.toList path).isNone
+  let converted := PathIndex.of (fuel + 1) roots.toList
+  let strandedTarget := drawn.targets.any fun path => (converted.resolveField path).isNone
   { roots, sentences := drawn.sentences.toList.map fun (sentence, path, _) => (sentence, path)
     unbuilt := emptyNamedRoot || strandedTarget || drawn.pastModelRoot }
 
