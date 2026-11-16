@@ -118,6 +118,30 @@ theorem slotted_filter {slots : Nat} (key : α → Nat) (p : α → Bool) (targe
   · simp [holds, agrees x holds]
   · simp [Bool.eq_false_iff.mpr holds]
 
+private theorem contains_eq_filter [BEq α] [LawfulBEq α] (xs : List α) (x : α) :
+    xs.contains x = !(xs.filter (· == x)).isEmpty := by
+  rw [Bool.eq_iff_iff, List.contains_iff_mem]
+  simp [List.filter_eq_nil_iff]
+
+/-- Testing the slot of `x` for `x` is testing the whole list. -/
+theorem slotted_contains [BEq α] [LawfulBEq α] {slots : Nat} (key : α → Nat) (positive : 0 < slots)
+    (xs : List α) (x : α) :
+    ((slotted slots key xs).getD (key x % slots) []).contains x = xs.contains x := by
+  rw [contains_eq_filter, contains_eq_filter,
+    slotted_filter _ _ _ positive (fun _ same => by rw [beq_iff_eq.mp same])]
+
+/-- Every value in a slot is one of the list's values. -/
+theorem mem_of_mem_slotted {slots : Nat} {key : α → Nat} {xs : List α} {slot : Nat} {x : α}
+    (member : x ∈ (slotted slots key xs).getD slot []) : x ∈ xs := by
+  unfold slotted at member
+  by_cases inside : slot < slots
+  · rw [mem_bucketsOf inside] at member
+    simp only [List.mem_map, List.mem_reverse, Prod.mk.injEq] at member
+    obtain ⟨found, foundMember, _, rfl⟩ := member
+    exact foundMember
+  · rw [bucketsOf_getD_of_le (Nat.le_of_not_lt inside)] at member
+    cases member
+
 /-- A set of keys held as one bucket per key, so a caller testing many keys pays one slot read per test
 rather than a scan of the list. It is a value, not a closure: a predicate defined as `let buckets := ...;
 fun key => ...` is eta-expanded by the compiler and rebuilds the buckets on every call (scaling guard,

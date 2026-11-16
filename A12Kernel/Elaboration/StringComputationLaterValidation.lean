@@ -63,7 +63,7 @@ private def StringComputationRunView.appliedValidationCell
       else
         let physical :=
           (repeatableAncestorRowsFor declaration.repeatableScope path).all
-            destination.source.instantiatedRows.contains
+            destination.hasRow
         if physical then
           destination.read address |>.mapError .document
         else

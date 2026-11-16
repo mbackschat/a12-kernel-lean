@@ -108,7 +108,7 @@ finding, so the overlay changes no computed value. -/
 def withRequiredFindings (checked : CheckedDocument model)
     (evaluations : List RequiredEvaluation) : CheckedDocument model :=
   checked.overlayCells [] ((RequiredEvaluation.mandatoryAddresses evaluations).map fun address =>
-    match checked.checkedCells.find? (·.address == address) with
+    match checked.placementAt? address with
     | some placement => { placement with cell := placement.cell.withFinding .required }
     | none => { address, cell := (checkAdmittedRawCell .empty).withFinding .required })
 

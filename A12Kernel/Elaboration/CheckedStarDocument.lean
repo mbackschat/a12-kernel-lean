@@ -380,7 +380,7 @@ private def validationAddressedCellWithRows (checked : CheckedDocument model)
     let projected := declaration.repeatableScope.zip path
     let physical :=
       (repeatableAncestorRowsFor declaration.repeatableScope path).all
-        checked.source.instantiatedRows.contains
+        checked.hasRow
     if !validationRows.contains projected || physical then
       checked.addressedCell environment field
     else
@@ -408,7 +408,7 @@ ungated one, as `fullValidationRead`'s is: only an ungated rule reaches a slot u
 def fullValidationAddressedCell (checked : CheckedDocument model)
     (environment : Env) (field : FieldId) :
     Except CheckedAddressingError CheckedAddressedCell :=
-  checked.validationAddressedCellWithRows (checked.fullValidationRowEnvironments · true) environment field
+  checked.validationAddressedCellWithRows checked.fullValidationRows environment field
 
 end CheckedDocument
 

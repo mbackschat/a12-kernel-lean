@@ -42,4 +42,42 @@ def coordinates (bounds : List Nat) (occupied : List (List Nat))
         if roots.contains i then some i else none) |>.flatMap fun i =>
           descend (optimized bounds) occupied [i] rest
 
+/-- `axis` with occupancy given as a test for an occupied prefix, so a caller can index the prefixes. -/
+def axisWith (sparse : Bool) (occupiedPrefix : List Nat → Bool) (stem : List Nat) (capacity : Nat) :
+    List Nat :=
+  ((List.range capacity).map (· + 1)).filter fun i =>
+    i == 1 || !sparse || occupiedPrefix (stem ++ [i])
+
+/-- `descend` over an occupied-prefix test. -/
+def descendWith (sparse : Bool) (occupiedPrefix : List Nat → Bool)
+    (stem : List Nat) : List Nat → List (List Nat)
+  | [] => [stem]
+  | capacity :: rest =>
+      (axisWith sparse occupiedPrefix stem capacity).flatMap fun i =>
+        descendWith sparse occupiedPrefix (stem ++ [i]) rest
+
+/-- `coordinates` over an occupied-prefix test and a test for a dispatched root. -/
+def coordinatesWith (bounds : List Nat) (occupiedPrefix : List Nat → Bool) (root : Nat → Bool) :
+    List (List Nat) :=
+  match bounds with
+  | [] => []
+  | capacity :: rest =>
+      ((List.range capacity).map (· + 1)).filterMap (fun i =>
+        if root i then some i else none) |>.flatMap fun i =>
+          descendWith (optimized bounds) occupiedPrefix [i] rest
+
+theorem descend_eq_with (sparse : Bool) (occupied : List (List Nat)) (stem : List Nat) (bounds : List Nat) :
+    descend sparse occupied stem bounds =
+      descendWith sparse (fun path => occupied.any (path.isPrefixOf ·)) stem bounds := by
+  induction bounds generalizing stem with
+  | nil => rfl
+  | cons capacity rest ih => simp only [descend, descendWith, axis, axisWith, ih]
+
+theorem coordinates_eq_with (bounds : List Nat) (occupied : List (List Nat)) (roots : List Nat) :
+    coordinates bounds occupied roots =
+      coordinatesWith bounds (fun path => occupied.any (path.isPrefixOf ·)) roots.contains := by
+  cases bounds with
+  | nil => rfl
+  | cons capacity rest => simp only [coordinates, coordinatesWith, descend_eq_with]
+
 end A12Kernel.RuleIterationDomain

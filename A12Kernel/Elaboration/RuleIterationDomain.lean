@@ -68,33 +68,41 @@ A repeatable root keeps its dispatcher: every negative or small-side count measu
 refused statically, and the second-root rule measured there needs content beside it. -/
 def fullValidationRowEnvironments (checked : CheckedDocument model)
     (scope : List RepeatableLevel) (ungated : Bool := false) :
-    Except ActualRowEnvironmentError (List Env) := do
-  let deepest ← match scope.reverse with
-    | [] => throw .missingScope
-    | deepest :: _ => pure deepest
-  let group ← match model.repeatableGroupAtLevel? deepest with
-    | none => throw (.unknownLevel deepest)
-    | some group => pure group
-  let expected := model.repeatableScopeForGroupPath group.path
-  if scope != expected then throw (.incoherentScope scope expected)
-  let bounds? := (List.range group.path.length).mapM fun depth =>
-    match (model.repeatableGroupsAtPath (group.path.take (depth + 1))).head? with
-    | none => some 1
-    | some group => group.repeatability
-  match bounds? with
-  | none => checked.validationRowEnvironments scope
-  | some bounds =>
-      let blankRoot := ungated && (model.repeatableScopeForGroupPath (group.path.take 1)).isEmpty
-      let coordinates := RuleIterationDomain.coordinates bounds
-        checked.validationOccupiedCoordinates
-        (checked.validationDispatchedRoots (group.path.take 1) ++ if blankRoot then [1] else [])
-      let environments ← coordinates.mapM fun path => scope.mapM fun level => do
-        let declaration ← match model.repeatableGroupAtLevel? level with
-          | none => throw (.unknownLevel level)
-          | some declaration => pure declaration
-        pure (level, path[declaration.path.length - 1]?.getD 1)
-      let physical ← checked.actualRowEnvironments scope
-      pure (physical.filter environments.contains ++ environments.filter (!physical.contains ·))
+    Except ActualRowEnvironmentError (List Env) :=
+  model.fullValidationRowEnvironmentsWith checked.source.instantiatedRows checked.validationOccupiedCoordinates
+    checked.validationDispatchedRoots scope ungated
+
+/-- The ungated domain a full-validation read of a repeatable cell admits. -/
+def fullValidationRows (checked : CheckedDocument model) (scope : List RepeatableLevel) :
+    Except ActualRowEnvironmentError (List Env) :=
+  checked.fullValidationRowEnvironments scope true
+
+/-- `fullValidationRows` read from the level domains the document's occupancy holds, computed once per
+document and level; per read, the domain cost the document's rows and occupancy (scaling guard,
+2026-11-16). -/
+def fullValidationRowsCached (checked : CheckedDocument model) (scope : List RepeatableLevel) :
+    Except ActualRowEnvironmentError (List Env) :=
+  match checked.occupancy? with
+  | some occupancy => match occupancy.val.levelRows? scope with
+    | some found => found
+    | none => checked.fullValidationRowEnvironments scope true
+  | none => checked.fullValidationRowEnvironments scope true
+
+@[csimp] theorem fullValidationRows_eq_cached : @fullValidationRows = @fullValidationRowsCached := by
+  funext model checked scope
+  unfold fullValidationRowsCached
+  split
+  · next occupancy _ =>
+      split
+      · next found lookup =>
+          rw [occupancy.property] at lookup
+          rw [FullValidationOccupancy.of_levelRows? lookup, fullValidationRows, fullValidationRowEnvironments,
+            validationOccupiedCoordinates_eq]
+          congr 1
+          funext root
+          rw [validationDispatchedRoots_eq]
+      · rfl
+  · rfl
 
 /-- The nested coordinates a parallel rule visits below its joined group at depth `joinedDepth`, inside
 the joined row whose group coordinates are `stem`, for an error field in `errorGroup`. They follow the
@@ -126,7 +134,7 @@ def fullValidationRead (checked : CheckedDocument model) (address : CellAddr) :
   | .error (.missingRow row) =>
       let admitted := do
         let declaration ← (model.lookupUniqueId address.field).toOption
-        let rows ← (checked.fullValidationRowEnvironments declaration.repeatableScope true).toOption
+        let rows ← (checked.fullValidationRows declaration.repeatableScope).toOption
         pure (rows.contains (declaration.repeatableScope.zip address.path))
       if admitted == some true then checked.readDeclared address else .error (.missingRow row)
   | result => result

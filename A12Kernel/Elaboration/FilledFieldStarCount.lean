@@ -160,7 +160,7 @@ def selectedMissingCount? (checked : CheckedFilledFieldStarSource model)
   let missing ← candidates.filterM fun environment => do
     let path ← (environment.pathForScope scope).mapError .environment
     pure (!visited.contains environment &&
-      !(repeatableAncestorRowsFor scope path).all document.source.instantiatedRows.contains)
+      !(repeatableAncestorRowsFor scope path).all document.hasRow)
   match checked.filter with
   | none => pure (some missing.length)
   | some filter =>

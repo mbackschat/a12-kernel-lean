@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
 public import A12Kernel.Elaboration.CheckedCellOverlay
+public import A12Kernel.Elaboration.CheckedCellIndex
 public import A12Kernel.Elaboration.FullValidationOccupancy
 public import A12Kernel.Elaboration.Flat.Capacity
 public import A12Kernel.Elaboration.StringContext
@@ -85,14 +86,6 @@ inductive CheckedDocumentError where
   | incoherentGroupOccurrence (occurrence : GroupOccurrence)
   deriving Repr, DecidableEq
 
-/-- Structural failures while projecting one repeatable scope's physically instantiated rows into complete named environments. -/
-inductive ActualRowEnvironmentError where
-  | missingScope
-  | unknownLevel (level : RepeatableLevel)
-  | incoherentScope (supplied expected : List RepeatableLevel)
-  | incoherentRow (row : RowAddr)
-  deriving Repr, DecidableEq
-
 /-- One exact-model checked input. `checkDocument` constructs it from source data, so every placed cell is
 that source cell's one cached base formal-check result; `overlayNonrepeatableCells` derives a read view
 from one, whose replaced placements are no longer that check's result and whose own documentation names
@@ -112,6 +105,14 @@ structure CheckedDocument (model : FlatModel) where
   after an overlay changes the cells it describes. -/
   occupancy? : Option {occupancy : FullValidationOccupancy //
     occupancy = .of model source.instantiatedRows checkedCells} := none
+  /-- The cells and rows filed by address, built when first read; its type ties it to this document's lists,
+  so a document that changes either must replace it. An overlay holds none and scans its lists: a
+  computation overlays the document once per step and reads it a few times, so building its index cost
+  more than the scans it saves (scaling guard, 2026-11-16). -/
+  cellIndex : Squash {index : Option (Thunk CheckedCellIndex) // ∀ built, index = some built →
+    built.get.cells = checkedCells ∧ built.get.rows = source.instantiatedRows} :=
+    Squash.mk ⟨some (Thunk.mk fun _ => .of checkedCells source.instantiatedRows), by
+      intro built same; cases same; exact ⟨rfl, rfl⟩⟩
 
 /-- The cell finding a pre-check refusal stores: the two blank refusals share one cause. -/
 private def UniversalFormalRefusal.formalCause : UniversalFormalRefusal → FormalCause
@@ -223,12 +224,12 @@ private def validateCellAddressShape (model : FlatModel)
     throw (.zeroCellIndex address)
   pure declaration
 
-private def validateCellAddress (model : FlatModel) (rows : List RowAddr)
+private def validateCellAddress (model : FlatModel) (hasRow : RowAddr → Bool)
     (address : CellAddr) : Except CheckedDocumentError FlatFieldDecl := do
   let declaration ← validateCellAddressShape model address
   for row in repeatableAncestorRowsFor
       declaration.repeatableScope address.path do
-    if !rows.contains row then throw (.missingRow row)
+    if !hasRow row then throw (.missingRow row)
   pure declaration
 
 private def ClassifiedCellInput.ordinaryCoherent
@@ -329,7 +330,7 @@ private def checkPlacedCell
     (locale : String) (rows : List RowAddr)
     (input : ClassifiedCellInput) :
     Except CheckedDocumentError CheckedCellPlacement := do
-  let declaration ← validateCellAddress model rows input.address
+  let declaration ← validateCellAddress model rows.contains input.address
   let coherent := match declaration.policy.kind with
     | .number info =>
         input.numberCoherent declaration.numericTargetConstraints info
@@ -390,26 +391,6 @@ def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
     modelWellFormed := prepared.patterns.modelWellFormed
     rowsNodup := checkedRows.nodup
   }
-
-/-- Project physical rows at the deepest level of one repeatable scope into complete named environments, preserving source order. Blank-but-instantiated rows remain observable; rows belonging to other groups do not enter the result. -/
-def FlatModel.actualRowEnvironments (model : FlatModel) (rows : List RowAddr)
-    (scope : List RepeatableLevel) :
-    Except ActualRowEnvironmentError (List Env) :=
-  match scope.reverse with
-  | [] => .error .missingScope
-  | deepest :: _ => do
-      let group ← match model.repeatableGroupAtLevel? deepest with
-        | some group => pure group
-        | none => throw (.unknownLevel deepest)
-      let expected := model.repeatableScopeForGroupPath group.path
-      if scope != expected then
-        throw (.incoherentScope scope expected)
-      (rows.filter fun row =>
-        row.group == deepest).mapM fun row =>
-          if row.path.length == scope.length then
-            pure (scope.zip row.path)
-          else
-            throw (.incoherentRow row)
 
 namespace CheckedDocument
 
@@ -481,35 +462,20 @@ def computationTargetOutcomes {Outcome Fault : Type} (checked : CheckedDocument 
   if scope.isEmpty then (·::[]) <$> produce []
   else checked.computationRowOutcomes scope onRowError clearOnly produce
 
-private def environmentExtends (parent child : Env) : Bool :=
-  child.take parent.length == parent
-
-private def extendValidationRowEnvironments
-    (checked : CheckedDocument model)
-    (scopePrefix : List RepeatableLevel) (parents : List Env) :
-    List RepeatableLevel →
-      Except ActualRowEnvironmentError (List Env)
-  | [] => pure parents
-  | level :: remaining => do
-      let scope := scopePrefix ++ [level]
-      let actual ← checked.actualRowEnvironments scope
-      let implicit := (parents.filter fun parent =>
-        !actual.any (environmentExtends parent)).map fun parent =>
-          parent ++ [(level, 1)]
-      extendValidationRowEnvironments checked scope
-        (actual ++ implicit) remaining
-
 /-- Project the row domain used only by nested validation iteration. The outermost level remains concrete-only. At each deeper level, every existing parent without a concrete child contributes child coordinate 1, and that projection composes recursively. As a deterministic Lean-internal account, concrete deepest rows retain their physical encounter order and implicit descendants follow them in parent projection order; external observations establish row membership and pointers but not this relative emission order. -/
 def validationRowEnvironments (checked : CheckedDocument model)
     (scope : List RepeatableLevel) :
     Except ActualRowEnvironmentError (List Env) :=
-  match scope with
-  | [] => .error .missingScope
-  | [outer] => checked.actualRowEnvironments [outer]
-  | outer :: remaining => do
-      let actualOuter ← checked.actualRowEnvironments [outer]
-      extendValidationRowEnvironments checked [outer]
-        actualOuter remaining
+  model.validationRowEnvironments checked.source.instantiatedRows scope
+
+/-- The same document over other cells: the occupancy and the cell index describe the old cells, so
+neither is kept, and the overlay scans its cells. -/
+@[reducible] def replacingCells (checked : CheckedDocument model) (cells : List CheckedCellPlacement) :
+    CheckedDocument model :=
+  { checked with
+    checkedCells := cells
+    occupancy? := none
+    cellIndex := Squash.mk ⟨none, fun _ same => nomatch same⟩ }
 
 /-- The document a later computation of one run reads: each listed nonrepeatable field's own placement
 replaced by the listed placement, or removed, so that field reads empty. Inside a run a completed target
@@ -524,13 +490,10 @@ and formal-read text only if the caller supplies them. The source data and rows 
 is read off `source` — `temporallyCoherent` — still describes the source document. -/
 def overlayNonrepeatableCells (checked : CheckedDocument model)
     (placements : List (FieldId × Option CheckedCellPlacement)) : CheckedDocument model :=
-  { checked with
-    checkedCells :=
-      (checked.checkedCells.filter fun placement =>
-        !(placement.address.path.isEmpty && placements.any (·.1 == placement.address.field))) ++
-      placements.filterMap fun (field, placement) =>
-        placement.map fun placement => { placement with address := { field, path := [] } }
-    occupancy? := none }
+  checked.replacingCells <| (checked.checkedCells.filter fun placement =>
+      !(placement.address.path.isEmpty && placements.any (·.1 == placement.address.field))) ++
+    placements.filterMap fun (field, placement) =>
+      placement.map fun placement => { placement with address := { field, path := [] } }
 
 /-- The document a later computation of a plan with repeatable targets reads: every placement of a
 `hidden` field removed, so a pending target reads empty at every row, and each completed placement put
@@ -539,17 +502,12 @@ the reasons there, a stale stored value never read and a placement rather than a
 same here. -/
 def overlayCells (checked : CheckedDocument model) (hidden : List FieldId)
     (placements : List CheckedCellPlacement) : CheckedDocument model :=
-  { checked with
-    checkedCells :=
-      overlayKept hidden placements checked.checkedCells ++ placements
-    occupancy? := none }
+  checked.replacingCells (overlayKept hidden placements checked.checkedCells ++ placements)
 
 /-- `overlayCells` with its hidden fields given as a key set built once by the caller. -/
 def overlayCellsWith (checked : CheckedDocument model) (hidden : KeySet)
     (placements : List CheckedCellPlacement) : CheckedDocument model :=
-  { checked with
-    checkedCells := overlayKeptWith hidden placements checked.checkedCells ++ placements
-    occupancy? := none }
+  checked.replacingCells (overlayKeptWith hidden placements checked.checkedCells ++ placements)
 
 theorem overlayCellsWith_eq (checked : CheckedDocument model) (hidden : List FieldId)
     (placements : List CheckedCellPlacement) :
@@ -598,6 +556,67 @@ theorem withComputationFilterRows_eq_levels (checked : CheckedDocument model) (r
     apply Bool.eq_iff_iff.mpr
     simp [List.any_eq_true, List.mem_flatMap, List.mem_filter, and_assoc]
 
+/-- The first placement at `address`. -/
+def placementAt? (checked : CheckedDocument model) (address : CellAddr) : Option CheckedCellPlacement :=
+  checked.checkedCells.find? fun placement => placement.address == address
+
+/-- The index a document holds, with what it was built from. -/
+abbrev CellIndexOf (checked : CheckedDocument model) :=
+  {index : Option (Thunk CheckedCellIndex) // ∀ built, index = some built →
+    built.get.cells = checked.checkedCells ∧ built.get.rows = checked.source.instantiatedRows}
+
+private def placementVia (checked : CheckedDocument model) (address : CellAddr) :
+    checked.CellIndexOf → Option CheckedCellPlacement
+  | ⟨some built, _⟩ => built.get.placementAt? address
+  | ⟨none, _⟩ => checked.placementAt? address
+
+private theorem placementVia_eq (checked : CheckedDocument model) (address : CellAddr)
+    (index : checked.CellIndexOf) : checked.placementVia address index = checked.placementAt? address := by
+  match index with
+  | ⟨some built, valid⟩ =>
+      simp only [placementVia]
+      rw [CheckedCellIndex.placementAt?_eq, (valid built rfl).1]
+      rfl
+  | ⟨none, _⟩ => rfl
+
+/-- `placementAt?` read from the document's cell index when it holds one. -/
+def placementAtIndexed? (checked : CheckedDocument model) (address : CellAddr) : Option CheckedCellPlacement :=
+  Quot.lift (checked.placementVia address)
+    (fun first second _ => by rw [placementVia_eq, placementVia_eq]) checked.cellIndex
+
+@[csimp] theorem placementAt?_eq_indexed : @placementAt? = @placementAtIndexed? := by
+  funext model checked address
+  unfold placementAtIndexed?
+  induction checked.cellIndex using Quot.ind with
+  | mk index => exact (placementVia_eq checked address index).symm
+
+/-- Whether the document instantiates `row`. -/
+def hasRow (checked : CheckedDocument model) (row : RowAddr) : Bool :=
+  checked.source.instantiatedRows.contains row
+
+private def hasRowVia (checked : CheckedDocument model) (row : RowAddr) : checked.CellIndexOf → Bool
+  | ⟨some built, _⟩ => built.get.hasRow row
+  | ⟨none, _⟩ => checked.hasRow row
+
+private theorem hasRowVia_eq (checked : CheckedDocument model) (row : RowAddr) (index : checked.CellIndexOf) :
+    checked.hasRowVia row index = checked.hasRow row := by
+  match index with
+  | ⟨some built, valid⟩ =>
+      simp only [hasRowVia]
+      rw [CheckedCellIndex.hasRow_eq, (valid built rfl).2]
+      rfl
+  | ⟨none, _⟩ => rfl
+
+/-- `hasRow` read from the document's cell index when it holds one. -/
+def hasRowIndexed (checked : CheckedDocument model) (row : RowAddr) : Bool :=
+  Quot.lift (checked.hasRowVia row) (fun first second _ => by rw [hasRowVia_eq, hasRowVia_eq]) checked.cellIndex
+
+@[csimp] theorem hasRow_eq_indexed : @hasRow = @hasRowIndexed := by
+  funext model checked row
+  unfold hasRowIndexed
+  induction checked.cellIndex using Quot.ind with
+  | mk index => exact (hasRowVia_eq checked row index).symm
+
 /-- Read a placement using the address declaration supplied by the validation gate. This common
 body is exposed so overlay laws can unfold the lookup without duplicating the two read views. -/
 def readValidatedAddress (checked : CheckedDocument model) (declaration : FlatFieldDecl)
@@ -606,7 +625,7 @@ def readValidatedAddress (checked : CheckedDocument model) (declaration : FlatFi
       declaration.repeatableScope address.path with
     | some overLimit => pure overLimit
     | none => throw (.incoherentRepeatableScope declaration.repeatableScope)
-  match checked.checkedCells.find? fun placement => placement.address == address with
+  match checked.placementAt? address with
   | some placement => pure placement.cell
   | none =>
       -- The over-repetition finding belongs to a stored row beyond capacity, so only the leading
@@ -614,7 +633,7 @@ def readValidatedAddress (checked : CheckedDocument model) (declaration : FlatFi
       -- such as an unmatched side's key-only row or a child of one, reads clean empty even beyond
       -- capacity (parallel-child capture, `full` document, 2026-10-14).
       let instantiated := ((repeatableAncestorRowsFor declaration.repeatableScope address.path).takeWhile
-        checked.source.instantiatedRows.contains).length
+        checked.hasRow).length
       pure ((checkAdmittedRawCell .empty).withOverRepetitionIf (overLimit &&
         model.addressOverLimit? (declaration.repeatableScope.take instantiated)
           (address.path.take instantiated) == some true))
@@ -623,7 +642,7 @@ def readValidatedAddress (checked : CheckedDocument model) (declaration : FlatFi
 physical ancestor rows is an addressing failure. -/
 def read (checked : CheckedDocument model) (address : CellAddr) :
     Except CheckedDocumentError CheckedCell := do
-  checked.readValidatedAddress (← validateCellAddress model checked.source.instantiatedRows address) address
+  checked.readValidatedAddress (← validateCellAddress model checked.hasRow address) address
 
 /-- Read a declared slot even when its row is absent. The field-fill grid (2026-10-03) requires a
 filter to read an absent declared cell as empty; this view leaves physical topology unchanged. -/
@@ -637,7 +656,7 @@ def filterReadWith (checked : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (address : CellAddr) :
     Except CheckedDocumentError CheckedCell := do
   let declaration ← validateCellAddressShape model address
-  if (repeatableAncestorRowsFor declaration.repeatableScope address.path).all checked.source.instantiatedRows.contains then
+  if (repeatableAncestorRowsFor declaration.repeatableScope address.path).all checked.hasRow then
     read address
   else
     checked.readValidatedAddress declaration address
@@ -645,7 +664,7 @@ def filterReadWith (checked : CheckedDocument model)
 /-- The stored text placed at one address, read from the placement that owns it, so an overlaid
 target reads its rendering; `none` where no placement or no text is placed. -/
 def storedTextAt (checked : CheckedDocument model) (address : CellAddr) : Option String :=
-  (checked.checkedCells.find? fun placement => placement.address == address).bind (·.storedText)
+  (checked.placementAt? address).bind (·.storedText)
 
 /-- Select stored text through the declaration's complete scope, so validation and computation
 read the same row-local spelling as their parsed-cell view. -/
@@ -671,7 +690,7 @@ a present-but-empty text carries `true` with no parsed text, and a rejection car
 def readStoredText (checked : CheckedDocument model) (address : CellAddr) :
     Except CheckedDocumentError (CheckedCell String) := do
   let declaration ←
-    validateCellAddress model checked.source.instantiatedRows address
+    validateCellAddress model checked.hasRow address
   if !declaration.mayStorePartialDateText then
     throw (.nonPartialDateField address)
   let cell ← checked.read address
@@ -684,13 +703,12 @@ def readStoredText (checked : CheckedDocument model) (address : CellAddr) :
 def readNumberFormalText (checked : CheckedDocument model)
     (address : CellAddr) :
     Except CheckedDocumentError (CheckedCell String) := do
-  let declaration ← validateCellAddress model checked.source.instantiatedRows address
+  let declaration ← validateCellAddress model checked.hasRow address
   match declaration.policy.kind with
   | .number _ => pure ()
   | _ => throw (.nonNumericField address)
   let cell ← checked.read address
-  let formalRead := (checked.checkedCells.find?
-    fun placement => placement.address == address).bind
+  let formalRead := (checked.placementAt? address).bind
       (fun placement => placement.numericFormalReadText)
   let textCell : CheckedCell String := {
     rawPresent := cell.rawPresent

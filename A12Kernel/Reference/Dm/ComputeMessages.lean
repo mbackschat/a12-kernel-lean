@@ -70,8 +70,7 @@ private def findingMessage (model : FlatModel) (patterns : PreparedFlatStringPat
     | .indexRequired => some IndexPreliminaryKind.mandatory.errorCode
     | .duplicateIndex => some IndexPreliminaryKind.unique.errorCode
     | cause =>
-      let placement? := checked.checkedCells.find? fun (placement : CheckedCellPlacement) =>
-        placement.address == finding.address
+      let placement? := checked.placementAt? finding.address
       some ((cause.fixedFormalErrorCode? <|> placement?.bind (recomputedFormalCode model patterns · cause)).getD
         s!"?{reprStr cause}")
   code?.map fun code => { pointer := renderPointer model (MessagePointer.ofCellAddr finding.address), code }

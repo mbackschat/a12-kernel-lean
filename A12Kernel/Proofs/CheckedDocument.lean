@@ -202,7 +202,7 @@ private theorem checkedDocument_actualRowEnvironment_properties
     environments.Nodup ∧
       ∀ environment ∈ environments,
         environment.map Prod.fst = scope := by
-  unfold CheckedDocument.actualRowEnvironments FlatModel.actualRowEnvironments at resolved
+  unfold CheckedDocument.actualRowEnvironments FlatModel.actualRowEnvironments FlatModel.actualRowEnvironmentsIn at resolved
   cases reversed : scope.reverse with
   | nil =>
       simp [reversed] at resolved
@@ -536,9 +536,10 @@ theorem checkedDocument_overlay_read_found
         (fun candidate => candidate.address == address) = some placement) :
     (checked.overlayNonrepeatableCells placements).read address = .ok placement.cell := by
   obtain ⟨cell, read⟩ := valid
-  unfold CheckedDocument.read CheckedDocument.readValidatedAddress at read ⊢
+  unfold CheckedDocument.read CheckedDocument.readValidatedAddress CheckedDocument.placementAt?
+    CheckedDocument.hasRow at read ⊢
   rw [found]
-  simp only [CheckedDocument.overlayNonrepeatableCells] at read ⊢
+  simp only [CheckedDocument.overlayNonrepeatableCells, CheckedDocument.replacingCells] at read ⊢
   revert read
   simp only [bind, Except.bind]
   split <;> (try split) <;> intro read <;>
@@ -554,9 +555,10 @@ theorem checkedDocument_overlay_read_absent
     (checked.overlayNonrepeatableCells placements).read { field, path := [] } =
       .ok (checkAdmittedRawCell .empty) := by
   obtain ⟨cell, read⟩ := valid
-  unfold CheckedDocument.read CheckedDocument.readValidatedAddress at read ⊢
+  unfold CheckedDocument.read CheckedDocument.readValidatedAddress CheckedDocument.placementAt?
+    CheckedDocument.hasRow at read ⊢
   rw [absent]
-  simp only [CheckedDocument.overlayNonrepeatableCells] at read ⊢
+  simp only [CheckedDocument.overlayNonrepeatableCells, CheckedDocument.replacingCells] at read ⊢
   revert read
   simp only [bind, Except.bind]
   split <;> (try split) <;> intro read <;>
@@ -628,7 +630,8 @@ theorem checkedDocument_overlay_read_congr
         (fun candidate => candidate.address == address) =
       checked.checkedCells.find? (fun candidate => candidate.address == address)) :
     (checked.overlayNonrepeatableCells placements).read address = checked.read address := by
-  unfold CheckedDocument.read CheckedDocument.readValidatedAddress
+  unfold CheckedDocument.read CheckedDocument.readValidatedAddress CheckedDocument.placementAt?
+    CheckedDocument.hasRow
   rw [same]
   rfl
 

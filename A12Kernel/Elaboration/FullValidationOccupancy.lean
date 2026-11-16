@@ -2,11 +2,18 @@ module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
 public import A12Kernel.Elaboration.Flat.Context
+public import A12Kernel.Elaboration.RowEnvironments
 public import A12Kernel.Semantics.GroupPresence
 
 public section
 
 namespace A12Kernel
+
+/-- One repeatable level's ungated full-validation row domain over its scope, computed when first read. -/
+structure FullValidationLevelRows where
+  level : RepeatableLevel
+  scope : List RepeatableLevel
+  rows : Thunk (Except ActualRowEnvironmentError (List Env))
 
 /-- Full validation's document-wide occupancy: the coordinates of every instantiated row and admitted
 stored field, and the first coordinates each root group dispatches. Every rule's row domain and every
@@ -17,6 +24,17 @@ and coordinates, which made full validation grow with the model's size cubed
 structure FullValidationOccupancy where
   occupied : List (List Nat)
   dispatched : List (GroupPath × List Nat)
+  /-- The occupied prefixes, the rows by level and each root's dispatched first coordinates, indexed
+  for the level domains: computed over the lists, each level's domain scanned the whole document. -/
+  prefixSlots : Nat
+  prefixes : Array (List (List Nat))
+  rowSlots : Nat
+  rowsByLevel : Array (List RowAddr)
+  rootSets : List (GroupPath × KeySet)
+  /-- Every repeatable level's domain, filed by level: a full-validation read of a repeatable cell asks
+  for its level's domain, which costs the document's rows and occupancy whenever it is computed. -/
+  levelSlots : Nat
+  levels : Array (List FullValidationLevelRows)
 
 namespace FullValidationOccupancy
 
@@ -56,23 +74,70 @@ def dispatchedOf (model : FlatModel) (rows : List RowAddr) (cells : List Checked
 def roots (model : FlatModel) : List GroupPath :=
   (model.repeatableGroups.map (·.path.take 1)).eraseDups
 
+/-- Every prefix of every occupied coordinate, the empty one included. -/
+def prefixesOf (occupied : List (List Nat)) : List (List Nat) :=
+  occupied.flatMap fun coordinates => (List.range (coordinates.length + 1)).map coordinates.take
+
+theorem any_isPrefixOf_eq (occupied : List (List Nat)) (path : List Nat) :
+    occupied.any (path.isPrefixOf ·) = (prefixesOf occupied).contains path := by
+  rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem]
+  simp only [prefixesOf, List.mem_flatMap, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨coordinates, member, isPrefix⟩
+    have leading := List.isPrefixOf_iff_prefix.mp isPrefix
+    exact ⟨coordinates, member, path.length, by have := leading.length_le; omega,
+      (List.prefix_iff_eq_take.mp leading).symm⟩
+  · rintro ⟨coordinates, member, depth, _, rfl⟩
+    exact ⟨coordinates, member, List.isPrefixOf_iff_prefix.mpr (List.take_prefix depth coordinates)⟩
+
+/-- The rows at `level`, read from their slot. -/
+def rowsIn (table : Array (List RowAddr)) (slots : Nat) (level : RepeatableLevel) : List RowAddr :=
+  (table.getD (level % slots) []).filter (·.group == level)
+
+/-- Whether `path` is an occupied prefix, read from its slot. -/
+def prefixIn (table : Array (List (List Nat))) (slots : Nat) (path : List Nat) : Bool :=
+  (table.getD ((hash path).toNat % slots) []).contains path
+
+/-- Whether `root` dispatches the first coordinate `first`, read from its key set when one is held. -/
+def rootIn (sets : List (GroupPath × KeySet)) (dispatched : GroupPath → List Nat) (root : GroupPath)
+    (first : Nat) : Bool :=
+  match sets.lookup root with
+  | some set => set.contains first
+  | none => (dispatched root).contains first
+
+/-- The level domains `of` files: each level's ungated full-validation domain over its group's scope. -/
+def levelRowsOf (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement)
+    (prefixes : Array (List (List Nat))) (prefixSlots : Nat) (rowsByLevel : Array (List RowAddr))
+    (rowSlots : Nat) (rootSets : List (GroupPath × KeySet)) : List FullValidationLevelRows :=
+  model.repeatableGroups.map fun group =>
+    let scope := model.repeatableScopeForGroupPath group.path
+    { level := group.level, scope
+      rows := Thunk.mk fun _ =>
+        model.fullValidationRowEnvironmentsBy rows (rowsIn rowsByLevel rowSlots) (prefixIn prefixes prefixSlots)
+          (rootIn rootSets (dispatchedOf model rows cells)) scope true }
+
 /-- The occupancy of `cells` and `rows` in `model`, dispatched from every root `roots` names. -/
 @[expose] def of (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
-    FullValidationOccupancy where
-  occupied := occupiedOf model rows cells
-  dispatched := (roots model).map fun root => (root, dispatchedOf model rows cells root)
+    FullValidationOccupancy :=
+  let occupied := occupiedOf model rows cells
+  let dispatched := (roots model).map fun root => (root, dispatchedOf model rows cells root)
+  let prefixList := prefixesOf occupied
+  let prefixSlots := prefixList.length + 1
+  let prefixes := slotted prefixSlots (fun path => (hash path).toNat) prefixList
+  let rowSlots := rows.length + 1
+  let rowsByLevel := slotted rowSlots (·.group) rows
+  let rootSets := dispatched.map fun entry => (entry.1, KeySet.of entry.2)
+  let levels := levelRowsOf model rows cells prefixes prefixSlots rowsByLevel rowSlots rootSets
+  { occupied, dispatched, prefixSlots, prefixes, rowSlots, rowsByLevel, rootSets
+    levelSlots := levels.length + 1
+    levels := slotted (levels.length + 1) (·.level) levels }
 
 theorem of_occupied (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
     (of model rows cells).occupied = occupiedOf model rows cells := rfl
 
-/-- A dispatch the occupancy holds is the dispatch it stands for. -/
-theorem of_dispatched_lookup {model : FlatModel} {rows : List RowAddr} {cells : List CheckedCellPlacement}
-    {root : GroupPath} {found : List Nat}
-    (lookup : (of model rows cells).dispatched.lookup root = some found) :
-    found = dispatchedOf model rows cells root := by
-  change ((roots model).map fun root => (root, dispatchedOf model rows cells root)).lookup root =
-    some found at lookup
-  generalize roots model = candidates at lookup
+private theorem lookup_map_pair {candidates : List GroupPath} {value : GroupPath → β} {root : GroupPath}
+    {found : β} (lookup : (candidates.map fun root => (root, value root)).lookup root = some found) :
+    found = value root := by
   induction candidates with
   | nil => simp at lookup
   | cons candidate rest ih =>
@@ -82,6 +147,54 @@ theorem of_dispatched_lookup {model : FlatModel} {rows : List RowAddr} {cells : 
         exact lookup.symm
       · simp only [List.map_cons, List.lookup, beq_false_of_ne same] at lookup
         exact ih lookup
+
+/-- A dispatch the occupancy holds is the dispatch it stands for. -/
+theorem of_dispatched_lookup {model : FlatModel} {rows : List RowAddr} {cells : List CheckedCellPlacement}
+    {root : GroupPath} {found : List Nat}
+    (lookup : (of model rows cells).dispatched.lookup root = some found) :
+    found = dispatchedOf model rows cells root := by
+  change ((roots model).map fun root => (root, dispatchedOf model rows cells root)).lookup root =
+    some found at lookup
+  exact lookup_map_pair lookup
+
+/-- The domain of `scope`'s deepest level, when it was computed over `scope` itself. -/
+def levelRows? (occupancy : FullValidationOccupancy) (scope : List RepeatableLevel) :
+    Option (Except ActualRowEnvironmentError (List Env)) := do
+  let deepest ← scope.getLast?
+  let entry ← (occupancy.levels.getD (deepest % occupancy.levelSlots) []).find? (·.level == deepest)
+  if entry.scope == scope then some entry.rows.get else none
+
+/-- A domain the occupancy holds is the ungated full-validation domain it stands for. -/
+theorem of_levelRows? {model : FlatModel} {rows : List RowAddr} {cells : List CheckedCellPlacement}
+    {scope : List RepeatableLevel} {found : Except ActualRowEnvironmentError (List Env)}
+    (lookup : (of model rows cells).levelRows? scope = some found) :
+    found = model.fullValidationRowEnvironmentsWith rows (occupiedOf model rows cells)
+      (dispatchedOf model rows cells) scope true := by
+  simp only [levelRows?, of, Option.bind_eq_bind, Option.bind_eq_some_iff] at lookup
+  obtain ⟨_, _, entry, entryFound, settled⟩ := lookup
+  have member := mem_of_mem_slotted (List.mem_of_find?_eq_some entryFound)
+  split at settled
+  · next sameScope =>
+      cases settled
+      simp only [levelRowsOf, List.mem_map] at member
+      obtain ⟨group, _, rfl⟩ := member
+      rw [← beq_iff_eq.mp sameScope]
+      show model.fullValidationRowEnvironmentsBy _ _ _ _ _ true = model.fullValidationRowEnvironmentsBy _ _ _ _ _ true
+      congr 1
+      · funext level
+        exact slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows
+      · funext path
+        rw [any_isPrefixOf_eq]
+        exact slotted_contains _ (Nat.succ_pos _) _ path
+      · funext root first
+        unfold rootIn
+        split
+        · next set found =>
+            rw [List.map_map] at found
+            rw [lookup_map_pair (value := fun root => KeySet.of (dispatchedOf model rows cells root)) found,
+              KeySet.contains_of]
+        · rfl
+  · cases settled
 
 end FullValidationOccupancy
 

@@ -79,7 +79,7 @@ def validationCellAfterApplication
       else
         let physical :=
           (repeatableAncestorRowsFor declaration.repeatableScope path).all
-            destination.source.instantiatedRows.contains
+            destination.hasRow
         if physical then
           destination.read address |>.mapError .document
         else
@@ -129,7 +129,7 @@ private def withCreatedAncestors
     (rows : List RowAddr) :
     NumericComputationApplicationProjection model :=
   let newlyCreated := rows.filter fun row =>
-    !projection.destination.source.instantiatedRows.contains row &&
+    !projection.destination.hasRow row &&
       !projection.createdRows.contains row
   { projection with
     createdRows := projection.createdRows ++ newlyCreated }

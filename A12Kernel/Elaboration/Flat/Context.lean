@@ -81,4 +81,17 @@ def FlatModel.groupCoordinates (model : FlatModel)
     | none => 1
     | some group => (environment.lookup group.level).getD 1
 
+/-- `groupCoordinates` through the model's tables: occupancy asks it for every row and cell of a
+document, and the scan of the repeatable groups per depth made that cost cells × groups (scaling guard,
+2026-11-16). -/
+def FlatModel.groupCoordinatesFast (model : FlatModel) (path : GroupPath) (environment : Env) : List Nat :=
+  (List.range path.length).map fun depth =>
+    match (model.repeatableGroupsAtPath (path.take (depth + 1))).head? with
+    | none => 1
+    | some group => (environment.lookup group.level).getD 1
+
+@[csimp] theorem FlatModel.groupCoordinates_eq_fast : @FlatModel.groupCoordinates = @FlatModel.groupCoordinatesFast := by
+  funext model path environment
+  simp only [groupCoordinates, groupCoordinatesFast, repeatableGroupsAtPath_eq, List.head?_filter]
+
 end A12Kernel

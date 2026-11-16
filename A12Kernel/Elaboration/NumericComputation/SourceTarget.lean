@@ -25,7 +25,7 @@ namespace CheckedDocument
 def numericTargetPlacementStateAt
     (checked : CheckedDocument model) (address : CellAddr) :
     NumericTargetState :=
-  match checked.checkedCells.find? fun cell => cell.address == address with
+  match checked.placementAt? address with
   | none => .absent
   | some cell =>
       match cell.numericInput with
