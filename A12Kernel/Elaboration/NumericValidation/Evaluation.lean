@@ -343,12 +343,14 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
         | .checked document => pure document
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.selection.group.path)
       let observation ← source.selection.observeDocument document context.outer .validation
+        context.selectedPreliminary?
       pure ((source.projection.observe observation).toValidationArithmetic)
   | .indexed source => do
       let document ← match context.input with
         | .checked document => pure document
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.group.path)
       let observation ← source.toCheckedSemanticIndexSource.observeDocument document context.outer .validation
+        context.selectedPreliminary?
       pure ((observation.asDirectNumericComparisonOperand source.field.info).toValidationArithmetic)
   | .temporalExpression source => do
       let fields ← temporalNumericFields source context

@@ -45,6 +45,11 @@ structure AddressedValidationEvaluationContext (model : FlatModel) where
   ([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join),
   `group-target` and `group-level`). -/
   unindexed : List RepeatableLevel := []
+  /-- The selected index preliminary of an index field for keyed reads of the `.checked` input's
+  document: a full-validation driver supplies its document's `SelectedIndexPreliminaries`, derived once
+  per document, and without one each read derives its own. -/
+  selectedPreliminary? :
+    Option (FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) := none
 
 namespace AddressedValidationEvaluationContext
 

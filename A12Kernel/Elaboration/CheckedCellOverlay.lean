@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
+public import A12Kernel.Elaboration.CheckedCellIndex
 public import A12Kernel.FieldBuckets
 
 public section
@@ -26,15 +27,18 @@ def overlayKept (hidden : List FieldId) (placements : List CheckedCellPlacement)
 
 /-- `overlayKept` reading the hidden fields from a key set and the placements' addresses from a slot table,
 each sized by its own entries: sized by the largest field id, every call cost the model's whole id range,
-once per document for the index preliminary and the required findings (2026-11-16). -/
+once per document for the index preliminary and the required findings (2026-11-16). The placements are
+filed by their whole address, since filed by field every cell of a field scanned that field's placements,
+which made an overlay of a document's cells grow with its rows squared (scaling guard `selected`,
+2026-11-16). -/
 def overlayKeptIndexed (hidden : List FieldId) (placements : List CheckedCellPlacement)
     (cells : List CheckedCellPlacement) : List CheckedCellPlacement :=
   let hiddenSet := KeySet.of hidden
   let slots := placements.length + 1
-  let placedAt := slotted slots (·.address.field) placements
+  let placedAt := slotted slots (·.address.slotKey) placements
   cells.filter fun placement =>
     !hiddenSet.contains placement.address.field &&
-      ((placedAt.getD (placement.address.field % slots) []).filter (·.address == placement.address)).isEmpty
+      ((placedAt.getD (placement.address.slotKey % slots) []).filter (·.address == placement.address)).isEmpty
 
 @[csimp] theorem overlayKept_eq_indexed : @overlayKept = @overlayKeptIndexed := by
   funext hidden placements cells

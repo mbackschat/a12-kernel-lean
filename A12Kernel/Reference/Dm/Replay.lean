@@ -258,9 +258,6 @@ through `registry`, the host's factories. -/
   let input := match preliminary with
     | some (.ok staged) => some (FullValidationInput.ofPreliminary staged)
     | _ => none
-  let referenceInputs := Thunk.mk fun _ => match preliminary with
-    | some (.ok staged) => staged.messageReferenceInputs.toOption
-    | _ => none
   -- The Kernel's messages are filed by attribution once per document rather than filtered per rule.
   let kernelAt := Filed.of attributionKey kernel
   let referencesAt := Filed.of (attributionKey ·.message) kernelReferences
@@ -290,7 +287,7 @@ through `registry`, the host's factories. -/
               | .parallel parallel, _ => some (replayParallelReferences model.flat document parallel
                   (referencesAt.get key) (some world) registry)
               | .ordinary ordinary, some fired => some (replayReferences model.flat document ordinary fired
-                  (referencesAt.get key) input referenceInputs.get)
+                  (referencesAt.get key) input (input.bind (·.references.get.toOption)))
               | .ordinary _, none => none
             { rule, status := .matched, references }
 

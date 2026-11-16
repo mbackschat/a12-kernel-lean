@@ -132,16 +132,23 @@ private def CheckedDocument.indexCandidates
       }
     }
 
-private def CheckedIndexCandidates.parentPaths
-    (candidates : List CheckedIndexCandidate) : List (List Nat) :=
-  candidates.foldl (fun parents candidate =>
-    let parent := candidate.address.path.dropLast
-    if parents.contains parent then parents else parents ++ [parent]) []
-
-private def RowAddrs.parentPaths (rows : List RowAddr) : List (List Nat) :=
-  rows.foldl (fun parents row =>
-    let parent := row.path.dropLast
-    if parents.contains parent then parents else parents ++ [parent]) []
+/-- The elements of `xs` grouped by their parent path, the groups in the order their first element appears
+and each group's elements in order. The parents are filed by hash: listing the distinct parents by
+scanning those seen so far, and then filtering every element per parent, made an index's preliminary
+grow with its parent rows squared (scaling guard `selected`, 2026-11-16). -/
+private def byParent (parentOf : α → List Nat) (xs : List α) : List (List α) := Id.run do
+  let slots := xs.length + 1
+  let mut positions : Array (List (List Nat × Nat)) := Array.replicate slots []
+  let mut groups : Array (Array α) := #[]
+  for x in xs do
+    let parent := parentOf x
+    let slot := (hash parent).toNat % slots
+    match ((positions.getD slot []).find? (·.1 == parent)) with
+    | some (_, position) => groups := groups.modify position (·.push x)
+    | none =>
+        positions := positions.modify slot ((parent, groups.size) :: ·)
+        groups := groups.push #[x]
+  return groups.toList.map (·.toList)
 
 private def FlatFieldDecl.indexDefaultStored? (declaration : FlatFieldDecl) :
     Option String :=
@@ -166,9 +173,7 @@ private def CheckedDocument.indexDefaultsForGroup
           match declaration.indexDefaultStored? with
           | none => []
           | some stored =>
-              let rows := checked.source.rowsAtLevel group.level
-              RowAddrs.parentPaths rows |>.filterMap fun parent =>
-                match rows.filter fun row => row.path.dropLast == parent with
+              byParent (·.path.dropLast) (checked.source.rowsAtLevel group.level) |>.filterMap fun
                 | [row] =>
                     let address : CellAddr :=
                       { field := declaration.id, path := row.path }
@@ -198,11 +203,9 @@ def CheckedDocument.indexCacheDefaults (checked : CheckedDocument model) : List 
       | .empty | .unknown _ => true
       | _ => false
 
-private def indexFindingsForParent
-    (candidates : List CheckedIndexCandidate) (parent : List Nat) :
+/-- The findings of the candidates under one parent. -/
+private def indexFindingsForParent (selected : List CheckedIndexCandidate) :
     List IndexPreliminaryFinding :=
-  let selected := candidates.filter fun candidate =>
-    candidate.address.path.dropLast == parent
   let results := evalRepetitionNotUnique (selected.map (·.resolved))
   (selected.zip results).filterMap fun pair =>
     match pair.1.resolved.key, pair.2.verdict with
@@ -213,8 +216,7 @@ private def indexFindingsForParent
 private def indexFindingsForGroup
     (candidates : List CheckedIndexCandidate) :
     List IndexPreliminaryFinding :=
-  (CheckedIndexCandidates.parentPaths candidates).flatMap
-    (indexFindingsForParent candidates)
+  (byParent (·.address.path.dropLast) candidates).flatMap indexFindingsForParent
 
 private def CheckedDocument.indexFindings
     (checked : CheckedDocument model)
@@ -352,21 +354,6 @@ def groupPresenceInput (preliminary : CheckedIndexPreliminary model)
 
 end CheckedIndexPreliminary
 
-/-- Full validation's inputs for one document: the staged preliminary, and the document its authored
-reads see (`computationInput`) carrying its full-validation occupancy. Both depend on the document
-alone, so a caller running many rules builds them once (`ofPreliminary`): built per rule, and the
-document per row, they made full validation grow with the model's size cubed
-([performance programme](../../docs/PLAN.md#performance-and-scalability)). -/
-structure FullValidationInput (model : FlatModel) where
-  preliminary : CheckedIndexPreliminary model
-  document : CheckedDocument model
-
-/-- Full validation's inputs over a staged full preliminary. -/
-def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary model) :
-    FullValidationInput model where
-  preliminary
-  document := preliminary.computationInput.withFullValidationOccupancy
-
 /-- The rows whose group holds a field `counts` names, a row of no repeatable group kept. -/
 def FlatModel.countedContentRows (model : FlatModel) (counts : FieldId → Bool) (rows : List RowAddr) :
     List RowAddr :=
@@ -398,13 +385,15 @@ namespace CheckedDocument
 `IndexPreliminaryKind.cause` produces. Both preliminaries derive from this view, so one derived from a
 prepared view reproduces the findings of its base: read back as unknown, a duplicate would hide its
 collision from an indexed selection (spec/07 §4) and an empty key would no longer draw its mandatory
-finding. -/
+finding. The view carries its cell index and full-validation occupancy, as a preliminary's keyed reads
+read its cells and test their rows against its domain: an overlay drops both, and without them each read
+scanned the cells and derived the domain (scaling guard `selected`, 2026-11-16). -/
 private def withoutIndexFindings (checked : CheckedDocument model) : CheckedDocument model :=
   let generated (cause : FormalCause) :=
     [IndexPreliminaryKind.mandatory, .unique].any (·.cause == cause)
-  checked.overlayCells [] (checked.checkedCells.map fun placement =>
+  (checked.overlayCells [] (checked.checkedCells.map fun placement =>
     { placement with cell := { placement.cell with
-        findings := placement.cell.findings.filter (!generated ·) } })
+        findings := placement.cell.findings.filter (!generated ·) } })).withCellIndex.withFullValidationOccupancy
 
 private def applyIndexPreliminaryForGroups
     (checked : CheckedDocument model)
@@ -465,6 +454,49 @@ def applyComputationIndexPreliminary (checked : CheckedDocument model)
     (contentField := some referenced)
 
 end CheckedDocument
+
+/-- A document's selected full-call preliminaries, `applySelectedFullIndexPreliminary` of one field, for its
+keyed reads. Each read derived its own over the whole document, so a rule reading a key per row grew with
+the document's rows squared, and with that derivation's own scans cubed (scaling guard `selected`,
+2026-11-16). `of` derives one per declared index field on first use, and
+`SelectedIndexPreliminaries.get_eq` ties every answer to the per-read derivation. -/
+structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
+  get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)
+  get_eq : get = fun field => checked.applySelectedFullIndexPreliminary [field]
+
+/-- Each field with its preliminary, derived on first use. -/
+private def selectedThunks (checked : CheckedDocument model) (fields : List FieldId) :
+    List (FieldId × Thunk (Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model))) :=
+  fields.map fun field => (field, Thunk.mk fun _ => checked.applySelectedFullIndexPreliminary [field])
+
+private def selectedAnswer (checked : CheckedDocument model) (field : FieldId) :
+    Option (FieldId × Thunk (Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model))) →
+      Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)
+  | some (_, thunk) => thunk.get
+  | none => checked.applySelectedFullIndexPreliminary [field]
+
+private theorem selectedAnswer_find (checked : CheckedDocument model) (field : FieldId) :
+    ∀ fields, selectedAnswer checked field ((selectedThunks checked fields).find? (·.1 == field)) =
+      checked.applySelectedFullIndexPreliminary [field]
+  | [] => rfl
+  | first :: rest => by
+      by_cases same : first = field
+      · subst same
+        simp [selectedThunks, selectedAnswer, Thunk.get]
+      · have := selectedAnswer_find checked field rest
+        have miss : (first == field) = false := beq_eq_false_iff_ne.mpr same
+        simpa [selectedThunks, List.find?_cons, miss] using this
+
+def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
+  let entries := selectedThunks checked (model.repeatableGroups.filterMap (·.indexField))
+  let slots := entries.length + 1
+  let table := slotted slots (·.1) entries
+  { get := fun field => selectedAnswer checked field ((table.getD (field % slots) []).find? (·.1 == field))
+    get_eq := by
+      funext field
+      rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+        (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
+      exact selectedAnswer_find checked field _ }
 
 private def FlatModel.hasRelevantEntityPath (model : FlatModel)
     (path : List String) : Bool :=

@@ -104,8 +104,12 @@ private def associationAt (model : FlatModel) (address : CellAddr)
 private def populationForScope (checked : CheckedDocument model)
     (relevance : ValidationRelevanceScope) :
     Except CheckedMessageCacheError (List MessageCachePopulationEntry) := do
+  -- Filed by field id: finding each placed cell's name in the list cost the document's cells times the
+  -- model's fields.
   let names := model.messageFieldNames
-  let mut population := []
+  let nameSlots := names.length + 1
+  let nameAt := slotted nameSlots (·.1) names
+  let mut population : Array MessageCachePopulationEntry := #[]
   for row in checked.source.instantiatedRows do
     let some group := model.repeatableGroupAtLevel? row.group
       | throw (.unknownGroup row.group)
@@ -119,22 +123,22 @@ private def populationForScope (checked : CheckedDocument model)
       | .partialSet entities => entities.any (·.touchesGroup model group.path environment)
     if maximum > 1 && !overLimit && relevant then
       let coordinates ← fullCoordinates model group.path (scope.zip row.path)
-      population := population ++ [{ hash := messageIdentifierHash ("/" ++ String.intercalate "/" group.path) coordinates }]
+      population := population.push { hash := messageIdentifierHash ("/" ++ String.intercalate "/" group.path) coordinates }
   for placement in checked.checkedCells do
     let declaration ← model.lookupUniqueId placement.address.field |>.mapError .model
     let environment := declaration.repeatableScope.zip placement.address.path
     if !relevance.coversCell model declaration.path environment then continue
     if !placement.cell.rawPresent || (placement.storedText.getD "").isEmpty then continue
     if !placement.cell.findings.isEmpty then continue
-    let some (_, name) := names.find? (·.1 == declaration.id)
+    let some (_, name) := (nameAt.getD (declaration.id % nameSlots) []).find? (·.1 == declaration.id)
       | throw (.missingInternalName declaration.id)
     let coordinates ← fullCoordinates model declaration.path
       (declaration.repeatableScope.zip placement.address.path)
-    population := population ++ [{
+    population := population.push {
       hash := messageIdentifierHash name coordinates
       association := (checked.messageKeyAt? placement.address).bind
-        (associationAt model placement.address) }]
-  return population
+        (associationAt model placement.address) }
+  return population.toList
 
 /-- Full-validation population before index defaults and generated findings. Unrelated admitted fields and in-capacity group placeholders retain their hash contribution. -/
 @[no_expose] def CheckedDocument.messageCachePopulation (checked : CheckedDocument model) :

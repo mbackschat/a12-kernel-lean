@@ -15,7 +15,7 @@ namespace CheckedDocument
 computed it. -/
 def validationOccupiedCoordinates (checked : CheckedDocument model) : List (List Nat) :=
   match checked.occupancy? with
-  | some occupancy => occupancy.val.occupied
+  | some occupancy => occupancy.get.val.occupied
   | none => FullValidationOccupancy.occupiedOf model checked.source.instantiatedRows checked.checkedCells
 
 theorem validationOccupiedCoordinates_eq (checked : CheckedDocument model) :
@@ -23,7 +23,7 @@ theorem validationOccupiedCoordinates_eq (checked : CheckedDocument model) :
       FullValidationOccupancy.occupiedOf model checked.source.instantiatedRows checked.checkedCells := by
   unfold validationOccupiedCoordinates
   split
-  · next occupancy _ => rw [occupancy.property, FullValidationOccupancy.of_occupied]
+  · next occupancy _ => rw [occupancy.get.property, FullValidationOccupancy.of_occupied]
   · rfl
 
 /-- Root-content dispatch includes explicit repeated rows and admitted stored fields
@@ -32,7 +32,7 @@ validation computed it. -/
 def validationDispatchedRoots (checked : CheckedDocument model)
     (root : GroupPath) : List Nat :=
   match checked.occupancy? with
-  | some occupancy => match occupancy.val.dispatched.lookup root with
+  | some occupancy => match occupancy.get.val.dispatched.lookup root with
     | some found => found
     | none =>
         FullValidationOccupancy.dispatchedOf model checked.source.instantiatedRows checked.checkedCells root
@@ -46,7 +46,7 @@ theorem validationDispatchedRoots_eq (checked : CheckedDocument model) (root : G
   · next occupancy _ =>
       split
       · next found lookup =>
-          rw [occupancy.property] at lookup
+          rw [occupancy.get.property] at lookup
           exact FullValidationOccupancy.of_dispatched_lookup lookup
       · rfl
   · rfl
@@ -81,7 +81,7 @@ def fullValidationRowEnvironmentsCached (checked : CheckedDocument model)
   let computed := fun _ : Unit => model.fullValidationRowEnvironmentsWith checked.source.instantiatedRows
     checked.validationOccupiedCoordinates checked.validationDispatchedRoots scope ungated
   match checked.occupancy? with
-  | some occupancy => match occupancy.val.levelRows? scope ungated with
+  | some occupancy => match occupancy.get.val.levelRows? scope ungated with
     | some found => found
     | none => computed ()
   | none => computed ()
@@ -94,7 +94,7 @@ def fullValidationRowEnvironmentsCached (checked : CheckedDocument model)
   · next occupancy _ =>
       split
       · next found lookup =>
-          rw [occupancy.property] at lookup
+          rw [occupancy.get.property] at lookup
           rw [FullValidationOccupancy.of_levelRows? lookup, fullValidationRowEnvironments,
             validationOccupiedCoordinates_eq]
           congr 1
@@ -107,6 +107,38 @@ def fullValidationRowEnvironmentsCached (checked : CheckedDocument model)
 def fullValidationRows (checked : CheckedDocument model) (scope : List RepeatableLevel) :
     Except ActualRowEnvironmentError (List Env) :=
   checked.fullValidationRowEnvironments scope true
+
+/-- Whether the ungated domain of `scope` holds `environment`. -/
+def fullValidationRowsContain (checked : CheckedDocument model) (scope : List RepeatableLevel)
+    (environment : Env) : Except ActualRowEnvironmentError Bool :=
+  (checked.fullValidationRows scope).map (·.contains environment)
+
+/-- `fullValidationRowsContain` testing the occupancy's set of the level's rows: a read tested its row
+against the level's whole list, which made a rule reading a cell per row grow with the rows squared
+(scaling guard `selected`, 2026-11-16). -/
+def fullValidationRowsContainCached (checked : CheckedDocument model) (scope : List RepeatableLevel)
+    (environment : Env) : Except ActualRowEnvironmentError Bool :=
+  match checked.occupancy? with
+  | some occupancy => match occupancy.get.val.levelContains? scope environment with
+    | some found => found
+    | none => (checked.fullValidationRows scope).map (·.contains environment)
+  | none => (checked.fullValidationRows scope).map (·.contains environment)
+
+@[csimp] theorem fullValidationRowsContain_eq_cached :
+    @fullValidationRowsContain = @fullValidationRowsContainCached := by
+  funext model checked scope environment
+  unfold fullValidationRowsContain fullValidationRowsContainCached
+  split
+  · next occupancy same =>
+      split
+      · next found lookup =>
+          rw [FullValidationOccupancy.levelContains?_eq, Option.map_eq_some_iff] at lookup
+          obtain ⟨rows, held, rfl⟩ := lookup
+          rw [fullValidationRows, fullValidationRowEnvironments_eq_cached, fullValidationRowEnvironmentsCached,
+            same]
+          simp only [held]
+      · rfl
+  · rfl
 
 /-- The nested coordinates a parallel rule visits below its joined group at depth `joinedDepth`, inside
 the joined row whose group coordinates are `stem`, for an error field in `errorGroup`. They follow the
@@ -138,8 +170,8 @@ def fullValidationRead (checked : CheckedDocument model) (address : CellAddr) :
   | .error (.missingRow row) =>
       let admitted := do
         let declaration ← (model.lookupUniqueId address.field).toOption
-        let rows ← (checked.fullValidationRows declaration.repeatableScope).toOption
-        pure (rows.contains (declaration.repeatableScope.zip address.path))
+        (checked.fullValidationRowsContain declaration.repeatableScope
+          (declaration.repeatableScope.zip address.path)).toOption
       if admitted == some true then checked.readDeclared address else .error (.missingRow row)
   | result => result
 

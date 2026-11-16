@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.ValidationRule
 import all A12Kernel.Elaboration.ValidationRule
 import all A12Kernel.Elaboration.ValidationRule.Execution
+import all A12Kernel.Elaboration.ValidationRule.PartialExecution
 
 @[expose] public section
 

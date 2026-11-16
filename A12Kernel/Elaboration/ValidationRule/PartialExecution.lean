@@ -1,0 +1,284 @@
+module
+
+public import A12Kernel.Elaboration.ValidationRule.Execution
+
+@[expose] public section
+
+/-! # Partial-call execution of checked resolved validation rules
+
+A partial call evaluates a checked rule over the call's relevance-normalized preliminary view: a filtered
+rule skips before plan construction, an error path outside the relevant set skips before condition reads,
+and an admitted row maps only nonrelevant supported leaves to semantic UNKNOWN. Full-call execution and
+the steps both share live in [execution](Execution.lean).
+-/
+
+namespace A12Kernel
+
+namespace CheckedResolvedValidationRule
+
+private def partialMessageReferenceInputs (preliminary : CheckedPartialPreliminary model) :
+    Except OrdinaryRepeatableRuleEvaluationError MessageReferenceInputs :=
+  preliminary.messageReferenceInputs |>.mapError .messageCache
+
+/-- The addressed context of one partial instance, before any custom-condition callbacks. -/
+def _root_.A12Kernel.CheckedPartialPreliminary.addressedValidationContext
+    (preliminary : CheckedPartialPreliminary model) (environment : Env)
+    (world : Option World := none) : AddressedValidationEvaluationContext model := {
+  scalar := {
+    fields := { preliminary.index.base.flatContext with world }
+    groups := GroupPresenceContext.unavailable
+  }
+  outer := environment
+  input := .partialView preliminary.index.base (partialValidationAddressedCell? preliminary)
+}
+
+/-- The relevance-aware verdict of `condition` at `environment` in a partial call. Reached temporal
+faults stay distinct from structural errors, for the caller's runtime-failure handler. -/
+def _root_.A12Kernel.ValidationCondition.evalPartialAddressedResult (condition : ValidationCondition model)
+    (preliminary : CheckedPartialPreliminary model)
+    (context : AddressedValidationEvaluationContext model) (environment : Env)
+    (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult) :
+    Except (Sum OrdinaryRepeatableRuleEvaluationError ScalarTemporalEvaluationFault) Verdict :=
+  let checked := preliminary.index.base
+  let scope := preliminary.relevance
+  let isRelevant : FlatRelevance := fun field =>
+    scope.coversField model field environment
+  let resolveGroup (groupPath : GroupPath) (current : Env) :=
+    (preliminary.groupPresenceInput groupPath current false).mapError .group
+  let liftLeafError : Sum CheckedAddressingError ScalarTemporalEvaluationFault →
+      Sum (Sum OrdinaryRepeatableRuleEvaluationError ScalarTemporalEvaluationFault)
+        ScalarTemporalEvaluationFault := fun
+    | .inl error => .inl (.inl (.conditionAddressing error))
+    | .inr fault => .inr fault
+  condition.evalWithTemporalResult context.scalar isRelevant (fun leaf =>
+      match leaf.evalAddressedPartial? context scope isRelevant resolveGroup repetitionNotUniqueResult? with
+      | some result => result.mapError (fun error => .inl (.conditionAddressing error))
+      | none => .error (.inl .unsupportedCondition)) (.error (.inl .unsupportedCondition))
+      (onTemporalValueFailure := fun fault => .error (.inr fault))
+      (leafRuntimeFault? := fun
+        | .inl (.conditionAddressing error) => ValidationCondition.ruleRuntimeFailure? error
+        | _ => none)
+      (firstFilledResult := fun comparison =>
+        match comparison.evaluatePartial? checked environment context.scalar.fields scope context.readPartialCell with
+        | none => .error (.inl (.inl .unsupportedCondition))
+        | some result => result.mapError liftLeafError)
+      (temporalPartialResult? := fun leaf =>
+        (leaf.evalTemporalPartialResult? context scope (some resolveGroup)).map
+          (Except.mapError liftLeafError))
+      (numericResult := fun comparison =>
+        match comparison.evalAddressedPartialResult? context scope isRelevant resolveGroup with
+        | none => .error (.inl (.inl (.conditionAddressing .temporalUnavailable)))
+        | some result => result.mapError liftLeafError)
+      (customResult := fun name => (context.scalar.customResult name).mapError
+        (fun error => .inl (.conditionAddressing (.customCondition error))))
+
+/-- Evaluate an already-admitted partial instance at a derived target path. The caller owns filtering, relevance admission, and path construction; this helper owns leaf evaluation and message emission. -/
+private def evalOrdinaryPartialAdmittedAt
+    (rule : CheckedResolvedValidationRule model)
+    (preliminary : CheckedPartialPreliminary model)
+    (environment : Env)
+    (errorPath : List Nat)
+    (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult)
+    (failureErrorPath : List Nat := errorPath)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError OrdinaryRuleStep := do
+  let context := rule.withCustomConditions (preliminary.addressedValidationContext environment world)
+    (.partialEntities preliminary.relevance) registry preliminary.generatedFormalFailures
+  let result := rule.condition.core.evalPartialAddressedResult preliminary context environment
+    repetitionNotUniqueResult?
+  match result with
+  | .ok verdict => do
+      let outcome ← rule.reanchorSelectedError environment (rule.core.emitAt errorPath verdict)
+        (fun _ => partialMessageReferenceInputs preliminary)
+      pure (.next environment outcome)
+  | .error (.inl error) => throw error
+  | .error (.inr (.addressing error)) =>
+      if ValidationCondition.caughtByRule error then
+        pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
+      else throw (.conditionAddressing error)
+  | .error (.inr _) => pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
+
+/-- Execute one checked nonrepeatable addressed rule against the normalized partial document view. The scalar iteration plan fixes the empty environment and root error path; filtering and error-field relevance still gate execution before addressed leaf reads, while unsupported shapes and addressing failures remain structural errors outside semantic UNKNOWN. -/
+@[no_expose] def evalAddressedPartial
+    (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model)
+    (scope : ValidationRelevanceScope)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError PartialRuleOutcome := do
+  if rule.skipsPartialCall then return .skipped
+  let some errorField := rule.errorField? | return .skipped
+  match rule.ordinaryIterationPlan with
+  | .once _ | .rows _ => throw .unsupportedCondition
+  | .scalar =>
+      if !rule.supportsOrdinaryRepeatablePartial then
+        throw .unsupportedCondition
+      let preliminary ←
+        checked.applyPartialGeneratedPreliminaryForScope scope
+          |>.mapError .preliminary
+      if !preliminary.relevance.coversFieldAtBoundLevels model
+          errorField rule.partialErrorBoundLevels [] then
+        pure .skipped
+      else
+        pure (.evaluated
+          (← rule.evalOrdinaryPartialAdmittedAt preliminary [] [] none (world := world) (registry := registry)).outcome)
+
+/-- Evaluate one validation-produced ordinary environment against an already-normalized partial preliminary view. An error path not relevant at the plan's bound levels skips before addressed reads; an admitted row maps only nonrelevant supported leaves to semantic UNKNOWN. -/
+@[no_expose] def evalOrdinaryRepeatablePartialAtPrepared
+    (rule : CheckedResolvedValidationRule model)
+    (preliminary : CheckedPartialPreliminary model)
+    (environment : Env)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      (Env × PartialRuleOutcome) := do
+  if !rule.supportsOrdinaryRepeatablePartial then
+    throw .unsupportedCondition
+  let checked := preliminary.index.base
+  let some errorField := rule.errorField? | throw .unsupportedCondition
+  if !preliminary.relevance.coversFieldAtBoundLevels model errorField
+      rule.partialErrorBoundLevels environment then
+    pure (environment, .skipped)
+  -- Outside the selected row the rule has no instance.
+  else if (← rule.selectedRowEnvironments
+      (fun _ => partialMessageReferenceInputs preliminary) [environment]).isEmpty then
+    pure (environment, .skipped)
+  else
+    let repetitionNotUniqueResults ←
+      rule.repetitionNotUniqueResults checked preliminary.relevance [environment]
+    let result? :=
+      repetitionNotUniqueResults.find? fun result =>
+        result.row == environment
+    let errorPath ← rule.errorPathAt environment
+    let outcome ←
+      rule.evalOrdinaryPartialAdmittedAt preliminary
+        environment errorPath result? (world := world) (registry := registry)
+    pure (environment, .evaluated outcome.outcome)
+
+/-- Convenience boundary for one row when the caller has not retained the call-local preliminary certificate. Filtered whole-rule execution still owns its earlier skip. -/
+def evalOrdinaryRepeatablePartialAt
+    (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model)
+    (scope : ValidationRelevanceScope) (environment : Env)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      (Env × PartialRuleOutcome) := do
+  let preliminary ←
+    checked.applyPartialGeneratedPreliminaryForScope scope
+      |>.mapError .preliminary
+  rule.evalOrdinaryRepeatablePartialAtPrepared preliminary environment world registry
+
+/-- Execute the once plan against an already-normalized partial preliminary view. A filtered rule skips before plan construction, an error path absent from the relevant set skips before condition reads, and an admitted path bypasses the full root-content gate. A once plan binds no repeatable level for this gate even though its message pointer defaults to the all-one environment. Relevance never creates the target row. -/
+@[no_expose] def evalOrdinaryOncePartialPrepared
+    (rule : CheckedResolvedValidationRule model)
+    (preliminary : CheckedPartialPreliminary model)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      PartialOnceRuleOutcome := do
+  if rule.skipsPartialCall then return .skipped
+  let some errorField := rule.errorField? | return .skipped
+  if !rule.supportsOrdinaryRepeatablePartial then
+    throw .unsupportedCondition
+  let environment ← rule.onceEnvironment
+  if !preliminary.relevance.coversFieldAtBoundLevels model errorField
+      rule.partialErrorBoundLevels environment then
+    pure .skipped
+  else
+    let errorPath ← rule.errorPathAt environment
+    let outcome ←
+      rule.evalOrdinaryPartialAdmittedAt preliminary
+        environment errorPath none (world := world) (registry := registry)
+    pure (.evaluated environment outcome.outcome)
+
+/-- Convenience once boundary that prepares the normalized call-local view only after the rule-wide filter skip. -/
+def evalOrdinaryOncePartial
+    (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model)
+    (scope : ValidationRelevanceScope)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      PartialOnceRuleOutcome := do
+  if rule.skipsPartialCall then return .skipped
+  let preliminary ←
+    checked.applyPartialGeneratedPreliminaryForScope scope
+      |>.mapError .preliminary
+  rule.evalOrdinaryOncePartialPrepared preliminary world registry
+
+/-- Execute a checked partial ordinary rule over one normalized call-local preliminary view and the validation row domain. Filtered rules skip before row construction. Error-path relevance is compared at the reference-derived levels bound by iteration, with deeper levels ignored, and never becomes document topology. -/
+@[no_expose] def evalOrdinaryRepeatablePartialPrepared
+    (rule : CheckedResolvedValidationRule model)
+    (preliminary : CheckedPartialPreliminary model)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      PartialRepeatableRuleOutcome := do
+  if rule.skipsPartialCall then return .skipped
+  if !rule.supportsOrdinaryRepeatablePartial then
+    throw .unsupportedCondition
+  let iterationScope ← match rule.iterationScope with
+    | some iterationScope => pure iterationScope
+    | none => throw .missingIterationScope
+  let some errorDeclaration := rule.errorPlacement.fieldDeclaration? | throw .unsupportedCondition
+  let errorField := errorDeclaration.id
+  let checked := preliminary.index.base
+  -- A partial call walks full validation's declared-capacity domain with the content gate
+  -- overridden, so a relevant row the document lacks is evaluated (spec/10 §5): `[Qty] < 100`
+  -- fires at each declared `Items` row of an empty document (generated-requiredness capture,
+  -- partial channel, 2026-10-24).
+  let environments ←
+    checked.fullValidationRowEnvironments iterationScope (ungated := true)
+      |>.mapError toOrdinaryRowEnvironmentError
+  let environments ← rule.selectedRowEnvironments
+    (fun _ => partialMessageReferenceInputs preliminary) environments
+  let boundLevels := rule.partialErrorBoundLevels
+  let rows := environments.map fun environment =>
+    (environment, preliminary.relevance.coversFieldAtBoundLevels model errorField boundLevels environment)
+  let admittedEnvironments := rows.filterMap fun (environment, admitted) =>
+    if admitted then some environment else none
+  let repetitionNotUniqueResults ←
+    if admittedEnvironments.isEmpty then
+      pure []
+    else
+      rule.repetitionNotUniqueResults checked preliminary.relevance
+        admittedEnvironments
+  let failureErrorPath ← match preliminary.relevance.iteratorStart? model errorDeclaration.path
+      boundLevels environments with
+    | none => pure []
+    | some first => rule.errorPathAt first
+  let rec evaluate : List (Env × Bool) → Except OrdinaryRepeatableRuleEvaluationError
+      (List (Env × PartialRuleOutcome))
+    | [] => pure []
+    | (environment, admitted) :: remaining => do
+        if !admitted then
+          pure ((environment, .skipped) :: (← evaluate remaining))
+        else
+          let result? := repetitionNotUniqueResults.find? (·.row == environment)
+          let errorPath ← rule.errorPathAt environment
+          match ← rule.evalOrdinaryPartialAdmittedAt preliminary environment
+              errorPath result? failureErrorPath world registry with
+          | .next row outcome => pure ((row, .evaluated outcome) :: (← evaluate remaining))
+          | .abort row outcome => pure [(row, .evaluated outcome)]
+  pure (.evaluated (← evaluate rows))
+
+/-- Convenience whole-rule boundary that prepares one normalized call-local view only after the rule-wide filter skip, then delegates every row to the prepared evaluator. -/
+def evalOrdinaryRepeatablePartial
+    (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model)
+    (scope : ValidationRelevanceScope)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      PartialRepeatableRuleOutcome := do
+  if rule.skipsPartialCall then return .skipped
+  let preliminary ←
+    checked.applyPartialGeneratedPreliminaryForScope scope
+      |>.mapError .preliminary
+  rule.evalOrdinaryRepeatablePartialPrepared preliminary world registry
+
+end CheckedResolvedValidationRule
+
+end A12Kernel

@@ -511,6 +511,7 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
         | .checked document => pure document
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired leaf.selection.group.path)
       let observation ← leaf.selection.observeDocument document context.outer .validation
+        context.selectedPreliminary?
       leaf.leaf.condition.pattern.checkExecution.mapError (fun _ => .stringExpression .emptyPattern)
       pure (leaf.evalObservation observation)
   | .indexedCustomFieldValidity leaf => do
@@ -518,7 +519,8 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
         | .checked document => pure document
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired leaf.source.selection.group.path)
       (leaf.directLeaf.evalValidationObservation
-        (← leaf.source.selection.observeDocument document context.outer .validation)).mapError
+        (← leaf.source.selection.observeDocument document context.outer .validation
+          context.selectedPreliminary?)).mapError
           (fun _ => .typeValidityValueFailure)
   | .customFieldValidity leaf => do
       if !context.directRelevant leaf.operand.source then return .unknown
@@ -577,7 +579,8 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
       let document ← match context.input with
         | .checked document => pure document
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.group.path)
-      pure (operator.eval (← source.observeDocument document context.outer .validation))
+      pure (operator.eval (← source.observeDocument document context.outer .validation
+        context.selectedPreliminary?))
   | .repeatableFieldPresence operator declaration => do
       pure (operator.eval
         (observeCell .validation

@@ -421,7 +421,8 @@ def ResolvedGroupListOperand.evalAddressedTally
       let document ← match context.input with
         | .checked document => pure document
         | _ => throw (.checkedDocumentRequired source.group.path)
-      pure (GroupListPresenceTally.ofStates [(← source.observeDocument document context.outer .validation).asGroupListPresence])
+      pure (GroupListPresenceTally.ofStates [(← source.observeDocument document context.outer .validation
+        context.selectedPreliminary?).asGroupListPresence])
   | .keyed source => do
       let document ← match context.input with
         | .checked document => pure document

@@ -118,6 +118,13 @@ theorem slotted_filter {slots : Nat} (key : α → Nat) (p : α → Bool) (targe
   · simp [holds, agrees x holds]
   · simp [Bool.eq_false_iff.mpr holds]
 
+/-- The slot of `target` holds the elements whose key falls in it, in order. -/
+theorem getD_slotted {slots : Nat} (key : α → Nat) (target : Nat) (positive : 0 < slots) (xs : List α) :
+    (slotted slots key xs).getD (target % slots) [] = xs.filter fun x => key x % slots == target % slots := by
+  unfold slotted
+  rw [getD_bucketsOf _ (Nat.mod_lt _ positive), List.filter_map, List.map_map]
+  simp [Function.comp_def, List.filter_reverse]
+
 private theorem contains_eq_filter [BEq α] [LawfulBEq α] (xs : List α) (x : α) :
     xs.contains x = !(xs.filter (· == x)).isEmpty := by
   rw [Bool.eq_iff_iff, List.contains_iff_mem]

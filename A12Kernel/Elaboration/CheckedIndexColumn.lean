@@ -421,8 +421,8 @@ def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
               throw (.incoherentScope group.path)
             let parentPath ←
               outer.pathForScope scope.dropLast |>.mapError .environment
-            let rows := (preliminary.base.source.rowsAtLevel level).filter fun row =>
-              row.path.dropLast == parentPath && includeAddress { field := declaration.id, path := row.path }
+            let rows := (preliminary.base.source.rowsUnder level parentPath).filter fun row =>
+              includeAddress { field := declaration.id, path := row.path }
             preliminary.scanIndexRows group.path declaration scope rows {}
         | none => do
             let path ← outer.pathForScope scope |>.mapError .environment

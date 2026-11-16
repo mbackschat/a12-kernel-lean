@@ -17,6 +17,11 @@ structure FullValidationLevelRows where
   rows : Thunk (Except ActualRowEnvironmentError (List Env))
   /-- The gated domain, which a rule that cannot fire on empty rows visits. -/
   gated : Thunk (Except ActualRowEnvironmentError (List Env))
+  /-- The ungated domain as a set, which a read of a repeatable cell tests its row against: tested by
+  list membership, every keyed read of a rule over a level cost the level's rows (scaling guard
+  `selected`, 2026-11-16). -/
+  members : Thunk (Except ActualRowEnvironmentError (SlotSet Env))
+  members_eq : members.get = rows.get.map SlotSet.of
 
 /-- Full validation's document-wide occupancy: the coordinates of every instantiated row and admitted
 stored field, and the first coordinates each root group dispatches. Every rule's row domain and every
@@ -118,7 +123,9 @@ def levelRowsOf (model : FlatModel) (rows : List RowAddr) (cells : List CheckedC
     let domain (ungated : Bool) := Thunk.mk fun _ =>
       model.fullValidationRowEnvironmentsBy rows (rowsIn rowsByLevel rowSlots) (prefixIn prefixes prefixSlots)
         (rootIn rootSets (dispatchedOf model rows cells)) scope ungated
-    { level := group.level, scope, rows := domain true, gated := domain false }
+    let ungatedRows := domain true
+    { level := group.level, scope, rows := ungatedRows, gated := domain false
+      members := Thunk.mk fun _ => ungatedRows.get.map SlotSet.of, members_eq := rfl }
 
 /-- The occupancy of `cells` and `rows` in `model`, dispatched from every root `roots` names. -/
 @[expose] def of (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
@@ -167,6 +174,33 @@ def levelRows? (occupancy : FullValidationOccupancy) (scope : List RepeatableLev
   let deepest ← scope.getLast?
   let entry ← (occupancy.levels.getD (deepest % occupancy.levelSlots) []).find? (·.level == deepest)
   if entry.scope == scope then some (if ungated then entry.rows.get else entry.gated.get) else none
+
+/-- Whether the ungated domain of `scope`'s deepest level holds `environment`, when it was computed over
+`scope` itself. -/
+def levelContains? (occupancy : FullValidationOccupancy) (scope : List RepeatableLevel) (environment : Env) :
+    Option (Except ActualRowEnvironmentError Bool) := do
+  let deepest ← scope.getLast?
+  let entry ← (occupancy.levels.getD (deepest % occupancy.levelSlots) []).find? (·.level == deepest)
+  if entry.scope == scope then some (entry.members.get.map (·.contains environment)) else none
+
+theorem levelContains?_eq (occupancy : FullValidationOccupancy) (scope : List RepeatableLevel)
+    (environment : Env) :
+    occupancy.levelContains? scope environment =
+      (occupancy.levelRows? scope).map (·.map (·.contains environment)) := by
+  unfold levelContains? levelRows?
+  simp only [Option.bind_eq_bind]
+  cases scope.getLast? with
+  | none => rfl
+  | some deepest =>
+      simp only [Option.bind_some]
+      cases (occupancy.levels.getD (deepest % occupancy.levelSlots) []).find? (·.level == deepest) with
+      | none => rfl
+      | some entry =>
+          simp only [Option.bind_some]
+          split
+          · rw [entry.members_eq]
+            cases entry.rows.get <;> simp [Except.map, SlotSet.contains_of]
+          · rfl
 
 /-- A domain the occupancy holds is the full-validation domain it stands for. -/
 theorem of_levelRows? {model : FlatModel} {rows : List RowAddr} {cells : List CheckedCellPlacement}

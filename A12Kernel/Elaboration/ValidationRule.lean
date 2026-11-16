@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ValidationRule.Execution
+public import A12Kernel.Elaboration.ValidationRule.PartialExecution
 
 @[expose] public section
 

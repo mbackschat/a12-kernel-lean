@@ -37,6 +37,9 @@ structure CellAddr where
 /-- The slot key of a row address. -/
 def RowAddr.slotKey (row : RowAddr) : Nat := (hash (row.group, row.path)).toNat
 
+/-- The slot key of a row's level and parent path. -/
+def RowAddr.parentKey (row : RowAddr) : Nat := (hash (row.group, row.path.dropLast)).toNat
+
 /-- A value derived from the structure that carries it, kept only for speed. Every two caches of a type are
 equal, so a cache never distinguishes two documents, and `read` returns the answer it stands for whatever
 the cache holds. -/
@@ -75,6 +78,10 @@ structure RowTable where
   byLevel_eq : byLevel = slotted slots (·.group) rows
   byAddress : Array (List RowAddr)
   byAddress_eq : byAddress = slotted slots RowAddr.slotKey rows
+  /-- The rows filed by level and parent path, for a question about one parent's rows; built when first
+  read, since most documents never ask. -/
+  byParent : Thunk (Array (List RowAddr))
+  byParent_eq : byParent.get = slotted slots RowAddr.parentKey rows
 
 namespace RowTable
 
@@ -82,7 +89,8 @@ def of (rows : List RowAddr) : RowTable :=
   let slots := rows.length + 1
   { rows, slots, slots_pos := Nat.succ_pos _
     byLevel := slotted slots (·.group) rows, byLevel_eq := rfl
-    byAddress := slotted slots RowAddr.slotKey rows, byAddress_eq := rfl }
+    byAddress := slotted slots RowAddr.slotKey rows, byAddress_eq := rfl
+    byParent := Thunk.mk fun _ => slotted slots RowAddr.parentKey rows, byParent_eq := rfl }
 
 /-- Whether `row` is among the table's rows, read from its slot. -/
 def contains (table : RowTable) (row : RowAddr) : Bool :=
@@ -262,6 +270,33 @@ def rowsAtLevelFast (document : Document) (level : RepeatableLevel) : List RowAd
 @[csimp] theorem rowsAtLevel_eq_fast : @rowsAtLevel = @rowsAtLevelFast := by
   funext document level
   rw [rowsAtLevelFast, Cache.read_eq, rowsAtLevel]
+
+/-- The rows instantiated at `level` whose parent path is `parent`, in document order. -/
+def rowsUnder (document : Document) (level : RepeatableLevel) (parent : List Nat) : List RowAddr :=
+  document.instantiatedRows.filter fun row => row.group == level && row.path.dropLast == parent
+
+/-- `rowsUnder` read from the row table: read from the level's rows, a keyed read per row of a level cost
+the level's rows (scaling guard `selected`, 2026-11-16). -/
+def rowsUnderFast (document : Document) (level : RepeatableLevel) (parent : List Nat) : List RowAddr :=
+  let under (row : RowAddr) := row.group == level && row.path.dropLast == parent
+  document.rowTable.read
+    (fun table =>
+      if table.get.BuiltFrom document.instantiatedRows then
+        (table.get.byParent.get.getD ((hash (level, parent)).toNat % table.get.slots) []).filter under
+      else document.instantiatedRows.filter under)
+    (fun _ => document.instantiatedRows.filter under) (by
+      intro table
+      split
+      · next built =>
+          rw [table.get.byParent_eq, slotted_filter _ _ _ table.get.slots_pos (fun row same => by
+            have ⟨sameLevel, sameParent⟩ : row.group = level ∧ row.path.dropLast = parent := by
+              simpa [under] using same
+            rw [RowAddr.parentKey, sameLevel, sameParent]), built]
+      · rfl)
+
+@[csimp] theorem rowsUnder_eq_fast : @rowsUnder = @rowsUnderFast := by
+  funext document level parent
+  rw [rowsUnderFast, Cache.read_eq, rowsUnder]
 
 /-- A test of the rows at some levels is a test of each level's rows. -/
 theorem any_rowsAtLevel (document : Document) (levels : List RepeatableLevel) (holds : RowAddr → Bool) :

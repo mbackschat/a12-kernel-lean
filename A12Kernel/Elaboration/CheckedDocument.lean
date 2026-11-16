@@ -76,6 +76,18 @@ def rowsAtLevelFast (data : DocumentData) (level : RepeatableLevel) : List RowAd
   funext data level
   simp only [rowsAtLevel, rowsAtLevelFast, toDocument, Document.rowsAtLevel]
 
+/-- The rows instantiated at `level` whose parent path is `parent`, in document order. -/
+def rowsUnder (data : DocumentData) (level : RepeatableLevel) (parent : List Nat) : List RowAddr :=
+  data.instantiatedRows.filter fun row => row.group == level && row.path.dropLast == parent
+
+/-- `rowsUnder` read from the row table the data carries. -/
+def rowsUnderFast (data : DocumentData) (level : RepeatableLevel) (parent : List Nat) : List RowAddr :=
+  data.toDocument.rowsUnder level parent
+
+@[csimp] theorem rowsUnder_eq_fast : @rowsUnder = @rowsUnderFast := by
+  funext data level parent
+  simp only [rowsUnder, rowsUnderFast, toDocument, Document.rowsUnder]
+
 end DocumentData
 
 inductive CheckedDocumentError where
@@ -120,10 +132,12 @@ structure CheckedDocument (model : FlatModel) where
   every document read from this one (`Document.filterDepths`). -/
   filterDepths : Cache (Option (Thunk FilterDepthTable)) :=
     .of (some (Thunk.mk fun _ => .of model.levelDepths (filterRows.getD source.instantiatedRows)))
-  /-- Full validation's occupancy, computed once by `withFullValidationOccupancy`; `none` elsewhere, and
-  after an overlay changes the cells it describes. -/
-  occupancy? : Option {occupancy : FullValidationOccupancy //
-    occupancy = .of model source.instantiatedRows cellsThunk.get} := none
+  /-- Full validation's occupancy, computed when first read after `withFullValidationOccupancy`; `none`
+  elsewhere, and after an overlay changes the cells it describes. Computed eagerly, it cost every index
+  preliminary a pass over the document whether or not a read asked for it, a quarter of the population
+  replay (2026-11-16). -/
+  occupancy? : Option (Thunk {occupancy : FullValidationOccupancy //
+    occupancy = .of model source.instantiatedRows cellsThunk.get}) := none
   /-- How a read finds a cell or a row: the cells and rows filed by address, built when first read, or an
   overlay's placement tables over its base's reader. Its type ties it to this document's lists, so a
   document that changes either must replace it; one without a reader scans its lists. -/
@@ -585,7 +599,7 @@ theorem overlayCellsWith_eq (checked : CheckedDocument model) (hidden : List Fie
 reuses. -/
 def withFullValidationOccupancy (checked : CheckedDocument model) : CheckedDocument model :=
   { checked with
-    occupancy? := some ⟨.of model checked.source.instantiatedRows checked.checkedCells, rfl⟩ }
+    occupancy? := some (Thunk.mk fun _ => ⟨.of model checked.source.instantiatedRows checked.checkedCells, rfl⟩) }
 
 /-- The view whose filter rows are `rows`, with its depth maxima rebuilt over them. -/
 def withFilterRows (checked : CheckedDocument model) (rows : List RowAddr) : CheckedDocument model :=

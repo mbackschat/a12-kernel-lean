@@ -567,8 +567,8 @@ def runValidationRuleWith (world : World) (input : FullValidationInput model)
       let initial := rule.evalDocument preliminary (messageCache.map MessageIndexContext.known) registry (some world)
       let evaluated := match messageCache, initial with
         | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
-            match preliminary.messageCacheContext with
-            | .ok cache => rule.evalDocument preliminary (some cache) registry (some world)
+            match input.references.get with
+            | .ok inputs => rule.evalDocument preliminary (some inputs.cache) registry (some world)
             | .error _ => initial
         | _, _ => initial
       let rows ← evaluated.mapError (fun error => (repr error).pretty)

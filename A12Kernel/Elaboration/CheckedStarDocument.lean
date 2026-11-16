@@ -379,7 +379,7 @@ def addressedCell (checked : CheckedDocument model)
   checked.addressedCellWithRead checked.read environment field
 
 private def validationAddressedCellWithRows (checked : CheckedDocument model)
-    (rows : List RepeatableLevel → Except ActualRowEnvironmentError (List Env))
+    (admits : List RepeatableLevel → Env → Except ActualRowEnvironmentError Bool)
     (environment : Env) (field : FieldId) :
     Except CheckedAddressingError CheckedAddressedCell := do
   let declaration ←
@@ -391,14 +391,14 @@ private def validationAddressedCellWithRows (checked : CheckedDocument model)
   if declaration.repeatableScope.isEmpty then
     checked.addressedCell environment field
   else
-    let validationRows ←
-      (rows declaration.repeatableScope)
-        |>.mapError .rowEnvironment
     let projected := declaration.repeatableScope.zip path
+    let admitted ←
+      (admits declaration.repeatableScope projected)
+        |>.mapError .rowEnvironment
     let physical :=
       (repeatableAncestorRowsFor declaration.repeatableScope path).all
         checked.hasRow
-    if !validationRows.contains projected || physical then
+    if !admitted || physical then
       checked.addressedCell environment field
     else
       let overLimit ← match model.addressOverLimit?
@@ -417,7 +417,9 @@ private def validationAddressedCellWithRows (checked : CheckedDocument model)
 def validationAddressedCell (checked : CheckedDocument model)
     (environment : Env) (field : FieldId) :
     Except CheckedAddressingError CheckedAddressedCell :=
-  checked.validationAddressedCellWithRows checked.validationRowEnvironments environment field
+  checked.validationAddressedCellWithRows
+    (fun scope projected => (checked.validationRowEnvironments scope).map (·.contains projected))
+    environment field
 
 /-- Full validation admits exactly the shared rule domain's implicit coordinates while
 preserving physical checked cells and structural failures outside that domain. The domain is the
@@ -425,7 +427,7 @@ ungated one, as `fullValidationRead`'s is: only an ungated rule reaches a slot u
 def fullValidationAddressedCell (checked : CheckedDocument model)
     (environment : Env) (field : FieldId) :
     Except CheckedAddressingError CheckedAddressedCell :=
-  checked.validationAddressedCellWithRows checked.fullValidationRows environment field
+  checked.validationAddressedCellWithRows checked.fullValidationRowsContain environment field
 
 end CheckedDocument
 
@@ -629,11 +631,17 @@ def CheckedSemanticIndexSource.observePreparedKey (source : CheckedSemanticIndex
     (preliminary.base.storedTextIn outer) |>.mapError .semanticIndex
 
 /-- Full validation reads the selected target through the same checked preliminary column as counts.
-The index owns generated findings; the document owns the current key spelling (`spec/08` §4.2). -/
+The index owns generated findings; the document owns the current key spelling (`spec/08` §4.2).
+`preliminaryOf` is the document's selected preliminaries when the caller derived them once
+(`SelectedIndexPreliminaries`). -/
 def CheckedSemanticIndexSource.observeDocument (source : CheckedSemanticIndexSource model)
-    (document : CheckedDocument model) (outer : Env) (phase : Phase) :
+    (document : CheckedDocument model) (outer : Env) (phase : Phase)
+    (preliminaryOf : Option (FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) :=
+      none) :
     Except CheckedAddressingError CellObservation := do
-  let preliminary ← document.applySelectedFullIndexPreliminary [source.indexDeclaration.id]
+  let preliminary ← (match preliminaryOf with
+    | some get => get source.indexDeclaration.id
+    | none => document.applySelectedFullIndexPreliminary [source.indexDeclaration.id])
     |>.mapError .indexPreliminary
   let column ← source.resolvePreliminaryColumn preliminary outer |>.mapError .semanticIndex
   let key ← source.observePreparedKey preliminary outer phase

@@ -16,7 +16,8 @@ unfiltered and filtered, a root chain step reading the previous block's, and one
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
 and planning its computations and checking its rules; per document, the computations with their formal-error
-channel and full validation's acceptance. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
+channel and full validation's acceptance. A separate model, `selectedModel`, grows a document's rows
+under one rule whose error placement resolves an index key per firing. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
 namespace A12Kernel.Scaling
@@ -79,6 +80,41 @@ def document (size : Nat) : Json :=
     (s!"R{i + 1}", Json.arr #[Json.mkObj [("X", (i % 50 : Nat)), ("K", (5 : Nat))],
       Json.mkObj [("X", (7 : Nat)), ("K", (2 : Nat))]])))]
 
+/-- The `selected` phase's model: `parents` rows, each holding a key and an indexed group of rows. A rule
+over the parents places its error on the indexed row its key names, so every firing resolves that key
+through the document's message cache. -/
+def selectedModel (parents : Nat) : FlatModel := {
+  fields := [
+    { id := 1, name := "Key", groupPath := ["Form", "Parents"], repeatableScope := [1], policy := { kind := .string } },
+    { id := 2, name := "Anchor", groupPath := ["Form", "Parents"], repeatableScope := [1],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 3, name := "Id", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10], policy := { kind := .string } },
+    { id := 4, name := "N", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10],
+      policy := { kind := .number { scale := 0, signed := true } } }]
+  repeatableGroups := [
+    { level := 1, path := ["Form", "Parents"], repeatability := some parents },
+    { level := 10, path := ["Form", "Parents", "Rows"], repeatability := some 3, indexField := some 3 }] }
+
+/-- Full validation of the key-selected rule over `parents` firing rows, from the document's JSON: the
+number of messages it fires. Building the message cache per firing, and resolving each key by scanning
+the cache's whole population, made it grow with the document's size cubed (2026-11-16). -/
+def selectedRun (parents : Nat) : Option Nat := do
+  let flat := selectedModel parents
+  let dm : DmModel := { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+  let row (key : String) : Json := Json.mkObj [("Id", Json.str key), ("N", Json.str "5")]
+  let parent := Json.mkObj [("Key", Json.str "b"), ("Anchor", Json.str "1"),
+    ("Rows", Json.arr #[row "a", row "b"])]
+  let raw ← (readDocument dm (Json.mkObj [("Form", Json.mkObj [("Parents",
+    Json.arr (List.replicate parents parent).toArray)])])).toOption
+  let prepared ← (prepareFlatStringContext fixedWorld builtinStringPatternCompiler flat).toOption
+  let document ← (checkDocument prepared "en_US" raw.data).toOption
+  let rule ← (checkRule dm .english {
+    group := ["Form", "Parents"], name := "Selected", errorCode := "SELECTED",
+    severity := "ERROR", errorEntityRelPath := "../Rows/N",
+    condition := "FieldFilled(Anchor) Or [Rows/N For Key] > 0" } fixedWorld).toOption
+  let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
+  (runRuleWith fixedWorld input rule).toOption.map (·.length)
+
 /-- One phase's time at each size, in milliseconds, the fastest of `repeats` runs. -/
 structure Sample where
   phase : String
@@ -95,7 +131,7 @@ private def fastest (repeats : Nat) (input : α) (run : α → IO Bool) : IO Flo
   pure ((best.getD 0).toFloat / 1000000)
 
 /-- Each phase's time at `size`: per model, reading, lowering and planning the computations, and checking
-the rules; per document, the computations and full validation. -/
+the rules; per document, the computations, full validation, and the key-selected rule over `size` rows. -/
 def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let text := modelText size
   let doc := document size
@@ -108,7 +144,9 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let some acceptance := prepareAcceptance fixedWorld dm | throw (IO.userError "the rules do not check")
   let compute ← fastest repeats doc fun doc => pure (leanOutcomesPlanned dm planned doc).isSome
   let validate ← fastest repeats doc fun doc => pure (acceptance.full doc).isSome
-  pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate)]
+  let selected ← fastest repeats size fun size => pure (selectedRun size == some size)
+  pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate),
+    ("selected", selected)]
 
 /-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
 def ratioBound : Float := 2.5
@@ -151,6 +189,7 @@ def phaseOnce (phase : String) (size : Nat) : Option Bool :=
     | "compute" => some ((planned? dm).bind fun planned => leanOutcomesPlanned dm planned (document size)).isSome
     | "validate" => some ((prepareAcceptance fixedWorld dm).bind fun acceptance =>
         acceptance.full (document size)).isSome
+    | "selected" => some (selectedRun size == some size)
     | _ => none
 
 end A12Kernel.Scaling

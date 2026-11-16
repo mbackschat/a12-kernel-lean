@@ -25,6 +25,10 @@ structure MessageReferenceInputs where
   /-- The rule's `RepetitionNotUnique` result at a row, from the same evaluation that fired the
   message. Its references are the firing's duplicate cluster, so without it they are refused. -/
   repetitionAt : Option (Env → Option RepetitionNotUniqueResult) := none
+  /-- The cache prepared once for every lookup the inputs answer; `PreparedMessageIndexContext.lookup_of`
+  proves its lookups the cache's. -/
+  prepared : Thunk PreparedMessageIndexContext := Thunk.mk fun _ => .of cache
+  prepared_eq : prepared.get = .of cache := by rfl
 
 /-- Build structural-reference inputs from one full-validation preliminary view. Unsettled host ordering fails at the affected lookup instead of refusing unrelated pointers. -/
 def CheckedIndexPreliminary.messageReferenceInputs (preliminary : CheckedIndexPreliminary model) :
@@ -35,6 +39,30 @@ def CheckedIndexPreliminary.messageReferenceInputs (preliminary : CheckedIndexPr
 def CheckedPartialPreliminary.messageReferenceInputs (view : CheckedPartialPreliminary model) :
     Except CheckedMessageCacheError MessageReferenceInputs := do
   return { cache := ← view.messageCacheContext, keyAt := view.messageQueryKeyAt? }
+
+/-- Full validation's inputs for one document: the staged preliminary, the document its authored reads
+see (`computationInput`) carrying its full-validation occupancy, and the inputs its messages' structural
+references read. All depend on the document alone, so a caller running many rules builds them once
+(`ofPreliminary`): built per rule, and the document per row, they made full validation grow with the
+model's size cubed, and so did the reference inputs a key-selected error placement derived per fired row
+([performance programme](../../../docs/PLAN.md#performance-and-scalability)). -/
+structure FullValidationInput (model : FlatModel) where
+  preliminary : CheckedIndexPreliminary model
+  document : CheckedDocument model
+  /-- The reference inputs, derived on first use and shared by every rule of the document. -/
+  references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs)
+  references_eq : references.get = preliminary.messageReferenceInputs
+  /-- The selected index preliminaries `document`'s keyed reads use. -/
+  selected : SelectedIndexPreliminaries document
+
+/-- Full validation's inputs over a staged full preliminary. -/
+def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary model) :
+    FullValidationInput model :=
+  let document := preliminary.computationInput.withFullValidationOccupancy
+  { preliminary, document
+    references := Thunk.mk fun _ => preliminary.messageReferenceInputs
+    references_eq := rfl
+    selected := .of document }
 
 /-- The query key a reference resolves, with the dynamic key field's own pointer. -/
 private def MessageReferenceInputs.queryKey (inputs : MessageReferenceInputs)
@@ -55,7 +83,7 @@ Structural references and keyed row parameters use the same admitted association
     Except ReferenceProjectionError (List Nat × MessageRepetitionCoordinate × List MessagePointer) := do
   let parent ← (environment.pathForScope indexDeclaration.repeatableScope.dropLast).mapError .binding
   let (key, keyPointers) ← inputs.queryKey key environment
-  let coordinate ← inputs.cache.lookup group.level parent key |>.mapError .hostOrder
+  let coordinate ← inputs.prepared.get.lookup group.level parent key |>.mapError .hostOrder
   pure (parent, coordinate, keyPointers)
 
 /-- A single instance is named when its stored index equals the query key and is otherwise
