@@ -78,7 +78,8 @@ The pointers decide where this summary is shorter.
 3. **Evaluation.** Read the captures from this repository at the pinned revision. On every row of the [operator-shape capture](../../evidence/kernel-31.3.1/captures/fc7-operator-shapes-2026-11-14) (47) and the operator-control capture (381), the interpreter's message codes and multiplicity equal the Kernel's. On the control capture's eight `C_` models, its computed outcomes equal the Kernel's too.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's encoding, is killed by a control answer. A kill is any answer other than the expected one, a changed witness value and `replayRejected` included.
    - The pair's filter on a starred field ignored: killed by `GqNo`.
-   - A row whose filter verdict is unknown counted as kept: killed by `GqAlo`.
+   - A row whose filter is false counted as kept: killed by `GqAlo`, whose filter `[Rows/Y] > 0` reads its banned `Y` as 0 ([spec/07 §3.3](../../spec/07-repetition-and-iteration.md#33-selection-what-a-filter-keeps)).
+   - A row whose filter verdict is unknown counted as kept: killed by the generator's own control `FilteredEncodingTest.unknownAndFalseFiltersDropTheCandidateWhileTrueKeepsIt` at an absent `Approved`, its filter `CurrentRepetition(Rows) == 2` conjoined with `Approved` true. Its expected answers are fixed by the Kernel through `TdgFilteredSelectionDiffTest.onlyTrueFiltersKeepAMissingDeclaredSlot`, an absent or false `Approved` selecting the missing slot and a true one keeping it, on both strategies. Both run at the handback's revision, the control under both relations.
    - A filtered `SumOfTerms` summed over every declared slot, an absent slot kept by the filter: killed by `SotF`.
    - An absent `SumOfProducts` factor read as 1: killed by `SopU`.
    - The starred category read as the stored value: killed by `CatSat`.

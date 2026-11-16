@@ -14,7 +14,7 @@ its error field `T` and holds only with `T` empty:
 
 | Control | Shape | Accepted |
 |---|---|---|
-| GqNo, GqAlo | a filtered starred field in `NoGroupFilled` and `AtLeastOneGroupFilled`, beside a ban on every `Y` | none, since an unknown filter leaves the row unfilled; and a row with `X` but no `Y` |
+| GqNo, GqAlo | a filtered starred field in `NoGroupFilled` and `AtLeastOneGroupFilled`, beside a ban on every `Y` | none, since the filter reads every banned `Y` as 0 and keeps no row; and a row with `X` but no `Y`, which the same false filter drops |
 | SotF | a filtered `SumOfTerms` that must equal 1, `X` banned and `Y` nonnegative | one instantiated row, as three declared slots would sum at least 3 |
 | SopU | `SumOfProducts` that must equal 6, every `Qty` banned | none, an absent factor reading 0 |
 | CatSat, CatU, CatFirst | the starred category read under the value-list quantifiers and `FirstFilledValue` | a `b` row, none once `b` is banned too, and a `Low` row before a `High` one |
