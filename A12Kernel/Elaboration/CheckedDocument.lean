@@ -62,12 +62,24 @@ structure DocumentData where
 
 namespace DocumentData
 
+/-- The rows instantiated at `level`, in document order. -/
+def rowsAtLevel (data : DocumentData) (level : RepeatableLevel) : List RowAddr :=
+  data.instantiatedRows.filter (·.group == level)
+
 /-- Compile finite transport data to the established pure lookup view used by addressing semantics. -/
 def toDocument (data : DocumentData) : Document where
   instantiatedRows := data.instantiatedRows
   rawCells := fun address =>
     (data.cells.find? fun cell => cell.address == address).map (·.stored)
   rowTable := data.rowTable
+
+/-- `rowsAtLevel` read from the row table the data carries. -/
+def rowsAtLevelFast (data : DocumentData) (level : RepeatableLevel) : List RowAddr :=
+  data.toDocument.rowsAtLevel level
+
+@[csimp] theorem rowsAtLevel_eq_fast : @rowsAtLevel = @rowsAtLevelFast := by
+  funext data level
+  simp only [rowsAtLevel, rowsAtLevelFast, toDocument, Document.rowsAtLevel]
 
 end DocumentData
 

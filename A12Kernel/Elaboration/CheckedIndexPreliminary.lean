@@ -116,12 +116,11 @@ private def CheckedDocument.indexCandidates
     (silentlyUnavailable : List CellAddr)
     (declaration : FlatFieldDecl) (relevance : ValidationRelevanceScope) :
     Except CheckedIndexPreliminaryError (List CheckedIndexCandidate) :=
-  (checked.source.instantiatedRows.filter fun row =>
+  ((checked.source.rowsAtLevel group.level).filter fun row =>
       let environment :=
         (model.repeatableScopeForGroupPath group.path).zip row.path
       let address : CellAddr := { field := declaration.id, path := row.path }
-      row.group == group.level &&
-        relevance.coversCell model declaration.path environment &&
+      relevance.coversCell model declaration.path environment &&
         !silentlyUnavailable.contains address).mapM fun row => do
     let address := { field := declaration.id, path := row.path }
     let component ← checked.indexComponentAt defaulted declaration address
@@ -167,8 +166,7 @@ private def CheckedDocument.indexDefaultsForGroup
           match declaration.indexDefaultStored? with
           | none => []
           | some stored =>
-              let rows := checked.source.instantiatedRows.filter fun row =>
-                row.group == group.level
+              let rows := checked.source.rowsAtLevel group.level
               RowAddrs.parentPaths rows |>.filterMap fun parent =>
                 match rows.filter fun row => row.path.dropLast == parent with
                 | [row] =>

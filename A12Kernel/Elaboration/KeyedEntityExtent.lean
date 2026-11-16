@@ -87,7 +87,7 @@ def boundRowsPresent (source : CheckedKeyedEntityExtent model) (document : Docum
     Except CheckedAddressingError Bool := do
   let scope := (model.repeatableScopeForGroupPath source.groupPath).take source.boundLevelCount
   let path ← selected.pathForScope scope |>.mapError .environment
-  pure ((repeatableAncestorRowsFor scope path).all document.instantiatedRows.contains)
+  pure ((repeatableAncestorRowsFor scope path).all document.hasRow)
 
 def presentSelection (source : CheckedKeyedEntityExtent model) (document : Document) :
     CellObservation Env → Except CheckedAddressingError (CellObservation Env)

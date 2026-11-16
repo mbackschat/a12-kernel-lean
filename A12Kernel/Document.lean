@@ -263,6 +263,32 @@ def rowsAtLevelFast (document : Document) (level : RepeatableLevel) : List RowAd
   funext document level
   rw [rowsAtLevelFast, Cache.read_eq, rowsAtLevel]
 
+/-- A test of the rows at some levels is a test of each level's rows. -/
+theorem any_rowsAtLevel (document : Document) (levels : List RepeatableLevel) (holds : RowAddr → Bool) :
+    document.instantiatedRows.any (fun row => levels.contains row.group && holds row) =
+      levels.any fun level => (document.rowsAtLevel level).any holds := by
+  rw [Bool.eq_iff_iff]
+  simp only [rowsAtLevel, List.any_eq_true, List.mem_filter, Bool.and_eq_true, List.contains_iff_mem,
+    beq_iff_eq]
+  constructor
+  · rintro ⟨row, member, inLevels, holdsRow⟩
+    exact ⟨row.group, inLevels, row, ⟨member, rfl⟩, holdsRow⟩
+  · rintro ⟨level, inLevels, row, ⟨member, same⟩, holdsRow⟩
+    exact ⟨row, member, by rw [same]; exact inLevels, holdsRow⟩
+
+/-- Whether any row is instantiated at `level`. -/
+def occupiesLevel (document : Document) (level : RepeatableLevel) : Bool :=
+  document.instantiatedRows.any fun row => row.group == level
+
+/-- `occupiesLevel` read from the row table. -/
+def occupiesLevelFast (document : Document) (level : RepeatableLevel) : Bool :=
+  !(document.rowsAtLevel level).isEmpty
+
+@[csimp] theorem occupiesLevel_eq_fast : @occupiesLevel = @occupiesLevelFast := by
+  funext document level
+  rw [occupiesLevel, occupiesLevelFast, rowsAtLevel, Bool.eq_iff_iff]
+  simp [List.any_eq_true, List.filter_eq_nil_iff]
+
 /-- Whether `row` is instantiated. -/
 def hasRow (document : Document) (row : RowAddr) : Bool :=
   document.instantiatedRows.contains row

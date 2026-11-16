@@ -420,7 +420,7 @@ def readGroupContent (context : NumericComputationEvaluationContext) (model : Fl
                 (·.repeatableScope.isEmpty)).map (fun declaration =>
                   observeCell .computation (context.scalar.read declaration.id)),
               repeatables.any fun group =>
-                context.document.instantiatedRows.any fun row => row.group == group.level)
+                context.document.occupiesLevel group.level)
 
 /-- Read a fixed group below a starred level once in each in-capacity environment of its starred
     ancestry, each instance exactly as `readGroupContent` reads a fixed operand's two constituents:

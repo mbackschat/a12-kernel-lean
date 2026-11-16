@@ -379,6 +379,21 @@ def ResolvedComputationGroupSource.readWith (source : ResolvedComputationGroupSo
   pure (cells, document.instantiatedRows.any fun row =>
     source.rowLevels.contains row.group && addressPrefix.isPrefixOf row.path)
 
+/-- `readWith` testing each of the source's levels through the document's row table: a group predicate
+or count read per row environment scanned every row of the document (performance sweep, 2026-11-16). -/
+def ResolvedComputationGroupSource.readWithFast (source : ResolvedComputationGroupSource)
+    (document : Document) (readCell : Env → FieldId → Except Error CheckedCell)
+    (bindingError : EnvBindingError → Error) (outer : Env) :
+    Except Error (List CellObservation × Bool) := do
+  let addressPrefix ← (outer.pathForScope source.scope).mapError bindingError
+  let cells ← source.fields.mapM fun field => observeCell .computation <$> readCell outer field
+  pure (cells, source.rowLevels.any fun level =>
+    (document.rowsAtLevel level).any fun row => addressPrefix.isPrefixOf row.path)
+
+@[csimp] theorem ResolvedComputationGroupSource.readWith_eq_fast : @readWith = @readWithFast := by
+  funext Error source document readCell bindingError outer
+  simp only [readWith, readWithFast, Document.any_rowsAtLevel]
+
 /-- Pure overlays specialize the same topology-and-content read used by checked addressed filters. -/
 def ResolvedComputationGroupSource.read (source : ResolvedComputationGroupSource)
     (document : Document) (readCell : Env → FieldId → CheckedCell) (outer : Env) :
