@@ -311,6 +311,36 @@ def runRuleAt (world : World) (checked : CheckedDocument model)
               | .error error => .error (repr error).pretty
 
 
+/-- `runRuleAt` over full validation's inputs built once for the document, for a caller running many
+rules over one document. -/
+def runRuleAtWith (world : World) (input : FullValidationInput model)
+    (rule : CheckedResolvedValidationRule model) (registry : CustomValidationRegistry model := {}) :
+    Except String (List (Env × FlatRuleMessage)) :=
+  match rule.ordinaryIterationPlan with
+  | .rows _ =>
+      match rule.evalOrdinaryRepeatableFullWith input (some world) registry with
+      | .ok rows => .ok (rows.filterMap fun (environment, outcome) => outcome.message?.map (environment, ·))
+      | .error error => .error (repr error).pretty
+  | .once _ =>
+      match rule.evalOrdinaryOnceFullWith input (some world) registry with
+      | .ok (environment, outcome) => .ok (outcome.message?.toList.map (environment, ·))
+      | .error error => .error (repr error).pretty
+  | .scalar =>
+      let checked := input.document
+      let context := scalarFullValidationContext world checked
+      match rule.ordinaryOnceRootHasContent checked [] with
+      | .error error => .error (repr error).pretty
+      | .ok hasContent =>
+          match rule.evalAddressedFull context hasContent registry with
+          | .ok outcome => .ok (outcome.message?.toList.map ([], ·))
+          | .error error => .error (repr error).pretty
+
+/-- `runRule` over full validation's inputs built once for the document. -/
+def runRuleWith (world : World) (input : FullValidationInput model)
+    (rule : CheckedResolvedValidationRule model) (registry : CustomValidationRegistry model := {}) :
+    Except String (List FlatRuleMessage) :=
+  (runRuleAtWith world input rule registry).map (·.map (·.2))
+
 /-- Run one checked rule over a checked document on its certified iteration plan. -/
 def runRule (world : World) (checked : CheckedDocument model)
     (rule : CheckedResolvedValidationRule model) (registry : CustomValidationRegistry model := {}) :

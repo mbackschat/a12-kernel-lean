@@ -443,6 +443,7 @@ private def fullPreliminary (checked : CheckedDocument model) :
     Except OrdinaryRepeatableRuleEvaluationError (CheckedIndexPreliminary model) :=
   checked.applyFullIndexPreliminary |>.mapError .preliminary
 
+
 /-- The addressed context of one partial instance, before any custom-condition callbacks. -/
 def _root_.A12Kernel.CheckedPartialPreliminary.addressedValidationContext
     (preliminary : CheckedPartialPreliminary model) (environment : Env)
@@ -629,13 +630,13 @@ private def fullAddressedContext (rule : CheckedResolvedValidationRule model)
 
 private def evalOrdinaryRepeatableAt
     (rule : CheckedResolvedValidationRule model)
-    (preliminary : CheckedIndexPreliminary model) (environment : Env)
+    (input : FullValidationInput model) (environment : Env)
     (failureErrorPath : List Nat)
     (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult := none)
     (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
     Except OrdinaryRepeatableRuleEvaluationError OrdinaryRuleStep := do
-  let checked := preliminary.computationInput
+  let checked := input.document
   let _ ← rule.ordinaryRepeatableFieldIds.mapM fun field =>
     (checked.fullValidationAddressedCell environment field)
       |>.mapError .addressing
@@ -645,7 +646,7 @@ private def evalOrdinaryRepeatableAt
       context repetitionNotUniqueResult? with
   | .ok verdict => do
       let outcome ← rule.reanchorSelectedError environment (rule.core.emitAt errorPath verdict)
-        (fun _ => fullMessageReferenceInputs preliminary)
+        (fun _ => fullMessageReferenceInputs input.preliminary)
       pure (.next environment outcome)
   | .error (.inl error) => throw (.conditionAddressing error)
   | .error (.inr (.addressing error)) =>
@@ -656,19 +657,19 @@ private def evalOrdinaryRepeatableAt
   | .error (.inr .temporalValueFailure) | .error (.inr .componentNumberInvalid) | .error (.inr .powerScaleRange) =>
       pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
 
-/-- `fullRowsAndRepetitionResults` over an already staged full preliminary. -/
+/-- `fullRowsAndRepetitionResults` over full validation's inputs built beforehand. -/
 private def fullRowsAndRepetitionResultsFrom
     (rule : CheckedResolvedValidationRule model)
-    (preliminary : CheckedIndexPreliminary model) :
+    (input : FullValidationInput model) :
     Except OrdinaryRepeatableRuleEvaluationError (List Env × List RepetitionNotUniqueResult) := do
-  let checked := preliminary.computationInput
+  let checked := input.document
   let scope ← match rule.iteratedScope with
     | some scope => pure scope
     | none => throw .missingIterationScope
   let environments ←
     checked.fullValidationRowEnvironments scope rule.condition.core.canFireOnEmpty
       |>.mapError toOrdinaryRowEnvironmentError
-  let environments ← rule.selectedRowEnvironments (fun _ => fullMessageReferenceInputs preliminary)
+  let environments ← rule.selectedRowEnvironments (fun _ => fullMessageReferenceInputs input.preliminary)
     (environments.map rule.pinUnindexed)
   pure (environments, ← rule.repetitionNotUniqueResults checked .full environments true)
 
@@ -678,19 +679,18 @@ against. A fired message's references read the duplicate cluster from the same r
     (rule : CheckedResolvedValidationRule model)
     (checked : CheckedDocument model) :
     Except OrdinaryRepeatableRuleEvaluationError (List Env × List RepetitionNotUniqueResult) := do
-  rule.fullRowsAndRepetitionResultsFrom (← fullPreliminary checked)
+  rule.fullRowsAndRepetitionResultsFrom (FullValidationInput.ofPreliminary (← fullPreliminary checked))
 
-/-- Execute a checked ordinary nonparallel repeatable rule over the validation row domain. The root dispatcher and declared-capacity/occupied-prefix iterator own the domain (iteration grid, 2026-10-04). Repeated operands use the validation-only addressed view; the error address defaults its unbound suffix without reading or materializing that target. A runtime-aborted pair retains the failing environment, while its message points to the iterator’s first error address. -/
-@[no_expose] def evalOrdinaryRepeatableFull
+/-- `evalOrdinaryRepeatableFull` over full validation's inputs built once for the document. -/
+@[no_expose] def evalOrdinaryRepeatableFullWith
     (rule : CheckedResolvedValidationRule model)
-    (checked : CheckedDocument model) (world : Option World := none)
+    (input : FullValidationInput model) (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
     Except OrdinaryRepeatableRuleEvaluationError
       (List (Env × FlatRuleOutcome)) := do
   if !rule.condition.core.supportsOrdinaryIteration then
     throw .unsupportedCondition
-  let preliminary ← fullPreliminary checked
-  let (environments, repetitionNotUniqueResults) ← rule.fullRowsAndRepetitionResultsFrom preliminary
+  let (environments, repetitionNotUniqueResults) ← rule.fullRowsAndRepetitionResultsFrom input
   -- The generated rule handler surrounds the whole loop (CodeGenRuleDefinition.st), so a
   -- reached runtime failure keeps earlier messages and terminates before later row reads.
   -- Its error address uses EbenenIterator.get(), which restarts at the first environment.
@@ -705,22 +705,32 @@ against. A fired message's references read the duplicate cluster from the same r
         let result? := (repetitionNotUniqueResults.find? (·.row == environment)).orElse fun _ =>
           rule.condition.core.repetitionNotUniqueSource?.map fun _ =>
             { row := environment, verdict := .notFired, cluster := [] }
-        match ← rule.evalOrdinaryRepeatableAt preliminary environment failureErrorPath result? world registry with
+        match ← rule.evalOrdinaryRepeatableAt input environment failureErrorPath result? world registry with
         | .next row outcome => pure ((row, outcome) :: (← evaluate remaining))
         | .abort row outcome => pure [(row, outcome)]
   evaluate environments
 
-/-- Execute the distinct no-per-row-reference rule shape exactly once. Every repeatable error level is pinned to row 1, but target addressing is derived from the checked declaration and never read or inserted as document topology. Full validation retains the root admitted-content gate before addressed condition reads unless the error entity lies in a repeatable root group. -/
-@[no_expose] def evalOrdinaryOnceFull
+/-- Execute a checked ordinary nonparallel repeatable rule over the validation row domain. The root dispatcher and declared-capacity/occupied-prefix iterator own the domain (iteration grid, 2026-10-04). Repeated operands use the validation-only addressed view; the error address defaults its unbound suffix without reading or materializing that target. A runtime-aborted pair retains the failing environment, while its message points to the iterator’s first error address. -/
+@[no_expose] def evalOrdinaryRepeatableFull
     (rule : CheckedResolvedValidationRule model)
     (checked : CheckedDocument model) (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      (List (Env × FlatRuleOutcome)) := do
+  if !rule.condition.core.supportsOrdinaryIteration then
+    throw .unsupportedCondition
+  rule.evalOrdinaryRepeatableFullWith (FullValidationInput.ofPreliminary (← fullPreliminary checked)) world registry
+
+/-- `evalOrdinaryOnceFull` over full validation's inputs built once for the document. -/
+@[no_expose] def evalOrdinaryOnceFullWith
+    (rule : CheckedResolvedValidationRule model)
+    (input : FullValidationInput model) (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
     Except OrdinaryRepeatableRuleEvaluationError
       (Env × FlatRuleOutcome) := do
   if !rule.condition.core.supportsOrdinaryIteration then
     throw .unsupportedCondition
-  let preliminary ← fullPreliminary checked
-  let checked := preliminary.computationInput
+  let checked := input.document
   let environment ← rule.onceEnvironment
   -- A once rule whose error field lies in a repeatable root group runs with no content gate: the
   -- Kernel fires `Sum(/Rep*/P) < 5` declared on a `max 3` root once, at its first row, over a blank
@@ -739,8 +749,19 @@ against. A fired message's references read the duplicate cluster from the same r
     (rule.core.evalAddressedFullAt context hasContent errorPath)
       |>.mapError .conditionAddressing
   let outcome ← rule.reanchorSelectedError environment outcome
-    (fun _ => fullMessageReferenceInputs preliminary)
+    (fun _ => fullMessageReferenceInputs input.preliminary)
   pure (environment, outcome)
+
+/-- Execute the distinct no-per-row-reference rule shape exactly once. Every repeatable error level is pinned to row 1, but target addressing is derived from the checked declaration and never read or inserted as document topology. Full validation retains the root admitted-content gate before addressed condition reads unless the error entity lies in a repeatable root group. -/
+@[no_expose] def evalOrdinaryOnceFull
+    (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model) (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError
+      (Env × FlatRuleOutcome) := do
+  if !rule.condition.core.supportsOrdinaryIteration then
+    throw .unsupportedCondition
+  rule.evalOrdinaryOnceFullWith (FullValidationInput.ofPreliminary (← fullPreliminary checked)) world registry
 
 /-- Execute the once plan against an already-normalized partial preliminary view. A filtered rule skips before plan construction, an error path absent from the relevant set skips before condition reads, and an admitted path bypasses the full root-content gate. A once plan binds no repeatable level for this gate even though its message pointer defaults to the all-one environment. Relevance never creates the target row. -/
 @[no_expose] def evalOrdinaryOncePartialPrepared

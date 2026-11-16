@@ -10,36 +10,46 @@ namespace A12Kernel
 
 namespace CheckedDocument
 
-/-- Occupancy is coordinate-based across the document, not local to the rule's group.
-Fixed group levels remain in the coordinates (iteration-domain grid, 2026-10-04).
-Stored field content and explicit repeated rows contribute independently. -/
+/-- Occupancy is coordinate-based across the document, not local to the rule's group
+(`FullValidationOccupancy.occupiedOf`), read from the occupancy the document carries when full validation
+computed it. -/
 def validationOccupiedCoordinates (checked : CheckedDocument model) : List (List Nat) :=
-  let rows := checked.source.instantiatedRows.filterMap fun row => do
-    let group ← model.repeatableGroupAtLevel? row.group
-    let scope := model.repeatableScopeForGroupPath group.path
-    pure (model.groupCoordinates group.path (scope.zip row.path))
-  let cells := checked.checkedCells.filterMap fun placement => do
-    if !placement.cell.admitsGroupContent then none else do
-      let declaration ← (model.lookupUniqueId placement.address.field).toOption
-      pure (model.groupCoordinates declaration.groupPath
-        (declaration.repeatableScope.zip placement.address.path) ++ [1])
-  rows ++ cells
+  match checked.occupancy? with
+  | some occupancy => occupancy.val.occupied
+  | none => FullValidationOccupancy.occupiedOf model checked.source.instantiatedRows checked.checkedCells
 
-/-- Root-content dispatch includes explicit repeated rows and admitted stored fields. -/
+theorem validationOccupiedCoordinates_eq (checked : CheckedDocument model) :
+    checked.validationOccupiedCoordinates =
+      FullValidationOccupancy.occupiedOf model checked.source.instantiatedRows checked.checkedCells := by
+  unfold validationOccupiedCoordinates
+  split
+  · next occupancy _ => rw [occupancy.property, FullValidationOccupancy.of_occupied]
+  · rfl
+
+/-- Root-content dispatch includes explicit repeated rows and admitted stored fields
+(`FullValidationOccupancy.dispatchedOf`), read from the occupancy the document carries when full
+validation computed it. -/
 def validationDispatchedRoots (checked : CheckedDocument model)
     (root : GroupPath) : List Nat :=
-  let rows := checked.source.instantiatedRows.filterMap fun row => do
-    let group ← model.repeatableGroupAtLevel? row.group
-    if !root.isPrefixOf group.path then none else
-      (model.groupCoordinates group.path
-        ((model.repeatableScopeForGroupPath group.path).zip row.path)).head?
-  let cells := checked.checkedCells.filterMap fun placement => do
-    if !placement.cell.admitsGroupContent then none else do
-      let declaration ← (model.lookupUniqueId placement.address.field).toOption
-      if !root.isPrefixOf declaration.groupPath then none else
-        (model.groupCoordinates declaration.groupPath
-          (declaration.repeatableScope.zip placement.address.path)).head?
-  rows ++ cells
+  match checked.occupancy? with
+  | some occupancy => match occupancy.val.dispatched.lookup root with
+    | some found => found
+    | none =>
+        FullValidationOccupancy.dispatchedOf model checked.source.instantiatedRows checked.checkedCells root
+  | none => FullValidationOccupancy.dispatchedOf model checked.source.instantiatedRows checked.checkedCells root
+
+theorem validationDispatchedRoots_eq (checked : CheckedDocument model) (root : GroupPath) :
+    checked.validationDispatchedRoots root =
+      FullValidationOccupancy.dispatchedOf model checked.source.instantiatedRows checked.checkedCells root := by
+  unfold validationDispatchedRoots
+  split
+  · next occupancy _ =>
+      split
+      · next found lookup =>
+          rw [occupancy.property] at lookup
+          exact FullValidationOccupancy.of_dispatched_lookup lookup
+      · rfl
+  · rfl
 
 /-- Full ordinary rule iteration uses model-declared bounds and the root dispatcher,
 then projects the shared coordinate domain back onto named repeatable levels.

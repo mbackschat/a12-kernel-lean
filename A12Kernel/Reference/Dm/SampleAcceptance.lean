@@ -91,8 +91,10 @@ def PreparedAcceptance.full (acceptance : PreparedAcceptance dm) (doc : Lean.Jso
   let preliminary ← validated.applyFullIndexPreliminary.toOption
   let builtin := validated.checkedCells.any (!·.cell.findings.isEmpty) || !preliminary.findings.isEmpty
   let rules ← acceptance.rules
+  -- Every rule reads the same staged document, so it is built once here rather than once per rule.
+  let input := FullValidationInput.ofPreliminary preliminary
   let messages ← rules.flatMapM fun rule =>
-    (runValidationRule acceptance.world validated rule (registry := acceptance.registry)).toOption
+    (runValidationRuleWith acceptance.world input rule (registry := acceptance.registry)).toOption
   pure { messageFree := !builtin && messages.isEmpty
          errorFree := !builtin && messages.all (·.severity != .error) }
 

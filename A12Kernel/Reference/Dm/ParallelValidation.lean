@@ -555,6 +555,25 @@ def runValidationRule (world : World) (document : CheckedDocument model)
       let rows ← evaluated.mapError (fun error => (repr error).pretty)
       pure (rows.filterMap (·.outcome.message?))
 
+/-- `runValidationRule` over full validation's inputs built once for the document, for a caller running
+every rule of a model over one document. -/
+def runValidationRuleWith (world : World) (input : FullValidationInput model)
+    (rule : CheckedDmValidationRule model) (messageCache : Option MessageIndexCache := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except String (List FlatRuleMessage) := match rule with
+  | .ordinary rule => runRuleWith world input rule registry
+  | .parallel rule => do
+      let preliminary := input.preliminary
+      let initial := rule.evalDocument preliminary (messageCache.map MessageIndexContext.known) registry (some world)
+      let evaluated := match messageCache, initial with
+        | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
+            match preliminary.messageCacheContext with
+            | .ok cache => rule.evalDocument preliminary (some cache) registry (some world)
+            | .error _ => initial
+        | _, _ => initial
+      let rows ← evaluated.mapError (fun error => (repr error).pretty)
+      pure (rows.filterMap (·.outcome.message?))
+
 /-- Every message a checked parallel rule fires in full validation, with the projection of its reference
 channels at the row it fired on. Evaluation uses the document's message cache whenever it is derivable, as the
 ordinary projection does; the cache only decides pointers of a duplicate-key side, so rows without one are

@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
+public import A12Kernel.Elaboration.FullValidationOccupancy
 public import A12Kernel.Elaboration.Flat.Capacity
 public import A12Kernel.Elaboration.StringContext
 public import A12Kernel.Elaboration.DateRangeRuntimeInput
@@ -106,6 +107,10 @@ structure CheckedDocument (model : FlatModel) where
   /-- CalculationCommand retains operand/target ancestor groups before filling its cache.
   This view affects filter bounds, never immutable topology or cell placement (KF528). -/
   filterRows : Option (List RowAddr) := none
+  /-- Full validation's occupancy, computed once by `withFullValidationOccupancy`; `none` elsewhere, and
+  after an overlay changes the cells it describes. -/
+  occupancy? : Option {occupancy : FullValidationOccupancy //
+    occupancy = .of model source.instantiatedRows checkedCells} := none
 
 /-- The cell finding a pre-check refusal stores: the two blank refusals share one cause. -/
 private def UniversalFormalRefusal.formalCause : UniversalFormalRefusal → FormalCause
@@ -523,7 +528,8 @@ def overlayNonrepeatableCells (checked : CheckedDocument model)
       (checked.checkedCells.filter fun placement =>
         !(placement.address.path.isEmpty && placements.any (·.1 == placement.address.field))) ++
       placements.filterMap fun (field, placement) =>
-        placement.map fun placement => { placement with address := { field, path := [] } } }
+        placement.map fun placement => { placement with address := { field, path := [] } }
+    occupancy? := none }
 
 /-- The document a later computation of a plan with repeatable targets reads: every placement of a
 `hidden` field removed, so a pending target reads empty at every row, and each completed placement put
@@ -536,7 +542,14 @@ def overlayCells (checked : CheckedDocument model) (hidden : List FieldId)
     checkedCells :=
       (checked.checkedCells.filter fun placement =>
         !hidden.contains placement.address.field &&
-          !placements.any (·.address == placement.address)) ++ placements }
+          !placements.any (·.address == placement.address)) ++ placements
+    occupancy? := none }
+
+/-- The same document carrying its full-validation occupancy, which every later full-validation read
+reuses. -/
+def withFullValidationOccupancy (checked : CheckedDocument model) : CheckedDocument model :=
+  { checked with
+    occupancy? := some ⟨.of model checked.source.instantiatedRows checked.checkedCells, rfl⟩ }
 
 /-- Set the whole-program calculation cache's row visibility. Include targets as well as every
 static operand, even an operand behind an unevaluated branch (CalculationCommand). An outer

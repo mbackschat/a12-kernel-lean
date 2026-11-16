@@ -72,8 +72,12 @@ def PreparedCodes.codesOf (codes : PreparedCodes dm) (validated : CheckedDocumen
     | other => other.fixedFormalErrorCode? <|>
         recomputedFormalCode dm.flat codes.prepared.patterns placement other
   let rules ← codes.rules
-  let messages ← rules.flatMapM fun rule =>
-    (runValidationRule codes.world validated rule (registry := codes.registry)).toOption
+  -- Every rule reads the same staged document, so it is built once rather than once per rule; a rule
+  -- refuses wherever staging does, so a model with rules is refused exactly where it was.
+  let messages ← if rules.isEmpty then pure [] else do
+    let input := FullValidationInput.ofPreliminary (← validated.applyFullIndexPreliminary.toOption)
+    rules.flatMapM fun rule =>
+      (runValidationRuleWith codes.world input rule (registry := codes.registry)).toOption
   pure (findings ++ messages.map (·.errorCode))
 
 /-- The formal finding codes and then the message codes of the authored rules and of each computation's

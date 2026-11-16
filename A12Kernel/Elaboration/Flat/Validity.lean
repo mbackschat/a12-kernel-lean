@@ -9,9 +9,9 @@ public import A12Kernel.Elaboration.Flat.Model
 Every elaborator refuses an invalid model, so each resolution used to run `FlatModel.validate`, whose passes
 scan the whole model pairwise. Lowering a model resolves every operand of every computation and rule, about
 25 resolutions each, so the check dominated lowering and grew with the model's size squared per resolution
-([performance programme](../../../../docs/PLAN.md#performance-and-scalability)). `validate` itself stays as it
+([performance programme](../../../docs/PLAN.md#performance-and-scalability)). `validate` itself stays as it
 is: conformance cases reduce it in the kernel, which a faster form built on well-founded recursion would
-block ([LF228](../../../../docs/LEAN-FINDINGS.md)).
+block ([LF228](../../../docs/LEAN-FINDINGS.md)).
 
 Elaborators instead read the check's outcome from a `FlatModel.Validity` instance. The low-priority default
 instance runs the check where it is needed, so a caller that installs nothing behaves as before, and every
@@ -20,7 +20,7 @@ once: it binds the outcome with `let validity := model.checkValidity`, installs 
 `have`, never `let`, and passes that instance on. Installing `FlatModel.Validity.run model` directly is not
 enough: a lambda that closes over the instance and is passed to a specialized loop such as `List.mapM`
 receives a copy of the instance's term, and with it the check, in every iteration
-([LF229](../../../../docs/LEAN-FINDINGS.md)). Every instance equals `checkValidity` (`FlatModel.Validity.check_eq`), so which instance an
+([LF229](../../../docs/LEAN-FINDINGS.md)). Every instance equals `checkValidity` (`FlatModel.Validity.check_eq`), so which instance an
 elaborator receives never changes its result, and a function that does not pass the evidence on is only
 slower. -/
 
@@ -47,7 +47,7 @@ def FlatModel.checkValidity (model : FlatModel) : Except ResolveError (PLift (mo
 
 /-- Evidence of `validate`'s outcome for `model`, read by elaborators in place of running it. The compiler
 must not specialize a function on it: specializing copies the instance's term, and with it the check, into
-every loop the function runs ([LF229](../../../../docs/LEAN-FINDINGS.md)). -/
+every loop the function runs ([LF229](../../../docs/LEAN-FINDINGS.md)). -/
 @[nospecialize] class FlatModel.Validity (model : FlatModel) : Type where
   check : Except ResolveError (PLift (model.validate = .ok ()))
   check_eq : check = model.checkValidity

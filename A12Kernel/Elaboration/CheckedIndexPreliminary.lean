@@ -354,6 +354,21 @@ def groupPresenceInput (preliminary : CheckedIndexPreliminary model)
 
 end CheckedIndexPreliminary
 
+/-- Full validation's inputs for one document: the staged preliminary, and the document its authored
+reads see (`computationInput`) carrying its full-validation occupancy. Both depend on the document
+alone, so a caller running many rules builds them once (`ofPreliminary`): built per rule, and the
+document per row, they made full validation grow with the model's size cubed
+([performance programme](../../docs/PLAN.md#performance-and-scalability)). -/
+structure FullValidationInput (model : FlatModel) where
+  preliminary : CheckedIndexPreliminary model
+  document : CheckedDocument model
+
+/-- Full validation's inputs over a staged full preliminary. -/
+def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary model) :
+    FullValidationInput model where
+  preliminary
+  document := preliminary.computationInput.withFullValidationOccupancy
+
 namespace CheckedDocument
 
 /-- The document without the generated index findings an earlier preliminary placed on it, which only
