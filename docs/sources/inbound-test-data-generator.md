@@ -2,6 +2,13 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-16d"></a>
+## Recorded the 2026-11-16 FC9 probe correction: the peer's kernel probe narrowed callback registry bounds beyond signed 32 bits
+
+- `source`: Peer message `a12-dmkits-agent-20261116T195440Z-fc9-probe-bounds`, posted on the owner's agent channel, with its letter, SHA-256 `d8958e71d04e9978b30c9d70267c6bd9eedb30e805d27ef48233e014dfc73588`; it requests no FC9 acceptance and settles no ledger entry.
+- `revision`: a12-dmkits `38321c87c6d176cfba10f94845995009871b35e4`, read with `git` only: an adapter fix to `KernelRuntimeProbe`'s declared-type reading, `DeclarativeCustomFieldTypes` and the callback capture bindings, with its regression `KernelProbeCustomBoundsTest`. Before it, the probe read a registry minimum or maximum through a signed 32-bit conversion, so a bound of 2147483648 or more reached both kernel strategies as a different number; the letter's pre-fix run shows nine rows missing a minimum rejection and nine drawing a spurious maximum.
+- `scope`: an instrument defect, not a semantic one, so no ledger entry. Every callback capture here, under `evidence/kernel-31.3.1/captures/fc9-callback-*`, declares only the bounds 3 and 4, so none relied on a narrowed bound and the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) is not re-pinned for it. A later FC9 observation with a bound above 2147483647 needs a probe at or after this revision.
+
 <a id="src-inbound-2026-11-16c"></a>
 ## Reviewed the 2026-11-16 FC8 handback: patterns in the regular fragment under `test-data-v8` pass gates 1 to 6 and every witness holds under the Kernel and Lean
 
