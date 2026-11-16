@@ -657,8 +657,9 @@ private def evalOrdinaryRepeatableAt
   | .error (.inr .temporalValueFailure) | .error (.inr .componentNumberInvalid) | .error (.inr .powerScaleRange) =>
       pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
 
-/-- `fullRowsAndRepetitionResults` over full validation's inputs built beforehand. -/
-private def fullRowsAndRepetitionResultsFrom
+/-- `fullRowsAndRepetitionResults` over full validation's inputs built beforehand, for a caller running or
+projecting many rules over one document. -/
+@[no_expose] def fullRowsAndRepetitionResultsFrom
     (rule : CheckedResolvedValidationRule model)
     (input : FullValidationInput model) :
     Except OrdinaryRepeatableRuleEvaluationError (List Env × List RepetitionNotUniqueResult) := do

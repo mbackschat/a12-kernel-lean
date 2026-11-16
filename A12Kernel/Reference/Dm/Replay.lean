@@ -114,18 +114,15 @@ private def compareReferences (lean kernel : List ObservedReferences) : RuleStat
   if normalize lean == normalize kernel then .matched
   else .divergedReferences (normalize lean) (normalize kernel)
 
-/-- The message-cache inputs of full validation over one document, which every rule's reference channels
-read; they depend on the document alone. -/
-def fullReferenceInputs (document : CheckedDocument model) : Option MessageReferenceInputs :=
-  document.applyFullIndexPreliminary.toOption.bind fun preliminary => preliminary.messageReferenceInputs.toOption
-
 /-- Project every fired message's reference channels at the environment it fired at, with the
-message-cache inputs of full validation (`fullReferenceInputs`) for selected operands, and compare them as
-sets. -/
+message-cache inputs of full validation for selected operands, and compare them as sets. Full validation's
+inputs and its message-cache inputs depend on the document alone, so the caller builds them once per document
+(`input`, `documentInputs`); built per rule they were most of a replay's time (2026-11-16). -/
 @[no_expose] def replayReferences (model : FlatModel) (document : CheckedDocument model)
     (rule : CheckedResolvedValidationRule model) (fired : List (Env × FlatRuleMessage))
-    (kernel : List ObservedReferences) (documentInputs : Option MessageReferenceInputs) : RuleStatus :=
-  let repetitionAt := (rule.fullRowsAndRepetitionResults document).toOption.map
+    (kernel : List ObservedReferences) (input : Option (FullValidationInput model))
+    (documentInputs : Option MessageReferenceInputs) : RuleStatus :=
+  let repetitionAt := (input.bind (rule.fullRowsAndRepetitionResultsFrom · |>.toOption)).map
     fun (_, results) environment => results.find? (·.row == environment)
   let inputs := documentInputs.map ({ · with repetitionAt })
   match fired.mapM fun (environment, message) =>
@@ -255,7 +252,15 @@ through `registry`, the host's factories. -/
   -- Rules read required-empty cells as formally unavailable (spec/03 §B.2), so they run on the
   -- document carrying full validation's generated `.required` findings.
   let validated := checked.fullValidationDocument
-  let inputs := Thunk.mk fun _ => validated.toOption.bind fullReferenceInputs
+  -- Full validation's inputs and its message-cache inputs are built once for the document. Where its
+  -- preliminary fails, each rule keeps its own per-call route, whose error a rule reports.
+  let preliminary := validated.toOption.map (·.applyFullIndexPreliminary)
+  let input := match preliminary with
+    | some (.ok staged) => some (FullValidationInput.ofPreliminary staged)
+    | _ => none
+  let referenceInputs := Thunk.mk fun _ => match preliminary with
+    | some (.ok staged) => staged.messageReferenceInputs.toOption
+    | _ => none
   -- The Kernel's messages are filed by attribution once per document rather than filtered per rule.
   let kernelAt := Filed.of attributionKey kernel
   let referencesAt := Filed.of (attributionKey ·.message) kernelReferences
@@ -268,9 +273,14 @@ through `registry`, the host's factories. -/
     | .ok checked', .ok document =>
         let run : Except String (List FlatRuleMessage × Option (List (Env × FlatRuleMessage))) :=
           match checked' with
-          | .parallel _ => (runValidationRule world document checked' (registry := registry)).map (·, none)
-          | .ordinary ordinary => (runRuleAt world document ordinary registry).map fun fired =>
-              (fired.map (·.2), some fired)
+          | .parallel _ => match input with
+              | some input => (runValidationRuleWith world input checked' (registry := registry)).map (·, none)
+              | none => (runValidationRule world document checked' (registry := registry)).map (·, none)
+          | .ordinary ordinary =>
+              let fired := match input with
+                | some input => runRuleAtWith world input ordinary registry
+                | none => runRuleAt world document ordinary registry
+              fired.map fun fired => (fired.map (·.2), some fired)
         match run with
         | .error detail => { rule, status := .runFault detail }
         | .ok (messages, fired) =>
@@ -280,7 +290,7 @@ through `registry`, the host's factories. -/
               | .parallel parallel, _ => some (replayParallelReferences model.flat document parallel
                   (referencesAt.get key) (some world) registry)
               | .ordinary ordinary, some fired => some (replayReferences model.flat document ordinary fired
-                  (referencesAt.get key) inputs.get)
+                  (referencesAt.get key) input referenceInputs.get)
               | .ordinary _, none => none
             { rule, status := .matched, references }
 
