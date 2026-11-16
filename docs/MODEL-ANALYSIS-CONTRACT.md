@@ -9,7 +9,7 @@
 - `trust`: replay and tabulation run through the a12-dmkits interpreter, so the trust anchor is that calibrated interpreter rather than the Lean theory, which stays the semantic reference the encoding is checked against. Results carry the result labels of the [U03 kit](IMPLEMENTER-KIT-SMT.md#encoding-rules).
 - `strength`: answer strength is not coverage: an UNSAT answer stays a solver report within the searched row bounds, which may be set to a group's declared capacity, and contradiction detection returns one explanation.
 - `profile`: each request that widens admission names the next profile version, so a result's bytes never change meaning under one name; the result's contract revision is the a12-kernel-lean revision the request pins.
-- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) and `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)); the sent requests name `test-data-v7` (FC7) to `test-data-v11` (FC11).
+- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) and `test-data-v7` ([FC7](#fc7-operator-shapes)); the sent requests name `test-data-v8` (FC8) to `test-data-v11` (FC11).
 
 <a id="q2-generate-test-data"></a>
 ## Q2 accepted samples: `model generate-test-data`
@@ -233,7 +233,7 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
 ## FC2 dates and times: `test-data-v3`
 
 - `profile`: `test-data-v3` is `test-data-v2` with dates and times admitted. Results change only as `test-data-v2`'s did, plus the world each records; the `temporal` refusal token retires.
-- `admitted`: every DATE, TIME, DATE_TIME, DATE_FRAGMENT and DATE_RANGE declaration the 31.3.1 model check admits, every format, precision, pair and year interpretation included; temporal constants, `Today`, `Now` and `BaseYear`; and every temporal operator, constructor, shift, difference and extractor the interpreter evaluates, in authored rules and in computations, Date-valued computations included, but the `DateRange` constructor and `ValueAsDate`, whose spec/14 N cell stays `not stated` and which fail closed by name until FC7 closes it.
+- `admitted`: every DATE, TIME, DATE_TIME, DATE_FRAGMENT and DATE_RANGE declaration the 31.3.1 model check admits, every format, precision, pair and year interpretation included; temporal constants, `Today`, `Now` and `BaseYear`; and every temporal operator, constructor, shift, difference and extractor the interpreter evaluates, in authored rules and in computations, Date-valued computations included, and the `DateRange` constructor and `ValueAsDate` since [FC7](#fc7-operator-shapes).
 - `refused`: a zone the interpreter lacks under `interpreterSupport`, and a Base Year outside 1 to 9999 under `baseYear` until FC2b, as the [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b) and the [Base Year bounds checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds) record.
 - `world`: each operation takes its clock as an input instant, a fixed default when none is given, and records it in its result; the model supplies the zone and the Base Year. `Today`, `Now` and `BaseYear` read that world as [spec/05 §7](../spec/05-dates-and-time.md#7-the-point-in-time-and-reference-sources) states and the [fixed-world capture](sources/kernel-31-calibration-probes.md#src-fc2-fixed-world) measures.
 - `domains`: a temporal cell is unfilled or holds a text [spec/05's stored temporal text](../spec/05-dates-and-time.md#stored-temporal-text) and [§8.1](../spec/05-dates-and-time.md#81-declaration-and-stored-text) admit, as the [domain capture](sources/kernel-31-calibration-probes.md#src-fc2-stored-text-domain) measures per world.
@@ -270,7 +270,7 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
 - `controls`: the [global-role capture](sources/kernel-31-calibration-probes.md#src-fc6-global-role) gives each global model its plain copy's codes on every document, locked by [`GlobalRoleLocks`](../A12Kernel/Reference/Dm/GlobalRoleLocks.lean).
 
 <a id="fc7-operator-shapes"></a>
-## FC7 refused operator shapes (sent)
+## FC7 refused operator shapes: `test-data-v7`
 
 - `scope`: Q2's `not stated` operator shapes and FC2's `DateRange` constructor and `ValueAsDate`; the request retires eleven tokens in authored rules and in generated computation validation, while Q3 keeps its refusals until FC7d and `nestedPowerBase` waits on [SG5](gaps/numeric-and-temporal.md#gap-sg5) (FC7c).
 - `field-forms`: the four `…Value` field forms' empty-read cells are closed by the [target-class capture](sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes)'s `QValue`, locked in [`ComputationTableClassLocks`](../A12Kernel/Reference/Dm/ComputationTableClassLocks.lean).
@@ -335,7 +335,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
 | relative requiredness | admitted, `test-data-v6` | FC5 |
 | global role | admitted, `test-data-v6` | FC6 |
-| operator shapes, `DateRange` constructor, `ValueAsDate` | request sent | FC7 |
+| operator shapes, `DateRange` constructor, `ValueAsDate` | admitted, `test-data-v7` | FC7 |
 | `nestedPowerBase` | refused | FC7c |
 | FC7's shapes and FC8's pattern conditions in Q3 | refused | FC7d |
 | patterns | request sent | FC8 |

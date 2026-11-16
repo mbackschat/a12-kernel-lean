@@ -14,7 +14,6 @@ This is the cross-session resumption packet: the active programme, its open item
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
   - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
-  - FC7: [proposal](upstream/FC7-UPSTREAM-PROPOSAL.md).
   - FC8: [proposal](upstream/FC8-UPSTREAM-PROPOSAL.md).
   - FC9: [proposal](upstream/FC9-UPSTREAM-PROPOSAL.md).
   - FC10: [proposal](upstream/FC10-UPSTREAM-PROPOSAL.md).
@@ -85,7 +84,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `triage`: the gap bullets on deeper key and count topology ([SG9](gaps/paths-and-groups.md#gap-sg9), [SG13](gaps/paths-and-groups.md#gap-sg13), [SG19](gaps/paths-and-groups.md#gap-sg19)), a row the selected group lacks below a key, keyed group-reference profiles and selectors below a key.
 - [x] `FC5 relative requiredness` (5): closed 2026-11-16; accepted with FC6 by the [FC5/FC6 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16), `test-data-v6`; contract [FC5](MODEL-ANALYSIS-CONTRACT.md#fc5-relative-requiredness). The request file was then deleted, its last text being at `687ffff64`.
 - [x] `FC6 global role`: no retained model uses it (measured 2026-11-13); closed 2026-11-16; accepted with FC5 by the [FC5/FC6 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16); contract [FC6](MODEL-ANALYSIS-CONTRACT.md#fc6-global-role).
-- [ ] `FC7 refused operator shapes`: sent, awaiting a12-dmkits' handback; [proposal](upstream/FC7-UPSTREAM-PROPOSAL.md), contract [FC7](MODEL-ANALYSIS-CONTRACT.md#fc7-operator-shapes). The spec/14 T cells still `not stated` on refused operator shapes are FC7's.
+- [x] `FC7 refused operator shapes`: closed 2026-11-16; accepted by the [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b), `test-data-v7`; contract [FC7](MODEL-ANALYSIS-CONTRACT.md#fc7-operator-shapes). The request file was then deleted, its last text being at `f568e0e4a`. The spec/14 T cells still `not stated` on refused operator shapes are FC7's.
 - [ ] `FC7c nested power base`: `nestedPowerBase` stays refused until [SG5](gaps/numeric-and-temporal.md#gap-sg5)'s nested power base has a Lean representation and a decided runtime account.
 - [ ] `FC7d computation-table shapes`: Q3's `model analyze-computations` admits FC7's shapes and FC8's pattern conditions once each lands, with Q3 controls built on the operator-control capture's computation models and `PatComp`.
 - [ ] `FC8 patterns` (1): sent, awaiting a12-dmkits' handback; [proposal](upstream/FC8-UPSTREAM-PROPOSAL.md), contract [FC8](MODEL-ANALYSIS-CONTRACT.md#fc8-patterns).

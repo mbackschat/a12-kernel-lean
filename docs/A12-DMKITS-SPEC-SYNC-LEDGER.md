@@ -112,38 +112,38 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-14-16"></a>
 ### SPEC-2026-11-14-16 — The group-list pair over any starred field is the field-fill quantifier; further refusals and resolved reads
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/02 §1 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands)'s table and pair paragraph, [spec/06 §8 B.4](../spec/06-strings-and-enumerations.md#b4-scalar-membership-is-a-singleton-specialization-not-boolean-negation-), [spec/05 §6.3 and §8.4](../spec/05-dates-and-time.md#84-construction-and-equality), [spec/04 §4.5](../spec/04-numbers-and-decimals.md#45-number-valued-sources) and [spec/07 §3.10](../spec/07-repetition-and-iteration.md#310-sumofterms).
 - `delta`: `NoGroupFilled` and `AtLeastOneGroupFilled` whose list holds a starred field beside any other operand read its field and fixed-group operands as `NoFieldFilled` and `AtLeastOneFieldFilled` do over that list, in rules and computation preconditions, while a starred group keeps its group-list reading, so its empty created row counts as filled and an invalid cell inside the row neither unfills nor poisons it, in rules and preconditions, beside one or two starred groups (narrowed 2026-11-16 by a12-dmkits' [empty-row counterexample](sources/kernel-31-calibration-probes.md#src-fc7-group-list-empty-row) and extended by the [composition capture](sources/kernel-31-calibration-probes.md#src-fc7-group-list-composition)); a `Having` filter on a starred group is refused `MVK_NO_GROUPS_ALLOWED`, a fixed group below a star in the trio `MVK_NO_WILDCARDS_G_ALLOWED`, and a starred subject of the scalar value-list forms `MVK_NO_WILDCARDS_ALLOWED`; `ValueAsDate` resolves a stored omitted day to the month's first or last day, `DateRange` and `FieldValueAsNumber` compute as their rule reads predict, and a filtered `SumOfTerms` adds only instantiated rows above a reopened product of 100 too.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [operator-control checkpoint](sources/kernel-31-calibration-probes.md#src-fc7-operator-controls), [empty-row counterexample](sources/kernel-31-calibration-probes.md#src-fc7-group-list-empty-row) and [composition capture](sources/kernel-31-calibration-probes.md#src-fc7-group-list-composition).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 381 rows, computed outcomes included, and with the counterexample's document and the composition capture's five, and its specification states the refusals, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `7e5825086e072a2fa490d637df89774079ae8702`, its evidence at `a19d8a5f2d6b3c7d0d4cba7809fab8354a3a07e4`.
+- `disposition`: the interpreter agrees with the capture's 381 rows, computed outcomes included, the counterexample's document and the composition capture's five, after peer fix `93e8148de` (category runtime); its specification states the refusals. [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b).
 
 <a id="spec-2026-11-14-15"></a>
 ### SPEC-2026-11-14-15 — The group-list pair over starred fields is the field-fill quantifier; further star refusals and empty reads
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/02 §1 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands)'s table and pair paragraph, [spec/08 §3.2 and §3.3](../spec/08-paths-and-references.md#33-a-field-named-as-an-operators-parameter), [spec/07 §3.10](../spec/07-repetition-and-iteration.md#310-sumofterms), [spec/05 §6.3 and §8.4](../spec/05-dates-and-time.md#84-construction-and-equality), and the F, T and N cells of [spec/14](../spec/14-operator-reference.md#having-filter-effect) they decide.
 - `delta`: `NoGroupFilled` and `AtLeastOneGroupFilled` over starred fields, filtered or not, give exactly what `NoFieldFilled` and `AtLeastOneFieldFilled` give; `GroupFilled` and `GroupNotFilled` refuse a fixed group below a star, and `FieldValueAsNumber` and the field forms a starred field, each `MVK_NO_WILDCARDS_ALLOWED`; a filtered `SumOfTerms` reopens no declared slot; an empty `ValueAsDate` source and an empty `DateRange` endpoint leave a comparison unevaluated.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [operator-shape checkpoint](sources/kernel-31-calibration-probes.md#src-fc7-operator-shapes).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 47 rows and its specification states the refusals, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `7e5825086e072a2fa490d637df89774079ae8702`, its evidence at `a19d8a5f2d6b3c7d0d4cba7809fab8354a3a07e4`.
+- `disposition`: the interpreter agrees with the capture's 47 rows after peer fix `0de70de55` (group-list dispatch), and its specification states the refusals. [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b).
 
 <a id="spec-2026-11-14-14"></a>
 ### SPEC-2026-11-14-14 — `Length`, `FieldValueAsString` and the category read refuse a starred field
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08 §3.3](../spec/08-paths-and-references.md#33-a-field-named-as-an-operators-parameter)'s parameter table, the `n/a` basis of [spec/14's filter-effect column](../spec/14-operator-reference.md#having-filter-effect), and the possibly-causing groups' "Given" bullet of [spec/01](../spec/01-data-model.md#the-possibly-causing-groups).
 - `delta`: The parameter table gains a starred-field column: `Length` and `FieldValueAsString` draw `MVK_NO_WILDCARDS_ALLOWED`, as the bracketed category read `[F -> Category]` does under §3.2's star gate, so the three operators' F, X and T cells move from `not stated` to `n/a`. The "Given" bullet loses a contrast with a rule-level `NotAllGroupsFilled(G*)`, which the model check refuses.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, rows `s3-len-star`, `s3-fvs-rowsstar` and `s3-cat-rowstar` of the [static-class batch](sources/group-count-topology.md#src-k22-static-classes) as [re-run on 31.3.1](sources/kernel-31-calibration-probes.md#src-kernel-313-recapture).
 - `acceptance`: a12-dmkits' specification states the three refusals, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `7e5825086e072a2fa490d637df89774079ae8702`, its evidence at `a19d8a5f2d6b3c7d0d4cba7809fab8354a3a07e4`.
+- `disposition`: no row; a12-dmkits' specification states the model check's refusal of starred scalar reads, and `OperatorShapeAdmissionTest.rejectedStarredModelsRetainTheirKernelAdmissionErrors` requires `MVK_NO_WILDCARDS_ALLOWED` for each of the three. [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b).
 
 <a id="spec-2026-11-14-13"></a>
 ### SPEC-2026-11-14-13 — A constructed Date whose midnight leaves the millisecond range fails at runtime
