@@ -145,7 +145,9 @@ example : [false, true].all (fun partialMode =>
     boundRun "NumberOfFilledGroups(Rows*/Items*/Desc*) == 4" partialMode ==
       some [("Form/Parents[2]/Anchor", "OMISSION_ERROR")]) = true := by native_decide
 
-example : boundRun "NoGroupFilled(Rows*/Items*/Desc*)" true 40 #[] #[] =
+-- A fully covered domain of 12³ declared positions per parent: the negative scan visits every one, so its
+-- cost is linear in the domain, and a 40³ domain cost about 80 of this module's seconds (2026-11-16).
+example : boundRun "NoGroupFilled(Rows*/Items*/Desc*)" true 12 #[] #[] =
     some [("Form/Parents/Anchor", "OMISSION_ERROR"),
       ("Form/Parents[2]/Anchor", "OMISSION_ERROR")] := by native_decide
 

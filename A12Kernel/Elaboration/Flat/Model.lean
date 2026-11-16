@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.Flat.Types
 public import A12Kernel.Elaboration.Flat.AuthoredPath
 public import A12Kernel.Elaboration.Flat.Lookup
+public import A12Kernel.Elaboration.Flat.RepeatedKeys
 
 @[expose] public section
 
@@ -22,22 +23,6 @@ private def invalidDeclPath? : List FlatFieldDecl → Option (List String)
   | [] => none
   | declaration :: rest =>
       if declaration.hasValidPath then invalidDeclPath? rest else some declaration.path
-
-private def duplicateId? : List FlatFieldDecl → Option FieldId
-  | [] => none
-  | declaration :: rest =>
-      if rest.any (fun candidate => candidate.id == declaration.id) then
-        some declaration.id
-      else
-        duplicateId? rest
-
-private def duplicatePath? : List FlatFieldDecl → Option (List String)
-  | [] => none
-  | declaration :: rest =>
-      if rest.any (fun candidate => candidate.path == declaration.path) then
-        some declaration.path
-      else
-        duplicatePath? rest
 
 private def customTypeKindMismatch? : List FlatFieldDecl → Option (List String)
   | [] => none
@@ -176,22 +161,6 @@ private def invalidRepeatableGroupPath? : List RepeatableGroupDecl → Option Gr
   | group :: rest =>
       if GroupPath.isValid group.path then invalidRepeatableGroupPath? rest else some group.path
 
-private def duplicateRepeatableGroupPath? : List RepeatableGroupDecl → Option GroupPath
-  | [] => none
-  | group :: rest =>
-      if rest.any (fun candidate => candidate.path == group.path) then
-        some group.path
-      else
-        duplicateRepeatableGroupPath? rest
-
-private def duplicateRepeatableLevel? : List RepeatableGroupDecl → Option RepeatableLevel
-  | [] => none
-  | group :: rest =>
-      if rest.any (fun candidate => candidate.level == group.level) then
-        some group.level
-      else
-        duplicateRepeatableLevel? rest
-
 /-- An index-field declaration must identify one direct child of its group with an evaluation value. General repeatable-scope coherence is checked separately; individual consumers may support a narrower scope. -/
 private def invalidIndexField? (fields : List FlatFieldDecl) :
     List RepeatableGroupDecl → Option (GroupPath × FieldId)
@@ -209,27 +178,19 @@ private def invalidIndexField? (fields : List FlatFieldDecl) :
                 some (group.path, field)
           | _ => some (group.path, field)
 
-private def prefixedGroupPath? (fieldPath : GroupPath) :
-    List GroupPath → Option GroupPath
-  | [] => none
-  | groupPath :: rest =>
-      if fieldPath.isPrefixOf groupPath then some groupPath
-      else prefixedGroupPath? fieldPath rest
-
-private def entityHierarchyCollision? (groupPaths : List GroupPath) :
-    List FlatFieldDecl → Option (GroupPath × GroupPath)
-  | [] => none
-  | declaration :: rest =>
-      match prefixedGroupPath? declaration.path groupPaths with
-      | some groupPath => some (declaration.path, groupPath)
-      | none => entityHierarchyCollision? groupPaths rest
-
 /-- Derive the canonical outer-to-inner repeatable ancestry from declared group paths. -/
 def FlatModel.repeatableScopeForGroupPath (model : FlatModel) (groupPath : GroupPath) :
     List RepeatableLevel :=
   (List.range groupPath.length).filterMap fun offset =>
     (model.repeatableGroups.find? fun group =>
       group.path == groupPath.take (offset + 1)).map (·.level)
+
+-- Compiled through the model's tables (`A12Kernel.Elaboration.Flat.Lookup`), placed beside the
+-- definition so every later use in this module compiles to the fast form.
+@[csimp] theorem FlatModel.repeatableScopeForGroupPath_eq_fast :
+    @repeatableScopeForGroupPath = @repeatableScopeForGroupPathFast := by
+  funext model groupPath; unfold repeatableScopeForGroupPath repeatableScopeForGroupPathFast
+  simp only [repeatableGroupsAtPath_eq, List.head?_filter]
 
 def WrittenFieldPlacement.of (declaringGroup writtenGroup : GroupPath) : WrittenFieldPlacement :=
   if GroupPath.isPrefixOf declaringGroup writtenGroup then .contained else .outside
@@ -466,6 +427,9 @@ def FlatModel.lookupUniqueId (model : FlatModel) (id : FieldId) :
   | [declaration] => .ok declaration
   | _ => .error (.duplicateFieldId id)
 
+@[csimp] theorem FlatModel.lookupUniqueId_eq_fast : @lookupUniqueId = @lookupUniqueIdFast := by
+  funext model id; unfold lookupUniqueId lookupUniqueIdFast; rw [fieldsWithId_eq]; rfl
+
 /-- Look up the declaration proving that an exact written group path is repeatable. -/
 def FlatModel.lookupUniqueRepeatablePath (model : FlatModel) (path : GroupPath) :
     Except ResolveError RepeatableGroupDecl :=
@@ -474,10 +438,20 @@ def FlatModel.lookupUniqueRepeatablePath (model : FlatModel) (path : GroupPath) 
   | [group] => .ok group
   | _ => .error (.duplicateRepeatableGroupPath path)
 
+@[csimp] theorem FlatModel.lookupUniqueRepeatablePath_eq_fast :
+    @lookupUniqueRepeatablePath = @lookupUniqueRepeatablePathFast := by
+  funext model path; unfold lookupUniqueRepeatablePath lookupUniqueRepeatablePathFast
+  rw [repeatableGroupsAtPath_eq]; rfl
+
 /-- Resolve one repeatable level after model validation has established unique level identity. -/
 def FlatModel.repeatableGroupAtLevel? (model : FlatModel)
     (level : RepeatableLevel) : Option RepeatableGroupDecl :=
   model.repeatableGroups.find? fun group => group.level == level
+
+@[csimp] theorem FlatModel.repeatableGroupAtLevel?_eq_fast :
+    @repeatableGroupAtLevel? = @repeatableGroupAtLevelFast? := by
+  funext model level; unfold repeatableGroupAtLevel? repeatableGroupAtLevelFast?
+  rw [repeatableGroupsAtLevel_eq, List.head?_filter]
 
 /-- Resolve a field's model-owned requiredness policy without erasing the group that gates it. A checked model makes the incoherent-scope error unreachable. -/
 def FlatModel.requirednessScopeFor (model : FlatModel)
@@ -509,6 +483,19 @@ It is deliberately not the same question as `hasGroupPath`: a group with no fiel
 def FlatModel.groupContributesField (model : FlatModel) (path : GroupPath) : Bool :=
   model.fields.any fun declaration => path.isPrefixOf declaration.groupPath
 
+@[csimp] theorem FlatModel.groupContributesField_eq_fast : @groupContributesField = @groupContributesFieldFast := by
+  funext model path
+  unfold groupContributesField groupContributesFieldFast
+  rw [groupPrefixesAt_eq, Bool.eq_iff_iff]
+  simp only [List.any_eq_true, GroupPath.isPrefixOf_iff_prefix, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem,
+    List.mem_filter, beq_iff_eq, fieldGroupPrefixes, List.mem_flatMap, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨declaration, member, pre⟩
+    exact ⟨path, ⟨declaration, member, path.length, by have := pre.length_le; omega,
+      (List.prefix_iff_eq_take.mp pre).symm⟩, rfl⟩
+  · rintro ⟨_, ⟨declaration, member, k, _, taken⟩, rfl⟩
+    exact ⟨declaration, member, taken ▸ List.take_prefix _ _⟩
+
 /-- A group is present in the flattened namespace when it owns or contains a declared field, or has its own repeatable declaration.
 
 An empty **nonrepeatable** group is therefore not present here, by design: the Kernel admits such a group and reports the model valid ([checkpoint](../../../docs/sources/group-and-iteration-probes.md#src-empty-declared-group)), but `hasGroupPath_nonrepeatable_contributesField` proves that a present nonrepeatable group carries a field, and the gates built on that proof must keep holding. The model lists such groups apart, in `emptyNonrepeatableGroups`, and only a gate that classifies a group operand's miss or a message's root consults `declaresEmptyGroup`.
@@ -518,6 +505,13 @@ def FlatModel.hasGroupPath (model : FlatModel) (path : GroupPath) : Bool :=
   GroupPath.isValid path &&
     (model.groupContributesField path ||
       model.repeatableGroups.any fun group => group.path == path)
+
+/-- `hasGroupPath` through the tables. -/
+def FlatModel.hasGroupPathFast (model : FlatModel) (path : GroupPath) : Bool :=
+  GroupPath.isValid path && (model.groupContributesField path || model.declaresRepeatableGroupAt path)
+
+@[csimp] theorem FlatModel.hasGroupPath_eq_fast : @hasGroupPath = @hasGroupPathFast := by
+  funext model path; rw [hasGroupPath, hasGroupPathFast, declaresRepeatableGroupAt_eq]
 
 /-- Whether the model declares this nonrepeatable group with no field anywhere in its subtree. Such a
 group is never `hasGroupPath`. The field test is repeated so the query keeps its meaning on a model
@@ -589,40 +583,8 @@ def FlatModel.lookupPath? (model : FlatModel) (path : List String) :
   | [declaration] => .ok (some declaration)
   | _ => .error (.ambiguousEntity path)
 
--- The compiled lookups read the model's tables (`A12Kernel.Elaboration.Flat.Lookup`).
-@[csimp] theorem FlatModel.groupContributesField_eq_fast : @groupContributesField = @groupContributesFieldFast := by
-  funext model path
-  unfold groupContributesField groupContributesFieldFast
-  rw [groupPrefixesAt_eq, Bool.eq_iff_iff]
-  simp only [List.any_eq_true, GroupPath.isPrefixOf_iff_prefix, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem,
-    List.mem_filter, beq_iff_eq, fieldGroupPrefixes, List.mem_flatMap, List.mem_map, List.mem_range]
-  constructor
-  · rintro ⟨declaration, member, pre⟩
-    exact ⟨path, ⟨declaration, member, path.length, by have := pre.length_le; omega,
-      (List.prefix_iff_eq_take.mp pre).symm⟩, rfl⟩
-  · rintro ⟨_, ⟨declaration, member, k, _, taken⟩, rfl⟩
-    exact ⟨declaration, member, taken ▸ List.take_prefix _ _⟩
-
-@[csimp] theorem FlatModel.repeatableGroupAtLevel?_eq_fast :
-    @repeatableGroupAtLevel? = @repeatableGroupAtLevelFast? := by
-  funext model level; unfold repeatableGroupAtLevel? repeatableGroupAtLevelFast?
-  rw [repeatableGroupsAtLevel_eq, List.head?_filter]
-
-@[csimp] theorem FlatModel.lookupUniqueId_eq_fast : @lookupUniqueId = @lookupUniqueIdFast := by
-  funext model id; unfold lookupUniqueId lookupUniqueIdFast; rw [fieldsWithId_eq]; rfl
-
-@[csimp] theorem FlatModel.lookupUniqueRepeatablePath_eq_fast :
-    @lookupUniqueRepeatablePath = @lookupUniqueRepeatablePathFast := by
-  funext model path; unfold lookupUniqueRepeatablePath lookupUniqueRepeatablePathFast
-  rw [repeatableGroupsAtPath_eq]; rfl
-
 @[csimp] theorem FlatModel.lookupPath?_eq_fast : @lookupPath? = @lookupPathFast? := by
   funext model path; unfold lookupPath? lookupPathFast?; rw [fieldsAtPath_eq]; rfl
-
-@[csimp] theorem FlatModel.repeatableScopeForGroupPath_eq_fast :
-    @repeatableScopeForGroupPath = @repeatableScopeForGroupPathFast := by
-  funext model groupPath; unfold repeatableScopeForGroupPath repeatableScopeForGroupPathFast
-  simp only [repeatableGroupsAtPath_eq, List.head?_filter]
 
 private def SurfaceFieldPath.hasValidShape (reference : SurfaceFieldPath) : Bool :=
   validName reference.field && reference.groups.all validName &&

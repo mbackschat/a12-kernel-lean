@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ValidationCondition.Evaluation
+public import A12Kernel.Elaboration.Flat.FieldsAmong
 
 @[expose] public section
 
@@ -343,13 +344,32 @@ private def authoredNumericIterationScope
     (← authoredNumericIterationScope
       orderedNumericAtomIterationScope comparison.right)
 
+/-- A flat leaf's scope: the scopes of the fields it reads, merged in the model's declaration order. -/
+@[no_expose] def flatConditionIterationScope (model : FlatModel) (condition : FlatConditionLeaf) :
+    Except RuleIterationScopeError (Option (List RepeatableLevel)) :=
+  mergeIterationScopeList ((model.fields.filter fun field => condition.referencesField field.id).map
+    fun field => if field.repeatableScope.isEmpty then none else some field.repeatableScope)
+
+/-- `flatConditionIterationScope` over the fields the condition names, read from the model's tables:
+testing every field of the model against every rule's condition grew the rule check with the model's size
+squared (scaling guard, 2026-11-16). -/
+@[no_expose] def flatConditionIterationScopeFast (model : FlatModel) (condition : FlatConditionLeaf) :
+    Except RuleIterationScopeError (Option (List RepeatableLevel)) :=
+  mergeIterationScopeList ((model.fieldsAmong condition.referencedFields).map
+    fun field => if field.repeatableScope.isEmpty then none else some field.repeatableScope)
+
+@[csimp] theorem flatConditionIterationScope_eq_fast :
+    @flatConditionIterationScope = @flatConditionIterationScopeFast := by
+  funext model condition
+  unfold flatConditionIterationScope flatConditionIterationScopeFast
+  rw [FlatModel.fieldsAmong_eq]
+  simp only [FlatConditionLeaf.referencesField_eq]
+
 /-- Derive one ordinary nonparallel rule-iteration scope from repeatable references. Ordinary references contribute their complete declaration scope; a star contributes only its nonempty binding prefix strictly above the first star. Nested compatible references select the deeper scope; sibling/cross-branch scopes remain explicit unsupported parallel work. -/
 @[no_expose] def ordinaryIterationScope :
     ValidationCondition model →
       Except RuleIterationScopeError (Option (List RepeatableLevel))
-  | .leaf (.flat condition) =>
-      mergeIterationScopeList ((model.fields.filter fun field => condition.referencesField field.id).map
-        fun field => if field.repeatableScope.isEmpty then none else some field.repeatableScope)
+  | .leaf (.flat condition) => flatConditionIterationScope model condition
   | .leaf (.keyedGroupPresence _ source) =>
       mergeIterationScopeList (source.bindingScopes.map fun scope => if scope.isEmpty then none else some scope)
   | .leaf (.indexedFieldPresence _ source) =>

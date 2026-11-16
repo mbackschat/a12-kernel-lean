@@ -450,6 +450,9 @@ structure FlatLookup where
   slots_pos : 0 < slots
   byId : Array (List FlatFieldDecl)
   byId_eq : byId = slotted slots (·.id) fields
+  /-- Each field with its position in `fields`, filed by id. -/
+  byIdAt : Array (List (FlatFieldDecl × Nat))
+  byIdAt_eq : byIdAt = slotted slots (·.1.id) fields.zipIdx
   byPath : Array (List FlatFieldDecl)
   byPath_eq : byPath = slotted slots (fun declaration => (hash declaration.path).toNat) fields
   byGroupPath : Array (List RepeatableGroupDecl)
@@ -469,6 +472,8 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   slots_pos := Nat.succ_pos _
   byId := _
   byId_eq := rfl
+  byIdAt := _
+  byIdAt_eq := rfl
   byPath := _
   byPath_eq := rfl
   byGroupPath := _

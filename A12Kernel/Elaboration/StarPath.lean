@@ -275,6 +275,26 @@ def firstStarOnNamedNonrepeatable? (model : FlatModel) :
       else if segment.starred && !model.repeatableGroups.any (·.path == path) then some path
       else firstStarOnNamedNonrepeatable? model path rest
 
+/-- `firstStarOnNamedNonrepeatable?` through the model's tables: rule admission asks it for every star,
+and its path scans cost every field and group per segment (scaling guard, 2026-11-16). -/
+def firstStarOnNamedNonrepeatableFast? (model : FlatModel) :
+    GroupPath → List SurfaceStarGroupSegment → Option (List String)
+  | _, [] => none
+  | pathPrefix, segment :: rest =>
+      let path := pathPrefix ++ [segment.name]
+      if !(model.hasGroupPath path || model.declaresEmptyGroup path || model.declaresFieldAt path) then none
+      else if segment.starred && !model.declaresRepeatableGroupAt path then some path
+      else firstStarOnNamedNonrepeatableFast? model path rest
+
+@[csimp] theorem firstStarOnNamedNonrepeatable?_eq_fast :
+    @firstStarOnNamedNonrepeatable? = @firstStarOnNamedNonrepeatableFast? := by
+  funext model pathPrefix segments
+  induction segments generalizing pathPrefix with
+  | nil => rfl
+  | cons segment rest ih =>
+      simp only [firstStarOnNamedNonrepeatable?, firstStarOnNamedNonrepeatableFast?, ih,
+        FlatModel.declaresFieldAt_eq, FlatModel.declaresRepeatableGroupAt_eq]
+
 private def markedAxes (model : FlatModel) :
     GroupPath → List SurfaceStarGroupSegment → List MarkedStarAxis
   | _, [] => []

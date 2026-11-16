@@ -729,6 +729,22 @@ def FlatConditionLeaf.referencesField : FlatConditionLeaf → FieldId → Bool
 def FlatCondition.referencesField (condition : FlatCondition) (field : FieldId) : Bool :=
   condition.anyLeaf fun leaf => leaf.referencesField field
 
+/-- The field IDs one atomic flat condition references, `referencesField`'s support. -/
+def FlatConditionLeaf.referencedFields : FlatConditionLeaf → List FieldId
+  | .compare comparison => comparison.fieldIds
+  | .tokenValueList _ operands values _ => (values.allOperands operands).map (·.field.id)
+  | .numberValueList _ operands values _ => (values.allOperands operands).map (·.id)
+  | .fieldFilled referenced | .fieldNotFilled referenced => [referenced.id]
+
+theorem FlatConditionLeaf.referencesField_eq (leaf : FlatConditionLeaf) (field : FieldId) :
+    leaf.referencesField field = leaf.referencedFields.contains field := by
+  cases leaf <;> simp only [referencesField, referencedFields] <;> rw [Bool.eq_iff_iff] <;>
+    simp only [List.any_eq_true, List.contains_iff_mem, List.mem_map, List.mem_singleton, beq_iff_eq] <;>
+    first
+      | exact Iff.rfl
+      | exact eq_comm
+      | exact ⟨fun ⟨x, member, same⟩ => ⟨x, member, same⟩, fun ⟨x, member, same⟩ => ⟨x, member, same⟩⟩
+
 def FlatBooleanOperand.resolveAt (operand : FlatBooleanOperand) (phase : Phase)
     (context : FlatContext) : SimpleComparisonOperand Bool :=
   match operand with

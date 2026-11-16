@@ -117,6 +117,24 @@ theorem FlatModel.repeatableGroupsAtPath_eq (model : FlatModel) (path : GroupPat
     model.repeatableGroupsAtPath path = model.repeatableGroups.filter (·.path == path) :=
   model.viaLookup_eq _ _ _
 
+/-- Whether a field is declared at `path`, through the tables. -/
+def FlatModel.declaresFieldAt (model : FlatModel) (path : List String) : Bool :=
+  !(model.fieldsAtPath path).isEmpty
+
+theorem FlatModel.declaresFieldAt_eq (model : FlatModel) (path : List String) :
+    model.declaresFieldAt path = model.fields.any (·.path == path) := by
+  rw [declaresFieldAt, fieldsAtPath_eq, Bool.eq_iff_iff]
+  simp [List.filter_eq_nil_iff]
+
+/-- Whether a repeatable group is declared at `path`, through the tables. -/
+def FlatModel.declaresRepeatableGroupAt (model : FlatModel) (path : GroupPath) : Bool :=
+  !(model.repeatableGroupsAtPath path).isEmpty
+
+theorem FlatModel.declaresRepeatableGroupAt_eq (model : FlatModel) (path : GroupPath) :
+    model.declaresRepeatableGroupAt path = model.repeatableGroups.any (·.path == path) := by
+  rw [declaresRepeatableGroupAt, repeatableGroupsAtPath_eq, Bool.eq_iff_iff]
+  simp [List.filter_eq_nil_iff]
+
 /-- Whether `declaration` is one of the model's fields, tested among the fields with its id. Elaborators
 certify that a resolved declaration is the model's own, which scanned every field per resolution. -/
 def FlatModel.declaresField (model : FlatModel) (declaration : FlatFieldDecl) : Bool :=
