@@ -9,7 +9,7 @@
 - `trust`: replay and tabulation run through the a12-dmkits interpreter, so the trust anchor is that calibrated interpreter rather than the Lean theory, which stays the semantic reference the encoding is checked against. Results carry the result labels of the [U03 kit](IMPLEMENTER-KIT-SMT.md#encoding-rules).
 - `strength`: answer strength is not coverage: an UNSAT answer stays a solver report within the searched row bounds, which may be set to a group's declared capacity, and contradiction detection returns one explanation.
 - `profile`: each request that widens admission names the next profile version, so a result's bytes never change meaning under one name; the result's contract revision is the a12-kernel-lean revision the request pins.
-- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) and `test-data-v5` ([FC4](#fc4-nested-repetition)); the sent requests name `test-data-v6` (FC5 and FC6) to `test-data-v11` (FC11).
+- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) and `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)); the sent requests name `test-data-v7` (FC7) to `test-data-v11` (FC11).
 
 <a id="q2-generate-test-data"></a>
 ## Q2 accepted samples: `model generate-test-data`
@@ -230,14 +230,14 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
 - `controls`: the [nested-control capture](sources/kernel-31-calibration-probes.md#src-fc4-nested-controls), locked by [`NestedSampleControlLocks`](../A12Kernel/Reference/Dm/NestedSampleControlLocks.lean); the accepted answers are in the [FC4 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15b).
 
 <a id="fc5-relative-requiredness"></a>
-## FC5 relative requiredness (sent)
+## FC5 relative requiredness: `test-data-v6`
 
 - `semantics`: a field required under `relativeToParent` draws [spec/03 §B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)'s generated rule over its direct parent: a fixed group's content, a repeatable group's row, a created but empty one included, and the root's content, so never on an empty document, where an absolute requirement outside every repeatable group fires; its empty cell is then the formal finding of §B.2, as an absolute one's is.
 - `fragment`: the mode is admitted in every model the profile otherwise admits but a nested one, where it moves to FC4b; it is the same removable `Required` member as an absolute requiredness, removed by writing the field optional.
 - `controls`: the [relative-requiredness capture](sources/kernel-31-calibration-probes.md#src-fc5-relative-requiredness), locked by [`RequirednessSampleControlLocks`](../A12Kernel/Reference/Dm/RequirednessSampleControlLocks.lean).
 
 <a id="fc6-global-role"></a>
-## FC6 global role (sent)
+## FC6 global role: `test-data-v6`
 
 - `semantics`: the flag decides relevance under a partial call only ([spec/10 §5.1](../spec/10-validation-and-polarity.md#51-the-relevant-set)); under full validation a global field is an ordinary one, so Q2 admits it with no encoding change.
 - `controls`: the [global-role capture](sources/kernel-31-calibration-probes.md#src-fc6-global-role) gives each global model its plain copy's codes on every document, locked by [`GlobalRoleLocks`](../A12Kernel/Reference/Dm/GlobalRoleLocks.lean).
@@ -306,8 +306,8 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
-| relative requiredness | request sent | FC5 |
-| global role | request sent | FC6 |
+| relative requiredness | admitted, `test-data-v6` | FC5 |
+| global role | admitted, `test-data-v6` | FC6 |
 | operator shapes, `DateRange` constructor, `ValueAsDate` | request sent | FC7 |
 | `nestedPowerBase` | refused | FC7c |
 | FC7's shapes and FC8's pattern conditions in Q3 | refused | FC7d |

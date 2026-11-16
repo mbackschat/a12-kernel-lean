@@ -160,14 +160,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-14-12"></a>
 ### SPEC-2026-11-14-12 — A root field required only with its parent waits for root content
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/03 §B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)'s "Parent-filled" paragraph.
 - `delta`: A field directly below a root group under `relativeToParent` was unmeasured; its parent is the root group, so its requirement fires once the root holds content and not on an empty document, where an absolutely required field's does.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [relative-requiredness checkpoint](sources/kernel-31-calibration-probes.md#src-fc5-relative-requiredness).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's `RRoot` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `8741b0a3d3de15a873fc3cb383cd7ce094596da0`, its evidence at `17077cd3ee3dc7698c0979c19d60c5849e699809`.
+- `disposition`: the interpreter agrees with the capture's `RRoot`, `RRoot-noForbid`, `RRoot-noNeedZ` and `RRoot-noReq` rows without a correction. [FC5/FC6 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16).
 
 <a id="spec-2026-11-14-11"></a>
 ### SPEC-2026-11-14-11 — A filtered overlap scan keeps its one-row lookahead in validation

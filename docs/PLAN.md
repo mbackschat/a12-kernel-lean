@@ -14,7 +14,6 @@ This is the cross-session resumption packet: the active programme, its open item
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
   - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
-  - FC5 and FC6: [proposal](upstream/FC5-FC6-UPSTREAM-PROPOSAL.md).
   - FC7: [proposal](upstream/FC7-UPSTREAM-PROPOSAL.md).
   - FC8: [proposal](upstream/FC8-UPSTREAM-PROPOSAL.md).
   - FC9: [proposal](upstream/FC9-UPSTREAM-PROPOSAL.md).
@@ -81,8 +80,8 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
 - [x] `FC4 nested repetition` (25): closed 2026-11-15; accepted by the [FC4 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15b); contract [FC4](MODEL-ANALYSIS-CONTRACT.md#fc4-nested-repetition).
 - [ ] `FC4b nested compositions`: parent-relative requiredness in a nested model, three or more repetition levels, a repeatable root above a repeatable group, further repeatable groups beside the two levels, fixed groups between the root and the inner group's fields, the inner group's fillability goal, and filters, `@From`, `$` correlation, `CurrentRepetition`, index nominations, semantic-index reads and computations over an inner level, admitted out of FC4's narrowed `nestedRepetition` once each is measured as a Q2 control.
   - `triage`: the gap bullets on deeper key and count topology ([SG9](gaps/paths-and-groups.md#gap-sg9), [SG13](gaps/paths-and-groups.md#gap-sg13), [SG19](gaps/paths-and-groups.md#gap-sg19)), a row the selected group lacks below a key, keyed group-reference profiles and selectors below a key.
-- [ ] `FC5 relative requiredness` (5): sent with FC6, awaiting a12-dmkits' handback; [proposal](upstream/FC5-FC6-UPSTREAM-PROPOSAL.md), contract [FC5](MODEL-ANALYSIS-CONTRACT.md#fc5-relative-requiredness).
-- [ ] `FC6 global role`: no retained model uses it (measured 2026-11-13); sent with FC5, awaiting a12-dmkits' handback; [proposal](upstream/FC5-FC6-UPSTREAM-PROPOSAL.md), contract [FC6](MODEL-ANALYSIS-CONTRACT.md#fc6-global-role).
+- [x] `FC5 relative requiredness` (5): closed 2026-11-16; accepted with FC6 by the [FC5/FC6 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16), `test-data-v6`; contract [FC5](MODEL-ANALYSIS-CONTRACT.md#fc5-relative-requiredness). The request file was then deleted, its last text being at `687ffff64`.
+- [x] `FC6 global role`: no retained model uses it (measured 2026-11-13); closed 2026-11-16; accepted with FC5 by the [FC5/FC6 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16); contract [FC6](MODEL-ANALYSIS-CONTRACT.md#fc6-global-role).
 - [ ] `FC7 refused operator shapes`: sent, awaiting a12-dmkits' handback; [proposal](upstream/FC7-UPSTREAM-PROPOSAL.md), contract [FC7](MODEL-ANALYSIS-CONTRACT.md#fc7-operator-shapes). The spec/14 T cells still `not stated` on refused operator shapes are FC7's.
 - [ ] `FC7c nested power base`: `nestedPowerBase` stays refused until [SG5](gaps/numeric-and-temporal.md#gap-sg5)'s nested power base has a Lean representation and a decided runtime account.
 - [ ] `FC7d computation-table shapes`: Q3's `model analyze-computations` admits FC7's shapes and FC8's pattern conditions once each lands, with Q3 controls built on the operator-control capture's computation models and `PatComp`.
