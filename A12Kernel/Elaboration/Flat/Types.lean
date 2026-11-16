@@ -454,6 +454,13 @@ structure FlatLookup where
   byPath_eq : byPath = slotted slots (fun declaration => (hash declaration.path).toNat) fields
   byGroupPath : Array (List RepeatableGroupDecl)
   byGroupPath_eq : byGroupPath = slotted slots (fun group => (hash group.path).toNat) repeatableGroups
+  byLevel : Array (List RepeatableGroupDecl)
+  byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
+  /-- Every prefix of every field's group path, the empty one included. -/
+  groupPrefixes : Array (List GroupPath)
+  groupPrefixes_eq : groupPrefixes = slotted slots (fun path => (hash path).toNat)
+    (fields.flatMap fun declaration =>
+      (List.range (declaration.groupPath.length + 1)).map declaration.groupPath.take)
 
 def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup where
   fields
@@ -466,6 +473,10 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   byPath_eq := rfl
   byGroupPath := _
   byGroupPath_eq := rfl
+  byLevel := _
+  byLevel_eq := rfl
+  groupPrefixes := _
+  groupPrefixes_eq := rfl
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)

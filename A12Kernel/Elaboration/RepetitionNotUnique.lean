@@ -314,7 +314,7 @@ private def readRepetitionScope (model : FlatModel) (declaringGroup writtenGroup
     Except RepetitionNotUniqueElabError (GroupPath × Bool) := do
   let resolved ← surface.resolveAgainst declaringGroup |>.mapError .scope
   let path := resolved.path
-  let field? := model.fields.find? (·.path == path)
+  let field? := model.fieldAtPath? path
   let scope ← match field? with
     | some field => pure field.repeatableScope
     | none =>
@@ -384,13 +384,13 @@ private def certifyRepetitionKey (model : FlatModel)
     (modelWellFormed : model.validate.isOk = true)
     (plan : CheckedStarPlan) (declaration : FlatFieldDecl) :
     Except RepetitionNotUniqueElabError (CheckedRepetitionKey model) :=
-  if hDeclaration : model.fields.contains declaration = true then
+  if hDeclaration : model.declaresField declaration = true then
     if hAncestry : plan.path.axes.map (·.level) = declaration.repeatableScope then
       let source : CheckedStarFieldPath model := {
         declaration
         path := plan.path
         modelWellFormed
-        declarationOwned := hDeclaration
+        declarationOwned := model.declaresField_eq declaration ▸ hDeclaration
         ancestryOwned := hAncestry
         firstStarWithin := plan.firstStarWithin
         pathValid := plan.pathValid }

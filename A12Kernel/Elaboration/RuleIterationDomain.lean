@@ -78,7 +78,7 @@ def fullValidationRowEnvironments (checked : CheckedDocument model)
   let expected := model.repeatableScopeForGroupPath group.path
   if scope != expected then throw (.incoherentScope scope expected)
   let bounds? := (List.range group.path.length).mapM fun depth =>
-    match model.repeatableGroups.find? (·.path == group.path.take (depth + 1)) with
+    match (model.repeatableGroupsAtPath (group.path.take (depth + 1))).head? with
     | none => some 1
     | some group => group.repeatability
   match bounds? with

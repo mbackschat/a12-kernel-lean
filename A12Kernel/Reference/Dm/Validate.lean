@@ -72,7 +72,7 @@ def errorEntityOf (language : Language) (model : FlatModel) [FlatModel.Validity 
     Lowering RuleErrorEntity := do
   let lexical := lexicalErrorPath rule.group rule.errorEntityRelPath
   if let some named := lexical then
-    if let some declaration := model.fields.find? (·.path == named) then return .field declaration.id
+    if let some declaration := model.fieldAtPath? named then return .field declaration.id
     if model.hasGroupPath named then return .group named
   let text := match lexical with
     | some path => "/" ++ "/".intercalate path
@@ -185,7 +185,7 @@ def renderPointer (model : FlatModel) [FlatModel.Validity model] (pointer : Rule
     String :=
   match pointer.entity with
   | .group path => renderAt path []
-  | .field field => match model.fields.find? (·.id == field) with
+  | .field field => match model.fieldWithId? field with
     | none => s!"#{field}"
     | some declaration => renderAt declaration.groupPath [declaration.name]
 where

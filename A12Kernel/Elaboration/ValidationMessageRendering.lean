@@ -87,7 +87,7 @@ def selectedGroupIndex (context : ValidationMessageRowContext model compilePatte
   let some declaration := model.repeatableGroups.find? (·.path == group)
     | throw .invalidGroupBinding
   let some index := declaration.indexField | throw .invalidGroupBinding
-  let some indexDeclaration := model.fields.find? (·.id == index) | throw .invalidGroupBinding
+  let some indexDeclaration := model.fieldWithId? index | throw .invalidGroupBinding
   let (_, coordinate, _) ← (inputs.resolveIndex declaration indexDeclaration key context.environment).mapError .reference
   pure coordinate
 
@@ -123,7 +123,7 @@ rule `LM1`); its suffixed forms are refused at authoring. -/
       | some (.single _ _) => unkeyed
       | some (.repeatable group) =>
           let some index := group.indexField | throw .invalidGroupBinding
-          let some indexDeclaration := model.fields.find? (·.id == index) | throw .invalidGroupBinding
+          let some indexDeclaration := model.fieldWithId? index | throw .invalidGroupBinding
           match ← (inputs.resolveIndex group indexDeclaration key context.environment).mapError .reference with
           | (parent, .concrete row, _) =>
               let deeper := reference.declaration.repeatableScope.drop (parent.length + 1)

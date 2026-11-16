@@ -68,7 +68,7 @@ def elaborateIndexedGroupFieldFillPair (model : FlatModel)
       let field ← match resolvedField with
         | .field declaration .stored => pure declaration
         | _ => throw .incoherentCore
-      if hOwned : model.fields.contains field = true then
+      if hOwned : model.declaresField field = true then
         if hNonrepeatable : field.repeatableScope.isEmpty = true then
           if hOutside :
               (!checkedGroup.selection.group.path.isPrefixOf field.groupPath) = true then
@@ -80,7 +80,7 @@ def elaborateIndexedGroupFieldFillPair (model : FlatModel)
               field
               groupSelected := checkedGroup.groupSelected
               keyRetained := checkedGroup.keyRetained
-              fieldOwned := hOwned
+              fieldOwned := model.declaresField_eq field ▸ hOwned
               fieldNonrepeatable := hNonrepeatable
               fieldOutsideSelection := hOutside }
           else

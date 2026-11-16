@@ -509,13 +509,13 @@ def elaborateStarFieldPath (model : FlatModel) [FlatModel.Validity model] (decla
         | .absolute => pure []
         | .relative parents => GroupPath.walkUp declaringGroup parents |>.mapError .resolve
       let plan ← elaborateStarPathPlan model basePath source.groups declaration.path
-      if hDeclaration : model.fields.contains declaration = true then
+      if hDeclaration : model.declaresField declaration = true then
         if hAncestry : plan.path.axes.map (·.level) = declaration.repeatableScope then
           pure {
             declaration
             path := plan.path
             modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
-            declarationOwned := hDeclaration
+            declarationOwned := model.declaresField_eq declaration ▸ hDeclaration
             ancestryOwned := hAncestry
             firstStarWithin := plan.firstStarWithin
             pathValid := plan.pathValid

@@ -15,12 +15,6 @@ private def validName (name : String) : Bool := !name.isEmpty
 @[no_expose] def GroupPath.isValid (path : GroupPath) : Bool :=
   !path.isEmpty && path.all validName
 
-def GroupPath.isPrefixOf : GroupPath → GroupPath → Bool
-  | [], _ => true
-  | _, [] => false
-  | prefixHead :: prefixRest, segment :: pathRest =>
-      prefixHead == segment && GroupPath.isPrefixOf prefixRest pathRest
-
 private def FlatFieldDecl.hasValidPath (declaration : FlatFieldDecl) : Bool :=
   GroupPath.isValid declaration.groupPath && validName declaration.name
 
@@ -282,7 +276,7 @@ def FlatModel.parallelIndexGate (model : FlatModel) (writtenGroup : GroupPath)
   let operandKeys := keyedAbove group.path
   let writtenKeys := keyedAbove writtenGroup
   let indexDeclaration? (keyed : RepeatableGroupDecl) : Option FlatFieldDecl :=
-    keyed.indexField.bind fun id => model.fields.find? (·.id == id)
+    keyed.indexField.bind fun id => model.fieldWithId? id
   if operandKeys.any writtenKeys.contains || writtenKeys.length != 1 then .unmeasured
   else if operandKeys.length > 1 then .multipleIndexFields
   else
@@ -596,6 +590,24 @@ def FlatModel.lookupPath? (model : FlatModel) (path : List String) :
   | _ => .error (.ambiguousEntity path)
 
 -- The compiled lookups read the model's tables (`A12Kernel.Elaboration.Flat.Lookup`).
+@[csimp] theorem FlatModel.groupContributesField_eq_fast : @groupContributesField = @groupContributesFieldFast := by
+  funext model path
+  unfold groupContributesField groupContributesFieldFast
+  rw [groupPrefixesAt_eq, Bool.eq_iff_iff]
+  simp only [List.any_eq_true, GroupPath.isPrefixOf_iff_prefix, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem,
+    List.mem_filter, beq_iff_eq, fieldGroupPrefixes, List.mem_flatMap, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨declaration, member, pre⟩
+    exact ⟨path, ⟨declaration, member, path.length, by have := pre.length_le; omega,
+      (List.prefix_iff_eq_take.mp pre).symm⟩, rfl⟩
+  · rintro ⟨_, ⟨declaration, member, k, _, taken⟩, rfl⟩
+    exact ⟨declaration, member, taken ▸ List.take_prefix _ _⟩
+
+@[csimp] theorem FlatModel.repeatableGroupAtLevel?_eq_fast :
+    @repeatableGroupAtLevel? = @repeatableGroupAtLevelFast? := by
+  funext model level; unfold repeatableGroupAtLevel? repeatableGroupAtLevelFast?
+  rw [repeatableGroupsAtLevel_eq, List.head?_filter]
+
 @[csimp] theorem FlatModel.lookupUniqueId_eq_fast : @lookupUniqueId = @lookupUniqueIdFast := by
   funext model id; unfold lookupUniqueId lookupUniqueIdFast; rw [fieldsWithId_eq]; rfl
 

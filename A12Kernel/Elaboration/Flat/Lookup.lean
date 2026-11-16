@@ -76,6 +76,35 @@ def FlatModel.repeatableGroupsAtPath (model : FlatModel) (path : GroupPath) : Li
       rw [tables.byGroupPath_eq,
         slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), groups])
 
+/-- The repeatable groups declared at `level`, in declaration order. -/
+def FlatModel.repeatableGroupsAtLevel (model : FlatModel) (level : RepeatableLevel) : List RepeatableGroupDecl :=
+  model.viaLookup (fun tables => (tables.byLevel.getD (level % tables.slots) []).filter (·.level == level))
+    (fun _ => model.repeatableGroups.filter (·.level == level)) (by
+      intro tables _ groups
+      rw [tables.byLevel_eq, slotted_filter _ _ level tables.slots_pos (fun _ same => by simpa using same), groups])
+
+/-- Every prefix of every field's group path, the empty one included. -/
+def fieldGroupPrefixes (fields : List FlatFieldDecl) : List GroupPath :=
+  fields.flatMap fun declaration => (List.range (declaration.groupPath.length + 1)).map declaration.groupPath.take
+
+/-- The occurrences of `path` among the prefixes of the fields' group paths. -/
+def FlatModel.groupPrefixesAt (model : FlatModel) (path : GroupPath) : List GroupPath :=
+  model.viaLookup
+    (fun tables => (tables.groupPrefixes.getD ((hash path).toNat % tables.slots) []).filter (· == path))
+    (fun _ => (fieldGroupPrefixes model.fields).filter (· == path)) (by
+      intro tables fields _
+      rw [tables.groupPrefixes_eq,
+        slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), fields]
+      rfl)
+
+theorem FlatModel.repeatableGroupsAtLevel_eq (model : FlatModel) (level : RepeatableLevel) :
+    model.repeatableGroupsAtLevel level = model.repeatableGroups.filter (·.level == level) :=
+  model.viaLookup_eq _ _ _
+
+theorem FlatModel.groupPrefixesAt_eq (model : FlatModel) (path : GroupPath) :
+    model.groupPrefixesAt path = (fieldGroupPrefixes model.fields).filter (· == path) :=
+  model.viaLookup_eq _ _ _
+
 theorem FlatModel.fieldsWithId_eq (model : FlatModel) (id : FieldId) :
     model.fieldsWithId id = model.fields.filter (·.id == id) :=
   model.viaLookup_eq _ _ _
@@ -87,6 +116,54 @@ theorem FlatModel.fieldsAtPath_eq (model : FlatModel) (path : List String) :
 theorem FlatModel.repeatableGroupsAtPath_eq (model : FlatModel) (path : GroupPath) :
     model.repeatableGroupsAtPath path = model.repeatableGroups.filter (·.path == path) :=
   model.viaLookup_eq _ _ _
+
+/-- Whether `declaration` is one of the model's fields, tested among the fields with its id. Elaborators
+certify that a resolved declaration is the model's own, which scanned every field per resolution. -/
+def FlatModel.declaresField (model : FlatModel) (declaration : FlatFieldDecl) : Bool :=
+  (model.fieldsWithId declaration.id).contains declaration
+
+theorem FlatModel.declaresField_eq (model : FlatModel) (declaration : FlatFieldDecl) :
+    model.declaresField declaration = model.fields.contains declaration := by
+  unfold declaresField
+  rw [fieldsWithId_eq, Bool.eq_iff_iff]
+  simp
+
+def GroupPath.isPrefixOf : GroupPath → GroupPath → Bool
+  | [], _ => true
+  | _, [] => false
+  | prefixHead :: prefixRest, segment :: pathRest =>
+      prefixHead == segment && GroupPath.isPrefixOf prefixRest pathRest
+
+theorem GroupPath.isPrefixOf_iff_prefix (pre path : GroupPath) : GroupPath.isPrefixOf pre path = true ↔ pre <+: path := by
+  rw [List.prefix_iff_eq_take]
+  induction pre generalizing path with
+  | nil => simp [GroupPath.isPrefixOf]
+  | cons head rest ih =>
+      cases path with
+      | nil => simp [GroupPath.isPrefixOf]
+      | cons segment pathRest =>
+          simp only [GroupPath.isPrefixOf, Bool.and_eq_true, beq_iff_eq, ih, List.length_cons, List.take_succ_cons,
+            List.cons.injEq]
+
+/-- `groupContributesField` through the tables. -/
+def FlatModel.groupContributesFieldFast (model : FlatModel) (path : GroupPath) : Bool :=
+  !(model.groupPrefixesAt path).isEmpty
+
+/-- The first field declaring `id`, through the tables. -/
+def FlatModel.fieldWithId? (model : FlatModel) (id : FieldId) : Option FlatFieldDecl :=
+  (model.fieldsWithId id).head?
+
+/-- The first field at `path`, through the tables. -/
+def FlatModel.fieldAtPath? (model : FlatModel) (path : List String) : Option FlatFieldDecl :=
+  (model.fieldsAtPath path).head?
+
+theorem FlatModel.fieldWithId?_eq (model : FlatModel) (id : FieldId) :
+    model.fieldWithId? id = model.fields.find? (·.id == id) := by
+  rw [fieldWithId?, fieldsWithId_eq, List.head?_filter]
+
+theorem FlatModel.fieldAtPath?_eq (model : FlatModel) (path : List String) :
+    model.fieldAtPath? path = model.fields.find? (·.path == path) := by
+  rw [fieldAtPath?, fieldsAtPath_eq, List.head?_filter]
 
 /-- `FlatModel.lookupUniqueId` through the tables. -/
 def FlatModel.lookupUniqueIdFast (model : FlatModel) (id : FieldId) : Except ResolveError FlatFieldDecl :=
@@ -116,5 +193,10 @@ def FlatModel.repeatableScopeForGroupPathFast (model : FlatModel) (groupPath : G
     List RepeatableLevel :=
   (List.range groupPath.length).filterMap fun offset =>
     (model.repeatableGroupsAtPath (groupPath.take (offset + 1))).head?.map (·.level)
+
+/-- `FlatModel.repeatableGroupAtLevel?` through the tables. -/
+def FlatModel.repeatableGroupAtLevelFast? (model : FlatModel) (level : RepeatableLevel) :
+    Option RepeatableGroupDecl :=
+  (model.repeatableGroupsAtLevel level).head?
 
 end A12Kernel

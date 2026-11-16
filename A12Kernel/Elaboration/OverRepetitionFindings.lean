@@ -86,7 +86,7 @@ def scope? (model : FlatModel) : OverRepetitionNode → Option (List RepeatableL
   | .group occurrence =>
       some (model.repeatableScopeForGroupPath occurrence.path, occurrence.coordinates)
   | .cell address => do
-      let declaration ← model.fields.find? (·.id == address.field)
+      let declaration ← model.fieldWithId? address.field
       pure (declaration.repeatableScope, address.path)
 
 /-- The first repeatable level of the node's **own** scope whose coordinate exceeds its cap,
@@ -132,7 +132,7 @@ def retainedFor (model : FlatModel) (operandFields anchorFields : List FieldId) 
   | .group occurrence => anchors occurrence.path
 where
   anchors (path : GroupPath) : Bool := anchorFields.any fun field =>
-    match model.fields.find? (·.id == field) with
+    match model.fieldWithId? field with
     | some declaration => path.isPrefixOf declaration.groupPath
     | none => false
 

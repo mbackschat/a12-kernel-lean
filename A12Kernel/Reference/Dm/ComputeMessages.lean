@@ -43,7 +43,7 @@ def recomputedFormalCode (model : FlatModel)
   | .leadingOrTrailingSpace => do
       (← universalFormalRefusal? model.legalCharset.accepts (← placement.storedText)).errorCode
   | .malformed | .declaredConstraint => do
-      let declaration ← model.fields.find? (·.id == placement.address.field)
+      let declaration ← model.fieldWithId? placement.address.field
       match declaration.policy.kind with
       | .number info =>
           match declaration.numericTargetConstraints.checkFormalRead info (← placement.numericInput) with

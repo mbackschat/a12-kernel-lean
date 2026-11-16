@@ -119,14 +119,14 @@ def elaborateStringValueListStarValuesSource (model : FlatModel)
     authored.field |>.mapError fun error => .path (.resolve error)
   match hField : fieldDeclaration.toStringValueField? with
   | some field =>
-      if hOwned : model.fields.contains fieldDeclaration = true then
+      if hOwned : model.declaresField fieldDeclaration = true then
         if hAdmitted : model.admitsField (.string field) = true then
           pure {
             quantifier := authored.quantifier
             fieldDeclaration
             field
             fieldOwned := hField
-            declarationOwned := hOwned
+            declarationOwned := model.declaresField_eq fieldDeclaration ▸ hOwned
             admitted := hAdmitted
             values }
         else

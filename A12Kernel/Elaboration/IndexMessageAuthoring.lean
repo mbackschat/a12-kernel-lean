@@ -20,7 +20,7 @@ structure MessageIndexBinding where
 /-- Index parameters resolve short names only on the error path
 (FullChecks_ErrorTextParameterParser.checkIndexFieldRef), whether or not the indexed group repeats. -/
 def messageIndexBindings (model : FlatModel) (name : String) : List MessageIndexBinding :=
-  let named (field : FieldId) := (model.fields.find? (·.id == field)).filter (·.name == name)
+  let named (field : FieldId) := (model.fieldWithId? field).filter (·.name == name)
   (model.repeatableGroups.filterMap fun group => do
     let declaration ← named (← group.indexField)
     some { groupPath := group.path, repeatable := some group, declaration }) ++

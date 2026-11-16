@@ -737,7 +737,7 @@ private def textOutcome (model : FlatModel) (checked : CheckedDocument model) (a
   let stored := (checked.storedTextAt address).getD ""
   let unconverted := checked.source.cells.any fun cell =>
     cell.address == address && cell.sourceRepresentation == .unconvertedText
-  let retainsTextIdentity := match (model.fields.find? (·.id == address.field)).map (·.policy.kind) with
+  let retainsTextIdentity := match (model.fieldWithId? address.field).map (·.policy.kind) with
     | some .string | some .enumeration => true
     | _ => !unconverted
   match value?, errored? with

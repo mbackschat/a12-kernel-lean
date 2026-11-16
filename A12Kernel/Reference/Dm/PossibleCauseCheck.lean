@@ -57,7 +57,7 @@ private def fieldsBelow (model : FlatModel) (group : GroupPath) : List (List Str
     field.groupPath ++ [field.name]
 
 private def fieldPath? (model : FlatModel) (id : FieldId) : Option (List String) :=
-  (model.fields.find? (·.id == id)).map fun field => field.groupPath ++ [field.name]
+  (model.fieldWithId? id).map fun field => field.groupPath ++ [field.name]
 
 private def groupEntities (model : FlatModel) (asGroup : Bool) (group : GroupPath) : List (List String) :=
   if asGroup then [group] else fieldsBelow model group
