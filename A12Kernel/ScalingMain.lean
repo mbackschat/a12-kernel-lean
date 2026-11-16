@@ -116,12 +116,17 @@ def ratioBound : Float := 2.5
 /-- The time below which a ratio is not judged, in milliseconds. -/
 def measurableMillis : Float := 20
 
+/-- The sizes the guard runs without arguments. A ratio is judged only above `measurableMillis`, and once
+the per-document phases became linear every phase of the earlier default sizes 8 to 32 ran below it, so they
+passed whatever the growth; from 256 on each phase is measurable (2026-11-16). -/
+def defaultSizes : List Nat := [256, 512, 1024]
+
 end A12Kernel.Scaling
 
 open A12Kernel.Scaling in
 def main (arguments : List String) : IO UInt32 := do
   let sizes := match arguments.filterMap String.toNat? with
-    | [] => [8, 16, 32]
+    | [] => defaultSizes
     | given => given
   let repeats := 3
   let mut rows : List (Nat × List (String × Float)) := []

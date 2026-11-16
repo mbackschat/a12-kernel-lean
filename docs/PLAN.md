@@ -39,7 +39,7 @@ Owner direction of 2026-11-15: performance and scalability are the top priority;
   - `remaining row scans`: for the static sweep, a sparse traversal over more than 100 candidates lists its occupied rows per call, `validateGroupOccurrences` compares each occurrence with those before it, a filtered `SumOfTerms` intersects its selection with its topology by list membership, other consumers still filter `instantiatedRows` directly, and `ReplayMain.replayComputations` lowers every computation twice per document and closes its fed set quadratically.
   - `locks`: `PowerScaleRangeLocks` and `ComputationTableStarOperatorLocks` build for about 70 seconds alone (2026-11-16); `NestedGroupCountLocks` spent 81 of its 101 profiled seconds visiting every position of a 40³ declared domain per parent, linear in the domain, and now covers 12³; a static sweep for the same classes starts with the lock modules that check rules or prepare a string context inside a loop over rows.
   - `review`: a cold review of the programme's changes.
-- [ ] `P5 guardrails`: [LF228](LEAN-FINDINGS.md) and the CLAUDE.md rule state the classes; [`check-build-budget.sh`](../scripts/check-build-budget.sh) runs in every [Tier 1 gate](TESTING.md#tier-gates); the scaling guard joins the gate once it is first green, which closes this item.
+- [x] `P5 guardrails`: closed 2026-11-16; [LF228](LEAN-FINDINGS.md) and the CLAUDE.md rule state the classes, and [`check-build-budget.sh`](../scripts/check-build-budget.sh) and [`check-scaling.sh`](../scripts/check-scaling.sh) run in every [Tier 1 gate](TESTING.md#tier-gates).
 
 <a id="q2-full-coverage-programme"></a>
 ## Q2 full-coverage programme
