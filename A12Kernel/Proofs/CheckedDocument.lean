@@ -565,6 +565,10 @@ theorem checkedDocument_overlay_read_absent
     simp_all [throw, throwThe, MonadExceptOf.throw, pure, Except.pure, FlatModel.addressOverLimit?,
       StarAxes.environmentOverLimit, CheckedCell.withOverRepetitionIf, Option.bind_eq_some_iff]
 
+/-- A replacement's cells are the given list: the lazy cell list holds it already computed. -/
+private theorem replacingCells_checkedCells (checked : CheckedDocument model) (cells : List CheckedCellPlacement) :
+    (checked.replacingCells cells).checkedCells = cells := rfl
+
 /-- An overlay finds the document's own placement for every field it does not list. -/
 theorem checkedDocument_overlay_find_unlisted
     (checked : CheckedDocument model) (placements : List (FieldId × Option CheckedCellPlacement))
@@ -597,7 +601,7 @@ theorem checkedDocument_overlay_find_unlisted
     simp_all
     intro equal
     exact this (by rw [← equal])
-  simp only [CheckedDocument.overlayNonrepeatableCells, List.find?_append, keep, none,
+  simp only [CheckedDocument.overlayNonrepeatableCells, replacingCells_checkedCells, List.find?_append, keep, none,
     Option.or_none]
 
 /-- An overlay finds only its own placement for a listed nonrepeatable field, never the document's. -/
@@ -620,7 +624,7 @@ theorem checkedDocument_overlay_find_listed
     intro equal
     simp only [beq_iff_eq] at equal
     simp [equal, listed] at member
-  simp only [CheckedDocument.overlayNonrepeatableCells, List.find?_append, removed, Option.none_or]
+  simp only [CheckedDocument.overlayNonrepeatableCells, replacingCells_checkedCells, List.find?_append, removed, Option.none_or]
 
 /-- An overlay read depends on its placements only through the one it finds. -/
 theorem checkedDocument_overlay_read_congr

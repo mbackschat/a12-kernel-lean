@@ -342,7 +342,7 @@ private def placements (preliminary : CheckedIndexPreliminary model) :
 
 /-- Reuse the prepared cells and their staged spellings, as full validation's authored rules and computation read them, without changing source placement or ingesting values again. -/
 def computationInput (preliminary : CheckedIndexPreliminary model) : CheckedDocument model :=
-  preliminary.base.overlayCells [] preliminary.placements
+  (preliminary.base.overlayCells [] preliminary.placements).withCellIndex
 
 /-- Reuse the sole resolved group-scope owner with the addressed preliminary cell view, including required findings on physically absent index cells. -/
 def groupPresenceInput (preliminary : CheckedIndexPreliminary model)
@@ -368,6 +368,31 @@ def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary mod
     FullValidationInput model where
   preliminary
   document := preliminary.computationInput.withFullValidationOccupancy
+
+/-- The rows whose group holds a field `counts` names, a row of no repeatable group kept. -/
+def FlatModel.countedContentRows (model : FlatModel) (counts : FieldId → Bool) (rows : List RowAddr) :
+    List RowAddr :=
+  rows.filter fun (row : RowAddr) =>
+    match model.repeatableGroups.find? (fun (group : RepeatableGroupDecl) => group.level == row.group) with
+    | some group => model.fields.any fun (field : FlatFieldDecl) =>
+        counts field.id && group.path.isPrefixOf field.groupPath
+    | none => true
+
+/-- `FlatModel.countedContentRows` finding each row's group and the fields below it through the model's
+tables: scanning the model's groups and fields per row grew a computation call's prepass with the model's
+size squared (scaling guard, 2026-11-16). -/
+def FlatModel.countedContentRowsFast (model : FlatModel) (counts : FieldId → Bool) (rows : List RowAddr) :
+    List RowAddr :=
+  rows.filter fun (row : RowAddr) =>
+    match model.repeatableGroupAtLevel? row.group with
+    | some group => (model.subtreeFieldsAt group.path).any (counts ·.id)
+    | none => true
+
+@[csimp] theorem FlatModel.countedContentRows_eq_fast :
+    @FlatModel.countedContentRows = @FlatModel.countedContentRowsFast := by
+  funext model counts rows
+  unfold FlatModel.countedContentRows FlatModel.countedContentRowsFast
+  simp only [FlatModel.repeatableGroupAtLevel?, FlatModel.subtreeFieldsAt_eq, List.any_filter, Bool.and_comm]
 
 namespace CheckedDocument
 
@@ -401,11 +426,7 @@ private def applyIndexPreliminaryForGroups
   let (rows, cells) := match contentField with
     | none => (checked.source.instantiatedRows, checked.checkedCells)
     | some counts =>
-        (checked.source.instantiatedRows.filter fun (row : RowAddr) =>
-          match model.repeatableGroups.find? (fun (group : RepeatableGroupDecl) => group.level == row.group) with
-          | some group => model.fields.any fun (field : FlatFieldDecl) =>
-              counts field.id && group.path.isPrefixOf field.groupPath
-          | none => true,
+        (model.countedContentRows counts checked.source.instantiatedRows,
          checked.checkedCells.filter fun (placement : CheckedCellPlacement) => counts placement.address.field)
   let nonrepeatable ← checked.nonrepeatableIndexFindings .full rows cells
   let staged := nonrepeatable.filterMap fun finding => do

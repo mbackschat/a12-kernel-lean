@@ -748,7 +748,7 @@ private def orderedNumericStructuralGroups : OrderedNumericValidationAtom model 
 
 /-- Group-only sources retain root identity even when they read no field, as a repetition coordinate
 or an empty declared group does. Ordinary field sources are covered by the existing read inventory. -/
-private def structuralGroups : ValidationCondition model → List GroupPath
+@[no_expose] def structuralGroups : ValidationCondition model → List GroupPath
   | .leaf (.numeric _ comparison) =>
       (comparison.left.atoms ++ comparison.right.atoms).flatMap numericStructuralGroups
   | .leaf (.orderedNumeric _ comparison) =>

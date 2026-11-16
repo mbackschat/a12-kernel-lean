@@ -472,22 +472,61 @@ def certifyAuthoredMixedComputationPlanFast (steps : List (MixedComputationStep 
   rw [groupMixedComputationSteps_eq _ _ _ (fun _ _ => rfl)]
 
 /-- What the plan has completed: fixed targets through the scalar plan's completion, which owns each
-family's String and Number read cells and its placement, and row targets as placements. -/
+family's String and Number read cells and its placement, and row targets as placements. Each list holds its
+entries newest first, so that recording one costs no copy of the others, which appending did per step
+(scaling guard, 2026-11-16); `fixed`, `rows` and `outcomes` read them in completion order. -/
 structure MixedComputationState where
   /-- Each completed fixed target's placement, rendered once when it completes: every later step overlays
   it, and rendering it per step cost a Number rendering per completed target per step (scaling guard,
   2026-11-16). -/
-  fixed : List CheckedCellPlacement := []
-  rows : List CheckedCellPlacement := []
-  outcomes : List MixedComputationOutcome := []
+  fixedRev : List CheckedCellPlacement := []
+  rowsRev : List CheckedCellPlacement := []
+  outcomesRev : List MixedComputationOutcome := []
+  /-- The placements filed by address, kept as they complete, so every later step's overlay reads them
+  before the document instead of rebuilding its cells (scaling guard, 2026-11-16). -/
+  fixedTable : PlacementTable
+  rowsTable : PlacementTable
+  tablesHold : fixedTable.Holds fixedRev.reverse ∧ rowsTable.Holds rowsRev.reverse
+
+namespace MixedComputationState
+
+def fixed (state : MixedComputationState) : List CheckedCellPlacement := state.fixedRev.reverse
+
+def rows (state : MixedComputationState) : List CheckedCellPlacement := state.rowsRev.reverse
+
+def outcomes (state : MixedComputationState) : List MixedComputationOutcome := state.outcomesRev.reverse
+
+/-- Nothing completed, with tables of `slots` slots, which grow as placements complete. -/
+def initial (slots : Nat) : MixedComputationState :=
+  { fixedRev := [], rowsRev := [], fixedTable := .empty slots, rowsTable := .empty slots
+    tablesHold := ⟨PlacementTable.empty_holds slots, PlacementTable.empty_holds slots⟩ }
+
+/-- Record a completed fixed target's placement. -/
+def addFixed (state : MixedComputationState) (placement : CheckedCellPlacement) : MixedComputationState :=
+  { state with
+    fixedRev := placement :: state.fixedRev
+    fixedTable := state.fixedTable.add state.fixedRev placement
+    tablesHold := ⟨PlacementTable.add_holds state.tablesHold.1 placement, state.tablesHold.2⟩ }
+
+/-- Record completed row placements. -/
+def addRows (state : MixedComputationState) (placements : List CheckedCellPlacement) : MixedComputationState :=
+  { state with
+    rowsRev := placements.reverse ++ state.rowsRev
+    rowsTable := state.rowsTable.addAll state.rowsRev placements
+    tablesHold := ⟨state.tablesHold.1, PlacementTable.addAll_holds placements state.tablesHold.2⟩ }
+
+/-- Record outcomes after those already recorded. -/
+def record (state : MixedComputationState) (outcomes : List MixedComputationOutcome) : MixedComputationState :=
+  { state with outcomesRev := outcomes.reverse ++ state.outcomesRev }
 
 /-- Record a row-addressed step's completed targets as placements and their outcomes. -/
-def MixedComputationState.withRowResults (state : MixedComputationState)
+def withRowResults (state : MixedComputationState)
     (results : List (CellAddr × DocumentTargetOutcome × CheckedCell)) : MixedComputationState :=
-  { state with
-    rows := state.rows ++ results.map fun (address, outcome, cell) =>
-      ({ address, cell, storedText := outcome.storedText? } : CheckedCellPlacement)
-    outcomes := state.outcomes ++ results.map fun (address, outcome, _) => .document address outcome }
+  (state.addRows (results.map fun (address, outcome, cell) =>
+      ({ address, cell, storedText := outcome.storedText? } : CheckedCellPlacement))).record
+    (results.map fun (address, outcome, _) => .document address outcome)
+
+end MixedComputationState
 
 /-- A successfully assembled call keeps its outcomes beside every selected noncomputed input finding. -/
 structure MixedComputationCheckedResult where
@@ -542,12 +581,13 @@ the target list cost targets × cells per step, which dominated a 395-step captu
 (`QStarOps`, native profile of 2026-11-16). -/
 def documentForFast (plan : CheckedMixedComputationPlan model compilePattern)
     (state : MixedComputationState) (input : CheckedDocument model) : CheckedDocument model :=
-  (plan.filterInput input).overlayCellsWith plan.targetSet (state.fixed ++ state.rows)
+  (plan.filterInput input).overlayCellsLayered plan.targetSet state.fixedRev state.rowsRev state.fixedTable
+    state.rowsTable state.tablesHold.1 state.tablesHold.2
 
 @[csimp] theorem documentFor_eq_fast : @documentFor = @documentForFast := by
   funext model compilePattern plan state input
-  unfold documentFor documentForFast targetFields
-  rw [plan.targetSet_eq, CheckedDocument.overlayCellsWith_eq]
+  unfold documentFor documentForFast targetFields MixedComputationState.fixed MixedComputationState.rows
+  rw [CheckedDocument.overlayCellsLayered_eq, plan.targetSet_eq, CheckedDocument.overlayCellsWith_eq]
 
 /-- The document overlay owns both fixed and row-table completions, including fixed targets
 executed by row tables. Its String projection also preserves Number formal-read text (spec/09 §3.1). -/
@@ -573,33 +613,30 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       if table.readingScope.isEmpty then
         let outcome ← (CheckedRepeatableNumberPlan.executeFixed table world current current.read current.computationFillContext.numberText).mapError .number
         let outcome := { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
-        pure { state with fixed := state.fixed ++ [(numberCompletion outcome).placement]
-                          outcomes := state.outcomes ++ [.number outcome] }
+        pure ((state.addFixed (numberCompletion outcome).placement).record [.number outcome])
       else
         let outcomes ← (CheckedRepeatableNumberPlan.executeRows table world current current.read current.computationFillContext.numberText).mapError .number
         let outcomes := outcomes.map fun outcome =>
           { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
-        pure { state with rows := state.rows ++ outcomes.map numberPlacement
-                          outcomes := state.outcomes ++ outcomes.map .number }
+        pure ((state.addRows (outcomes.map numberPlacement)).record (outcomes.map .number))
   | .parallel step => do
       let results ← (step.execute (plan.documentFor state input)).mapError (.parallel step.targetField)
       let outcomes := results.map fun result =>
         ({ targetField := result.address, outcome := result.outcome
            source := input.numericTargetPlacementStateAt result.address } : SourcedNumericTargetOutcome CellAddr)
-      pure { state with rows := state.rows ++ outcomes.map numberPlacement
-                        outcomes := state.outcomes ++ outcomes.map .number }
+      pure ((state.addRows (outcomes.map numberPlacement)).record (outcomes.map .number))
   | .string table => do
       let current := plan.documentFor state input
       let completion ← (table.evaluateCompletion patterns (plan.stringContext state input)
         (current.scalarComputationContext world)
         (some (current.resolveSemanticIndexColumnWith current.read))).mapError .string
-      pure { state with fixed := state.fixed ++ [(ScalarComputationCompletion.string completion).placement]
-                        outcomes := state.outcomes ++ [.string completion.targetField completion.outcome] }
+      pure ((state.addFixed (ScalarComputationCompletion.string completion).placement).record
+        [.string completion.targetField completion.outcome])
   | .document step => do
       let (outcome, cell) ← (step.run world patterns.targetMatcher? (plan.documentFor state input)).mapError
         (.document step.target)
-      pure { state with fixed := state.fixed ++ [(ScalarComputationCompletion.document step.target outcome cell).placement]
-                        outcomes := state.outcomes ++ [.document { field := step.target, path := [] } outcome] }
+      pure ((state.addFixed (ScalarComputationCompletion.document step.target outcome cell).placement).record
+        [.document { field := step.target, path := [] } outcome])
   | .rows step => do
       let results ← (step.run world patterns (plan.documentFor state input)).mapError (.rows step.target)
       pure (state.withRowResults results)
@@ -625,7 +662,8 @@ reads the same document either way, since `withComputationFilterRows` keeps rows
 def execute (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model) :
     Except MixedComputationPlanFault (List MixedComputationOutcome) :=
-  (·.outcomes) <$> plan.executeSteps world patterns (plan.filterInput input) plan.execution {}
+  (·.outcomes) <$> plan.executeSteps world patterns (plan.filterInput input) plan.execution
+    (.initial plan.authored.length)
 
 /-- Select the expanded authored operand union, excluding every computed target from eager input reports. -/
 def formalInputPlan (plan : CheckedMixedComputationPlan model compilePattern) :
@@ -811,7 +849,7 @@ def executeResult (prepared : PreparedMixedComputationPlan model compilePattern)
   let inputPrepared ← prepared.inputPlan.prepare input |>.mapError .preliminary
   let outcomes ← ((·.outcomes) <$> prepared.plan.executeSteps world patterns
       (inputPrepared.preliminary.computationInput.withComputationFilterLevels prepared.levels)
-      prepared.plan.execution {})
+      prepared.plan.execution (.initial prepared.plan.authored.length))
     |>.mapError (.execution inputPrepared.formalErrorsInOperands)
   let result ← ComputationFormalInputFinding.assembleResult inputPrepared.formalErrorsInOperands {
     outcomes

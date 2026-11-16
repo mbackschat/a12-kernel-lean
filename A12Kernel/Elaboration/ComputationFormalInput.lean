@@ -136,6 +136,23 @@ def findings (plan : CheckedComputationFormalInputPlan model)
     else
       []
 
+/-- `findings` testing each placement's field against key sets of the plan's two field lists: testing it
+against the lists cost cells × fields per call (scaling guard, 2026-11-16). -/
+def findingsFast (plan : CheckedComputationFormalInputPlan model)
+    (input : CheckedDocument model) : List ComputationFormalInputFinding :=
+  let operands := KeySet.of plan.operandFields
+  let computed := KeySet.of plan.computedFields
+  input.checkedCells.flatMap fun placement =>
+    if operands.contains placement.address.field && !computed.contains placement.address.field then
+      placement.cell.findings.map fun cause => { address := placement.address, cause }
+    else
+      []
+
+@[csimp] theorem findings_eq_fast : @findings = @findingsFast := by
+  funext model plan input
+  simp only [findings, findingsFast, includesField, KeySet.contains_of]
+  rfl
+
 /-- Whether the placement's cached cell already carries a formal finding. -/
 def _root_.A12Kernel.CheckedDocument.carriesFindingAt (input : CheckedDocument model) (address : CellAddr) : Bool :=
   match input.read address with

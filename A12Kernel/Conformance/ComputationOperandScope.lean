@@ -79,7 +79,7 @@ private def cache? (condition : Option (CheckedComputationCondition model)) : Op
   let table ← table? 3 boxPath condition
   let plan ← (certifyMixedComputationPlan
     [MixedComputationStep.number (compilePattern := builtinStringPatternCompiler) table]).toOption
-  (plan.documentFor {} (← input?)).filterRows
+  (plan.documentFor (.initial 0) (← input?)).filterRows
 
 example : cache? none = some [{ group := 10, path := [1] }, { group := 20, path := [1, 1] }, { group := 30, path := [1, 1] }] := by
   native_decide
@@ -128,7 +128,7 @@ private def preservedCache? : Option (List RowAddr) := do
   let table ← table? 3 boxPath none
   let plan ← (certifyMixedComputationPlan
     [MixedComputationStep.number (compilePattern := builtinStringPatternCompiler) table]).toOption
-  (plan.documentFor {} ((← input?).withComputationFilterRows (fun _ => false))).filterRows
+  (plan.documentFor (.initial 0) ((← input?).withComputationFilterRows (fun _ => false))).filterRows
 
 example : preservedCache? = some [] := by native_decide
 

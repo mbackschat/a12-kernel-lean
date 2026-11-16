@@ -2,6 +2,8 @@ module
 
 public import A12Kernel.Elaboration.CheckedDocument
 public meta import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.CheckedDocumentTemporal
+public meta import A12Kernel.Elaboration.CheckedDocumentTemporal
 
 @[expose] public section
 

@@ -10,6 +10,8 @@ public import A12Kernel.Semantics.Required
 public meta import A12Kernel.Semantics.Required
 public import A12Kernel.Elaboration.TemporalValuesNotUnique
 public meta import A12Kernel.Elaboration.TemporalValuesNotUnique
+public import A12Kernel.Elaboration.CheckedDocumentTemporal
+public meta import A12Kernel.Elaboration.CheckedDocumentTemporal
 
 @[expose] public section
 

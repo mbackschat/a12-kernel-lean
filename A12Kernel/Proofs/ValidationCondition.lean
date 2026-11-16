@@ -191,7 +191,8 @@ theorem validationConditionLeaf_flat_evalAddressed_resolved
       .ok (condition.evalSelected { context.scalar.fields with
         read := fun field => (cells.find? (·.1 == field)).map (·.2) |>.getD (context.scalar.fields.read field) }
         context.directRelevant) := by
-  simp only [ValidationConditionLeaf.evalAddressed, addressed, Bool.not_true, resolved]
+  simp only [ValidationConditionLeaf.evalAddressed, addressed, Bool.not_true,
+    FlatConditionLeaf.addressedReads, resolved]
   rfl
 
 /-- The mixed tree's reference traversal preserves every reference in an embedded flat condition. -/

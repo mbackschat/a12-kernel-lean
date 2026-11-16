@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.CheckedCellPlacement
 public import A12Kernel.Elaboration.CheckedCellOverlay
 public import A12Kernel.Elaboration.CheckedCellIndex
+public import A12Kernel.Elaboration.CheckedCellReader
 public import A12Kernel.Elaboration.FullValidationOccupancy
 public import A12Kernel.Elaboration.Flat.Capacity
 public import A12Kernel.Elaboration.StringContext
@@ -95,7 +96,9 @@ structure CheckedDocument (model : FlatModel) where
   source : DocumentData
   world : World
   locale : String
-  checkedCells : List CheckedCellPlacement
+  /-- The placed cells, computed when first read: a computation's per-step overlay is read through its
+  `cellIndex` and needs its cells only when a consumer walks them. -/
+  cellsThunk : Thunk (List CheckedCellPlacement)
   modelWellFormed : model.validate.isOk = true
   rowsNodup : source.instantiatedRows.Nodup
   /-- CalculationCommand retains operand/target ancestor groups before filling its cache.
@@ -104,15 +107,14 @@ structure CheckedDocument (model : FlatModel) where
   /-- Full validation's occupancy, computed once by `withFullValidationOccupancy`; `none` elsewhere, and
   after an overlay changes the cells it describes. -/
   occupancy? : Option {occupancy : FullValidationOccupancy //
-    occupancy = .of model source.instantiatedRows checkedCells} := none
-  /-- The cells and rows filed by address, built when first read; its type ties it to this document's lists,
-  so a document that changes either must replace it. An overlay holds none and scans its lists: a
-  computation overlays the document once per step and reads it a few times, so building its index cost
-  more than the scans it saves (scaling guard, 2026-11-16). -/
-  cellIndex : Squash {index : Option (Thunk CheckedCellIndex) // ∀ built, index = some built →
-    built.get.cells = checkedCells ∧ built.get.rows = source.instantiatedRows} :=
-    Squash.mk ⟨some (Thunk.mk fun _ => .of checkedCells source.instantiatedRows), by
-      intro built same; cases same; exact ⟨rfl, rfl⟩⟩
+    occupancy = .of model source.instantiatedRows cellsThunk.get} := none
+  /-- How a read finds a cell or a row: the cells and rows filed by address, built when first read, or an
+  overlay's placement tables over its base's reader. Its type ties it to this document's lists, so a
+  document that changes either must replace it; one without a reader scans its lists. -/
+  cellIndex : Squash {reader : Option CellReader // ∀ built, reader = some built →
+    built.Reads cellsThunk.get source.instantiatedRows} :=
+    Squash.mk ⟨some (.indexed (Thunk.mk fun _ => .of cellsThunk.get source.instantiatedRows)), by
+      intro built same; cases same; exact CellReader.indexed_reads _⟩
 
 /-- The cell finding a pre-check refusal stores: the two blank refusals share one cause. -/
 private def UniversalFormalRefusal.formalCause : UniversalFormalRefusal → FormalCause
@@ -263,32 +265,6 @@ private def ClassifiedCellInput.numberCoherent
       numeric.storedText == input.stored &&
       constraints.classifyFormalRead info numeric == input.raw
 
-/-- Whether a caller's temporal cell agrees with what the model's own classifier derives from its
-stored text. This is **not** `RawCell` equality, and the difference is load-bearing: the stored text
-fixes the wall-label components, the calendar provenance, and the *second*, but a retained instant may
-carry a **sub-second remainder** the text cannot express — established behaviour this project already
-tests, where milliseconds survive an exact shift until a target renderer drops them. So the instant is
-compared to within one second and everything the text does determine is compared exactly. A whole-hour
-disagreement, such as a UTC-resolved instant under a non-UTC model zone, still fails. -/
-private def temporalCellAgrees (canonical actual : RawCell) : Bool :=
-  let sameSecond (left right : Instant) : Bool :=
-    (left.epochMillis - right.epochMillis).natAbs < 1000
-  match canonical, actual with
-  | .empty, .empty => true
-  | .presentEmpty, .presentEmpty => true
-  | .rejected expected, .rejected found => expected == found
-  | .parsed (.temporal (.date expected)),
-    .parsed (.temporal (.date found)) =>
-      expected.parts == found.parts && sameSecond expected.instant found.instant
-  | .parsed (.temporal (.dateTime expectedInstant expectedDate expectedTime)),
-    .parsed (.temporal (.dateTime foundInstant foundDate foundTime)) =>
-      expectedDate == foundDate && expectedTime == foundTime &&
-        sameSecond expectedInstant foundInstant
-  | .parsed (.temporal (.time expectedInstant expectedTime)),
-    .parsed (.temporal (.time foundInstant foundTime)) =>
-      expectedTime == foundTime && sameSecond expectedInstant foundInstant
-  | _, _ => false
-
 private def ClassifiedCellInput.canonicalScalarCoherent
     (input : ClassifiedCellInput) (model : FlatModel)
     (declaration : FlatFieldDecl) : Bool :=
@@ -385,7 +361,7 @@ def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
     (checkPlacedCell prepared locale source.instantiatedRows)
   pure {
     source
-    checkedCells
+    cellsThunk := .pure checkedCells
     world := prepared.world
     locale
     modelWellFormed := prepared.patterns.modelWellFormed
@@ -393,6 +369,9 @@ def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
   }
 
 namespace CheckedDocument
+
+/-- The placed cells. -/
+@[expose, reducible] def checkedCells (checked : CheckedDocument model) : List CheckedCellPlacement := checked.cellsThunk.get
 
 /-- Project the physical input together with this evaluation view's filter-cache visibility. -/
 def readDocument (checked : CheckedDocument model) : Document :=
@@ -473,9 +452,17 @@ neither is kept, and the overlay scans its cells. -/
 @[reducible] def replacingCells (checked : CheckedDocument model) (cells : List CheckedCellPlacement) :
     CheckedDocument model :=
   { checked with
-    checkedCells := cells
+    cellsThunk := .pure cells
     occupancy? := none
     cellIndex := Squash.mk ⟨none, fun _ same => nomatch same⟩ }
+
+/-- The same document with a cell index over its own lists, built when first read. An overlay read many
+times, such as the cells a document's computations and rules read, uses it: without one every read
+scanned its cells (scaling guard, 2026-11-16). -/
+def withCellIndex (checked : CheckedDocument model) : CheckedDocument model :=
+  { checked with
+    cellIndex := Squash.mk ⟨some (.indexed (Thunk.mk fun _ => .of checked.checkedCells checked.source.instantiatedRows)),
+      by intro built same; cases same; exact CellReader.indexed_reads _⟩ }
 
 /-- The document a later computation of one run reads: each listed nonrepeatable field's own placement
 replaced by the listed placement, or removed, so that field reads empty. Inside a run a completed target
@@ -508,6 +495,40 @@ def overlayCells (checked : CheckedDocument model) (hidden : List FieldId)
 def overlayCellsWith (checked : CheckedDocument model) (hidden : KeySet)
     (placements : List CheckedCellPlacement) : CheckedDocument model :=
   checked.replacingCells (overlayKeptWith hidden placements checked.checkedCells ++ placements)
+
+/-- `overlayCellsWith` over `fixedRev.reverse ++ rowsRev.reverse` whose reads go through the placements'
+tables before this document's reader, and whose cells, the lists' reversal included, are computed only
+when a consumer walks them. -/
+def overlayCellsLayered (checked : CheckedDocument model) (hidden : KeySet)
+    (fixedRev rowsRev : List CheckedCellPlacement) (fixedTable rowsTable : PlacementTable)
+    (fixedHolds : fixedTable.Holds fixedRev.reverse) (rowsHolds : rowsTable.Holds rowsRev.reverse) :
+    CheckedDocument model :=
+  { checked with
+    cellsThunk := Thunk.mk fun _ =>
+      let placed := fixedRev.reverse ++ rowsRev.reverse
+      overlayKeptWith hidden placed checked.checkedCells ++ placed
+    occupancy? := none
+    cellIndex := Quot.lift (fun (base : {reader : Option CellReader // ∀ built, reader = some built →
+          built.Reads checked.checkedCells checked.source.instantiatedRows}) =>
+        Squash.mk ⟨base.1.map (.layered · hidden fixedTable rowsTable), by
+          intro built same
+          cases base with
+          | mk reader valid =>
+              cases reader with
+              | none => cases same
+              | some reader =>
+                  cases same
+                  exact CellReader.layered_reads (valid reader rfl) fixedHolds rowsHolds⟩)
+      (fun _ _ _ => Subsingleton.elim _ _) checked.cellIndex }
+
+theorem overlayCellsLayered_eq (checked : CheckedDocument model) (hidden : KeySet)
+    (fixedRev rowsRev : List CheckedCellPlacement) (fixedTable rowsTable : PlacementTable)
+    (fixedHolds : fixedTable.Holds fixedRev.reverse) (rowsHolds : rowsTable.Holds rowsRev.reverse) :
+    checked.overlayCellsLayered hidden fixedRev rowsRev fixedTable rowsTable fixedHolds rowsHolds =
+      checked.overlayCellsWith hidden (fixedRev.reverse ++ rowsRev.reverse) := by
+  unfold overlayCellsLayered overlayCellsWith replacingCells
+  congr 1
+  exact Subsingleton.elim _ _
 
 theorem overlayCellsWith_eq (checked : CheckedDocument model) (hidden : List FieldId)
     (placements : List CheckedCellPlacement) :
@@ -560,23 +581,20 @@ theorem withComputationFilterRows_eq_levels (checked : CheckedDocument model) (r
 def placementAt? (checked : CheckedDocument model) (address : CellAddr) : Option CheckedCellPlacement :=
   checked.checkedCells.find? fun placement => placement.address == address
 
-/-- The index a document holds, with what it was built from. -/
+/-- The reader a document holds, with what it reads. -/
 abbrev CellIndexOf (checked : CheckedDocument model) :=
-  {index : Option (Thunk CheckedCellIndex) // ∀ built, index = some built →
-    built.get.cells = checked.checkedCells ∧ built.get.rows = checked.source.instantiatedRows}
+  {reader : Option CellReader // ∀ built, reader = some built →
+    built.Reads checked.checkedCells checked.source.instantiatedRows}
 
 private def placementVia (checked : CheckedDocument model) (address : CellAddr) :
     checked.CellIndexOf → Option CheckedCellPlacement
-  | ⟨some built, _⟩ => built.get.placementAt? address
+  | ⟨some reader, _⟩ => reader.placementAt? address
   | ⟨none, _⟩ => checked.placementAt? address
 
 private theorem placementVia_eq (checked : CheckedDocument model) (address : CellAddr)
     (index : checked.CellIndexOf) : checked.placementVia address index = checked.placementAt? address := by
   match index with
-  | ⟨some built, valid⟩ =>
-      simp only [placementVia]
-      rw [CheckedCellIndex.placementAt?_eq, (valid built rfl).1]
-      rfl
+  | ⟨some reader, valid⟩ => exact (valid reader rfl).1 address
   | ⟨none, _⟩ => rfl
 
 /-- `placementAt?` read from the document's cell index when it holds one. -/
@@ -595,16 +613,13 @@ def hasRow (checked : CheckedDocument model) (row : RowAddr) : Bool :=
   checked.source.instantiatedRows.contains row
 
 private def hasRowVia (checked : CheckedDocument model) (row : RowAddr) : checked.CellIndexOf → Bool
-  | ⟨some built, _⟩ => built.get.hasRow row
+  | ⟨some reader, _⟩ => reader.hasRow row
   | ⟨none, _⟩ => checked.hasRow row
 
 private theorem hasRowVia_eq (checked : CheckedDocument model) (row : RowAddr) (index : checked.CellIndexOf) :
     checked.hasRowVia row index = checked.hasRow row := by
   match index with
-  | ⟨some built, valid⟩ =>
-      simp only [hasRowVia]
-      rw [CheckedCellIndex.hasRow_eq, (valid built rfl).2]
-      rfl
+  | ⟨some reader, valid⟩ => exact (valid reader rfl).2 row
   | ⟨none, _⟩ => rfl
 
 /-- `hasRow` read from the document's cell index when it holds one. -/
@@ -796,90 +811,6 @@ def stringComputationContext (checked : CheckedDocument model) :
           | _ => checked.flatContext.read field
       | .error _ => malformedCheckedCell
   }
-
-/-- The cell a concrete date takes in the model zone, as the fragment read-back builds it, so a
-classifier-completed date is compared with an actual cell by instant as well as by parts, exactly as a
-complete Date is. -/
-private def canonicalDateCell? (model : FlatModel) (date : CivilDate) : Option RawCell := do
-  let profile ← ModelZone.ConcreteProfile.ofId? model.timeZoneId
-  let value ← profile.resolveCompletedDateParts? date.parts
-  pure (.parsed (.temporal (.date value)))
-
-/-- The cell the owning classifier makes of a temporal declaration's stored text: `none` when no
-classifier owns the declaration, and `some none` when one does but the text resolves to no instant in
-the model zone. A precision-partial text that is only partly known is the `partialDate` arm carrying
-that text; a component-omitting text is the earliest date it denotes. A clock uses the existing
-Time classifier's model-zone anchor, regardless of the declaration's temporal kind. -/
-def canonicalTemporalCell? (model : FlatModel) (declaration : FlatFieldDecl) (stored : String) :
-    Option (Option RawCell) :=
-  match declaration.policy.kind with
-  | .temporal _ components =>
-      match certifyPartialDateInputField declaration, certifyOmittingDateInputField declaration with
-      | .ok owner, _ =>
-          -- Calendar reality is zone-dependent (spec/05 §4), so a model zone outside the concrete
-          -- profiles classifies nothing and the text resolves to no instant.
-          some <| match ModelZone.ConcreteProfile.ofId? model.timeZoneId with
-            | none => none
-            | some profile =>
-                match owner.classifyStored profile stored with
-                | .presentEmpty => some .presentEmpty
-                | .rejected cause => some (.rejected cause)
-                | .admitted value => match value.value with
-                  | .full date => canonicalDateCell? model date.civil
-                  | .omittedDay _ | .omittedMonth _ | .omittedYear => some (.parsed (.partialDate stored))
-      | .error _, .ok owner =>
-          some <| match ModelZone.ConcreteProfile.ofId? model.timeZoneId with
-            | none => none
-            | some profile =>
-                match owner.classifyStoredForModel profile model.baseYear stored with
-                | .presentEmpty => some .presentEmpty
-                | .rejected cause => some (.rejected cause)
-                | .admitted value =>
-                    (value.earliestCivil? model.baseYearOrDefault).bind (canonicalDateCell? model)
-      | .error _, .error _ =>
-          if components == TemporalComponents.fullDate then
-            (certifyFullDateInputField declaration).toOption.map fun owner =>
-              (owner.classifyStoredForModel model.timeZoneId stored).toOption
-          else if components == TemporalComponents.now then
-            (certifyDateTimeInputField declaration).toOption.map fun owner =>
-              (owner.classifyStoredForModel model.timeZoneId stored).toOption
-          else
-            (certifyTimeInputField declaration).toOption.map fun owner =>
-              (owner.classifyStoredForModel model.timeZoneId stored).toOption
-  | _ => none
-
-/-- Whether every placed temporal cell whose declaration a classifier owns agrees with the value that
-classifier derives from that cell's **own** stored text.
-
-**Deliberately a property a consumer asks for, not a construction gate.** `checkDocument` does enforce
-stored/value correspondence for Boolean, Confirm, Number, and DateRange cells; temporal cells are the
-documented exception, for two independent reasons.
-
-The first is semantic. The duplicate-value clause compares a temporal cell's *exact stored text*, so the
-case that pins which account that clause states needs two cells whose text and decoded value disagree —
-`SPEC-2026-08-05-03` records whether a real model can store such a pair as its open residual. Making the
-text a function of the value would delete the clause's own subject from the representation.
-
-The second is coverage, and it is bounded by the declared format rather than the declared kind, because
-the Kernel's parser follows the declared format with no fallback to the kind (`SPEC-2026-09-06-09`). Five
-declaration families have an owning classifier: a complete Date, a complete DateTime, a precision-partial
-Date, whose partially known text is the `partialDate` arm and whose fully known text is that date, and a
-component-omitting Date or date fragment, whose value is the earliest date its text denotes, and a
-clock at the bounded `HH:mm:ss` profile. A gate covering part of a family is one no consumer could
-rely on, whereas a property may honestly report on the part it knows.
-
-`true` therefore means: no cell on one of those five declaration families contradicts its stored text.
-It does not certify an unsupported declaration and is not a claim that the kernel would produce this
-document. -/
-def temporallyCoherent (checked : CheckedDocument model) : Bool :=
-  checked.source.cells.all fun input =>
-    match model.lookupUniqueId input.address.field with
-    | .error _ => true
-    | .ok declaration =>
-        match canonicalTemporalCell? model declaration input.stored with
-        | none => true
-        | some none => false
-        | some (some canonical) => canonical == input.raw || temporalCellAgrees canonical input.raw
 
 end CheckedDocument
 

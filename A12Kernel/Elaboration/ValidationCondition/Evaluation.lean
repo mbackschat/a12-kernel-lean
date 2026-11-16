@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ValidationCondition.Core
+public import A12Kernel.Elaboration.ValidationCondition.FieldIds
 public import A12Kernel.Elaboration.PartialEntityValueList
 public import A12Kernel.Elaboration.PartialFieldFill
 public import A12Kernel.Elaboration.StringExpression.Partial
@@ -499,8 +500,7 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
   | .flat condition => do
       if !(ValidationConditionLeaf.flat (model := model) condition).requiresAddressedValidation then
         return condition.evalSelected context.scalar.fields context.directRelevant
-      let cells ← (model.fields.filter fun field =>
-        condition.referencesField field.id && context.directRelevant field.id).mapM fun field => do
+      let cells ← (FlatConditionLeaf.addressedReads model condition context.directRelevant).mapM fun field => do
           pure (field.id, ← context.readCell context.outer field.id)
       let fields : FlatContext := { context.scalar.fields with
         read := fun field => (cells.find? (·.1 == field)).map (·.2) |>.getD (context.scalar.fields.read field) }

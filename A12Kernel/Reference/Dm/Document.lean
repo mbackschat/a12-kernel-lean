@@ -3,6 +3,7 @@ module
 public import A12Kernel.Reference.Dm.Model
 public import A12Kernel.Semantics.NumericWire
 public import A12Kernel.Elaboration.CheckedDocument
+public import A12Kernel.Elaboration.CheckedDocumentTemporal
 
 @[expose] public section
 
@@ -232,12 +233,14 @@ private def refuse (path : List String) (reason : String) : StateM DocumentState
   modify fun state => { state with refusals := state.refusals.push (path, reason) }
 
 /-- Read one group instance's members at `group`, `path` holding the indices of every enclosing
-repeatable level. -/
+repeatable level. Each member's declaration is found through the model's lookup tables: scanning the
+model's fields and groups per member grew reading with the model's size squared (scaling guard,
+2026-11-16). -/
 private partial def readInstance (model : DmModel) (group : GroupPath) (path : List Nat)
     (members : List (String × Json)) : StateM DocumentState Unit := do
   for (name, value) in members do
     let childPath := group ++ [name]
-    match model.flat.fields.find? fun field => field.groupPath == group && field.name == name with
+    match model.flat.fieldAtPath? childPath with
     | some declaration =>
         match storedText? value with
         -- Kernel 31.1.1 drops an object or array at a field key (spec/01 §2.3).
@@ -249,7 +252,7 @@ private partial def readInstance (model : DmModel) (group : GroupPath) (path : L
             | .ok cell => modify fun state => { state with cells := state.cells.push cell }
             | .error reason => refuse childPath reason
     | none =>
-        match model.flat.repeatableGroups.find? (·.path == childPath), value with
+        match (model.flat.repeatableGroupsAtPath childPath).head?, value with
         | some repeatable, .arr instances =>
             -- `arrayDefect?` has refused a non-object row; V1 placement padding is a separate route (spec/01 §2.3).
             let objects := instances.toList.filterMap fun
@@ -262,7 +265,7 @@ private partial def readInstance (model : DmModel) (group : GroupPath) (path : L
         | none, .obj members =>
             if model.refusals.any (·.1 == childPath) then refuse childPath "declaration refused by the model reader"
             -- A nonrepeatable group is known by the fields declared below it.
-            else if model.flat.fields.any (childPath.isPrefixOf ·.groupPath) then do
+            else if model.flat.groupContributesFieldFast childPath then do
               modify fun state => { state with groups := state.groups.push { path := childPath, coordinates := path } }
               readInstance model childPath path members.toList
             -- Nothing can read a declared empty group, and an undeclared object is dropped.
@@ -271,8 +274,8 @@ private partial def readInstance (model : DmModel) (group : GroupPath) (path : L
         | some _, .null | some _, .str _ | some _, .num _ | some _, .bool _ => pure ()
         | _, _ =>
             if model.refusals.any (·.1 == childPath) then refuse childPath "declaration refused by the model reader"
-            else if model.flat.repeatableGroups.any (·.path == childPath) ||
-                model.flat.fields.any (childPath.isPrefixOf ·.groupPath) ||
+            else if model.flat.declaresRepeatableGroupAt childPath ||
+                model.flat.groupContributesFieldFast childPath ||
                 model.flat.declaresEmptyGroup childPath then
               refuse childPath "group value of the wrong JSON kind"
             else pure ()
@@ -290,14 +293,14 @@ private partial def arrayDefect? (model : DmModel) (group : GroupPath) (members 
     match value with
     | .arr elements =>
         if elements.any (fun | .obj _ => false | _ => true) then some childPath
-        else if model.flat.repeatableGroups.any (·.path == childPath) then
+        else if model.flat.declaresRepeatableGroupAt childPath then
           elements.toList.findSome? fun
             | .obj row => arrayDefect? model childPath row.toList
             | _ => none
         else none
     | .obj nested =>
-        if model.flat.fields.any (fun field => field.groupPath == group && field.name == name) then none
-        else if model.flat.fields.any (childPath.isPrefixOf ·.groupPath) ||
+        if model.flat.declaresFieldAt childPath then none
+        else if model.flat.groupContributesFieldFast childPath ||
             model.flat.declaresEmptyGroup childPath then
           arrayDefect? model childPath nested.toList
         else none
