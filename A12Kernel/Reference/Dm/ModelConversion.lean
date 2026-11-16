@@ -112,20 +112,28 @@ private def groupChildren (element : Json) : List Json :=
   | .ok body => (groupElements body).toOption.getD []
   | .error _ => []
 
-/-- Names seen among one group's children, filed by hash: a group's children were tested against a list of
-the names kept before them, which grew with the children squared (scaling guard, 2026-11-16). -/
-private structure NameSet where
+/-- Names filed by hash, for a caller testing many names against a list: a group's children were tested
+against a list of the names kept before them, which grew with the children squared (scaling guard,
+2026-11-16). `size` sets the slot count, so a set sized for the names it will hold reads one short slot. -/
+structure NameSet where
   buckets : Array (List String)
 
-private def NameSet.empty (size : Nat) : NameSet := ⟨Array.replicate (size + 1) []⟩
+def NameSet.empty (size : Nat) : NameSet := ⟨Array.replicate (size + 1) []⟩
 
-private def NameSet.slot (set : NameSet) (name : String) : Nat := (hash name).toNat % set.buckets.size
+def NameSet.slot (set : NameSet) (name : String) : Nat := (hash name).toNat % set.buckets.size
 
-private def NameSet.contains (set : NameSet) (name : String) : Bool :=
+def NameSet.contains (set : NameSet) (name : String) : Bool :=
   (set.buckets.getD (set.slot name) []).contains name
 
-private def NameSet.insert (set : NameSet) (name : String) : NameSet :=
+/-- How many times `name` was inserted. -/
+def NameSet.count (set : NameSet) (name : String) : Nat :=
+  ((set.buckets.getD (set.slot name) []).filter (· == name)).length
+
+def NameSet.insert (set : NameSet) (name : String) : NameSet :=
   ⟨set.buckets.modify (set.slot name) (name :: ·)⟩
+
+def NameSet.of (names : List String) : NameSet :=
+  names.foldl NameSet.insert (NameSet.empty names.length)
 
 /-- Every element a path of names reaches with its path, in document order: a path takes the first element
 of each name among the roots or a group's children, below a group that is itself first of its name. -/

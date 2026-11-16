@@ -465,71 +465,130 @@ private def targetName (computation : DmComputation) : String :=
   ((computation.targetRelPath.splitOn "/").getLast?.getD "").dropWhile (· == '.') |>.toString
 
 /-- Replay keys retain declaration scope when a model repeats a local name; otherwise population
-comparisons silently merge root and row computations (comparison-guard capture, 2026-10-04). -/
+comparisons silently merge root and row computations (comparison-guard capture, 2026-10-04). The names are
+counted once per request (`NameSet`): counting them per printed line cost the model's declarations per line. -/
+private def replayNameIn (names : Dm.NameSet) (group : GroupPath) (name : String) : String :=
+  if names.count name > 1 then "/".intercalate (group ++ [name]) else name
+
 private def replayName (names : List String) (group : GroupPath) (name : String) : String :=
-  if (names.filter (· == name)).length > 1 then "/".intercalate (group ++ [name]) else name
+  replayNameIn (Dm.NameSet.of names) group name
 
 example : replayName ["Same", "Same", "Unique"] ["Form"] "Same" = "Form/Same" ∧
     replayName ["Same", "Same", "Unique"] ["Form", "Rows"] "Same" = "Form/Rows/Same" ∧
     replayName ["Same", "Same", "Unique"] ["Form"] "Unique" = "Unique" := by native_decide
+
+/-- One admitted computation's comparison, fixed per request. -/
+private structure ComputationLine where
+  name : String
+  /-- The target path its outcomes are compared under. -/
+  path : String
+  /-- It shares a refused computation's resolved target or reads a fed one, so neither agreement nor
+  divergence is attributable. -/
+  unattributed : Bool
+
+/-- What `replayComputations` decides without the document, made once per request. Per document, the replay
+lowered every computation twice, planned them again and took the fed closure in rounds over the whole model
+(2026-11-16). -/
+private structure ComputationReplay (model : DmModel) where
+  refusals : List (String × Refusal)
+  admitted : List ComputationLine
+  /-- The admitted computations' plan; `none` when the model computes nothing. -/
+  plan : Lowering (Option (PreparedMixedComputationPlan model.flat builtinStringPatternCompiler))
+  /-- Every computation lowered, so the call's formal-error channel is complete. -/
+  complete : Bool
+
+/-- Lower, plan and attribute the model's computations once for a request's documents. -/
+private def prepareComputationReplay (clocked : Bool) (model : DmModel) (language : Language) :
+    ComputationReplay model :=
+  -- The model's check is bound before its instance so that the compiler cannot copy it into a loop (LF229).
+  let validity := model.flat.checkValidity
+  have : FlatModel.Validity model.flat := ⟨validity, rfl⟩
+  let names := Dm.NameSet.of (model.computations.map (·.name))
+  let nameOf (computation : DmComputation) := replayNameIn names computation.group computation.name
+  let attempts := model.computations.map fun computation =>
+    (computation, if !clocked && (computationTexts computation).any (readsClock language) then
+        .error { construct := "Clock", detail := "the request pins no clock" }
+      else lowerComputation model.flat language computation)
+  let refusals := attempts.filterMap fun (computation, attempt) => match attempt with
+    | .error refusal => some (nameOf computation, refusal)
+    | .ok _ => none
+  let admitted := attempts.filterMap fun (computation, attempt) =>
+    attempt.toOption.map fun (target, lowered) => (computation, target, lowered)
+  let refused := attempts.filterMap fun (computation, attempt) =>
+    if attempt.toOption.isNone then some computation else none
+  -- A fed target is read by its name, or through a group operand naming one of its groups. Each
+  -- computation's reads are lexed once, and the fed targets and their groups are held as name sets.
+  let groupsOf (computation : DmComputation) : List String :=
+    (targetOf language model.flat computation).toOption.map (·.groupPath) |>.getD []
+  let readsOf (computation : DmComputation) : List String × List String :=
+    let texts := computationTexts computation
+    (texts.flatMap (namesRead language), texts.flatMap (pathEndsRead language))
+  let entries := model.computations.map fun computation => (computation, readsOf computation)
+  let reads (fedNames fedGroups : Dm.NameSet) (read : List String × List String) : Bool :=
+    read.1.any fedNames.contains || read.2.any fedGroups.contains
+  -- Feeding is transitive: a computation reading a fed one's target reads a value the refused
+  -- computation upstream decided, so the closure over reads is taken, one round per computation at most.
+  -- Each round adds every computation reading the round's fed set, so a round adding none is the closure.
+  let rec close : Nat → Dm.NameSet → Dm.NameSet → Dm.NameSet × Dm.NameSet
+    | 0, fedNames, fedGroups => (fedNames, fedGroups)
+    | fuel + 1, fedNames, fedGroups =>
+        let added := entries.filter fun (computation, read) =>
+          !fedNames.contains (targetName computation) && reads fedNames fedGroups read
+        if added.isEmpty then (fedNames, fedGroups) else
+          close fuel (added.foldl (fun set (computation, _) => set.insert (targetName computation)) fedNames)
+            (added.foldl (fun set (computation, _) => (groupsOf computation).foldl Dm.NameSet.insert set) fedGroups)
+  let (fedNames, fedGroups) := close model.computations.length
+    (Dm.NameSet.of (refused.map targetName)) (Dm.NameSet.of (refused.flatMap groupsOf))
+  let lines := admitted.map fun (computation, target, _) =>
+    { name := nameOf computation, path := "/".intercalate target.path
+      unattributed := hasRefusedComputationTarget language model.flat refused target.id ||
+        reads fedNames fedGroups (readsOf computation) : ComputationLine }
+  let plan : Lowering (Option (PreparedMixedComputationPlan model.flat builtinStringPatternCompiler)) :=
+    if refused.isEmpty then do
+      let lowered ← lowerModelComputations model language
+      if lowered.isEmpty then pure none else some <$> planLoweredComputations lowered
+    else some <$> planLoweredComputations (admitted.map (·.2.2))
+  { refusals, admitted := lines, plan, complete := refused.isEmpty }
 
 /-- Compare every computation of `model` on one checked document against the Kernel's outcomes,
 printing one line per computation through `line`, and then the call's formal-error channel against
 `kernelMessages?` on a `call` line under the code `operands`. The channel is the whole call's, so a refused
 computation leaves it unattributed. -/
 private def replayComputations (line : String → String → String → String → IO Unit)
-    (clocked : Bool) (model : DmModel) (language : Language) (world : World)
-    (prepared : PreparedFlatStringContext model.flat compilePattern)
-    (checked : CheckedDocument model.flat) (kernel : List ComputedOutcome)
+    (model : DmModel) (world : World) (prepared : PreparedFlatStringContext model.flat builtinStringPatternCompiler)
+    (replay : ComputationReplay model) (checked : CheckedDocument model.flat) (kernel : List ComputedOutcome)
     (kernelMessages? : Option (List ComputedMessage) := none) : IO Unit := do
-  let attempts := model.computations.map fun computation =>
-    (computation, if !clocked && (computationTexts computation).any (readsClock language) then
-        .error { construct := "Clock", detail := "the request pins no clock" }
-      else lowerComputation model.flat language computation)
-  for (computation, attempt) in attempts do
-    if let .error refusal := attempt then
-      line (replayName (model.computations.map (·.name)) computation.group computation.name) "compute" "tier2" s!"{refusal.construct}\t{oneLine refusal.detail}"
-  let admitted := attempts.filterMap fun (computation, attempt) =>
-    attempt.toOption.map fun (target, lowered) => (computation, target, lowered)
-  if admitted.isEmpty then return
-  -- A fed target is read by its name, or through a group operand naming one of its groups.
-  let groupsOf (computation : DmComputation) : List String :=
-    (targetOf language model.flat computation).toOption.map (·.groupPath) |>.getD []
-  let reads (fed : List DmComputation) (computation : DmComputation) :=
-    (computationTexts computation).any fun text =>
-      (namesRead language text).any (fed.map targetName).contains ||
-        (pathEndsRead language text).any (fed.flatMap groupsOf).contains
-  -- Feeding is transitive: a computation reading a fed one's target reads a value the refused
-  -- computation upstream decided, so the closure over reads is taken, one round per computation.
-  let refused := attempts.filterMap fun (computation, attempt) =>
-    if attempt.toOption.isNone then some computation else none
-  let fedTargets := (List.range model.computations.length).foldl (init := refused) fun fed _ =>
-    fed ++ model.computations.filter fun computation =>
-      !(fed.map targetName).contains (targetName computation) && reads fed computation
-  let result : Lowering (List ComputedOutcome × Option (List ComputedMessage)) := if refused.isEmpty then
-      (fun (outcomes, messages) => (outcomes, some messages)) <$>
-        runModelComputationsWithMessages model language world prepared checked
-    else
-      (·, none) <$> runComputations world prepared checked (admitted.map (·.2.2))
+  for (name, refusal) in replay.refusals do
+    line name "compute" "tier2" s!"{refusal.construct}\t{oneLine refusal.detail}"
+  if replay.admitted.isEmpty then return
+  let result : Lowering (List ComputedOutcome × Option (List ComputedMessage)) := match replay.plan with
+    | .error refusal => .error refusal
+    | .ok none => .ok ([], if replay.complete then some [] else none)
+    | .ok (some plan) =>
+        if replay.complete then
+          (fun (outcomes, messages) => (outcomes, some messages)) <$>
+            runPreparedComputationsWithMessages model world prepared checked plan
+        else (fun result => (projectOutcomes checked result, none)) <$>
+          runPreparedComputations world prepared checked plan
   match result with
   | .error refusal =>
       -- A plan Lean certified and then failed to run is a fault; an uncertified plan is a refusal.
       let tier := if refusal.construct == "ComputationRun" then "fault" else "tier2"
-      for (computation, _, _) in admitted do
-        line (replayName (model.computations.map (·.name)) computation.group computation.name) "compute" tier s!"{refusal.construct}\t{oneLine refusal.detail}"
+      for computation in replay.admitted do
+        line computation.name "compute" tier s!"{refusal.construct}\t{oneLine refusal.detail}"
   | .ok (outcomes, messages?) =>
-      for (computation, target, _) in admitted do
-        let path := "/".intercalate target.path
-        let lean := sorted (outcomes.filter (unindexed ·.pointer == path))
-        let expected := sorted (kernel.filter (unindexed ·.pointer == path))
+      let leanAt := Filed.of (unindexed ·.pointer) outcomes
+      let kernelAt := Filed.of (unindexed ·.pointer) kernel
+      for computation in replay.admitted do
+        let lean := sorted (leanAt.get computation.path)
+        let expected := sorted (kernelAt.get computation.path)
         -- Shared targets have incomplete alternative tables; fed readers may instead observe
         -- stored values the Kernel recomputes. Neither agreement nor divergence is attributable
         -- in either case. Shared-target identity is exact; the lexical read closure over-approximates.
-        if hasRefusedComputationTarget language model.flat refused target.id ||
-            reads fedTargets computation then
-          line (replayName (model.computations.map (·.name)) computation.group computation.name) "compute" "unattributed" s!"Fed\tlean={lean} kernel={expected}"
-        else if lean == expected then line (replayName (model.computations.map (·.name)) computation.group computation.name) "compute" "match" ""
-        else line (replayName (model.computations.map (·.name)) computation.group computation.name) "compute" "tier1" s!"Divergence\tlean={lean} kernel={expected}"
+        if computation.unattributed then
+          line computation.name "compute" "unattributed" s!"Fed\tlean={lean} kernel={expected}"
+        else if lean == expected then line computation.name "compute" "match" ""
+        else line computation.name "compute" "tier1" s!"Divergence\tlean={lean} kernel={expected}"
       if let some kernelMessages := kernelMessages? then
         match messages? with
         | none => line "call" "operands" "unattributed" "Fed\ta refused computation leaves the channel incomplete"
@@ -579,6 +638,10 @@ private def replayRequest (requestPath : System.FilePath) : IO Unit := do
   let prepared ← match prepareFlatStringContext world builtinStringPatternCompiler model.flat with
     | .ok prepared => pure prepared
     | .error error => do line "-" "-" "-" "tier2" s!"Prepare\t{repr error}"; return
+  -- Rules and computations are checked, lowered and planned once for the request's documents.
+  let rules := checkedReplayRules model language world
+  let ruleNames := Dm.NameSet.of (model.rules.map (·.name))
+  let computations := prepareComputationReplay clock?.isSome model language
   for row in (request.getObjValAs? (Array Json) "rows").toOption.getD #[] do
     let name := (row.getObjValAs? String "name").toOption.getD "?"
     let observedRow := artifactRows.find? fun observed =>
@@ -613,9 +676,9 @@ private def replayRequest (requestPath : System.FilePath) : IO Unit := do
               | do
                   line name "-" "-" "absent" "Table\tthe retained table holds computation outcomes only"
                   if let some computed := table then
-                    replayComputations (line name) clock?.isSome model language world prepared checked computed
-            for verdict in replayRules model language world checked kernel references registry do
-              let ruleName := replayName (model.rules.map (·.name)) verdict.rule.group verdict.rule.name
+                    replayComputations (line name) model world prepared computations checked computed
+            for verdict in replayCheckedRules model world rules checked kernel references registry do
+              let ruleName := replayNameIn ruleNames verdict.rule.group verdict.rule.name
               if clock?.isNone && readsClock language verdict.rule.condition then
                 line name ruleName verdict.rule.errorCode "tier2" "Clock\tthe request pins no clock"
               else
@@ -631,12 +694,12 @@ private def replayRequest (requestPath : System.FilePath) : IO Unit := do
               | none, _ => line name "-" "partial" "tier2" "Request\tunreadable relevant set"
               | some _, none => pure ()
               | some relevant, some (_, partialKernel) =>
-                  for verdict in replayRulesPartial model language world checked relevant partialKernel registry do
-                    let ruleName := replayName (model.rules.map (·.name)) verdict.rule.group verdict.rule.name
+                  for verdict in replayCheckedRulesPartial model world rules checked relevant partialKernel registry do
+                    let ruleName := replayNameIn ruleNames verdict.rule.group verdict.rule.name
                     if !(clock?.isNone && readsClock language verdict.rule.condition) then
                       line name ruleName "partial" verdict.status.tier verdict.status.detail
             if let some computed := observedRow.bind kernelComputations then
-              replayComputations (line name) clock?.isSome model language world prepared checked computed
+              replayComputations (line name) model world prepared computations checked computed
                 (observedRow.bind kernelOperandMessages)
 
 end A12Kernel.Replay

@@ -114,15 +114,20 @@ private def compareReferences (lean kernel : List ObservedReferences) : RuleStat
   if normalize lean == normalize kernel then .matched
   else .divergedReferences (normalize lean) (normalize kernel)
 
+/-- The message-cache inputs of full validation over one document, which every rule's reference channels
+read; they depend on the document alone. -/
+def fullReferenceInputs (document : CheckedDocument model) : Option MessageReferenceInputs :=
+  document.applyFullIndexPreliminary.toOption.bind fun preliminary => preliminary.messageReferenceInputs.toOption
+
 /-- Project every fired message's reference channels at the environment it fired at, with the
-message-cache inputs of full validation for selected operands, and compare them as sets. -/
+message-cache inputs of full validation (`fullReferenceInputs`) for selected operands, and compare them as
+sets. -/
 @[no_expose] def replayReferences (model : FlatModel) (document : CheckedDocument model)
     (rule : CheckedResolvedValidationRule model) (fired : List (Env × FlatRuleMessage))
-    (kernel : List ObservedReferences) : RuleStatus :=
+    (kernel : List ObservedReferences) (documentInputs : Option MessageReferenceInputs) : RuleStatus :=
   let repetitionAt := (rule.fullRowsAndRepetitionResults document).toOption.map
     fun (_, results) environment => results.find? (·.row == environment)
-  let inputs := (document.applyFullIndexPreliminary.toOption.bind fun preliminary =>
-    preliminary.messageReferenceInputs.toOption).map ({ · with repetitionAt })
+  let inputs := documentInputs.map ({ · with repetitionAt })
   match fired.mapM fun (environment, message) =>
       (rule.condition.core.messageReferences message environment inputs).map
         (observedReferences model message) with
@@ -141,21 +146,45 @@ row, so a duplicate side or an unmatched side is pointed at as the error pointer
       | .error error => .refused { construct := "References", detail := (repr error).pretty }
       | .ok lean => compareReferences lean kernel
 
-/-- Whether a Kernel message is one this rule raised: it names the rule's code and error field. -/
-private def attributedTo (rule : DmRule) (message : ObservedMessage) : Bool :=
-  message.code == rule.errorCode && unindexedPointer message.pointer == errorFieldPath rule
-
 private def sortedMessages (messages : List ObservedMessage) : List ObservedMessage :=
   messages.mergeSort (compare · · != .gt)
 
-/-- Check one rule for comparison. A message names its code and error field, so only two rules sharing
-both cannot be told apart, and such a rule is refused. -/
-private def checkAttributed (model : DmModel) (language : Language) (world : World)
-    (rules : List DmRule) (rule : DmRule) : Lowering (CheckedDmValidationRule model.flat) :=
-  let shared := (rules.filter fun other =>
-    other.errorCode == rule.errorCode && errorFieldPath other == errorFieldPath rule).length > 1
-  if shared then .error { construct := "ErrorCode", detail := s!"{rule.errorCode} is shared" }
-  else checkValidationRule model language rule world
+/-- The entries of `xs` filed by a key, so a caller selecting the entries of many keys reads one slot per key
+rather than filtering the whole list per key. A value, not a closure: a lookup closed over its table is
+eta-expanded by the compiler and rebuilds the table per call (`KeySet`). -/
+structure Filed (κ α : Type) where
+  slots : Nat
+  table : Array (List (κ × α))
+
+def Filed.of [Hashable κ] (key : α → κ) (xs : List α) : Filed κ α :=
+  let slots := xs.length + 1
+  ⟨slots, slotted slots (fun (k, _) => (hash k).toNat) (xs.map fun x => (key x, x))⟩
+
+/-- The entries filed under `key`, in their order in the list. -/
+def Filed.get [BEq κ] [Hashable κ] (filed : Filed κ α) (key : κ) : List α :=
+  ((filed.table.getD ((hash key).toNat % filed.slots) []).filter (·.1 == key)).map (·.2)
+
+/-- A Kernel message's attribution key: its code and its unindexed pointer. A message is one a rule raised
+when this is the rule's code and error field. -/
+private def attributionKey (message : ObservedMessage) : String × String :=
+  (message.code, unindexedPointer message.pointer)
+
+/-- Every rule full validation runs, each checked for comparison. A message names its code and error
+field, so only two rules sharing both cannot be told apart, and such a rule is refused. None of this reads a
+document, so a caller replaying many documents checks once: per document, every rule's check validated the
+model again and compared its code and error field with every other rule's (2026-11-16). -/
+@[no_expose] def checkedReplayRules (model : DmModel) (language : Language) (world : World) :
+    List (DmRule × Lowering (CheckedDmValidationRule model.flat)) :=
+  -- The model's check is bound before its instance so that the compiler cannot copy it into the loop (LF229).
+  let validity := model.flat.checkValidity
+  have : FlatModel.Validity model.flat := ⟨validity, rfl⟩
+  let keyed := (validationRules model language).map fun rule => (rule, (rule.errorCode, errorFieldPath rule))
+  let slots := keyed.length + 1
+  let byKey := slotted slots (fun (_, key) => (hash key).toNat) keyed
+  keyed.map fun (rule, key) =>
+    let shared := ((byKey.getD ((hash key).toNat % slots) []).filter (·.2 == key)).length > 1
+    (rule, if shared then .error { construct := "ErrorCode", detail := s!"{rule.errorCode} is shared" }
+      else checkValidationRule model language rule world)
 
 /-- Run one checked rule for one partial-validation call over a caller-supplied relevant set. Each plan
 applies its own call-local partial preliminary, so it reads the checked document, not full validation's. -/
@@ -187,17 +216,18 @@ def runRulePartial (world : World) (checked : CheckedDocument model) (relevant :
           | .ok (.evaluated outcome) => .ok outcome.message?.toList
           | .error error => failed error
 
-/-- The partial-validation counterpart of `replayRules` for one caller-supplied relevant set, attributing
-the Kernel's partial messages the same way. Message rendering and the reference channels are not
-compared on this channel. -/
-@[no_expose] def replayRulesPartial (model : DmModel) (language : Language) (world : World)
+/-- The partial-validation counterpart of `replayCheckedRules` for one caller-supplied relevant set,
+attributing the Kernel's partial messages the same way. Message rendering and the reference channels are
+not compared on this channel. -/
+@[no_expose] def replayCheckedRulesPartial (model : DmModel) (world : World)
+    (rules : List (DmRule × Lowering (CheckedDmValidationRule model.flat)))
     (checked : CheckedDocument model.flat) (relevant : List RelevantEntityPattern)
     (kernel : List ObservedMessage) (registry : CustomValidationRegistry model.flat := {}) :
     List RuleVerdict :=
-  let rules := validationRules model language
-  rules.map fun rule =>
-    let expected := sortedMessages (kernel.filter (attributedTo rule))
-    match checkAttributed model language world rules rule with
+  let kernelAt := Filed.of attributionKey kernel
+  rules.map fun (rule, check) =>
+    let expected := sortedMessages (kernelAt.get (rule.errorCode, errorFieldPath rule))
+    match check with
     | .error refusal => { rule, status := .refused refusal }
     | .ok checked' =>
         match runRulePartial world checked relevant checked' registry with
@@ -206,10 +236,18 @@ compared on this channel. -/
             let actual := sortedMessages (messages.map (observe model.flat))
             { rule, status := if actual == expected then .matched else .diverged actual expected }
 
-/-- Compare every authored and generated rule of `model` on one checked document against the
-Kernel's messages, attributed by code and error field. A custom condition resolves through `registry`,
-the host's factories. -/
-@[no_expose] def replayRules (model : DmModel) (language : Language) (world : World)
+/-- `replayCheckedRulesPartial` with the rules checked for this call. -/
+@[no_expose] def replayRulesPartial (model : DmModel) (language : Language) (world : World)
+    (checked : CheckedDocument model.flat) (relevant : List RelevantEntityPattern)
+    (kernel : List ObservedMessage) (registry : CustomValidationRegistry model.flat := {}) :
+    List RuleVerdict :=
+  replayCheckedRulesPartial model world (checkedReplayRules model language world) checked relevant kernel registry
+
+/-- Compare every authored and generated rule of `model`, checked by `checkedReplayRules`, on one checked
+document against the Kernel's messages, attributed by code and error field. A custom condition resolves
+through `registry`, the host's factories. -/
+@[no_expose] def replayCheckedRules (model : DmModel) (world : World)
+    (rules : List (DmRule × Lowering (CheckedDmValidationRule model.flat)))
     (checked : CheckedDocument model.flat) (kernel : List ObservedMessage)
     (kernelReferences : List ObservedReferences := [])
     (registry : CustomValidationRegistry model.flat := {}) :
@@ -217,11 +255,14 @@ the host's factories. -/
   -- Rules read required-empty cells as formally unavailable (spec/03 §B.2), so they run on the
   -- document carrying full validation's generated `.required` findings.
   let validated := checked.fullValidationDocument
-  let rules := validationRules model language
-  rules.map fun rule =>
-    let attributed := attributedTo rule
-    let expected := sortedMessages (kernel.filter attributed)
-    match checkAttributed model language world rules rule, validated with
+  let inputs := Thunk.mk fun _ => validated.toOption.bind fullReferenceInputs
+  -- The Kernel's messages are filed by attribution once per document rather than filtered per rule.
+  let kernelAt := Filed.of attributionKey kernel
+  let referencesAt := Filed.of (attributionKey ·.message) kernelReferences
+  rules.map fun (rule, check) =>
+    let key := (rule.errorCode, errorFieldPath rule)
+    let expected := sortedMessages (kernelAt.get key)
+    match check, validated with
     | .error refusal, _ => { rule, status := .refused refusal }
     | .ok _, .error error => { rule, status := .runFault (repr error).pretty }
     | .ok checked', .ok document =>
@@ -237,10 +278,18 @@ the host's factories. -/
             if actual != expected then { rule, status := .diverged actual expected } else
             let references := match checked', fired with
               | .parallel parallel, _ => some (replayParallelReferences model.flat document parallel
-                  (kernelReferences.filter (attributed ·.message)) (some world) registry)
+                  (referencesAt.get key) (some world) registry)
               | .ordinary ordinary, some fired => some (replayReferences model.flat document ordinary fired
-                  (kernelReferences.filter (attributed ·.message)))
+                  (referencesAt.get key) inputs.get)
               | .ordinary _, none => none
             { rule, status := .matched, references }
+
+/-- `replayCheckedRules` with the rules checked for this call. -/
+@[no_expose] def replayRules (model : DmModel) (language : Language) (world : World)
+    (checked : CheckedDocument model.flat) (kernel : List ObservedMessage)
+    (kernelReferences : List ObservedReferences := [])
+    (registry : CustomValidationRegistry model.flat := {}) :
+    List RuleVerdict :=
+  replayCheckedRules model world (checkedReplayRules model language world) checked kernel kernelReferences registry
 
 end A12Kernel.Dm
