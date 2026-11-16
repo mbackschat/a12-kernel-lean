@@ -85,10 +85,12 @@ over the parents places its error on the indexed row its key names, so every fir
 through the document's message cache. -/
 def selectedModel (parents : Nat) : FlatModel := {
   fields := [
-    { id := 1, name := "Key", groupPath := ["Form", "Parents"], repeatableScope := [1], policy := { kind := .string } },
+    { id := 1, name := "Key", groupPath := ["Form", "Parents"], repeatableScope := [1],
+      policy := { kind := .enumeration }, enumeration := some { storedTokens := ["a", "b"] } },
     { id := 2, name := "Anchor", groupPath := ["Form", "Parents"], repeatableScope := [1],
       policy := { kind := .number { scale := 0, signed := true } } },
-    { id := 3, name := "Id", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10], policy := { kind := .string } },
+    { id := 3, name := "Id", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10],
+      policy := { kind := .enumeration }, enumeration := some { storedTokens := ["a", "b"], defaultStoredToken := some "a" } },
     { id := 4, name := "N", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10],
       policy := { kind := .number { scale := 0, signed := true } } }]
   repeatableGroups := [
@@ -97,15 +99,19 @@ def selectedModel (parents : Nat) : FlatModel := {
 
 /-- Full validation of the key-selected rule over `parents` firing rows, from the document's JSON: the
 number of messages it fires. Building the message cache per firing, and resolving each key by scanning
-the cache's whole population, made it grow with the document's size cubed (2026-11-16). -/
+the cache's whole population, made it grow with the document's size cubed; reading each staged default
+and preliminary finding by scanning their lists made it quadratic (2026-11-16). -/
 def selectedRun (parents : Nat) : Option Nat := do
   let flat := selectedModel parents
   let dm : DmModel := { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
   let row (key : String) : Json := Json.mkObj [("Id", Json.str key), ("N", Json.str "5")]
-  let parent := Json.mkObj [("Key", Json.str "b"), ("Anchor", Json.str "1"),
-    ("Rows", Json.arr #[row "a", row "b"])]
+  -- An empty key under several rows is a mandatory finding; a lone row's empty key stages the default.
+  let parent (i : Nat) : Json :=
+    if i % 2 == 0 then Json.mkObj [("Key", Json.str "b"), ("Anchor", Json.str "1"),
+      ("Rows", Json.arr #[row "a", row "b", row ""])]
+    else Json.mkObj [("Key", Json.str "a"), ("Anchor", Json.str "1"), ("Rows", Json.arr #[row ""])]
   let raw ← (readDocument dm (Json.mkObj [("Form", Json.mkObj [("Parents",
-    Json.arr (List.replicate parents parent).toArray)])])).toOption
+    Json.arr ((List.range parents).map parent).toArray)])])).toOption
   let prepared ← (prepareFlatStringContext fixedWorld builtinStringPatternCompiler flat).toOption
   let document ← (checkDocument prepared "en_US" raw.data).toOption
   let rule ← (checkRule dm .english {

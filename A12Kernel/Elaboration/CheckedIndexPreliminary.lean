@@ -58,12 +58,43 @@ inductive CheckedIndexPreliminaryError where
   | incoherentValueKind (address : CellAddr)
   deriving Repr, DecidableEq
 
+/-- A preliminary's defaults and findings filed by address. -/
+structure PreliminaryTables where
+  slots : Nat
+  defaults : Array (List CheckedIndexDefault)
+  findings : Array (List IndexPreliminaryFinding)
+
+def PreliminaryTables.of (defaulted : List CheckedIndexDefault) (findings : List IndexPreliminaryFinding) :
+    PreliminaryTables :=
+  let slots := defaulted.length + findings.length + 1
+  { slots
+    defaults := slotted slots (·.address.slotKey) defaulted
+    findings := slotted slots (·.address.slotKey) findings }
+
+/-- The default staged at `address`, read from its slot. -/
+def PreliminaryTables.defaultAt? (tables : PreliminaryTables) (address : CellAddr) : Option CheckedIndexDefault :=
+  (tables.defaults.getD (address.slotKey % tables.slots) []).find? fun defaulted => defaulted.address == address
+
+theorem PreliminaryTables.defaultAt?_of (defaulted : List CheckedIndexDefault)
+    (findings : List IndexPreliminaryFinding) (address : CellAddr) :
+    (PreliminaryTables.of defaulted findings).defaultAt? address =
+      defaulted.find? fun input => input.address == address := by
+  unfold PreliminaryTables.defaultAt? PreliminaryTables.of
+  dsimp only
+  simp only [← List.head?_filter]
+  rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same])]
+
 /-- One later full-validation view over the exact immutable checked input. Defaults and findings are extensional by address and payload; list order is not a public message-order contract. -/
 structure CheckedIndexPreliminary (model : FlatModel) where
   private mk ::
   base : CheckedDocument model
   defaulted : List CheckedIndexDefault
   findings : List IndexPreliminaryFinding
+  /-- The defaults and findings filed by address, built when first read. Looked up in the lists, every
+  cell a view placed cost the findings, so a document with an empty key per parent grew with its parents
+  squared (scaling guard `selected`, 2026-11-16). -/
+  byAddress : Thunk PreliminaryTables := Thunk.mk fun _ => .of defaulted findings
+  byAddress_eq : byAddress.get = .of defaulted findings := by rfl
 
 private structure CheckedIndexCandidate where
   address : CellAddr
@@ -74,9 +105,9 @@ private def CheckedIndexDefault.cell (defaulted : CheckedIndexDefault) :
   checkAdmittedRawCell (.parsed (.enum defaulted.stored))
 
 private def storedAt? (checked : CheckedDocument model)
-    (defaulted : List CheckedIndexDefault) (address : CellAddr) :
+    (defaulted : PreliminaryTables) (address : CellAddr) :
     Option String :=
-  match defaulted.find? fun input => input.address == address with
+  match defaulted.defaultAt? address with
   | some input => some input.stored
   -- An overlaid document, a staged default included, carries its spelling on the placement, so a
   -- preliminary derived again from such a view reads it there before the authored source.
@@ -85,10 +116,10 @@ private def storedAt? (checked : CheckedDocument model)
         input.address == address).map (·.stored)
 
 private def CheckedDocument.indexComponentAt (checked : CheckedDocument model)
-    (defaulted : List CheckedIndexDefault)
+    (defaulted : PreliminaryTables)
     (declaration : FlatFieldDecl) (address : CellAddr) :
     Except CheckedIndexPreliminaryError RepetitionKeyComponent := do
-  let cell ← match defaulted.find? fun input => input.address == address with
+  let cell ← match defaulted.defaultAt? address with
     | some input => pure input.cell
     | none => checked.read address |>.mapError .document
   match declaration.policy.kind, observeCell .validation cell with
@@ -112,7 +143,7 @@ private def CheckedDocument.indexComponentAt (checked : CheckedDocument model)
 
 private def CheckedDocument.indexCandidates
     (checked : CheckedDocument model) (group : RepeatableGroupDecl)
-    (defaulted : List CheckedIndexDefault)
+    (defaulted : PreliminaryTables)
     (silentlyUnavailable : List CellAddr)
     (declaration : FlatFieldDecl) (relevance : ValidationRelevanceScope) :
     Except CheckedIndexPreliminaryError (List CheckedIndexCandidate) :=
@@ -220,7 +251,7 @@ private def indexFindingsForGroup
 
 private def CheckedDocument.indexFindings
     (checked : CheckedDocument model)
-    (defaulted : List CheckedIndexDefault)
+    (defaulted : PreliminaryTables)
     (silentlyUnavailable : List CellAddr)
     (relevance : ValidationRelevanceScope) :
     List RepeatableGroupDecl →
@@ -276,9 +307,52 @@ def findingAt? (preliminary : CheckedIndexPreliminary model)
     (address : CellAddr) : Option IndexPreliminaryFinding :=
   preliminary.findings.find? fun finding => finding.address == address
 
+/-- `findingAt?` read from its slot. Most documents stage no finding, and every cell is read, so an empty
+list is answered before hashing the address: hashing cost the population replay 3% (2026-11-16). -/
+def findingAtFast? (preliminary : CheckedIndexPreliminary model) (address : CellAddr) :
+    Option IndexPreliminaryFinding :=
+  if preliminary.findings.isEmpty then none else
+  let tables := preliminary.byAddress.get
+  (tables.findings.getD (address.slotKey % tables.slots) []).find? fun finding => finding.address == address
+
+@[csimp] theorem findingAt?_eq_fast : @findingAt? = @findingAtFast? := by
+  funext model preliminary address
+  unfold findingAt? findingAtFast?
+  split
+  · rename_i empty
+    rw [List.isEmpty_iff.mp empty]
+    rfl
+  rw [preliminary.byAddress_eq, PreliminaryTables.of]
+  dsimp only
+  simp only [← List.head?_filter]
+  rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same])]
+
 def findingKindAt? (preliminary : CheckedIndexPreliminary model)
     (address : CellAddr) : Option IndexPreliminaryKind :=
   (preliminary.findingAt? address).map (·.kind)
+
+/-- The default at `address`, read from its slot, and answered before hashing when none is staged, as in
+`A12Kernel.CheckedIndexPreliminary.findingAtFast?`. -/
+def defaultAtFast? (preliminary : CheckedIndexPreliminary model) (address : CellAddr) :
+    Option CheckedIndexDefault :=
+  if preliminary.defaulted.isEmpty then none else preliminary.byAddress.get.defaultAt? address
+
+theorem defaultAtFast?_eq (preliminary : CheckedIndexPreliminary model) (address : CellAddr) :
+    preliminary.defaultAtFast? address = preliminary.defaulted.find? fun defaulted => defaulted.address == address := by
+  unfold defaultAtFast?
+  split
+  · rename_i empty
+    rw [List.isEmpty_iff.mp empty]
+    rfl
+  rw [preliminary.byAddress_eq, PreliminaryTables.defaultAt?_of]
+
+/-- `defaultStoredAt?` read from its slot. -/
+def defaultStoredAtFast? (preliminary : CheckedIndexPreliminary model) (address : CellAddr) : Option String :=
+  (preliminary.defaultAtFast? address).map (·.stored)
+
+@[csimp] theorem defaultStoredAt?_eq_fast : @defaultStoredAt? = @defaultStoredAtFast? := by
+  funext model preliminary address
+  rw [defaultStoredAtFast?, defaultAtFast?_eq, defaultStoredAt?]
 
 /-- Apply this exact addressed preliminary finding to one base cell without changing its placement or parsed payload. -/
 def annotateCell (preliminary : CheckedIndexPreliminary model)
@@ -294,6 +368,17 @@ def stagedCell (preliminary : CheckedIndexPreliminary model)
       defaulted.address == address with
   | some defaulted => defaulted.cell
   | none => base
+
+/-- `stagedCell` reading the default from its slot. -/
+def stagedCellFast (preliminary : CheckedIndexPreliminary model) (address : CellAddr) (base : CheckedCell) :
+    CheckedCell :=
+  match preliminary.defaultAtFast? address with
+  | some defaulted => defaulted.cell
+  | none => base
+
+@[csimp] theorem stagedCell_eq_fast : @stagedCell = @stagedCellFast := by
+  funext model preliminary address base
+  rw [stagedCellFast, defaultAtFast?_eq, stagedCell]
 
 /-- Read one exact cell through the call-local default and generated-finding overlay. The caller still chooses the validation or computation observation phase. -/
 def readPreparedCell (preliminary : CheckedIndexPreliminary model)
@@ -319,25 +404,34 @@ private def placements (preliminary : CheckedIndexPreliminary model) :
       cell := preliminary.annotateCell placement.address
         (preliminary.stagedCell placement.address placement.cell)
       storedText := (preliminary.defaultStoredAt? placement.address).or placement.storedText }
-  let injected := preliminary.defaulted.filterMap fun defaulted =>
-    if preliminary.base.checkedCells.any fun placement =>
-        placement.address == defaulted.address then
-      none
-    else
-      some {
-        address := defaulted.address
-        cell := preliminary.annotateCell defaulted.address defaulted.cell
-        storedText := some defaulted.stored }
+  -- Addresses are tested against tables built once: tested against the lists, every default and finding
+  -- cost the document's cells. A preliminary with nothing to test builds no table.
+  let injected := if preliminary.defaulted.isEmpty then [] else
+    let cells := preliminary.base.checkedCells
+    let cellSlots := cells.length + 1
+    let cellAt := slotted cellSlots (·.address.slotKey) cells
+    preliminary.defaulted.filterMap fun defaulted =>
+      if (cellAt.getD (defaulted.address.slotKey % cellSlots) []).any fun placement =>
+          placement.address == defaulted.address then
+        none
+      else
+        some {
+          address := defaulted.address
+          cell := preliminary.annotateCell defaulted.address defaulted.cell
+          storedText := some defaulted.stored }
   let staged := placed ++ injected
-  let absent := preliminary.findings.filterMap fun finding =>
-    if staged.any fun placement =>
-        placement.address == finding.address then
-      none
-    else
-      some {
-        address := finding.address
-        cell := (checkAdmittedRawCell .empty).withFinding finding.kind.cause
-      }
+  let absent := if preliminary.findings.isEmpty then [] else
+    let stagedSlots := staged.length + 1
+    let stagedAt := slotted stagedSlots (·.address.slotKey) staged
+    preliminary.findings.filterMap fun finding =>
+      if (stagedAt.getD (finding.address.slotKey % stagedSlots) []).any fun placement =>
+          placement.address == finding.address then
+        none
+      else
+        some {
+          address := finding.address
+          cell := (checkAdmittedRawCell .empty).withFinding finding.kind.cause
+        }
   staged ++ absent
 
 /-- Reuse the prepared cells and their staged spellings, as full validation's authored rules and computation read them, without changing source placement or ingesting values again. -/
@@ -425,7 +519,8 @@ private def applyIndexPreliminaryForGroups
   pure {
     base := checked
     defaulted
-    findings := (← checked.indexFindings defaulted [] .full groups) ++
+    -- Filed by address once: each candidate looked its default up in the list.
+    findings := (← checked.indexFindings (.of defaulted []) [] .full groups) ++
       nonrepeatable.filter fun finding =>
         selected finding.address.field && !staged.any (·.address == finding.address)
   }
@@ -653,7 +748,7 @@ private def applyPartialGeneratedPreliminaryNormalized
   let index : CheckedIndexPreliminary model := {
     base := checked
     defaulted := []
-    findings := (← checked.indexFindings [] silentlyUnavailable relevance
+    findings := (← checked.indexFindings (.of [] []) silentlyUnavailable relevance
       model.repeatableGroups) ++ (← checked.nonrepeatableIndexFindings relevance rows cells)
   }
   pure {
