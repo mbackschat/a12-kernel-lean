@@ -58,7 +58,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `order`: `filters` went ahead of `joins` on 2026-11-15, since a keyed join needs a second indexed repeatable group, which Q2 admits only once FC3c lands.
   - `sent`: `admission`, `index`, `temporal`, `rows` and `filters`, each awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
   - `seams`: closed 2026-11-15: the owner asked that the sent `rows` and `filters` requests leave no seam unguarded; both proposals now carry the [`seams`](MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) controls and operator restriction and await the handback.
-  - `star-operators`: after `seams`, the [open operators](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) over a star.
+  - `star-operators`: the [operators over a star](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) the `rows` and `filters` requests leave refused, with controls captured, their answers judged and locked; its [proposal](upstream/FC1B-STAR-OPERATORS-UPSTREAM-PROPOSAL.md) is drafted. Next: the dry run and the send under `send`.
   - `joins`: blocked on FC3c.
   - `containing`: a group-presence operator or group count over a group the replay places a probe in or an ancestor of one; it needs a replay that leaves every original group's content and the original schedule unchanged, measured first.
 - [x] `FC2 dates and times` (56): closed 2026-11-14; accepted by the [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b); contract [FC2](MODEL-ANALYSIS-CONTRACT.md#fc2-dates-and-times).

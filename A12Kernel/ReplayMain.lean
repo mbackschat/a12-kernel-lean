@@ -240,6 +240,7 @@ import A12Kernel.Reference.Dm.ComputationTableTemporalLocks
 import A12Kernel.Reference.Dm.ComputationTableRowLocks
 import A12Kernel.Reference.Dm.ComputationTableFilterLocks
 import A12Kernel.Reference.Dm.ComputationTableSeamLocks
+import A12Kernel.Reference.Dm.ComputationTableStarOperatorLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks

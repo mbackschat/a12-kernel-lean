@@ -130,6 +130,7 @@ The scalar, fixed, and nonrepeatable half. Exact-address repeatable families liv
 - `table-rows`: E: [row-scope locks](../../A12Kernel/Reference/Dm/ComputationTableRowLocks.lean) answer [FC1b's row-scope controls](../sources/kernel-31-calibration-probes.md#src-fc1b-table-rows), the row tables judged per row through the shared [`rowOutcomes`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean).
 - `table-filters`: E: [filter locks](../../A12Kernel/Reference/Dm/ComputationTableFilterLocks.lean) answer [FC1b's filtered-star and `SumOfTerms` controls](../sources/kernel-31-calibration-probes.md#src-fc1b-table-filters), `RowCorr` judged per row.
 - `table-seams`: E: [seam locks](../../A12Kernel/Reference/Dm/ComputationTableSeamLocks.lean) answer [FC1b's asymmetric-row controls](../sources/kernel-31-calibration-probes.md#src-fc1b-table-seams), the row tables judged per row.
+- `table-star-operators`: E: [star-operator locks](../../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) answer [FC1b's star-operator controls](../sources/kernel-31-calibration-probes.md#src-fc1b-table-star-operators), `WMinMax` judged per row.
 - `boundary`: Non-Number fixed and repeated direct/first-filled operations now use the [shared instance table](repeatable-computations.md#cap-non-number-alternatives). Other parser/model lowering remains in: [SG4](../SEMANTICS-GAPS.md#sg4--computation-scheduling-and-state-transition), [SG9](../SEMANTICS-GAPS.md#sg9--paths-indices-and-static-legality-completion)
 
 <a id="cap-scalar-execution-plans"></a>

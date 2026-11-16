@@ -373,6 +373,21 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: Number targets; `Sum`, `MaxValue`, `MinValue`, `NumberOfFilledFields`, `AtLeastOneFieldFilled`, `AllFieldsFilled` and `FirstFilledValue` only.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/), no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-seams-2026-11-15/MANIFEST.sha256) SHA-256 `f2956fdbf4c5f683cce197137f5a0725ae8ec6d1b3046e8f707032017cef3543`.
 
+<a id="src-fc1b-table-star-operators"></a>
+#### On kernel 31.3.1 each operator over a computation table's star scans its range in authored order, stops at its deciding cell and aborts at a rejected one it reaches, measured 2026-11-15
+
+- `producer`: as the [table admission](#src-fc1b-table-admission); one `:adapter:kernelProbe` request observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: `QStarOps`, authored by script for [FC1b](../PLAN.md#q2-full-coverage-programme)'s `star-operators` request with [Q3's](#src-q3-computation-table-controls) probe tables, 428 rows over a root Number `A` and DateRange `RDR`; a two-slot repeatable `R` of Numbers `X` and `K`, a Date `W`, Enumerations `G` and `H` and a DateRange `DR`; a three-slot repeatable `T` of a Number `X` computing `Z` (0, 0, `2X`), `Y` (0, nothing, `2X`) and `L` (nothing, nothing, `2X`) into Numbers bounded by 9, so only row 3 can be rejected; and a two-slot repeatable `U` of Numbers `P` and `Q` and a fixed `V` holding `N`, with nothing computed or declared inside. [`ComputationTableStarOperatorLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) lists its tables.
+- `runtime`:
+  - `rows`: `NoFieldFilled`, `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled`, `FieldsNotCollectivelyFilled`, `NotAllFieldsFilled`, the three value-list quantifiers, `FieldValuesNotUnique`, `NumberOfValueInFields`, `NumberOfDifferentValues`, `DateRangesOverlap`, `AtLeastOneDateRangeOverlaps` and the Date `MinValue` and `MaxValue` read every row of `R` or `T`, `NotAllFieldsFilled` and the second stage of `FieldsNotCollectivelyFilled` every declared slot.
+  - `stops`: over `T*/Z` or `T*/Y` each stop-at-first scan decides before row 3 and never aborts, `NotExactlyOneFieldFilled` and `FieldsNotCollectivelyFilled` included and both value-list matches at row 1, while `MoreThanOneFieldFilled` over `Y`, `FieldsNotCollectivelyFilled` over `Z`, `NotAllFieldValuesIncludedInValueList` after two matching rows, `NumberOfValueInFields` and `NumberOfDifferentValues` reach row 3 and abort where it is rejected.
+  - `filters`: a declared filter keeps a missing slot under `CurrentRepetition(T) <= 2` and under `[T/X] < 5`, whose empty `X` passes, so `AllFieldsFilled` fails and `NotAllFieldsFilled` and `FieldsNotCollectivelyFilled` hold on fewer than three rows; filtered `MinValue` keeps each row by its own `K`.
+  - `lists`: a mixed list is scanned in authored order: with the star first eight stop-at-first operators reach `T`'s row 3 and abort, with `A` first none does, and `FirstFilledValue(A, T*/X)` reads `A`.
+  - `groups`: `U*` expands to `P`, `Q` and `V/N` in both rows, and `U*/V` to `N` in both rows.
+- `local`: [`ComputationTableStarOperatorLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) agrees with the Kernel's computed outcomes and formal-error channel on every row, with no Lean change.
+- `limits`: Number, Date, Enumeration and DateRange operands; value lists with literal or unstarred members; Time and DateTime extrema, filters under the other operators, mixed lists under the value lists and date-range overlaps, and group operands holding computed fields are unread.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-table-star-operators-2026-11-15/), no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-table-star-operators-2026-11-15/MANIFEST.sha256) SHA-256 `cf449e09c78c0c061b51ad7abde9d6ed500e7bc439bddcd9b5b03fca9ac25588`.
+
 <a id="src-fc2-base-year-bounds"></a>
 #### On kernel 31.3.1 a Base Year below 1 faults each read completing a month-only year, and one above 9999 refuses a stored day and month, measured 2026-11-14
 
