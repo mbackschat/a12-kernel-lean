@@ -55,7 +55,7 @@ def groupPresenceReleased (context : AddressedValidationEvaluationContext model)
   match context.unindexed with
   | [] => []
   | unindexed =>
-      ((model.repeatableGroups.find? (·.path == path)).map (·.level)).toList.filter unindexed.contains
+      ((model.repeatableGroupAtPath? path).map (·.level)).toList.filter unindexed.contains
 
 /-- Read one addressed cell without collapsing a checked-document field, environment, or placement failure into semantic malformed input. -/
 def readCell (context : AddressedValidationEvaluationContext model)

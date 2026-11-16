@@ -224,7 +224,7 @@ private def checkMessageGroupMode (condition : ValidationMessageCondition model)
   | .flat _ =>
       if key.isSome then throw (.invalidGroupParameter parameter)
   | .rule _ | .parallel _ _ =>
-      match model.repeatableGroups.find? (·.path == group) with
+      match model.repeatableGroupAtPath? group with
       | none => if key.isSome then throw (.invalidGroupParameter parameter)
       | some declaration =>
           match key with
@@ -363,7 +363,7 @@ position's classes. -/
           | .ok (some key) => do
               let key := match key with
                 | .literal _ (some text) =>
-                    messageLiteralKey model ((model.repeatableGroups.find? (·.path == group)).map .repeatable) text
+                    messageLiteralKey model ((model.repeatableGroupAtPath? group).map .repeatable) text
                 | key => key
               let access ← admitMessageGroup condition parameter group
               checkMessageGroupMode condition parameter group (some key)

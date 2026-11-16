@@ -292,7 +292,7 @@ private def FlatModel.defaultRepetitionReferenceGroup?
     let keyScope := model.repeatableScopeForGroupPath keyGroup
     match (keyScope.drop declaringScope.length).head? with
     | none => none
-    | some level => model.repeatableGroups.find? fun group => group.level == level
+    | some level => model.repeatableGroupAtLevel? level
   else
     none
 
@@ -351,7 +351,7 @@ private def resolveDefaultReferenceGroup (model : FlatModel) (declaringGroup : G
       let terminal ← deepestKeyDeclaration model first rest
       match model.defaultRepetitionReferenceGroup? declaringGroup terminal.groupPath with
       | none =>
-          match model.repeatableGroups.find? (·.path == declaringGroup) with
+          match model.repeatableGroupAtPath? declaringGroup with
           | some root =>
               if declaringGroup.length == 1 && declarations.all (·.groupPath.length == 1) then
                 pure (terminal, root)

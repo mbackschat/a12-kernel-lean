@@ -63,6 +63,6 @@ def FlatModel.ruleErrorPlacement (model : FlatModel) :
   | .group path =>
       if !model.hasGroupPath path then .error (.groupErrorTarget path .unknown)
       else .ok (.group path (model.repeatableScopeForGroupPath path)
-        ((model.repeatableGroups.find? (·.path == path)).map (·.level)))
+        ((model.repeatableGroupAtPath? path).map (·.level)))
 
 end A12Kernel

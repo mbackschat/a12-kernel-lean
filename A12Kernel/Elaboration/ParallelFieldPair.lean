@@ -130,7 +130,7 @@ private def ownLevel? (pair : CheckedParallelFieldPair model) : Option (Repeatab
   pair.errorGroup.bind fun path =>
     let scope := model.repeatableScopeForGroupPath path
     if scope.length > pair.errorDeclaration.repeatableScope.length then
-      scope.getLast?.map (·, (model.repeatableGroups.find? (·.path == path)).any (·.indexField.isSome))
+      scope.getLast?.map (·, (model.repeatableGroupAtPath? path).any (·.indexField.isSome))
     else none
 
 /-- An unkeyed error group's own repeatable level, which the rule does not iterate: its reads take the

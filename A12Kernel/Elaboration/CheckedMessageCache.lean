@@ -38,7 +38,7 @@ def FlatModel.messageFieldNames (model : FlatModel) : List (FieldId × String) :
 private def fullCoordinates (model : FlatModel) (path : GroupPath) (environment : Env) :
     Except CheckedMessageCacheError (List Nat) :=
   path.zipIdx.mapM fun (_, depth) => do
-    let coordinate ← match model.repeatableGroups.find? (·.path == path.take (depth + 1)) with
+    let coordinate ← match model.repeatableGroupAtPath? (path.take (depth + 1)) with
       | none => pure 1
       | some group => environment.bindingAt group.level |>.mapError .binding
     if coordinate > 2147483647 then throw .coordinateRange
@@ -69,7 +69,7 @@ private def messageKey (declaration : FlatFieldDecl) (cell : CheckedCell)
 
 private def associationAt (model : FlatModel) (address : CellAddr)
     (key : SemanticIndexKey) : Option MessageIndexInsertion := do
-  let group ← model.repeatableGroups.find? (·.indexField == some address.field)
+  let group ← (model.groupsWithIndexField address.field).head?
   let row ← address.path.getLast?
   pure { group := group.level, parentPath := address.path.dropLast, row, key }
 

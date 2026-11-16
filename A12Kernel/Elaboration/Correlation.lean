@@ -477,7 +477,7 @@ private def FlatModel.resolveHavingRepetitionInEnvironment (model : FlatModel)
     let scope := model.repeatableScopeForGroupPath resolved.path
     if let some missing := scope.find? fun level => !outerLevels.contains level then
       throw (.repetitionOutsideEnvironment origin resolved.path outerLevels missing)
-  let source := match model.repeatableGroups.find? (fun group => group.path == resolved.path) with
+  let source := match model.repeatableGroupAtPath? resolved.path with
     | some group => HavingRepetitionSource.repeatable group.level
     | none => .fixed resolved.path
   pure { origin, source }

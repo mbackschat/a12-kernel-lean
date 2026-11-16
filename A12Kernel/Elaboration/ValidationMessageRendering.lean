@@ -73,7 +73,7 @@ def indexDisplay (context : ValidationMessageRowContext model compilePattern)
 
 def groupIndex (context : ValidationMessageRowContext model compilePattern)
     (group : GroupPath) : Except ValidationMessageRenderingError Nat :=
-  match model.repeatableGroups.find? (·.path == group) with
+  match model.repeatableGroupAtPath? group with
   | some declaration =>
       if declaration.repeatability.any (· > 1) then
         (context.environment.bindingAt declaration.level).mapError .environment
@@ -84,7 +84,7 @@ def selectedGroupIndex (context : ValidationMessageRowContext model compilePatte
     (group : GroupPath) (key : CheckedSemanticIndexKey) :
     Except ValidationMessageRenderingError MessageRepetitionCoordinate := do
   let some inputs := context.references | throw (.reference .missingIndexContext)
-  let some declaration := model.repeatableGroups.find? (·.path == group)
+  let some declaration := model.repeatableGroupAtPath? group
     | throw .invalidGroupBinding
   let some index := declaration.indexField | throw .invalidGroupBinding
   let some indexDeclaration := model.fieldWithId? index | throw .invalidGroupBinding

@@ -142,33 +142,26 @@ theorem mem_of_mem_slotted {slots : Nat} {key : α → Nat} {xs : List α} {slot
   · rw [bucketsOf_getD_of_le (Nat.le_of_not_lt inside)] at member
     cases member
 
-/-- A set of keys held as one bucket per key, so a caller testing many keys pays one slot read per test
-rather than a scan of the list. It is a value, not a closure: a predicate defined as `let buckets := ...;
-fun key => ...` is eta-expanded by the compiler and rebuilds the buckets on every call (scaling guard,
-2026-11-16), so callers build the set once with `KeySet.of` and test it with `contains`. -/
+/-- A set of keys filed by `key % slots` with one slot per key and one more, so a caller testing many keys
+pays one slot read per test rather than a scan of the list. Its size follows the number of keys, not their
+largest value: a set holding one slot per key value up to the largest cost the model's whole id range to
+build, which grew planning with the model's size squared when every computation step built one for the few
+fields it produces (scaling guard, 2026-11-16). It is a value, not a closure: a predicate defined as
+`let set := ...; fun key => ...` is eta-expanded by the compiler and rebuilds the set on every call (scaling
+guard, 2026-11-16), so callers build the set once with `KeySet.of` and test it with `contains`. -/
 structure KeySet where
-  buckets : Array (List Unit)
+  slots : Nat
+  buckets : Array (List Nat)
 
 def KeySet.of (keys : List Nat) : KeySet :=
-  ⟨bucketsOf (keyBound keys) (keys.map ((·, ())))⟩
+  let slots := keys.length + 1
+  ⟨slots, slotted slots id keys⟩
 
 def KeySet.contains (set : KeySet) (key : Nat) : Bool :=
-  !(set.buckets.getD key []).isEmpty
+  (set.buckets.getD (key % set.slots) []).contains key
 
-theorem KeySet.contains_of (keys : List Nat) : (KeySet.of keys).contains = keys.contains := by
-  funext key
-  unfold KeySet.of KeySet.contains
-  by_cases inside : key < keyBound keys
-  · have member : () ∈ (bucketsOf (keyBound keys) (keys.map ((·, ())))).getD key [] ↔ key ∈ keys := by
-      rw [mem_bucketsOf inside]; simp
-    rw [Bool.eq_iff_iff, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem, List.contains_iff_mem,
-      ← member]
-    exact ⟨fun ⟨value, h⟩ => by cases value; exact h, fun h => ⟨(), h⟩⟩
-  · rw [bucketsOf_getD_of_le (Nat.le_of_not_lt inside)]
-    have absent : keys.contains key = false := by
-      rw [Bool.eq_false_iff]; intro member
-      exact inside (lt_keyBound (List.contains_iff_mem.mp member))
-    rw [absent]; rfl
+theorem KeySet.contains_of (keys : List Nat) : (KeySet.of keys).contains = keys.contains :=
+  funext fun key => slotted_contains id (Nat.succ_pos keys.length) keys key
 
 /-- `xs` without repeats, first occurrences kept, skipping what `seen` marks; each key marks its slot as it
 is kept, so the pass reads one slot per key rather than scanning the keys kept before it. -/

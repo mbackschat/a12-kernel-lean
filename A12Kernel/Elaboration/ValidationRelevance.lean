@@ -34,7 +34,7 @@ def allInstances (path : List String) : RelevantEntityPattern :=
 
 private def actualIndex? (model : FlatModel) (environment : Env)
     (path : GroupPath) : Option Nat :=
-  match model.repeatableGroups.find? fun group => group.path == path with
+  match model.repeatableGroupAtPath? path with
   | none => some 1
   | some group =>
       (environment.bindingAt group.level).toOption
@@ -86,7 +86,7 @@ private def matchesBoundSubtreeAt (entity : RelevantEntityPattern)
   | pathPrefix, segment :: segments, index :: indices =>
       let path := pathPrefix ++ [segment]
       let matchesHere :=
-        match model.repeatableGroups.find? fun group => group.path == path with
+        match model.repeatableGroupAtPath? path with
         | some group =>
             if boundLevels.contains group.level then
               match (outer.bindingAt group.level).toOption with
@@ -113,7 +113,7 @@ private def wildcardsLevelsAt (entity : RelevantEntityPattern)
   | pathPrefix, segment :: segments, index :: indices =>
       let path := pathPrefix ++ [segment]
       let wildcardHere :=
-        match model.repeatableGroups.find? fun group => group.path == path with
+        match model.repeatableGroupAtPath? path with
         | some group => !levels.contains group.level || index == .all
         | none => true
       wildcardHere && wildcardsLevelsAt entity model levels path segments indices
@@ -258,7 +258,7 @@ private def coversDeclaredFieldExtentUsing (terminal : DeclaredCoverageAxis) (sc
   let mut path : GroupPath := []
   for segment in targetPath do
     path := path ++ [segment]
-    let axis ← match model.repeatableGroups.find? (·.path == path) with
+    let axis ← match model.repeatableGroupAtPath? path with
       | none => pure (if path == targetPath then terminal else .fixed 1)
       | some group =>
           if missingParent == some group.level then pure .wildcard

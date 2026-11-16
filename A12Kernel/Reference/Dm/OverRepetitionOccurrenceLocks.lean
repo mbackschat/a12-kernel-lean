@@ -234,7 +234,7 @@ private inductive Pointer where
 
 private def resolve (dm : DmModel) : Pointer → Option OverRepetitionNode
   | .row group index => do
-      let declared ← dm.flat.repeatableGroups.find? (·.path == group)
+      let declared ← dm.flat.repeatableGroupAtPath? group
       pure (.row { group := declared.level, path := [index] })
   | .group group index => pure (.group { path := group, coordinates := [index] })
   | .cell group name index => do

@@ -11,7 +11,7 @@ def HavingGroupCountOperand.expectedCapacity? (operand : HavingGroupCountOperand
   match operand.source.starPath with
   | none => some 1
   | some path => match operand.kind with
-      | .rows => (model.repeatableGroups.find? (·.path == operand.source.reference.path)).bind (·.repeatability)
+      | .rows => (model.repeatableGroupAtPath? operand.source.reference.path).bind (·.repeatability)
       | .content => (path.axes.drop path.firstStar).foldlM (m := Option) (init := 1)
           fun product axis => (product * ·) <$> axis.repeatability
 

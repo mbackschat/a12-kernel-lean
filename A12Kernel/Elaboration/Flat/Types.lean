@@ -472,6 +472,8 @@ structure FlatLookup where
   byGroupPath_eq : byGroupPath = slotted slots (fun group => (hash group.path).toNat) repeatableGroups
   byLevel : Array (List RepeatableGroupDecl)
   byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
+  byIndexField : Array (List RepeatableGroupDecl)
+  byIndexField_eq : byIndexField = slotted slots (·.indexField.getD 0) repeatableGroups
   /-- Each repeatable group's level with its model depth, in declaration order; one list per model, so a
   table built from it can be recognised by a pointer test (`FilterDepthTable`). -/
   levelDepths : List (RepeatableLevel × Nat)
@@ -495,6 +497,8 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   byGroupPath_eq := rfl
   byLevel := _
   byLevel_eq := rfl
+  byIndexField := _
+  byIndexField_eq := rfl
   levelDepths := _
   levelDepths_eq := rfl
   subtreeFields := _

@@ -29,7 +29,7 @@ def ComputationNumericAtom.admitted (model : FlatModel) (scope : List Repeatable
   | .repetition source => model.hasGroupPath source.path &&
       source.scope == model.repeatableScopeForGroupPath source.path &&
       source.scope.isPrefixOf scope &&
-      source.level == (model.repeatableGroups.find? (·.path == source.path)).map (·.level)
+      source.level == (model.repeatableGroupAtPath? source.path).map (·.level)
   | .baseYear year => model.baseYear == some year
 
 def computationNumericGuardAdmitted (comparison : NumericComparisonOf ComputationNumericAtom)

@@ -38,7 +38,7 @@ def pointerCell (model : FlatModel) (pointer : String) : Option CellAddr := do
   let field ← model.fields.find? fun declaration =>
     declaration.groupPath ++ [declaration.name] == parts.map (·.1)
   let repeatableDepths ← field.repeatableScope.mapM fun level =>
-    (model.repeatableGroups.find? (·.level == level)).map (·.path.length)
+    (model.repeatableGroupAtLevel? level).map (·.path.length)
   if parts.zipIdx.any fun ((_, index), position) => index.isSome && !repeatableDepths.contains (position + 1) then
     none
   let path ← repeatableDepths.mapM fun depth => (parts[depth - 1]?).map (·.2.getD 1)

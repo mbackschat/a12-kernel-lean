@@ -484,8 +484,7 @@ private def elaborateTextSemanticIndexGroupSelectionWithValidatedModel
     Except SemanticIndexElabError (CheckedTextSemanticIndexGroupSelection model) := do
   if !model.hasGroupPath groupPath then
     throw (.resolve (.unknownRepeatableGroup groupPath))
-  let group ← match model.repeatableGroups.find?
-      (fun candidate => candidate.path == groupPath) with
+  let group ← match model.repeatableGroupAtPath? groupPath with
     | some group => pure group
     | none => throw (if (model.semanticIndexGroupAt? groupPath).isSome then .singleInstanceGroupSelection groupPath
         else .missingIndexField groupPath)

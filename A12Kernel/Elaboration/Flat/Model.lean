@@ -247,11 +247,21 @@ def FlatModel.parallelIndexGate (model : FlatModel) (writtenGroup : GroupPath)
         else writtenIndex.policy.kind.indexTypeGate operandIndex.policy.kind
     | _, _ => model.unresolvedIndexGate (group :: writtenKeys)
 
+/-- Resolve one repeatable level after model validation has established unique level identity. -/
+def FlatModel.repeatableGroupAtLevel? (model : FlatModel)
+    (level : RepeatableLevel) : Option RepeatableGroupDecl :=
+  model.repeatableGroups.find? fun group => group.level == level
+
+@[csimp] theorem FlatModel.repeatableGroupAtLevel?_eq_fast :
+    @repeatableGroupAtLevel? = @repeatableGroupAtLevelFast? := by
+  funext model level; unfold repeatableGroupAtLevel? repeatableGroupAtLevelFast?
+  rw [repeatableGroupsAtLevel_eq, List.head?_filter]
+
 /-- The class facts of one level a read leaves unbound, for a construct declared in `declaringGroup`
     that writes a field of `writtenGroup`. -/
 def FlatModel.unboundOperandLevel (model : FlatModel) (declaringGroup writtenGroup : GroupPath)
     (level : RepeatableLevel) : UnboundOperandLevel :=
-  let group? := model.repeatableGroups.find? (·.level == level)
+  let group? := model.repeatableGroupAtLevel? level
   let placement := WrittenFieldPlacement.of declaringGroup writtenGroup
   let holdsWritten := group?.any fun group => GroupPath.isPrefixOf group.path writtenGroup
   let parallel := !holdsWritten && !(group?.any fun group => GroupPath.isPrefixOf writtenGroup group.path)
@@ -443,16 +453,6 @@ def FlatModel.lookupUniqueRepeatablePath (model : FlatModel) (path : GroupPath) 
   funext model path; unfold lookupUniqueRepeatablePath lookupUniqueRepeatablePathFast
   rw [repeatableGroupsAtPath_eq]; rfl
 
-/-- Resolve one repeatable level after model validation has established unique level identity. -/
-def FlatModel.repeatableGroupAtLevel? (model : FlatModel)
-    (level : RepeatableLevel) : Option RepeatableGroupDecl :=
-  model.repeatableGroups.find? fun group => group.level == level
-
-@[csimp] theorem FlatModel.repeatableGroupAtLevel?_eq_fast :
-    @repeatableGroupAtLevel? = @repeatableGroupAtLevelFast? := by
-  funext model level; unfold repeatableGroupAtLevel? repeatableGroupAtLevelFast?
-  rw [repeatableGroupsAtLevel_eq, List.head?_filter]
-
 /-- Resolve a field's model-owned requiredness policy without erasing the group that gates it. A checked model makes the incoherent-scope error unreachable. -/
 def FlatModel.requirednessScopeFor (model : FlatModel)
     (declaration : FlatFieldDecl) :
@@ -532,6 +532,15 @@ def FlatModel.groupSubtreeFields (model : FlatModel) (path : GroupPath) :
 /-- Whether some repeatable group declares this field as its index. -/
 def FlatModel.isIndexField (model : FlatModel) (field : FieldId) : Bool :=
   model.repeatableGroups.any fun group => group.indexField == some field
+
+/-- `isIndexField` through the tables: lowering asks it per operand. -/
+def FlatModel.isIndexFieldFast (model : FlatModel) (field : FieldId) : Bool :=
+  !(model.groupsWithIndexField field).isEmpty
+
+@[csimp] theorem FlatModel.isIndexField_eq_fast : @isIndexField = @isIndexFieldFast := by
+  funext model field
+  rw [isIndexField, isIndexFieldFast, groupsWithIndexField_eq, Bool.eq_iff_iff]
+  simp [List.filter_eq_nil_iff]
 
 /-- How many cells one declaration contributes beneath a group whose own repeatable ancestry already
 covers `enclosing` levels: one per row combination its remaining repeatable ancestors may reach.

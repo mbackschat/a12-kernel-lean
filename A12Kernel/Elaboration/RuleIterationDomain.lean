@@ -115,7 +115,7 @@ Each result is the coordinate suffix below the joined depth. `none` when a level
 def joinedInnerCoordinates (checked : CheckedDocument model) (errorGroup : GroupPath)
     (joinedDepth : Nat) (stem : List Nat) : Option (List (List Nat)) := do
   let bounds ← (List.range errorGroup.length).mapM fun depth =>
-    match model.repeatableGroups.find? (·.path == errorGroup.take (depth + 1)) with
+    match model.repeatableGroupAtPath? (errorGroup.take (depth + 1)) with
     | none => some 1
     | some group => group.repeatability
   let merged := fun (path : List Nat) => path.set joinedDepth 1

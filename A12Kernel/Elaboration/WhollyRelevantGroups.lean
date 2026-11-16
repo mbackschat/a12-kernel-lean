@@ -63,7 +63,7 @@ private def directMembers (model : FlatModel) (groupPath : GroupPath) : List (Li
     into that level's wildcard when the capacity is at least two; drop a coordinate past the capacity. -/
 private def foldDeclaredRows (model : FlatModel) (groupPath : GroupPath)
     (instances : List RelevantEntityPattern) : List RelevantEntityPattern :=
-  match model.repeatableGroups.find? (·.path == groupPath) |>.bind (·.repeatability) with
+  match model.repeatableGroupAtPath? groupPath |>.bind (·.repeatability) with
   | none | some 0 | some 1 => instances
   | some capacity =>
       let parent (entity : RelevantEntityPattern) := entity.indices.dropLast

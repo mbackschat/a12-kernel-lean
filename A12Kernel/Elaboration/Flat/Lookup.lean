@@ -94,6 +94,19 @@ def FlatModel.repeatableGroupsAtLevel (model : FlatModel) (level : RepeatableLev
       intro tables _ groups
       rw [tables.byLevel_eq, slotted_filter _ _ level tables.slots_pos (fun _ same => by simpa using same), groups])
 
+/-- The repeatable groups whose index field is `field`, in declaration order. -/
+def FlatModel.groupsWithIndexField (model : FlatModel) (field : FieldId) : List RepeatableGroupDecl :=
+  model.viaLookup
+    (fun tables => (tables.byIndexField.getD (field % tables.slots) []).filter (·.indexField == some field))
+    (fun _ => model.repeatableGroups.filter (·.indexField == some field)) (by
+      intro tables _ groups
+      rw [tables.byIndexField_eq, slotted_filter _ _ field tables.slots_pos
+        (fun group same => by rw [beq_iff_eq.mp same]; rfl), groups])
+
+theorem FlatModel.groupsWithIndexField_eq (model : FlatModel) (field : FieldId) :
+    model.groupsWithIndexField field = model.repeatableGroups.filter (·.indexField == some field) :=
+  model.viaLookup_eq _ _ _
+
 theorem FlatModel.repeatableGroupsAtLevel_eq (model : FlatModel) (level : RepeatableLevel) :
     model.repeatableGroupsAtLevel level = model.repeatableGroups.filter (·.level == level) :=
   model.viaLookup_eq _ _ _
@@ -259,6 +272,20 @@ def FlatModel.repeatableScopeForGroupPathFast (model : FlatModel) (groupPath : G
     List RepeatableLevel :=
   (List.range groupPath.length).filterMap fun offset =>
     (model.repeatableGroupsAtPath (groupPath.take (offset + 1))).head?.map (·.level)
+
+/-- The first repeatable group declared at `path`. Elaboration asks it per operand, per error placement and
+per message coordinate of every rule and computation, so its list scan made lowering a model cost groups ×
+operands: at 4,096 scaling blocks it held half of lowering's samples (2026-11-16). -/
+def FlatModel.repeatableGroupAtPath? (model : FlatModel) (path : GroupPath) : Option RepeatableGroupDecl :=
+  model.repeatableGroups.find? (·.path == path)
+
+/-- `FlatModel.repeatableGroupAtPath?` through the tables. -/
+def FlatModel.repeatableGroupAtPathFast? (model : FlatModel) (path : GroupPath) : Option RepeatableGroupDecl :=
+  (model.repeatableGroupsAtPath path).head?
+
+@[csimp] theorem FlatModel.repeatableGroupAtPath?_eq_fast : @repeatableGroupAtPath? = @repeatableGroupAtPathFast? := by
+  funext model path
+  rw [repeatableGroupAtPath?, repeatableGroupAtPathFast?, repeatableGroupsAtPath_eq, List.head?_filter]
 
 /-- `FlatModel.repeatableGroupAtLevel?` through the tables. -/
 def FlatModel.repeatableGroupAtLevelFast? (model : FlatModel) (level : RepeatableLevel) :

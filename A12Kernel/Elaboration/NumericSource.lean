@@ -238,7 +238,7 @@ def BoundCurrentRepetitionSource.wellFormedIn
   model.hasGroupPath source.path && !source.scope.isEmpty &&
     source.scope == model.repeatableScopeForGroupPath source.path &&
     source.scope.isPrefixOf available &&
-    source.level == (model.repeatableGroups.find? (·.path == source.path)).map (·.level)
+    source.level == (model.repeatableGroupAtPath? source.path).map (·.level)
 
 inductive SurfaceNumericAtom
     (Aggregate : Type := SurfaceNumericAggregateFields) where
@@ -309,7 +309,7 @@ private def FlatModel.resolveNumericCurrentRepetitionGroup (model : FlatModel)
     return .fixedCurrentRepetition
       (← model.resolveFixedGroupReference declaringGroup (.path reference))
   let source : BoundCurrentRepetitionSource :=
-    { path, scope, level := (model.repeatableGroups.find? (·.path == path)).map (·.level) }
+    { path, scope, level := (model.repeatableGroupAtPath? path).map (·.level) }
   if source.wellFormedIn model available then
     pure (.boundCurrentRepetition source)
   else

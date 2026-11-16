@@ -371,7 +371,7 @@ def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary mod
 def FlatModel.countedContentRows (model : FlatModel) (counts : FieldId → Bool) (rows : List RowAddr) :
     List RowAddr :=
   rows.filter fun (row : RowAddr) =>
-    match model.repeatableGroups.find? (fun (group : RepeatableGroupDecl) => group.level == row.group) with
+    match model.repeatableGroupAtLevel? row.group with
     | some group => model.fields.any fun (field : FlatFieldDecl) =>
         counts field.id && group.path.isPrefixOf field.groupPath
     | none => true

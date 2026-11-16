@@ -109,7 +109,7 @@ def FlatModel.filterTraversalWith (model : FlatModel) (path : StarPath) (maximum
   let some group := model.repeatableGroupAtLevel? axis.level
     | throw (.unsupportedGroupOperand [])
   let levels := (List.range group.path.length).map fun depth =>
-    (model.repeatableGroups.find? (·.path == group.path.take (depth + 1))).map (·.level)
+    (model.repeatableGroupAtPath? (group.path.take (depth + 1))).map (·.level)
   let occupied := rows.filterMap fun row => do
     let rowGroup ← model.repeatableGroupAtLevel? row.group
     pure (model.groupCoordinates rowGroup.path
@@ -219,7 +219,7 @@ names none, leaves every refusal as it was. -/
 def StarPathElabError.placeBelowStar (model : FlatModel) (declaringGroup writtenGroup : GroupPath) :
     StarPathElabError → StarPathElabError
   | error@(.iterationBelowWildcard path) =>
-      match model.repeatableGroups.find? (·.path == path) with
+      match model.repeatableGroupAtPath? path with
       | some group =>
           let unbound := model.unboundOperandLevel declaringGroup writtenGroup group.level
           match unbound.placement with
@@ -384,7 +384,7 @@ private def markedAxes (model : FlatModel) :
   | pathPrefix, segment :: rest =>
       let path := pathPrefix ++ [segment.name]
       let tail := markedAxes model path rest
-      match model.repeatableGroups.find? (fun group => group.path == path) with
+      match model.repeatableGroupAtPath? path with
       | none => tail
       | some group =>
           { path
@@ -459,8 +459,8 @@ private theorem markedAxes_levels (model : FlatModel) :
               (fun marked => marked.axis.level) := by
         rw [ih (prefixPath ++ [segment.name])]
         simp [List.append_assoc]
-      simp only [markedAxes, List.length_cons, List.range_succ_eq_map, List.map_cons,
-        List.filterMap_cons, List.filterMap_map, List.take_succ_cons, List.take_zero,
+      simp only [markedAxes, FlatModel.repeatableGroupAtPath?, List.length_cons, List.range_succ_eq_map,
+        List.map_cons, List.filterMap_cons, List.filterMap_map, List.take_succ_cons, List.take_zero,
         Function.comp_def]
       cases hFound : model.repeatableGroups.find? (fun group =>
           group.path == prefixPath ++ [segment.name]) with

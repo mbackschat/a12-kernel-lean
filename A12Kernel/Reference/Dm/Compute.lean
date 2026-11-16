@@ -399,7 +399,7 @@ private def lowerParallelNumber (language : Language) (model : FlatModel) (compu
   -- anchors the route when no operand reads it (k22-joined-computations-2026-10-24, `Cg1`).
   let partnerKeys := (model.parallelJoinedGroups target).filterMap fun path => do
     if !guards.any (·.any (·.keysPartner path)) then none
-    let key ← (model.repeatableGroups.find? (·.path == path)).bind (·.indexField)
+    let key ← (model.repeatableGroupAtPath? path).bind (·.indexField)
     let declaration ← (model.lookupUniqueId key).toOption
     pure { base := .absolute, groups := declaration.groupPath, field := declaration.name : SurfaceFieldPath }
   let fields := expressions.flatMap (fun expression =>
