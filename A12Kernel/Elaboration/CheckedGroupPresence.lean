@@ -61,6 +61,26 @@ def groupPresenceInput (checked : CheckedDocument model)
   checked.groupPresenceInputFromCells checked.checkedCells groupPath environment
     relevance structuralError released
 
+/-- `groupPresenceInput` read through the document's group-presence tables when it holds them. -/
+def groupPresenceInputTabled (checked : CheckedDocument model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError ResolvedGroupPresenceInput :=
+  match checked.presence with
+  | some tables => model.groupPresenceInputFromTables tables.get.val groupPath environment relevance
+      structuralError (released := released)
+  | none => checked.groupPresenceInputFromCells checked.checkedCells groupPath environment
+      relevance structuralError released
+
+@[csimp] theorem groupPresenceInput_eq_tabled : @groupPresenceInput = @groupPresenceInputTabled := by
+  funext model checked groupPath environment relevance structuralError released
+  unfold groupPresenceInputTabled
+  split
+  · rename_i tables _
+    rw [FlatModel.groupPresenceInputFromTables_eq, tables.get.property.1, tables.get.property.2]
+    rfl
+  · rfl
+
 end CheckedDocument
 
 end A12Kernel
