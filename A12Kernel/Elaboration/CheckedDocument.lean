@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedCellPlacement
+public import A12Kernel.Elaboration.GroupOccurrence
 public import A12Kernel.Elaboration.CheckedCellOverlay
 public import A12Kernel.Elaboration.CheckedCellIndex
 public import A12Kernel.Elaboration.CheckedCellReader
@@ -41,12 +42,6 @@ structure ClassifiedCellInput where
   /-- Explicit decimal-valued Number input. On a filled Number, `none` means the exact String-valued `stored` input; non-Number and present-empty inputs also require `none`. -/
   numericDecimal : Option NumericInputDecimal := none
   sourceRepresentation : SourceRepresentation := .classified
-  deriving Repr, DecidableEq
-
-/-- One written instance of a **nonrepeatable** group, addressed by its declared path and the coordinates of its enclosing repeatable levels. Repeatable instances are rows. The Kernel index-checks every written group instance like a field, so an instance beneath an over-capacity row draws its own structural finding even when it holds nothing (spec/02 §3 over-repetition). -/
-structure GroupOccurrence where
-  path : GroupPath
-  coordinates : List Nat
   deriving Repr, DecidableEq
 
 /-- Finite immutable document data. Rows and nonrepeatable group instances remain independent of placed cells. -/
@@ -231,31 +226,11 @@ private def validateRows (model : FlatModel) (rows : List RowAddr) (hasRow : Row
     | none => pure ()
   pure checkedRows
 
-/-- Derive the exact addressed repeatable ancestors for one scope and coordinate path. Depth and positivity are checked by the caller. The result contains only the directly addressed ancestry; predecessor padding is a separate application behavior. -/
-def repeatableAncestorRowsFor
-    (scope : List RepeatableLevel) (coordinates : List Nat) :
-    List RowAddr :=
-  go scope coordinates []
-where
-  go : List RepeatableLevel → List Nat → List Nat → List RowAddr
-    | [], [], _ => []
-    | level :: levels, coordinate :: remaining, priorPath =>
-        let path := priorPath ++ [coordinate]
-        { group := level, path } :: go levels remaining path
-    | _, _, _ => []
-
 private def validateGroupOccurrences (model : FlatModel) (hasRow : RowAddr → Bool)
-    (occurrences : List GroupOccurrence) : Except CheckedDocumentError Unit := do
-  for (occurrence, index) in occurrences.zipIdx do
-    let scope := model.repeatableScopeForGroupPath occurrence.path
-    let coherent :=
-      model.fields.any (occurrence.path.isPrefixOf ·.groupPath) &&
-      !model.repeatableGroups.any (·.path == occurrence.path) &&
-      !(occurrences.take index).contains occurrence &&
-      occurrence.coordinates.length == scope.length &&
-      !occurrence.coordinates.any (· == 0) &&
-      (repeatableAncestorRowsFor scope occurrence.coordinates).all hasRow
-    if !coherent then throw (.incoherentGroupOccurrence occurrence)
+    (occurrences : List GroupOccurrence) : Except CheckedDocumentError Unit :=
+  match firstIncoherentGroupOccurrence? model hasRow occurrences with
+  | some occurrence => throw (.incoherentGroupOccurrence occurrence)
+  | none => pure ()
 
 private def validateCellAddressShape (model : FlatModel)
     (address : CellAddr) : Except CheckedDocumentError FlatFieldDecl := do

@@ -456,4 +456,46 @@ example : (prepareFlatStringContext world builtinStringPatternCompiler model).to
     some (true, true, true) := by
   native_decide
 
+/- A written nonrepeatable group instance is refused when it names no declared group holding a field, names a
+   repeatable group, repeats an earlier instance, is addressed at another depth than its enclosing repeatable
+   levels, carries a zero coordinate, or lies under a row the document does not hold; the first refused
+   instance in the document's order is the one named. `Box` is a fixed group inside the repeatable `Items`.
+   The repeat is placed after a coherent instance of another group, so a test against the first instance
+   alone, or against every instance rather than the earlier ones, would name a different instance. -/
+private def boxText : FlatFieldDecl :=
+  { id := 20, groupPath := ["Order", "Items", "Box"], name := "Text", policy := { kind := .string }
+    repeatableScope := [10] }
+
+private def boxModel : FlatModel :=
+  { model with fields := model.fields ++ [boxText] }
+
+/-- The instance a document check names as incoherent, `none` when the check admits the document, and a
+sentinel for any other result. -/
+private def incoherentOccurrence? (rows : List RowAddr) (occurrences : List GroupOccurrence) :
+    Option GroupOccurrence :=
+  match prepareFlatStringContext world builtinStringPatternCompiler boxModel with
+  | .error _ => some { path := ["error"], coordinates := [] }
+  | .ok prepared =>
+      match checkDocument prepared "en_US" { instantiatedRows := rows, cells := [], groupOccurrences := occurrences } with
+      | .ok _ => none
+      | .error (.incoherentGroupOccurrence occurrence) => some occurrence
+      | .error _ => some { path := ["other"], coordinates := [] }
+
+private def details : GroupOccurrence := { path := ["Order", "Details"], coordinates := [] }
+private def order : GroupOccurrence := { path := ["Order"], coordinates := [] }
+private def box (row : Nat) : GroupOccurrence := { path := ["Order", "Items", "Box"], coordinates := [row] }
+
+example :
+    incoherentOccurrence? [row1] [details, order, box 1] = none ∧
+    incoherentOccurrence? [] [details, { path := ["Order", "Missing"], coordinates := [] }] =
+      some { path := ["Order", "Missing"], coordinates := [] } ∧
+    incoherentOccurrence? [row1] [{ path := ["Order", "Items"], coordinates := [1] }] =
+      some { path := ["Order", "Items"], coordinates := [1] } ∧
+    incoherentOccurrence? [] [details, order, details] = some details ∧
+    incoherentOccurrence? [] [{ details with coordinates := [1] }] = some { details with coordinates := [1] } ∧
+    incoherentOccurrence? [row1] [box 0] = some (box 0) ∧
+    incoherentOccurrence? [row1] [box 1, box 2] = some (box 2) ∧
+    incoherentOccurrence? [row1] [box 2, { path := ["Order", "Missing"], coordinates := [] }] = some (box 2) := by
+  native_decide
+
 end A12Kernel.Conformance.CheckedDocument
