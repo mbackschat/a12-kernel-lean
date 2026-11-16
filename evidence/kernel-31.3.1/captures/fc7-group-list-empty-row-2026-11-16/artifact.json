@@ -1,0 +1,873 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "model.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "group-star-empty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ComputeF0N",
+              "field" : "Inspection/ResultF0N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF0N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF0N"
+              ]
+            },
+            {
+              "code" : "ComputeF1N",
+              "field" : "Inspection/ResultF1N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF1N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF1N"
+              ]
+            },
+            {
+              "code" : "ComputeF2N",
+              "field" : "Inspection/ResultF2N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultF2N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultF2N"
+              ]
+            },
+            {
+              "code" : "ComputeG0N",
+              "field" : "Inspection/ResultG0N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG0N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG0N"
+              ]
+            },
+            {
+              "code" : "ComputeG1N",
+              "field" : "Inspection/ResultG1N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG1N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG1N"
+              ]
+            },
+            {
+              "code" : "ComputeG2N",
+              "field" : "Inspection/ResultG2N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultG2N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultG2N"
+              ]
+            },
+            {
+              "code" : "F0N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "F1N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "F2N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "F3N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "F4N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Direct"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Direct"
+              ]
+            },
+            {
+              "code" : "F5N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Extras[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Extras[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "F6N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "G0N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "G1N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "G2N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "G3N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "G4N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Direct"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Direct"
+              ]
+            },
+            {
+              "code" : "G5A",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Extras[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "G6N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "GROUP_ONLY",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Inspection/ResultF0A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultF0N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultF1A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultF1N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultF2A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultF2N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultG0A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultG0N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultG1A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultG1N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultG2A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultG2N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ComputeF0N",
+              "field" : "Inspection/ResultF0N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF0N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF0N"
+              ]
+            },
+            {
+              "code" : "ComputeF1N",
+              "field" : "Inspection/ResultF1N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF1N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultF1N"
+              ]
+            },
+            {
+              "code" : "ComputeF2N",
+              "field" : "Inspection/ResultF2N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultF2N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultF2N"
+              ]
+            },
+            {
+              "code" : "ComputeG0N",
+              "field" : "Inspection/ResultG0N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG0N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG0N"
+              ]
+            },
+            {
+              "code" : "ComputeG1N",
+              "field" : "Inspection/ResultG1N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG1N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/ResultG1N"
+              ]
+            },
+            {
+              "code" : "ComputeG2N",
+              "field" : "Inspection/ResultG2N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "x",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultG2N"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value",
+                "Inspection/ResultG2N"
+              ]
+            },
+            {
+              "code" : "F0N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "F1N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "F2N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "F3N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "F4N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Direct"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Direct"
+              ]
+            },
+            {
+              "code" : "F5N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Extras[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Extras[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "F6N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "G0N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "G1N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "G2N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "G3N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Details/Value"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Details/Value"
+              ]
+            },
+            {
+              "code" : "G4N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control",
+                "Inspection/Direct"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Direct"
+              ]
+            },
+            {
+              "code" : "G5A",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Extras[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "G6N",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [
+                "/Inspection[1]/Other[0]/Value",
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading"
+              ]
+            },
+            {
+              "code" : "GROUP_ONLY",
+              "field" : "Inspection/Control",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "Check inspection content.",
+              "referenced" : [
+                "/Inspection[1]/Samples[0]/Accepted",
+                "/Inspection[1]/Samples[0]/Reading",
+                "Inspection/Control"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Inspection/ResultF0A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultF0N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultF1A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultF1N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultF2A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultF2N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultG0A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultG0N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultG1A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultG1N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Inspection/ResultG2A",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Inspection/ResultG2N",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

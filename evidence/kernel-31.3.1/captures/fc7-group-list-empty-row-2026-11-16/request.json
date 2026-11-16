@@ -1,0 +1,28 @@
+{
+  "model" : "model.json",
+  "clock" : "2026-11-14T23:30:00.700Z",
+  "locale" : "en_US",
+  "observe" : [ "validateFull", "compute" ],
+  "rows" : [ {
+    "name" : "group-star-empty",
+    "documentInline" : {
+      "Inspection" : {
+        "Control" : "1",
+        "ResultF0A" : "9",
+        "ResultF0N" : "9",
+        "ResultF1A" : "9",
+        "ResultF1N" : "9",
+        "ResultF2A" : "9",
+        "ResultF2N" : "9",
+        "ResultG0A" : "9",
+        "ResultG0N" : "9",
+        "ResultG1A" : "9",
+        "ResultG1N" : "9",
+        "ResultG2A" : "9",
+        "ResultG2N" : "9",
+        "Extras" : [ { } ],
+        "Samples" : [ { } ]
+      }
+    }
+  } ]
+}
