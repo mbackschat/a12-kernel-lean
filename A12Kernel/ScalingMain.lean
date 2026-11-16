@@ -45,11 +45,14 @@ private def rule (group name target condition : String) : Json :=
     ("errorEntityRelPath", s!"../{target}"), ("errorCode", name), ("errorCondition", condition),
     ("severity", "ERROR"), ("errorMessage", Json.arr #[Json.mkObj [("locale", "en_US"), ("text", name)]])])]
 
-/-- A repeatable group `/P/{name}` indexed by its field `K`, which a parallel rule joins on. -/
+/-- A repeatable group `/P/{name}` indexed by its field `K`, which a parallel rule joins on, holding a
+nonrepeatable group `G` whose presence a parallel rule reads. -/
 private def keyed (name : String) : Json :=
   Json.mkObj [("type", "Group"), ("id", s!"/P/{name}"), ("name", name), ("Group", Json.mkObj [
     ("repeatability", (3 : Nat)), ("indexFieldName", "K"),
-    ("elements", Json.arr #[field s!"/P/{name}" "K" 99, field s!"/P/{name}" "V"])])]
+    ("elements", Json.arr #[field s!"/P/{name}" "K" 99, field s!"/P/{name}" "V",
+      Json.mkObj [("type", "Group"), ("id", s!"/P/{name}/G"), ("name", "G"), ("Group", Json.mkObj [
+        ("elements", Json.arr #[field s!"/P/{name}/G" "W"])])]])])]
 
 /-- Block `i`'s elements in the root group `/P`. -/
 private def block (i : Nat) : List Json :=
@@ -69,7 +72,8 @@ private def block (i : Nat) : List Json :=
       ("elements", Json.arr #[field s!"/P/F{i}" "Y"])])],
     rule "/P" s!"f{i}" s!"S{i}" s!"GroupFilled(F{i}) And [S{i}] > 250",
     keyed s!"L{i}", keyed s!"Q{i}",
-    rule "/P" s!"j{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And FieldNotFilled(Q{i}/V)"]
+    rule "/P" s!"j{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And FieldNotFilled(Q{i}/V)",
+    rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)"]
 
 /-- The model of `size` blocks, as model JSON text. -/
 def modelText (size : Nat) : String :=
@@ -93,7 +97,8 @@ def document (size : Nat) : Json :=
   let block (i : Nat) : List (String × Json) := [
     (s!"R{i + 1}", Json.arr #[Json.mkObj [("X", (i % 50 : Nat)), ("K", (5 : Nat))],
       Json.mkObj [("X", (7 : Nat)), ("K", (2 : Nat))]]),
-    (s!"L{i + 1}", Json.arr #[Json.mkObj [("K", (1 : Nat)), ("V", (3 : Nat))], Json.mkObj [("K", (2 : Nat))]]),
+    (s!"L{i + 1}", Json.arr #[Json.mkObj [("K", (1 : Nat)), ("V", (3 : Nat)), ("G", Json.mkObj [("W", (5 : Nat))])],
+      Json.mkObj [("K", (2 : Nat))]]),
     (s!"Q{i + 1}", Json.arr #[Json.mkObj [("K", (1 : Nat))], Json.mkObj [("K", (2 : Nat)), ("V", (4 : Nat))]])]
   Json.mkObj [("P", Json.mkObj (("A", (1 : Nat)) :: (List.range size).flatMap block))]
 

@@ -84,6 +84,58 @@ theorem PreliminaryTables.defaultAt?_of (defaulted : List CheckedIndexDefault)
   simp only [← List.head?_filter]
   rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same])]
 
+def CheckedIndexDefault.cell (defaulted : CheckedIndexDefault) :
+    CheckedCell :=
+  checkAdmittedRawCell (.parsed (.enum defaulted.stored))
+
+/-- The cells a preliminary's view places: each document cell with its staged default and finding, each
+default the document holds no cell for, and an absent cell for each finding placed nowhere else. Defaults
+and findings are read through `tables`, which `CheckedIndexPreliminary` files once from the same lists, and
+a list that holds nothing is answered before hashing an address. -/
+def preliminaryPlacements (base : CheckedDocument model) (defaulted : List CheckedIndexDefault)
+    (findings : List IndexPreliminaryFinding) (tables : PreliminaryTables) : List CheckedCellPlacement :=
+  let findingAt? (address : CellAddr) : Option IndexPreliminaryFinding :=
+    if findings.isEmpty then none else
+    (tables.findings.getD (address.slotKey % tables.slots) []).find? fun finding => finding.address == address
+  let annotate (address : CellAddr) (cell : CheckedCell) : CheckedCell :=
+    match findingAt? address with
+    | none => cell
+    | some finding => cell.withFinding finding.kind.cause
+  let placed := base.checkedCells.map fun placement =>
+    let staged? := if defaulted.isEmpty then none else tables.defaultAt? placement.address
+    { placement with
+      cell := annotate placement.address (match staged? with | some staged => staged.cell | none => placement.cell)
+      storedText := (staged?.map (·.stored)).or placement.storedText }
+  -- Addresses are tested against tables built once: tested against the lists, every default and finding
+  -- cost the document's cells. A preliminary with nothing to test builds no table.
+  let injected := if defaulted.isEmpty then [] else
+    let cells := base.checkedCells
+    let cellSlots := cells.length + 1
+    let cellAt := slotted cellSlots (·.address.slotKey) cells
+    defaulted.filterMap fun staged =>
+      if (cellAt.getD (staged.address.slotKey % cellSlots) []).any fun placement =>
+          placement.address == staged.address then
+        none
+      else
+        some {
+          address := staged.address
+          cell := annotate staged.address staged.cell
+          storedText := some staged.stored }
+  let staged := placed ++ injected
+  let absent := if findings.isEmpty then [] else
+    let stagedSlots := staged.length + 1
+    let stagedAt := slotted stagedSlots (·.address.slotKey) staged
+    findings.filterMap fun finding =>
+      if (stagedAt.getD (finding.address.slotKey % stagedSlots) []).any fun placement =>
+          placement.address == finding.address then
+        none
+      else
+        some {
+          address := finding.address
+          cell := (checkAdmittedRawCell .empty).withFinding finding.kind.cause
+        }
+  staged ++ absent
+
 /-- One later full-validation view over the exact immutable checked input. Defaults and findings are extensional by address and payload; list order is not a public message-order contract. -/
 structure CheckedIndexPreliminary (model : FlatModel) where
   private mk ::
@@ -95,14 +147,18 @@ structure CheckedIndexPreliminary (model : FlatModel) where
   squared (scaling guard `selected`, 2026-11-16). -/
   byAddress : Thunk PreliminaryTables := Thunk.mk fun _ => .of defaulted findings
   byAddress_eq : byAddress.get = .of defaulted findings := by rfl
+  /-- Group-presence tables over the view's cells, built when first read: each group read filtered every cell
+  of the document, so a parallel rule reading a group per joined row grew with the document squared (scaling
+  guard, 2026-11-16). -/
+  presence : Thunk {tables : GroupPresenceTables model //
+      tables.cells = preliminaryPlacements base defaulted findings byAddress.get ∧
+        tables.rows = base.source.instantiatedRows} :=
+    Thunk.mk fun _ => ⟨.of model (preliminaryPlacements base defaulted findings byAddress.get)
+      base.source.instantiatedRows, rfl, rfl⟩
 
 private structure CheckedIndexCandidate where
   address : CellAddr
   resolved : ResolvedRepetitionKeyRow
-
-private def CheckedIndexDefault.cell (defaulted : CheckedIndexDefault) :
-    CheckedCell :=
-  checkAdmittedRawCell (.parsed (.enum defaulted.stored))
 
 private def storedAt? (checked : CheckedDocument model)
     (defaulted : PreliminaryTables) (address : CellAddr) :
@@ -397,42 +453,8 @@ def readComputation (preliminary : CheckedIndexPreliminary model)
     (address : CellAddr) : Except CheckedDocumentError CheckedCell :=
   preliminary.readPreparedCell address
 
-private def placements (preliminary : CheckedIndexPreliminary model) :
-    List CheckedCellPlacement :=
-  let placed := preliminary.base.checkedCells.map fun placement =>
-    { placement with
-      cell := preliminary.annotateCell placement.address
-        (preliminary.stagedCell placement.address placement.cell)
-      storedText := (preliminary.defaultStoredAt? placement.address).or placement.storedText }
-  -- Addresses are tested against tables built once: tested against the lists, every default and finding
-  -- cost the document's cells. A preliminary with nothing to test builds no table.
-  let injected := if preliminary.defaulted.isEmpty then [] else
-    let cells := preliminary.base.checkedCells
-    let cellSlots := cells.length + 1
-    let cellAt := slotted cellSlots (·.address.slotKey) cells
-    preliminary.defaulted.filterMap fun defaulted =>
-      if (cellAt.getD (defaulted.address.slotKey % cellSlots) []).any fun placement =>
-          placement.address == defaulted.address then
-        none
-      else
-        some {
-          address := defaulted.address
-          cell := preliminary.annotateCell defaulted.address defaulted.cell
-          storedText := some defaulted.stored }
-  let staged := placed ++ injected
-  let absent := if preliminary.findings.isEmpty then [] else
-    let stagedSlots := staged.length + 1
-    let stagedAt := slotted stagedSlots (·.address.slotKey) staged
-    preliminary.findings.filterMap fun finding =>
-      if (stagedAt.getD (finding.address.slotKey % stagedSlots) []).any fun placement =>
-          placement.address == finding.address then
-        none
-      else
-        some {
-          address := finding.address
-          cell := (checkAdmittedRawCell .empty).withFinding finding.kind.cause
-        }
-  staged ++ absent
+private def placements (preliminary : CheckedIndexPreliminary model) : List CheckedCellPlacement :=
+  preliminaryPlacements preliminary.base preliminary.defaulted preliminary.findings preliminary.byAddress.get
 
 /-- Reuse the prepared cells and their staged spellings, as full validation's authored rules and computation read them, without changing source placement or ingesting values again. -/
 def computationInput (preliminary : CheckedIndexPreliminary model) : CheckedDocument model :=
@@ -445,6 +467,20 @@ def groupPresenceInput (preliminary : CheckedIndexPreliminary model)
     Except CheckedGroupPresenceError ResolvedGroupPresenceInput :=
   preliminary.base.groupPresenceInputFromCells preliminary.placements
     groupPath environment relevance structuralError released
+
+/-- `groupPresenceInput` read through the view's group-presence tables. -/
+def groupPresenceInputTabled (preliminary : CheckedIndexPreliminary model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError ResolvedGroupPresenceInput :=
+  model.groupPresenceInputFromTables preliminary.presence.get.val groupPath environment relevance
+    structuralError (released := released)
+
+@[csimp] theorem groupPresenceInput_eq_tabled : @groupPresenceInput = @groupPresenceInputTabled := by
+  funext model preliminary groupPath environment relevance structuralError released
+  rw [groupPresenceInputTabled, FlatModel.groupPresenceInputFromTables_eq, preliminary.presence.get.property.1,
+    preliminary.presence.get.property.2]
+  rfl
 
 end CheckedIndexPreliminary
 
