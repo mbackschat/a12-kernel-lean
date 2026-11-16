@@ -5,20 +5,21 @@
 ## Request
 
 The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the operators over a star over a repeatable group's rows that FC1b's `rows` and `filters` requests leave refused, as [FC1b `star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) bounds them:
-- **operators:** over an unfiltered star, `NoFieldFilled`, `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled`, `NotAllFieldsFilled`, `FieldsNotCollectivelyFilled`, `FieldValuesNotUnique`, `NumberOfValueInFields`, `NumberOfDifferentValues`, `DateRangesOverlap`, `MinValue` and `MaxValue` over a Date field, `AtLeastOneFieldValueIncludedInValueList`, `NoFieldValueIncludedInValueList` and `NotAllFieldValuesIncludedInValueList` with the star among their subjects and a literal or an unstarred field as member, and `AtLeastOneDateRangeOverlaps` with the star after `In`;
-- **filtered:** over a filtered star, `MinValue` over a Number field, `AllFieldsFilled`, `NotAllFieldsFilled` and `FieldsNotCollectivelyFilled`;
+- **operators:** over an unfiltered star, `NoFieldFilled`, `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled`, `NotAllFieldsFilled`, `FieldsNotCollectivelyFilled`, `FieldValuesNotUnique`, `NumberOfValueInFields`, `NumberOfDifferentValues`, `DateRangesOverlap`, `MinValue` and `MaxValue` over a Date field, `AtLeastOneFieldValueIncludedInValueList`, `NoFieldValueIncludedInValueList` and `NotAllFieldValuesIncludedInValueList` with one starred field, not its category, as their only subject and members as Q3 admits them beside an unstarred subject, each a literal or an unstarred field, and `AtLeastOneDateRangeOverlaps` with the star after `In`; the Date and DateRange operands are full dates over a field no computation targets;
+- **filtered:** over a filtered star, `MinValue` over a Number field, `AllFieldsFilled`, `NotAllFieldsFilled` and `FieldsNotCollectivelyFilled`, the last three with no filter leaf reading a computed cell;
 - **groups:** a starred operand naming a group, the repeatable group itself or a group inside its rows, under `NumberOfFilledFields`, `AtLeastOneFieldFilled`, `AllFieldsFilled`, `NoFieldFilled` or `Sum`, unfiltered, where no field inside the group is a computation's target and no computation is declared inside it, so the replay places no probe there.
 
-An operand list mixing a star with other operands is admitted under every operator `rows`, `filters` and this request admit, the value lists and the date-range overlaps aside. A form the Kernel model check refuses keeps that refusal.
+An operand list mixing a starred field with other operands, which `rows` and `filters` already admit under their operators, is admitted under this request's operators too, the value-list quantifiers and the date-range overlaps aside; this request's new obligation there is the order its `Mix…` controls read. A form the Kernel model check refuses keeps that refusal.
 
 These stay refused as Q3 draws them today, each without a control:
-- `MinValue` and `MaxValue` over a Time or DateTime field;
-- any other operator over a filtered star;
-- a mixed operand list under a value-list quantifier or a date-range overlap, and a star as a value list's member;
-- a starred group operand under any other operator, filtered, or over a group holding a computation's target or declaration, the last following `containing`;
+- `MinValue` and `MaxValue` over a Time or DateTime field, and the Date extrema and date-range overlaps over a date fragment, a partial or yearless Date or DateRange, or over a field a computation targets;
+- `FirstFilledValue` over an unfiltered star, alone or in a mixed list, as `rows` leaves it, so `MixVal`'s table keeps its refusal;
+- any other operator over a filtered star, and a filter leaf reading a computed cell under a filtered `AllFieldsFilled`, `NotAllFieldsFilled` or `FieldsNotCollectivelyFilled`, since no control settles whether their declared scan runs a filter past its deciding slot;
+- a mixed operand list under a value-list quantifier or a date-range overlap, a star as a value list's member, and a starred category as a value list's subject;
+- a starred group operand under any other operator, filtered, in a mixed list, or over a group holding a computation's target or declaration, the last following `containing`;
 - the shapes the profile refuses, such as `SumOfProducts`, which follow FC7 and FC7d.
 
-Every other refusal stays as Q3 draws it after FC1b's `filters` request, keyed joins following in FC1b's `joins` request and group counts and group presence in `containing`.
+Every other refusal stays as Q3 draws it after FC1b's `filters` request, keyed joins following in FC1b's `joins` request and group counts and group presence in `containing`, `NoGroupFilled` and `AtLeastOneGroupFilled` over a starred field among them.
 
 The work builds on FC1b's `admission`, `index`, `temporal`, `rows` and `filters` requests, sent as `a12-kernel-lean-agent-20261115T072524Z-fc1b-admission`, `a12-kernel-lean-agent-20261115T080800Z-fc1b-index`, `a12-kernel-lean-agent-20261115T091053Z-fc1b-temporal`, `a12-kernel-lean-agent-20261115T094844Z-fc1b-rows` and `a12-kernel-lean-agent-20261115T104811Z-fc1b-filters`, the last two amended by `a12-kernel-lean-agent-20261115T135837Z-fc1b-seams-amendment`; it starts from the revision that lands them, or rebases on it if it starts earlier. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
 
@@ -30,15 +31,15 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 |---|---|---|
 | Which table, the questions, the searched documents, the result | [Q3](../MODEL-ANALYSIS-CONTRACT.md#q3-computation-tables) and [FC1 `tables`](../MODEL-ANALYSIS-CONTRACT.md#fc1-tables), as the earlier FC1b requests leave them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
 | What is admitted, and why it is sound | [FC1b `star-operators`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) | — |
-| Each operator's scan, its range and the operand stream | [spec/02 A.4.1](../../spec/02-logic-and-formal-errors.md#a41-operand-expansion), [A.4.6](../../spec/02-logic-and-formal-errors.md#a46-computation-ordered-field-fill-scans), [spec/06 B.5](../../spec/06-strings-and-enumerations.md#b5-computation-preconditions-preserve-reached-errors-and-traversal-order), [spec/07 §5](../../spec/07-repetition-and-iteration.md#5-groupfilled-and-the-other-repetition-rules), [spec/14's traversal column](../../spec/14-operator-reference.md#traversal) | [`ComputationTableStarOperatorLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) |
+| Each operator's scan, its range and the operand stream | [spec/02 A.4.1](../../spec/02-logic-and-formal-errors.md#a41-operand-expansion), [A.4.6](../../spec/02-logic-and-formal-errors.md#a46-computation-ordered-field-fill-scans), [spec/05 §8.6](../../spec/05-dates-and-time.md#86-overlap-evaluation), [spec/06 B.3](../../spec/06-strings-and-enumerations.md#b3-the-value-list-quantifiers--per-cell-three-way-classification-), [B.5](../../spec/06-strings-and-enumerations.md#b5-computation-preconditions-preserve-reached-errors-and-traversal-order), [spec/07 §5](../../spec/07-repetition-and-iteration.md#5-groupfilled-and-the-other-repetition-rules), [spec/14's traversal column](../../spec/14-operator-reference.md#traversal) | [`ComputationTableStarOperatorLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) |
 | Controls | [star operators](../sources/kernel-31-calibration-probes.md#src-fc1b-table-star-operators) | the same |
 
 In short:
 - An operand list is one stream in authored order; a starred field contributes its rows in order, and a starred group each field below it, one field after another, each in row order.
 - `AllFieldsFilled` and `NotAllFieldsFilled` scan every declared slot, a missing one empty; `NoFieldFilled`, `AtLeastOneFieldFilled` and `MoreThanOneFieldFilled` scan the instantiated rows. `NotExactlyOneFieldFilled` runs `NoFieldFilled`'s scan, then on a filled cell `MoreThanOneFieldFilled`'s afresh; `FieldsNotCollectivelyFilled` runs `AtLeastOneFieldFilled`'s, then on a filled cell `NotAllFieldsFilled`'s afresh.
-- A value-list quantifier collects its members, then scans its subjects until its deciding match; `NotAllFieldValuesIncludedInValueList` first searches for a filled subject, then scans afresh for one outside the members. `FieldValuesNotUnique` skips empties and stops at its first duplicate.
+- `AtLeastOneFieldValueIncludedInValueList` and `NoFieldValueIncludedInValueList` collect their members, then scan their subjects until the deciding match, `AtLeastOne…` reading no subject when no member is present; `NotAllFieldValuesIncludedInValueList` first searches for a filled subject, then collects the members, then scans afresh for a subject outside them. `FieldValuesNotUnique` skips empties and stops at its first duplicate.
 - Each scan stops at its deciding cell and leaves the rest unread; a rejected or poisoned cell it reaches aborts it. `NumberOfValueInFields`, `NumberOfDifferentValues`, `MinValue` and `MaxValue` read every cell.
-- A declared filter runs at a missing declared slot with its fields read empty, so a coordinate filter, or a value filter an empty value passes, keeps that slot.
+- A declared-range scan, that of `AllFieldsFilled`, `NotAllFieldsFilled` or `FieldsNotCollectivelyFilled`'s second stage, runs its filter at a missing declared slot with its fields read empty, so a coordinate filter, or a value filter an empty value passes, keeps that slot.
 
 The pointers decide where this summary is shorter.
 
@@ -66,7 +67,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
    | Target, in the root unless stated | `guarded` | `selected(1)`, `selected(2)` | `overlap(1, 2)` | `gap` | `aborts` |
    |---|---|---|---|---|---|
-   | `NoXT`, `NotOneXT`, `ValNoT`, `AllValT`, `MixValT`, `GrpAllT`, `GrpNoT`, `AllCoordT`, `AllStopT`, `MixNoFirstT`, `MixAllFirstT` | yes | no, yes | no | no | no |
+   | `NoXT`, `NotOneXT`, `ValNoT`, `AllValT`, `GrpAllT`, `GrpNoT`, `AllCoordT`, `AllStopT`, `MixNoFirstT`, `MixAllFirstT` | yes | no, yes | no | no | no |
    | `MixNoLastT`, `MixAllLastT` | yes | no, yes | no | no | yes |
    | `NoStopT`, `MoreXT`, `MoreStopT`, `NotOneStopT`, `FncStopT`, `ValAnyStopT`, `ValNoStopT`, `UniqXT`, `UniqStopT`, `CountValT`, `DiffT`, `DROverT`, `DRAnyT`, `MixMoreFirstT`, `MixNotOneFirstT`, `MixFncFirstT`, `MixUniqFirstT`, `GrpCountT`, `GrpSumT`, `GrpRowT` | yes | yes, yes | yes | no | no |
    | `MoreReachT`, `FncReachT`, `ValNotAllReachT`, `CountValReachT`, `DiffReachT`, `MixMoreLastT`, `MixNotOneLastT`, `MixFncLastT`, `MixUniqLastT` | yes | yes, yes | yes | no | yes |
@@ -76,19 +77,19 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `MinFiltT` | yes | yes, yes | yes | yes | no |
    | `WMinMaxT`, in `R`, each row | yes | no, no | no | yes | no |
 
-   The model's other computed targets (`T`'s `Z`, `Y` and `L`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated.
+   The model's other computed targets (`T`'s `Z`, `Y` and `L`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated. `MixValT`'s table reads `FirstFilledValue(A, T*/X)`, which stays refused, so each of its targets answers with the `computationConstruct` refusal.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [star-operator capture](../../evidence/kernel-31.3.1/captures/fc1b-table-star-operators-2026-11-15), read from this repository at the pinned revision. Equality is required.
-4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included.
-   - An operator of the request still refused over a star: killed by each of its tables.
-   - An operator reading the first row only: `NoFieldFilled` by `NoXT`'s `selected(1)`; `MoreThanOneFieldFilled` by `MoreXT`'s; `NotExactlyOneFieldFilled` by `NotOneXT`'s; `NotAllFieldsFilled` by `NotAllTT`'s `selected(2)`; `FieldsNotCollectivelyFilled` by `FncTT`'s; `AtLeastOneFieldValueIncludedInValueList` by `ValAnyT`'s; `NoFieldValueIncludedInValueList` by `ValNoT`'s `selected(1)`; `NotAllFieldValuesIncludedInValueList` by `ValNotAllT`'s `selected(2)`; `FieldValuesNotUnique`, `NumberOfValueInFields`, `NumberOfDifferentValues`, `DateRangesOverlap` and `AtLeastOneDateRangeOverlaps` by `UniqXT`'s, `CountValT`'s, `DiffT`'s, `DROverT`'s and `DRAnyT`'s `selected(1)`.
+4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. Each mutant changes only the operator it names: every other operator in the same table, a conjoined count or another alternative's, reads its full expansion.
+   - An admission of the request, an operator, a filtered operator, a starred group operand or a mixed list, still refused: killed by each table reading it.
+   - An operator reading the first row only: `NoFieldFilled` by `NoXT`'s `selected(1)`; `MoreThanOneFieldFilled` by `MoreXT`'s `selected(1)`; `NotExactlyOneFieldFilled` by `NotOneXT`'s `selected(1)`; `NotAllFieldsFilled` by `NotAllTT`'s `selected(2)`; `FieldsNotCollectivelyFilled` by `FncTT`'s `selected(2)`; `AtLeastOneFieldValueIncludedInValueList` by `ValAnyT`'s `selected(2)`; `NoFieldValueIncludedInValueList` by `ValNoT`'s `selected(1)`; `NotAllFieldValuesIncludedInValueList` by `ValNotAllT`'s `selected(2)`; `FieldValuesNotUnique`, `NumberOfValueInFields`, `NumberOfDifferentValues`, `DateRangesOverlap` and `AtLeastOneDateRangeOverlaps` by `UniqXT`'s, `CountValT`'s, `DiffT`'s, `DROverT`'s and `DRAnyT`'s `selected(1)`.
    - A Date `MinValue` or `MaxValue` reading one row, the first or the last: killed by `WMinMaxT`'s `selected` at the other row.
    - `NotAllFieldsFilled` or `FieldsNotCollectivelyFilled`'s second scan over the instantiated rows rather than every declared slot: killed by `NotAllTT`'s or `FncTT`'s `selected(2)` on two filled rows of `T`.
    - A scan reading on past its deciding cell: killed by the `aborts` of `NoStopT`, `MoreStopT`, `NotOneStopT`, `NotAllStopT`, `AllStopT`, `FncStopT`, `ValAnyStopT`, `ValNoStopT` and `UniqStopT`, each deciding before `T`'s row 3.
    - A rejected cell a scan reaches read as empty, as validation would skip it: killed by the `aborts` of `MoreReachT`, `FncReachT`, `ValNotAllReachT`, `CountValReachT` and `DiffReachT`.
-   - A declared filter not run at a missing declared slot: killed by `AllCoordT`'s `selected(1)`, `NotAllCoordT`'s and `FncCoordT`'s `selected(2)` and `AllValT`'s `selected(1)`, each on `T` with fewer than three rows.
-   - A filtered `MinValue` evaluating its filter once for every row: killed by `MinFiltT`'s `overlap`, which needs two rows kept by different filters.
-   - A mixed operand list scanned in another order than authored: killed by the `aborts` of each `Mix…LastT` and `Mix…FirstT`, and by `MixValT`'s `selected(1)`.
+   - A declared-range scan dropping a missing declared slot instead of running its filter there: killed by `AllCoordT`'s `selected(1)`, `NotAllCoordT`'s and `FncCoordT`'s `selected(2)` and `AllValT`'s `selected(1)`, each on `T` with fewer than three rows.
+   - A filtered `MinValue` evaluating its filter once, outside every row, and applying that result to every row: killed by `MinFiltT`'s `overlap`, which needs two rows kept by different filters.
+   - A mixed operand list scanned in another order than authored: a star moved behind the other operand is killed by the `aborts` of each `Mix…LastT`, which lists the star first, a star moved in front of it by those of each `Mix…FirstT`, which lists the star last, and a swap by both.
    - A starred group expanded to its first field only, without its nested group, or over its first row only: killed by `GrpCountT`'s and `GrpSumT`'s `selected(1)`, and, through `V/N` alone, `P` alone or one full row, by `GrpAnyT`'s `selected(2)`, `GrpNoT`'s and `GrpAllT`'s `selected(1)`; a group inside the rows read at the first row only: killed by `GrpRowT`'s `selected(1)`.
 
 ## Handback
