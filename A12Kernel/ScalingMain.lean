@@ -128,6 +128,9 @@ Growth ratios cannot show a stack's depth; in a run-mode probe at the default st
 4,000,000 characters and its tail-recursive replacement did not. -/
 def stackDepthChars : Nat := 4000000
 
+/-- The rounds the guard measures every size in. -/
+def rounds : Nat := 5
+
 /-- Whether the model reader reads a string member of `stackDepthChars` characters back whole. -/
 def readsLongText : Bool :=
   match parseModelJson ("\"" ++ String.ofList (List.replicate stackDepthChars 'a') ++ "\"") with
@@ -144,12 +147,19 @@ def main (arguments : List String) : IO UInt32 := do
   if !readsLongText then
     IO.println s!"FAIL read: a string member of {stackDepthChars} characters does not read back whole"
     return 1
-  let repeats := 3
-  let mut rows : List (Nat × List (String × Float)) := []
-  for size in sizes do
-    let phases ← measure size repeats
+  -- Each round measures every size once, and a size keeps its fastest phase times over the rounds. Measuring
+  -- one size's repeats before the next put the sizes in different stretches of the machine's load, and with
+  -- other builds running a ratio moved by up to 1.8 times between runs of one binary (2026-11-16).
+  let mut rows : List (Nat × List (String × Float)) := sizes.map ((·, []))
+  for _ in [0:rounds] do
+    let mut next := []
+    for (size, best) in rows do
+      let phases ← measure size 1
+      next := next ++ [(size, if best.isEmpty then phases else
+        best.zipWith (fun (name, kept) (_, ms) => (name, min kept ms)) phases)]
+    rows := next
+  for (size, phases) in rows do
     IO.println s!"size {size}: {", ".intercalate (phases.map fun (name, ms) => s!"{name} {ms.toString} ms")}"
-    rows := rows ++ [(size, phases)]
   let mut failed := false
   for ((small, smallPhases), (large, largePhases)) in rows.zip rows.tail do
     for ((name, smallMs), (_, largeMs)) in smallPhases.zip largePhases do
