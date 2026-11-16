@@ -51,6 +51,15 @@ theorem FlatModel.viaLookup_eq (model : FlatModel) (fast : FlatLookup → β) (s
       · next built => exact agree _ built.1 built.2
       · rfl
 
+/-- The model with its field and repeatable-group lists replaced and lookup tables built over the new lists.
+A structure update keeps the old tables, so every lookup on the result compared its whole lists to theirs
+before scanning: a parallel rule's instance view, built per leaf, made checking a model's rules grow with its
+size squared, at 1,775 billion instructions for 128 scaling blocks (2026-11-16). -/
+def FlatModel.withLists (model : FlatModel) (fields : List FlatFieldDecl)
+    (repeatableGroups : List RepeatableGroupDecl) : FlatModel :=
+  { model with fields, repeatableGroups
+               lookup := Squash.mk (Thunk.mk fun _ => FlatLookup.of fields repeatableGroups) }
+
 /-- Each repeatable group's level with its model depth, in declaration order. -/
 def FlatModel.levelDepths (model : FlatModel) : List (RepeatableLevel × Nat) :=
   model.viaLookup (·.levelDepths)

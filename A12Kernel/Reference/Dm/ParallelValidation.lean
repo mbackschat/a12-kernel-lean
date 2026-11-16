@@ -248,7 +248,20 @@ where
     if !checked.isGroup || checked.isStarredGroup then refuse "SemanticIndex" "unstarred group operand"
     pure (.keyedGroupPresence operator checked)
 
-private def bindPairLeaf (model : FlatModel) (group : GroupPath) (suppress : Bool) (left right : FieldId) :
+/-- A pair's instance view with its model check, built at most once per rule. -/
+private abbrev CheckedView := (view : FlatModel) × FlatModel.Validity view
+
+/-- The pair's instance view, built and checked only when a leaf first lowers against it: building the
+view copies the model, so a rule's ordinary leaves each built and checked it, which made checking a model
+with such a rule per block grow with its size squared (scaling guard, 2026-11-16). -/
+private def pairView (model : FlatModel) (left right : FieldId) : Thunk CheckedView :=
+  Thunk.mk fun _ =>
+    let view := model.parallelInstanceView (pairInstanceGroupPaths model left right)
+    let validity := view.checkValidity
+    ⟨view, ⟨validity, rfl⟩⟩
+
+private def bindPairLeaf (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
+    (left right : FieldId) (checkedView : Thunk CheckedView) :
     PairSyntaxLeaf → Lowering (ParallelFieldLeaf model)
   | .pair leaf => bindPair leaf
   | .ordinary expression _ mixed => do
@@ -256,7 +269,8 @@ private def bindPairLeaf (model : FlatModel) (group : GroupPath) (suppress : Boo
       -- operands are model-free field records, crosses back to the real model. Any other leaf is
       -- lowered against the model itself, where admission accepts it only when the common outer
       -- binding fixes its every iterating read.
-      let view := model.parallelInstanceView (pairInstanceGroupPaths model left right)
+      let ⟨view, validity⟩ := checkedView.get
+      have : FlatModel.Validity view := validity
       let viewed : Option (ValidationCondition view) :=
         (lowerCondition view group suppress expression).toOption.map (·.core)
       match viewed with
@@ -340,15 +354,20 @@ private def pairGroupReferences (group : GroupPath) : ConditionTree PairSyntaxLe
   | .leaf _ => []
   | .and left right | .or left right => pairGroupReferences group left ++ pairGroupReferences group right
 
-private def bindPairCondition (model : FlatModel) (group : GroupPath) (suppress : Bool) (left right : FieldId) :
+private def bindPairConditionWith (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
+    (suppress : Bool) (left right : FieldId) (checkedView : Thunk CheckedView) :
     ConditionTree PairSyntaxLeaf → Lowering (ParallelFieldCondition model)
-  | .leaf leaf => (.leaf ·) <$> bindPairLeaf model group suppress left right leaf
+  | .leaf leaf => (.leaf ·) <$> bindPairLeaf model group suppress left right checkedView leaf
   | .and a b => do
-      let a ← bindPairCondition model group suppress left right a
-      pure (.and a (← bindPairCondition model group suppress left right b))
+      let a ← bindPairConditionWith model group suppress left right checkedView a
+      pure (.and a (← bindPairConditionWith model group suppress left right checkedView b))
   | .or a b => do
-      let a ← bindPairCondition model group suppress left right a
-      pure (.or a (← bindPairCondition model group suppress left right b))
+      let a ← bindPairConditionWith model group suppress left right checkedView a
+      pure (.or a (← bindPairConditionWith model group suppress left right checkedView b))
+
+private def bindPairCondition (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
+    (left right : FieldId) (condition : ConditionTree PairSyntaxLeaf) : Lowering (ParallelFieldCondition model) :=
+  bindPairConditionWith model group suppress left right (pairView model left right) condition
 
 /-- Resolve topology without inserting the anchors into the condition's authored references. -/
 private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (errorField : FieldId)
@@ -436,8 +455,8 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   -- ([checkpoint](../../../docs/sources/model-structure-and-declaration-probes.md#src-blank-root-dispatch-k06)
   -- `p5`–`p8`, `q1`, `m1`–`m5f`).
   let walkModel := match errorEntity with
-    | .group path => { model.flat with repeatableGroups := model.flat.repeatableGroups.map fun group =>
-        if group.path == path then { group with indexField := none } else group }
+    | .group path => model.flat.withLists model.flat.fields (model.flat.repeatableGroups.map fun group =>
+        if group.path == path then { group with indexField := none } else group)
     | .field _ => model.flat
   -- A walk refusal the reader cannot classify yields to a classed join refusal, which the walk
   -- meets only because the join it needs is missing.

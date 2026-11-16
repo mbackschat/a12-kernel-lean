@@ -26,10 +26,9 @@ def FlatModel.parallelInstanceView (model : FlatModel) : List GroupPath → Flat
   | [] => model
   | groups =>
       let joined := (model.repeatableGroups.filter (groups.contains ·.path)).map (·.level)
-      { model with
-        repeatableGroups := model.repeatableGroups.filter (!groups.contains ·.path)
-        fields := model.fields.map fun field =>
-          { field with repeatableScope := field.repeatableScope.filter (!joined.contains ·) } }
+      model.withLists
+        (model.fields.map fun field => { field with repeatableScope := field.repeatableScope.filter (!joined.contains ·) })
+        (model.repeatableGroups.filter (!groups.contains ·.path))
 
 /-- The first row of `group` beside `outer` that the document does not instantiate, beyond the
 group's capacity when every row within it is taken. Every slot of a row that does not exist reads
