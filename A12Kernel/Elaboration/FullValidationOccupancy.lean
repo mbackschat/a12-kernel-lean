@@ -13,7 +13,10 @@ namespace A12Kernel
 structure FullValidationLevelRows where
   level : RepeatableLevel
   scope : List RepeatableLevel
+  /-- The ungated domain, which a rule that can fire on empty rows and a read of a repeatable cell visit. -/
   rows : Thunk (Except ActualRowEnvironmentError (List Env))
+  /-- The gated domain, which a rule that cannot fire on empty rows visits. -/
+  gated : Thunk (Except ActualRowEnvironmentError (List Env))
 
 /-- Full validation's document-wide occupancy: the coordinates of every instantiated row and admitted
 stored field, and the first coordinates each root group dispatches. Every rule's row domain and every
@@ -105,16 +108,17 @@ def rootIn (sets : List (GroupPath × KeySet)) (dispatched : GroupPath → List 
   | some set => set.contains first
   | none => (dispatched root).contains first
 
-/-- The level domains `of` files: each level's ungated full-validation domain over its group's scope. -/
+/-- The level domains `of` files: each level's ungated and gated full-validation domains over its group's
+scope. -/
 def levelRowsOf (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement)
     (prefixes : Array (List (List Nat))) (prefixSlots : Nat) (rowsByLevel : Array (List RowAddr))
     (rowSlots : Nat) (rootSets : List (GroupPath × KeySet)) : List FullValidationLevelRows :=
   model.repeatableGroups.map fun group =>
     let scope := model.repeatableScopeForGroupPath group.path
-    { level := group.level, scope
-      rows := Thunk.mk fun _ =>
-        model.fullValidationRowEnvironmentsBy rows (rowsIn rowsByLevel rowSlots) (prefixIn prefixes prefixSlots)
-          (rootIn rootSets (dispatchedOf model rows cells)) scope true }
+    let domain (ungated : Bool) := Thunk.mk fun _ =>
+      model.fullValidationRowEnvironmentsBy rows (rowsIn rowsByLevel rowSlots) (prefixIn prefixes prefixSlots)
+        (rootIn rootSets (dispatchedOf model rows cells)) scope ungated
+    { level := group.level, scope, rows := domain true, gated := domain false }
 
 /-- The occupancy of `cells` and `rows` in `model`, dispatched from every root `roots` names. -/
 @[expose] def of (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
@@ -157,19 +161,19 @@ theorem of_dispatched_lookup {model : FlatModel} {rows : List RowAddr} {cells : 
     some found at lookup
   exact lookup_map_pair lookup
 
-/-- The domain of `scope`'s deepest level, when it was computed over `scope` itself. -/
-def levelRows? (occupancy : FullValidationOccupancy) (scope : List RepeatableLevel) :
+/-- The ungated or gated domain of `scope`'s deepest level, when it was computed over `scope` itself. -/
+def levelRows? (occupancy : FullValidationOccupancy) (scope : List RepeatableLevel) (ungated : Bool := true) :
     Option (Except ActualRowEnvironmentError (List Env)) := do
   let deepest ← scope.getLast?
   let entry ← (occupancy.levels.getD (deepest % occupancy.levelSlots) []).find? (·.level == deepest)
-  if entry.scope == scope then some entry.rows.get else none
+  if entry.scope == scope then some (if ungated then entry.rows.get else entry.gated.get) else none
 
-/-- A domain the occupancy holds is the ungated full-validation domain it stands for. -/
+/-- A domain the occupancy holds is the full-validation domain it stands for. -/
 theorem of_levelRows? {model : FlatModel} {rows : List RowAddr} {cells : List CheckedCellPlacement}
-    {scope : List RepeatableLevel} {found : Except ActualRowEnvironmentError (List Env)}
-    (lookup : (of model rows cells).levelRows? scope = some found) :
+    {scope : List RepeatableLevel} {ungated : Bool} {found : Except ActualRowEnvironmentError (List Env)}
+    (lookup : (of model rows cells).levelRows? scope ungated = some found) :
     found = model.fullValidationRowEnvironmentsWith rows (occupiedOf model rows cells)
-      (dispatchedOf model rows cells) scope true := by
+      (dispatchedOf model rows cells) scope ungated := by
   simp only [levelRows?, of, Option.bind_eq_bind, Option.bind_eq_some_iff] at lookup
   obtain ⟨_, _, entry, entryFound, settled⟩ := lookup
   have member := mem_of_mem_slotted (List.mem_of_find?_eq_some entryFound)
@@ -179,21 +183,23 @@ theorem of_levelRows? {model : FlatModel} {rows : List RowAddr} {cells : List Ch
       simp only [levelRowsOf, List.mem_map] at member
       obtain ⟨group, _, rfl⟩ := member
       rw [← beq_iff_eq.mp sameScope]
-      show model.fullValidationRowEnvironmentsBy _ _ _ _ _ true = model.fullValidationRowEnvironmentsBy _ _ _ _ _ true
-      congr 1
-      · funext level
-        exact slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows
-      · funext path
-        rw [any_isPrefixOf_eq]
-        exact slotted_contains _ (Nat.succ_pos _) _ path
-      · funext root first
-        unfold rootIn
-        split
-        · next set found =>
-            rw [List.map_map] at found
-            rw [lookup_map_pair (value := fun root => KeySet.of (dispatchedOf model rows cells root)) found,
-              KeySet.contains_of]
-        · rfl
+      cases ungated
+      all_goals
+        show model.fullValidationRowEnvironmentsBy _ _ _ _ _ _ = model.fullValidationRowEnvironmentsBy _ _ _ _ _ _
+        congr 1
+        · funext level
+          exact slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows
+        · funext path
+          rw [any_isPrefixOf_eq]
+          exact slotted_contains _ (Nat.succ_pos _) _ path
+        · funext root first
+          unfold rootIn
+          split
+          · next set found =>
+              rw [List.map_map] at found
+              rw [lookup_map_pair (value := fun root => KeySet.of (dispatchedOf model rows cells root)) found,
+                KeySet.contains_of]
+          · rfl
   · cases settled
 
 end FullValidationOccupancy

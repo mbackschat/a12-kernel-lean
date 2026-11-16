@@ -137,10 +137,30 @@ def readsLongText : Bool :=
   | .ok (.str text) => text.length == stackDepthChars
   | _ => false
 
+/-- Run one phase once at `size`, for counting the instructions it retires (`/usr/bin/time -l` on macOS), which
+machine load does not change: under load the guard's wall-clock ratios failed even for linear reading
+(2026-11-16). A per-model phase reads the model first, so its count includes reading; a per-document phase
+also plans or checks first. `none` names no phase. -/
+def phaseOnce (phase : String) (size : Nat) : Option Bool :=
+  match (parseModelJson (modelText size)).bind (readModel ·) with
+  | .error _ => some false
+  | .ok dm => match phase with
+    | "read" => some true
+    | "plan" => some (planned? dm).isSome
+    | "check" => some (prepareAcceptance fixedWorld dm).isSome
+    | "compute" => some ((planned? dm).bind fun planned => leanOutcomesPlanned dm planned (document size)).isSome
+    | "validate" => some ((prepareAcceptance fixedWorld dm).bind fun acceptance =>
+        acceptance.full (document size)).isSome
+    | _ => none
+
 end A12Kernel.Scaling
 
 open A12Kernel.Scaling in
 def main (arguments : List String) : IO UInt32 := do
+  if let [phase, size] := arguments then
+    if let (some size, some ran) := (size.toNat?, size.toNat?.bind (phaseOnce phase)) then
+      IO.println s!"{phase} {size} {ran}"
+      return if ran then 0 else 1
   let sizes := match arguments.filterMap String.toNat? with
     | [] => defaultSizes
     | given => given

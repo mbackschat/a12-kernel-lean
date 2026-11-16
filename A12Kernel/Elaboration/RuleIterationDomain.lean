@@ -72,37 +72,41 @@ def fullValidationRowEnvironments (checked : CheckedDocument model)
   model.fullValidationRowEnvironmentsWith checked.source.instantiatedRows checked.validationOccupiedCoordinates
     checked.validationDispatchedRoots scope ungated
 
-/-- The ungated domain a full-validation read of a repeatable cell admits. -/
-def fullValidationRows (checked : CheckedDocument model) (scope : List RepeatableLevel) :
+/-- `fullValidationRowEnvironments` read from the level domains the document's occupancy holds, computed once
+per document, level and gating; per rule or read, the domain cost the document's rows and occupancy (scaling
+guard, 2026-11-16). -/
+def fullValidationRowEnvironmentsCached (checked : CheckedDocument model)
+    (scope : List RepeatableLevel) (ungated : Bool := false) :
     Except ActualRowEnvironmentError (List Env) :=
-  checked.fullValidationRowEnvironments scope true
-
-/-- `fullValidationRows` read from the level domains the document's occupancy holds, computed once per
-document and level; per read, the domain cost the document's rows and occupancy (scaling guard,
-2026-11-16). -/
-def fullValidationRowsCached (checked : CheckedDocument model) (scope : List RepeatableLevel) :
-    Except ActualRowEnvironmentError (List Env) :=
+  let computed := fun _ : Unit => model.fullValidationRowEnvironmentsWith checked.source.instantiatedRows
+    checked.validationOccupiedCoordinates checked.validationDispatchedRoots scope ungated
   match checked.occupancy? with
-  | some occupancy => match occupancy.val.levelRows? scope with
+  | some occupancy => match occupancy.val.levelRows? scope ungated with
     | some found => found
-    | none => checked.fullValidationRowEnvironments scope true
-  | none => checked.fullValidationRowEnvironments scope true
+    | none => computed ()
+  | none => computed ()
 
-@[csimp] theorem fullValidationRows_eq_cached : @fullValidationRows = @fullValidationRowsCached := by
-  funext model checked scope
-  unfold fullValidationRowsCached
+@[csimp] theorem fullValidationRowEnvironments_eq_cached :
+    @fullValidationRowEnvironments = @fullValidationRowEnvironmentsCached := by
+  funext model checked scope ungated
+  unfold fullValidationRowEnvironmentsCached
   split
   · next occupancy _ =>
       split
       · next found lookup =>
           rw [occupancy.property] at lookup
-          rw [FullValidationOccupancy.of_levelRows? lookup, fullValidationRows, fullValidationRowEnvironments,
+          rw [FullValidationOccupancy.of_levelRows? lookup, fullValidationRowEnvironments,
             validationOccupiedCoordinates_eq]
           congr 1
           funext root
           rw [validationDispatchedRoots_eq]
       · rfl
   · rfl
+
+/-- The ungated domain a full-validation read of a repeatable cell admits. -/
+def fullValidationRows (checked : CheckedDocument model) (scope : List RepeatableLevel) :
+    Except ActualRowEnvironmentError (List Env) :=
+  checked.fullValidationRowEnvironments scope true
 
 /-- The nested coordinates a parallel rule visits below its joined group at depth `joinedDepth`, inside
 the joined row whose group coordinates are `stem`, for an error field in `errorGroup`. They follow the
