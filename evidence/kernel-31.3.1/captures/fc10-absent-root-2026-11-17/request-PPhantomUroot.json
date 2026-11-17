@@ -1,0 +1,31 @@
+{
+ "model": "PPhantomU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {},
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  }
+ ]
+}

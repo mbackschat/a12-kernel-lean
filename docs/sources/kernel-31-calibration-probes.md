@@ -415,6 +415,17 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: two field members, one nonrepeatable root, no category projection, keyed subject, literal member or plural quantifier; a match after an unavailable member is not message-observable.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10-scalar-membership-2026-11-17/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10-scalar-membership-2026-11-17/MANIFEST.sha256) SHA-256 `df8713c0bf1f101913cc1f2e0b8f912cfee77bf4acdbabf3d1c05aa6e3786ae8`.
 
+<a id="src-fc10-absent-root"></a>
+#### On kernel 31.3.1 a partial call over a document without its root fires every declared row as over an empty root, measured 2026-11-17
+
+- `trigger`: a12-dmkits' FC10 message `a12-dmkits-agent-20261117T182442Z-fc10-absent-root`, whose interpreter reports no partial message on `PPhantomU` without its root while both Kernel strategies report `R1` twice, measured on a dirty source.
+- `producer`: as the [partial controls](#src-fc10-partial-controls), measured 2026-11-17; one `:adapter:kernelProbe` request observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, two rows, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: `PPhantomU` of the [partial controls](#src-fc10-partial-controls), unchanged, with the relevant set `/P/Rows/Qty` over the documents `{}` and `{"P":{}}`.
+- `runtime`: both rows report `R1` once per declared row under the partial call and nothing under full validation; a missing root is a document lacking every row ([spec/10 §5.1](../../spec/10-validation-and-polarity.md#5-full-vs-partial-validation)).
+- `local`: Lean agrees on every line with no change, locked in [`PartialSampleControlLocks`](../../A12Kernel/Reference/Dm/PartialSampleControlLocks.lean).
+- `limits`: one nonrepeatable root and one repeatable group of capacity two; a root holding a Global field or a rule reporting on the root is not measured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/MANIFEST.sha256) SHA-256 `7c06dbaa3b886391aacaa66d8d6158e1e3abad8daf1d0e18ad50d1c4cce13d79`.
+
 <a id="src-fc11-fillability-entities"></a>
 #### On kernel 31.3.1 a group's goal counts its content over every repeatable level, an empty row being content and an empty fixed group not, and a group operand references a group target it names or contains, measured 2026-11-15
 

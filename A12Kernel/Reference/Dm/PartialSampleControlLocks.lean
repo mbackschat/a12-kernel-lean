@@ -198,4 +198,16 @@ example : flips.map (fun (name, c) => (name, acceptedPartial c)) = [
     flips.all (fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome) := by
   native_decide
 
+/-- [`PPhantomU` without its root](../../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/MANIFEST.sha256)
+fails the partial call as with an empty root: a document lacking the root lacks every declared row, and each
+still fires empty-as-0 (spec/10 §5.1), while full validation accepts both rows. -/
+private def absentRoot : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/PPhantomU.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/request-PPhantomUroot.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/artifact-PPhantomUroot.json" }
+
+example : acceptedPartial absentRoot = some [] ∧
+    (SampleAcceptanceCapture.agreed absentRoot.model absentRoot.request absentRoot.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.PartialSampleControlLocks
