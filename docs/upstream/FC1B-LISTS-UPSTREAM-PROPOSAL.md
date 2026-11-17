@@ -10,7 +10,7 @@ The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the
   - `declared`: the computation holding the list is declared outside every repeatable group;
   - `operands`: each operand is a Number field, either starred over a repeatable group's rows, or unstarred: a plain path, absolute or relative, naming a field outside every repeatable group that no computation targets and no index nomination names as its key, with no star, keyed read, `$` mark or category read; no field, by resolved path, appears twice in one list, filtered or not; a literal and any other operand are refused;
   - `alone`: each starred operand alone is admitted under the operator by FC1b's `rows` or `filters` request, as `seams` restricts them, its `star-operators` request or **first-filled** above, which carries those requests' own bounds, such as `filters`' row bound, that no control here exercises;
-  - `filters`: beyond what `alone` requires, every value a filtered star's filter reads is a literal or an unmarked, non-category read of a field of its candidate row that no computation targets, and at least one is such a read; anything else, `CurrentRepetition`, `Today`, `Now` and `BaseYear` included, is refused.
+  - `filters`: a filtered star's filter combines its leaves only with the operators `alone`'s requests admit in a filter; beyond that, every leaf is a literal or an unmarked, non-category read, of value or of fill state, of a field of its candidate row that no computation targets, and at least one leaf is such a read; any other leaf, `CurrentRepetition`, `Today`, `Now` and `BaseYear` included, is refused.
 
   | Shape | Operators | Control tables |
   |---|---|---|

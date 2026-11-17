@@ -232,7 +232,7 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
   - `declared`: the computation holding the list is declared outside every repeatable group;
   - `operands`: each operand is a Number field, starred over a repeatable group's rows or unstarred as a plain path, absolute or relative, naming a field outside every repeatable group that no computation targets and no index nomination names as its key, with no star, keyed read, `$` mark or category read; no field, by resolved path, appears twice in one list, filtered or not;
   - `alone`: each starred operand alone is admitted under the operator by [`rows`](#fc1b-rows) or [`filters`](#fc1b-filters) as [`seams`](#fc1b-seams) restricts them, [`star-operators`](#fc1b-star-operators) or `first-filled`, with those requests' own bounds;
-  - `filters`: beyond what `alone` requires, every value a filter reads is a literal or an unmarked, non-category read of a field of its candidate row that no computation targets, and at least one is such a read; anything else, `CurrentRepetition`, `Today`, `Now` and `BaseYear` included, is refused.
+  - `filters`: a filter combines its leaves only with the operators `alone`'s requests admit in a filter; beyond that, every leaf is a literal or an unmarked, non-category read, of value or of fill state, of a field of its candidate row that no computation targets, and at least one leaf is such a read; any other leaf, `CurrentRepetition`, `Today`, `Now` and `BaseYear` included, is refused.
 
   | Shape | Operators |
   |---|---|
