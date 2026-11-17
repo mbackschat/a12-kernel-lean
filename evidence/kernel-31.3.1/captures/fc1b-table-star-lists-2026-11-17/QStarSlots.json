@@ -110,6 +110,7 @@
             "computedFieldRelPath": "../F",
             "computationAlternatives": [
              {
+              "precondition": "CurrentRepetition(/Probe/S) <= 2",
               "operation": "0"
              }
             ],

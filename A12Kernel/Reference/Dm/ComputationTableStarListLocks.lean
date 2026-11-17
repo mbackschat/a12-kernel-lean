@@ -37,11 +37,12 @@ under `FieldFilled(A)`:
 The value targets `VFfL`, `VFfX`, `VFfMix`, `VFfFilt`, `VFfTwoSame` and `VFfTwoOther` compute first-filled lists
 themselves.
 
-`QStarSlots` places a declared-range scan's missing slots: beside `A`, a three-slot `S` whose `F` is `0` in every
-row and whose `W` is `[X] + [X]` bounded to 9, so a row whose `X` is 9 rejects `W`. Its `Slot{All,NotAll,Fnc}First`
+`QStarSlots` places a declared-range scan's missing slots: beside `A`, a three-slot `S` whose `F` is `0` in rows 1
+and 2 and empty in row 3, and whose `W` is `[X] + [X]` bounded to 9, so a row whose `X` is 9 rejects `W`. Its `Slot{All,NotAll,Fnc}First`
 tables read `S*/F` then `S*/W` under `AllFieldsFilled`, `NotAllFieldsFilled` and `FieldsNotCollectivelyFilled`, and
-`SlotAllLast` reads `S*/W` then `S*/F` under `AllFieldsFilled`. Over fewer than three rows, `F`'s missing slots read
-right after its own rows decide before any `W`; read after the whole stream they would let a rejected `W` abort. Full validation draws no finding on any row. Every row agrees with the Kernel's computed outcomes and
+`SlotAllLast` reads `S*/W` then `S*/F` under `AllFieldsFilled`. `F`'s empty row 3 or its first missing slot decides
+every `…First` scan before any `W`, over every document; missing slots read after the whole stream would instead let
+a rejected `W` abort over fewer than three rows. Full validation draws no finding on any row. Every row agrees with the Kernel's computed outcomes and
 formal-error channel on both strategies; each answer is then judged by Lean alone over the same run of the
 model. -/
 
@@ -85,10 +86,11 @@ private def starSlots : Option (List Answers × Bool) := do
 
 /-- `QStarSlots.json` agrees with the Kernel on every row. A star's missing declared slots follow its own rows
 before the next operand: no `…First` table aborts, though a rejected `W` lies in the stream behind `F`'s missing
-slots, and `SlotAllLast`, reading `W` first, does. -/
+slots, and `SlotAllLast`, reading `W` first, does. `F` is never filled in all three slots, so `AllFieldsFilled`
+never selects its first alternative and `NotAllFieldsFilled` always does. -/
 example : starSlots == some ([
-    answer true [true, true] true false false, answer true [true, true] true false false,
-    answer true [true, true] true false false, answer true [true, true] true false true], true) := by
+    answer true [false, true] false false false, answer true [true, false] true false false,
+    answer true [true, true] true false false, answer true [false, true] false false true], true) := by
   native_decide
 
 /-- `QStarLists.json` agrees with the Kernel on every row. Each list is scanned in authored order, each star in

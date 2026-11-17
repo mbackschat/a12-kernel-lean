@@ -105,6 +105,42 @@
    }
   },
   {
+   "name": "A-absent.S-0.0.9",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      },
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-9.9.9",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 9
+      },
+      {
+       "X": 9
+      },
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
    "name": "A-0.S-absent",
    "documentInline": {
     "Probe": {
@@ -200,6 +236,44 @@
       },
       {
        "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-0.0.9",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      },
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-9.9.9",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 9
+      },
+      {
+       "X": 9
+      },
+      {
+       "X": 9
       }
      ]
     }
