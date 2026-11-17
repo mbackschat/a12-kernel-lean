@@ -445,4 +445,22 @@ example : ["a\r\r\nb", "a\r\r\r\nb"].all (fun raw =>
     (changedPartialKeyLookup "a\r\r\nb" "a\r\nb" == some (some .empty)) = true := by
   native_decide
 
+private def ancestorOuter : RepeatableGroupDecl :=
+  { level := 1, path := ["F", "A"], repeatability := some 3, indexField := some 1 }
+
+private def ancestorInner : RepeatableGroupDecl :=
+  { level := 2, path := ["F", "A", "B"], repeatability := some 3, indexField := some 2 }
+
+private def ancestorField : FlatFieldDecl :=
+  { id := 3, name := "N", groupPath := ["F", "A", "B"], repeatableScope := [1, 2],
+    policy := { kind := .number { scale := 0, signed := true } } }
+
+/-- A declaration's indexed ancestors read outermost first, so the last is the nearest, even where the model
+lists the inner group before the outer: the reader lists groups in preorder, so no retained replay
+separates this order from the model's list order. -/
+example :
+    ({ fields := [ancestorField], repeatableGroups := [ancestorInner, ancestorOuter] } : FlatModel).indexedAncestorGroups
+      ancestorField = [ancestorOuter, ancestorInner] := by
+  native_decide
+
 end A12Kernel.Conformance.CheckedIndexColumn

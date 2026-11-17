@@ -139,12 +139,15 @@ structure GroupPresenceTables (model : FlatModel) where
   rowTables : Array (Array (Thunk (Array (List RowAddr))))
   rowTables_eq : rowTables = presenceTablesOf depth width slots model.presenceRowKey rows
 
-/-- The tables over `cells` and `rows`, sized by the model's deepest group path and the rows' deepest
-address; a slice beyond them is scanned. -/
+/-- The tables over `cells` and `rows`, sized by the model's deepest group path and the deeper of its
+deepest repeatable scope and the rows' deepest address; a slice beyond them is scanned. Sized by the rows
+alone, a group read below every instantiated row, such as at an implicit row, scanned the whole
+document (cold review of P4, 2026-11-17). -/
 def GroupPresenceTables.of (model : FlatModel) (cells : List CheckedCellPlacement) (rows : List RowAddr) :
     GroupPresenceTables model :=
   let depth := model.fields.foldl (fun deepest field => max deepest field.groupPath.length) 0 + 1
-  let width := rows.foldl (fun deepest row => max deepest row.path.length) 0 + 1
+  let scopeWidth := model.fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0
+  let width := rows.foldl (fun deepest row => max deepest row.path.length) scopeWidth + 1
   let slots := cells.length + rows.length + 1
   { cells, rows, depth, width, slots, slots_pos := by omega
     cellTables := presenceTablesOf depth width slots model.presenceCellKey cells, cellTables_eq := rfl

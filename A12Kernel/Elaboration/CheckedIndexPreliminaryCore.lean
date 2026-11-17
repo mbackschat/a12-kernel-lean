@@ -681,8 +681,10 @@ private theorem selectedAnswer_find (checked : CheckedDocument model) (field : F
         simpa [selectedThunks, List.find?_cons, miss] using this
 
 def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
+  -- Every nominated field, the non-repeatable nominations' among them: a `.single` keyed read missing
+  -- from the table derived its preliminary per read (cold review of P4, 2026-11-17).
   let entries := selectedThunks (Thunk.mk fun _ => checked.indexPreliminaryStage false)
-    (model.repeatableGroups.filterMap (·.indexField))
+    (model.repeatableGroups.filterMap (·.indexField) ++ model.nonrepeatableIndexFields.map (·.2))
   let slots := entries.length + 1
   let table := slotted slots (·.1) entries
   { get := fun field => selectedAnswer checked field ((table.getD (field % slots) []).find? (·.1 == field))

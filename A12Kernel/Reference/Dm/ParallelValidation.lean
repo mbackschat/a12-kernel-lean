@@ -568,11 +568,13 @@ def runValidationRule (world : World) (document : CheckedDocument model)
   | .ordinary rule => runRule world document rule registry
   | .parallel rule => do
       let preliminary ← document.applyFullIndexPreliminary |>.mapError (fun error => (repr error).pretty)
+      let fullView := FullScopePartialView.of preliminary.base
       let initial := rule.evalDocument preliminary (messageCache.map MessageIndexContext.known) registry (some world)
+        fullView
       let evaluated := match messageCache, initial with
         | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
             match preliminary.messageCacheContext with
-            | .ok cache => rule.evalDocument preliminary (some cache) registry (some world)
+            | .ok cache => rule.evalDocument preliminary (some cache) registry (some world) fullView
             | .error _ => initial
         | _, _ => initial
       let rows ← evaluated.mapError (fun error => (repr error).pretty)
