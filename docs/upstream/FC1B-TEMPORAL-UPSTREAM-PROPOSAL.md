@@ -25,7 +25,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | What is admitted, the world, and why it is sound | [FC1b `temporal`](../PLAN.md#q2-full-coverage-programme), FC2's `world` and `domains` | — |
 | A temporal read, a temporal target's stored form and its read back | [spec/05](../../spec/05-dates-and-time.md), [spec/09 §4](../../spec/09-computations.md#4-the-stored-form--a-computed-value-lands-as-a-string-in-the-targets-shape) | [`ComputationTableTemporalLocks`](../../A12Kernel/Reference/Dm/ComputationTableTemporalLocks.lean) |
 | A Date leaving the runtime range in a computation | [spec/05 §2.7](../../spec/05-dates-and-time.md#27-calendar-basis) and [§3.1](../../spec/05-dates-and-time.md#31-date), [SPEC-2026-11-15-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-15-04) | the same |
-| Controls | [temporal tables](../sources/kernel-31-calibration-probes.md#src-fc1b-table-temporal) | the same |
+| Controls | [temporal tables](../sources/fc1b-computation-table-probes.md#src-fc1b-table-temporal) | the same |
 
 In short:
 - `Today` is the clock's day in the model zone, `Now` the clock's instant. Q3's searched documents keep FC2's temporal domains, each temporal cell unfilled or holding a stored text the model's world admits.

@@ -24,7 +24,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | A suppressed calculation's outcome | [spec/09 §4.3](../../spec/09-computations.md#43-number-string-enumeration-and-custom-targets) | [`ComputationTableAdmissionLocks`](../../A12Kernel/Reference/Dm/ComputationTableAdmissionLocks.lean) |
 | A Confirm target | [spec/09 §1.4](../../spec/09-computations.md#14-wrong-kind-constants-and-field-sources) | the same |
 | A compute call's read of an index key, for gate 3 | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [SPEC-2026-11-14-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04) | the same |
-| Controls | [table-admission checkpoint](../sources/kernel-31-calibration-probes.md#src-fc1b-table-admission) | the same |
+| Controls | [table-admission checkpoint](../sources/fc1b-computation-table-probes.md#src-fc1b-table-admission) | the same |
 
 In short:
 - An authored rule constrains no table, and Q3's replay runs computations only, so Q3 stops judging authored rules by the profile's operator, shape and interpreter-support checks. It judges declarations as the generator's profile does, `indexRoles` aside, so a temporal declaration no table reads is admitted, while a table reading a temporal field keeps its `temporal field` refusal. The Kernel model check stays.

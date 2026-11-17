@@ -37,13 +37,25 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-17-01"></a>
+### SPEC-2026-11-17-01 — An operand list is scanned in authored order, one star after the other, measured
+
+- `status`: pending
+- `canonical`: [spec/02 A.4.1](../spec/02-logic-and-formal-errors.md#a41-operand-expansion)'s operand-list paragraph.
+- `delta`: Adds that a computation's field list is one stream in authored order, each operand's cells completed before the next's, a star's in row order and a filtered star's kept rows only, so two stars over one group are read star by star rather than row by row, and that the operators reading every cell reach every kept cell in either order.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [star-list tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists) and the [star-operator tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-operators)' `lists` row.
+- `acceptance`: a12-dmkits' interpreter agrees with the star-list capture's computed outcomes and operand errors.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-15-05"></a>
 ### SPEC-2026-11-15-05 — A computed `SumOfTerms` reads a row's term only where its filter keeps the row, measured
 
 - `status`: pending
 - `canonical`: [spec/07 §3.10](../spec/07-repetition-and-iteration.md#310-sumofterms)'s evaluation paragraph.
 - `delta`: Adds, for a computation, that the filter decides each row before its term is read, so a dropped row's rejected computed term leaves the sum computed while a kept row's aborts the computation.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [filter tables](sources/kernel-31-calibration-probes.md#src-fc1b-table-filters) (`terms`).
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [filter tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-filters) (`terms`).
 - `acceptance`: a12-dmkits' interpreter agrees with the filter-table capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
@@ -55,7 +67,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `status`: pending
 - `canonical`: [spec/05 §3.1](../spec/05-dates-and-time.md#31-date)'s runtime-instant paragraph.
 - `delta`: States as measured, where it was assumed, that a computation reaching a constructed Date whose model-zone midnight leaves the runtime range clears its target with `berechnungsWertFehler`, and adds that a precondition reaching it poisons its computation's scan and that under `Europe/Berlin` August 18 of 292278994 fails while August 17 constructs.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [temporal tables](sources/kernel-31-calibration-probes.md#src-fc1b-table-temporal) (`faults`).
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [temporal tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-temporal) (`faults`).
 - `acceptance`: a12-dmkits' interpreter agrees with the temporal-table capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
@@ -259,7 +271,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `status`: pending
 - `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s non-repeatable nomination paragraph, pointed to from [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s index-default staging.
 - `delta`: Adds that a non-repeatable nomination whose Enumeration declares an `sValue` draws no `mandatoryField` wherever that check would fire, in every instance of its group, each outer row's included; the `sValue` is read there; an absent or empty group instance is unaffected, an explicitly mandatory nomination receives no default, and a padded or blank `sValue` is staged as written, filled and equal to no value. A compute call counts as the nominating group's content only filled cells of fields some computation of the model references, statically: where the check fires there, the empty key draws `mandatoryField` among the operand errors and a read of it poisons, or under an `sValue` reads the `sValue`; elsewhere it reads as a clean empty, a Number as 0. A repeatable row below the nomination counts only when a computation references a field of its group, an empty row included, and a computed field never counts. The former wording had a computation read the field as a clean empty under every `sValue` and report the finding beside any other content.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [index-default checkpoint](sources/kernel-31-calibration-probes.md#src-fc3-index-default), [table admission](sources/kernel-31-calibration-probes.md#src-fc1b-table-admission) (`index`, `gate`) and [index layouts](sources/kernel-31-calibration-probes.md#src-fc1b-index-layouts).
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [index-default checkpoint](sources/kernel-31-calibration-probes.md#src-fc3-index-default), [table admission](sources/fc1b-computation-table-probes.md#src-fc1b-table-admission) (`index`, `gate`) and [index layouts](sources/fc1b-computation-table-probes.md#src-fc1b-index-layouts).
 - `acceptance`: a12-dmkits' interpreter agrees with the index-default capture's 34 rows, validation codes and computation outcomes, and with the table-admission capture's `QIndex`, `QIdxKind` and `Gate` and the two layout captures' computation outcomes and operand errors, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.

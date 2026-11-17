@@ -17,7 +17,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Which table, the questions, the searched documents, the result | [Q2-P12](../PLAN.md#q2-preparation-checklist) and FC1 `tables`, as FC1b `admission` leaves them | [`ComputationTableControlLocks`](../../A12Kernel/Reference/Dm/ComputationTableControlLocks.lean) |
 | What is admitted, and why it is sound | [FC1b `index`](../PLAN.md#q2-full-coverage-programme) | — |
 | An index's checks, and a compute call's read of a key | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [SPEC-2026-11-14-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04) | [`ComputationTableAdmissionLocks`](../../A12Kernel/Reference/Dm/ComputationTableAdmissionLocks.lean) |
-| Controls | [table admission](../sources/kernel-31-calibration-probes.md#src-fc1b-table-admission) `index`, [index layouts](../sources/kernel-31-calibration-probes.md#src-fc1b-index-layouts) | the same |
+| Controls | [table admission](../sources/fc1b-computation-table-probes.md#src-fc1b-table-admission) `index`, [index layouts](../sources/fc1b-computation-table-probes.md#src-fc1b-index-layouts) | the same |
 
 In short:
 - Q3's searched documents hold every index's generated checks, as Q2-P11's do: an instantiated row's key is filled and unique, and a fixed nomination's key is filled wherever its group holds content, as validation judges content.
