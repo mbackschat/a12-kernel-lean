@@ -1,6 +1,6 @@
 # FC1b: field lists holding a star in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal, the `lists` request of item FC1b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule); not yet sent. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `lists` request of item FC1b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261117T150833Z-fc1b-lists` at `ed8552652346a3b7a42d62d986a2af38289026cc`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 

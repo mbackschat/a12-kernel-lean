@@ -7,13 +7,15 @@ This is the cross-session resumption packet: the active programme, its open item
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
-- `in-flight`: FC1b `lists` is drafted and awaits its implementer dry run; `joins` (blocked on FC3c) and `containing` follow, as FC1b below states.
+- `in-flight`: FC1b `containing`, as FC1b below states; `joins` waits on FC3c.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `admission`: [proposal](upstream/FC1B-ADMISSION-UPSTREAM-PROPOSAL.md).
   - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
   - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
+  - FC1b `star-operators`: [proposal](upstream/FC1B-STAR-OPERATORS-UPSTREAM-PROPOSAL.md).
+  - FC1b `lists`: [proposal](upstream/FC1B-LISTS-UPSTREAM-PROPOSAL.md).
   - FC10: [proposal](upstream/FC10-UPSTREAM-PROPOSAL.md).
   - FC11: [proposal](upstream/FC11-UPSTREAM-PROPOSAL.md).
 - `owner-blocked`: [IV-P8b and IV-P8c](#interpreter-verification-checklist) wait for the owner's hand-off of their [proposal](upstream/INTERPRETER-COMPUTATION-LAWS-PROPOSAL.md).
@@ -90,7 +92,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `sent`: `admission`, `index`, `temporal`, `rows` and `filters`, each awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
   - `seams`: closed 2026-11-15: the owner asked that the sent `rows` and `filters` requests leave no seam unguarded; both proposals now carry the [`seams`](MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) controls and operator restriction and await the handback.
   - `star-operators`: the [operators over a star](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) the `rows` and `filters` requests leave refused, with controls captured, their answers judged and locked; its [proposal](upstream/FC1B-STAR-OPERATORS-UPSTREAM-PROPOSAL.md), narrowed to single-star field lists, is sent and awaits a handback.
-  - `lists`: a field list holding a star beside other operands, and `FirstFilledValue` over an unfiltered star alone ([`lists`](MODEL-ANALYSIS-CONTRACT.md#fc1b-lists)), with controls captured and locked ([star lists](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists)); its [proposal](upstream/FC1B-LISTS-UPSTREAM-PROPOSAL.md) awaits its implementer dry run.
+  - `lists`: a field list holding a star beside other operands, and `FirstFilledValue` over an unfiltered star alone ([`lists`](MODEL-ANALYSIS-CONTRACT.md#fc1b-lists)), with controls captured and locked ([star lists](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists)); its [proposal](upstream/FC1B-LISTS-UPSTREAM-PROPOSAL.md) is sent and awaits a handback.
   - `joins`: blocked on FC3c.
   - `containing`: a group-presence operator or group count over a group the replay places a probe in or an ancestor of one; it needs a replay that leaves every original group's content and the original schedule unchanged, measured first.
 - [x] `FC2 dates and times` (56): closed 2026-11-14; accepted by the [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b); contract [FC2](MODEL-ANALYSIS-CONTRACT.md#fc2-dates-and-times).
