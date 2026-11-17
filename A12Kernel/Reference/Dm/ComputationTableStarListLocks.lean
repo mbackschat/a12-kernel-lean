@@ -31,6 +31,8 @@ under `FieldFilled(A)`:
 | `Two{Any,Ff}OtherLast`, `…First` | `T*/L` and `R*/X`, either first | both abort, `R*/X` first only where `R` holds no filled `X` |
 | `{Sum,Count,Min,Max,Diff}MixFirst`, `SumTwoOther` | `Sum`, `NumberOfFilledFields`, `MinValue`, `MaxValue` or `NumberOfDifferentValues` over `A` then `T*/L`; `Sum(R*/X, T*/L)` | each reads every cell, so each aborts behind a decided earlier operand |
 | `Filt{Sum,Count,Min,Max}KeepFirst`, `…DropFirst` | the same four over `A` then `KEEP` or `DROP` | a kept row 3 aborts, a dropped one never |
+| `ThreeAnyMid`, `ThreeAnyLast` | `AtLeastOneFieldFilled` over `R*/X`, `T*/L` and `A`, or `R*/X`, `A` and `T*/L` | three operands: only `A` after `T*/L` lets the scan reach row 3 |
+| `FiltTwoKeep`, `FiltTwoDrop` | `AtLeastOneFieldFilled` over `KEEP` or `DROP`, then `T*/Z` | a filtered star before an unfiltered one: only a kept row 3 is reached |
 
 The value targets `VFfL`, `VFfX`, `VFfMix`, `VFfFilt`, `VFfTwoSame` and `VFfTwoOther` compute first-filled lists
 themselves. Full validation draws no finding on any row. Every row agrees with the Kernel's computed outcomes and
@@ -50,7 +52,8 @@ private def tables : List String :=
     "TwoAllSameFirst", "TwoNotAllSameLast", "TwoNotAllSameFirst", "TwoUniqSameLast", "TwoUniqSameFirst",
     "SumMixFirst", "CountMixFirst", "MinMixFirst", "MaxMixFirst", "DiffMixFirst", "SumTwoOther",
     "FiltSumKeepFirst", "FiltSumDropFirst", "FiltCountKeepFirst", "FiltCountDropFirst", "FiltMinKeepFirst",
-    "FiltMinDropFirst", "FiltMaxKeepFirst", "FiltMaxDropFirst"]
+    "FiltMinDropFirst", "FiltMaxKeepFirst", "FiltMaxDropFirst", "ThreeAnyMid", "ThreeAnyLast", "FiltTwoKeep",
+    "FiltTwoDrop"]
 
 /-- The tables' answers, and whether every target follows its scan, from one agreeing run. -/
 private def starLists : Option (List Answers × Bool) := do
@@ -66,7 +69,7 @@ private def starLists : Option (List Answers × Bool) := do
 row order and one star after the other: a `…Last` table whose star of `T` reaches row 3 first aborts and its
 `…First` twin does not, unless the earlier operand cannot decide, as `MoreThanOneFieldFilled` after `A`, `R*/X`
 over an `R` without a filled `X`, or `FieldsNotCollectivelyFilled`'s fresh second scan; an operator reading every
-cell aborts in either order; a filter dropping row 3 keeps every scan from it. An absent `T` leaves `FfStop`'s first
+cell aborts in either order; a filter dropping row 3 keeps every scan from it, a third operand and an unfiltered star after it included. An absent `T` leaves `FfStop`'s first
 alternative holding, so it never selects its second. -/
 example : starLists == some ([
     answer true [true, false] true false false, answer true [true, true] true false true,
@@ -92,7 +95,9 @@ example : starLists == some ([
     answer true [true, false] true false true, answer true [true, false] true false false,
     answer true [true, false] true false true, answer true [true, false] true false false,
     answer true [true, false] true false true, answer true [true, false] true false false,
-    answer true [true, false] true false true, answer true [true, false] true false false],
+    answer true [true, false] true false true, answer true [true, false] true false false,
+    answer true [true, false] true false true, answer true [true, false] true false false,
+    answer true [true, true] true false true, answer true [true, true] true false false],
     true) := by
   native_decide
 

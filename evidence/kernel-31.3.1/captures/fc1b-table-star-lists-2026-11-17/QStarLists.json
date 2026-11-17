@@ -11510,6 +11510,946 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/ThreeAnyMidT",
+        "name": "ThreeAnyMidT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidComp",
+        "name": "ThreeAnyMidComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(R*/X, T*/L, A)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyMidGuard",
+        "name": "ThreeAnyMidGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidGuardComp",
+        "name": "ThreeAnyMidGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyMidGuardS",
+        "name": "ThreeAnyMidGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidGuardSComp",
+        "name": "ThreeAnyMidGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[ThreeAnyMidGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyMidAlt1",
+        "name": "ThreeAnyMidAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidAlt1Comp",
+        "name": "ThreeAnyMidAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(R*/X, T*/L, A)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyMidAlt1S",
+        "name": "ThreeAnyMidAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidAlt1SComp",
+        "name": "ThreeAnyMidAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[ThreeAnyMidAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyMidAlt2",
+        "name": "ThreeAnyMidAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidAlt2Comp",
+        "name": "ThreeAnyMidAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyMidAlt2S",
+        "name": "ThreeAnyMidAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyMidAlt2SComp",
+        "name": "ThreeAnyMidAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyMidAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[ThreeAnyMidAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyMidAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastT",
+        "name": "ThreeAnyLastT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastComp",
+        "name": "ThreeAnyLastComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(R*/X, A, T*/L)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastGuard",
+        "name": "ThreeAnyLastGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastGuardComp",
+        "name": "ThreeAnyLastGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastGuardS",
+        "name": "ThreeAnyLastGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastGuardSComp",
+        "name": "ThreeAnyLastGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[ThreeAnyLastGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastAlt1",
+        "name": "ThreeAnyLastAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastAlt1Comp",
+        "name": "ThreeAnyLastAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(R*/X, A, T*/L)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastAlt1S",
+        "name": "ThreeAnyLastAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastAlt1SComp",
+        "name": "ThreeAnyLastAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[ThreeAnyLastAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastAlt2",
+        "name": "ThreeAnyLastAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastAlt2Comp",
+        "name": "ThreeAnyLastAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/ThreeAnyLastAlt2S",
+        "name": "ThreeAnyLastAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/ThreeAnyLastAlt2SComp",
+        "name": "ThreeAnyLastAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../ThreeAnyLastAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[ThreeAnyLastAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ThreeAnyLastAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepT",
+        "name": "FiltTwoKeepT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepComp",
+        "name": "FiltTwoKeepComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(T*/L Having [T/X] > 4, T*/Z)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepGuard",
+        "name": "FiltTwoKeepGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepGuardComp",
+        "name": "FiltTwoKeepGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepGuardS",
+        "name": "FiltTwoKeepGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepGuardSComp",
+        "name": "FiltTwoKeepGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FiltTwoKeepGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepAlt1",
+        "name": "FiltTwoKeepAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepAlt1Comp",
+        "name": "FiltTwoKeepAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(T*/L Having [T/X] > 4, T*/Z)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepAlt1S",
+        "name": "FiltTwoKeepAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepAlt1SComp",
+        "name": "FiltTwoKeepAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FiltTwoKeepAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepAlt2",
+        "name": "FiltTwoKeepAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepAlt2Comp",
+        "name": "FiltTwoKeepAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoKeepAlt2S",
+        "name": "FiltTwoKeepAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoKeepAlt2SComp",
+        "name": "FiltTwoKeepAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoKeepAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FiltTwoKeepAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoKeepAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropT",
+        "name": "FiltTwoDropT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropComp",
+        "name": "FiltTwoDropComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(T*/L Having [T/X] < 5, T*/Z)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropGuard",
+        "name": "FiltTwoDropGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropGuardComp",
+        "name": "FiltTwoDropGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropGuardS",
+        "name": "FiltTwoDropGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropGuardSComp",
+        "name": "FiltTwoDropGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[FiltTwoDropGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropAlt1",
+        "name": "FiltTwoDropAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropAlt1Comp",
+        "name": "FiltTwoDropAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldFilled(T*/L Having [T/X] < 5, T*/Z)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropAlt1S",
+        "name": "FiltTwoDropAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropAlt1SComp",
+        "name": "FiltTwoDropAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[FiltTwoDropAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropAlt2",
+        "name": "FiltTwoDropAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropAlt2Comp",
+        "name": "FiltTwoDropAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/FiltTwoDropAlt2S",
+        "name": "FiltTwoDropAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FiltTwoDropAlt2SComp",
+        "name": "FiltTwoDropAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../FiltTwoDropAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[FiltTwoDropAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FiltTwoDropAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/VFfL",
         "name": "VFfL",
         "Field": {
