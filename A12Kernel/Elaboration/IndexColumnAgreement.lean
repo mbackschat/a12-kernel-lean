@@ -12,7 +12,8 @@ public section
 
 A selected preliminary's defaults and findings, and the index column read through it, depend on a document
 only through its source and its placements at index-field addresses, provided the model nominates no index
-field in a non-repeatable group, whose generated check reads the nominating group's other content. A
+field in a non-repeatable group: such a nomination's findings read the nominating group's other content, and
+the hypothesis excludes those models wholesale. A
 computation never writes an index field (spec/09 §1, `MVK_ERROR_INDEX_AS_CALCULATED_FIELD`), so each step of a
 run reads the column its run's input holds. -/
 

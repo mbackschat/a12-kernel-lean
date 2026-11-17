@@ -162,7 +162,7 @@ def evalRepetitionNotUniqueRow
     else
       { row := target.row, verdict := .notFired, cluster := [] }
 
-/-- Evaluate every explicit row against the same branch-independent relation without consulting a surrounding Boolean branch. This direct definition recomputes the extensional cluster per target; an optimized cache is a later refinement target. Ordinary `Verdict.conj`/`disj` composition happens only afterward. -/
+/-- Evaluate every explicit row against the same branch-independent relation without consulting a surrounding Boolean branch. This direct definition recomputes the extensional cluster per target; its compiled form files the keys by slot (`evalRepetitionNotUnique_eq_fast`). Ordinary `Verdict.conj`/`disj` composition happens only afterward. -/
 def evalRepetitionNotUnique
     (rows : List ResolvedRepetitionKeyRow) :
     List RepetitionNotUniqueResult :=

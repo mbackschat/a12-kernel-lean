@@ -355,8 +355,7 @@ def FlatModel.repeatableIndexFieldSet (model : FlatModel) :
     simp⟩
 
 /-- The selected preliminaries of `checked`, a document agreeing with `base` on every repeatable index field,
-answering those fields from `base`'s, derived once. The other fields, and every field of a model nominating
-an index in a non-repeatable group, are derived from `checked` per read. -/
+answering those fields from `base`'s, derived once. The other fields are derived from `checked` per read. -/
 def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
     (agree : base.AgreeOn model.repeatableIndexField checked) (nominated : model.nonrepeatableIndexFields = [])
     (indexFields : {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field})

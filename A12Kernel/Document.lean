@@ -40,6 +40,10 @@ def RowAddr.slotKey (row : RowAddr) : Nat := (hash (row.group, row.path)).toNat
 /-- The slot key of a row's level and parent path. -/
 def RowAddr.parentKey (row : RowAddr) : Nat := (hash (row.group, row.path.dropLast)).toNat
 
+/-- Each prefix of the row's path, paired with its level. -/
+def RowAddr.prefixes (row : RowAddr) : List (RepeatableLevel × List Nat) :=
+  (List.range (row.path.length + 1)).map fun length => (row.group, row.path.take length)
+
 /-- A value derived from the structure that carries it, kept only for speed. Every two caches of a type are
 equal, so a cache never distinguishes two documents, and `read` returns the answer it stands for whatever
 the cache holds. -/
@@ -121,18 +125,24 @@ structure RowTable where
   byParent_eq : byParent.get = slotted slots RowAddr.parentKey rows
   /-- Each level's shape, built when first read. -/
   shapes : Thunk (Array (List (LevelShape rows)))
+  /-- Each level-and-prefix pair the rows' paths hold, for whether a level has a row below one address;
+  built when first read. -/
+  byPrefix : Thunk (Array (List (RepeatableLevel × List Nat)))
+  byPrefix_eq : byPrefix.get = slotted slots (fun entry => (hash entry).toNat) (rows.flatMap RowAddr.prefixes)
 
 namespace RowTable
 
 def of (rows : List RowAddr) : RowTable :=
   let slots := rows.length + 1
+  let byLevel := slotted slots (·.group) rows
+  let byAddress := slotted slots RowAddr.slotKey rows
   { rows, slots, slots_pos := Nat.succ_pos _
-    byLevel := slotted slots (·.group) rows, byLevel_eq := rfl
-    byAddress := slotted slots RowAddr.slotKey rows, byAddress_eq := rfl
+    byLevel, byLevel_eq := rfl
+    byAddress, byAddress_eq := rfl
     byParent := Thunk.mk fun _ => slotted slots RowAddr.parentKey rows, byParent_eq := rfl
+    byPrefix := Thunk.mk fun _ => slotted slots (fun entry => (hash entry).toNat) (rows.flatMap RowAddr.prefixes)
+    byPrefix_eq := rfl
     shapes := Thunk.mk fun _ =>
-      let byLevel := slotted slots (·.group) rows
-      let byAddress := slotted slots RowAddr.slotKey rows
       let byPath := slotted slots (fun row => (hash row.path).toNat) rows
       let levels := byLevel.toList.flatMap fun slot => (slot.map (·.group)).eraseDups
       let shapeOf (level : RepeatableLevel) : LevelShape rows :=
@@ -353,6 +363,46 @@ def rowsUnderFast (document : Document) (level : RepeatableLevel) (parent : List
 @[csimp] theorem rowsUnder_eq_fast : @rowsUnder = @rowsUnderFast := by
   funext document level parent
   rw [rowsUnderFast, Cache.read_eq, rowsUnder]
+
+/-- Whether a row at `level` lies at or below the address `pathPrefix`. -/
+def hasRowWithPrefix (document : Document) (level : RepeatableLevel) (pathPrefix : List Nat) : Bool :=
+  (document.rowsAtLevel level).any fun row => pathPrefix.isPrefixOf row.path
+
+private theorem contains_prefixes (rows : List RowAddr) (level : RepeatableLevel) (pathPrefix : List Nat) :
+    (rows.flatMap RowAddr.prefixes).contains (level, pathPrefix) =
+      (rows.filter (·.group == level)).any fun row => pathPrefix.isPrefixOf row.path := by
+  rw [Bool.eq_iff_iff, List.contains_iff_mem, List.any_eq_true]
+  simp only [List.mem_flatMap, RowAddr.prefixes, List.mem_map, List.mem_range, Prod.mk.injEq, List.mem_filter,
+    beq_iff_eq, List.isPrefixOf_iff_prefix]
+  constructor
+  · rintro ⟨row, member, length, _, grouped, taken⟩
+    exact ⟨row, ⟨member, grouped⟩, taken ▸ List.take_prefix _ _⟩
+  · rintro ⟨row, ⟨member, grouped⟩, prefixed⟩
+    refine ⟨row, member, pathPrefix.length, ?_, grouped, ?_⟩
+    · have := prefixed.length_le
+      omega
+    · exact (List.prefix_iff_eq_take.mp prefixed).symm
+
+/-- `hasRowWithPrefix` read from the row table's prefix pairs: a group's presence below a row read per row
+scanned every row of the group's levels, the parents squared (cold review of P4, 2026-11-17). -/
+def hasRowWithPrefixFast (document : Document) (level : RepeatableLevel) (pathPrefix : List Nat) : Bool :=
+  document.rowTable.read
+    (fun table =>
+      if table.get.BuiltFrom document.instantiatedRows then
+        (table.get.byPrefix.get.getD ((hash (level, pathPrefix)).toNat % table.get.slots) []).contains
+          (level, pathPrefix)
+      else document.hasRowWithPrefix level pathPrefix)
+    (fun _ => document.hasRowWithPrefix level pathPrefix) (by
+      intro table
+      split
+      · next built =>
+          rw [table.get.byPrefix_eq, slotted_contains _ table.get.slots_pos, built, contains_prefixes]
+          rfl
+      · rfl)
+
+@[csimp] theorem hasRowWithPrefix_eq_fast : @hasRowWithPrefix = @hasRowWithPrefixFast := by
+  funext document level pathPrefix
+  rw [hasRowWithPrefixFast, Cache.read_eq]
 
 /-- A test of the rows at some levels is a test of each level's rows. -/
 theorem any_rowsAtLevel (document : Document) (levels : List RepeatableLevel) (holds : RowAddr → Bool) :

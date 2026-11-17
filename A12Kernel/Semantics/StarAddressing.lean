@@ -376,7 +376,8 @@ private def validateRows (document : Document) :
     else
       none
 
-/-- `coordinatesAt` over the rows at `level`. -/
+/-- `coordinatesAt` over the rows directly below `parent` at `level`; their prefix test and single-step
+match always hold for those rows and stay only to keep the equality proof structural. -/
 @[no_expose] def coordinatesAtFast (document : Document) (level : RepeatableLevel) (parent : List Nat) : List Nat :=
   (document.rowsUnder level parent).filterMap fun row =>
     if row.path.take parent.length == parent then
