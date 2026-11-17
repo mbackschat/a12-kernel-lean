@@ -1,0 +1,1092 @@
+{
+ "header": {
+  "id": "QStarSlots_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QStarSlots_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/S",
+        "name": "S",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/S/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/S/F",
+           "name": "F",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/S/W",
+           "name": "W",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/S/FComp",
+           "name": "FComp",
+           "Computation": {
+            "computedFieldRelPath": "../F",
+            "computationAlternatives": [
+             {
+              "operation": "0"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "FComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/S/WComp",
+           "name": "WComp",
+           "Computation": {
+            "computedFieldRelPath": "../W",
+            "computationAlternatives": [
+             {
+              "operation": "[X] + [X]"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "WComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstT",
+        "name": "SlotAllFirstT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstComp",
+        "name": "SlotAllFirstComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstT",
+         "computationAlternatives": [
+          {
+           "precondition": "AllFieldsFilled(S*/F, S*/W)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstGuard",
+        "name": "SlotAllFirstGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstGuardComp",
+        "name": "SlotAllFirstGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstGuardS",
+        "name": "SlotAllFirstGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstGuardSComp",
+        "name": "SlotAllFirstGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotAllFirstGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstAlt1",
+        "name": "SlotAllFirstAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstAlt1Comp",
+        "name": "SlotAllFirstAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AllFieldsFilled(S*/F, S*/W)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstAlt1S",
+        "name": "SlotAllFirstAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstAlt1SComp",
+        "name": "SlotAllFirstAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotAllFirstAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstAlt2",
+        "name": "SlotAllFirstAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstAlt2Comp",
+        "name": "SlotAllFirstAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllFirstAlt2S",
+        "name": "SlotAllFirstAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllFirstAlt2SComp",
+        "name": "SlotAllFirstAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllFirstAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotAllFirstAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllFirstAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstT",
+        "name": "SlotNotAllFirstT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstComp",
+        "name": "SlotNotAllFirstComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstT",
+         "computationAlternatives": [
+          {
+           "precondition": "NotAllFieldsFilled(S*/F, S*/W)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstGuard",
+        "name": "SlotNotAllFirstGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstGuardComp",
+        "name": "SlotNotAllFirstGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstGuardS",
+        "name": "SlotNotAllFirstGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstGuardSComp",
+        "name": "SlotNotAllFirstGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotNotAllFirstGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstAlt1",
+        "name": "SlotNotAllFirstAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstAlt1Comp",
+        "name": "SlotNotAllFirstAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NotAllFieldsFilled(S*/F, S*/W)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstAlt1S",
+        "name": "SlotNotAllFirstAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstAlt1SComp",
+        "name": "SlotNotAllFirstAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotNotAllFirstAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstAlt2",
+        "name": "SlotNotAllFirstAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstAlt2Comp",
+        "name": "SlotNotAllFirstAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotNotAllFirstAlt2S",
+        "name": "SlotNotAllFirstAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotNotAllFirstAlt2SComp",
+        "name": "SlotNotAllFirstAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotNotAllFirstAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotNotAllFirstAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotNotAllFirstAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstT",
+        "name": "SlotFncFirstT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstComp",
+        "name": "SlotFncFirstComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstT",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldsNotCollectivelyFilled(S*/F, S*/W)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstGuard",
+        "name": "SlotFncFirstGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstGuardComp",
+        "name": "SlotFncFirstGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstGuardS",
+        "name": "SlotFncFirstGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstGuardSComp",
+        "name": "SlotFncFirstGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotFncFirstGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstAlt1",
+        "name": "SlotFncFirstAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstAlt1Comp",
+        "name": "SlotFncFirstAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldsNotCollectivelyFilled(S*/F, S*/W)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstAlt1S",
+        "name": "SlotFncFirstAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstAlt1SComp",
+        "name": "SlotFncFirstAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotFncFirstAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstAlt2",
+        "name": "SlotFncFirstAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstAlt2Comp",
+        "name": "SlotFncFirstAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotFncFirstAlt2S",
+        "name": "SlotFncFirstAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotFncFirstAlt2SComp",
+        "name": "SlotFncFirstAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotFncFirstAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotFncFirstAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotFncFirstAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastT",
+        "name": "SlotAllLastT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastComp",
+        "name": "SlotAllLastComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastT",
+         "computationAlternatives": [
+          {
+           "precondition": "AllFieldsFilled(S*/W, S*/F)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastGuard",
+        "name": "SlotAllLastGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastGuardComp",
+        "name": "SlotAllLastGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastGuardComp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastGuardS",
+        "name": "SlotAllLastGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastGuardSComp",
+        "name": "SlotAllLastGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotAllLastGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastAlt1",
+        "name": "SlotAllLastAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastAlt1Comp",
+        "name": "SlotAllLastAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AllFieldsFilled(S*/W, S*/F)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastAlt1S",
+        "name": "SlotAllLastAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastAlt1SComp",
+        "name": "SlotAllLastAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotAllLastAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastAlt2",
+        "name": "SlotAllLastAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastAlt2Comp",
+        "name": "SlotAllLastAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "FieldFilled(A)"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/SlotAllLastAlt2S",
+        "name": "SlotAllLastAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/SlotAllLastAlt2SComp",
+        "name": "SlotAllLastAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../SlotAllLastAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[SlotAllLastAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SlotAllLastAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

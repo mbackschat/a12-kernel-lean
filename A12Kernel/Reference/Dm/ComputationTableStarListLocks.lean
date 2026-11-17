@@ -35,7 +35,13 @@ under `FieldFilled(A)`:
 | `FiltTwoKeep`, `FiltTwoDrop` | `AtLeastOneFieldFilled` over `KEEP` or `DROP`, then `T*/Z` | a filtered star before an unfiltered one: only a kept row 3 is reached |
 
 The value targets `VFfL`, `VFfX`, `VFfMix`, `VFfFilt`, `VFfTwoSame` and `VFfTwoOther` compute first-filled lists
-themselves. Full validation draws no finding on any row. Every row agrees with the Kernel's computed outcomes and
+themselves.
+
+`QStarSlots` places a declared-range scan's missing slots: beside `A`, a three-slot `S` whose `F` is `0` in every
+row and whose `W` is `[X] + [X]` bounded to 9, so a row whose `X` is 9 rejects `W`. Its `Slot{All,NotAll,Fnc}First`
+tables read `S*/F` then `S*/W` under `AllFieldsFilled`, `NotAllFieldsFilled` and `FieldsNotCollectivelyFilled`, and
+`SlotAllLast` reads `S*/W` then `S*/F` under `AllFieldsFilled`. Over fewer than three rows, `F`'s missing slots read
+right after its own rows decide before any `W`; read after the whole stream they would let a rejected `W` abort. Full validation draws no finding on any row. Every row agrees with the Kernel's computed outcomes and
 formal-error channel on both strategies; each answer is then judged by Lean alone over the same run of the
 model. -/
 
@@ -64,6 +70,26 @@ private def starLists : Option (List Answers × Bool) := do
   let answers ← tables.mapM (answersOver all ·)
   let follows ← (tables.map (followsScanOver all ·)).mapM id
   pure (answers, follows.all id)
+
+private def slotTables : List String := ["SlotAllFirst", "SlotNotAllFirst", "SlotFncFirst", "SlotAllLast"]
+
+/-- `QStarSlots`' answers, and whether every target follows its scan, from one agreeing run. -/
+private def starSlots : Option (List Answers × Bool) := do
+  let all ← agreedOutcomes
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-star-lists-2026-11-17/QStarSlots.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-star-lists-2026-11-17/request-QStarSlots.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-star-lists-2026-11-17/artifact-QStarSlots.json")
+  let answers ← slotTables.mapM (answersOver all ·)
+  let follows ← (slotTables.map (followsScanOver all ·)).mapM id
+  pure (answers, follows.all id)
+
+/-- `QStarSlots.json` agrees with the Kernel on every row. A star's missing declared slots follow its own rows
+before the next operand: no `…First` table aborts, though a rejected `W` lies in the stream behind `F`'s missing
+slots, and `SlotAllLast`, reading `W` first, does. -/
+example : starSlots == some ([
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false true], true) := by
+  native_decide
 
 /-- `QStarLists.json` agrees with the Kernel on every row. Each list is scanned in authored order, each star in
 row order and one star after the other: a `…Last` table whose star of `T` reaches row 3 first aborts and its

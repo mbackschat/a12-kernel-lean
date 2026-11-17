@@ -1,0 +1,209 @@
+{
+ "model": "QStarSlots.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "A-absent.S-absent",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "A-absent.S-0",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-9",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-0.0",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-9.0",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 9
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-0.9",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-absent.S-0.0.0",
+   "documentInline": {
+    "Probe": {
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-absent",
+   "documentInline": {
+    "Probe": {
+     "A": 0
+    }
+   }
+  },
+  {
+   "name": "A-0.S-0",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-9",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-0.0",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-9.0",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 9
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-0.9",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "A-0.S-0.0.0",
+   "documentInline": {
+    "Probe": {
+     "A": 0,
+     "S": [
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      },
+      {
+       "X": 0
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
