@@ -229,4 +229,31 @@ example : errorOf ((FlatCondition.tokenValueList .no [.string { id := 10 }]
     (.fields [.string { id := 11 }]) .membership).checkAgainstValidatedModel model ["Order"] (by rfl)) =
     some .incoherentCore := by native_decide
 
+private def thirdDecl : FlatFieldDecl :=
+  { id := 12, groupPath := ["Order"], name := "Third", policy := { kind := .string } }
+
+private def memberModel : FlatModel := { fields := [textDecl, peerDecl, thirdDecl] }
+
+/-- Scalar `NotIncluded(Text, [first], [second])`, the members read in that order. -/
+private def notIncluded (first second : FieldId) : FlatCondition :=
+  .tokenValueList .notAll [.string { id := 10 }]
+    (.fields [.string { id := first }, .string { id := second }]) .membership
+
+/-- `Text` and `Third` hold `A`, `Peer` is empty. -/
+private def emptyPeer (third : RawCell) : FlatContext :=
+  memberModel.checkContext
+    { read := fun id => if id == 10 then .parsed (.str "A") else if id == 12 then third else .empty }
+
+/- A String subject without an available match is decided by its first member that is not present
+([PMem](../../evidence/kernel-31.3.1/captures/fc10-scalar-membership-2026-11-17/MANIFEST.sha256)): an
+empty `Peer` first fires an omission though `Third`, read later, is uncovered or malformed, and an
+unavailable `Third` first makes it UNKNOWN. A matching `Third` still decides it after the empty `Peer`. -/
+example : (notIncluded 11 12).evalSelected (emptyPeer (.parsed (.str "A"))) (· != 12) =
+      .fired .omission ∧
+    (notIncluded 12 11).evalSelected (emptyPeer (.parsed (.str "A"))) (· != 12) = .unknown ∧
+    (notIncluded 11 12).evalSelected (emptyPeer (.rejected .malformed)) = .fired .omission ∧
+    (notIncluded 12 11).evalSelected (emptyPeer (.rejected .malformed)) = .unknown ∧
+    (notIncluded 11 12).evalSelected (emptyPeer (.parsed (.str "A"))) = .notFired := by
+  native_decide
+
 end A12Kernel.Conformance.FlatStringValueList

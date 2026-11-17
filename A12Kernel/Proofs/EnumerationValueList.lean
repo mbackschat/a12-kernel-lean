@@ -117,7 +117,8 @@ theorem flatTokenValueList_allIrrelevant
         | .no => .unknown
         | .notAll => .notFired := by
   cases quantifier <;> cases values <;>
-    simp [FlatCondition.evalSelected, selectedFlatTokenValueListSide,
+    simp [FlatCondition.evalSelected, evalFlatTokenValueList,
+      FlatTokenValueSide.orderedMembers?, selectedFlatTokenValueListSide,
       FlatTokenValueSide.resolveSelected, ValueListQuantifier.evalClassified,
       evalClassifiedValueListAtLeastOne, evalClassifiedValueListNo,
       evalClassifiedValueListNotAll, ResolvedValueListQuantifierSide.hasUnknown,
@@ -136,7 +137,7 @@ theorem flatTokenValueMembership_empty
       context true = .notFired := by
   simp only [FlatCondition.evalFull, Bool.true_or, ↓reduceIte,
     FlatCondition.evalSelected, ConditionTree.evalVerdict,
-    FlatConditionLeaf.evalSelected]
+    FlatConditionLeaf.evalSelected, evalFlatTokenValueList, FlatTokenValueSide.orderedMembers?]
   rw [selectedFlatTokenValueListSide_full,
     flatTokenValueSide_resolveSelected_full]
   cases op <;>
@@ -160,7 +161,7 @@ theorem flatEnumerationValueList_no_empty
     ConditionTree.evalBool, FlatConditionLeaf.canFireOnEmpty,
     ValueListQuantifier.canFireOnEmpty, Bool.false_or, ↓reduceIte,
     FlatCondition.evalSelected, ConditionTree.evalVerdict,
-    FlatConditionLeaf.evalSelected]
+    FlatConditionLeaf.evalSelected, evalFlatTokenValueList, FlatTokenValueSide.orderedMembers?]
   rw [selectedFlatTokenValueListSide_full,
     flatTokenValueSide_resolveSelected_full]
   simp [ValueListQuantifier.evalClassified, evalClassifiedValueListNo,

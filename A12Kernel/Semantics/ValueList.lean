@@ -338,6 +338,30 @@ def evalClassifiedValueListNotAll
   else
     .notFired
 
+/-- Scalar `NotIncluded` over a String or Enumeration subject against field members ([spec/06
+B.4](../../spec/06-strings-and-enumerations.md#b4-scalar-membership-is-a-singleton-specialization-not-boolean-negation-)).
+A present member equal to the subject leaves it unfired wherever that member stands. Otherwise the first
+member that is not present decides: an empty one fires it as an omission and an unavailable one makes it
+UNKNOWN, so an unavailable member after an empty one is never reached. `none` is a member the partial call
+leaves uncovered. A Number subject keeps `NotAll`'s rule, under which any unavailable member makes the
+result UNKNOWN. That a match after an unavailable member leaves it unfired rather than UNKNOWN is not
+message-observable: validation reports neither. -/
+def evalTokenNotIncluded (subject : ResolvedValueListQuantifierSide .token)
+    (members : List (Option (ValueListCell .token))) : Verdict :=
+  let matched (value : ValueListAtom .token) : Bool :=
+    members.any fun
+      | some (.present member) => ValueListAtom.equal value member
+      | _ => false
+  if !subject.hasPresent then
+    .notFired
+  else if subject.side.cells.any (fun | .present value => matched value | _ => false) then
+    .notFired
+  else
+    match members.find? (fun | some (.present _) => false | _ => true) with
+    | some (some .empty) => .fired .omission
+    | some _ => .unknown
+    | none => .fired .value
+
 /-- `AtLeastOne` over an ordinary resolved side is the full-relevance specialization of the shared classified core. -/
 def evalValueListAtLeastOne
     (fields values : ResolvedValueListSide kind) : Verdict :=

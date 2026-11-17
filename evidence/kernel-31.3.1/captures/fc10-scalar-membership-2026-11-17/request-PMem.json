@@ -1,0 +1,350 @@
+{
+ "model": "PMem.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "uEmpty.all",
+   "documentInline": {
+    "P": {
+     "Subj": "X",
+     "Hit": "X",
+     "NSubj": 1,
+     "NHit": 1,
+     "NM": 1.5,
+     "QSubj": "X",
+     "QHit": "X",
+     "QM": "Z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Subj"
+    },
+    {
+     "path": "/P/Hit"
+    },
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/U"
+    },
+    {
+     "path": "/P/NSubj"
+    },
+    {
+     "path": "/P/NHit"
+    },
+    {
+     "path": "/P/NE"
+    },
+    {
+     "path": "/P/NU"
+    },
+    {
+     "path": "/P/NM"
+    },
+    {
+     "path": "/P/QSubj"
+    },
+    {
+     "path": "/P/QHit"
+    },
+    {
+     "path": "/P/QE"
+    },
+    {
+     "path": "/P/QU"
+    },
+    {
+     "path": "/P/QM"
+    }
+   ]
+  },
+  {
+   "name": "uEmpty.noU",
+   "documentInline": {
+    "P": {
+     "Subj": "X",
+     "Hit": "X",
+     "NSubj": 1,
+     "NHit": 1,
+     "NM": 1.5,
+     "QSubj": "X",
+     "QHit": "X",
+     "QM": "Z"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Subj"
+    },
+    {
+     "path": "/P/Hit"
+    },
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/NSubj"
+    },
+    {
+     "path": "/P/NHit"
+    },
+    {
+     "path": "/P/NE"
+    },
+    {
+     "path": "/P/NM"
+    },
+    {
+     "path": "/P/QSubj"
+    },
+    {
+     "path": "/P/QHit"
+    },
+    {
+     "path": "/P/QE"
+    },
+    {
+     "path": "/P/QM"
+    }
+   ]
+  },
+  {
+   "name": "uMatch.all",
+   "documentInline": {
+    "P": {
+     "Subj": "X",
+     "Hit": "X",
+     "NSubj": 1,
+     "NHit": 1,
+     "NM": 1.5,
+     "QSubj": "X",
+     "QHit": "X",
+     "QM": "Z",
+     "U": "X",
+     "NU": 1,
+     "QU": "X"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Subj"
+    },
+    {
+     "path": "/P/Hit"
+    },
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/U"
+    },
+    {
+     "path": "/P/NSubj"
+    },
+    {
+     "path": "/P/NHit"
+    },
+    {
+     "path": "/P/NE"
+    },
+    {
+     "path": "/P/NU"
+    },
+    {
+     "path": "/P/NM"
+    },
+    {
+     "path": "/P/QSubj"
+    },
+    {
+     "path": "/P/QHit"
+    },
+    {
+     "path": "/P/QE"
+    },
+    {
+     "path": "/P/QU"
+    },
+    {
+     "path": "/P/QM"
+    }
+   ]
+  },
+  {
+   "name": "uMatch.noU",
+   "documentInline": {
+    "P": {
+     "Subj": "X",
+     "Hit": "X",
+     "NSubj": 1,
+     "NHit": 1,
+     "NM": 1.5,
+     "QSubj": "X",
+     "QHit": "X",
+     "QM": "Z",
+     "U": "X",
+     "NU": 1,
+     "QU": "X"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Subj"
+    },
+    {
+     "path": "/P/Hit"
+    },
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/NSubj"
+    },
+    {
+     "path": "/P/NHit"
+    },
+    {
+     "path": "/P/NE"
+    },
+    {
+     "path": "/P/NM"
+    },
+    {
+     "path": "/P/QSubj"
+    },
+    {
+     "path": "/P/QHit"
+    },
+    {
+     "path": "/P/QE"
+    },
+    {
+     "path": "/P/QM"
+    }
+   ]
+  },
+  {
+   "name": "uOther.all",
+   "documentInline": {
+    "P": {
+     "Subj": "X",
+     "Hit": "X",
+     "NSubj": 1,
+     "NHit": 1,
+     "NM": 1.5,
+     "QSubj": "X",
+     "QHit": "X",
+     "QM": "Z",
+     "U": "Y",
+     "NU": 2,
+     "QU": "Y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Subj"
+    },
+    {
+     "path": "/P/Hit"
+    },
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/U"
+    },
+    {
+     "path": "/P/NSubj"
+    },
+    {
+     "path": "/P/NHit"
+    },
+    {
+     "path": "/P/NE"
+    },
+    {
+     "path": "/P/NU"
+    },
+    {
+     "path": "/P/NM"
+    },
+    {
+     "path": "/P/QSubj"
+    },
+    {
+     "path": "/P/QHit"
+    },
+    {
+     "path": "/P/QE"
+    },
+    {
+     "path": "/P/QU"
+    },
+    {
+     "path": "/P/QM"
+    }
+   ]
+  },
+  {
+   "name": "uOther.noU",
+   "documentInline": {
+    "P": {
+     "Subj": "X",
+     "Hit": "X",
+     "NSubj": 1,
+     "NHit": 1,
+     "NM": 1.5,
+     "QSubj": "X",
+     "QHit": "X",
+     "QM": "Z",
+     "U": "Y",
+     "NU": 2,
+     "QU": "Y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Subj"
+    },
+    {
+     "path": "/P/Hit"
+    },
+    {
+     "path": "/P/E"
+    },
+    {
+     "path": "/P/NSubj"
+    },
+    {
+     "path": "/P/NHit"
+    },
+    {
+     "path": "/P/NE"
+    },
+    {
+     "path": "/P/NM"
+    },
+    {
+     "path": "/P/QSubj"
+    },
+    {
+     "path": "/P/QHit"
+    },
+    {
+     "path": "/P/QE"
+    },
+    {
+     "path": "/P/QM"
+    }
+   ]
+  }
+ ]
+}

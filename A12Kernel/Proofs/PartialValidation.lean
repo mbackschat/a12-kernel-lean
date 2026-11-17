@@ -184,6 +184,21 @@ private theorem selectedTokenValueListSide_agreesOn
     intro operand member
     exact (List.mem_filter.mp member).2
 
+private theorem selectedTokenMembers_agreesOn
+    (members : List FlatTextFieldOperand) (left right : FlatContext)
+    (isRelevant : FlatRelevance)
+    (agreement : ∀ field, isRelevant field = true → left.read field = right.read field) :
+    selectedFlatTokenMembers members left isRelevant =
+      selectedFlatTokenMembers members right isRelevant := by
+  unfold selectedFlatTokenMembers
+  apply List.map_congr_left
+  intro member _
+  split
+  · rename_i relevant
+    simp only [FlatTextFieldOperand.valueListCell]
+    rw [textFieldOperand_resolve_agreesOn member left right isRelevant agreement relevant]
+  · rfl
+
 private theorem selectedTokenValueSide_agreesOn
     (values : FlatTokenValueSide) (left right : FlatContext)
     (isRelevant : FlatRelevance)
@@ -471,10 +486,11 @@ theorem partialSelected_agreesOn
       · rfl
     | tokenValueList quantifier operands values form =>
       simp only [FlatCondition.evalSelected, ConditionTree.evalVerdict,
-        FlatConditionLeaf.evalSelected]
-      rw [selectedTokenValueListSide_agreesOn operands left right isRelevant
-          agreement,
-        selectedTokenValueSide_agreesOn values left right isRelevant agreement]
+        FlatConditionLeaf.evalSelected, evalFlatTokenValueList]
+      rw [selectedTokenValueListSide_agreesOn operands left right isRelevant agreement]
+      split
+      · rw [selectedTokenMembers_agreesOn _ left right isRelevant agreement]
+      · rw [selectedTokenValueSide_agreesOn values left right isRelevant agreement]
     | numberValueList quantifier operands values form =>
       simp only [FlatCondition.evalSelected, ConditionTree.evalVerdict,
         FlatConditionLeaf.evalSelected]
@@ -501,8 +517,17 @@ theorem partialSelected_agreesOn
       · rfl
       · rw [rightIH]
 
+/-- Whether a partial firing of this leaf persists under every completion. Scalar `NotIncluded` against
+field members does not: over a String or Enumeration subject it is decided at an empty member ahead of an
+uncovered one, which a completion may fill with the subject's value
+([spec/06 B.4](../../spec/06-strings-and-enumerations.md#b4-scalar-membership-is-a-singleton-specialization-not-boolean-negation-)). -/
+def FlatConditionLeaf.partialFiringPersists : FlatConditionLeaf → Bool
+  | .tokenValueList quantifier _ values form => (values.orderedMembers? quantifier form).isNone
+  | _ => true
+
 private theorem partialSelected_true_persists_full
     (condition : FlatCondition) (context : FlatContext) (isRelevant : FlatRelevance)
+    (persists : condition.allLeaves FlatConditionLeaf.partialFiringPersists = true)
     (partialTrue : Verdict.truth (condition.evalSelected context isRelevant) = .tru) :
     Verdict.truth (condition.evalSelected context) = .tru := by
   induction condition with
@@ -515,8 +540,10 @@ private theorem partialSelected_true_persists_full
       · simpa [FlatComparison.allRelevant] using partialTrue
       · simp [Verdict.truth] at partialTrue
     | tokenValueList quantifier operands values form =>
+      have classified : values.orderedMembers? quantifier form = none := by
+        simpa [ConditionTree.allLeaves, FlatConditionLeaf.partialFiringPersists] using persists
       simp only [FlatCondition.evalSelected, ConditionTree.evalVerdict,
-        FlatConditionLeaf.evalSelected] at partialTrue ⊢
+        FlatConditionLeaf.evalSelected, evalFlatTokenValueList, classified] at partialTrue ⊢
       rcases (Verdict.truth_eq_tru_iff _).1 partialTrue with
         ⟨partialPolarity, partialFired⟩
       rcases valueList_classified_fired_implies_resolved_fired quantifier
@@ -557,21 +584,23 @@ private theorem partialSelected_true_persists_full
       · simpa using partialTrue
       · simp [Verdict.truth] at partialTrue
   | and left right leftIH rightIH =>
+      simp only [ConditionTree.allLeaves, Bool.and_eq_true] at persists
       rw [selectedAnd_eq_conj left right context isRelevant,
         Verdict.truth_conj] at partialTrue
       rw [selectedAnd_eq_conj left right context (fun _ => true),
         Verdict.truth_conj]
       rw [K.and_eq_tru_iff] at partialTrue ⊢
-      exact ⟨leftIH partialTrue.1, rightIH partialTrue.2⟩
+      exact ⟨leftIH persists.1 partialTrue.1, rightIH persists.2 partialTrue.2⟩
   | or left right leftIH rightIH =>
+      simp only [ConditionTree.allLeaves, Bool.and_eq_true] at persists
       rw [selectedOr_eq_disj left right context isRelevant,
         Verdict.truth_disj] at partialTrue
       rw [selectedOr_eq_disj left right context (fun _ => true),
         Verdict.truth_disj]
       rw [K.or_eq_tru_iff] at partialTrue ⊢
       cases partialTrue with
-      | inl leftTrue => exact .inl (leftIH leftTrue)
-      | inr rightTrue => exact .inr (rightIH rightTrue)
+      | inl leftTrue => exact .inl (leftIH persists.1 leftTrue)
+      | inr rightTrue => exact .inr (rightIH persists.2 rightTrue)
 
 /-- Kernel 30.8.1's rule-level filter gate precedes error-field relevance and every condition read. -/
 theorem partialFilteredRule_skipped
@@ -581,10 +610,13 @@ theorem partialFilteredRule_skipped
   rfl
 
 /-- If partial validation fires, every content-bearing completion agreeing on the
-    relevant flat fields also fires. Completion may change the firing polarity. -/
+    relevant flat fields also fires. Completion may change the firing polarity. The condition holds no
+    scalar `NotIncluded` against field members, whose partial firing a completion can retract
+    (`FlatConditionLeaf.partialFiringPersists`). -/
 theorem partialRule_fired_implies_fullWithContent_fired_of_agreesOn
     (condition : FlatCondition) (partialContext completionContext : FlatContext)
     (errorField : FieldId) (isRelevant : FlatRelevance) (partialPolarity : Polarity)
+    (persists : condition.allLeaves FlatConditionLeaf.partialFiringPersists = true)
     (agreement : partialContext.AgreesOn completionContext isRelevant)
     (relevant : isRelevant errorField = true)
     (partialFired :
@@ -599,7 +631,7 @@ theorem partialRule_fired_implies_fullWithContent_fired_of_agreesOn
     simpa [FlatCondition.evalPartial, FlatRuleFilterPresence.admits,
       relevant] using partialFired
   have fullTrue := partialSelected_true_persists_full condition completionContext
-    isRelevant (by simp [partialSelectedFired, Verdict.truth])
+    isRelevant persists (by simp [partialSelectedFired, Verdict.truth])
   rcases (Verdict.truth_eq_tru_iff _).1 fullTrue with ⟨fullPolarity, fullFired⟩
   exact ⟨fullPolarity, by simpa [FlatCondition.evalFull] using fullFired⟩
 

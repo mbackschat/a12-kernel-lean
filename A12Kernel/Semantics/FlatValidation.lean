@@ -655,6 +655,31 @@ def FlatTokenValueSide.resolveSelected (side : FlatTokenValueSide)
   | .literals values => .ofResolved (literalTokenValueListSide values)
   | .fields operands => selectedFlatTokenValueListSide operands context isRelevant
 
+/-- The members scalar `NotIncluded` reads in authored order: its field members, and nothing for any
+other token value list, which takes the shared classified core. The choice reads only the leaf's shape. -/
+def FlatTokenValueSide.orderedMembers? (quantifier : ValueListQuantifier)
+    (form : ValueListAuthoredForm) : FlatTokenValueSide → Option (List FlatTextFieldOperand)
+  | .fields members => if quantifier == .notAll && form == .membership then some members else none
+  | .literals _ => none
+
+/-- Ordered members keep an uncovered member at its place, as `none`, rather than dropping it. -/
+def selectedFlatTokenMembers (members : List FlatTextFieldOperand) (context : FlatContext)
+    (isRelevant : FlatRelevance) : List (Option (ValueListCell .token)) :=
+  members.map fun member =>
+    if isRelevant member.field.id then some (member.valueListCell context) else none
+
+/-- A token value list's verdict under a relevant set. -/
+def evalFlatTokenValueList (context : FlatContext) (isRelevant : FlatRelevance)
+    (quantifier : ValueListQuantifier) (operands : List FlatTextFieldOperand)
+    (values : FlatTokenValueSide) (form : ValueListAuthoredForm) : Verdict :=
+  match values.orderedMembers? quantifier form with
+  | some members =>
+      evalTokenNotIncluded (selectedFlatTokenValueListSide operands context isRelevant)
+        (selectedFlatTokenMembers members context isRelevant)
+  | none =>
+      quantifier.evalClassified (selectedFlatTokenValueListSide operands context isRelevant)
+        (values.resolveSelected context isRelevant)
+
 def FlatTokenValueSide.allOperands (values : FlatTokenValueSide)
     (fields : List FlatTextFieldOperand) : List FlatTextFieldOperand :=
   fields ++ values.operands
@@ -850,10 +875,8 @@ def FlatField.evalNotFilled (field : FlatField) (context : FlatContext) : Verdic
     (isRelevant : FlatRelevance := fun _ => true) : FlatConditionLeaf → Verdict
   | .compare comparison =>
       if comparison.allRelevant isRelevant then comparison.eval context else .unknown
-  | .tokenValueList quantifier operands values _ =>
-      quantifier.evalClassified
-        (selectedFlatTokenValueListSide operands context isRelevant)
-        (values.resolveSelected context isRelevant)
+  | .tokenValueList quantifier operands values form =>
+      evalFlatTokenValueList context isRelevant quantifier operands values form
   | .numberValueList quantifier operands values _ =>
       quantifier.evalClassified
         (selectedFlatNumberValueListSide operands context isRelevant)

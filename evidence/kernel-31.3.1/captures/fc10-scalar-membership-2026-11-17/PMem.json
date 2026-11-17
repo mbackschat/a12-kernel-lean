@@ -1,0 +1,794 @@
+{
+ "header": {
+  "id": "PMem_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PMem_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Subj",
+        "name": "Subj",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Hit",
+        "name": "Hit",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/E",
+        "name": "E",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/U",
+        "name": "U",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NSubj",
+        "name": "NSubj",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NHit",
+        "name": "NHit",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NE",
+        "name": "NE",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NU",
+        "name": "NU",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NM",
+        "name": "NM",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QSubj",
+        "name": "QSubj",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "X"
+            },
+            {
+             "value": "Y"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QHit",
+        "name": "QHit",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "X"
+            },
+            {
+             "value": "Y"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QE",
+        "name": "QE",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "X"
+            },
+            {
+             "value": "Y"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QU",
+        "name": "QU",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "X"
+            },
+            {
+             "value": "Y"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/QM",
+        "name": "QM",
+        "Field": {
+         "fieldType": {
+          "type": "EnumerationType",
+          "EnumerationType": {
+           "values": [
+            {
+             "value": "X"
+            },
+            {
+             "value": "Y"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SNotEH",
+        "name": "SNotEH",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SNotEH",
+         "errorCondition": "FieldValueNotIncludedInValueList(Subj, [E], [Hit])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SNotEH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SNotHE",
+        "name": "SNotHE",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SNotHE",
+         "errorCondition": "FieldValueNotIncludedInValueList(Subj, [Hit], [E])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SNotHE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SNotEU",
+        "name": "SNotEU",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SNotEU",
+         "errorCondition": "FieldValueNotIncludedInValueList(Subj, [E], [U])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SNotEU"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SNotUE",
+        "name": "SNotUE",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SNotUE",
+         "errorCondition": "FieldValueNotIncludedInValueList(Subj, [U], [E])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SNotUE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SInEH",
+        "name": "SInEH",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SInEH",
+         "errorCondition": "FieldValueIncludedInValueList(Subj, [E], [Hit])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SInEH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SInHE",
+        "name": "SInHE",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SInHE",
+         "errorCondition": "FieldValueIncludedInValueList(Subj, [Hit], [E])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SInHE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SInEU",
+        "name": "SInEU",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SInEU",
+         "errorCondition": "FieldValueIncludedInValueList(Subj, [E], [U])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SInEU"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/SInUE",
+        "name": "SInUE",
+        "Rule": {
+         "errorEntityRelPath": "../Subj",
+         "errorCode": "SInUE",
+         "errorCondition": "FieldValueIncludedInValueList(Subj, [U], [E])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "SInUE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NNotEH",
+        "name": "NNotEH",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NNotEH",
+         "errorCondition": "FieldValueNotIncludedInValueList(NSubj, [NE], [NHit])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NNotEH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NNotHE",
+        "name": "NNotHE",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NNotHE",
+         "errorCondition": "FieldValueNotIncludedInValueList(NSubj, [NHit], [NE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NNotHE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NNotEU",
+        "name": "NNotEU",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NNotEU",
+         "errorCondition": "FieldValueNotIncludedInValueList(NSubj, [NE], [NU])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NNotEU"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NNotUE",
+        "name": "NNotUE",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NNotUE",
+         "errorCondition": "FieldValueNotIncludedInValueList(NSubj, [NU], [NE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NNotUE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NNotEM",
+        "name": "NNotEM",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NNotEM",
+         "errorCondition": "FieldValueNotIncludedInValueList(NSubj, [NE], [NM])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NNotEM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NNotME",
+        "name": "NNotME",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NNotME",
+         "errorCondition": "FieldValueNotIncludedInValueList(NSubj, [NM], [NE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NNotME"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NInEH",
+        "name": "NInEH",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NInEH",
+         "errorCondition": "FieldValueIncludedInValueList(NSubj, [NE], [NHit])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NInEH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NInHE",
+        "name": "NInHE",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NInHE",
+         "errorCondition": "FieldValueIncludedInValueList(NSubj, [NHit], [NE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NInHE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NInEU",
+        "name": "NInEU",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NInEU",
+         "errorCondition": "FieldValueIncludedInValueList(NSubj, [NE], [NU])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NInEU"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NInUE",
+        "name": "NInUE",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NInUE",
+         "errorCondition": "FieldValueIncludedInValueList(NSubj, [NU], [NE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NInUE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NInEM",
+        "name": "NInEM",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NInEM",
+         "errorCondition": "FieldValueIncludedInValueList(NSubj, [NE], [NM])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NInEM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NInME",
+        "name": "NInME",
+        "Rule": {
+         "errorEntityRelPath": "../NSubj",
+         "errorCode": "NInME",
+         "errorCondition": "FieldValueIncludedInValueList(NSubj, [NM], [NE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NInME"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ENotEH",
+        "name": "ENotEH",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "ENotEH",
+         "errorCondition": "FieldValueNotIncludedInValueList(QSubj, [QE], [QHit])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ENotEH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ENotHE",
+        "name": "ENotHE",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "ENotHE",
+         "errorCondition": "FieldValueNotIncludedInValueList(QSubj, [QHit], [QE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ENotHE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ENotEU",
+        "name": "ENotEU",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "ENotEU",
+         "errorCondition": "FieldValueNotIncludedInValueList(QSubj, [QE], [QU])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ENotEU"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ENotUE",
+        "name": "ENotUE",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "ENotUE",
+         "errorCondition": "FieldValueNotIncludedInValueList(QSubj, [QU], [QE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ENotUE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ENotEM",
+        "name": "ENotEM",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "ENotEM",
+         "errorCondition": "FieldValueNotIncludedInValueList(QSubj, [QE], [QM])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ENotEM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ENotME",
+        "name": "ENotME",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "ENotME",
+         "errorCondition": "FieldValueNotIncludedInValueList(QSubj, [QM], [QE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ENotME"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EInEH",
+        "name": "EInEH",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "EInEH",
+         "errorCondition": "FieldValueIncludedInValueList(QSubj, [QE], [QHit])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EInEH"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EInHE",
+        "name": "EInHE",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "EInHE",
+         "errorCondition": "FieldValueIncludedInValueList(QSubj, [QHit], [QE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EInHE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EInEU",
+        "name": "EInEU",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "EInEU",
+         "errorCondition": "FieldValueIncludedInValueList(QSubj, [QE], [QU])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EInEU"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EInUE",
+        "name": "EInUE",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "EInUE",
+         "errorCondition": "FieldValueIncludedInValueList(QSubj, [QU], [QE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EInUE"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EInEM",
+        "name": "EInEM",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "EInEM",
+         "errorCondition": "FieldValueIncludedInValueList(QSubj, [QE], [QM])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EInEM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/EInME",
+        "name": "EInME",
+        "Rule": {
+         "errorEntityRelPath": "../QSubj",
+         "errorCode": "EInME",
+         "errorCondition": "FieldValueIncludedInValueList(QSubj, [QM], [QE])",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EInME"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
