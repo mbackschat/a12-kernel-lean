@@ -43,6 +43,9 @@ targets follow that request, probe fields beside the target in `Out` and probe c
 group, which they leave without content. `AllGroupsFilled`, `NotAllGroupsFilled` and
 `GroupsNotCollectivelyFilled` refuse every starred operand
 ([spec/02 A.4.9](../../../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands)), so those read fixed groups.
+Two mutants separate the replay's conditions: `QContainTkept` keeps `T`'s table beside its probes, and `QSplit`
+with its replay `QSplitX` adds a producer the read skips although an unconditional declaration lets it fill an
+empty group.
 
 Every row of each model agrees with the Kernel's computed outcomes and formal-error channel on both strategies.
 Each replay's probes then read, document by document and row by row, the state `QContain`'s own target shows,
@@ -137,6 +140,18 @@ private def capture : String → Option (List (List ComputedOutcome))
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QContainGNot.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QContainGNot.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QContainGNot.json")
+  | "Tkept" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QContainTkept.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QContainTkept.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QContainTkept.json")
+  | "Split" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QSplit.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QSplit.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QSplit.json")
+  | "SplitX" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QSplitX.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QSplitX.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QSplitX.json")
   | _ => none
 
 /-- Each fixed target with its cell in `QContain`, the root its replay's probes lie below, and whether that
@@ -173,6 +188,21 @@ example : containing == some (
     answer true [true, false] true false false, answer true [true, false] true false false,
     answer true [true, true] true false false, answer true [true, false] true false false] ++
     List.replicate 4 (answer true [true, false] true false false), true) := by
+  native_decide
+
+/-- The mutant keeping `T`'s table beside its replay reads what `QContain` shows nowhere it falls through: `T`
+fills `Box` before the probe's ordinary read, so `TAlt1` is known-true on every document. -/
+example : (do pure (faithful (← capture "QContain") (under (← capture "Tkept") "Tdg/") "T" "Probe/Box/T" true)) ==
+    some false := by
+  native_decide
+
+/-- `QSplit`'s `Y` has a guarded declaration reading `X` and an unconditional one, so `X`'s read of `Probe`
+retains no producer while `X` precedes `Y`: `X` falls through where `Probe` holds no stored content. Its
+replay `QSplitX` puts `X`'s probes in `Tdg`, whose ordinary read of `Probe` waits for `Y`'s unconditional
+declaration, so `XAlt1` is known-true on every document: the replay is unfaithful, which is why FC1b's
+`containing` refuses such a producer. -/
+example : (do pure (faithful (← capture "Split") (under (← capture "SplitX") "Tdg/") "X" "Probe/X" true)) ==
+    some false := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableContainingLocks

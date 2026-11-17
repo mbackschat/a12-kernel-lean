@@ -7,7 +7,7 @@ This is the cross-session resumption packet: the active programme, its open item
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
-- `in-flight`: FC1b `containing`: controls captured and locked, its proposal next; `joins` waits on FC3c.
+- `in-flight`: FC1b `containing`: controls captured and locked, its proposal in dry run; `joins` waits on FC3c.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `admission`: [proposal](upstream/FC1B-ADMISSION-UPSTREAM-PROPOSAL.md).
   - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
