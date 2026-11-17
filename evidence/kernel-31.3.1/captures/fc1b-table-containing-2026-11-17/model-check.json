@@ -26,6 +26,18 @@
    "model": "QSplit.json",
    "valid": true,
    "codes": []
+  },
+  {
+   "model": "QElse2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QElseCyc.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_CALC_CYCLE"
+   ]
   }
  ]
 }

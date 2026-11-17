@@ -163,6 +163,18 @@ private def capture : String → Option (List (List ComputedOutcome))
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElseE.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QElseE.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QElseE.json")
+  | "Else2" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElse2.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QElse2.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QElse2.json")
+  | "Else2E" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElse2E.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QElse2E.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QElse2E.json")
+  | "Else2E3" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElse2E3.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QElse2E3.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QElse2E3.json")
   | _ => none
 
 /-- Each fixed target with its cell in `QContain`, the root its replay's probes lie below, and whether that
@@ -223,6 +235,19 @@ example : (do
     let replay := under (← capture "ElseE") "Dst/"
     pure (← answersOver replay "E", faithful (← capture "Else") replay "E" "Dst/E" false)) ==
     some (answer true [true, false] true false false, true) := by
+  native_decide
+
+/-- `QElse2` declares the reading root `Dst` before `Src`, so `E`, holding 1 on every document, shows its read of
+`Src` waiting for `B` declared after it, not model order. `E3` reads `Src2`, which `B2` fills only beside a
+stored `A2`, so it selects either alternative. Both replays, probes beside the target with its table kept, read
+the same. -/
+example : (do
+    let original ← capture "Else2"
+    let e := under (← capture "Else2E") "Dst/"
+    let e3 := under (← capture "Else2E3") "Dst/"
+    pure (← answersOver e "E", faithful original e "E" "Dst/E" false,
+      ← answersOver e3 "E3", faithful original e3 "E3" "Dst/E3" false)) ==
+    some (answer true [true, false] true false false, true, answer true [true, true] true false false, true) := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableContainingLocks
