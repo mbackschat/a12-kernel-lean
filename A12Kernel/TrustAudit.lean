@@ -16,6 +16,7 @@ private def isAuditedLogicalModule (moduleName : Name) : Bool :=
     text == "A12Kernel.Core" ||
     text == "A12Kernel.Cell" ||
     text == "A12Kernel.Document" ||
+    text == "A12Kernel.FieldBuckets" ||
     text == "A12Kernel.Proofs" ||
     text.startsWith "A12Kernel.Semantics." ||
     text.startsWith "A12Kernel.Elaboration." ||

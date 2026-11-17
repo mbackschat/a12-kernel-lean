@@ -13,6 +13,12 @@ set -euo pipefail
 log="${1:?usage: check-build-budget.sh LOG [BUDGET_SECONDS]}"
 budget="${2:-120}"
 
+# A missing or empty log would match no module and pass; a log of only replayed modules built nothing.
+if [[ ! -s "$log" ]]; then
+  echo "build budget: log ${log} is missing or empty" >&2
+  exit 2
+fi
+
 over="$(grep -Eo 'Built [^ ]+ \([0-9.]+s\)' "$log" | sed -E 's/Built ([^ ]+) \(([0-9.]+)s\)/\2 \1/' |
   awk -v budget="$budget" '$1 + 0 > budget + 0' | sort -rn || true)"
 if [[ -n "$over" ]]; then

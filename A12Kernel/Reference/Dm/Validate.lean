@@ -181,7 +181,7 @@ declaring group. -/
           else .error refusal
 
 /-- The retained probe's message-address contract uses canonical text for exact pointers and its tool-owned fallback for partially known pointers (`KernelRuntimeProbe.address`, `A12Pointers.canonical`). A group entity renders its own path bare, its own first row included; a partially known one writes no coordinate for its own level, as the fallback writes none for a pointer's last segment (`formatPointer`). An unresolved root or fixed-group instance makes the pointer partial and writes `-5` at its group, `[1]` at every other nonrepeatable one. -/
-def renderPointer (model : FlatModel) [FlatModel.Validity model] (pointer : RulePointer) (unresolvedInstance : Option GroupPath := none) :
+def renderPointer (model : FlatModel) (pointer : RulePointer) (unresolvedInstance : Option GroupPath := none) :
     String :=
   match pointer.entity with
   | .group path => renderAt path []
@@ -214,10 +214,10 @@ where
       "/".intercalate (walk [] groupPath pointer.coordinates ++ leaf)
 
 /-- A field pointer's canonical text, as a message's reference channels carry it. -/
-def renderFieldPointer (model : FlatModel) [FlatModel.Validity model] (pointer : MessagePointer) : String :=
+def renderFieldPointer (model : FlatModel) (pointer : MessagePointer) : String :=
   renderPointer model pointer pointer.unresolvedInstance
 
-def observe (model : FlatModel) [FlatModel.Validity model] (message : FlatRuleMessage) : ObservedMessage :=
+def observe (model : FlatModel) (message : FlatRuleMessage) : ObservedMessage :=
   { code := message.errorCode, pointer := renderPointer model message.errorAddress
     messageType := match message.messageType with
       | .value => "VALUE_ERROR"

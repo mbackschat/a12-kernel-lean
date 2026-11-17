@@ -232,6 +232,11 @@ def main (arguments : List String) : IO UInt32 := do
   let sizes := match arguments.filterMap String.toNat? with
     | [] => defaultSizes
     | given => given
+  -- A ratio is judged between consecutive sizes, so fewer than two sizes, or sizes that do not grow, would
+  -- judge nothing and pass.
+  if sizes.length < 2 || !(sizes.zip sizes.tail).all fun (small, large) => small < large then
+    IO.println s!"FAIL sizes: {sizes} must name at least two sizes, each larger than the one before"
+    return 1
   if !readsLongText then
     IO.println s!"FAIL read: a string member of {stackDepthChars} characters does not read back whole"
     return 1

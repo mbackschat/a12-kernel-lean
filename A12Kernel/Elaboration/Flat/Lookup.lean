@@ -24,9 +24,18 @@ a list, the lists are compared. -/
 instance (tables : FlatLookup) (model : FlatModel) : Decidable (tables.BuiltFrom model) :=
   @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) (withPtrEqDecEq _ _ fun _ => inferInstance)
 
-/-- `slow ()`, computed by `fast` from the model's tables when they were built from its lists. `slow` is a
-function so the scan it stands for runs only on the fallback: an argument is evaluated before the call. -/
-def FlatModel.viaLookup (model : FlatModel) (fast : FlatLookup → β) (slow : Unit → β)
+/-- `slow ()`, the scan a model lookup stands for. Its compiled form, `A12Kernel.FlatModel.viaLookupFast`,
+computes it by `fast` from the model's tables when they were built from its lists. The scan stays the
+definition so proofs and kernel-reduced cases reduce it: the tables file paths by `hash`, which the kernel
+cannot evaluate, so a `decide` through a lookup that read them stalled (cold review of P4, 2026-11-17).
+`slow` is a function so the scan runs only on the fallback: an argument is evaluated before the call. -/
+def FlatModel.viaLookup (_model : FlatModel) (_fast : FlatLookup → β) (slow : Unit → β)
+    (_agree : ∀ tables : FlatLookup, tables.fields = _model.fields →
+      tables.repeatableGroups = _model.repeatableGroups → _fast tables = slow ()) : β :=
+  slow ()
+
+/-- `A12Kernel.FlatModel.viaLookup` reading the model's tables. -/
+def FlatModel.viaLookupFast (model : FlatModel) (fast : FlatLookup → β) (slow : Unit → β)
     (agree : ∀ tables : FlatLookup, tables.fields = model.fields →
       tables.repeatableGroups = model.repeatableGroups → fast tables = slow ()) : β :=
   Quot.lift (fun (cached : Thunk FlatLookup) =>
@@ -42,13 +51,18 @@ def FlatModel.viaLookup (model : FlatModel) (fast : FlatLookup → β) (slow : U
     model.lookup
 
 theorem FlatModel.viaLookup_eq (model : FlatModel) (fast : FlatLookup → β) (slow : Unit → β) agree :
-    model.viaLookup fast slow agree = slow () := by
-  unfold viaLookup
+    model.viaLookup fast slow agree = slow () :=
+  rfl
+
+@[csimp] theorem FlatModel.viaLookup_eq_fast : @FlatModel.viaLookup = @FlatModel.viaLookupFast := by
+  funext β model fast slow agree
+  show slow () = _
+  unfold viaLookupFast
   induction model.lookup using Quot.ind with
   | mk cached =>
-      show (if built : cached.get.BuiltFrom model then fast cached.get else slow ()) = slow ()
+      show slow () = (if built : cached.get.BuiltFrom model then fast cached.get else slow ())
       split
-      · next built => exact agree _ built.1 built.2
+      · next built => exact (agree _ built.1 built.2).symm
       · rfl
 
 /-- The model with its field and repeatable-group lists replaced and lookup tables built over the new lists.

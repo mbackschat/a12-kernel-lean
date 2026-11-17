@@ -57,12 +57,6 @@ runs the check once per call. -/
 instance (priority := low) FlatModel.Validity.run (model : FlatModel) : FlatModel.Validity model :=
   ⟨model.checkValidity, rfl⟩
 
-/-- The evidence of a model already checked valid. -/
-@[instance_reducible] def FlatModel.Validity.ofValid {model : FlatModel} (valid : model.validate = .ok ()) :
-    FlatModel.Validity model where
-  check := .ok ⟨valid⟩
-  check_eq := (checkedOutcome_of_ok valid).symm
-
 /-- `validate`'s outcome as the evidence in scope reports it. -/
 def FlatModel.validated (model : FlatModel) [validity : FlatModel.Validity model] : Except ResolveError Unit :=
   validity.check.map fun _ => ()
