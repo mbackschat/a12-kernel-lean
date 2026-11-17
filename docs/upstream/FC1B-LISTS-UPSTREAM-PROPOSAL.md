@@ -5,21 +5,28 @@
 ## Request
 
 The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the field lists holding a star over a repeatable group's rows beside other operands, which FC1b's `star-operators` request refuses, as [FC1b `lists`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-lists) bounds them:
-- **first-filled:** `FirstFilledValue` over an unfiltered star over a repeatable group's rows of a Number field as its sole operand, which no earlier FC1b request admits.
-- **lists:** in a table whose target lies outside every repeatable group, a field list, as FC1b's `star-operators` request defines it, of two or more operands holding one or more stars over a repeatable group's rows, where:
-  - `operands`: each operand is a Number field, either starred over a repeatable group's rows, or unstarred: a plain path to a field outside every repeatable group that no computation targets, with no `$` mark, index key or category read;
-  - `alone`: each starred operand alone is admitted under the operator by FC1b's `rows` request, its `filters` request as `seams` restricts it, its `star-operators` request or **first-filled** above;
-  - `unfiltered`: with no star filtered, the operator is `AtLeastOneFieldFilled`, `NoFieldFilled`, `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled`, `AllFieldsFilled`, `NotAllFieldsFilled`, `FieldsNotCollectivelyFilled`, `FieldValuesNotUnique`, `FirstFilledValue`, `Sum`, `NumberOfFilledFields`, `MinValue`, `MaxValue` or `NumberOfDifferentValues`;
-  - `filtered`: with one star filtered, its filter reading no computed cell and no `$`-marked one, the operator is `AtLeastOneFieldFilled`, `FirstFilledValue`, `Sum`, `NumberOfFilledFields`, `MinValue` or `MaxValue`.
+- **first-filled:** in a table whose target is a Number field outside every repeatable group, `FirstFilledValue` over an unfiltered star over a repeatable group's rows of a Number field as its sole operand, which no earlier FC1b request admits.
+- **lists:** in a table whose target is a Number field outside every repeatable group, a field list, as FC1b's `star-operators` request defines it, each authored operand one element of the list, holding a star over a repeatable group's rows beside other operands in one of the shapes below, where:
+  - `operands`: each operand is a distinct Number field, either starred over a repeatable group's rows, or unstarred: a plain path to a field outside every repeatable group that no computation targets, with no `$` mark, index key or category read; a literal, a repeated field and any other operand are refused;
+  - `alone`: each starred operand alone is admitted under the operator by FC1b's `rows` or `filters` request, as `seams` restricts them, its `star-operators` request or **first-filled** above;
+  - `filters`: a filtered star's filter reads only stored fields of its candidate row, with no `$` mark.
+
+  | Shape | Operators | Control tables |
+  |---|---|---|
+  | one unfiltered star and one unstarred operand, in either order | `AtLeastOneFieldFilled`, `NoFieldFilled`, `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled`, `AllFieldsFilled`, `NotAllFieldsFilled`, `FieldsNotCollectivelyFilled`, `FieldValuesNotUnique`, `FirstFilledValue`, `Sum`, `NumberOfFilledFields`, `MinValue`, `MaxValue` and `NumberOfDifferentValues` | `Mix…`, `FfMix…`, `MixVal` and `…MixFirst` |
+  | one filtered star and one unstarred operand, in either order | `AtLeastOneFieldFilled`, `FirstFilledValue`, `Sum`, `NumberOfFilledFields`, `MinValue` and `MaxValue` | `FiltAny…`, `FiltFf…` and `Filt{Sum,Count,Min,Max}…` |
+  | two unfiltered stars over the same group, nothing else | `AtLeastOneFieldFilled`, `NoFieldFilled`, `MoreThanOneFieldFilled`, `NotExactlyOneFieldFilled`, `AllFieldsFilled`, `NotAllFieldsFilled`, `FieldsNotCollectivelyFilled`, `FieldValuesNotUnique` and `FirstFilledValue` | `Two…Same…` |
+  | a filtered star, then an unfiltered star over the same group, nothing else | `AtLeastOneFieldFilled` | `FiltTwo…` |
+  | two unfiltered stars over different groups, nothing else | `AtLeastOneFieldFilled`, `FirstFilledValue` and `Sum` | `TwoAnyOther…`, `TwoFfOther…` and `SumTwoOther` |
+  | two unfiltered stars over different groups and one unstarred operand, in any order | `AtLeastOneFieldFilled` | `ThreeAny…` |
 
 A form the Kernel model check refuses keeps that refusal.
 
-These stay refused as Q3 draws them today, none admitted by a control:
-- a list holding a star in a table whose target lies in a repeatable group;
-- a list holding a filtered star under any other operator, two filtered stars, or a filter reading a computed or `$`-marked cell; the `FiltMoreKeep…` tables of gate 1 read the first and are gated as refusals;
-- a list holding a star beside a group operand, starred or not, a field of a kind other than Number, a star that does not range over a repeatable group's rows, or an unstarred operand other than the plain stored read above;
+These stay refused as Q3 draws them after FC1b's `star-operators` request, none admitted by a control:
+- a list holding a star in any other shape, under any other operator of its shape, or in a table whose target is not a Number field outside every repeatable group; the `FiltMoreKeep…` tables of gate 1 read `MoreThanOneFieldFilled` over a filtered star beside one unstarred operand and are gated as refusals;
+- a list holding a star beside a literal, a repeated field, a group operand, starred or not, a field of a kind other than Number, a star that does not range over a repeatable group's rows, or an unstarred operand other than the plain stored read above, or whose filter reads anything but stored fields of its candidate row;
 - a star beside other operands in a value-list quantifier's subject or members, after `In` of `NumberOfValueInFields` or `AtLeastOneDateRangeOverlaps`, and under `DateRangesOverlap` and the Date `MinValue` and `MaxValue`;
-- `FirstFilledValue` over an unfiltered star of a field of a kind other than Number, alone or in a list; over a filtered star it stays as FC1b's `filters` request admits it;
+- `FirstFilledValue` over an unfiltered star in a table whose target is not a Number field outside every repeatable group, or over a field of a kind other than Number, alone or in a list; over a filtered star it stays as FC1b's `filters` request admits it;
 - the shapes the profile refuses, which follow FC7 and FC7d.
 
 Every other refusal stays as Q3 draws it after FC1b's `star-operators` request, keyed joins following in FC1b's `joins` request and group counts and group presence over a group the replay places a probe in or an ancestor of one in `containing`.
@@ -38,7 +45,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Controls | [star lists](../sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists) and the [star operators](../sources/fc1b-computation-table-probes.md#src-fc1b-table-star-operators)' `lists` row | the same |
 
 In short:
-- A field list is one stream in authored order: each operand's cells complete before the next operand's begin, a star's in row order and a filtered star's kept rows only, so two stars over one group are read one star after the other, never row by row.
+- A field list is one stream in authored order: each operand's cells complete before the next operand's begin, a star's in row order and a filtered star's kept rows only, so two stars over one group are read one star after the other, never row by row. Under a declared-range scan, `AllFieldsFilled`'s, `NotAllFieldsFilled`'s and `FieldsNotCollectivelyFilled`'s second, a star's missing declared slots follow its own rows; the admitted shapes put both stars of such a list over one group.
 - A stop-at-first scan reads the stream until its deciding cell and leaves the rest unread; a rejected or poisoned cell it reaches aborts it. So the order decides whether a star's rejected row is reached. `FirstFilledValue` stops at its first filled cell. `FieldsNotCollectivelyFilled`'s second scan, and `NotExactlyOneFieldFilled`'s, start the stream afresh, so `TwoFncSameFirstT` reaches `T`'s row 3 too and `MixFncFirstT` does not.
 - `Sum`, `NumberOfFilledFields`, `MinValue`, `MaxValue` and `NumberOfDifferentValues` read every cell, so each reaches every kept row in either order.
 
@@ -69,13 +76,13 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `TwoAllSameLastT`, `MixAllLastT`, `MixNoLastT` | yes | no, yes | no | no | yes |
    | `TwoAllSameFirstT`, `MixValT`, `MixAllFirstT`, `MixNoFirstT` | yes | no, yes | no | no | no |
 
-   `FiltMoreKeepLastT` and `FiltMoreKeepFirstT` read `MoreThanOneFieldFilled` over a filtered star, which no request admits alone, and are refused under `computationConstruct`, as are `FiltMoreKeepLastAlt1`, `FiltMoreKeepFirstAlt1` and their status probes `…Alt1S`, which read the same list or those targets. The models' other computed targets (`T`'s `Z`, `Y` and `L`, `QStarLists`' value targets `VFfL`, `VFfX`, `VFfMix`, `VFfFilt`, `VFfTwoSame` and `VFfTwoOther`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too; their answers are not gated, and gate 3 covers their rows.
+   `FiltMoreKeepLastT` and `FiltMoreKeepFirstT` read `MoreThanOneFieldFilled` over a filtered star, which no request admits alone, and are refused under `computationConstruct`, as are `FiltMoreKeepLastAlt1`, `FiltMoreKeepFirstAlt1` and their status probes `…Alt1S`, which read the same list or those targets. The models' other computed targets (`T`'s `Z`, `Y` and `L`, `QStarLists`' value targets `VFfL`, `VFfX`, `VFfMix`, `VFfFilt`, `VFfTwoSame` and `VFfTwoOther`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too, except those named above; their answers are not gated, and gate 3 covers their rows.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [star-list capture](../../evidence/kernel-31.3.1/captures/fc1b-table-star-lists-2026-11-17) and the [star-operator capture](../../evidence/kernel-31.3.1/captures/fc1b-table-star-operators-2026-11-15), read from this repository at the pinned revision. Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. Each mutant changes only the list rule or operator it names.
-   - The request's admission still refused, one mutant per admitted operator under the `unfiltered` and the `filtered` sets and one for **first-filled**: killed by each gated table reading that operator in that set.
+   - The request's admission still refused, one mutant per admitted operator in each shape, killed by that row's control tables, and one for **first-filled**, which through `alone` also refuses every list holding an unfiltered star under `FirstFilledValue`, killed by `FfStopT`'s and `FfReachT`'s answers.
    - A filtered star in a list admitted under `MoreThanOneFieldFilled`, the check that each star is admitted alone bypassed for lists, which counts as changing only the list rule: killed when `FiltMoreKeepLastT` or `FiltMoreKeepFirstT` yields a result other than a `computationConstruct` refusal.
-   - Two stars read row by row, interleaved, rather than one star after the other: killed by the `aborts` of `TwoAnySameLastT`, `TwoMoreSameLastT`, `TwoNoSameLastT`, `TwoNotOneSameLastT`, `TwoUniqSameLastT`, `TwoFfSameLastT`, `TwoAllSameLastT` and `TwoNotAllSameLastT`.
+   - Two stars over one group read row by row, interleaved, rather than one star after the other: killed by the `aborts` of `TwoAnySameLastT`, `TwoMoreSameLastT`, `TwoNoSameLastT`, `TwoNotOneSameLastT`, `TwoUniqSameLastT`, `TwoFfSameLastT`, `TwoAllSameLastT` and `TwoNotAllSameLastT`.
    - The starred operands read before the unstarred ones, whatever the authored order: killed by the `aborts` of `FfMixFirstT`, `ThreeAnyLastT`, `MixAnyFirstT` and `MixNotAllFirstT`; read after them: killed by the `aborts` of `FfMixLastT`, `ThreeAnyMidT`, `MixAnyLastT` and `MixMoreLastT`.
    - A list's filtered star read unfiltered: killed by the `aborts` of `FiltAnyDropLastT`, `FiltFfDropLastT`, `FiltSumDropFirstT` and `FiltTwoDropT`.
    - An operator reading every cell made to stop at its first filled cell, one mutant each: `Sum` killed by `SumMixFirstT`'s `aborts`, `NumberOfFilledFields` by `CountMixFirstT`'s, `MinValue` by `MinMixFirstT`'s, `MaxValue` by `MaxMixFirstT`'s and `NumberOfDifferentValues` by `DiffMixFirstT`'s.
@@ -84,7 +91,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision; this request supersedes two clauses of the `star-operators` request: its gate 1 expects each `Mix…T` as gate 1 above states rather than as a refusal, and its gate-4 mutant admitting a field list that holds a row-ranging star beside another operand retires, this request's mutants guarding the list rule instead; so does its Versioned-bytes sentence turning such a target into a refusal. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision; this request supersedes three clauses of the `star-operators` request: its gate 1 expects each `Mix…T` as gate 1 above states rather than as a refusal, and its gate-4 mutant admitting a field list that holds a row-ranging star beside another operand retires, this request's mutants guarding the list rule instead; so does its Versioned-bytes sentence turning such a target into a refusal. One landing that meets this request's gates satisfies those three clauses; the `star-operators` request needs no handback of its own for them at an earlier revision. It reports:
 - per control target, each answer and its witness;
 - the mutation kill table;
 - the list of constructs refused for want of interpreter support;
