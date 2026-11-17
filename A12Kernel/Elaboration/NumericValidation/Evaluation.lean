@@ -209,7 +209,7 @@ private def temporalNumericFields (source : CheckedTemporalNumericExpression mod
   let cells ← fields.mapM fun field => do
     pure (field, ← context.readCell context.outer field)
   let storedText ← match context.input with
-    | .checked document | .partialView document _ => pure (document.storedTextIn context.outer)
+    | .checked document _ | .partialView document _ => pure (document.storedTextIn context.outer)
     | .legacy _ _ => do
         if source.storedTextFields.any (fun field => (model.lookupUniqueId field).toOption.any
             (fun declaration => !declaration.repeatableScope.isEmpty)) then
@@ -224,7 +224,7 @@ private def temporalNumericAddressed (source : CheckedTemporalNumericExpression 
     Except CheckedAddressingError (Option ComputationFillContext) := do
   if !source.requiresAddressed then return none
   match context.input with
-  | .checked document => pure (some document.indexedComputationFillContext)
+  | .checked document selected => pure (some (document.indexedComputationFillContext selected))
   | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired [])
 
 /-- Full addressed validation makes every already-certified direct field relevant. Partial scopes use their separate evaluator and cannot inhabit this context. -/
@@ -256,7 +256,7 @@ private def resolveAddressedOrdinary
             let needsAddressedRead :=
               match context.input with
               | .partialView _ _ => true
-              | .legacy _ _ | .checked _ =>
+              | .legacy _ _ | .checked _ _ =>
                   !declaration.repeatableScope.isEmpty
             if !needsAddressedRead then
               readAddressed remaining
@@ -300,7 +300,7 @@ private def readValidationGroupCountOperands
         match operand with
         | .fixed reference =>
             match context.input with
-            | .checked checked => do
+            | .checked checked _ => do
                 let state ← (checked.groupPresenceInput reference.path context.outer
                   .fullyRelevant false).mapError .group
                 pure (some [.fixed state.derive])
@@ -312,7 +312,7 @@ private def readValidationGroupCountOperands
             pure (some [.starredRows rows])
         | .starredPresence source =>
             match context.input with
-            | .checked checked => do
+            | .checked checked _ => do
                 let environments ←
                   (source.inCapacityEnvironments document context.outer).mapError
                     CheckedAddressingError.addressing
@@ -339,18 +339,20 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
       (Except NumericValidationUnavailable NumericArithmeticOutcome) := do
   match atom with
   | .indexedString source => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.selection.group.path)
-      let observation ← source.selection.observeDocument document context.outer .validation
-        context.selectedPreliminary?
+      let observation ← source.selection.observeDocument checked.1 context.outer .validation
+        checked.2
       pure ((source.projection.observe observation).toValidationArithmetic)
   | .indexed source => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.group.path)
-      let observation ← source.toCheckedSemanticIndexSource.observeDocument document context.outer .validation
-        context.selectedPreliminary?
+      let observation ← source.toCheckedSemanticIndexSource.observeDocument checked.1 context.outer .validation
+        checked.2
       pure ((observation.asDirectNumericComparisonOperand source.field.info).toValidationArithmetic)
   | .temporalExpression source => do
       let fields ← temporalNumericFields source context
@@ -360,7 +362,7 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
   | .ordinary source =>
       if source.allRelevant (addressedDirectRelevant context) then
         match source, context.input with
-        | .filledGroupCount groups, .checked document => do
+        | .filledGroupCount groups, .checked document _ => do
             let states ← groups.mapM fun reference =>
               (document.groupPresenceInput reference.path context.outer
                 .fullyRelevant false).mapError .group
@@ -377,9 +379,9 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
         | .legacy document read =>
             (source.evaluateValidationIn document context.outer
               .full context.scalar.fields read).mapError .addressing
-        | .checked document =>
+        | .checked document selected =>
             source.evaluateCheckedDocumentValidation (world := context.scalar.fields.world)
-              document context.outer .full true
+              document context.outer .full true (selected := selected)
         | .partialView document _ =>
             source.evaluateCheckedDocumentValidation (world := context.scalar.fields.world)
               document context.outer .full
@@ -392,7 +394,10 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
         | .legacy document read =>
             (source.evaluateValueCountValidationIn expected document
               context.outer context.scalar.fields read).mapError .addressing
-        | .checked document | .partialView document _ =>
+        | .checked document selected =>
+            source.evaluateCheckedDocumentValueCountValidation (world := context.scalar.fields.world)
+              expected document context.outer (selected := selected)
+        | .partialView document _ =>
             source.evaluateCheckedDocumentValueCountValidation (world := context.scalar.fields.world)
               expected document context.outer
       pure result.toValidationArithmetic
@@ -403,7 +408,10 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
             (source.evaluateValidation (world := context.scalar.fields.world) document context.outer
               context.scalar.fields.read read).mapError .addressing
           pure result.toValidationArithmetic
-      | .checked document | .partialView document _ =>
+      | .checked document selected =>
+          (source.evaluateCheckedDocumentValidation (world := context.scalar.fields.world)
+            document context.outer (selected := selected)).map NumericOperand.toValidationArithmetic
+      | .partialView document _ =>
           (source.evaluateCheckedDocumentValidation (world := context.scalar.fields.world)
             document context.outer).map NumericOperand.toValidationArithmetic
   | .booleanValueCount source =>
@@ -413,7 +421,10 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
             (source.evaluateValidation (world := context.scalar.fields.world) document context.outer
               context.scalar.fields.read read).mapError .addressing
           pure result.toValidationArithmetic
-      | .checked document | .partialView document _ =>
+      | .checked document selected =>
+          (source.evaluateCheckedDocumentValidation (world := context.scalar.fields.world)
+            document context.outer (selected := selected)).map NumericOperand.toValidationArithmetic
+      | .partialView document _ =>
           (source.evaluateCheckedDocumentValidation (world := context.scalar.fields.world)
             document context.outer).map NumericOperand.toValidationArithmetic
   | .aggregate op source =>
@@ -421,7 +432,10 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
         | .legacy document read =>
             (source.evaluateValidationAggregateIn op document context.outer
               context.scalar.fields read).mapError .addressing
-        | .checked document | .partialView document _ =>
+        | .checked document selected =>
+            source.evaluateCheckedDocumentValidationAggregate
+              op document context.outer context.scalar.fields.world (selected := selected)
+        | .partialView document _ =>
             source.evaluateCheckedDocumentValidationAggregate
               op document context.outer context.scalar.fields.world
       pure result.toValidationArithmetic
@@ -432,13 +446,17 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
             (source.evaluateAt .validation document context.outer read)
               |>.mapError .addressing
           pure result.toValidationArithmetic
-      | .checked document | .partialView document _ =>
+      | .checked document selected =>
+          (source.evaluateCheckedDocumentAt
+            .validation document context.outer selected).map
+              NumericOperand.toValidationArithmetic
+      | .partialView document _ =>
           (source.evaluateCheckedDocumentAt
             .validation document context.outer).map
               NumericOperand.toValidationArithmetic
   | .sumOfTerms source =>
       match context.input with
-      | .checked document => source.evaluateValidation document context.outer context.scalar.fields.world
+      | .checked document _ => source.evaluateValidation document context.outer context.scalar.fields.world
       | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.source.group.path)
   | .filledGroupCountMixed operands =>
       -- Reopened capacities multiply for each starred operand; fixed groups contribute one slot.
@@ -448,7 +466,7 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
       | some extent =>
           let document := match context.input with
             | .legacy document _ => document
-            | .checked document | .partialView document _ =>
+            | .checked document _ | .partialView document _ =>
                 DocumentData.toDocument document.source
           match ← readValidationGroupCountOperands context document operands with
           | none => pure (.error .groupState)
@@ -462,8 +480,9 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
   -- document's in-capacity extent, which neither the legacy nor the partial input carries.
   | .filledFieldCount source =>
       match context.input with
-      | .checked document => do
-          match ← source.evaluateCountOperand? (world := context.scalar.fields.world) document context.outer with
+      | .checked document selected => do
+          match ← source.evaluateCountOperand? (world := context.scalar.fields.world) document context.outer
+              (selected := selected) with
           | some operand => pure operand.toValidationArithmetic
           | none => pure (.error .groupState)
       | .legacy _ _ | .partialView _ _ => pure (.error .groupState)
@@ -474,14 +493,18 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
             (source.evaluateDistinctValidation (world := context.scalar.fields.world) document context.outer
               context.scalar.fields.read read).mapError .addressing
           pure result.toValidationArithmetic
-      | .checked document | .partialView document _ =>
+      | .checked document selected =>
+          (source.evaluateCheckedDocumentDistinctValidation (world := context.scalar.fields.world)
+            document context.outer (selected := selected)).map NumericOperand.toValidationArithmetic
+      | .partialView document _ =>
           (source.evaluateCheckedDocumentDistinctValidation (world := context.scalar.fields.world)
             document context.outer).map NumericOperand.toValidationArithmetic
   -- The temporal fold reads the checked document's decoded cells, which the legacy input lacks.
   | .temporalDistinctCount run =>
       match context.input with
-      | .checked document =>
-          (run.evaluate (world := context.scalar.fields.world) document context.outer).map NumericOperand.toValidationArithmetic
+      | .checked document selected =>
+          (run.evaluate (world := context.scalar.fields.world) document context.outer
+            (selected := selected)).map NumericOperand.toValidationArithmetic
       | .legacy _ _ | .partialView _ _ => pure (.error .groupState)
 
 /-- A filtered shift amount is one ordered atom at the same row, which is never itself temporal. -/
@@ -608,7 +631,7 @@ private def resolvePartialValueCount (context : AddressedValidationEvaluationCon
     (evaluate : CheckedDocument model → Except CheckedAddressingError PartialValidationNumberAggregateResult) :
     Except CheckedAddressingError (Except NumericValidationUnavailable NumericArithmeticOutcome) := do
   let document ← match context.input with
-    | .checked document | .partialView document _ => pure document
+    | .checked document _ | .partialView document _ => pure document
     | .legacy _ _ => throw (.checkedDocumentRequired [])
   match evaluate document with
   | .error (.partialUnavailable _ _) => pure (.error .silentlyUnavailable)
@@ -627,7 +650,7 @@ private def resolvePartialGroupCount (context : AddressedValidationEvaluationCon
   | some extent =>
       let document := match context.input with
         | .legacy document _ => document
-        | .checked document | .partialView document _ =>
+        | .checked document _ | .partialView document _ =>
             DocumentData.toDocument document.source
       match ← CheckedGroupCountOperand.evaluatePartialWith operands scope resolveGroup
           document context.outer with
@@ -649,14 +672,14 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
   match atom with
   | .indexedString source => do
       let document ← match context.input with
-        | .checked document | .partialView document _ => pure document
+        | .checked document _ | .partialView document _ => pure document
         | .legacy _ _ => throw (.checkedDocumentRequired source.selection.group.path)
       match ← source.selection.observePartialDocument document scope context.outer context.readPartialCell with
       | none => pure (.error .nonRelevant)
       | some observation => pure ((source.projection.observe observation).toValidationArithmetic)
   | .indexed source => do
       let document ← match context.input with
-        | .checked document | .partialView document _ => pure document
+        | .checked document _ | .partialView document _ => pure document
         | .legacy _ _ => throw (.checkedDocumentRequired source.group.path)
       match ← source.toCheckedSemanticIndexSource.observePartialDocument document scope context.outer context.readPartialCell with
       | none => pure (.error .nonRelevant)
@@ -672,7 +695,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
       match context.input with
       | .legacy _ _ =>
           throw (.checkedDocumentRequired [])
-      | .checked document =>
+      | .checked document _ =>
           match ← source.evaluateCheckedDocumentPartialAggregate
               op document context.outer scope with
           | .skippedHaving => pure (.error .groupState)
@@ -691,7 +714,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
   | .filledFieldCount source =>
       match context.input with
       | .legacy _ _ => throw (.checkedDocumentRequired [])
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           match ← source.evaluatePartialCount document context.outer scope context.readPartialCell with
           | some .nonRelevant => pure (.error .nonRelevant)
           | some .silentlyUnavailable => pure (.error .silentlyUnavailable)
@@ -709,7 +732,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
   | .firstFilled source =>
       match context.input with
       | .legacy _ _ => throw (.checkedDocumentRequired [])
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           match source.evaluateCheckedDocumentValidation document context.outer scope
               (read? := some context.readCell) with
           | .error (.partialUnavailable _ _) => pure (.error .silentlyUnavailable)
@@ -731,7 +754,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
   | .sumOfTerms source =>
       match context.input with
       | .legacy _ _ => throw (.checkedDocumentRequired source.source.group.path)
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           match source.evaluatePartial document context.outer scope isRelevant context.readCell resolveGroup
               context.scalar.fields.world with
           | .error (.partialUnavailable _ _) => pure (.error .silentlyUnavailable)
@@ -755,7 +778,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
         match atom with
         | .temporalExpression source =>
             let document ← match context.input with
-              | .checked document | .partialView document _ => pure document
+              | .checked document _ | .partialView document _ => pure document
               | .legacy _ _ => throw (Sum.inl (.checkedDocumentRequired []))
             let partialRead : TemporalPartialReadContext model :=
               { document, scope, read := context.readPartialCell, resolveGroup? := some resolveGroup }

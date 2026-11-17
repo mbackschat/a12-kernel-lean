@@ -260,7 +260,8 @@ through the row the enclosing rule is evaluating and reuses its carrier's compar
 unchanged; a read failure projects into the leaf's addressing channel rather than being dropped. -/
 def verdictOf (condition : IteratedDateRangeCondition model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError Verdict :=
   let address (declaration : FlatFieldDecl) : CellAddr :=
     { field := declaration.id, path := [] }
@@ -319,12 +320,14 @@ def verdictOf (condition : IteratedDateRangeCondition model)
         leftLabel.asValidationSimpleOperand
         rightLabel.asValidationSimpleOperand)
   | .overlap source => do
-      let result ← (source.evaluateCheckedDocument (world := world) document outer).mapError
+      let result ← (source.evaluateCheckedDocument (world := world) document outer
+        (selected := selected)).mapError
         (DateRangesOverlapEvaluationError.toAddressing
           { field := source.first.declaration.id, path := [] })
       pure result.verdict
   | .pluralOverlap source => do
-      let result ← (source.evaluateCheckedDocument (world := world) document outer).mapError
+      let result ← (source.evaluateCheckedDocument (world := world) document outer
+        (selected := selected)).mapError
         (DateRangesOverlapEvaluationError.toAddressing
           { field := source.scalar.declaration.id, path := [] })
       pure result.verdict
@@ -332,7 +335,7 @@ def verdictOf (condition : IteratedDateRangeCondition model)
       -- The fallback address is only reached by the incoherent-extent class, which names no cell;
       -- the first operand's own declaration is the nearest honest coordinate for it.
       (evaluateYearlessDateRangeOverlapOperands (world := world) source.operands document
-        outer).mapError
+        outer (selected := selected)).mapError
         (YearlessDateRangesOverlapEvaluationError.toAddressing
           { field := (source.first.source?.map (·.declaration.id)).getD 0
             path := [] })
@@ -340,11 +343,12 @@ def verdictOf (condition : IteratedDateRangeCondition model)
       (evaluateYearlessAtLeastOneDateRangeOverlapsOperands (world := world)
         (match source.scalarSelection? with
           | some selection => .indexed selection source.scalar
-          | none => .direct source.scalar) source.operands document outer).mapError
+          | none => .direct source.scalar) source.operands document outer
+        (selected := selected)).mapError
         (YearlessDateRangesOverlapEvaluationError.toAddressing
           { field := source.scalar.declaration.id, path := [] })
   | .constructionAgainstStored comparison => do
-      let construction ← (comparison.construction.evaluateAt .validation document outer).mapError fun
+      let construction ← (comparison.construction.evaluateAt .validation document outer selected).mapError fun
         | .addressing cause => cause
         | _ => .operandPayload (address comparison.construction.start.checked.declaration)
       let storedObserved ←
@@ -353,7 +357,7 @@ def verdictOf (condition : IteratedDateRangeCondition model)
       pure (comparison.verdictOf construction storedObserved)
   | .constructionAgainstConstruction comparison => do
       let read (source : CheckedDateRangeConstruction model) :=
-        (source.evaluateAt .validation document outer).mapError fun
+        (source.evaluateAt .validation document outer selected).mapError fun
           | .addressing cause => cause
           | _ => .operandPayload (address source.start.checked.declaration)
       pure (comparison.verdictOf (← read comparison.left) (← read comparison.right))

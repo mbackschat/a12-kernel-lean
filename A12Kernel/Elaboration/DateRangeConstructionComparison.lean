@@ -302,22 +302,24 @@ def evaluateInContext (construction : CheckedDateRangeConstruction model) (phase
 
 /-- Immutable readers preserve the selected row and phase while direct endpoints use the caller's address. -/
 def evaluateAt (construction : CheckedDateRangeConstruction model)
-    (phase : Phase) (input : CheckedDocument model) (outer : Env) :
+    (phase : Phase) (input : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries input := .direct input) :
     Except DateRangeConstructionFault DateRangeConstructionObservation :=
   let read := if phase == .validation then input.fullValidationRead else input.read
   construction.evaluateWith phase
     (fun field => (input.checkedCellWithRead read outer field).mapError .addressing)
-    (fun source => (source.observeColumnWith phase (input.resolveSemanticIndexColumnWith read)
+    (fun source => (source.observeColumnWith phase (input.resolveSemanticIndexColumnWith read selected)
       outer (input.computationCellAt read outer) (input.storedTextWithRead read outer)).mapError .addressing)
 
 /-- Read each certified endpoint once from one immutable checked document. -/
 def evaluate (construction : CheckedDateRangeConstruction model)
-    (phase : Phase) (input : CheckedDocument model) :
+    (phase : Phase) (input : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries input := .direct input) :
     Except DateRangeConstructionFault DateRangeConstructionObservation :=
   let context := input.computationContextAt []
   construction.evaluateWith phase
     (fun field => (input.read { field, path := [] }).mapError .document)
-    (fun source => (source.observeColumnWith phase (input.resolveSemanticIndexColumnWith input.read)
+    (fun source => (source.observeColumnWith phase (input.resolveSemanticIndexColumnWith input.read selected)
       [] context.read context.storedText).mapError .addressing)
 
 end CheckedDateRangeConstruction

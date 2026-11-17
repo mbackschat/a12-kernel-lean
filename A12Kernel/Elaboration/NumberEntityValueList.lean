@@ -90,7 +90,8 @@ end ResolvedCheckedNumberEntityValueList
 operand as well as between authored operands. Only AtLeastOne opts into sparse traversal. -/
 def CheckedNumberEntitySource.scanValidationMembership
     (source : CheckedNumberEntitySource model) (quantifier : ValueListQuantifier)
-    (document : CheckedDocument model) (outer : Env) (world : Option World := none) :
+    (document : CheckedDocument model) (outer : Env) (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     ValidationValueListScanner .number CheckedAddressingError := fun _ _ consume state =>
   scanValidationValueListOperands (fun operand state => do
     match operand with
@@ -103,6 +104,7 @@ def CheckedNumberEntitySource.scanValidationMembership
               next (if quantifier == .atLeastOne then .sparse else .dense) world
     | _ =>
         let side ← operand.checkedValidationSide (world := world) (missingStarIsOmitted := true) document outer
+          (selected := selected)
         pure (side.scanValidationMembership consume state)) source.operands state
 
 namespace CheckedNumberEntityValueListSource
@@ -138,11 +140,12 @@ private def resolveFullValues
 /-- Resolve and execute full validation while retaining structural addressing failure outside the semantic verdict. -/
 def evaluateFull (checked : CheckedNumberEntityValueListSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError Verdict := do
   checked.quantifier.evalValidationUsing
-    (checked.fields.scanValidationMembership checked.quantifier document outer world)
-    (checked.values.scanValidationMembership checked.quantifier document outer world)
+    (checked.fields.scanValidationMembership checked.quantifier document outer world selected)
+    (checked.values.scanValidationMembership checked.quantifier document outer world selected)
 
 private def resolvePartialFields
     (checked : CheckedNumberEntityValueListSource model)

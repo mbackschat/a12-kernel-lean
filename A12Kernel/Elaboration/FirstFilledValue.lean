@@ -266,6 +266,7 @@ private def scanDeclaredValidationFirstFilled
 
 private def scanCheckedDocumentValidationOperand
     (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document)
     (scope : ValidationRelevanceScope) (fullDomain : Bool)
     (read : Env → FieldId → Except CheckedAddressingError CheckedCell) (state : FirstFilledScanState)
     (world : Option World := none) :
@@ -274,7 +275,7 @@ private def scanCheckedDocumentValidationOperand
         (FirstFilledScanState ⊕ PartialValidationFirstFilledNumberResult)
   | .selected source => do
       if fullDomain then
-        let side ← source.sideIn .validation document outer
+        let side ← source.sideIn .validation document outer (selected := selected)
         return (match scanFirstFilledItems id side.cells (state.enterOperand side) with
           | .inl next => .inl next
           | .inr result => .inr (.evaluated result.asNumber))
@@ -345,6 +346,7 @@ private def scanCheckedDocumentValidationOperand
 
 private def scanCheckedDocumentValidationOperands
     (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document)
     (scope : ValidationRelevanceScope) (fullDomain : Bool)
     (read : Env → FieldId → Except CheckedAddressingError CheckedCell)
     (world : Option World := none) :
@@ -352,10 +354,10 @@ private def scanCheckedDocumentValidationOperands
       Except CheckedAddressingError PartialValidationFirstFilledNumberResult
   | [], state => pure (.evaluated state.finish)
   | operand :: remaining, state => do
-      match ← scanCheckedDocumentValidationOperand (world := world) document outer scope fullDomain read
+      match ← scanCheckedDocumentValidationOperand (world := world) document outer selected scope fullDomain read
           state operand with
       | .inl next =>
-          scanCheckedDocumentValidationOperands (world := world) document outer scope fullDomain read
+          scanCheckedDocumentValidationOperands (world := world) document outer selected scope fullDomain read
             remaining next
       | .inr result => pure result
 
@@ -365,13 +367,14 @@ private def scanCheckedDocumentValidationOperands
     (document : CheckedDocument model) (outer : Env)
     (scope : ValidationRelevanceScope) (fullDomain : Bool := false)
     (read? : Option (Env → FieldId → Except CheckedAddressingError CheckedCell) := none)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError PartialValidationFirstFilledNumberResult :=
   let read := read?.getD fun row field => do
     let addressed ← if fullDomain then document.fullValidationAddressedCell row field
       else document.addressedCellWithRead document.readDeclared row field
     pure addressed.cell
-  scanCheckedDocumentValidationOperands (world := world) document outer scope fullDomain read
+  scanCheckedDocumentValidationOperands (world := world) document outer selected scope fullDomain read
     checked.operands {}
 
 /-- Scan one unfiltered checked Number star over its in-capacity extent through a caller-supplied exact-address view while retaining immutable topology and the shared cross-operand prefix state. -/

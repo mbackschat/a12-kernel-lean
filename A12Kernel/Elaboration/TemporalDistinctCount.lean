@@ -534,14 +534,15 @@ def arm (operation : CheckedTemporalDistinctCountRun model) :
     reduces to the same identity because the Base Year supplies the one component it lacks. -/
 def evaluate (operation : CheckedTemporalDistinctCountRun model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError NumericOperand := do
   let sides ← operation.source.operands.mapM fun operand => do
     match operand with
     | .selected source _ | .slot (.selected source _) =>
         source.sideWith .validation document.source.toDocument outer (document.computationContextAt outer).read
           (document.computationContextAt outer).storedText document.computationFillContext.read document.storedTextIn
-          (document.resolveSemanticIndexColumnWith document.read)
+          (document.resolveSemanticIndexColumnWith document.read selected)
           (fun field cell _ => pure (temporalDistinctCountCell .validation field.components model.baseYear operation.arm cell))
     | _ =>
         let core ← operand.resolveDistinctCountCore (world := world) document outer

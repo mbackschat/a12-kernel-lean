@@ -163,18 +163,21 @@ theorem referencesField_eq_fieldIds (operand : CheckedFieldFillOperand model) {i
     cases filterListed; rw [reads]; rfl
 
 private def keyedValidationSelection (source : CheckedKeyedEntityExtent model)
-    (document : CheckedDocument model) (outer : Env) :
+    (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (CellObservation Env) :=
-  source.selectWith document.source.toDocument .validation (document.resolveSemanticIndexColumnWith document.read) outer
+  source.selectWith document.source.toDocument .validation
+    (document.resolveSemanticIndexColumnWith document.read selected) outer
     (document.computationContextAt outer).read (document.computationContextAt outer).storedText
 
 @[no_expose] def observations (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) (traversalMode : FilterTraversalMode := .requireSmall) :
+    (world : Option World := none) (traversalMode : FilterTraversalMode := .requireSmall)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     CheckedFieldFillOperand model → Except CheckedAddressingError (List CellObservation)
-  | .indexed source => List.singleton <$> source.observeDocument document outer .validation
+  | .indexed source => List.singleton <$> source.observeDocument document outer .validation selected
   | .keyed source => do
-      let selected ← keyedValidationSelection source document outer
-      source.observationsWith .validation document.source.toDocument selected document.computationFillContext.read
+      let selection ← keyedValidationSelection source document outer selected
+      source.observationsWith .validation document.source.toDocument selection document.computationFillContext.read
   | .field declaration => do
       -- EntityUtil.resolveIterations retains the bound singleton; RuntimeController's
       -- isWertAngegeben observes its formal state rather than treating it as a reopened extent.
@@ -198,10 +201,11 @@ def fillCapacity? : CheckedFieldFillOperand model → Option Nat
 undecided by a duplicated key reads as its one unknown observation: no declared extent
 is left to be missing, so `NotAllFieldsFilled` stays silent over it (spec/08 §4.1, `q04` and `w02` of the
 [semantic-index capture](../../docs/sources/model-structure-and-declaration-probes.md#src-semantic-index-reads)). -/
-@[no_expose] def validationFillCapacity? (document : CheckedDocument model) (outer : Env) :
+@[no_expose] def validationFillCapacity? (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     CheckedFieldFillOperand model → Except CheckedAddressingError (Option Nat)
   | .keyed source => do
-      match ← keyedValidationSelection source document outer with
+      match ← keyedValidationSelection source document outer selected with
       | .unknown _ | .poison _ => pure (some 1)
       | .empty | .value _ => pure source.capacity?
   | operand => pure operand.fillCapacity?
@@ -246,14 +250,16 @@ the unvisited declared tail separately; subtracting selected cells from unfilter
 count dropped rows as omissions (the filtered field-fill grid, 2026-10-03). -/
 def validationRange? (operand : CheckedFieldFillOperand model) (declared : Bool)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (Option ValidationFillRange) := do
   let observations ← operand.observations (world := world) document outer
+    (selected := selected)
   let tally : ValidationFillTally := observations.foldl (fun total cell => total.combine cell.asValidationFillTally)
     { filled := 0, empty := 0, unknown := 0, uninstantiated := 0 }
   let missing? ← if !declared then pure (some 0) else match operand with
     | .star source => source.selectedMissingCount? (world := world) document outer
-    | _ => pure ((← operand.validationFillCapacity? document outer).map (· - observations.length))
+    | _ => pure ((← operand.validationFillCapacity? document outer selected).map (· - observations.length))
   pure (missing?.map fun missing =>
     { tally := { tally with uninstantiated := missing }, hasHaving := operand.hasHaving })
 
@@ -408,9 +414,11 @@ def countCapacity? (list : CheckedFieldFillList model) : Option Nat :=
   sum? (list.operands.map (·.countCapacity?))
 
 def observations (list : CheckedFieldFillList model) (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (List CellObservation) :=
-  (·.flatten) <$> list.operands.mapM (·.observations (world := world) document outer)
+  (·.flatten) <$> list.operands.mapM
+    (·.observations (world := world) document outer (selected := selected))
 
 /-- Resolve computation slots in authored operand and declaration order. -/
 def computationSlots (list : CheckedFieldFillList model) (document : CheckedDocument model)
@@ -441,8 +449,10 @@ empty observation (KF528). Declared-range quantifiers supply only the remaining 
 a formally unknown cell as missing would turn the undecided all-full case into a false omission. -/
 def validationFillTally (list : CheckedFieldFillList model) (document : CheckedDocument model)
     (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError ValidationFillTally := do
-  pure ((← list.observations (world := world) document outer).foldl
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
+    Except CheckedAddressingError ValidationFillTally := do
+  pure ((← list.observations (world := world) document outer (selected := selected)).foldl
     (init := ({ filled := 0, empty := 0, unknown := 0, uninstantiated := 0 } : ValidationFillTally))
     fun tally observation => tally.combine observation.asValidationFillTally)
 
@@ -458,6 +468,7 @@ private def fillScanDecided (operator : FieldFillQuantifier) (ranges : List Vali
 
 private def scanValidationFill (operator : FieldFillQuantifier)
     (document : CheckedDocument model) (outer : Env) (world : Option World)
+    (selected : SelectedIndexPreliminaries document)
     (operands : List (CheckedFieldFillOperand model)) (ranges : List ValidationFillRange) :
     Except CheckedAddressingError (Option ValidationFillOutcome) := do
   match operands with
@@ -468,7 +479,8 @@ private def scanValidationFill (operator : FieldFillQuantifier)
         Sum.inr (operator.evalValidationRanges ranges.reverse) else Sum.inl ranges
       let ordinary (_ : Unit) : Except CheckedAddressingError
           (Option (ComputationHavingScanResult (List ValidationFillRange) ValidationFillOutcome)) := do
-        let some range ← operand.validationRange? (world := world) declared document outer | return none
+        let some range ← operand.validationRange? (world := world) declared document outer (selected := selected)
+          | return none
         pure (some (match done (range :: ranges) with
           | .inl next => .exhausted next
           | .inr result => .terminated result))
@@ -499,14 +511,15 @@ private def scanValidationFill (operator : FieldFillQuantifier)
         | _ => ordinary ()
       let some result := result? | return none
       match result with
-      | .exhausted next => scanValidationFill operator document outer world rest next
+      | .exhausted next => scanValidationFill operator document outer world selected rest next
       | .terminated result => pure (some result)
       | .poison _ => pure none
 
 private def evaluateFilteredFill (list : CheckedFieldFillList model) (operator : FieldFillQuantifier)
-    (document : CheckedDocument model) (outer : Env) (world : Option World) :
+    (document : CheckedDocument model) (outer : Env) (world : Option World)
+    (selected : SelectedIndexPreliminaries document) :
     Except CheckedAddressingError (Option ValidationFillOutcome) := do
-  let scan op := scanValidationFill op document outer world list.operands []
+  let scan op := scanValidationFill op document outer world selected list.operands []
   match operator with
   | .notExactlyOneFieldFilled =>
       match ← scan .noFieldFilled with
@@ -528,15 +541,16 @@ document holding both, deliberately. `none` when a declared-range quantifier nee
 model does not retain. -/
 @[no_expose] def evaluateFill? (list : CheckedFieldFillList model) (operator : FieldFillQuantifier)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (Option ValidationFillOutcome) := do
   if list.hasHaving then
-    evaluateFilteredFill list operator document outer world
+    evaluateFilteredFill list operator document outer world selected
   else do
-    let tally ← list.validationFillTally (world := world) document outer
+    let tally ← list.validationFillTally (world := world) document outer (selected := selected)
     match operator with
     | .allFieldsFilled | .notAllFieldsFilled | .fieldsNotCollectivelyFilled =>
-        let capacity? := sum? (← list.operands.mapM (·.validationFillCapacity? document outer))
+        let capacity? := sum? (← list.operands.mapM (·.validationFillCapacity? document outer selected))
         pure (capacity?.map fun capacity =>
           operator.evalValidation { tally with
             uninstantiated := capacity - (tally.filled + tally.empty + tally.unknown) })
@@ -547,9 +561,12 @@ model does not retain. -/
 whether a filter was merely authored (`RuntimeController.anzahlAngegebenerEntities`, kernel 30.8.1). -/
 def evaluateCountOperand? (list : CheckedFieldFillList model) (document : CheckedDocument model)
     (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError (Option NumericOperand) := do
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
+    Except CheckedAddressingError (Option NumericOperand) := do
   let contributions ← list.operands.mapM fun operand => do
-    pure (operand.hasHaving, numberOfFilledFields (← operand.observations (world := world) (traversalMode := .sparse) document outer))
+    pure (operand.hasHaving, numberOfFilledFields (← operand.observations (world := world) (traversalMode := .sparse)
+      document outer (selected := selected)))
   let available := contributions.foldlM (m := Option) (init := ((0 : Nat), false)) fun (total, filtered) (having, count) =>
     match count with
     | .unknown => none

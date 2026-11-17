@@ -138,7 +138,7 @@ private def missingEnvironmentRefused : Option Bool := do
     target := .group { base := .relative 0, groups := ["Packages"] }, key := .literal (.text "P1") }).toOption
   let checked ← input "P1"
   let readColumn : SemanticIndexColumnReader := fun group target outer => do
-    let column ← checked.resolveSemanticIndexColumnWith checked.read group target outer
+    let column ← checked.resolveSemanticIndexColumnWith checked.read (.direct checked) group target outer
     pure { column with entries := column.entries.map fun entry => { entry with environment := none } }
   pure (!(source.selectWith checked.source.toDocument .validation readColumn [] checked.flatContext.read checked.flatContext.storedText).isOk)
 

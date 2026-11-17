@@ -114,7 +114,8 @@ namespace CheckedTokenValuesNotUniqueSource
 def evaluateCheckedDocumentValuesNotUnique
     (checked : CheckedTokenValuesNotUniqueSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError Verdict := do
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError Verdict := do
   evaluateValidationUniqueness (fun operand state => do
     match operand with
     | .star source =>
@@ -123,6 +124,7 @@ def evaluateCheckedDocumentValuesNotUnique
             (fun addressed => source.operand.checkedValueListCellAt .validation addressed.cell) state world
     | _ => pure ()
     let side ← operand.checkedValidationSide (world := world) (traversalMode := .dense) document outer
+      (selected := selected)
     pure (scanValidationUniquenessCells side.hasHaving side.cells state)) checked.source.operands
 
 end CheckedTokenValuesNotUniqueSource

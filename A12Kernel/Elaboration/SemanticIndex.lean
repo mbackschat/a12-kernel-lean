@@ -458,13 +458,13 @@ private def elaborateSemanticIndexSelectionWithValidatedModel
     throw .incoherentCore
 
 /-- Certify the shared selection before an extent consumer binds the chosen row. -/
-@[no_expose] def elaborateSemanticIndexSelection (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateSemanticIndexSelection (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (group : SemanticIndexGroup) (key : SurfaceSemanticIndexKey)
     (boundScope? : Option (List RepeatableLevel) := none) :
     Except SemanticIndexElabError (CheckedSemanticIndexSelection model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
-  | .ok () => elaborateSemanticIndexSelectionWithValidatedModel model declaringGroup group key hModel boundScope?
+  | .ok () => elaborateSemanticIndexSelectionWithValidatedModel model declaringGroup group key (FlatModel.validate_of_validated hModel) boundScope?
 
 /-- One exact group selected by a literal text key, retaining the resolved group, index declaration,
 and authored token for carrier-specific static checks. -/
@@ -500,28 +500,28 @@ private def elaborateTextSemanticIndexGroupSelectionWithValidatedModel
 
 /-- Resolve and certify one literal text-indexed group. Carrier-specific acceptance, refusal, and
 runtime behavior remain with the caller. -/
-@[no_expose] def elaborateTextSemanticIndexGroupSelection (model : FlatModel)
+@[no_expose] def elaborateTextSemanticIndexGroupSelection (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authoredGroup : SurfaceGroupPath) (token : String) :
     Except SemanticIndexElabError (CheckedTextSemanticIndexGroupSelection model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let groupPath ← authoredGroup.resolveAgainst declaringGroup |>.mapError .group
       elaborateTextSemanticIndexGroupSelectionWithValidatedModel model declaringGroup
-        groupPath token hModel
+        groupPath token (FlatModel.validate_of_validated hModel)
 
 /-- Certify the reviewed literal semantic-index suffix on `RuleGroup`. A known nonrepeatable group
 without an index reaches the same missing-index class as an unindexed repeatable group, one nominating
 an index is refused without a class, and an unknown group still fails as a resolution error
 ([checkpoint](../../docs/sources/inbound-group-operand-batches.md#src-pr2-rulegroup-semantic-index)). -/
-@[no_expose] def elaborateRuleGroupSemanticIndexSource (model : FlatModel)
+@[no_expose] def elaborateRuleGroupSemanticIndexSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceRuleGroupSemanticIndex) :
     Except SemanticIndexElabError (CheckedRuleGroupSemanticIndexSource model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let checked ← elaborateTextSemanticIndexGroupSelectionWithValidatedModel model
-        declaringGroup declaringGroup authored.token hModel
+        declaringGroup declaringGroup authored.token (FlatModel.validate_of_validated hModel)
       pure {
         ruleGroup := checked.groupPath
         selection := checked.selection
@@ -529,11 +529,11 @@ an index is refused without a class, and an unknown group still fails as a resol
 
 /-- Resolve the target before its nearest indexed ancestor. The caller binds the ancestor's
 parent scope and any key field; selection supplies only the indexed coordinate (spec/08 §4). -/
-@[no_expose] def elaborateSemanticIndexSource (model : FlatModel)
+@[no_expose] def elaborateSemanticIndexSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceSemanticIndex)
     (boundScope? : Option (List RepeatableLevel) := none) :
     Except SemanticIndexElabError (CheckedSemanticIndexSource model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let targetDeclaration ← model.resolveFieldDeclarationUnchecked
@@ -541,7 +541,7 @@ parent scope and any key field; selection supplies only the indexed coordinate (
       let some group := model.semanticIndexGroupForPath? targetDeclaration.groupPath
         | throw (.missingIndexField targetDeclaration.groupPath)
       let selection ← elaborateSemanticIndexSelectionWithValidatedModel model declaringGroup
-        group authored.key hModel boundScope?
+        group authored.key (FlatModel.validate_of_validated hModel) boundScope?
       if hTargetOwned :
           model.admitsSemanticIndexTarget selection.group targetDeclaration = true then
         pure {
@@ -847,7 +847,7 @@ def validationNumberOperand (checked : CheckedNumberSemanticIndexSource model)
 end CheckedNumberSemanticIndexSource
 
 /-- Refine an already checked selection by the target's Number kind, without narrowing the index kind. -/
-def elaborateNumericSemanticIndexSource (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateNumericSemanticIndexSource (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (surface : SurfaceSemanticIndex) (boundScope? : Option (List RepeatableLevel) := none) :
     Except SemanticIndexElabError (CheckedNumericSemanticIndexSource model) := do
   let source ← elaborateSemanticIndexSource model declaringGroup surface boundScope?

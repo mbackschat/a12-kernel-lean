@@ -238,10 +238,11 @@ private def groupFirstFilledRuntimeShape?
 private def resolveCheckedFirstFilledValidationSide
     (source : CheckedTokenEntityOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (ResolvedValueListSide .token) := do
   match source with
-  | .selected source => source.sideIn .validation document outer
+  | .selected source => source.sideIn .validation document outer (selected := selected)
   | .field direct => do
       let addressed ← document.fullValidationAddressedCell outer direct.declaration.id
       pure { cells := [direct.operand.checkedValueListCellAt .validation addressed.cell]
@@ -262,6 +263,7 @@ def supportsCheckedFirstFilledValidation
 
 private def scanCheckedFirstFilledValidationOperands
     (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document)
     (world : Option World := none) :
     List (CheckedTokenEntityOperand model) → FirstFilledScanState →
       Except CheckedAddressingError FirstFilledTokenResult
@@ -269,6 +271,7 @@ private def scanCheckedFirstFilledValidationOperands
   | operand :: remaining, state => do
       let ordinary (_ : Unit) := do
         let side ← resolveCheckedFirstFilledValidationSide (world := world) operand document outer
+          (selected := selected)
         pure (scanFirstFilledItems id side.cells (state.enterOperand side))
       let scanned ← match operand with
         | .star source => match source.filter with
@@ -288,16 +291,17 @@ private def scanCheckedFirstFilledValidationOperands
         | _ => ordinary ()
       match scanned with
       | .inl next =>
-          scanCheckedFirstFilledValidationOperands (world := world) document outer remaining next
+          scanCheckedFirstFilledValidationOperands (world := world) document outer selected remaining next
       | .inr result => pure result.asToken
 
 /-- Evaluate a supported token source through its declaration-owned projection. -/
 @[no_expose] def evaluateSupportedFirstFilledValidation
     (checked : CheckedTokenEntitySource model) (document : CheckedDocument model) (outer : Env)
     (_supported : checked.supportsCheckedFirstFilledValidation = true)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError FirstFilledTokenResult :=
-  scanCheckedFirstFilledValidationOperands (world := world) document outer checked.operands {}
+  scanCheckedFirstFilledValidationOperands (world := world) document outer selected checked.operands {}
 
 /-- Evaluate one already-admitted direct/plain-star/filtered-star/group token source against the immutable
     checked document. A bound direct slot retains its formal findings; reopened star/group slots select their
@@ -306,10 +310,12 @@ private def scanCheckedFirstFilledValidationOperands
 def evaluateCheckedFirstFilledValidation?
     (checked : CheckedTokenEntitySource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (Option FirstFilledTokenResult) :=
   if supported : checked.supportsCheckedFirstFilledValidation = true then do
-    pure (some (← checked.evaluateSupportedFirstFilledValidation (world := world) document outer supported))
+    pure (some (← checked.evaluateSupportedFirstFilledValidation (world := world) document outer supported
+      (selected := selected)))
   else
     pure none
 

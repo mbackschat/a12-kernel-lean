@@ -180,18 +180,20 @@ def aggregateSidesWith (source : CheckedSelectedNumberEntity model) (phase : Pha
       hasHaving := false } }
 
 def sideIn (source : CheckedSelectedNumberEntity model) (phase : Phase)
-    (document : CheckedDocument model) (outer : Env) (missingStarIsOmitted : Bool := false) :
+    (document : CheckedDocument model) (outer : Env) (missingStarIsOmitted : Bool := false)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (ResolvedValueListSide .number) :=
   source.sideWith (missingStarIsOmitted := missingStarIsOmitted) phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.resolveSemanticIndexColumnWith document.read)
+    (document.resolveSemanticIndexColumnWith document.read selected)
 
 def aggregateSidesIn (source : CheckedSelectedNumberEntity model) (phase : Phase)
-    (document : CheckedDocument model) (outer : Env) (missingStarIsOmitted : Bool := false) :
+    (document : CheckedDocument model) (outer : Env) (missingStarIsOmitted : Bool := false)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError ResolvedNumberEntityAggregateSides :=
   source.aggregateSidesWith (missingStarIsOmitted := missingStarIsOmitted) phase document.source.toDocument outer
     (document.computationContextAt outer).read (document.computationContextAt outer).storedText
-    document.computationFillContext.read (document.resolveSemanticIndexColumnWith document.read)
+    document.computationFillContext.read (document.resolveSemanticIndexColumnWith document.read selected)
 
 end CheckedSelectedNumberEntity
 
@@ -759,9 +761,11 @@ def resolveCheckedValidationOperand
 selection; rich selected pointer projection remains a separate boundary. -/
 def checkedValidationSide (source : CheckedNumberEntityOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) (traversalMode : FilterTraversalMode := .requireSmall) (missingStarIsOmitted : Bool := false) : Except CheckedAddressingError (ResolvedValueListSide .number) := do
+    (world : Option World := none) (traversalMode : FilterTraversalMode := .requireSmall) (missingStarIsOmitted : Bool := false)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError (ResolvedValueListSide .number) := do
   match source with
-  | .selected selection => selection.sideIn .validation document outer (missingStarIsOmitted := missingStarIsOmitted)
+  | .selected selection =>
+      selection.sideIn .validation document outer (missingStarIsOmitted := missingStarIsOmitted) (selected := selected)
   | _ => pure ((← source.resolveCheckedValidationOperand (world := world) (traversalMode := traversalMode) document outer).valueListSideAt .validation)
 
 /-- Resolve one unfiltered partial-validation operand. Direct masking precedes its read; a star retains canonical topology, reads only relevant concrete cells, and records incomplete extent on that exact authored operand. -/

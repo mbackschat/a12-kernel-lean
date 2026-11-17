@@ -230,13 +230,14 @@ def observe (model : FlatModel) [FlatModel.Validity model] (message : FlatRuleMe
 addressed numeric route does for the same groups. This context has no error channel, so an addressing
 error, which only a group below an unbound repeatable level could raise, reads as an unavailable group,
 UNKNOWN rather than a fault. -/
-def scalarFullValidationContext (world : World) (checked : CheckedDocument model) :
+def scalarFullValidationContext (world : World) (checked : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) :
     AddressedValidationEvaluationContext model := {
   scalar := {
     fields := checked.flatContext.withWorld world
     groups := fun path => (checked.groupPresenceInput path [] .fullyRelevant false).toOption.map (·.derive) }
   outer := []
-  input := .checked checked }
+  input := .checked checked selected }
 
 /-- A scalar-plan rule's condition verdict in the context `runRuleAt` evaluates it in, before the root
 content gate that withholds a condition unable to fire on an empty root (spec/03 §A.4). `.inl` is a
@@ -327,7 +328,9 @@ def runRuleAtWith (world : World) (input : FullValidationInput model)
       | .error error => .error (repr error).pretty
   | .scalar =>
       let checked := input.document
-      let context := scalarFullValidationContext world checked
+      -- The document's selected index preliminaries, derived once for every rule: without them each keyed
+      -- read derived its own from the whole document (scaling guard, 2026-11-16).
+      let context := scalarFullValidationContext world checked input.selected
       match rule.ordinaryOnceRootHasContent checked [] with
       | .error error => .error (repr error).pretty
       | .ok hasContent =>

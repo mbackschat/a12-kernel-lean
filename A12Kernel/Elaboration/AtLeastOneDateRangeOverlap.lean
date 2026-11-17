@@ -465,11 +465,12 @@ structure ResolvedCheckedAtLeastOneDateRangeOverlapListOperand
 private def resolveCheckedAtLeastOneDateRangeOverlapScalar
     (source : CheckedAtLeastOneDateRangeOverlapsScalar model)
     (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document)
     (selection? : Option (CheckedSemanticIndexSource model) := none) :
     Except DateRangesOverlapEvaluationError
       (ResolvedCheckedAtLeastOneDateRangeOverlapScalar model) := do
   let core ← (match selection? with
-    | some selection => resolveSelectedOverlapCore selection document outer
+    | some selection => resolveSelectedOverlapCore selection document outer selected
     | none => .addressed <$> document.resolveCheckedDirectEntityOperandCoreAt outer
         source.declaration.id) |>.mapError .addressing
   let operand ← checkedDateRangeOperandSemantic core
@@ -483,19 +484,20 @@ namespace CheckedAtLeastOneDateRangeOverlapsListOperand
 def resolveCheckedValidation
     (source : CheckedAtLeastOneDateRangeOverlapsListOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except DateRangesOverlapEvaluationError
       (ResolvedCheckedAtLeastOneDateRangeOverlapListOperand model) :=
   match source with
   | .keyed selection first rest => do
-      let core ← resolveKeyedOverlapCore selection document outer |>.mapError .addressing
+      let core ← resolveKeyedOverlapCore selection document outer selected |>.mapError .addressing
       pure {
         source := .keyed selection first rest
         core
         semantic := ← checkedDateRangeOperandSemantic core }
   | .field fieldSource => do
-      let core ← (fieldSource.resolveValidationCore (world := world) (traversalMode := .sparse) document outer)
-        |>.mapError .addressing
+      let core ← (fieldSource.resolveValidationCore (world := world) (traversalMode := .sparse) document outer
+        (selected := selected)) |>.mapError .addressing
       let semantic ← checkedDateRangeOperandSemantic core
       pure {
         source := .field fieldSource
@@ -536,32 +538,35 @@ namespace CheckedAtLeastOneDateRangeOverlapsSource
 private def resolveUntilFirstOverlap
     (scalar : ResolvedDateRangeSlot)
     (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document)
     (world : Option World := none) :
     List (CheckedAtLeastOneDateRangeOverlapsListOperand model) →
       Except DateRangesOverlapEvaluationError
         (List (ResolvedCheckedAtLeastOneDateRangeOverlapListOperand model))
   | [] => pure []
   | source :: remaining => do
-      let resolved ← source.resolveCheckedValidation (world := world) document outer
+      let resolved ← source.resolveCheckedValidation (world := world) document outer (selected := selected)
       match evalAtLeastOneDateRangeOverlaps scalar [resolved.semantic] with
       | .fired _ => pure [resolved]
       | _ => pure (resolved ::
-          (← resolveUntilFirstOverlap (world := world) scalar document outer remaining))
+          (← resolveUntilFirstOverlap (world := world) scalar document outer selected remaining))
 
 /-- Resolve the scalar first, then resolve authored list operands against the same immutable checked document only through the first overlap. -/
 def evaluateCheckedDocument
     (checked : CheckedAtLeastOneDateRangeOverlapsSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except DateRangesOverlapEvaluationError
       (CheckedAtLeastOneDateRangeOverlapsResult model) := do
   let scalar ←
-    resolveCheckedAtLeastOneDateRangeOverlapScalar checked.scalar document outer checked.scalarSelection?
+    resolveCheckedAtLeastOneDateRangeOverlapScalar checked.scalar document outer selected
+      checked.scalarSelection?
   match scalar.semantic with
   | .skipped => pure { source := checked, scalar, operands := [] }
   | .kept _ => do
       let operands ←
-        resolveUntilFirstOverlap (world := world) scalar.semantic document outer checked.operands
+        resolveUntilFirstOverlap (world := world) scalar.semantic document outer selected checked.operands
       pure { source := checked, scalar, operands }
 
 end CheckedAtLeastOneDateRangeOverlapsSource

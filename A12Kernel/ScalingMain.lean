@@ -73,7 +73,8 @@ private def block (i : Nat) : List Json :=
     rule "/P" s!"f{i}" s!"S{i}" s!"GroupFilled(F{i}) And [S{i}] > 250",
     keyed s!"L{i}", keyed s!"Q{i}",
     rule "/P" s!"j{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And FieldNotFilled(Q{i}/V)",
-    rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)"]
+    rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)",
+    rule "/P" s!"n{i}" s!"S{i}" s!"[L{i}/V For A] > 2 And [S{i}] > 250"]
 
 /-- The model of `size` blocks, as model JSON text. -/
 def modelText (size : Nat) : String :=

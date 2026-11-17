@@ -302,7 +302,7 @@ def withCustomConditions (rule : CheckedResolvedValidationRule model)
   let invoke := match rule.errorEntity, context.input with
     | .group _, _ => fun _ => .error .groupErrorEntity
     | .field _, .legacy _ _ => fun _ => .error .unavailableInvocation
-    | .field errorField, .checked document | .field errorField, .partialView document _ =>
+    | .field errorField, .checked document _ | .field errorField, .partialView document _ =>
       let errorPointer : MessagePointer := {
         field := errorField
         coordinates := rule.errorPlacement.repeatableScope.map fun level =>
@@ -471,9 +471,8 @@ private def fullAddressedContext (rule : CheckedResolvedValidationRule model)
   rule.withCustomConditions {
     scalar := { fields := { input.document.flatContext with world }, groups := GroupPresenceContext.unavailable }
     outer := environment
-    input := .checked input.document
-    unindexed := rule.errorPlacement.unindexed
-    selectedPreliminary? := some input.selected.get } .all registry
+    input := .checked input.document input.selected
+    unindexed := rule.errorPlacement.unindexed } .all registry
 
 private def evalOrdinaryRepeatableAt
     (rule : CheckedResolvedValidationRule model)

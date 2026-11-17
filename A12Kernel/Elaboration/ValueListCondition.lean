@@ -54,13 +54,14 @@ def bindingScopes : CheckedValueListCondition model → List (List RepeatableLev
 fully known operand and carry no document addresses. -/
 def evaluateFull (source : CheckedValueListCondition model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError Verdict :=
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError Verdict :=
   match source with
-  | .number source => source.evaluateFull (world := world) document outer
-  | .token source => source.evaluateFull (world := world) document outer
+  | .number source => source.evaluateFull (world := world) document outer (selected := selected)
+  | .token source => source.evaluateFull (world := world) document outer (selected := selected)
   | .literals source =>
       source.quantifier.evalValidationUsing
-        (source.fields.scanValidationMembership source.quantifier document outer world)
+        (source.fields.scanValidationMembership source.quantifier document outer world selected)
         (fun _ _ consume state => pure (scanValidationValueListCells consume false
           ((source.firstValue :: source.restValues).map (ValueListCell.present (kind := .token))) state))
 

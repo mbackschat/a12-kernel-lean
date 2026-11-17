@@ -249,7 +249,8 @@ def resolvedComputationAggregateSide
 def resolvedCheckedDocumentValidationAggregateSide
     (checked : CheckedNumberEntityOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) (traversalMode : FilterTraversalMode := .sparse) :
+    (world : Option World := none) (traversalMode : FilterTraversalMode := .sparse)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError
       (Sum (ResolvedValueListSide .number) NumericOperand) :=
   do
@@ -257,7 +258,8 @@ def resolvedCheckedDocumentValidationAggregateSide
     -- uninstantiated tail, so the aggregate stays fillable (generated self-validation rows,
     -- docs/sources/model-structure-and-declaration-probes.md#src-generated-self-validation-k14).
     if let .selected source := checked then
-      return .inl (← source.sideIn .validation document outer (missingStarIsOmitted := true))
+      return .inl (← source.sideIn .validation document outer (missingStarIsOmitted := true)
+        (selected := selected))
     let resolved ← checked.resolveCheckedValidationOperand document outer world traversalMode
     let side := match checked with
       | .selected _ | .star _ | .starHaving _ | .group _ =>
@@ -547,16 +549,20 @@ private def evaluateAggregateWith (checked : CheckedNumberEntitySource model)
     (checked : CheckedNumberEntitySource model)
     (op : NumericAggregateOp) (document : CheckedDocument model)
     (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError NumericOperand :=
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
+    Except CheckedAddressingError NumericOperand :=
   checked.evaluateAggregateWith op fun operand =>
     operand.resolveAggregateSidesWith
-      (fun source => source.resolvedCheckedDocumentValidationAggregateSide document outer world)
+      (fun source => source.resolvedCheckedDocumentValidationAggregateSide document outer world
+        (selected := selected))
       (fun group => .inl <$> group.resolvedAggregateSides document.source.toDocument outer
         CheckedAddressingError.addressing (fun row field => do
           pure (observeCell .validation (← document.addressedCell row field).cell).asNumberValueListCell))
       -- A key selecting no row leaves the starred list absent and the aggregate fillable, as in the
       -- slot resolver above.
-      (fun selected => .inl <$> selected.aggregateSidesIn .validation document outer (missingStarIsOmitted := true))
+      (fun entity => .inl <$> entity.aggregateSidesIn .validation document outer (missingStarIsOmitted := true)
+        (selected := selected))
 
 /-- Evaluate computation-phase aggregate accumulation from the same checked document without changing filter or poison timing. -/
 @[no_expose] def evaluateCheckedDocumentComputationAggregate
@@ -709,10 +715,12 @@ private def evaluateValueCountWith (checked : CheckedNumberEntitySource model)
 @[no_expose] def evaluateCheckedDocumentValueCountValidation
     (checked : CheckedNumberEntitySource model)
     (expected : Rat) (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError NumericOperand :=
   checked.evaluateValueCountWith expected fun operand =>
     operand.resolvedCheckedDocumentValidationAggregateSide (traversalMode := .dense) document outer world
+      (selected := selected)
 
 /-- Evaluate computation-phase numeric value count through the shared capacity-aware computation resolver and the established one-kept-successor filter traversal. -/
 @[no_expose] def evaluateCheckedDocumentValueCountComputation

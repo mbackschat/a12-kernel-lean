@@ -62,11 +62,15 @@ def admittedMultiplicity : CheckedValuesNotUniqueCondition model → Bool
 
 def evaluateFull (source : CheckedValuesNotUniqueCondition model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError Verdict :=
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError Verdict :=
   match source with
   | .number source => CheckedNumberValuesNotUniqueSource.evaluateCheckedDocumentValuesNotUnique (world := world) source document outer
+      (selected := selected)
   | .token source => source.evaluateCheckedDocumentValuesNotUnique (world := world) document outer
+      (selected := selected)
   | .temporal source => source.evaluateCheckedDocumentValuesNotUnique (world := world) document outer
+      (selected := selected)
 
 end CheckedValuesNotUniqueCondition
 

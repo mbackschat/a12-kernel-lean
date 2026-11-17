@@ -725,7 +725,7 @@ private def addressedTemporalFields (context : AddressedValidationEvaluationCont
   let cells ← fields.mapM fun field => do
     pure (field, ← context.readCell context.outer field)
   let storedText ← match context.input with
-    | .checked document | .partialView document _ => pure (document.storedTextIn context.outer)
+    | .checked document _ | .partialView document _ => pure (document.storedTextIn context.outer)
     | .legacy _ _ => do
         let rawFields := comparison.left.storedTextFields ++ comparison.right.storedTextFields
         if rawFields.any (fun field => (model.lookupUniqueId field).toOption.any
@@ -741,7 +741,7 @@ private def addressedTemporalContext (context : AddressedValidationEvaluationCon
     Except CheckedAddressingError (Option ComputationFillContext × Env) := do
   if !comparison.left.requiresAddressed && !comparison.right.requiresAddressed then return (none, context.outer)
   match context.input with
-  | .checked document => pure (some document.indexedComputationFillContext, context.outer)
+  | .checked document selected => pure (some (document.indexedComputationFillContext selected), context.outer)
   | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired [])
 
 /-- The failures a rule's whole-rule handler catches: the value failures, and a reached custom condition

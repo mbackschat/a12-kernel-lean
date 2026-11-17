@@ -507,7 +507,8 @@ end ResolvedCheckedTokenEntityValueList
 prefix boundary. Only AtLeastOne opts into sparse traversal (spec/06 §B.3). -/
 def CheckedTokenEntitySource.scanValidationMembership
     (source : CheckedTokenEntitySource model) (quantifier : ValueListQuantifier)
-    (document : CheckedDocument model) (outer : Env) (world : Option World := none) :
+    (document : CheckedDocument model) (outer : Env) (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     ValidationValueListScanner .token CheckedAddressingError := fun _ _ consume state =>
   scanValidationValueListOperands (fun operand state => do
     match operand with
@@ -522,6 +523,7 @@ def CheckedTokenEntitySource.scanValidationMembership
                 next (if quantifier == .atLeastOne then .sparse else .dense) world
     | _ => pure ()
     let side ← operand.checkedValidationSide (world := world) (missingStarIsOmitted := true) document outer
+      (selected := selected)
     pure (side.scanValidationMembership consume state)) source.operands state
 
 namespace CheckedTokenEntityValueListSource
@@ -561,11 +563,12 @@ private def resolveFullValues
 
 def evaluateFull (checked : CheckedTokenEntityValueListSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError Verdict := do
   checked.quantifier.evalValidationUsing
-    (checked.fields.scanValidationMembership checked.quantifier document outer world)
-    (checked.values.scanValidationMembership checked.quantifier document outer world)
+    (checked.fields.scanValidationMembership checked.quantifier document outer world selected)
+    (checked.values.scanValidationMembership checked.quantifier document outer world selected)
 
 private def resolvePartialFields
     (checked : CheckedTokenEntityValueListSource model)

@@ -322,11 +322,15 @@ def numberTextWithRead (checked : CheckedDocument model)
 
 /-- Keep generated index preparation while reading selected computation payloads from the current
 dependency view. An index field itself uses its prepared cell because computation targets cannot
-be index fields (`spec/09`). -/
+be index fields (`spec/09`). `selected` is the document's selected preliminaries, derived once when the
+caller holds them. -/
 def resolveSemanticIndexColumnWith (checked : CheckedDocument model)
-    (read : CellAddr → Except CheckedDocumentError CheckedCell) : SemanticIndexColumnReader :=
+    (read : CellAddr → Except CheckedDocumentError CheckedCell)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) : SemanticIndexColumnReader :=
   fun group target outer => do
-    let preliminary ← checked.applySelectedFullIndexPreliminary group.indexField.toList
+    let preliminary ← (match group.indexField with
+      | some field => selected.get field
+      | none => checked.applySelectedFullIndexPreliminary [])
       |>.mapError .indexPreliminary
     let column ← preliminary.resolveIndexColumn group outer
       |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
@@ -334,16 +338,19 @@ def resolveSemanticIndexColumnWith (checked : CheckedDocument model)
       (if group.indexField == some target then preliminary.readComputation else read) target outer
       |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
 
-/-- Supply prepared columns without binding selected target reads to the immutable document. -/
-def indexedComputationFillContext (checked : CheckedDocument model) : ComputationFillContext :=
+/-- Supply prepared columns without binding selected target reads to the immutable document.
+`selected` is the document's selected preliminaries, derived once when a full-validation caller holds them. -/
+def indexedComputationFillContext (checked : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) : ComputationFillContext :=
   { checked.computationFillContext with
     indexColumn := fun path outer => do
       let group ← model.semanticIndexGroupAt? path
       let index ← group.indexField
-      (checked.resolveSemanticIndexColumnWith checked.read group index outer).toOption }
+      (checked.resolveSemanticIndexColumnWith checked.read selected group index outer).toOption }
 
-def indexedComputationContextAt (checked : CheckedDocument model) (environment : Env) : ScalarComputationContext :=
-  { checked.computationContextAt environment with addressed := some checked.indexedComputationFillContext }
+def indexedComputationContextAt (checked : CheckedDocument model) (environment : Env)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) : ScalarComputationContext :=
+  { checked.computationContextAt environment with addressed := some (checked.indexedComputationFillContext selected) }
 
 def indexedScalarComputationContext (checked : CheckedDocument model) (world : World) : ScalarComputationContext :=
   { checked.scalarComputationContext world with addressed := some checked.indexedComputationFillContext }
@@ -632,17 +639,12 @@ def CheckedSemanticIndexSource.observePreparedKey (source : CheckedSemanticIndex
 
 /-- Full validation reads the selected target through the same checked preliminary column as counts.
 The index owns generated findings; the document owns the current key spelling (`spec/08` §4.2).
-`preliminaryOf` is the document's selected preliminaries when the caller derived them once
-(`SelectedIndexPreliminaries`). -/
+`selected` is the document's selected preliminaries, derived once when the caller holds them. -/
 def CheckedSemanticIndexSource.observeDocument (source : CheckedSemanticIndexSource model)
     (document : CheckedDocument model) (outer : Env) (phase : Phase)
-    (preliminaryOf : Option (FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) :=
-      none) :
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError CellObservation := do
-  let preliminary ← (match preliminaryOf with
-    | some get => get source.indexDeclaration.id
-    | none => document.applySelectedFullIndexPreliminary [source.indexDeclaration.id])
-    |>.mapError .indexPreliminary
+  let preliminary ← selected.get source.indexDeclaration.id |>.mapError .indexPreliminary
   let column ← source.resolvePreliminaryColumn preliminary outer |>.mapError .semanticIndex
   let key ← source.observePreparedKey preliminary outer phase
   pure (column.lookupObservationForIndex phase source.numericIndex key)

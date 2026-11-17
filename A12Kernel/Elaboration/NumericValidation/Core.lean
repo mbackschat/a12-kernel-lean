@@ -26,10 +26,11 @@ namespace A12Kernel
 /-- Model-resolved numeric-validation atoms. Numeric Base Year and component sources remain non-expandable scale-0 atoms rather than becoming authored literals. -/
 abbrev NumericValidationAtom := ResolvedNumericAtom FlatNumberField
 
-/-- One exclusive backing input for addressed validation. Generated computation validation retains its established bounded document/read pair; whole-rule full validation consumes the immutable checked document; partial validation pairs that same document with its call-local availability-aware read. The forms cannot drift inside one context. -/
+/-- One exclusive backing input for addressed validation. Generated computation validation retains its established bounded document/read pair; whole-rule full validation consumes the immutable checked document with its selected index preliminaries, which a full-validation driver derives once per document and which are otherwise derived per keyed read; partial validation pairs that same document with its call-local availability-aware read. The forms cannot drift inside one context. -/
 inductive AddressedValidationInput (model : FlatModel) where
   | legacy (document : Document) (read : Env → FieldId → CheckedCell)
   | checked (document : CheckedDocument model)
+      (selected : SelectedIndexPreliminaries document := .direct document)
   | partialView (document : CheckedDocument model)
       (read : Env → FieldId →
         Except CheckedAddressingError (Option CheckedCell))
@@ -45,11 +46,6 @@ structure AddressedValidationEvaluationContext (model : FlatModel) where
   ([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join),
   `group-target` and `group-level`). -/
   unindexed : List RepeatableLevel := []
-  /-- The selected index preliminary of an index field for keyed reads of the `.checked` input's
-  document: a full-validation driver supplies its document's `SelectedIndexPreliminaries`, derived once
-  per document, and without one each read derives its own. -/
-  selectedPreliminary? :
-    Option (FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) := none
 
 namespace AddressedValidationEvaluationContext
 
@@ -68,7 +64,7 @@ def readCell (context : AddressedValidationEvaluationContext model)
     Except CheckedAddressingError CheckedCell :=
   match context.input with
   | .legacy _ read => pure (read environment field)
-  | .checked document =>
+  | .checked document _ =>
       (document.fullValidationAddressedCell environment field).map (·.cell)
   | .partialView _ read => do
       match ← read environment field with
@@ -81,7 +77,7 @@ def readPartialCell (context : AddressedValidationEvaluationContext model)
     Except CheckedAddressingError (Option CheckedCell) :=
   match context.input with
   | .partialView _ read => read environment field
-  | .legacy _ _ | .checked _ =>
+  | .legacy _ _ | .checked _ _ =>
       (context.readCell environment field).map some
 
 end AddressedValidationEvaluationContext

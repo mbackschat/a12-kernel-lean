@@ -224,16 +224,17 @@ def hasFilter : CheckedYearlessDateRangeOverlapOperand model → Bool
 def resolveCheckedValidation
     (operand : CheckedYearlessDateRangeOverlapOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) (traversalMode : FilterTraversalMode := .dense) :
+    (world : Option World := none) (traversalMode : FilterTraversalMode := .dense)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except YearlessDateRangesOverlapEvaluationError
       (OverlapOperand YearlessInterval) :=
   match operand with
   | .direct source => source.resolveCheckedValidationAt document outer
   | .indexed selection _ => do
-      let core ← resolveSelectedOverlapCore selection document outer |>.mapError .addressing
+      let core ← resolveSelectedOverlapCore selection document outer selected |>.mapError .addressing
       CheckedYearlessDateRangeOverlapField.operandOfCore core
   | .keyed selection _ _ => do
-      let core ← resolveKeyedOverlapCore selection document outer |>.mapError .addressing
+      let core ← resolveKeyedOverlapCore selection document outer selected |>.mapError .addressing
       CheckedYearlessDateRangeOverlapField.operandOfCore core
   | .star path _ filter => do
       let core ←
@@ -362,10 +363,11 @@ def elaborateYearlessDateRangesOverlapSource (model : FlatModel)
 def evaluateYearlessDateRangeOverlapOperands
     (operands : List (CheckedYearlessDateRangeOverlapOperand model))
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except YearlessDateRangesOverlapEvaluationError Verdict := do
   let resolved ← operands.mapM fun operand =>
-    operand.resolveCheckedValidation (world := world) document outer
+    operand.resolveCheckedValidation (world := world) document outer (selected := selected)
   pure (evalYearlessRangesOverlap resolved)
 
 /-- Evaluate the scalar-versus-list scan where each list entry may be any admitted operand shape, including a group carrier. The scalar is a stored or selected field. -/
@@ -373,9 +375,10 @@ def evaluateYearlessAtLeastOneDateRangeOverlapsOperands
     (scalar : CheckedYearlessDateRangeOverlapOperand model)
     (list : List (CheckedYearlessDateRangeOverlapOperand model))
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except YearlessDateRangesOverlapEvaluationError Verdict := do
-  let scalarOperand ← scalar.resolveCheckedValidation (world := world) document outer
+  let scalarOperand ← scalar.resolveCheckedValidation (world := world) document outer (selected := selected)
   match scalarOperand.slots with
   | [slot] =>
       match slot with
@@ -383,6 +386,7 @@ def evaluateYearlessAtLeastOneDateRangeOverlapsOperands
       | .kept _ => do
           let operands ← list.mapM fun operand =>
             operand.resolveCheckedValidation (world := world) (traversalMode := .sparse) document outer
+              (selected := selected)
           pure (evalAtLeastOneYearlessRangeOverlaps slot operands)
   | slots => throw (.incoherentDirectOperand slots.length)
 

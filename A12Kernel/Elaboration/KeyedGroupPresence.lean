@@ -31,8 +31,10 @@ def groupEnvironments (source : CheckedKeyedEntityExtent model) (document : Docu
 /-- Selection failure is unavailable before group content is classified. A missing scalar group
 is cleanly empty, while a missing starred selection contributes no group instances. -/
 def validationGroupStates (source : CheckedKeyedEntityExtent model) (document : CheckedDocument model)
-    (outer : Env) : Except CheckedAddressingError (Option (List GroupPresenceState)) := do
-  let selected ← source.selectWith document.source.toDocument .validation (document.resolveSemanticIndexColumnWith document.read)
+    (outer : Env) (selectedPreliminaries : SelectedIndexPreliminaries document := .direct document) :
+    Except CheckedAddressingError (Option (List GroupPresenceState)) := do
+  let selected ← source.selectWith document.source.toDocument .validation
+    (document.resolveSemanticIndexColumnWith document.read selectedPreliminaries)
     outer (document.computationContextAt outer).read (document.computationContextAt outer).storedText
   match selected with
   | .unknown _ | .poison _ => pure none
@@ -45,8 +47,10 @@ def validationGroupStates (source : CheckedKeyedEntityExtent model) (document : 
         pure input.derive
 
 def validationGroupPresence (source : CheckedKeyedEntityExtent model) (operator : GroupPresenceOperator)
-    (document : CheckedDocument model) (outer : Env) : Except CheckedAddressingError Verdict := do
-  match ← source.validationGroupStates document outer with
+    (document : CheckedDocument model) (outer : Env)
+    (selectedPreliminaries : SelectedIndexPreliminaries document := .direct document) :
+    Except CheckedAddressingError Verdict := do
+  match ← source.validationGroupStates document outer selectedPreliminaries with
   | none => pure .unknown
   | some [state] => pure (operator.eval state)
   | _ => throw (.addressing (.unsupportedGroupOperand source.groupPath))

@@ -321,12 +321,13 @@ def evaluateValidation (checked : CheckedTokenValueCountSource model)
 def evaluateCheckedDocumentValidation
     (checked : CheckedTokenValueCountSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError NumericOperand :=
   evalResolvedValueCountOperands
     checked.expected checked.source.operands fun operand => do
       pure (.inl (← operand.checkedValidationSide (world := world) (traversalMode := .dense) document outer
-        (inCapacity := operand.isAlreadyMany)))
+        (inCapacity := operand.isAlreadyMany) (selected := selected)))
 
 /-- Computation shares the same checked source and count fold while each filtered slot uses the computation iterator's one-kept-successor traversal. -/
 def evaluateComputation (checked : CheckedTokenValueCountSource model)

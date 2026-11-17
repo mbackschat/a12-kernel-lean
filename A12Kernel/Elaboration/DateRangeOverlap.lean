@@ -53,10 +53,10 @@ inductive ResolvedDateRangeOverlapCore where
 /-- Validation selection uses the authored index preliminary and retains its observation and actual
 payload coordinate for the consuming slot projection (spec/07 §3, spec/08 §4.2). -/
 def resolveSelectedOverlapCore (source : CheckedSemanticIndexSource model)
-    (document : CheckedDocument model) (outer : Env) :
+    (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError ResolvedDateRangeOverlapCore := do
-  let preliminary ← document.applySelectedFullIndexPreliminary [source.indexDeclaration.id]
-    |>.mapError .indexPreliminary
+  let preliminary ← selected.get source.indexDeclaration.id |>.mapError .indexPreliminary
   let column ← source.resolvePreliminaryColumn preliminary outer |>.mapError .semanticIndex
   let key ← source.observePreparedKey preliminary outer .validation
   match column.lookupEnvironment .validation source.numericIndex key with
@@ -72,12 +72,14 @@ def resolveSelectedOverlapCore (source : CheckedSemanticIndexSource model)
 /-- Expand only below the selected row, retaining declaration-major physical addresses and the
 selection outcome separately from overlap's skipped-slot projection (spec/08 §4). -/
 def resolveKeyedOverlapCore (source : CheckedKeyedEntityExtent model)
-    (document : CheckedDocument model) (outer : Env) :
+    (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError ResolvedDateRangeOverlapCore := do
   let context := document.computationContextAt outer
-  let selected ← source.selectWith document.source.toDocument .validation (document.resolveSemanticIndexColumnWith document.read)
+  let selection ← source.selectWith document.source.toDocument .validation
+    (document.resolveSemanticIndexColumnWith document.read selected)
     outer context.read context.storedText
-  match selected with
+  match selection with
   | .empty => pure (.selected .empty)
   | .unknown cause => pure (.selected (.unknown cause))
   | .poison cause => pure (.selected (.poison cause))
@@ -109,7 +111,8 @@ def hasHaving : CheckedDateRangesOverlapOperand model → Bool
 /-- Resolve one full-validation operand through the shared checked direct/star addressing and filter boundary. -/
 def resolveValidationCore (operand : CheckedDateRangesOverlapOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) (traversalMode : FilterTraversalMode := .dense) :
+    (world : Option World := none) (traversalMode : FilterTraversalMode := .dense)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError ResolvedDateRangeOverlapCore :=
   match operand with
   | .field source =>
@@ -118,8 +121,8 @@ def resolveValidationCore (operand : CheckedDateRangesOverlapOperand model)
       .addressed <$> document.resolveCheckedDirectEntityOperandCoreAt outer source.declaration.id
   | .star path _ filter =>
       .addressed <$> path.resolveCheckedValidationEntityOperandCore (world := world) (traversalMode := traversalMode) document outer filter
-  | .indexed selection _ => resolveSelectedOverlapCore selection document outer
-  | .keyed selection _ => resolveKeyedOverlapCore selection document outer
+  | .indexed selection _ => resolveSelectedOverlapCore selection document outer selected
+  | .keyed selection _ => resolveKeyedOverlapCore selection document outer selected
 
 end CheckedDateRangesOverlapOperand
 
@@ -183,13 +186,15 @@ def declaration : CheckedSingularDateRangesOverlapOperand model → FlatFieldDec
 /-- Resolve one singular full-validation operand through the existing checked direct/star addressing boundary. -/
 def resolveValidationCore (operand : CheckedSingularDateRangesOverlapOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) (traversalMode : FilterTraversalMode := .dense) :
+    (world : Option World := none) (traversalMode : FilterTraversalMode := .dense)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError ResolvedDateRangeOverlapCore :=
   match operand with
   | .canonical source => source.resolveValidationCore (world := world) (traversalMode := traversalMode) document outer
+      (selected := selected)
   | .fragmentField source =>
       .addressed <$> document.resolveCheckedDirectEntityOperandCoreAt outer source.declaration.id
-  | .indexedFragment selection _ => resolveSelectedOverlapCore selection document outer
+  | .indexedFragment selection _ => resolveSelectedOverlapCore selection document outer selected
 
 end CheckedSingularDateRangesOverlapOperand
 
@@ -486,10 +491,12 @@ namespace CheckedSingularDateRangesOverlapOperand
 def resolveCheckedValidation
     (source : CheckedSingularDateRangesOverlapOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except DateRangesOverlapEvaluationError
       (ResolvedCheckedDateRangesOverlapOperand model) := do
-  let core ← (source.resolveValidationCore (world := world) document outer).mapError .addressing
+  let core ← (source.resolveValidationCore (world := world) document outer
+    (selected := selected)).mapError .addressing
   let semantic ← checkedDateRangeOperandSemantic core
   pure { source, core, semantic }
 
@@ -514,11 +521,12 @@ namespace CheckedDateRangesOverlapSource
 def evaluateCheckedDocument
     (checked : CheckedDateRangesOverlapSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except DateRangesOverlapEvaluationError
       (CheckedDateRangesOverlapResult model) := do
   let operands ← checked.operands.mapM fun source =>
-    source.resolveCheckedValidation (world := world) document outer
+    source.resolveCheckedValidation (world := world) document outer (selected := selected)
   pure { operands }
 
 end CheckedDateRangesOverlapSource

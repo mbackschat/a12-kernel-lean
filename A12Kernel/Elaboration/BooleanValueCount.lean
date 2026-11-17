@@ -509,10 +509,11 @@ def sideWith (source : CheckedSelectedBooleanCountEntity model expected) (phase 
     (fun _ value => pure (booleanValueCountObservation value))
 
 def sideIn (source : CheckedSelectedBooleanCountEntity model expected) (phase : Phase)
-    (document : CheckedDocument model) (outer : Env) : Except CheckedAddressingError (ResolvedValueListSide .token) :=
+    (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError (ResolvedValueListSide .token) :=
   source.sideWith phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.resolveSemanticIndexColumnWith document.read)
+    (document.resolveSemanticIndexColumnWith document.read selected)
 
 end CheckedSelectedBooleanCountEntity
 
@@ -731,10 +732,11 @@ def resolvedComputationSide
 def resolvedCheckedValidationSide
     (checked : CheckedBooleanValueCountOperand model expected)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (ResolvedValueListSide .token) := do
   let core ← match checked with
-    | .selected source => return ← source.sideIn .validation document outer
+    | .selected source => return ← source.sideIn .validation document outer selected
     | .field source =>
         document.resolveCheckedDirectEntityOperandCoreAt outer source.declaration.id
     | .star source =>
@@ -774,12 +776,13 @@ def evaluateValidation (checked : CheckedBooleanValueCountSource model)
 def evaluateCheckedDocumentValidation
     (checked : CheckedBooleanValueCountSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError NumericOperand :=
   evalResolvedValueCountOperands
     (booleanValueCountToken checked.expected) checked.operands fun operand => do
       pure (.inl (←
-        operand.resolvedCheckedValidationSide (world := world) document outer))
+        operand.resolvedCheckedValidationSide (world := world) document outer (selected := selected)))
 
 /-- Computation uses the same checked source and tally while retaining computation-phase filter and value poison. -/
 def evaluateComputation (checked : CheckedBooleanValueCountSource model)

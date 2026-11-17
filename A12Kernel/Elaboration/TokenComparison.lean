@@ -44,7 +44,8 @@ def sources : CheckedTokenComparisonOperand model → List (CheckedFirstFilledTo
 
 def evaluate (operand : CheckedTokenComparisonOperand model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (SimpleComparisonOperand String) :=
   match operand with
   | .literal value => pure (if value.isEmpty then .notEvaluated else .value value true)
@@ -56,9 +57,11 @@ def evaluate (operand : CheckedTokenComparisonOperand model)
   | .firstFilled source supported =>
       FirstFilledTokenResult.asValidationOperand <$>
         source.evaluateSupportedFirstFilledValidation (world := world) document outer supported
+          (selected := selected)
   | .indexed source =>
       FirstFilledTokenResult.asValidationOperand <$>
         source.evaluateSupportedFirstFilledValidation (world := world) document outer rfl
+          (selected := selected)
 
 def fields : CheckedTokenComparisonOperand model → List (CheckedTokenField model)
   | .field source => [source]
@@ -142,9 +145,11 @@ def bindingScopes (comparison : CheckedTokenComparison model) : List (List Repea
 
 def evaluateFull (comparison : CheckedTokenComparison model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError Verdict := do
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError Verdict := do
   pure (comparison.operator.evalSymmetric (· == ·)
-    (← comparison.left.evaluate (world := world) document outer) (← comparison.right.evaluate (world := world) document outer))
+    (← comparison.left.evaluate (world := world) document outer (selected := selected))
+    (← comparison.right.evaluate (world := world) document outer (selected := selected)))
 
 def evaluatePartial? (comparison : CheckedTokenComparison model)
     (document : CheckedDocument model) (outer : Env) (scope : ValidationRelevanceScope)

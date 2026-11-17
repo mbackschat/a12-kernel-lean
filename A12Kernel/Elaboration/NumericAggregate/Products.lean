@@ -28,11 +28,12 @@ def sideWith (source : CheckedKeyedNumberProductOperand model) (phase : Phase)
     (fun _ value => pure value.asNumberValueListCell) (missingStarIsOmitted := true)
 
 def sideIn (source : CheckedKeyedNumberProductOperand model) (phase : Phase)
-    (document : CheckedDocument model) (outer : Env) :
+    (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (ResolvedValueListSide .number) :=
   source.sideWith phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.resolveSemanticIndexColumnWith document.read)
+    (document.resolveSemanticIndexColumnWith document.read selected)
 
 end CheckedKeyedNumberProductOperand
 
@@ -122,12 +123,14 @@ def evaluateAt (source : CheckedNumericProductAggregate model) (phase : Phase)
       pure (evalIndependentNumericProductAggregate left right source.left.field.info.signed source.right.field.info.signed)
 
 def evaluateCheckedDocumentAt (source : CheckedNumericProductAggregate model) (phase : Phase)
-    (document : CheckedDocument model) (outer : Env) : Except CheckedAddressingError NumericOperand := do
+    (document : CheckedDocument model) (outer : Env)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
+    Except CheckedAddressingError NumericOperand := do
   match source with
   | .row source => source.evaluateCheckedDocumentAt phase document outer
   | .selected source =>
-      let left ← source.left.sideIn phase document outer
-      let right ← source.right.sideIn phase document outer
+      let left ← source.left.sideIn phase document outer selected
+      let right ← source.right.sideIn phase document outer selected
       pure (evalIndependentNumericProductAggregate left right source.left.field.info.signed source.right.field.info.signed)
 
 def evaluateValidation (source : CheckedNumericProductAggregate model)

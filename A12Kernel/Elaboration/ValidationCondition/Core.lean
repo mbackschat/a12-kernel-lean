@@ -418,16 +418,18 @@ def ResolvedGroupListOperand.evalAddressedTally
     ResolvedGroupListOperand model →
       Except CheckedAddressingError GroupListPresenceTally
   | .indexed source => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | _ => throw (.checkedDocumentRequired source.group.path)
-      pure (GroupListPresenceTally.ofStates [(← source.observeDocument document context.outer .validation
-        context.selectedPreliminary?).asGroupListPresence])
+      pure (GroupListPresenceTally.ofStates [(← source.observeDocument checked.1 context.outer .validation
+        checked.2).asGroupListPresence])
   | .keyed source => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | _ => throw (.checkedDocumentRequired source.groupPath)
-      match ← source.validationGroupStates document context.outer with
+      match ← source.validationGroupStates checked.1 context.outer checked.2 with
       | none => pure (GroupListPresenceTally.ofStates [.unavailable])
       | some states => pure (GroupListPresenceTally.ofGroupStates states)
   | .field declaration => do
@@ -445,7 +447,7 @@ def ResolvedGroupListOperand.evalAddressedTally
               reference.path with
             | some state => state.asGroupListPresence
             | none => .unavailable])
-      | .checked document => do
+      | .checked document _ => do
           let input ←
             (document.groupPresenceInput reference.path context.outer
               .fullyRelevant false).mapError .group
@@ -453,7 +455,7 @@ def ResolvedGroupListOperand.evalAddressedTally
   | .starredGroup source => do
       let document := match context.input with
         | .legacy document _ => document
-        | .checked checked => checked.source.toDocument
+        | .checked checked _ => checked.source.toDocument
         | .partialView checked _ => checked.source.toDocument
       let count ←
         (source.inCapacityRowCount document context.outer).mapError .addressing
@@ -461,7 +463,7 @@ def ResolvedGroupListOperand.evalAddressedTally
   | .starredGroupPresence source =>
       match context.input with
       | .legacy _ _ => .error (.checkedDocumentRequired source.groupPath)
-      | .checked document | .partialView document _ => do
+      | .checked document _ | .partialView document _ => do
           let environments ←
             (source.inCapacityEnvironments document.source.toDocument context.outer)
               |>.mapError .addressing

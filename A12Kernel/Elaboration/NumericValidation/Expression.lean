@@ -32,7 +32,7 @@ def AddressedValidationEvaluationContext.resolveDirectNumberAt
       let needsAddressedRead :=
         match context.input with
         | .partialView _ _ => true
-        | .legacy _ _ | .checked _ =>
+        | .legacy _ _ | .checked _ _ =>
             !declaration.repeatableScope.isEmpty
       if !needsAddressedRead then
         pure ((context.scalar.fields.resolveNumberComparisonOperandAt phase source)

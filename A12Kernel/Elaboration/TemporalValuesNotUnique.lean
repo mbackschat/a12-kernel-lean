@@ -445,7 +445,8 @@ namespace CheckedTemporalValuesNotUniqueSource
 def evaluateCheckedDocumentValuesNotUnique
     (checked : CheckedTemporalValuesNotUniqueSource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError Verdict := do
   evaluateValidationUniqueness (fun operand state => do
     match operand with
@@ -455,7 +456,7 @@ def evaluateCheckedDocumentValuesNotUnique
     | .selected source _ =>
         let side ← source.sideWith .validation document.source.toDocument outer (document.computationContextAt outer).read
           (document.computationContextAt outer).storedText document.computationFillContext.read document.storedTextIn
-          (document.resolveSemanticIndexColumnWith document.read)
+          (document.resolveSemanticIndexColumnWith document.read selected)
           (fun _ cell stored => pure (storedTextIdentityCell cell stored))
         pure (scanValidationUniquenessCells side.hasHaving side.cells state)
     | _ =>

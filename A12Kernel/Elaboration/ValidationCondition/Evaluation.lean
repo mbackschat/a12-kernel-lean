@@ -109,7 +109,7 @@ private def evalDirectConstructedDateAddressed
     (operation : ConstructedDateValidityOp) (source : CheckedConstructedDateComponents model) :
     Except CheckedAddressingError Verdict := do
   let document ← match context.input with
-    | .checked document | .partialView document _ => pure document
+    | .checked document _ | .partialView document _ => pure document
     | .legacy _ _ => throw (.checkedDocumentRequired [])
   let cells ← source.fields.mapM fun field => do
     let cell ← if isRelevant field then context.readPartialCell context.outer field else pure none
@@ -128,8 +128,9 @@ private def evalConstructedDateAddressed
     Except CheckedAddressingError Verdict := do
   if let some direct := source.directComponents? then
     return ← evalDirectConstructedDateAddressed context isRelevant operation direct
-  let document ← match context.input with
-    | .checked document => pure document
+  let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+    match context.input with
+    | .checked document selected => pure ⟨document, selected⟩
     | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired [])
   if !source.scalarBoundFieldIds.all isRelevant then return .unknown
   for scope in source.scalarBindingScopes do
@@ -137,10 +138,10 @@ private def evalConstructedDateAddressed
   let fields := source.scalarFieldIds.filter fun field =>
     (context.outer.pathForScope (model.fieldRepeatableScope field)).isOk
   let cells ← fields.mapM fun field => do pure (field, ← context.readCell context.outer field)
-  let selected := { (document.indexedComputationContextAt context.outer) with
+  let readContext := { (checked.1.indexedComputationContextAt context.outer checked.2) with
     read := fun field => ((cells.find? (·.1 == field)).map (·.2)).getD malformedCheckedCell
     world := context.scalar.fields.world }
-  let observation ← (source.evaluateScalarValidity .validation selected
+  let observation ← (source.evaluateScalarValidity .validation readContext
     (filtered := OrderedNumericValidationAtom.filteredAmountReader context)).mapError (fun
       | .temporalValueFailure => .temporalValueFailure
       | _ => .temporalUnavailable)
@@ -153,16 +154,16 @@ private def evalStringExpressionAddressed
     (comparison : CheckedStringExpressionComparison model) : Except CheckedAddressingError Verdict := do
   if comparison.hasIndexed then
     match context.input with
-    | .checked document =>
+    | .checked document selected =>
         let cells ← comparison.boundDeclarations.mapM fun declaration => do
           pure (declaration.id, ← context.readCell context.outer declaration.id)
-        let selected := { (document.indexedComputationContextAt context.outer) with
+        let readContext := { (document.indexedComputationContextAt context.outer selected) with
           read := fun field => ((cells.find? (·.1 == field)).map (·.2)).getD malformedCheckedCell }
-        return ← (comparison.eval { context.scalar.fields with read := selected.read }
-          selected.numberText (some selected)).mapError .stringExpression
+        return ← (comparison.eval { context.scalar.fields with read := readContext.read }
+          readContext.numberText (some readContext)).mapError .stringExpression
     | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired [])
   let document ← match context.input with
-    | .checked document | .partialView document _ => pure document
+    | .checked document _ | .partialView document _ => pure document
     | .legacy _ _ => throw (.checkedDocumentRequired [])
   let cells ← comparison.declarations.mapM fun declaration => do
     let cell ← if isRelevant declaration.id then context.readPartialCell context.outer declaration.id
@@ -216,7 +217,7 @@ def evalTemporalPartialResult? (context : AddressedValidationEvaluationContext m
     Option (Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) Verdict)
   | .scalarTemporal comparison => some do
       let document ← match context.input with
-        | .checked document | .partialView document _ => pure document
+        | .checked document _ | .partialView document _ => pure document
         | .legacy _ _ => throw (Sum.inl (.checkedDocumentRequired []))
       let partialRead : TemporalPartialReadContext model := { document, scope, read := context.readPartialCell, resolveGroup? }
       (comparison.evalResult .validation context.scalar.fields none context.outer (some partialRead))
@@ -224,7 +225,7 @@ def evalTemporalPartialResult? (context : AddressedValidationEvaluationContext m
   | .constructedDateValidity operation source =>
       if source.directComponents?.isSome then none else some do
         let document ← match context.input with
-          | .checked document | .partialView document _ => pure document
+          | .checked document _ | .partialView document _ => pure document
           | .legacy _ _ => throw (Sum.inl (.checkedDocumentRequired []))
         let partialRead : TemporalPartialReadContext model := { document, scope, read := context.readPartialCell, resolveGroup? }
         let selected := { (document.indexedComputationContextAt context.outer) with world := context.scalar.fields.world }
@@ -294,7 +295,7 @@ groups share the scalar state query; selected stars retain the lower declared ex
     Option (Unit → Except CheckedAddressingError (List GroupListPresenceState)) :=
   let document := match context.input with
     | .legacy document _ => document
-    | .checked checked | .partialView checked _ => checked.source.toDocument
+    | .checked checked _ | .partialView checked _ => checked.source.toDocument
   match operand with
   | .field declaration => some fun () => do
       if !isRelevant declaration.id then return [.unavailable]
@@ -303,14 +304,14 @@ groups share the scalar state query; selected stars retain the lower declared ex
   | .indexed source =>
       match context.input with
       | .legacy _ _ => none
-      | .checked checked | .partialView checked _ => some fun () => do
+      | .checked checked _ | .partialView checked _ => some fun () => do
           let observation ← source.observePartialDocument checked scope context.outer context.readPartialCell
           pure [observation.map CellObservation.asGroupListPresence |>.getD .unavailable]
   | .keyed source =>
       if !source.isGroup then none else
       match context.input with
       | .legacy _ _ => none
-      | .checked checked | .partialView checked _ =>
+      | .checked checked _ | .partialView checked _ =>
           if source.isStarredGroup then do
             let selected ← operator.toStarredGroupFillQuantifier?
             pure fun () => partialKeyedStarStates selected source checked scope context.outer
@@ -370,19 +371,19 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
   | .fieldFill operator source =>
       match context.input with
       | .legacy _ _ => none
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           some (source.evaluatePartialFill operator document scope context.outer context.readPartialCell)
   | .valuesNotUnique source =>
       match context.input with
       | .legacy _ _ => none
-      | .checked document | .partialView document _ => some do
+      | .checked document _ | .partialView document _ => some do
           match ← source.evaluatePartialDocument document context.outer scope context.readPartialCell with
           | .skippedHaving => pure .unknown
           | .evaluated verdict => pure verdict
   | .valueList source =>
       match context.input with
       | .legacy _ _ => none
-      | .checked document | .partialView document _ => some do
+      | .checked document _ | .partialView document _ => some do
           match ← source.evaluatePartialDocument document context.outer scope context.readPartialCell with
           | .skippedHaving => pure .unknown
           | .evaluated verdict => pure verdict
@@ -391,18 +392,18 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
       some (evalFlatLeafAddressedPartial condition context isRelevant)
   | .firstFilledComparison comparison =>
       match context.input with
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           (comparison.evaluatePartial? document context.outer context.scalar.fields scope context.readPartialCell).map fun result =>
             result.mapError fun | .inl error => error | .inr _ => .temporalUnavailable
       | .legacy _ _ => none
   | .tokenComparison comparison =>
       match context.input with
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           comparison.evaluatePartial? document context.outer scope context.readCell
       | .legacy _ _ => none
   | .stringExpression comparison =>
       match context.input with
-      | .checked document | .partialView document _ =>
+      | .checked document _ | .partialView document _ =>
           some (comparison.evalPartial document scope context.outer context.readPartialCell isRelevant)
       | .legacy _ _ => none
   | leaf@(.scalarTemporal _) => (leaf.evalTemporalPartialResult? context scope (some resolveGroup)).map
@@ -415,14 +416,14 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
   | .indexedFieldPresence operator source =>
       some do
         let document ← match context.input with
-          | .checked document | .partialView document _ => pure document
+          | .checked document _ | .partialView document _ => pure document
           | .legacy _ _ => throw (.checkedDocumentRequired source.group.path)
         let value ← source.observePartialDocument document scope context.outer context.readPartialCell
         pure (value.map operator.eval |>.getD .unknown)
   | .keyedGroupPresence operator source =>
       some do
         let document ← match context.input with
-          | .checked document | .partialView document _ => pure document
+          | .checked document _ | .partialView document _ => pure document
           | .legacy _ _ => throw (.checkedDocumentRequired source.groupPath)
         source.partialGroupPresence operator document scope context.outer context.readPartialCell
   | .repeatableFieldPresence operator declaration =>
@@ -436,7 +437,7 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
   | .indexedStringPattern leaf =>
       some do
         let document ← match context.input with
-          | .checked document | .partialView document _ => pure document
+          | .checked document _ | .partialView document _ => pure document
           | .legacy _ _ => throw (.checkedDocumentRequired leaf.selection.group.path)
         let observation ← leaf.selection.observePartialDocument document scope context.outer context.readPartialCell
         leaf.leaf.condition.pattern.checkExecution.mapError (fun _ => .stringExpression .emptyPattern)
@@ -444,7 +445,7 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
   | .indexedCustomFieldValidity leaf =>
       some do
         let document ← match context.input with
-          | .checked document | .partialView document _ => pure document
+          | .checked document _ | .partialView document _ => pure document
           | .legacy _ _ => throw (.checkedDocumentRequired leaf.source.selection.group.path)
         let observation ← leaf.source.selection.observePartialDocument document scope context.outer context.readPartialCell
         match observation with
@@ -490,8 +491,8 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
     (comparison : CheckedFirstFilledComparison model) :
     Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) Verdict :=
   match context.input with
-  | .checked document => comparison.evaluateFull document context.outer context.scalar.fields
-      (OrderedNumericValidationAtom.filteredAmountReader context)
+  | .checked document selected => comparison.evaluateFull document context.outer context.scalar.fields
+      (OrderedNumericValidationAtom.filteredAmountReader context) selected
   | .legacy _ _ | .partialView _ _ => .error (.inl (.checkedDocumentRequired []))
 
 /-- Evaluate one addressed leaf through the same relevance rules. Ordered numeric and starred group-list sources preserve structural addressing failures; direct scalar/group leaves remain the exact pure evaluator lifted into that channel. -/
@@ -507,20 +508,22 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
       pure (condition.evalSelected fields context.directRelevant)
   | .customCondition name => (context.scalar.customResult name.value).mapError .customCondition
   | .indexedStringPattern leaf => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired leaf.selection.group.path)
-      let observation ← leaf.selection.observeDocument document context.outer .validation
-        context.selectedPreliminary?
+      let observation ← leaf.selection.observeDocument checked.1 context.outer .validation
+        checked.2
       leaf.leaf.condition.pattern.checkExecution.mapError (fun _ => .stringExpression .emptyPattern)
       pure (leaf.evalObservation observation)
   | .indexedCustomFieldValidity leaf => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired leaf.source.selection.group.path)
       (leaf.directLeaf.evalValidationObservation
-        (← leaf.source.selection.observeDocument document context.outer .validation
-          context.selectedPreliminary?)).mapError
+        (← leaf.source.selection.observeDocument checked.1 context.outer .validation
+          checked.2)).mapError
           (fun _ => .typeValidityValueFailure)
   | .customFieldValidity leaf => do
       if !context.directRelevant leaf.operand.source then return .unknown
@@ -542,17 +545,23 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
         | .inr _ => .temporalUnavailable
   | .tokenComparison comparison =>
       match context.input with
-      | .checked document => comparison.evaluateFull (world := context.scalar.fields.world) document context.outer
+      | .checked document selected =>
+          comparison.evaluateFull (world := context.scalar.fields.world) document context.outer
+            (selected := selected)
       | .legacy _ _ | .partialView _ _ => .error (.checkedDocumentRequired [])
   | .constructedDateValidity operation source =>
       evalConstructedDateAddressed context context.directRelevant operation source
   | .valuesNotUnique source =>
       match context.input with
-      | .checked document => source.evaluateFull (world := context.scalar.fields.world) document context.outer
+      | .checked document selected =>
+          source.evaluateFull (world := context.scalar.fields.world) document context.outer
+            (selected := selected)
       | .legacy _ _ | .partialView _ _ => .error (.checkedDocumentRequired [])
   | .valueList source =>
       match context.input with
-      | .checked document => source.evaluateFull (world := context.scalar.fields.world) document context.outer
+      | .checked document selected =>
+          source.evaluateFull (world := context.scalar.fields.world) document context.outer
+            (selected := selected)
       | .legacy _ _ | .partialView _ _ => .error (.checkedDocumentRequired [])
   | .orderedNumeric _ comparison => comparison.evalAddressed context
   | .groupList operator operands => do
@@ -565,22 +574,24 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
           let leaf : ValidationConditionLeaf model :=
             .groupPresence operator reference
           pure (leaf.evalSelected context.scalar context.directRelevant)
-      | .checked document | .partialView document _ => do
+      | .checked document _ | .partialView document _ => do
           let input ←
             (document.groupPresenceInput reference.path context.outer
               .fullyRelevant false (context.groupPresenceReleased reference.path)).mapError .group
           pure (operator.eval input.derive)
   | .keyedGroupPresence operator source => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | _ => throw (.checkedDocumentRequired source.groupPath)
-      source.validationGroupPresence operator document context.outer
+      source.validationGroupPresence operator checked.1 context.outer checked.2
   | .indexedFieldPresence operator source => do
-      let document ← match context.input with
-        | .checked document => pure document
+      let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
+        match context.input with
+        | .checked document selected => pure ⟨document, selected⟩
         | .legacy _ _ | .partialView _ _ => throw (.checkedDocumentRequired source.group.path)
-      pure (operator.eval (← source.observeDocument document context.outer .validation
-        context.selectedPreliminary?))
+      pure (operator.eval (← source.observeDocument checked.1 context.outer .validation
+        checked.2))
   | .repeatableFieldPresence operator declaration => do
       pure (operator.eval
         (observeCell .validation
@@ -589,7 +600,10 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
       .error (.repetitionNotUniqueResult context.outer)
   | .iteratedDateRange condition =>
       match context.input with
-      | .checked document | .partialView document _ =>
+      | .checked document selected =>
+          condition.verdictOf (world := context.scalar.fields.world) document context.outer
+            (selected := selected)
+      | .partialView document _ =>
           condition.verdictOf (world := context.scalar.fields.world) document context.outer
       | .legacy _ _ =>
           -- The legacy scalar channel carries no checked document, and this leaf reads at a row.
@@ -607,8 +621,9 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
   -- regions hold at this leaf only with a retained capacity.
   | .fieldFill operator source =>
       match context.input with
-      | .checked document => do
-          let outcome? ← source.evaluateFill? (world := context.scalar.fields.world) operator document context.outer
+      | .checked document selected => do
+          let outcome? ← source.evaluateFill? (world := context.scalar.fields.world) operator document
+            context.outer (selected := selected)
           pure ((outcome?.map ValidationFillOutcome.asConservativeVerdict).getD .unknown)
       | .legacy _ _ | .partialView _ _ =>
           .error (.checkedDocumentRequired ((source.operands.head?.map (·.groupPath)).getD []))

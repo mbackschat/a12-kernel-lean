@@ -193,13 +193,14 @@ def elaborateFirstFilledComparison (model : FlatModel) (declaringGroup bindingGr
       pure { left, right, operator, modelWellFormed := by rw [h]; rfl }
 
 private def scanTypedFirstFilled (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (selected : SelectedIndexPreliminaries document) (world : Option World := none) :
     List (CheckedFieldFillOperand model) → FirstFilledScanState →
       Except CheckedAddressingError (SimpleComparisonOperand Value)
   | [], _ => pure .notEvaluated
   | operand :: rest, state => do
       let ordinary (_ : Unit) := do
         let cells ← operand.observations (world := world) (traversalMode := .dense) document outer
+          (selected := selected)
         pure (scanFirstFilledObservations cells (state.enterSelection cells.isEmpty false operand.hasHaving))
       let scanned ← match operand with
         | .group source => do
@@ -209,10 +210,11 @@ private def scanTypedFirstFilled (document : CheckedDocument model) (outer : Env
             pure (scanFirstFilledObservations cells (state.enterSelection (cells.isEmpty || emptyPrefix) false false))
         | .keyed source => do
             let context := document.computationContextAt outer
-            let selected ← source.selectWith document.source.toDocument .validation (document.resolveSemanticIndexColumnWith document.read)
+            let selection ← source.selectWith document.source.toDocument .validation
+              (document.resolveSemanticIndexColumnWith document.read selected)
               outer context.read context.storedText
-            let cells ← source.observationsWith .validation document.source.toDocument selected document.computationFillContext.read
-            let emptyPrefix ← (match selected with
+            let cells ← source.observationsWith .validation document.source.toDocument selection document.computationFillContext.read
+            let emptyPrefix ← (match selection with
               | .value environment => model.groupOperandEmptyPrefix document.source.toDocument environment
                   source.boundLevelCount (source.declarations.map (·.repeatableScope)) |>.mapError .addressing
               | _ => pure false)
@@ -229,7 +231,7 @@ private def scanTypedFirstFilled (document : CheckedDocument model) (outer : Env
               pure (scanFirstFilledObservations cells (state.enterSelection emptyPrefix false false))
         | _ => ordinary ()
       match scanned with
-      | .inl next => scanTypedFirstFilled (world := world) document outer rest next
+      | .inl next => scanTypedFirstFilled (world := world) document outer selected rest next
       | .inr result => pure result
 
 inductive FirstFilledComparisonValue where
@@ -281,7 +283,8 @@ def projectComparisonObservation (model : FlatModel) (declaration : FlatFieldDec
 
 private def CheckedFirstFilledComparisonOperand.evaluate
     (document : CheckedDocument model) (outer : Env) (context : FlatContext)
-    (filtered : FilteredShiftAmountReader model) :
+    (filtered : FilteredShiftAmountReader model)
+    (selected : SelectedIndexPreliminaries document) :
     CheckedFirstFilledComparisonOperand model →
       Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) (SimpleComparisonOperand FirstFilledComparisonValue)
   | .boolean value => pure (.value (.boolean value) true)
@@ -297,16 +300,17 @@ private def CheckedFirstFilledComparisonOperand.evaluate
         read := fun field => ((cells.find? (·.1 == field)).map (·.2)).getD malformedCheckedCell
         storedText := document.storedTextIn outer }
       mapFirstFilledOperand .temporal <$> (expression.evalResult .validation context
-        (some document.indexedComputationFillContext) outer (filtered := filtered)).mapError
+        (some (document.indexedComputationFillContext selected)) outer (filtered := filtered)).mapError
           ScalarTemporalEvaluationFault.separateAddressing
   | .field declaration _ => do
       let addressed ← (document.fullValidationAddressedCell outer declaration.id).mapError Sum.inl
       pure (projectComparisonObservation model declaration (observeCell .validation addressed.cell))
   | .indexed source _ => do
-      let observation ← (source.observeDocument document outer .validation).mapError Sum.inl
+      let observation ← (source.observeDocument document outer .validation selected).mapError Sum.inl
       pure (projectComparisonObservation model source.targetDeclaration observation)
   | .firstFilled source => do
-      let result ← (scanTypedFirstFilled (world := context.world) document outer source.source.operands {}).mapError Sum.inl
+      let result ← (scanTypedFirstFilled (world := context.world) document outer selected
+        source.source.operands {}).mapError Sum.inl
       pure (projectFirstFilledValue model source.first result)
 
 private def partialFirstFilledFields? (outer : Env) :
@@ -414,10 +418,12 @@ private def verdict (operator : TemporalComparisonOp)
   | _, _ => evalSymmetricComparison (holds operator) (normalize left) (normalize right)
 
 def evaluateFull (comparison : CheckedFirstFilledComparison model) (document : CheckedDocument model)
-    (outer : Env) (context : FlatContext) (filtered : FilteredShiftAmountReader model := .unavailable) :
+    (outer : Env) (context : FlatContext) (filtered : FilteredShiftAmountReader model := .unavailable)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) Verdict := do
   pure (verdict comparison.operator
-    (← comparison.left.evaluate document outer context filtered) (← comparison.right.evaluate document outer context filtered))
+    (← comparison.left.evaluate document outer context filtered selected)
+    (← comparison.right.evaluate document outer context filtered selected))
 
 /-- Partial selection stops on a reached uncovered or silently unavailable cell, retaining that
 absence separately from empty substitution and formal causes (spec/07, partial FirstFilledValue). -/

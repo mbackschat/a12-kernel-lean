@@ -73,7 +73,8 @@ Deliberately **not** `resolvedCheckedDocumentValidationAggregateSide`: that reso
 def evaluateCheckedDocumentValuesNotUnique
     (checked : CheckedNumberEntitySource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) : Except CheckedAddressingError Verdict := do
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError Verdict := do
   evaluateValidationUniqueness (fun operand state => do
     match operand with
     | .starHaving source =>
@@ -81,6 +82,7 @@ def evaluateCheckedDocumentValuesNotUnique
           (fun cell => (observeCell .validation cell.cell).asNumberValueListCell) state world
     | _ =>
         let side ← operand.checkedValidationSide (world := world) (traversalMode := .dense) document outer
+          (selected := selected)
         pure (scanValidationUniquenessCells side.hasHaving side.cells state)) checked.operands
 
 end CheckedNumberValuesNotUniqueSource

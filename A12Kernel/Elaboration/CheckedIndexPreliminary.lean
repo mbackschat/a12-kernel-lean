@@ -525,13 +525,21 @@ private def withoutIndexFindings (checked : CheckedDocument model) : CheckedDocu
     { placement with cell := { placement.cell with
         findings := placement.cell.findings.filter (!generated ·) } })).withCellIndex.withFullValidationOccupancy
 
-private def applyIndexPreliminaryForGroups
-    (checked : CheckedDocument model)
-    (selected : FieldId → Bool) (stageNonrepeatable : Bool)
+/-- The part of a preliminary that no selection of index fields changes: the cleaned view, the
+non-repeatable nominations' findings, their staged S-values and the call's defaults. A document's keyed
+reads select one index field each, and each derived this part again over the whole document, so a model
+with an index per group grew with its groups squared (scaling guard `validate`, 2026-11-17). -/
+private structure IndexPreliminaryStage (model : FlatModel) where
+  base : CheckedDocument model
+  nonrepeatable : List IndexPreliminaryFinding
+  staged : List CheckedIndexDefault
+  defaulted : List CheckedIndexDefault
+
+private def indexPreliminaryStage
+    (checked : CheckedDocument model) (stageNonrepeatable : Bool)
     (contentField : Option (FieldId → Bool) := none) :
-    Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
+    Except CheckedIndexPreliminaryError (IndexPreliminaryStage model) := do
   let checked := checked.withoutIndexFindings
-  let groups := model.repeatableGroups.filter fun group => group.indexField.any selected
   -- A non-repeatable nomination with an S-value draws no generated mandatory finding where that check
   -- would fire, in every instance of its group; an absent or empty group instance is unaffected, and
   -- the S-value is read there instead (fc3-index-default-2026-11-14, `DNest` and `DRoot`). Every
@@ -550,16 +558,32 @@ private def applyIndexPreliminaryForGroups
     let declaration ← (model.lookupUniqueId finding.address.field).toOption
     let stored ← declaration.indexDefaultStored?
     pure ({ address := finding.address, stored } : CheckedIndexDefault)
-  let defaulted := checked.indexDefaults model.repeatableGroups ++
-    if stageNonrepeatable then staged else []
   pure {
     base := checked
-    defaulted
+    nonrepeatable
+    staged
+    defaulted := checked.indexDefaults model.repeatableGroups ++ if stageNonrepeatable then staged else [] }
+
+/-- The findings of the repeatable `groups` and of the selected non-repeatable nominations over a stage. -/
+private def IndexPreliminaryStage.finish (stage : IndexPreliminaryStage model)
+    (selected : FieldId → Bool) (groups : List RepeatableGroupDecl) :
+    Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
+  pure {
+    base := stage.base
+    defaulted := stage.defaulted
     -- Filed by address once: each candidate looked its default up in the list.
-    findings := (← checked.indexFindings (.of defaulted []) [] .full groups) ++
-      nonrepeatable.filter fun finding =>
-        selected finding.address.field && !staged.any (·.address == finding.address)
+    findings := (← stage.base.indexFindings (.of stage.defaulted []) [] .full groups) ++
+      stage.nonrepeatable.filter fun finding =>
+        selected finding.address.field && !stage.staged.any (·.address == finding.address)
   }
+
+private def applyIndexPreliminaryForGroups
+    (checked : CheckedDocument model)
+    (selected : FieldId → Bool) (stageNonrepeatable : Bool)
+    (contentField : Option (FieldId → Bool) := none) :
+    Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
+  let stage ← checked.indexPreliminaryStage stageNonrepeatable contentField
+  stage.finish selected (model.repeatableGroups.filter fun group => group.indexField.any selected)
 
 /-- Run every model-declared index mandatory/uniqueness preliminary rule over the immutable base checked document without mutating it. -/
 def applyFullIndexPreliminary (checked : CheckedDocument model) :
@@ -595,10 +619,32 @@ structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
   get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)
   get_eq : get = fun field => checked.applySelectedFullIndexPreliminary [field]
 
-/-- Each field with its preliminary, derived on first use. -/
-private def selectedThunks (checked : CheckedDocument model) (fields : List FieldId) :
+/-- One field's selected preliminary finished over a shared stage. -/
+private theorem finish_selected_eq (checked : CheckedDocument model) (field : FieldId) :
+    (checked.indexPreliminaryStage false >>= fun stage =>
+        stage.finish [field].contains (model.groupsWithIndexField field)) =
+      checked.applySelectedFullIndexPreliminary [field] := by
+  have groups : model.groupsWithIndexField field =
+      model.repeatableGroups.filter fun group => group.indexField.any [field].contains := by
+    rw [FlatModel.groupsWithIndexField_eq]
+    congr
+    funext group
+    cases group.indexField with
+    | none => simp
+    | some value => by_cases same : value = field <;> simp [same]
+  rw [groups]
+  rfl
+
+/-- The selected preliminaries derived per read, for a caller holding no document-wide set. -/
+def SelectedIndexPreliminaries.direct (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
+  ⟨fun field => checked.applySelectedFullIndexPreliminary [field], rfl⟩
+
+/-- Each field with its preliminary, finished on first use over the stage derived once. -/
+private def selectedThunks
+    (stage : Thunk (Except CheckedIndexPreliminaryError (CheckedDocument.IndexPreliminaryStage model))) (fields : List FieldId) :
     List (FieldId × Thunk (Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model))) :=
-  fields.map fun field => (field, Thunk.mk fun _ => checked.applySelectedFullIndexPreliminary [field])
+  fields.map fun field => (field, Thunk.mk fun _ =>
+    stage.get >>= fun stage => stage.finish [field].contains (model.groupsWithIndexField field))
 
 private def selectedAnswer (checked : CheckedDocument model) (field : FieldId) :
     Option (FieldId × Thunk (Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model))) →
@@ -607,19 +653,22 @@ private def selectedAnswer (checked : CheckedDocument model) (field : FieldId) :
   | none => checked.applySelectedFullIndexPreliminary [field]
 
 private theorem selectedAnswer_find (checked : CheckedDocument model) (field : FieldId) :
-    ∀ fields, selectedAnswer checked field ((selectedThunks checked fields).find? (·.1 == field)) =
+    ∀ fields, selectedAnswer checked field
+        ((selectedThunks (Thunk.mk fun _ => checked.indexPreliminaryStage false) fields).find?
+          (·.1 == field)) =
       checked.applySelectedFullIndexPreliminary [field]
   | [] => rfl
   | first :: rest => by
       by_cases same : first = field
       · subst same
-        simp [selectedThunks, selectedAnswer, Thunk.get]
+        simpa [selectedThunks, selectedAnswer, Thunk.get] using finish_selected_eq checked first
       · have := selectedAnswer_find checked field rest
         have miss : (first == field) = false := beq_eq_false_iff_ne.mpr same
         simpa [selectedThunks, List.find?_cons, miss] using this
 
 def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
-  let entries := selectedThunks checked (model.repeatableGroups.filterMap (·.indexField))
+  let entries := selectedThunks (Thunk.mk fun _ => checked.indexPreliminaryStage false)
+    (model.repeatableGroups.filterMap (·.indexField))
   let slots := entries.length + 1
   let table := slotted slots (·.1) entries
   { get := fun field => selectedAnswer checked field ((table.getD (field % slots) []).find? (·.1 == field))

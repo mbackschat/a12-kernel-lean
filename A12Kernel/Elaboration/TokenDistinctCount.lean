@@ -172,12 +172,14 @@ def evaluateDistinctComputation (checked : CheckedTokenEntitySource model)
 def evaluateCheckedDocumentDistinctValidation
     (checked : CheckedTokenEntitySource model)
     (document : CheckedDocument model) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError NumericOperand := do
   match ← scanResolvedValueListOperands
       (state := ResolvedValueListSide .token) (terminal := NumericOperand)
       (fun operand => do
-        pure (.inl (← operand.checkedValidationSide (world := world) (traversalMode := .sparse) document outer (inCapacity := true))))
+        pure (.inl (← operand.checkedValidationSide (world := world) (traversalMode := .sparse) document outer
+          (inCapacity := true) (selected := selected))))
       (fun cause => .unknown cause)
       (fun accumulated _ side => accumulated.append side)
       checked.operands ResolvedValueListSide.empty with
