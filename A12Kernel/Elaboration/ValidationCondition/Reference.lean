@@ -54,6 +54,8 @@ structure FullValidationInput (model : FlatModel) where
   references_eq : references.get = preliminary.messageReferenceInputs
   /-- The selected index preliminaries `document`'s keyed reads use. -/
   selected : SelectedIndexPreliminaries document
+  /-- The full-relevance partial view parallel rules read key-only rows through. -/
+  fullView : FullScopePartialView preliminary.base := .of preliminary.base
 
 /-- Full validation's inputs over a staged full preliminary. -/
 def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary model) :

@@ -135,8 +135,12 @@ inputs and its message-cache inputs depend on the document alone, so the caller 
 row, so a duplicate side or an unmatched side is pointed at as the error pointer is. -/
 @[no_expose] def replayParallelReferences (model : FlatModel) (document : CheckedDocument model)
     (rule : CheckedParallelFieldRule model) (kernel : List ObservedReferences)
-    (world : Option World := none) (registry : CustomValidationRegistry model := {}) : RuleStatus :=
-  match runParallelRuleReferences document rule world registry with
+    (world : Option World := none) (registry : CustomValidationRegistry model := {})
+    (input : Option (FullValidationInput model) := none) : RuleStatus :=
+  let projected := match input with
+    | some input => runParallelRuleReferencesWith input rule world registry
+    | none => runParallelRuleReferences document rule world registry
+  match projected with
   | .error detail => .runFault detail
   | .ok fired =>
       match fired.mapM fun (message, references) => references.map (observedReferences model message) with
@@ -285,7 +289,7 @@ through `registry`, the host's factories. -/
             if actual != expected then { rule, status := .diverged actual expected } else
             let references := match checked', fired with
               | .parallel parallel, _ => some (replayParallelReferences model.flat document parallel
-                  (referencesAt.get key) (some world) registry)
+                  (referencesAt.get key) (some world) registry input)
               | .ordinary ordinary, some fired => some (replayReferences model.flat document ordinary fired
                   (referencesAt.get key) input (input.bind (·.references.get.toOption)))
               | .ordinary _, none => none

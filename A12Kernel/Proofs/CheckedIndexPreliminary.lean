@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedIndexPreliminary
+import all A12Kernel.Elaboration.CheckedIndexPreliminaryCore
 import all A12Kernel.Elaboration.CheckedIndexPreliminary
 import all A12Kernel.Elaboration.CheckedDocument
 import all A12Kernel.Elaboration.ValidationRelevance

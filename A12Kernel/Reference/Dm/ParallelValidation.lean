@@ -588,10 +588,11 @@ def runValidationRuleWith (world : World) (input : FullValidationInput model)
   | .parallel rule => do
       let preliminary := input.preliminary
       let initial := rule.evalDocument preliminary (messageCache.map MessageIndexContext.known) registry (some world)
+        input.fullView
       let evaluated := match messageCache, initial with
         | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
             match input.references.get with
-            | .ok inputs => rule.evalDocument preliminary (some inputs.cache) registry (some world)
+            | .ok inputs => rule.evalDocument preliminary (some inputs.cache) registry (some world) input.fullView
             | .error _ => initial
         | _, _ => initial
       let rows ← evaluated.mapError (fun error => (repr error).pretty)
@@ -608,6 +609,20 @@ def runParallelRuleReferences (document : CheckedDocument model) (rule : Checked
   let cache := preliminary.messageCacheContext.toOption
   let inputs := preliminary.messageReferenceInputs.toOption
   let rows ← rule.evalDocument preliminary cache registry world |>.mapError (fun error => (repr error).pretty)
+  pure (rows.filterMap fun row => row.outcome.message?.map fun message =>
+    (message, rule.condition.messageReferences rule.pair preliminary.base row.row row.outerEnvironment cache message inputs))
+
+/-- `runParallelRuleReferences` over full validation's inputs built once for the document: derived per
+rule, its preliminary and message cache made each parallel rule of a replayed document cost the whole
+document. -/
+def runParallelRuleReferencesWith (input : FullValidationInput model) (rule : CheckedParallelFieldRule model)
+    (world : Option World := none) (registry : CustomValidationRegistry model := {}) :
+    Except String (List (FlatRuleMessage × Except ParallelReferenceError ValidationMessageReferences)) := do
+  let preliminary := input.preliminary
+  let inputs := input.references.get.toOption
+  let cache := inputs.map (·.cache)
+  let rows ← rule.evalDocument preliminary cache registry world input.fullView
+    |>.mapError (fun error => (repr error).pretty)
   pure (rows.filterMap fun row => row.outcome.message?.map fun message =>
     (message, rule.condition.messageReferences rule.pair preliminary.base row.row row.outerEnvironment cache message inputs))
 

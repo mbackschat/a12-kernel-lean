@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.TokenEntityValueList
 import all A12Kernel.Elaboration.TokenEntityValueList
 import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Elaboration.CheckedIndexPreliminaryCore
 import all A12Kernel.Elaboration.CheckedIndexPreliminary
 
 @[expose] public section
