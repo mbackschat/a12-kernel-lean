@@ -1,0 +1,201 @@
+{
+ "model": "QContainF.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "Probe": {
+     "X": 1
+    }
+   }
+  },
+  {
+   "name": "boxY",
+   "documentInline": {
+    "Probe": {
+     "Box": {
+      "Y": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "boxEmpty",
+   "documentInline": {
+    "Probe": {
+     "Box": {}
+    }
+   }
+  },
+  {
+   "name": "row",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowR",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {
+       "R": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowQ",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {
+       "Inner": {
+        "Q": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowInnerEmpty",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {
+       "Inner": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowsMix",
+   "documentInline": {
+    "Probe": {
+     "Rows": [
+      {},
+      {
+       "Inner": {
+        "Q": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "declD",
+   "documentInline": {
+    "Probe": {
+     "Decl": {
+      "D": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "declEmpty",
+   "documentInline": {
+    "Probe": {
+     "Decl": {}
+    }
+   }
+  },
+  {
+   "name": "rows2Empty",
+   "documentInline": {
+    "Probe": {
+     "Rows2": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "rows2S",
+   "documentInline": {
+    "Probe": {
+     "Rows2": [
+      {
+       "S": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "decl2E",
+   "documentInline": {
+    "Probe": {
+     "Decl2": {
+      "E": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "declBoth",
+   "documentInline": {
+    "Probe": {
+     "Decl": {
+      "D": 1
+     },
+     "Decl2": {
+      "E": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "rows2Mix",
+   "documentInline": {
+    "Probe": {
+     "Rows2": [
+      {},
+      {
+       "S": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rows2Full",
+   "documentInline": {
+    "Probe": {
+     "Rows2": [
+      {
+       "S": 1
+      },
+      {
+       "S": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

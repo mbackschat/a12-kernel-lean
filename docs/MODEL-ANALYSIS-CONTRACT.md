@@ -249,6 +249,17 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
   - `first-filled elsewhere`: `FirstFilledValue` over an unfiltered star elsewhere, in a computation declared inside a repeatable group, or of another kind, alone or in a list.
 - `controls`: the [star-operator capture](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-operators)'s `Mix` tables and the [star-list capture](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists), locked by [`ComputationTableStarOperatorLocks`](../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) and [`ComputationTableStarListLocks`](../A12Kernel/Reference/Dm/ComputationTableStarListLocks.lean).
 
+<a id="fc1b-containing"></a>
+### `containing`
+
+Q3 admits the group reads [FC1 `tables`](#fc1-tables)' `admitted-group-reads` refuses, in the analysed target's own table; a computed operand's table keeps that refusal as FC1 `tables` states it.
+
+- `target`: `GroupFilled` of a group holding the target, and `AtLeastOneGroupFilled` of the fixed root group holding it, the only group-presence reads of such a group the Kernel model check admits ([spec/09 §1](../spec/09-computations.md#1-the-ground-rules)).
+- `elsewhere`: a group-presence operator or a group count, as the profile admits it, of a group that does not hold the target, a group holding a declaration of the table included, and of an unfiltered star over such a repeatable group, which `rows` and `seams` leave to this request; presence over a starred field stays refused as [`star-operators`](#fc1b-star-operators) states.
+- `reading`: a presence read of a group holding the target does not see the target's own cell, and every computed field it retains as a producer is computed before it ([spec/09 §1.1](../spec/09-computations.md#11-group-derived-scheduling-dependencies)); a producer it does not retain, protected by its own preconditions or a repeatable producer's implicit row guard, never fills an empty group, so its order is unobservable there. An instantiated row is content, and a group count includes an instantiated empty row.
+- `replay`: a target whose table holds a `target` read has its computations dropped from the derived model, and its probes, with a copy of its table standing in for the target under the target-status probe, are declared with absolute paths in a new root group for a nonrepeatable target and directly in the target's innermost repeatable group otherwise; every other element keeps its place. Declared beside the target, as FC1 `tables`' replay declares them, the probes are refused by the Kernel with `MVK_ERROR_CALC_CYCLE`. Every other target keeps that replay, its `elsewhere` reads included, since a declaration's group gains only computations, which are no content.
+- `controls`: `QContain` and its replays of the [containing capture](sources/fc1b-computation-table-probes.md#src-fc1b-table-containing), locked by [`ComputationTableContainingLocks`](../A12Kernel/Reference/Dm/ComputationTableContainingLocks.lean).
+
 <a id="fc2-dates-and-times"></a>
 ## FC2 dates and times: `test-data-v3`
 

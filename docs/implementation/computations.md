@@ -132,6 +132,7 @@ The scalar, fixed, and nonrepeatable half. Exact-address repeatable families liv
 - `table-seams`: E: [seam locks](../../A12Kernel/Reference/Dm/ComputationTableSeamLocks.lean) answer [FC1b's asymmetric-row controls](../sources/fc1b-computation-table-probes.md#src-fc1b-table-seams), the row tables judged per row.
 - `table-star-operators`: E: [star-operator locks](../../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean) answer [FC1b's star-operator controls](../sources/fc1b-computation-table-probes.md#src-fc1b-table-star-operators), `WMinMax` judged per row.
 - `table-star-lists`: E: [star-list locks](../../A12Kernel/Reference/Dm/ComputationTableStarListLocks.lean) answer [FC1b's star-list controls](../sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists).
+- `table-containing`: E: [containing locks](../../A12Kernel/Reference/Dm/ComputationTableContainingLocks.lean) answer [FC1b's containing controls](../sources/fc1b-computation-table-probes.md#src-fc1b-table-containing) from each target's replay and check, document by document and row by row, that the replay's probes read the state the unprobed model's own target shows.
 - `boundary`: Non-Number fixed and repeated direct/first-filled operations now use the [shared instance table](repeatable-computations.md#cap-non-number-alternatives). Other parser/model lowering remains in: [SG4](../SEMANTICS-GAPS.md#sg4--computation-scheduling-and-state-transition), [SG9](../SEMANTICS-GAPS.md#sg9--paths-indices-and-static-legality-completion)
 
 <a id="cap-scalar-execution-plans"></a>

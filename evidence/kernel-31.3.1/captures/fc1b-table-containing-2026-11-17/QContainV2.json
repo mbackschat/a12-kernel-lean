@@ -1,0 +1,1140 @@
+{
+ "header": {
+  "id": "QContainV2_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QContainV2_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/X",
+        "name": "X",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/W",
+        "name": "W",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/WComp",
+        "name": "WComp",
+        "Computation": {
+         "computedFieldRelPath": "../W",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/X] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "WComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Box",
+        "name": "Box",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Box/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Box/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Box/P",
+           "name": "P",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Box/N",
+           "name": "N",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Box/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Box/PComp",
+           "name": "PComp",
+           "Computation": {
+            "computedFieldRelPath": "../P",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Box)",
+              "operation": "5"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "PComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Box/NComp",
+           "name": "NComp",
+           "Computation": {
+            "computedFieldRelPath": "../N",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/X)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Box/KComp",
+           "name": "KComp",
+           "Computation": {
+            "computedFieldRelPath": "../K",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Box)",
+              "operation": "[/Probe/Box/T] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "KComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Box/TComp",
+           "name": "TComp",
+           "Computation": {
+            "computedFieldRelPath": "../T",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Box)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "TComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/R",
+           "name": "R",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/U",
+           "name": "U",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/U2",
+           "name": "U2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/UComp",
+           "name": "UComp",
+           "Computation": {
+            "computedFieldRelPath": "../U",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Rows)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "UComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/U2Comp",
+           "name": "U2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../U2",
+            "computationAlternatives": [
+             {
+              "precondition": "AtLeastOneGroupFilled(/Probe)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "U2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Probe/Rows/Inner",
+           "name": "Inner",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Probe/Rows/Inner/Q",
+              "name": "Q",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minValue": 0,
+                 "maxValue": 9
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/Rows/Inner/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minValue": 0,
+                 "maxValue": 9
+                }
+               }
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/Probe/Rows/Inner/VComp",
+              "name": "VComp",
+              "Computation": {
+               "computedFieldRelPath": "../V",
+               "computationAlternatives": [
+                {
+                 "precondition": "GroupFilled(/Probe/Rows/Inner)",
+                 "operation": "1"
+                },
+                {
+                 "precondition": "[/Probe/X] >= 0",
+                 "operation": "2"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "VComp"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Probe/Rows/Inner2",
+           "name": "Inner2",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Probe/Rows/Inner2/V2",
+              "name": "V2",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minValue": 0,
+                 "maxValue": 9
+                }
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2Guard",
+           "name": "V2Guard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2GuardS",
+           "name": "V2GuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2Alt1",
+           "name": "V2Alt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2Alt2",
+           "name": "V2Alt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2Alt1S",
+           "name": "V2Alt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2Alt2S",
+           "name": "V2Alt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2Copy",
+           "name": "V2Copy",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Rows/V2TgtS",
+           "name": "V2TgtS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2GuardComp",
+           "name": "V2GuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../V2Guard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2GuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2GuardSComp",
+           "name": "V2GuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../V2GuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[/Probe/Rows/V2Guard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2GuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2Alt1Comp",
+           "name": "V2Alt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../V2Alt1",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Rows)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2Alt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2Alt2Comp",
+           "name": "V2Alt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../V2Alt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2Alt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2Alt1SComp",
+           "name": "V2Alt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../V2Alt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[/Probe/Rows/V2Alt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2Alt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2Alt2SComp",
+           "name": "V2Alt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../V2Alt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[/Probe/Rows/V2Alt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2Alt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2CopyComp",
+           "name": "V2CopyComp",
+           "Computation": {
+            "computedFieldRelPath": "../V2Copy",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Rows)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2CopyComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows/V2TgtSComp",
+           "name": "V2TgtSComp",
+           "Computation": {
+            "computedFieldRelPath": "../V2TgtS",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/Rows/V2Copy)",
+              "operation": "2"
+             },
+             {
+              "precondition": "FieldNotFilled(/Probe/Rows/V2Copy)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "V2TgtSComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Rows2",
+        "name": "Rows2",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Rows2/S",
+           "name": "S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows2/FComp",
+           "name": "FComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/F",
+            "computationAlternatives": [
+             {
+              "precondition": "NumberOfFilledGroups(/Probe/Rows2*) >= 1",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "FComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows2/GAnyComp",
+           "name": "GAnyComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/GAny",
+            "computationAlternatives": [
+             {
+              "precondition": "AtLeastOneGroupFilled(/Probe/Rows2*)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GAnyComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Rows2/GNoneComp",
+           "name": "GNoneComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/GNone",
+            "computationAlternatives": [
+             {
+              "precondition": "NoGroupFilled(/Probe/Rows2*)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GNoneComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Decl",
+        "name": "Decl",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Decl/D",
+           "name": "D",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Decl/F2Comp",
+           "name": "F2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/F2",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Probe/Decl)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "F2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Decl/GAllComp",
+           "name": "GAllComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/GAll",
+            "computationAlternatives": [
+             {
+              "precondition": "AllGroupsFilled(/Probe/Decl, /Probe/Decl2)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GAllComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Decl/GNotAllComp",
+           "name": "GNotAllComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/GNotAll",
+            "computationAlternatives": [
+             {
+              "precondition": "NotAllGroupsFilled(/Probe/Decl, /Probe/Decl2)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GNotAllComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Decl/GNcfComp",
+           "name": "GNcfComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/GNcf",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupsNotCollectivelyFilled(/Probe/Decl, /Probe/Decl2)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GNcfComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/Decl/GNotComp",
+           "name": "GNotComp",
+           "Computation": {
+            "computedFieldRelPath": "../../Out/GNot",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupNotFilled(/Probe/Decl)",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/X] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GNotComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Decl2",
+        "name": "Decl2",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Decl2/E",
+           "name": "E",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/Out",
+        "name": "Out",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/Out/F",
+           "name": "F",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/F2",
+           "name": "F2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/GAny",
+           "name": "GAny",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/GNone",
+           "name": "GNone",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/GAll",
+           "name": "GAll",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/GNotAll",
+           "name": "GNotAll",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/GNcf",
+           "name": "GNcf",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/Out/GNot",
+           "name": "GNot",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
