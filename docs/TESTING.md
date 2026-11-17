@@ -369,6 +369,10 @@ When coordinating an authorized peer handoff or reconciling a returned result, r
 
 **Iterate on the narrowest target and run the full gate once, before the commit.** `lake build A12Kernel.<Module>` while a capsule is still red is seconds; the whole Tier 1 sequence is minutes, and running it after every intermediate edit buys nothing a module build has not already told you. The full sequence is a landing gate, not a feedback loop. The one case that genuinely needs the umbrella build earlier is a change to a shared type or a diagnostic registry, where the fallout is precisely what you are trying to see.
 
+**Run the cheap checks before the full gate.** An edit to a module near the bottom of the import graph rebuilds about 2,500 modules on every core (2026-11-16), so a finding the cheap guards would have caught costs a whole gate: run [`check-doc-hygiene.sh`](../scripts/check-doc-hygiene.sh), [`check-doc-links.py`](../scripts/check-doc-links.py), [`check-lean-source-hygiene.sh`](../scripts/check-lean-source-hygiene.sh), [`check-no-kernel-prose.sh`](../scripts/check-no-kernel-prose.sh) and `git diff --check` first.
+
+**Run every rung at lowered priority, never at background QoS.** Prefix each command with `nice -n 10`. macOS background QoS (`taskpolicy -b`) confines a build to the efficiency cores: on 2026-11-17 it slowed lock modules 7–11×, a 25–44-second module taking 280–400 seconds, and a full gate took about 70 minutes. A build-budget verdict read from such a log measures the machine, not the module.
+
 Run this Tier 1 gate for an internal semantic capsule, saving the build and test output to logs:
 
 ```sh
