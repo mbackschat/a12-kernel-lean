@@ -30,7 +30,10 @@ no probe beside it:
 | `GAll`, `GNotAll` and `GNcf`, `Out`, declared in `Decl` | `AllGroupsFilled`, `NotAllGroupsFilled` and `GroupsNotCollectivelyFilled` of `/Probe/Decl` and a fixed `/Probe/Decl2` of a stored `E` | the quantifiers that refuse a star, over fixed groups, one holding the declaration |
 | `GNot`, `Out`, declared in `Decl` | `GroupNotFilled(/Probe/Decl)` | absence of a fixed group holding the declaration |
 
-`QContain<t>` replays target `t` as FC1b's `containing` request recommends: `t`'s computation dropped, and the
+FC1b's `containing` request admits only the reads of a group not holding their table's target, here `F`, `F2`,
+the `G…` targets and `QElse`'s `E`, replayed as FC1 `tables` declares them; the reads of a group holding their
+table's target wait for its `self-group` request, for which the other replays measure a candidate placement.
+`QContain<t>` for `t` among `T`, `W`, `U`, `U2`, `V` and `V2` replays `t` with its computation dropped, and the
 [control capture](../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13)'s probes `<t>Guard`,
 `<t>Alt<i>` and their status probes `…S`, with `<t>Copy`, a copy of `t`'s table, and its status probe `<t>TgtS`,
 declared with absolute paths in a second root group `Tdg` for a nonrepeatable `t` and directly in `Rows`
@@ -152,6 +155,14 @@ private def capture : String → Option (List (List ComputedOutcome))
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QSplitX.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QSplitX.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QSplitX.json")
+  | "Else" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElse.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QElse.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QElse.json")
+  | "ElseE" => agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElseE.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/request-QElseE.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/artifact-QElseE.json")
   | _ => none
 
 /-- Each fixed target with its cell in `QContain`, the root its replay's probes lie below, and whether that
@@ -203,6 +214,15 @@ declaration, so `XAlt1` is known-true on every document: the replay is unfaithfu
 `containing` refuses such a producer. -/
 example : (do pure (faithful (← capture "Split") (under (← capture "SplitX") "Tdg/") "X" "Probe/X" true)) ==
     some false := by
+  native_decide
+
+/-- `QElse`'s `E` in root `Dst` reads `GroupFilled(/Src)` of the other root, which retains `Src`'s unconditional
+producer `B`, so `B` fills `Src` on every document, the root absent included, and `E` never selects its second
+alternative. Its replay as FC1 `tables` declares it, probes beside `E` with its table kept, reads the same. -/
+example : (do
+    let replay := under (← capture "ElseE") "Dst/"
+    pure (← answersOver replay "E", faithful (← capture "Else") replay "E" "Dst/E" false)) ==
+    some (answer true [true, false] true false false, true) := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableContainingLocks
