@@ -261,6 +261,9 @@ and `havingIds?` lists its filters' reads. -/
 def CheckedNumericComputationAtom.fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
     CheckedNumericComputationAtom model → Option (List FieldId)
   | .numeric atom => atom.fieldIdsWith? (·.fieldIdsWith? havingIds?)
+  -- Unlisted, a keyed read made its step tested against every field when a plan selects its operands, so a
+  -- model with a keyed computation per group planned in its groups squared (scaling guard, 2026-11-17).
+  | .indexed source => some source.toCheckedSemanticIndexSource.fieldIds
   | _ => none
 
 theorem CheckedNumericComputationAtom.referencesWith_eq_fieldIdsWith
@@ -274,6 +277,10 @@ theorem CheckedNumericComputationAtom.referencesWith_eq_fieldIdsWith
       exact ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
         (fun source _ sourceListed => source.referencesField_eq_fieldIdsWith havingIds? sourceListed field _ havingAgree)
         listed
+  | indexed source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed
+      subst listed
+      exact source.toCheckedSemanticIndexSource.referencesField_eq_fieldIds field
   | _ => simp [fieldIdsWith?] at listed
 
 /-- The fields one atom reads, `references`' support, every filter read included. -/

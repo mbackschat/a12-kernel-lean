@@ -7,7 +7,7 @@ public import A12Kernel.Reference.Dm.LowerNumeric
 public import A12Kernel.Reference.Dm.LowerDocument
 public import A12Kernel.Reference.Dm.LowerRows
 public import A12Kernel.Elaboration.RepeatableNumberPlan
-public import A12Kernel.Elaboration.MixedComputationPlan
+public import A12Kernel.Elaboration.MixedComputationExecution
 public import A12Kernel.Elaboration.ComputationNumericGuard
 
 @[expose] public section

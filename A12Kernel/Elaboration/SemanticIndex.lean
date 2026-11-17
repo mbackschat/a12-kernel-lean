@@ -325,6 +325,22 @@ def referencesField (source : CheckedSemanticIndexSource model) (field : FieldId
     | .field declaration => declaration.id == field
     | .literal _ _ => false
 
+/-- The fields `referencesField` names: the target, the index and a key field. -/
+def fieldIds (source : CheckedSemanticIndexSource model) : List FieldId :=
+  [source.targetDeclaration.id, source.indexDeclaration.id] ++
+    match source.key with
+    | .field declaration => [declaration.id]
+    | .literal _ _ => []
+
+theorem referencesField_eq_fieldIds (source : CheckedSemanticIndexSource model) (field : FieldId) :
+    source.referencesField field = source.fieldIds.contains field := by
+  unfold referencesField fieldIds
+  rw [Bool.eq_iff_iff]
+  cases source.key <;>
+    simp only [Bool.or_eq_true, beq_iff_eq, List.contains_iff_mem, List.mem_append,
+      List.mem_cons, List.not_mem_nil, Bool.false_eq_true, or_false] <;>
+    grind
+
 /-- Whether the declared index field compares by numeric value. This is the sole place the two key
 identity domains are chosen between. -/
 def numericIndex (checked : CheckedSemanticIndexSource model) : Bool :=

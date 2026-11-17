@@ -339,6 +339,64 @@ def resolveSemanticIndexColumnWith (checked : CheckedDocument model)
       (if group.indexField == some target then preliminary.readComputation else read) target outer
       |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
 
+/-- A column read does not depend on which holder of the selected preliminaries supplies them. -/
+theorem resolveSemanticIndexColumnWith_selected (checked : CheckedDocument model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) (selected : SelectedIndexPreliminaries checked) :
+    checked.resolveSemanticIndexColumnWith read selected = checked.resolveSemanticIndexColumnWith read (.direct checked) := by
+  unfold resolveSemanticIndexColumnWith
+  rw [selected.get_eq, (SelectedIndexPreliminaries.direct checked).get_eq]
+
+/-- `resolveSemanticIndexColumnWith` reading a repeatable group's column through the preliminary `selected`
+holds for documents agreeing with this one on the repeatable index fields, derived once for a computation
+run instead of per keyed read of each step (`CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary`). A
+read of the index field itself keeps its own preliminary, whose cells it projects. -/
+def resolveSemanticIndexColumnWithFast (checked : CheckedDocument model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) : SemanticIndexColumnReader :=
+  fun group target outer =>
+    match group.indexField with
+    | some field =>
+        if field == target then checked.resolveSemanticIndexColumnWith read selected group target outer
+        else match selected.agreeing field with
+          | some result => do
+              let preliminary ← result |>.mapError .indexPreliminary
+              let column ← preliminary.resolveIndexColumn group outer
+                |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
+              column.toSemanticIndexColumnWith read target outer
+                |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
+          | none => checked.resolveSemanticIndexColumnWith read selected group target outer
+    | none => checked.resolveSemanticIndexColumnWith read selected group target outer
+
+@[csimp] theorem resolveSemanticIndexColumnWith_eq_fast :
+    @resolveSemanticIndexColumnWith = @resolveSemanticIndexColumnWithFast := by
+  funext model checked read selected group target outer
+  unfold resolveSemanticIndexColumnWithFast
+  split
+  · rename_i field indexed
+    split
+    · rfl
+    · rename_i other
+      split
+      · rename_i result answered
+        obtain ⟨repeatable, agrees⟩ := selected.agreeing_sound field result answered
+        unfold resolveSemanticIndexColumnWith
+        rw [selected.get_eq]
+        simp only [indexed]
+        have notIndex : (some field == some target) = false := by simpa using other
+        simp only [notIndex, Bool.false_eq_true, ite_false]
+        unfold CheckedIndexPreliminary.ResultAgree at agrees
+        split at agrees
+        · rename_i first second derived
+          rw [derived]
+          have shown : ∀ field', group.indexField = some field' → model.repeatableIndexField field' = true := by
+            intro field' same; rw [indexed] at same; cases same; exact repeatable
+          simp only [Except.mapError, bind, Except.bind, agrees.resolveIndexColumn group outer _ shown]
+        · rename_i first second derived
+          rw [derived, agrees]
+        · contradiction
+      · rfl
+  · rfl
+
 /-- Supply prepared columns without binding selected target reads to the immutable document.
 `selected` is the document's selected preliminaries, derived once when a full-validation caller holds them. -/
 def indexedComputationFillContext (checked : CheckedDocument model)

@@ -293,6 +293,17 @@ structure CheckedMixedComputationPlan (model : FlatModel) (compilePattern : Stri
   /-- The targets as a key set, built once per plan for the overlay every step reads. -/
   targetSet : KeySet := KeySet.of (authored.map (·.targetField))
   targetSet_eq : targetSet = KeySet.of (authored.map (·.targetField)) := by rfl
+  /-- The repeatable groups' index fields, built once per plan for the runs sharing their columns. -/
+  indexFields : {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field} :=
+    model.repeatableIndexFieldSet
+  /-- Whether a run's steps may read the index columns of its input (`CheckedDocument.AgreeOn`): no step
+  computes a repeatable index field, which the model check refuses (spec/09), and no index is nominated in a
+  non-repeatable group, whose generated check reads other content. -/
+  sharesIndexColumns : Bool :=
+    model.nonrepeatableIndexFields.isEmpty && !authored.any fun step => indexFields.val.contains step.targetField
+  sharesIndexColumns_eq : sharesIndexColumns =
+      (model.nonrepeatableIndexFields.isEmpty && !authored.any fun step => indexFields.val.contains step.targetField) := by
+    rfl
 
 def certifyMixedComputationPlan (steps : List (MixedComputationStep model compilePattern)) :
     Except MixedComputationPlanError (CheckedMixedComputationPlan model compilePattern) :=
@@ -604,18 +615,19 @@ private def numberPlacement (outcome : SourcedNumericTargetOutcome CellAddr) : C
 
 def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model)
-    (state : MixedComputationState) :
+    (state : MixedComputationState)
+    (selected : SelectedIndexPreliminaries (plan.documentFor state input)) :
     MixedComputationStep model compilePattern → Except MixedComputationPlanFault MixedComputationState
   | .number table => do
       -- Evaluation reads completed cells and spellings together; change projection still compares
       -- with the original target (calendar review-control grid, 2026-10-04).
       let current := plan.documentFor state input
       if table.readingScope.isEmpty then
-        let outcome ← (CheckedRepeatableNumberPlan.executeFixed table world current current.read current.computationFillContext.numberText).mapError .number
+        let outcome ← (CheckedRepeatableNumberPlan.executeFixed table world current current.read current.computationFillContext.numberText selected).mapError .number
         let outcome := { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
         pure ((state.addFixed (numberCompletion outcome).placement).record [.number outcome])
       else
-        let outcomes ← (CheckedRepeatableNumberPlan.executeRows table world current current.read current.computationFillContext.numberText).mapError .number
+        let outcomes ← (CheckedRepeatableNumberPlan.executeRows table world current current.read current.computationFillContext.numberText selected).mapError .number
         let outcomes := outcomes.map fun outcome =>
           { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
         pure ((state.addRows (outcomes.map numberPlacement)).record (outcomes.map .number))
@@ -629,7 +641,7 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       let current := plan.documentFor state input
       let completion ← (table.evaluateCompletion patterns (plan.stringContext state input)
         (current.scalarComputationContext world)
-        (some (current.resolveSemanticIndexColumnWith current.read))).mapError .string
+        (some (current.resolveSemanticIndexColumnWith current.read selected))).mapError .string
       pure ((state.addFixed (ScalarComputationCompletion.string completion).placement).record
         [.string completion.targetField completion.outcome])
   | .document step => do
@@ -651,231 +663,8 @@ def executeSteps (plan : CheckedMixedComputationPlan model compilePattern) (worl
       Except MixedComputationPlanFault MixedComputationState
   | [], state => pure state
   | step :: remaining, state => do
-      plan.executeSteps world patterns input remaining (← plan.executeStep world patterns input state step)
-
-/-- Run the certified order and return execution-stage outcomes before diagnostic assembly, by row within a step.
-
-The filter rows are fixed once here, so each step's `documentFor` keeps them rather than rescanning every
-instantiated row against every field and step: left per step, that scan dominated a run, about 5 s per row of
-a 90-step model against 0.2 s for the whole run without rows (`QTable2`, measured 2026-11-14). Every step
-reads the same document either way, since `withComputationFilterRows` keeps rows already fixed. -/
-def execute (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
-    (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model) :
-    Except MixedComputationPlanFault (List MixedComputationOutcome) :=
-  (·.outcomes) <$> plan.executeSteps world patterns (plan.filterInput input) plan.execution
-    (.initial plan.authored.length)
-
-/-- Select the expanded authored operand union, excluding every computed target from eager input reports. -/
-def formalInputPlan (plan : CheckedMixedComputationPlan model compilePattern) :
-    Except ComputationFormalInputPlanError (CheckedComputationFormalInputPlan model) :=
-  checkComputationFormalInputPlan model
-    ((model.fields.filter fun field => plan.authored.any (·.operandField field.id)).map (·.id))
-    plan.targetFields
-
-/-- Prepare selected input findings once, execute through those exact cells and spellings, then reject colliding report pointers before exposing the call result. -/
-def executeResultWithFormalInputs (plan : CheckedMixedComputationPlan model compilePattern)
-    (world : World) (patterns : PreparedFlatStringPatterns model compilePattern)
-    (input : CheckedDocument model) :
-    Except (ComputationFormalInputRunFault MixedComputationPlanFault) MixedComputationCheckedResult := do
-  let inputPlan ← plan.formalInputPlan |>.mapError .formalInput
-  let prepared ← inputPlan.prepare input |>.mapError .preliminary
-  let outcomes ← (plan.execute world patterns prepared.preliminary.computationInput)
-    |>.mapError (.execution prepared.formalErrorsInOperands)
-  let result ← ComputationFormalInputFinding.assembleResult prepared.formalErrorsInOperands {
-    outcomes
-    formalErrorsInOperands := prepared.formalErrorsInOperands }
-    |>.mapError (.assembly prepared.formalErrorsInOperands)
-  -- A target that draws two diagnostics collides with itself, as two operand findings at one pointer do.
-  let collided := outcomes.findSome? fun
-    | .document target outcome =>
-        if outcome.drawsSecondDiagnostic model target.field then some target else none
-    | _ => none
-  match collided with
-  | some target =>
-      throw (.assembly prepared.formalErrorsInOperands (.duplicatePointer (MessagePointer.ofCellAddr target)))
-  | none => pure result
+      plan.executeSteps world patterns input remaining (← plan.executeStep world patterns input state (.direct _) step)
 
 end CheckedMixedComputationPlan
-
-/-- A certified plan with its document-independent selections made once: the formal-input plan and the
-repeatable levels whose rows a filter may scan. Both scan every field against every step's operands, which
-cost fields × steps × fields per document when made per document: over a minute per document of the
-407-field capture model `QStarOps` ([performance programme](../../docs/PLAN.md#performance-and-scalability)).
-A caller running many documents prepares the plan once; `executeResult_eq` keeps its results those of
-`executeResultWithFormalInputs`. -/
-structure PreparedMixedComputationPlan (model : FlatModel) (compilePattern : StringPatternCompiler) where
-  plan : CheckedMixedComputationPlan model compilePattern
-  inputPlan : CheckedComputationFormalInputPlan model
-  inputPlanEq : plan.formalInputPlan = .ok inputPlan
-  levels : List RepeatableLevel
-  levelsEq : levels = CheckedDocument.computationFilterLevels model plan.filterRelevant
-
-namespace CheckedMixedComputationPlan
-
-/-- Each step's target, authored references and implicit operands, the implicit operands listed once per
-step rather than rescanned per field. -/
-private def readers (plan : CheckedMixedComputationPlan model compilePattern) :
-    List (FieldId × (FieldId → Bool) × List FieldId) :=
-  plan.authored.map fun step => (step.targetField, step.referencesField,
-    computationOperandImplicits model step.targetField step.protectionConditions id)
-
-/-- The operand fields `formalInputPlan` selects, through the steps' readers. -/
-def operandFieldIds (plan : CheckedMixedComputationPlan model compilePattern) : List FieldId :=
-  let readers := plan.readers
-  (model.fields.filter fun field => readers.any fun (_, references, implicits) =>
-    references field.id || implicits.contains field.id).map (·.id)
-
-theorem operandFieldIds_eq (plan : CheckedMixedComputationPlan model compilePattern) :
-    plan.operandFieldIds =
-      (model.fields.filter fun field => plan.authored.any (·.operandField field.id)).map (·.id) := by
-  unfold operandFieldIds readers
-  simp only
-  congr 1
-  apply List.filter_congr
-  intro field _
-  simp [List.any_map, Function.comp_def, MixedComputationStep.operandField,
-    computationOperandField_eq_implicits]
-
-/-- The fields every step reads, from the steps that list theirs, with every step's implicit operands
-and, for `filterLevels`, its target. -/
-private def listedReads (plan : CheckedMixedComputationPlan model compilePattern) (targets : Bool) : KeySet :=
-  KeySet.of ((if targets then plan.authored.map (·.targetField) else []) ++
-    (plan.authored.filterMap (·.fieldIds?)).flatten ++ plan.readers.flatMap (·.2.2))
-
-/-- The steps that do not list their reads, by their reference tests. -/
-private def unlistedReaders (plan : CheckedMixedComputationPlan model compilePattern) : List (FieldId → Bool) :=
-  (plan.authored.filter (·.fieldIds? |>.isNone)).map (·.referencesField)
-
-private theorem any_or (xs : List α) (p q : α → Bool) :
-    xs.any (fun x => p x || q x) = (xs.any p || xs.any q) := by
-  induction xs with
-  | nil => rfl
-  | cons x rest ih => simp only [List.any_cons, ih]; cases p x <;> cases q x <;> simp
-
-private theorem contains_flatMap (xs : List α) (f : α → List FieldId) (field : FieldId) :
-    (xs.flatMap f).contains field = xs.any fun x => (f x).contains field := by
-  induction xs with
-  | nil => rfl
-  | cons x rest ih => simp only [List.flatMap_cons, List.contains_append, List.any_cons, ih]
-
-private theorem readers_any_eq (plan : CheckedMixedComputationPlan model compilePattern) (targets : Bool)
-    (field : FieldId) :
-    (plan.readers.any fun (target, references, implicits) =>
-        (targets && target == field) || references field || implicits.contains field) =
-      ((plan.listedReads targets).contains field || plan.unlistedReaders.any (· field)) := by
-  unfold listedReads unlistedReaders readers
-  rw [KeySet.contains_of, List.any_map]
-  simp only [Function.comp_def]
-  rw [any_or, any_or, any_eq_listed_or_unlisted MixedComputationStep.fieldIds?_agree field plan.authored]
-  simp only [List.contains_append, List.flatMap_map, contains_flatMap, List.any_map, Function.comp_def]
-  have targeted : (plan.authored.any fun step => targets && step.targetField == field) =
-      (if targets then plan.authored.map (·.targetField) else []).contains field := by
-    cases targets
-    · simp
-    · simp only [Bool.true_and, ↓reduceIte]
-      rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]
-      simp only [beq_iff_eq]
-  rw [targeted]
-  simp only [Bool.or_assoc, Bool.or_comm, Bool.or_left_comm]
-
-/-- The levels `computationFilterLevels` keeps for `filterRelevant`, through the steps' readers. -/
-def filterLevels (plan : CheckedMixedComputationPlan model compilePattern) : List RepeatableLevel :=
-  let readers := plan.readers
-  CheckedDocument.computationFilterLevels model fun field => readers.any fun (target, references, implicits) =>
-    target == field || references field || implicits.contains field
-
-theorem filterLevels_eq (plan : CheckedMixedComputationPlan model compilePattern) :
-    plan.filterLevels = CheckedDocument.computationFilterLevels model plan.filterRelevant := by
-  unfold filterLevels readers filterRelevant
-  simp only
-  congr 1
-  funext field
-  simp [List.any_map, Function.comp_def, MixedComputationStep.operandField,
-    computationOperandField_eq_implicits, Bool.or_assoc]
-
-/-- `operandFieldIds` through the listed reads: testing every field against every step grew planning with
-the model's size squared (scaling guard, 2026-11-16). -/
-def operandFieldIdsFast (plan : CheckedMixedComputationPlan model compilePattern) : List FieldId :=
-  let listed := plan.listedReads false
-  let unlisted := plan.unlistedReaders
-  (model.fields.filter fun field => listed.contains field.id || unlisted.any (· field.id)).map (·.id)
-
-@[csimp] theorem operandFieldIds_eq_fast : @operandFieldIds = @operandFieldIdsFast := by
-  funext model compilePattern plan
-  unfold operandFieldIds operandFieldIdsFast
-  dsimp only
-  congr 1
-  apply List.filter_congr
-  intro field _
-  rw [← readers_any_eq plan false field.id]
-  simp only [Bool.false_and, Bool.false_or]
-
-/-- `filterLevels` through the listed reads. -/
-def filterLevelsFast (plan : CheckedMixedComputationPlan model compilePattern) : List RepeatableLevel :=
-  let listed := plan.listedReads true
-  let unlisted := plan.unlistedReaders
-  CheckedDocument.computationFilterLevels model fun field => listed.contains field || unlisted.any (· field)
-
-@[csimp] theorem filterLevels_eq_fast : @filterLevels = @filterLevelsFast := by
-  funext model compilePattern plan
-  unfold filterLevels filterLevelsFast
-  dsimp only
-  congr 1
-  funext field
-  rw [← readers_any_eq plan true field]
-  simp only [Bool.true_and]
-
-/-- Make the plan's document-independent selections, or report the formal-input plan's refusal. -/
-def prepare (plan : CheckedMixedComputationPlan model compilePattern) :
-    Except ComputationFormalInputPlanError (PreparedMixedComputationPlan model compilePattern) :=
-  match h : checkComputationFormalInputPlan model plan.operandFieldIds plan.targetFields with
-  | .error error => .error error
-  | .ok inputPlan => .ok {
-      plan := plan
-      inputPlan := inputPlan
-      inputPlanEq := by unfold formalInputPlan; rw [← operandFieldIds_eq]; exact h
-      levels := plan.filterLevels
-      levelsEq := plan.filterLevels_eq }
-
-end CheckedMixedComputationPlan
-
-namespace PreparedMixedComputationPlan
-
-/-- `executeResultWithFormalInputs` over the prepared selections. -/
-def executeResult (prepared : PreparedMixedComputationPlan model compilePattern)
-    (world : World) (patterns : PreparedFlatStringPatterns model compilePattern)
-    (input : CheckedDocument model) :
-    Except (ComputationFormalInputRunFault MixedComputationPlanFault) MixedComputationCheckedResult := do
-  let inputPrepared ← prepared.inputPlan.prepare input |>.mapError .preliminary
-  let outcomes ← ((·.outcomes) <$> prepared.plan.executeSteps world patterns
-      (inputPrepared.preliminary.computationInput.withComputationFilterLevels prepared.levels)
-      prepared.plan.execution (.initial prepared.plan.authored.length))
-    |>.mapError (.execution inputPrepared.formalErrorsInOperands)
-  let result ← ComputationFormalInputFinding.assembleResult inputPrepared.formalErrorsInOperands {
-    outcomes
-    formalErrorsInOperands := inputPrepared.formalErrorsInOperands }
-    |>.mapError (.assembly inputPrepared.formalErrorsInOperands)
-  let collided := outcomes.findSome? fun
-    | .document target outcome =>
-        if outcome.drawsSecondDiagnostic model target.field then some target else none
-    | _ => none
-  match collided with
-  | some target =>
-      throw (.assembly inputPrepared.formalErrorsInOperands
-        (.duplicatePointer (MessagePointer.ofCellAddr target)))
-  | none => pure result
-
-theorem executeResult_eq (prepared : PreparedMixedComputationPlan model compilePattern)
-    (world : World) (patterns : PreparedFlatStringPatterns model compilePattern)
-    (input : CheckedDocument model) :
-    prepared.executeResult world patterns input =
-      prepared.plan.executeResultWithFormalInputs world patterns input := by
-  unfold executeResult CheckedMixedComputationPlan.executeResultWithFormalInputs
-    CheckedMixedComputationPlan.execute CheckedMixedComputationPlan.filterInput
-  rw [prepared.inputPlanEq]
-  simp only [CheckedDocument.withComputationFilterRows_eq_levels, ← prepared.levelsEq]
-  rfl
-
-end PreparedMixedComputationPlan
 
 end A12Kernel

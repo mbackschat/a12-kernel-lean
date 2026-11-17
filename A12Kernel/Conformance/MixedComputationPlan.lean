@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Elaboration.MixedComputationPlan
-public meta import A12Kernel.Elaboration.MixedComputationPlan
+public import A12Kernel.Elaboration.MixedComputationExecution
+public meta import A12Kernel.Elaboration.MixedComputationExecution
 
 @[expose] public section
 

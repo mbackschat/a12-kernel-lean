@@ -12,7 +12,7 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, validation rules over a root field, a
+unfiltered and filtered, a root chain step reading the previous block's, a root computation reading a keyed group's value, validation rules over a root field, a
 starred group list and a nonrepeatable group's presence, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -68,6 +68,7 @@ private def block (i : Nat) : List Json :=
     computation "/P" s!"M{i}Comp" s!"M{i}" [(some s!"NoFieldFilled({r}*/X)", "0"),
       (some s!"MaxValue({r}*/X Having [{r}/K] > 4) > 4", "1")],
     computation "/P" s!"C{i}Comp" s!"C{i}" [(none, s!"{previous} + 1")],
+    field "/P" s!"T{i}", computation "/P" s!"T{i}Comp" s!"T{i}" [(none, s!"[L{i}/V For A] + 1")],
     rule "/P" s!"v{i}" s!"S{i}" s!"FieldFilled(S{i}) And [S{i}] > 250",
     rule "/P" s!"g{i}" s!"S{i}" s!"AtLeastOneGroupFilled({r}*) And [S{i}] > 250",
     Json.mkObj [("type", "Group"), ("id", s!"/P/F{i}"), ("name", s!"F{i}"), ("Group", Json.mkObj [

@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.IndexColumnAgreement
 import all A12Kernel.Elaboration.CheckedIndexColumn
 
 public section
@@ -42,6 +43,15 @@ structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
     checked.applySelectedFullIndexPreliminary [source.indexDeclaration.id] = .ok preliminary →
       lookup = source.keyedLookup preliminary outer := by
     intro _ _ _ answered; cases answered
+  /-- A repeatable group's index field's preliminary derived once from a document agreeing with this one on
+  every repeatable index field, such as the input of a computation run whose steps each read their own
+  view: derived per step, each keyed read of a run cost the whole document (scaling guard, 2026-11-17). -/
+  agreeing : FieldId → Option (Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) :=
+    fun _ => none
+  agreeing_sound : ∀ field result, agreeing field = some result → model.repeatableIndexField field = true ∧
+      CheckedIndexPreliminary.ResultAgree model.repeatableIndexField result
+        (checked.applySelectedFullIndexPreliminary [field]) := by
+    intro _ _ answered; cases answered
 
 /-- The selected preliminaries derived per read, for a caller holding no document-wide set. -/
 def SelectedIndexPreliminaries.direct (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
@@ -335,5 +345,34 @@ def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIn
               simpa using this
             subst sameField
             exact cached.property lookup answer preliminary derived source outer grouped rfl enclosing }
+
+/-- The repeatable groups' index fields as a key set, built once per caller. -/
+def FlatModel.repeatableIndexFieldSet (model : FlatModel) :
+    {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field} :=
+  ⟨KeySet.of (model.repeatableGroups.filterMap (·.indexField)), fun field => by
+    rw [KeySet.contains_of, FlatModel.repeatableIndexField, Bool.eq_iff_iff, List.contains_iff_mem,
+      List.mem_filterMap, List.any_eq_true]
+    simp⟩
+
+/-- The selected preliminaries of `checked`, a document agreeing with `base` on every repeatable index field,
+answering those fields from `base`'s, derived once. The other fields, and every field of a model nominating
+an index in a non-repeatable group, are derived from `checked` per read. -/
+def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
+    (agree : base.AgreeOn model.repeatableIndexField checked) (nominated : model.nonrepeatableIndexFields = [])
+    (indexFields : {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field})
+    (baseSelected : {get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) //
+      get = fun field => base.applySelectedFullIndexPreliminary [field]}) :
+    SelectedIndexPreliminaries checked :=
+  { get := fun field => checked.applySelectedFullIndexPreliminary [field]
+    get_eq := rfl
+    agreeing := fun field => if indexFields.val.contains field then some (baseSelected.val field) else none
+    agreeing_sound := by
+      intro field result answered
+      split at answered
+      · rename_i indexed
+        cases answered
+        rw [baseSelected.property]
+        exact ⟨(indexFields.property field) ▸ indexed, agree.applySelectedFullIndexPreliminary nominated [field]⟩
+      · cases answered }
 
 end A12Kernel
