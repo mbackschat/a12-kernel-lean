@@ -5,8 +5,8 @@
 ## Request
 
 The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the group operators that [FC1 `tables`](../MODEL-ANALYSIS-CONTRACT.md#fc1-tables)' `admitted-group-reads` refuses, as [FC1b `containing`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-containing) bounds them, in every table a target's analysis reads; `admitted-group-reads` retires.
-- **self-group:** a read of a group holding its own table's target keeps its refusal, the Kernel's where it refuses and otherwise `computationConstruct`, its detail naming the analysed target and the first such read in model order, in any table of its analysis. A later request takes these reads.
-- **reads:** every other read with a group operator the contract lists, unfiltered, is admitted in any form the profile admits, an unfiltered star over a repeatable group included, which FC1b's `rows` and `seams` requests leave to this one. Presence over a starred field, an unstarred read of another repeatable group, and a starred group operand under `NumberOfFilledFields`, a field-fill quantifier or `Sum` over a group holding a computed field or a declaration stay refused, as FC1b's `star-operators`, `rows` and this request's contract state. A group operand holding a repeatable group below it, one inside a starred group's rows, and one nominating an index are refused with `computationConstruct`.
+- **self-group:** a read of a group holding its own table's target keeps its refusal, the Kernel's where it refuses and otherwise `computationConstruct`, its detail naming the analysed target and the first such read in the order the contract states; the detail is not gated. It is judged before the refusals of **reads**. A later request takes these reads.
+- **reads:** every other read with a group operator the contract lists, unfiltered, is admitted in any form the profile admits, an unfiltered star over a repeatable group included, which FC1b's `rows` and `seams` requests leave to this one. Presence over a starred field, an unstarred read of another repeatable group, and a starred group operand under `NumberOfFilledFields`, a field-fill quantifier or `Sum` over a group holding a computed field or a declaration stay refused, as FC1b's `star-operators`, `rows` and this request's contract state. A group operator's operand holding a repeatable group below it, written below a starred ancestor as `G*/H`, or touching an index nomination as the contract states, stays refused with `computationConstruct` until a control measures it; no gate separates these refusals.
 - **producers:** an admitted read retains every computed field in its group, as [spec/09 §1.1](../../spec/09-computations.md#11-group-derived-scheduling-dependencies) retains them, and each such field's table is part of the analysis as a computed operand's is.
 - **replay:** every target keeps FC1 `tables`' replay.
 
@@ -34,7 +34,7 @@ In short:
 - Outside the conditional rule, a group read waits for every computed field in its group, so the analysis's dependencies alone order its tables, and no admitted read in an analysis reads a group holding the analysed target, which would be a cycle.
 - The replay's probe fields lie beside the target and its probe computations in the declaration's group, which they leave without content, so no admitted read sees them.
 - A producer's value is content of every group holding it, a producer with no value supplies none, and a group read never poisons. An instantiated row is content, and a group count includes an instantiated empty row.
-- The contract's `limits` name the forms admitted on the spec account alone.
+- The contract's `limits` name forms admitted on the spec account alone, and the checkpoint's the measured scope.
 - The reads the conditional rule governs leave the producers they do not retain unordered against them; the capture's other models measure a candidate replay for the later request.
 
 The pointers decide where this summary is shorter.
@@ -61,7 +61,11 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `E` of `QElse` and of `QElse2` | yes | yes, no | yes | no | no |
    | `E3` of `QElse2` | yes | yes, yes | yes | no | no |
 
-   Between them `F` to `GNot` read each group operator once over a group holding their declaration but not their target. `E` never selects its second alternative because its read of the other root `Src` retains `Src`'s unconditional producer `B`, which fills `Src` on every document, the root absent included; `QElse2` declares `E`'s root first, so model order cannot stand in for the retention. `E3`'s producer `B2` fills `Src2` only beside a stored `A2`. `T`, `W`, `U`, `U2`, `V`, `V2`, `P` and `K` of `QContain` and `C` and `E2` of `QElse2` are refused under **self-group**, `E2` through its operand `C`'s table. `N`, the two models' `B` and `B2` are admitted and not gated. Q3 refuses [`QElseCyc.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElseCyc.json) with the Kernel model check's `MVK_ERROR_CALC_CYCLE`, retained in the capture's `model-check.json`.
+   Between them `F` to `GNot` read each group operator once over a group holding their declaration but not their target. `E` never selects its second alternative because its read of the other root `Src` retains `Src`'s unconditional producer `B`, which fills `Src` on every document, the root absent included; `QElse2` declares `E`'s root first, so model order cannot stand in for the retention. `E3`'s producer `B2` fills `Src2` only beside a stored `A2`.
+
+   `T`, `W`, `U`, `U2`, `V`, `V2`, `P` and `K` of `QContain` and `C` and `E2` of `QElse2` are refused under **self-group**, `E2` through its operand `C`'s table. `N` of `QContain`, `B` of `QElse` and `QElse2`, and `B2` of `QElse2` are admitted and not gated; each **self-group** refusal is `computationConstruct` naming such a read.
+
+   Q3 refuses every target of [`QElseCyc.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElseCyc.json) through its model-level check, as the Kernel model check refuses the model with `MVK_ERROR_CALC_CYCLE`. Over [`QElse3.json`](../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17/QElse3.json), which that check admits, `E4` reads `GroupFilled(/Src3)` and retains `B3`, which reads its own group `Src3`, so both are refused under **self-group**. The capture's `model-check.json` retains both checks' codes.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of `QContain`, `QElse`, `QElse2` and their replays `QContainF`, `QContainF2`, `QContainGAny`, `QContainGNone`, `QContainGAll`, `QContainGNotAll`, `QContainGNcf`, `QContainGNot`, `QElseE`, `QElse2E` and `QElse2E3` in the [containing capture](../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17), read from this repository at the pinned revision; equality is required. The interpreter's static plan refuses `QElseCyc` as cyclic. These rows also hold the instantiated empty rows of `Rows2` that `F` counts, which no gate-1 answer separates. The replays here are script-authored; the derived models the generator builds are checked by gate 2 alone.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission, encoding or replay, the rest unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal, `replayRejected`, a thrown error and a timeout included. Each mutant changes only the rule it names.
@@ -69,7 +73,9 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - **self-group** reads admitted under the replay as it stands: killed by `T`'s refusal.
    - A group read ignoring every computed field it retains: killed by `E`'s `selected(2)` in both models.
    - Every retained producer taken to fill its group: killed by `E3`'s `selected(2)`.
-   - **self-group** checked in the target's own table only: killed by `E2`'s refusal.
+   - **self-group** checked in the target's own table only: killed by `E2`'s refusal, through its operand's table.
+   - **self-group** checked in the target's and its operands' tables only: killed by `E4`'s refusal, through its retained producer's table.
+   - Tables run in model order rather than dependency order: killed by `QElse2`'s `E`, `selected(2)`.
 
 ## Handback
 

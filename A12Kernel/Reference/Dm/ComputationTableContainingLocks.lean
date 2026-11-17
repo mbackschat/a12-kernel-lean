@@ -31,7 +31,7 @@ no probe beside it:
 | `GNot`, `Out`, declared in `Decl` | `GroupNotFilled(/Probe/Decl)` | absence of a fixed group holding the declaration |
 
 FC1b's `containing` request admits only the reads of a group not holding their table's target, here `F`, `F2`,
-the `G…` targets and `QElse`'s `E`, replayed as FC1 `tables` declares them; the reads of a group holding their
+the `G…` targets, `QElse`'s `E` and `QElse2`'s `E` and `E3`, replayed as FC1 `tables` declares them; the reads of a group holding their
 table's target wait for its `self-group` request, for which the other replays measure a candidate placement.
 `QContain<t>` for `t` among `T`, `W`, `U`, `U2`, `V` and `V2` replays `t` with its computation dropped, and the
 [control capture](../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13)'s probes `<t>Guard`,
