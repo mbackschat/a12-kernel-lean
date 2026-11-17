@@ -4,10 +4,11 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the group reads that [FC1 `tables`](../MODEL-ANALYSIS-CONTRACT.md#fc1-tables)' `admitted-group-reads` refuses, as [FC1b `containing`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-containing) bounds them. They are admitted in the analysed target's own table only; a computed operand's table keeps `admitted-group-reads` as FC1 `tables` states it.
-- **target:** `GroupFilled` of a group holding the target, and `AtLeastOneGroupFilled` of the fixed root group holding it. These are the only group-presence reads of such a group the Kernel model check admits.
-- **elsewhere:** a group-presence operator or a group count, as the profile admits it, of a group that does not hold the target, a group holding a declaration of the table included. This covers an unfiltered star over such a repeatable group, which FC1b's `rows` and `seams` requests leave to this one. Presence over a starred field stays refused, as FC1b's `star-operators` request states.
-- **replay:** a target whose table holds a **target** read is replayed with its computations dropped from the derived model. Its probes are declared with absolute paths, with a copy of its table standing in for the target under the target-status probe. They go in a new root group for a nonrepeatable target, and directly in the target's innermost repeatable group otherwise. Every other element keeps its place, and every other target keeps the replay as it stands.
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the group-presence operators and group counts that [FC1 `tables`](../MODEL-ANALYSIS-CONTRACT.md#fc1-tables)' `admitted-group-reads` refuses, as [FC1b `containing`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-containing) bounds them. They are admitted, as the profile and the Kernel model check admit them, in every table a target's analysis reads: its own, its computed operands' and the tables of the producers its group reads retain, transitively. `admitted-group-reads` retires, and a group holds what it contains at any depth.
+- **target:** a read of a group holding the analysed target only as a positive leaf `GroupFilled(G)`, or `AtLeastOneGroupFilled(R)` with `R`, its sole operand, a fixed root group, under `And` and `Or` but not under `Not`. Any other read of such a group keeps its refusal, the Kernel's where it refuses and `computationConstruct` otherwise. A target whose analysis holds such a read is admitted only when every path in its own declarations' texts is absolute.
+- **elsewhere:** a read of a group that does not hold the analysed target, in any form the profile admits, an unfiltered star over a repeatable group included, which FC1b's `rows` and `seams` requests leave to this one. Presence over a starred field, an unstarred read of another repeatable group, and a starred group operand under a field-fill quantifier or `Sum` over a group holding a computed field or a declaration stay refused, as FC1b's `star-operators`, `rows` and this request's contract state.
+- **producers:** a group read retains producers by [spec/09 §1.1](../../spec/09-computations.md#11-group-derived-scheduling-dependencies)'s rule, and each retained producer's table is part of the analysis as a computed operand's is.
+- **replay:** for a target whose analysis holds a **target** read, the derived model drops every declaration targeting it and declares, in table order, the probes and a copy of the target standing in for it under the target-status probe. The copy clones the target field, kind, type and bounds included, and each of its declarations with every slot. Probes and copy go in a new fixed root group of a fresh name for a nonrepeatable target, and directly in the target's innermost repeatable group otherwise. Every other element keeps its place, and every other target keeps the replay as it stands.
 
 A form the Kernel model check refuses keeps that refusal; every other refusal stays as Q3 draws it after FC1b's `lists` request.
 
@@ -30,11 +31,12 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Controls | the [containing capture](../sources/fc1b-computation-table-probes.md#src-fc1b-table-containing) | the same |
 
 In short:
-- A presence read of a group holding the target does not see the target's own cell. Every computed field it retains as a producer is computed before it.
+- A presence read of a group holding the target does not see the target's own cell. Every producer it retains is computed before it, and its table is part of the analysis as a computed operand's is.
 - A producer it does not retain cannot fill an empty group. Such a producer is protected by its own preconditions or, when repeatable, by its implicit row guard, so its order is unobservable there.
+- Every table of an analysis computes before its target, so a read of a group holding the target either retains it, a cycle the Kernel refuses, or finds it not yet computed, which dropping it reproduces.
 - An instantiated row is content, and a group count includes an instantiated empty row.
 - The replay as it stands declares the probes beside the target. For a **target** read in a fixed group, the Kernel refuses that derived model with `MVK_ERROR_CALC_CYCLE`, through an unconditional status probe the read retains, so the placement above replaces it there.
-- A declaration's group gains only computations from that replay, which are no content, so an **elsewhere** read keeps it.
+- A declaration's group gains only computations from that replay, which are no content, so a target whose analysis holds only **elsewhere** reads keeps it.
 
 The pointers decide where this summary is shorter.
 
@@ -59,15 +61,14 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    | `T`, `V`, `F`, `F2`, `GAny`, `GNone`, `GAll`, `GNotAll`, `GNcf`, `GNot` | yes | yes, yes | yes | no | no |
    | `W`, `U`, `U2`, `V2` | yes | yes, no | yes | no | no |
 
-   `W` never selects its second alternative because `T`'s second alternative always holds, so `T` fills `Probe` on every document, the root absent included, and `W`'s read retains `T`. `U`, `U2` and `V2` never do because an instantiated row is content. The model's other computed targets `P` and `N` are admitted targets too, their answers not gated; `K` keeps its `computationConstruct` refusal, since its computed operand `T` reads `Box`, which holds `K`.
+   `W` never selects its second alternative because the producers its read retains that always fill, `T` and the eight targets in `Out`, each with a second alternative that always holds, fill `Probe` on every document, the root absent included. `U`, `U2` and `V2` never do because an instantiated row is content. The model's other computed targets, `P`, `N` and `K`, are admitted targets too; their answers are not gated. `U2`'s analysis reads `W`'s table, a retained producer reading `Probe`, which holds `U2`, and `K`'s reads its computed operand `T`'s, reading `Box`, which holds `K`; both take the new replay.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
-3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [containing capture](../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17), the derived models included, read from this repository at the pinned revision. Equality is required.
+3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [containing capture](../../evidence/kernel-31.3.1/captures/fc1b-table-containing-2026-11-17), the derived models included, read from this repository at the pinned revision, and the interpreter refuses `QContainTcur` as a calculation cycle, as the Kernel does. Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission, encoding or replay, the rest unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. Each mutant changes only the rule it names.
    - The request's admission still refused, one mutant per operator under **target** and under **elsewhere**, killed by the answers of the targets reading it.
    - The replay as it stands for a **target** read, probes beside the target and its table kept: killed by `T`'s answers, the Kernel refusing that derived model, retained as `QContainTcur`.
    - The new placement with the target's computations kept: killed by `T`'s `selected(2)`, since its probe then reads `Box` filled by `T`, as the retained `QContainTkept` shows.
-   - A presence read seeing the target's own cell: killed by `T`'s `selected(2)`.
-   - A presence read ignoring a computed producer it retains: killed by `W`'s `selected(2)`.
+   - A presence read ignoring every computed producer it retains: killed by `W`'s `selected(2)`.
    - An instantiated empty row not content for `GroupFilled`: killed by `U`'s `selected(2)`.
 
 ## Handback
@@ -80,4 +81,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-The rest of [FC1b](../PLAN.md#q2-full-coverage-programme): keyed joins (`joins`), Custom targets, and constructs the profile refuses in a table's own preconditions and operations. Also excluded: a computed operand's table reading a group `admitted-group-reads` names; a filtered group operand; nested repetition; documents holding formally invalid values or leaving a required cell empty; a computed field's stored value; partial validation; and certified UNSAT.
+The rest of [FC1b](../PLAN.md#q2-full-coverage-programme): keyed joins (`joins`), Custom targets, and constructs the profile refuses in a table's own preconditions and operations. Also excluded: a filtered group operand; nested repetition; documents holding formally invalid values or leaving a required cell empty; a computed field's stored value; partial validation; and certified UNSAT.
