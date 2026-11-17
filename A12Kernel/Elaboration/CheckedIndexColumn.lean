@@ -232,6 +232,9 @@ def FlatModel.indexedAncestorGroups (model : FlatModel)
     (declaration : FlatFieldDecl) : List RepeatableGroupDecl :=
   (model.groupsAbove declaration.groupPath).filter (·.indexField.isSome)
 
+/-- A column under construction. Entries and duplicate keys are held newest first and reversed once when the
+column is finished: appending each to the end cost the entries so far, so a parent's N rows cost N² per
+column (2026-11-17). -/
 private structure IndexColumnState where
   entries : List ResolvedCheckedIndexEntry := []
   duplicateKeys : List SemanticIndexKey := []
@@ -267,11 +270,11 @@ private def IndexColumnState.add
     (duplicate : Bool) (cause : Option FormalCause) : IndexColumnState :=
   let entries := match entry with
     | none => state.entries
-    | some current => state.entries ++ [current]
+    | some current => current :: state.entries
   let duplicateKeys := match entry with
     | some current =>
         if duplicate && !state.duplicateKeys.contains current.key then
-          state.duplicateKeys ++ [current.key]
+          current.key :: state.duplicateKeys
         else
           state.duplicateKeys
     | none => state.duplicateKeys
@@ -402,9 +405,9 @@ has one instance, at the enclosing rows, so its column holds at most that instan
 ([runtime open cells](../../docs/sources/model-structure-and-declaration-probes.md#src-runtime-open-cells), `ix*`; below a
 repeatable row, [single-instance key](../../docs/sources/model-structure-and-declaration-probes.md#src-single-instance-key),
 `RW1`). An enclosing row over its capacity contributes no cell, as a repeatable row does; that is
-assumed, not measured. -/
-def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
-    (group : SemanticIndexGroup) (outer : Env := [])
+assumed, not measured. `pathFor` names the coordinates of a scope's enclosing rows. -/
+def resolveIndexColumnAt (preliminary : CheckedIndexPreliminary model)
+    (group : SemanticIndexGroup) (pathFor : List RepeatableLevel → Except EnvBindingError (List Nat))
     (includeAddress : CellAddr → Bool := fun _ => true) :
     Except CheckedIndexColumnError (ResolvedCheckedIndexColumn model) := do
   if hGroup : model.declaresSemanticIndexGroup group = true then
@@ -418,13 +421,12 @@ def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
         | some level => do
             if scope.getLast? != some level then
               throw (.incoherentScope group.path)
-            let parentPath ←
-              outer.pathForScope scope.dropLast |>.mapError .environment
+            let parentPath ← pathFor scope.dropLast |>.mapError .environment
             let rows := (preliminary.base.source.rowsUnder level parentPath).filter fun row =>
               includeAddress { field := declaration.id, path := row.path }
             preliminary.scanIndexRows group.path declaration scope rows {}
         | none => do
-            let path ← outer.pathForScope scope |>.mapError .environment
+            let path ← pathFor scope |>.mapError .environment
             let overLimit ← match model.addressOverLimit? scope path with
               | some result => pure result
               | none => throw (.incoherentScope group.path)
@@ -434,8 +436,8 @@ def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
       pure {
         group
         indexDeclaration := declaration
-        entries := state.entries
-        duplicateKeys := state.duplicateKeys
+        entries := state.entries.reverse
+        duplicateKeys := state.duplicateKeys.reverse
         unavailableKey := state.unavailableKey
         modelWellFormed := preliminary.base.modelWellFormed
         groupOwned := hGroup
@@ -445,6 +447,14 @@ def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
       throw (.incoherentIndexDeclaration group.path indexId declaration.id)
   else
     throw (.groupNotOwned group.path)
+
+/-- The column of `group` under the rows `outer` binds: `resolveIndexColumnAt` reading the enclosing
+coordinates from `outer`. -/
+def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
+    (group : SemanticIndexGroup) (outer : Env := [])
+    (includeAddress : CellAddr → Bool := fun _ => true) :
+    Except CheckedIndexColumnError (ResolvedCheckedIndexColumn model) :=
+  preliminary.resolveIndexColumnAt group outer.pathForScope includeAddress
 
 /-- One-sided frames use the shared declared-product/occupied-prefix validation domain. The parallel key slot contributes no numeric bound. Empty declared frames can still join keys supplied by the other side (partial-parallel frame controls, 2026-10-10). -/
 def resolveCheckedParallelFrameEnvironments
@@ -639,6 +649,25 @@ way ([below-key selection](../../docs/sources/model-structure-and-declaration-pr
 private def selectedEnvironment (selected outer : Env) : Env :=
   selected ++ outer.filter fun binding => !selected.any (·.1 == binding.1)
 
+/-- One selected entry's target read for `target`, declared by `declaration`, from the reading row `outer`. -/
+def projectEntry (column : ResolvedCheckedIndexColumn model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) (target : FieldId) (declaration : FlatFieldDecl)
+    (outer : Env) (entry : ResolvedCheckedIndexEntry) :
+    Except CheckedIndexColumnError ResolvedSemanticIndexEntry := do
+  let environment := selectedEnvironment entry.environment outer
+  let path ← environment.pathForScope declaration.repeatableScope
+    |>.mapError .environment
+  -- The selected row exists, so a missing row is one below it: the firing row's coordinate in
+  -- a selected group with fewer rows, which reads empty (`bk-short` of the below-key capture).
+  let (target, targetRowAbsent) ← match read { field := target, path } with
+    | .error (.missingRow row) =>
+        if column.indexDeclaration.repeatableScope.length < declaration.repeatableScope.length then
+          pure (checkAdmittedRawCell .empty, true)
+        else throw (.document (.missingRow row))
+    | .error error => throw (.document error)
+    | .ok cell => pure (cell, false)
+  pure { token := entry.key, target, environment := some environment, targetRowAbsent }
+
 /-- Project the shared checked column to semantic-index's clean-entry contract. Every duplicate participant is removed, while the column cause remains available to the phase-specific evaluator. -/
 def toSemanticIndexColumnWith (column : ResolvedCheckedIndexColumn model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (target : FieldId) (outer : Env) :
@@ -647,20 +676,7 @@ def toSemanticIndexColumnWith (column : ResolvedCheckedIndexColumn model)
   if !column.group.path.isPrefixOf declaration.groupPath then
     throw (.fieldOutsideGroup target column.group.path)
   let entries ← (column.entries.filter fun entry =>
-    column.admitsSemanticKey entry.key).mapM fun entry => do
-      let environment := selectedEnvironment entry.environment outer
-      let path ← environment.pathForScope declaration.repeatableScope
-        |>.mapError .environment
-      -- The selected row exists, so a missing row is one below it: the firing row's coordinate in
-      -- a selected group with fewer rows, which reads empty (`bk-short` of the below-key capture).
-      let (target, targetRowAbsent) ← match read { field := target, path } with
-        | .error (.missingRow row) =>
-            if column.indexDeclaration.repeatableScope.length < declaration.repeatableScope.length then
-              pure (checkAdmittedRawCell .empty, true)
-            else throw (.document (.missingRow row))
-        | .error error => throw (.document error)
-        | .ok cell => pure (cell, false)
-      pure { token := entry.key, target, environment := some environment, targetRowAbsent }
+    column.admitsSemanticKey entry.key).mapM (column.projectEntry read target declaration outer)
   pure { entries, unavailableKey := column.unavailableKey }
 
 /-- The immutable validation view is the current-reader projection specialized to preliminary cells. -/

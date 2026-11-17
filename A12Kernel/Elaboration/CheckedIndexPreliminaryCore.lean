@@ -624,15 +624,6 @@ def applyComputationIndexPreliminary (checked : CheckedDocument model)
 
 end CheckedDocument
 
-/-- A document's selected full-call preliminaries, `applySelectedFullIndexPreliminary` of one field, for its
-keyed reads. Each read derived its own over the whole document, so a rule reading a key per row grew with
-the document's rows squared, and with that derivation's own scans cubed (scaling guard `selected`,
-2026-11-16). `of` derives one per declared index field on first use, and
-`SelectedIndexPreliminaries.get_eq` ties every answer to the per-read derivation. -/
-structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
-  get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)
-  get_eq : get = fun field => checked.applySelectedFullIndexPreliminary [field]
-
 /-- One field's selected preliminary finished over a shared stage. -/
 private theorem finish_selected_eq (checked : CheckedDocument model) (field : FieldId) :
     (checked.indexPreliminaryStage false >>= fun stage =>
@@ -648,10 +639,6 @@ private theorem finish_selected_eq (checked : CheckedDocument model) (field : Fi
     | some value => by_cases same : value = field <;> simp [same]
   rw [groups]
   rfl
-
-/-- The selected preliminaries derived per read, for a caller holding no document-wide set. -/
-def SelectedIndexPreliminaries.direct (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
-  ⟨fun field => checked.applySelectedFullIndexPreliminary [field], rfl⟩
 
 /-- Each field with its preliminary, finished on first use over the stage derived once. -/
 private def selectedThunks
@@ -680,18 +667,21 @@ private theorem selectedAnswer_find (checked : CheckedDocument model) (field : F
         have miss : (first == field) = false := beq_eq_false_iff_ne.mpr same
         simpa [selectedThunks, List.find?_cons, miss] using this
 
-def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
+/-- Every nominated field's selected preliminary, each finished on first use over one stage derived once
+(`SelectedIndexPreliminaries.of`). -/
+def CheckedDocument.selectedIndexPreliminaries (checked : CheckedDocument model) :
+    {get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) //
+      get = fun field => checked.applySelectedFullIndexPreliminary [field]} :=
   -- Every nominated field, the non-repeatable nominations' among them: a `.single` keyed read missing
   -- from the table derived its preliminary per read (cold review of P4, 2026-11-17).
   let entries := selectedThunks (Thunk.mk fun _ => checked.indexPreliminaryStage false)
     (model.repeatableGroups.filterMap (·.indexField) ++ model.nonrepeatableIndexFields.map (·.2))
   let slots := entries.length + 1
   let table := slotted slots (·.1) entries
-  { get := fun field => selectedAnswer checked field ((table.getD (field % slots) []).find? (·.1 == field))
-    get_eq := by
-      funext field
-      rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
-        (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
-      exact selectedAnswer_find checked field _ }
+  ⟨fun field => selectedAnswer checked field ((table.getD (field % slots) []).find? (·.1 == field)), by
+    funext field
+    rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+      (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
+    exact selectedAnswer_find checked field _⟩
 
 end A12Kernel

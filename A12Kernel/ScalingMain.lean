@@ -18,7 +18,9 @@ varies, so a phase's time ratio between two sizes is its growth: about 2 when th
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
 and planning its computations and checking its rules; per document, the computations with their formal-error
 channel and full validation's acceptance. A separate model, `selectedModel`, grows a document's rows
-under one rule whose error placement resolves an index key per firing. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
+under one rule whose error placement resolves an index key per firing, and `columnModel` grows the indexed
+rows under one parent, each reading a key through their column, and `starModel` grows the parents a rule reads
+the rows below through a star. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
 namespace A12Kernel.Scaling
@@ -144,6 +146,77 @@ def selectedRun (parents : Nat) : Option Nat := do
   let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
   (runRuleWith fixedWorld input rule).toOption.map (·.length)
 
+
+/-- The `column` phase's model: one parent holding `rows` rows indexed by a Number field, and a key beside
+them. -/
+def columnModel (rows : Nat) : FlatModel := {
+  fields := [
+    { id := 1, name := "Key", groupPath := ["Form", "Parents"], repeatableScope := [1],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 3, name := "Id", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 4, name := "N", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10],
+      policy := { kind := .number { scale := 0, signed := true } } }]
+  repeatableGroups := [
+    { level := 1, path := ["Form", "Parents"], repeatability := some 1 },
+    { level := 10, path := ["Form", "Parents", "Rows"], repeatability := some rows, indexField := some 3 }] }
+
+/-- Full validation of a rule reading the parent's key through the indexed column from each of `rows` rows:
+the number of messages it fires. Each read rebuilt and projected the column, appending each row's entry
+to the end of it, and the index field's uniqueness tested every pair of rows, so the run grew with the
+rows cubed (2026-11-17). -/
+def columnRun (rows : Nat) : Option Nat := do
+  let flat := columnModel rows
+  let dm : DmModel := { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+  let row (i : Nat) : Json := Json.mkObj [("Id", Json.str (toString (i + 1))), ("N", Json.str "5")]
+  let raw ← (readDocument dm (Json.mkObj [("Form", Json.mkObj [("Parents",
+    Json.arr #[Json.mkObj [("Key", Json.str "1"), ("Rows", Json.arr ((List.range rows).map row).toArray)]])])])).toOption
+  let prepared ← (prepareFlatStringContext fixedWorld builtinStringPatternCompiler flat).toOption
+  let document ← (checkDocument prepared "en_US" raw.data).toOption
+  let rule ← (checkRule dm .english {
+    group := ["Form", "Parents"], name := "Column", errorCode := "COLUMN",
+    severity := "ERROR", errorEntityRelPath := "../Rows/N",
+    condition := "[Rows/N] > 0 And [Rows/N For Key] > 0" } fixedWorld).toOption
+  let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
+  (runRuleWith fixedWorld input rule).toOption.map (·.length)
+
+/-- A repeatable group of `parents` rows, each holding a repeatable group of two rows below it. -/
+def starModel (parents : Nat) : FlatModel := {
+  fields := [
+    { id := 1, name := "Anchor", groupPath := ["Form", "Parents"], repeatableScope := [1],
+      policy := { kind := .number { scale := 0, signed := true } } },
+    { id := 4, name := "N", groupPath := ["Form", "Parents", "Rows"], repeatableScope := [1, 10],
+      policy := { kind := .number { scale := 0, signed := true } } }]
+  repeatableGroups := [
+    { level := 1, path := ["Form", "Parents"], repeatability := some parents },
+    { level := 10, path := ["Form", "Parents", "Rows"], repeatability := some 3 }] }
+
+/-- The firings of a rule in the parent group whose `condition` reads the rows under its parent through a
+star, over a document of `parents` parents. Each read validated, listed and numbered the rows of the whole
+level rather than its parent's, so the reads grew with the parents squared (`validateAxisRows`,
+`coordinatesAtFast`, 2026-11-17). -/
+def starRun (parents : Nat) (condition : String) : Option Nat := do
+  let flat := starModel parents
+  let dm : DmModel := { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+  let row (filled : Bool) : Json := Json.mkObj [("N", Json.str (if filled then "5" else ""))]
+  let parent (i : Nat) : Json := Json.mkObj [("Anchor", Json.str "1"),
+    ("Rows", Json.arr #[row (i % 2 == 1), row (i % 2 == 1)])]
+  let raw ← (readDocument dm (Json.mkObj [("Form", Json.mkObj [("Parents",
+    Json.arr ((List.range parents).map parent).toArray)])])).toOption
+  let prepared ← (prepareFlatStringContext fixedWorld builtinStringPatternCompiler flat).toOption
+  let document ← (checkDocument prepared "en_US" raw.data).toOption
+  let rule ← (checkRule dm .english {
+    group := ["Form", "Parents"], name := "Star", errorCode := "STAR",
+    severity := "ERROR", errorEntityRelPath := "../Anchor", condition } fixedWorld).toOption
+  let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
+  (runRuleWith fixedWorld input rule).toOption.map (·.length)
+
+/-- Both star reads over `parents` parents: a field list, firing on the half whose rows hold empty fields, and
+a group list, firing on every parent, as each holds two rows. -/
+def starRuns (parents : Nat) : Bool :=
+  starRun parents "NoFieldFilled(Rows*/N) And [Anchor] > 0" == some (parents / 2) &&
+    starRun parents "AtLeastOneGroupFilled(Rows*) And [Anchor] > 0" == some parents
+
 /-- One phase's time at each size, in milliseconds, the fastest of `repeats` runs. -/
 structure Sample where
   phase : String
@@ -160,7 +233,8 @@ private def fastest (repeats : Nat) (input : α) (run : α → IO Bool) : IO Flo
   pure ((best.getD 0).toFloat / 1000000)
 
 /-- Each phase's time at `size`: per model, reading, lowering and planning the computations, and checking
-the rules; per document, the computations, full validation, and the key-selected rule over `size` rows. -/
+the rules; per document, the computations, full validation, the key-selected rule over `size` rows, the
+column read from each of `size / 4` rows under one parent, and the star reads below `size` parents. -/
 def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let text := modelText size
   let doc := document size
@@ -174,8 +248,10 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let compute ← fastest repeats doc fun doc => pure (leanOutcomesPlanned dm planned doc).isSome
   let validate ← fastest repeats doc fun doc => pure (acceptance.full doc).isSome
   let selected ← fastest repeats size fun size => pure (selectedRun size == some size)
+  let column ← fastest repeats (size / 4) fun rows => pure (columnRun rows == some rows)
+  let star ← fastest repeats size fun size => pure (starRuns size)
   pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate),
-    ("selected", selected)]
+    ("selected", selected), ("column", column), ("star", star)]
 
 /-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
 def ratioBound : Float := 2.5
@@ -219,6 +295,8 @@ def phaseOnce (phase : String) (size : Nat) : Option Bool :=
     | "validate" => some ((prepareAcceptance fixedWorld dm).bind fun acceptance =>
         acceptance.full (document size)).isSome
     | "selected" => some (selectedRun size == some size)
+    | "column" => some (columnRun (size / 4) == some (size / 4))
+    | "star" => some (starRuns size)
     | _ => none
 
 end A12Kernel.Scaling

@@ -168,4 +168,94 @@ def evalRepetitionNotUnique
     List RepetitionNotUniqueResult :=
   rows.map (evalRepetitionNotUniqueRow rows)
 
+/-- A key component's slot hash: equal components share it, a number by its value at the comparison
+scale. -/
+def RepetitionKeyComponent.slotHash : RepetitionKeyComponent → UInt64
+  | .present (.number value) =>
+      let normalized := normalizedComparisonValue value
+      mixHash 1 (mixHash (hash normalized.num) (hash normalized.den))
+  | .present (.token value) => mixHash 2 (hash value)
+  | .empty => 3
+  | .unknown _ => 4
+
+theorem RepetitionKeyComponent.slotHash_of_equal :
+    ∀ left right : RepetitionKeyComponent, left.equal right = true → left.slotHash = right.slotHash
+  | .present (.number left), .present (.number right), equal => by
+      simp only [RepetitionKeyComponent.equal, RepetitionKeyAtom.equal, ValueListAtom.equal,
+        NumericComparisonOp.holds, beq_iff_eq] at equal
+      simp only [RepetitionKeyComponent.slotHash, equal]
+  | .present (.token left), .present (.token right), equal => by
+      simp only [RepetitionKeyComponent.equal, RepetitionKeyAtom.equal, ValueListAtom.equal,
+        beq_iff_eq] at equal
+      rw [equal]
+  | .empty, .empty, _ => rfl
+  | .present (.number _), .present (.token _), equal
+  | .present (.token _), .present (.number _), equal
+  | .present _, .empty, equal | .present _, .unknown _, equal
+  | .empty, .present _, equal | .empty, .unknown _, equal
+  | .unknown _, _, equal => by simp [RepetitionKeyComponent.equal, RepetitionKeyAtom.equal] at equal
+
+/-- A row's slot in a table of rows: rows with equal keys share it. -/
+def ResolvedRepetitionKeyRow.slotKey (row : ResolvedRepetitionKeyRow) : Nat :=
+  ((row.key.map (·.slotHash)).foldl mixHash 7).toNat
+
+private theorem slotHashes_of_equal :
+    ∀ left right : List RepetitionKeyComponent, repetitionKeyEqual left right = true →
+      left.map (·.slotHash) = right.map (·.slotHash)
+  | [], [], _ => rfl
+  | l :: ls, r :: rs, equal => by
+      simp only [repetitionKeyEqual, Bool.and_eq_true] at equal
+      simp only [List.map_cons, RepetitionKeyComponent.slotHash_of_equal l r equal.1,
+        slotHashes_of_equal ls rs equal.2]
+  | [], _ :: _, equal | _ :: _, [], equal => by simp [repetitionKeyEqual] at equal
+
+/-- `evalRepetitionNotUniqueRow` with the duplicate cluster read from the rows filed by key. -/
+def evalRepetitionNotUniqueRowTabled (table : Array (List ResolvedRepetitionKeyRow)) (slots : Nat)
+    (target : ResolvedRepetitionKeyRow) : RepetitionNotUniqueResult :=
+  if target.hasUnknown then
+    { row := target.row, verdict := .unknown, cluster := [] }
+  else if !target.hasPresent then
+    { row := target.row, verdict := .notFired, cluster := [] }
+  else
+    let cluster := if target.eligible then
+        (table.getD (target.slotKey % slots) []).filter fun candidate =>
+          candidate.eligible && target.sameKey candidate
+      else []
+    if 2 ≤ cluster.length then
+      {
+        row := target.row
+        verdict := .fired (if target.hasEmpty then .omission else .value)
+        cluster := cluster.map (·.row)
+      }
+    else
+      { row := target.row, verdict := .notFired, cluster := [] }
+
+/-- `evalRepetitionNotUnique` over the rows filed by key once: each row's cluster tested every row, so a
+scope of N rows cost N² (an index field's uniqueness under one parent, 2026-11-17). -/
+def evalRepetitionNotUniqueFast (rows : List ResolvedRepetitionKeyRow) : List RepetitionNotUniqueResult :=
+  let slots := rows.length + 1
+  let table := slotted slots (·.slotKey) rows
+  rows.map (evalRepetitionNotUniqueRowTabled table slots)
+
+@[csimp] theorem evalRepetitionNotUnique_eq_fast : @evalRepetitionNotUnique = @evalRepetitionNotUniqueFast := by
+  funext rows
+  unfold evalRepetitionNotUnique evalRepetitionNotUniqueFast
+  apply List.map_congr_left
+  intro target _
+  unfold evalRepetitionNotUniqueRow evalRepetitionNotUniqueRowTabled repetitionDuplicateCluster
+  have cluster : (if target.eligible then
+        ((slotted (rows.length + 1) (·.slotKey) rows).getD (target.slotKey % (rows.length + 1)) []).filter
+          fun candidate => candidate.eligible && target.sameKey candidate
+      else []) =
+      (if target.eligible then rows.filter fun candidate => candidate.eligible && target.sameKey candidate
+      else []) := by
+    split
+    · rw [slotted_filter _ _ _ (Nat.succ_pos _)]
+      intro candidate holds
+      simp only [Bool.and_eq_true] at holds
+      unfold ResolvedRepetitionKeyRow.slotKey
+      rw [slotHashes_of_equal target.key candidate.key holds.2]
+    · rfl
+  simp only [cluster]
+
 end A12Kernel

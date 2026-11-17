@@ -91,7 +91,8 @@ theorem checkedParallelIndexGroups_wellFormed
     (column : ResolvedCheckedIndexColumn model) (key : SemanticIndexKey)
     (duplicate : column.duplicateKeys.contains key = true) :
     column.admitsSelectableKey key = false := by
-  simp [ResolvedCheckedIndexColumn.admitsSelectableKey, duplicate]
+  have member : key ∈ column.duplicateKeys := by simpa using duplicate
+  simp [ResolvedCheckedIndexColumn.admitsSelectableKey, member]
 
 @[simp] theorem checkedIndexColumn_duplicate_notSemantic
     (column : ResolvedCheckedIndexColumn model) (key : SemanticIndexKey)

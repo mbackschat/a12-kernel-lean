@@ -201,9 +201,6 @@ private theorem queryPopulation_capacities (population : List MessageCachePopula
     simp only [queryPopulation_bucketOccupancy]
     simp [messageCacheQueryPopulation, List.foldl_map]
 
-private theorem key_beq_iff (left right : SemanticIndexKey) : (left == right) = true ↔ left = right := by
-  cases left <;> cases right <;> simp
-
 private theorem queryPopulation_indexed (population : List MessageCachePopulationEntry)
     (group : RepeatableLevel) (parent : List Nat) (key : SemanticIndexKey) :
     messageCacheIndexed (messageCacheQueryPopulation population group parent key) =
@@ -336,7 +333,7 @@ private theorem cacheLookup_filter (insertions : List MessageIndexInsertion) (gr
         by_cases same : insertion.group = group ∧ insertion.parentPath = parentPath ∧ insertion.key = key
         · have named : (insertion.group == group && insertion.parentPath == parentPath &&
               insertion.key == key) = true := by
-            rw [Bool.and_eq_true, Bool.and_eq_true, beq_iff_eq, beq_iff_eq, key_beq_iff]
+            rw [Bool.and_eq_true, Bool.and_eq_true, beq_iff_eq, beq_iff_eq, beq_iff_eq]
             exact ⟨⟨same.1, same.2.1⟩, same.2.2⟩
           simp only [named, ↓reduceIte, List.foldl_cons]
           exact ih _
@@ -345,7 +342,7 @@ private theorem cacheLookup_filter (insertions : List MessageIndexInsertion) (gr
             rw [Bool.eq_false_iff]
             intro holds
             simp only [Bool.and_eq_true, beq_iff_eq] at holds
-            exact same ⟨holds.1.1, holds.1.2, (key_beq_iff _ _).mp holds.2⟩
+            exact same ⟨holds.1.1, holds.1.2, holds.2⟩
           simp only [named, Bool.false_eq_true, ↓reduceIte, List.foldl_cons, same]
           exact ih start
 

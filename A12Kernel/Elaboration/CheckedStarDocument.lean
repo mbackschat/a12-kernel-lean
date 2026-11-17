@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.SemanticIndex
+public import A12Kernel.Elaboration.SelectedIndexPreliminaries
 public import A12Kernel.Elaboration.RuleIterationDomain
 public import A12Kernel.Elaboration.ConstructedDateEvaluation
 public import A12Kernel.Semantics.CustomCondition
@@ -645,9 +646,36 @@ def CheckedSemanticIndexSource.observeDocument (source : CheckedSemanticIndexSou
     (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError CellObservation := do
   let preliminary ← selected.get source.indexDeclaration.id |>.mapError .indexPreliminary
-  let column ← source.resolvePreliminaryColumn preliminary outer |>.mapError .semanticIndex
+  let lookup ← (match selected.keyed source outer with
+    | some lookup => lookup
+    | none => source.keyedLookup preliminary outer) |>.mapError .semanticIndex
   let key ← source.observePreparedKey preliminary outer phase
-  pure (column.lookupObservationForIndex phase source.numericIndex key)
+  pure (lookup.observe phase source.numericIndex key)
+
+/-- `observeDocument` reads the column the per-read derivation resolves, whichever lookup `selected` holds. -/
+theorem CheckedSemanticIndexSource.observeDocument_eq (source : CheckedSemanticIndexSource model)
+    (document : CheckedDocument model) (outer : Env) (phase : Phase) (selected : SelectedIndexPreliminaries document) :
+    source.observeDocument document outer phase selected = (do
+      let preliminary ← document.applySelectedFullIndexPreliminary [source.indexDeclaration.id]
+        |>.mapError .indexPreliminary
+      let column ← source.resolvePreliminaryColumn preliminary outer |>.mapError .semanticIndex
+      let key ← source.observePreparedKey preliminary outer phase
+      pure (column.lookupObservationForIndex phase source.numericIndex key)) := by
+  unfold observeDocument
+  simp only [selected.get_eq]
+  cases derived : document.applySelectedFullIndexPreliminary [source.indexDeclaration.id] with
+  | error => rfl
+  | ok preliminary =>
+      have held : (match selected.keyed source outer with
+          | some lookup => lookup
+          | none => source.keyedLookup preliminary outer) = source.keyedLookup preliminary outer := by
+        cases answered : selected.keyed source outer with
+        | none => rfl
+        | some lookup => exact selected.keyed_sound source outer lookup answered preliminary derived
+      simp only [Except.mapError, bind, Except.bind]
+      rw [held, CheckedSemanticIndexSource.keyedLookup_eq]
+      cases source.resolvePreliminaryColumn preliminary outer <;> simp [Except.map,
+        ResolvedSemanticIndexColumn.lookupObservationForIndex_eq_observe]
 
 
 namespace CheckedStarFieldPath

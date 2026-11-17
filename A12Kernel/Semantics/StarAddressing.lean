@@ -285,19 +285,86 @@ of the document per axis, and a computation run resolves operands per step (scal
   funext row
   by_cases atLevel : row.group = axis.level <;> simp [atLevel]
 
+/-- One axis's rows: each at `depth`, under a row of `parentLevel`. -/
+@[no_expose] def validateAxisRows (document : Document) (axis : StarAxis) (depth : Nat)
+    (parentLevel : Option RepeatableLevel) : Except StarAddressingError Unit := do
+  match document.rowWithWrongDepth? axis depth with
+  | some row => throw (.invalidRowDepth axis.level row.path depth)
+  | none => pure ()
+  match parentLevel with
+  | none => pure ()
+  | some parent =>
+      match document.orphanRow? axis parent depth with
+      | some row => throw (.orphanRow axis.level row.path parent)
+      | none => pure ()
+
+private theorem validateAxisRows_of_shape (document : Document) (axis : StarAxis) (depth : Nat)
+    (parentLevel : Option RepeatableLevel) {rows : List RowAddr} (built : rows = document.instantiatedRows)
+    (shape : LevelShape rows) (level : shape.level = axis.level) (atDepth : shape.depth = some depth)
+    (parented : (parentLevel.all fun parent => shape.parents.contains parent) = true) :
+    validateAxisRows document axis depth parentLevel = pure () := by
+  subst built
+  have deep : ∀ row ∈ document.instantiatedRows, row.group = axis.level → row.path.length = depth :=
+    fun row member grouped => shape.depth_sound depth atDepth row member (level ▸ grouped)
+  have wrong : document.rowWithWrongDepth? axis depth = none := by
+    unfold Document.rowWithWrongDepth?
+    rw [List.find?_eq_none]
+    intro row member
+    by_cases grouped : row.group = axis.level <;> simp [grouped, deep row member]
+  unfold validateAxisRows
+  rw [wrong]
+  cases parentLevel with
+  | none => rfl
+  | some parent =>
+      have chosen : parent ∈ shape.parents := by simpa using parented
+      have orphan : document.orphanRow? axis parent depth = none := by
+        unfold Document.orphanRow?
+        rw [List.find?_eq_none]
+        intro row member
+        by_cases grouped : row.group = axis.level
+        · have parentRow := shape.parents_sound parent chosen row member (level ▸ grouped)
+          rw [List.dropLast_eq_take, deep row member grouped] at parentRow
+          simpa [grouped] using parentRow
+        · simp [grouped]
+      simp only [orphan]
+
+/-- `validateAxisRows` answered by the axis level's shape where it settles both checks. -/
+@[no_expose] def validateAxisRowsFast (document : Document) (axis : StarAxis) (depth : Nat)
+    (parentLevel : Option RepeatableLevel) : Except StarAddressingError Unit :=
+  document.rowTable.read
+    (fun table =>
+      if built : table.get.BuiltFrom document.instantiatedRows then
+        match (table.get.shapes.get.getD (axis.level % table.get.slots) []).find? (·.level == axis.level) with
+        | some shape =>
+            if settled : shape.level = axis.level ∧ shape.depth = some depth ∧
+                (parentLevel.all fun parent => shape.parents.contains parent) = true then
+              pure ()
+            else validateAxisRows document axis depth parentLevel
+        | none => validateAxisRows document axis depth parentLevel
+      else validateAxisRows document axis depth parentLevel)
+    (fun _ => validateAxisRows document axis depth parentLevel) (by
+      intro table
+      split
+      · next built =>
+          split
+          · next shape _ =>
+              split
+              · next settled =>
+                  exact (validateAxisRows_of_shape document axis depth parentLevel built shape settled.1
+                    settled.2.1 settled.2.2).symm
+              · rfl
+          · rfl
+      · rfl)
+
+@[csimp] theorem validateAxisRows_eq_fast : @validateAxisRows = @validateAxisRowsFast := by
+  funext document axis depth parentLevel
+  rw [validateAxisRowsFast, Cache.read_eq]
+
 private def validateRows (document : Document) :
     List StarAxis → Nat → Option RepeatableLevel → Except StarAddressingError Unit
   | [], _, _ => pure ()
   | axis :: axes, depth, parentLevel => do
-      match document.rowWithWrongDepth? axis depth with
-      | some row => throw (.invalidRowDepth axis.level row.path depth)
-      | none => pure ()
-      match parentLevel with
-      | none => pure ()
-      | some parent =>
-          match document.orphanRow? axis parent depth with
-          | some row => throw (.orphanRow axis.level row.path parent)
-          | none => pure ()
+      validateAxisRows document axis depth parentLevel
       validateRows document axes (depth + 1) (some axis.level)
 
 @[no_expose] def coordinatesAt (document : Document) (level : RepeatableLevel) (parent : List Nat) : List Nat :=
@@ -311,7 +378,7 @@ private def validateRows (document : Document) :
 
 /-- `coordinatesAt` over the rows at `level`. -/
 @[no_expose] def coordinatesAtFast (document : Document) (level : RepeatableLevel) (parent : List Nat) : List Nat :=
-  (document.rowsAtLevel level).filterMap fun row =>
+  (document.rowsUnder level parent).filterMap fun row =>
     if row.path.take parent.length == parent then
       match row.path.drop parent.length with
       | [coordinate] => some coordinate
@@ -321,20 +388,114 @@ private def validateRows (document : Document) :
 
 @[csimp] theorem coordinatesAt_eq_fast : @coordinatesAt = @coordinatesAtFast := by
   funext document level parent
-  simp only [coordinatesAt, coordinatesAtFast, Document.rowsAtLevel, List.filterMap_filter]
+  simp only [coordinatesAt, coordinatesAtFast, Document.rowsUnder, List.filterMap_filter]
   congr
   funext row
-  by_cases atLevel : row.group == level <;> simp [atLevel]
+  by_cases atLevel : row.group = level
+  · by_cases under : row.path.dropLast = parent
+    · simp [atLevel, under]
+    · simp only [atLevel, beq_self_eq_true, Bool.true_and, under, beq_iff_eq, ↓reduceIte]
+      split
+      · next prefixed =>
+          split
+          · next coordinate single =>
+              exfalso
+              apply under
+              have whole : row.path = parent ++ [coordinate] := by
+                rw [← List.take_append_drop parent.length row.path, prefixed, single]
+              rw [whole, List.dropLast_concat]
+          · rfl
+      · rfl
+  · simp [atLevel]
 
-private def expectedCoordinates (count : Nat) : List Nat :=
+def expectedCoordinates (count : Nat) : List Nat :=
   (List.range count).map (· + 1)
 
-private def canonicalCoordinates (level : RepeatableLevel) (parent coordinates : List Nat) :
+@[no_expose] def canonicalCoordinates (level : RepeatableLevel) (parent coordinates : List Nat) :
     Except StarAddressingError (List Nat) := do
   let expected := expectedCoordinates coordinates.length
   if RowIndex.hasDuplicates coordinates || !expected.all coordinates.contains then
     throw (.nonprefixRows level parent coordinates)
   pure expected
+
+private theorem hasDuplicates_eq_false_iff : ∀ rows : List RowIndex, RowIndex.hasDuplicates rows = false ↔ rows.Nodup
+  | [] => by simp [RowIndex.hasDuplicates, RowIndex.firstDuplicate?]
+  | row :: rest => by
+      have tail := hasDuplicates_eq_false_iff rest
+      simp only [RowIndex.hasDuplicates, Option.isSome_eq_false_iff, Option.isNone_iff_eq_none] at tail ⊢
+      by_cases member : row ∈ rest
+      · simp [RowIndex.firstDuplicate?, member]
+      · simp [RowIndex.firstDuplicate?, member, tail]
+
+private theorem expectedCoordinates_nodup (count : Nat) : (expectedCoordinates count).Nodup := by
+  unfold expectedCoordinates
+  rw [List.Nodup, List.pairwise_map]
+  exact List.pairwise_lt_range.imp fun lt => by omega
+
+private theorem expectedCoordinates_sorted (count : Nat) :
+    (expectedCoordinates count).Pairwise fun a b => decide (a ≤ b) = true := by
+  unfold expectedCoordinates
+  rw [List.pairwise_map]
+  exact List.pairwise_le_range.imp fun le => by simpa using le
+
+/-- A list containing each of `1 … n`, `n` its length, holds no other coordinate. -/
+private theorem subset_expected {coordinates : List Nat}
+    (covers : ∀ e ∈ expectedCoordinates coordinates.length, e ∈ coordinates) :
+    ∀ c ∈ coordinates, c ∈ expectedCoordinates coordinates.length := by
+  intro c member
+  apply Classical.byContradiction
+  intro outside
+  have within : expectedCoordinates coordinates.length ⊆ coordinates.erase c := fun e expected =>
+    (List.mem_erase_of_ne (fun same => outside (by rw [← same]; exact expected))).mpr (covers e expected)
+  have bound := (expectedCoordinates_nodup coordinates.length).length_le_of_subset within
+  rw [List.length_erase_of_mem member] at bound
+  simp only [expectedCoordinates, List.length_map, List.length_range] at bound
+  have positive := List.length_pos_of_mem member
+  omega
+
+private theorem canonical_iff_sorted (coordinates : List Nat) :
+    (RowIndex.hasDuplicates coordinates = false ∧
+        (expectedCoordinates coordinates.length).all coordinates.contains = true) ↔
+      coordinates.mergeSort (fun a b => decide (a ≤ b)) = expectedCoordinates coordinates.length := by
+  have sortedPerm := List.mergeSort_perm coordinates (fun a b => decide (a ≤ b))
+  rw [hasDuplicates_eq_false_iff, List.all_eq_true]
+  simp only [List.contains_iff_mem]
+  constructor
+  · rintro ⟨distinct, covers⟩
+    have perm : coordinates.Perm (expectedCoordinates coordinates.length) :=
+      (List.perm_ext_iff_of_nodup distinct (expectedCoordinates_nodup _)).mpr fun c =>
+        ⟨subset_expected covers c, covers c⟩
+    exact (sortedPerm.trans perm).eq_of_pairwise
+      (fun a b _ _ le ge => Nat.le_antisymm (by simpa using le) (by simpa using ge))
+      (List.pairwise_mergeSort (fun _ _ _ ab bc => by simp only [decide_eq_true_eq] at *; omega)
+        (fun a b => by simp only [Bool.or_eq_true, decide_eq_true_eq]; omega) coordinates)
+      (expectedCoordinates_sorted _)
+  · intro sorted
+    have perm : coordinates.Perm (expectedCoordinates coordinates.length) := sorted ▸ sortedPerm.symm
+    exact ⟨perm.nodup_iff.mpr (expectedCoordinates_nodup _), fun e member => perm.mem_iff.mpr member⟩
+
+/-- `canonicalCoordinates` comparing the sorted coordinates with `1 … n`: testing each coordinate against the
+others, and each expected one against them, grew with a parent's rows squared. -/
+@[no_expose] def canonicalCoordinatesFast (level : RepeatableLevel) (parent coordinates : List Nat) :
+    Except StarAddressingError (List Nat) :=
+  let expected := expectedCoordinates coordinates.length
+  if coordinates.mergeSort (fun a b => decide (a ≤ b)) != expected then
+    throw (.nonprefixRows level parent coordinates)
+  else pure expected
+
+@[csimp] theorem canonicalCoordinates_eq_fast : @canonicalCoordinates = @canonicalCoordinatesFast := by
+  funext level parent coordinates
+  unfold canonicalCoordinates canonicalCoordinatesFast
+  have agree := canonical_iff_sorted coordinates
+  by_cases sorted : coordinates.mergeSort (fun a b => decide (a ≤ b)) = expectedCoordinates coordinates.length
+  · obtain ⟨distinct, covers⟩ := agree.mpr sorted
+    simp [distinct, covers, sorted]
+  · have failing : (RowIndex.hasDuplicates coordinates ||
+        !(expectedCoordinates coordinates.length).all coordinates.contains) = true := by
+      cases distinct : RowIndex.hasDuplicates coordinates <;>
+        cases covers : (expectedCoordinates coordinates.length).all coordinates.contains <;> simp_all
+    simp [failing, sorted]
+    rfl
 
 private def resolveAxes (document : Document) :
     List StarAxis → List Nat → Env → Except StarAddressingError ResolvedStarTopology

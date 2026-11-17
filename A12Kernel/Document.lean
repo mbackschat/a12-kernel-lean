@@ -67,6 +67,43 @@ theorem read_eq (cache : Cache α) (fast : α → β) (slow : Unit → β) agree
 
 end Cache
 
+/-- What every instantiated row of one level shares: its path length, when all agree, and the levels of
+rows found at every one of its parent paths. Star addressing validated each level's depths and parents
+per resolved operand by scanning the level's rows, so a starred read per parent grew with the parents
+squared (2026-11-17); a level's shape answers both checks for a well-formed document at once. -/
+structure LevelShape (rows : List RowAddr) where
+  level : RepeatableLevel
+  depth : Option Nat
+  depth_sound : ∀ length, depth = some length → ∀ row ∈ rows, row.group = level → row.path.length = length
+  parents : List RepeatableLevel
+  parents_sound : ∀ parent ∈ parents, ∀ row ∈ rows, row.group = level →
+    rows.contains { group := parent, path := row.path.dropLast } = true
+
+/-- The shape of `level` from its rows `atLevel`, testing as its parents the levels `candidates` lists. -/
+def LevelShape.of (rows : List RowAddr) (level : RepeatableLevel) (atLevel : List RowAddr)
+    (atLevel_eq : atLevel = rows.filter (·.group == level)) (candidates : List RepeatableLevel)
+    (contains : RowAddr → Bool) (contains_eq : ∀ row, contains row = rows.contains row) : LevelShape rows :=
+  have member : ∀ row ∈ rows, row.group = level → row ∈ atLevel := fun row inRows grouped => by
+    rw [atLevel_eq]; exact List.mem_filter.mpr ⟨inRows, by simp [grouped]⟩
+  let depth : {depth : Option Nat // ∀ length, depth = some length → ∀ row ∈ rows, row.group = level →
+      row.path.length = length} :=
+    match atLevel.head? with
+    | none => ⟨none, by intro _ none; cases none⟩
+    | some first =>
+        if uniform : atLevel.all (·.path.length == first.path.length) then
+          ⟨some first.path.length, by
+            intro length same row inRows grouped
+            cases same
+            simpa using List.all_eq_true.mp uniform row (member row inRows grouped)⟩
+        else ⟨none, by intro _ none; cases none⟩
+  { level, depth := depth.val, depth_sound := depth.property
+    parents := candidates.filter fun parent =>
+      atLevel.all fun row => contains { group := parent, path := row.path.dropLast }
+    parents_sound := by
+      intro parent chosen row inRows grouped
+      have held := List.all_eq_true.mp (List.mem_filter.mp chosen).2 row (member row inRows grouped)
+      rwa [contains_eq] at held }
+
 /-- A document's instantiated rows filed by level and by address, so a question about one level or one row
 reads one slot instead of scanning every row: star addressing asked both for every resolved operand, which
 grew a computation run with the model's size squared (scaling guard, 2026-11-16). -/
@@ -82,6 +119,8 @@ structure RowTable where
   read, since most documents never ask. -/
   byParent : Thunk (Array (List RowAddr))
   byParent_eq : byParent.get = slotted slots RowAddr.parentKey rows
+  /-- Each level's shape, built when first read. -/
+  shapes : Thunk (Array (List (LevelShape rows)))
 
 namespace RowTable
 
@@ -90,7 +129,24 @@ def of (rows : List RowAddr) : RowTable :=
   { rows, slots, slots_pos := Nat.succ_pos _
     byLevel := slotted slots (·.group) rows, byLevel_eq := rfl
     byAddress := slotted slots RowAddr.slotKey rows, byAddress_eq := rfl
-    byParent := Thunk.mk fun _ => slotted slots RowAddr.parentKey rows, byParent_eq := rfl }
+    byParent := Thunk.mk fun _ => slotted slots RowAddr.parentKey rows, byParent_eq := rfl
+    shapes := Thunk.mk fun _ =>
+      let byLevel := slotted slots (·.group) rows
+      let byAddress := slotted slots RowAddr.slotKey rows
+      let byPath := slotted slots (fun row => (hash row.path).toNat) rows
+      let levels := byLevel.toList.flatMap fun slot => (slot.map (·.group)).eraseDups
+      let shapeOf (level : RepeatableLevel) : LevelShape rows :=
+        let atLevel := (byLevel.getD (level % slots) []).filter (·.group == level)
+        let candidates := match atLevel.head? with
+          | none => []
+          | some first =>
+              ((byPath.getD ((hash first.path.dropLast).toNat % slots) []).filter
+                (·.path == first.path.dropLast)).map (·.group)
+        LevelShape.of rows level atLevel
+          (slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows) candidates
+          (fun row => (byAddress.getD (row.slotKey % slots) []).contains row)
+          (fun row => slotted_contains _ (Nat.succ_pos _) rows row)
+      slotted slots (·.level) (levels.map shapeOf) }
 
 /-- Whether `row` is among the table's rows, read from its slot. -/
 def contains (table : RowTable) (row : RowAddr) : Bool :=

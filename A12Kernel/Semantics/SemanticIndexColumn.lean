@@ -11,7 +11,12 @@ namespace A12Kernel
 inductive SemanticIndexKey where
   | text (token : String)
   | number (value : Rat)
-  deriving Repr, BEq, DecidableEq
+  deriving Repr, BEq, ReflBEq, LawfulBEq, DecidableEq
+
+/-- A key's slot in a table of keys; equal keys share it. -/
+def SemanticIndexKey.slotKey : SemanticIndexKey → Nat
+  | .text token => (hash token).toNat
+  | .number value => (mixHash (hash value.num) (hash value.den)).toNat
 
 instance : Coe String SemanticIndexKey := ⟨SemanticIndexKey.text⟩
 

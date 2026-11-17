@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Semantics.SemanticIndexColumn
+public import A12Kernel.FieldBuckets
 public import A12Kernel.Semantics.ComputationCondition
 public import A12Kernel.Semantics.ComputationFillQuantifier
 public import A12Kernel.Semantics.FlatValidation
@@ -119,6 +120,58 @@ between the two key domains, so no consumer chooses one by hand. -/
     (phase : Phase) (numericIndex : Bool) (key : CellObservation) :
     CellObservation :=
   semanticIndexObserved phase numericIndex key (column.lookupKey phase) (column.noMatch phase)
+
+/-- `targetFor?` is the target of the first entry carrying the key. -/
+theorem targetFor?_eq_find (token : SemanticIndexKey) (entries : List ResolvedSemanticIndexEntry) :
+    targetFor? token entries = (entries.find? (·.token == token)).map (·.target) := by
+  induction entries with
+  | nil => rfl
+  | cons entry remaining ih =>
+      unfold targetFor?
+      by_cases same : (entry.token == token) = true <;> simp [same, ih]
+
+end ResolvedSemanticIndexColumn
+
+/-- What a key observation reads from a resolved column: its unavailable-key cause and the target each key
+selects, without the selected rows' environments. -/
+structure SemanticIndexLookup where
+  unavailableKey : Option FormalCause
+  targetFor : SemanticIndexKey → Option CheckedCell
+
+/-- Observe a key through a lookup, as `ResolvedSemanticIndexColumn.lookupObservationForIndex` does through
+its column. -/
+def SemanticIndexLookup.observe (lookup : SemanticIndexLookup) (phase : Phase) (numericIndex : Bool)
+    (key : CellObservation) : CellObservation :=
+  semanticIndexObserved phase numericIndex key
+    (fun token => semanticIndexSelected phase lookup.unavailableKey (lookup.targetFor token) (observeCell phase))
+    (match phase, lookup.unavailableKey with
+      | .validation, some cause => .unknown cause
+      | .computation, some cause => .poison cause
+      | _, none => .empty)
+
+namespace ResolvedSemanticIndexColumn
+
+/-- The column's lookup, its targets found by scanning its entries. -/
+def lookupView (column : ResolvedSemanticIndexColumn) : SemanticIndexLookup :=
+  ⟨column.unavailableKey, fun token => targetFor? token column.entries⟩
+
+theorem lookupObservationForIndex_eq_observe (column : ResolvedSemanticIndexColumn) (phase : Phase)
+    (numericIndex : Bool) (key : CellObservation) :
+    column.lookupObservationForIndex phase numericIndex key = column.lookupView.observe phase numericIndex key := by
+  unfold lookupObservationForIndex lookupKey SemanticIndexLookup.observe lookupView noMatch
+  rfl
+
+/-- The column's lookup, its entries filed by key once: a key read every entry before it. -/
+def lookupTabled (column : ResolvedSemanticIndexColumn) : {lookup : SemanticIndexLookup // lookup = column.lookupView} :=
+  let slots := column.entries.length + 1
+  let table := slotted slots (·.token.slotKey) column.entries
+  ⟨⟨column.unavailableKey, fun token =>
+      ((table.getD (token.slotKey % slots) []).find? (·.token == token)).map (·.target)⟩, by
+    unfold lookupView
+    congr
+    funext token
+    rw [targetFor?_eq_find, ← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+      (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]⟩
 
 /-- Select a certified row while retaining the same missing and failure outcomes as a cell lookup.
 Scalar-only columns carry no environments and are not an addressed selection source. A selected
