@@ -100,14 +100,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-15-01"></a>
 ### SPEC-2026-11-15-01 — A full validation that fails as a call accepts the document under neither relation
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/10 §2](../spec/10-validation-and-polarity.md#2-severity-is-metadata)'s failed-call paragraph and [spec/06 A.3](../spec/06-strings-and-enumerations.md#a3-custom-field-type-validation)'s kernel 31.3.1 measured scope, and [spec/05 §3.7](../spec/05-dates-and-time.md#37-valid-and-invalid-over-a-named-type)'s String text.
 - `delta`: a filled cell of a custom field type the host does not register makes full validation raise, so the document is neither message-free nor error-free; a reached unregistered `CustomCondition`, and `Valid` or `Invalid` naming an unregistered type, fail only their own rule, which reports its message; a registered validator receives the stored text before CR LF normalization, with no line-break finding ahead of it, and a cell of an unregistered type holding a placed empty text, or failing a blank or charset gate, raises nothing, the latter reporting its finding; `Valid` and `Invalid` hand a String's CR LF-normalized read to the validator instead.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [callback controls](sources/kernel-31-calibration-probes.md#src-fc9-callback-controls), [callback text](sources/kernel-31-calibration-probes.md#src-fc9-callback-text) and [callback gates](sources/kernel-31-calibration-probes.md#src-fc9-callback-gates).
 - `acceptance`: a12-dmkits' sample acceptance treats a raised full validation as accepting under neither relation, and agrees with the callback controls' 59 rows, the callback text's 20 and the callback gates' 16 under each request's declared callbacks.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `e0942ab14f276b45e068ff218e032afb8a6dfb8d`, its evidence at `b6185ca5f932a45a3ea1b632afe989fd80a28449`.
+- `disposition`: the interpreter is corrected at `5ea9af5977768f82c23e74846d25339d0d315392` and `3851d87999a0d24ee6825ad50feb157415418689`: a reached missing condition or named validator fails its rule, and a filled cell of an unregistered type fails the whole call, reported as `ValidationFailedError` and accepted under neither relation; it agrees with all 95 rows of the four callback captures ([FC9 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-17)).
 
 <a id="spec-2026-11-14-17"></a>
 ### SPEC-2026-11-14-17 — A declared pattern runs under Java's default flags; a supplementary character in its source draws the repertoire notification; the charset finding preempts pattern and maximum-length findings
