@@ -168,12 +168,21 @@ private def lowerHavingRangeOperand : Expr → Lowering SurfaceHavingDateRangeOp
       | none => refuse "Having" "DateRange value path"
   | _ => refuse "Having" "DateRange comparison operand"
 
-/-- Whether a comparison operand is a date constant the model's Base Year leaves unreached (spec/05 §1).
-The direct route resolves its constant once, with no failure channel; the recursive route reads it when
-the comparison is reached and faults there, as the Kernel does, a computation's comparison even over an
-empty field and no row (src-fc2b-base-year-reads). -/
+/-- Whether a comparison operand is a date constant the model's Base Year leaves unreached (spec/05 §1),
+an omitted-year literal or a `BaseYear` range bound, which completes as one. The direct route resolves
+its constant once, with no failure channel; the recursive route reads it when the comparison is reached
+and faults there, as the Kernel does, a computation's comparison even over an empty field and no row
+(src-fc2b-base-year-reads). -/
 private def unreachedDateConstant (typing : Option (FlatModel × GroupPath)) : Expr → Bool
   | .braces source => unreachedDateConstant typing source
+  | .call bound [.mk (.constant "BaseYear") none] none none =>
+      match typing, bound with
+      | some (model, _), "StartOfDateRange" | some (model, _), "EndOfDateRange" =>
+          match model.baseYear with
+          | some year => (BaseYearDateSource.range
+              (if bound == "StartOfDateRange" then .start else .finish)).faultsAt model.timeZoneId year
+          | none => false
+      | _, _ => false
   | .string text =>
       match typing, authoredDateLiteral? text with
       | some (model, _), some literal =>

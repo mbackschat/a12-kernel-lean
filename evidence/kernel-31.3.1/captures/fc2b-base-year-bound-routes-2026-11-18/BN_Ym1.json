@@ -1,0 +1,347 @@
+{
+ "header": {
+  "id": "BN_Ym1",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BN_Ym1",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "-1"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Full",
+        "name": "Full",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/RD",
+           "name": "RD",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/RN",
+           "name": "RN",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/RY",
+           "name": "RY",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/R/CRY",
+           "name": "CRY",
+           "Computation": {
+            "computedFieldRelPath": "../RY",
+            "computationAlternatives": [
+             {
+              "operation": "YearFromDate(StartOfDateRange(BaseYear))",
+              "toleranceRangeOp": "DiffersWithToleranceRange1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CRY"
+             }
+            ],
+            "roundingMode": "Exact"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NhS",
+        "name": "NhS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNhS",
+        "name": "CNhS",
+        "Computation": {
+         "computedFieldRelPath": "../NhS",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(R*/RN Having [RD] < EndOfDateRange(BaseYear))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNhS"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NhY",
+        "name": "NhY",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNhY",
+        "name": "CNhY",
+        "Computation": {
+         "computedFieldRelPath": "../NhY",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(R*/RN Having [RN] < YearFromDate(StartOfDateRange(BaseYear)))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNhY"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NcD",
+        "name": "NcD",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNcD",
+        "name": "CNcD",
+        "Computation": {
+         "computedFieldRelPath": "../NcD",
+         "computationAlternatives": [
+          {
+           "operation": "Date(DayFromDate(EndOfDateRange(BaseYear)), \"2\", YearFromDate(Full))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNcD"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/TS",
+        "name": "TS",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CTS",
+        "name": "CTS",
+        "Computation": {
+         "computedFieldRelPath": "../TS",
+         "computationAlternatives": [
+          {
+           "operation": "StartOfDateRange(BaseYear)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CTS"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/TE",
+        "name": "TE",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CTE",
+        "name": "CTE",
+        "Computation": {
+         "computedFieldRelPath": "../TE",
+         "computationAlternatives": [
+          {
+           "operation": "AddDays(EndOfDateRange(BaseYear), 1)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CTE"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RvN",
+        "name": "RvN",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RvN",
+         "errorCondition": "FieldFilled(Full) And YearFromDate(EndOfDateRange(BaseYear)) > 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RvN"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RvD",
+        "name": "RvD",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RvD",
+         "errorCondition": "FieldFilled(Full) And DifferenceInDays(StartOfDateRange(BaseYear), Full) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RvD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RvH",
+        "name": "RvH",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RvH",
+         "errorCondition": "FieldFilled(Full) And Sum(R*/RN Having [RD] > StartOfDateRange(BaseYear)) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RvH"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

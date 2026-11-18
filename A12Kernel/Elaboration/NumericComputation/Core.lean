@@ -510,9 +510,14 @@ def FlatModel.requireOperandLevelsBound (model : FlatModel)
           (.numeric ·) <$> (model.resolveNumericCurrentRepetition declaringGroup scope path).mapError
             .currentRepetitionSource
     | .numeric (.baseYearDatePart source part) =>
-        match model.baseYear with
-        | some year => pure (.numeric (.baseYearDatePart year source part))
-        | none => throw .baseYearNotDeclared
+        match model.baseYear, source with
+        | none, _ => throw .baseYearNotDeclared
+        -- An unreached range bound faults when read, which only the temporal route carries (src-fc2b-base-year-bound-routes).
+        | some year, .range endpoint =>
+            if source.faultsAt model.timeZoneId year then
+              (elaborateTemporalNumericOperation model declaringGroup (.projection (.date part) (.baseYearBound endpoint)) (some targetGroup)).map .temporalExpression |>.mapError .temporalExpression
+            else pure (.numeric (.baseYearDatePart year source part))
+        | some year, .direct => pure (.numeric (.baseYearDatePart year source part))
     | .numeric (.temporalFieldPart reference part) => do
         let declaration ← (model.resolveComputationOperandUnchecked declaringGroup targetGroup reference).mapError .resolve
         if !declaration.admitsTemporalPartPrecision part then

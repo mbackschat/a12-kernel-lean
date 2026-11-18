@@ -212,10 +212,14 @@ def ofInstant (profile : ModelZone.ConcreteProfile) (instant : Instant) : Calend
   | some label => .value label instant
   | none => .unsupportedCalendar
 
-/-- Resolve one direct or range-selected Base-Year endpoint through the common midnight boundary. -/
+/-- Resolve one direct or range-selected Base-Year endpoint through the common midnight boundary. A range
+bound the runtime cannot complete fails the difference when reached, as such an omitted-year constant does. -/
 def ofBaseYear (profile : ModelZone.ConcreteProfile) (year : Int)
     (source : BaseYearDateSource) : CalendarDayDifferenceOperand :=
-  ofParts profile (source.parts year)
+  match source with
+  | .range endpoint => if profile.baseYearBoundReached year endpoint then ofParts profile (source.parts year)
+      else .noInstantConstant
+  | .direct => ofParts profile (source.parts year)
 
 /-- A constant without an instant fails the evaluation ahead of every other operand state, because the constant is reached whatever the other operand holds; the ordering is unmeasured on 31.1.1. Formal unavailability then dominates empty substitution. Empty then yields symmetric numeric zero; present values delegate to the selected exact-instant calendar-step profile. -/
 def evaluate (profile : ModelZone.ConcreteProfile)

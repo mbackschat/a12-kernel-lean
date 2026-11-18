@@ -243,6 +243,7 @@ private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option In
         else .yearless date { month := date.parts.month, day := date.parts.day } 0) true)
   | .baseYearBound bound => do
       let some year := baseYear | throw context.unsupportedDateCalendar
+      if !profile.baseYearBoundReached year bound then throw context.temporalValueFailure
       let some date := profile.resolveCompletedDateParts? (baseYearRangeParts year bound) |
         throw context.unsupportedDateCalendar
       pure (.value (.date date) true)

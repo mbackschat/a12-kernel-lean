@@ -536,7 +536,9 @@ private def carrierRows (c : Capture) : Option (List (String × Option Bool × B
     (pairs.toArray.qsort (fun a b => a.1 < b.1 || (a.1 == b.1 && !a.2 && b.2))).toList
   let ruleCodes := dm.rules.map (·.errorCode)
   let codes := prepareCodes world dm
-  let planned := ComputeCapture.planned? dm
+  -- Computations run at the request's clock as the Kernel's did; `planned?`'s default world resolves no
+  -- zone label, so a filter comparing a Date with a `BaseYear` bound would read nothing there.
+  let planned := ComputeCapture.planned? dm world
   let checkedRules := dm.rules.mapM fun rule => (checkValidationRule dm language rule world).toOption
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
@@ -625,7 +627,7 @@ private def reads : List Capture := [
 month-only cell the carriers lock refuses. A reached unreachable constant faults on every route, a
 computation's even where its field is empty, a day-month Date or fragment reads as empty from 10000 and
 as unknown below 1 and beyond ±999999999, a day-month DateRange is a range format failure at every Base
-Year outside 1 to 9999, and a computed `MM-dd` target from 10000 errors with one finding. -/
+Year outside 1 to 9999, and a computed `MM-dd` target from 10000 errors while the call completes. -/
 example : (reads.mapM carrierRows ==
     some [
       [("filled", some true, true, some true), ("nodm", some true, true, some true), ("empty", some true, true, some true)],
@@ -662,19 +664,49 @@ private def bounds : List Capture := [
 
 /-- The capture's third set reads the `BaseYear` range bounds, `AddYears` and `AddMonths` of an
 omitted-year constant, `DateTime` over one, and an `MM` Date against an `MM-dd` and a full Date, at the
-Base Years -10000, -1, 2000, 10000, 99999 and 1000000000. From 10000 to 99999 every row agrees. Below 1
-and beyond ±999999999 the Kernel faults every read of `StartOfDateRange(BaseYear)` and
-`EndOfDateRange(BaseYear)`, as for an omitted-year constant completed there, where Lean reads their
-dates, so those `full` and `empty` rows differ; FC2b owns the residual. The `month` rows there are the
-stored `MM` cell the carriers lock refuses. -/
+Base Years -10000, -1, 2000, 10000, 99999 and 1000000000. Every row agrees but the `month` rows below 1
+and beyond ±999999999, the stored `MM` cell the carriers lock refuses. There every read of
+`StartOfDateRange(BaseYear)` and `EndOfDateRange(BaseYear)` faults, as an omitted-year constant completed
+there does: their extractors and comparisons, in a computation over an empty field too. -/
 example : (bounds.mapM carrierRows ==
     some [
-      [("full", some false, false, some false), ("month", none, false, none), ("empty", some true, false, some true)],
-      [("full", some false, false, some false), ("month", none, false, none), ("empty", some true, false, some true)],
+      [("full", some true, true, some true), ("month", none, false, none), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("month", none, false, none), ("empty", some true, true, some true)],
       [("full", some true, true, some true), ("month", some true, true, some true), ("empty", some true, true, some true)],
       [("full", some true, true, some true), ("month", some true, true, some true), ("empty", some true, true, some true)],
       [("full", some true, true, some true), ("month", some true, true, some true), ("empty", some true, true, some true)],
-      [("full", some false, false, some false), ("month", none, false, none), ("empty", some true, false, some true)]]) = true := by
+      [("full", some true, true, some true), ("month", none, false, none), ("empty", some true, true, some true)]]) = true := by
+  native_decide
+
+private def boundRoutes : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/BN_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/request-BN_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/artifact-BN_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/BN_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/request-BN_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/artifact-BN_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/BN_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/request-BN_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/artifact-BN_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/BN_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/request-BN_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/artifact-BN_Yfar.json" }]
+
+/-- The [bound routes capture](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/MANIFEST.sha256)
+reads the `BaseYear` range bounds on the remaining routes at the Base Years -1, 2000, 10000 and
+1000000000: a `Having` comparison and a `Having` numeric atom in a computation and a rule, a repeatable
+row's extractor, a constructed Date, two Date targets, a validation extractor and a day difference.
+Below 1 and beyond ±999999999 every one faults, the `Having` computations over no row too. Lean agrees
+but on three extractors there, which read the bound's component where the Kernel faults: the validation
+extractor, the `Having` numeric atom and the constructed Date's component, whose atoms carry no model
+zone to decide the fault with. The `full` row differs on all three and the `empty` row on the `Having`
+computation's outcome; FC2b owns the residual. -/
+example : (boundRoutes.mapM carrierRows ==
+    some [
+      [("full", some false, false, some false), ("empty", some true, false, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some false, false, some false), ("empty", some true, false, some true)]]) = true := by
   native_decide
 
 end A12Kernel.Dm.TemporalDomainLocks

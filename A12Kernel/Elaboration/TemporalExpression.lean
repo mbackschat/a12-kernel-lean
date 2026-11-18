@@ -460,6 +460,7 @@ private def readScalarTemporalAtom (model : FlatModel) (phase : Phase) (context 
       | none => throw .temporalValueFailure
   | .fixed value => pure (.value value true)
   | .baseYearBound profile year bound =>
+      if !profile.baseYearBoundReached year bound then throw .temporalValueFailure else
       match profile.resolveCompletedDateParts? (baseYearRangeParts year bound) with
       | some value => pure (.value (.date value) true)
       | none => throw .calendarUnavailable

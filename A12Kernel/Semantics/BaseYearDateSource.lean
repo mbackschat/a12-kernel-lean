@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Semantics.DateConstructionNumeric
 public import A12Kernel.Semantics.ModelZone
+public import A12Kernel.Semantics.CalendarExpression
 
 @[expose] public section
 
@@ -72,6 +73,21 @@ def baseYearLoadFails (profile : ModelZone.ConcreteProfile) (year : Int) : Bool 
     match profile.resolveCalendarLabel? (.midnight (baseYearDateParts year)) with
     | some instant => !instant.fitsRuntimeDate
     | none => false
+
+/-- Whether a `BaseYear` range bound is a runtime date when read. `StartOfDateRange(BaseYear)` and
+`EndOfDateRange(BaseYear)` complete as the omitted-year constants of their day and month do, unlike the
+date-typed `BaseYear`, which reads its year of era: every Kernel read of either faults below year 1 and
+beyond ±999999999 ([Base Year reads](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-reads)). -/
+def ModelZone.ConcreteProfile.baseYearBoundReached (profile : ModelZone.ConcreteProfile) (year : Int)
+    (endpoint : BaseYearRangeEndpoint) : Bool :=
+  profile.constantReached (baseYearRangeParts year endpoint) false
+
+/-- Whether reading `source` under the model zone `zoneId` faults: only a range bound can, and an
+unknown zone decides nothing here, its consumers refusing it themselves. -/
+def BaseYearDateSource.faultsAt (zoneId : String) (year : Int) : BaseYearDateSource → Bool
+  | .direct => false
+  | .range endpoint =>
+      (ModelZone.ConcreteProfile.ofId? zoneId).any (!·.baseYearBoundReached year endpoint)
 
 /-- Apply one direct date component extractor to the Base-Year date source. -/
 def baseYearNumericPart (year : Int) (part : DateNumericPart) : Rat :=
