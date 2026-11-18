@@ -254,13 +254,13 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15a).
 
 <a id="spec-2026-11-14-06"></a>
-### SPEC-2026-11-14-06 — A declared Base Year completes a year only from 1 to 9999
+### SPEC-2026-11-14-06 — A yearless value completes only from year 1 within the millisecond range
 
 - `status`: pending
-- `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year bounds paragraph.
-- `delta`: Adds that below Base Year 1 a stored `MM` Date and a month-only DateRange stay admitted while every read completing their year faults, a computation storing nothing with `berechnungsWertFehler` at its target and a rule firing a `VALUE_ERROR` without references, and a stored `MM-dd` draws `datumFormatFalsch`; and that under 10000 a stored `MM-dd` draws `datumFormatFalsch`, its computation storing 0, while month-only reads complete to 10000.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Base Year bounds checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), after a12-dmkits' observation `a12-dmkits-agent-20261114T064335Z-fc2-baseyear-observation`.
-- `acceptance`: a12-dmkits' interpreter agrees with the Base Year bounds capture's 24 rows, validation codes and computation outcomes, or records per row why its account differs; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer.
+- `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s three Base Year paragraphs after the completion table.
+- `delta`: every read completing a stored `MM` Date, a month-only range endpoint or an omitted-year constant faults below Base Year 1 and where the completed date leaves the millisecond range, reads that use no year included, while their documents stay admitted; a stored `MM-dd` draws `datumFormatFalsch` outside 1 to 9999 and from 10000 its computations store what they store for an empty one wherever it completes to a runtime instant; the date-typed `BaseYear` is no date beyond ±999999999; and a Base Year whose 1 January leaves the millisecond range within ±999999999 fails the model's runtime. The former wording read Base Year 10000's `MM-dd` computation as storing 0 without naming the empty reading and stated no year beyond 10000.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Base Year bounds checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), after a12-dmkits' observation `a12-dmkits-agent-20261114T064335Z-fc2-baseyear-observation`, and the [Base Year carriers checkpoint](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, validation codes and computation outcomes, or records per row why its account differs, and refuses a model of the failing band; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer, and FC2b's request carries it.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open; FC2's handback replayed the 24 rows report-only at a12-dmkits `853d6eca7`: 17 agree and seven differ, `BY_big`'s `dayMonth` and the `seeded`, `unseeded` and `monthOnly` rows under `BY_m1` and `BY_z`, which FC2b carries ([FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b)). FC3's handback replayed the same 24 rows at `09a5d5d61` with the same seven differences.

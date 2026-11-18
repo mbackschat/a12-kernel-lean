@@ -1,0 +1,60 @@
+{
+ "producer": {
+  "command": ":adapter:kernelProbe",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "note": "each request below ended before any row with the JVM exception chain recorded here, raised while the Kernel constructed the model's runtime metadata on the first validateFull; no artifact was written",
+ "failures": [
+  {
+   "request": "request-BB_Ynld.json",
+   "exception": "java.lang.ExceptionInInitializerError",
+   "causes": [
+    "java.lang.IllegalArgumentException",
+    "java.lang.ArithmeticException: long overflow"
+   ],
+   "raisedIn": "java.util.Date.from"
+  },
+  {
+   "request": "request-BB_Ynmsout.json",
+   "exception": "java.lang.ExceptionInInitializerError",
+   "causes": [
+    "java.lang.IllegalArgumentException",
+    "java.lang.ArithmeticException: long overflow"
+   ],
+   "raisedIn": "java.util.Date.from"
+  },
+  {
+   "request": "request-BB_Ynms.json",
+   "exception": "java.lang.ExceptionInInitializerError",
+   "causes": [
+    "java.lang.IllegalArgumentException",
+    "java.lang.ArithmeticException: long overflow"
+   ],
+   "raisedIn": "java.util.Date.from"
+  },
+  {
+   "request": "request-BB_Ymsout.json",
+   "exception": "java.lang.ExceptionInInitializerError",
+   "causes": [
+    "java.lang.IllegalArgumentException",
+    "java.lang.ArithmeticException: long overflow"
+   ],
+   "raisedIn": "java.util.Date.from"
+  },
+  {
+   "request": "request-BB_Yld.json",
+   "exception": "java.lang.ExceptionInInitializerError",
+   "causes": [
+    "java.lang.IllegalArgumentException",
+    "java.lang.ArithmeticException: long overflow"
+   ],
+   "raisedIn": "java.util.Date.from"
+  }
+ ]
+}

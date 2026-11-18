@@ -1,0 +1,56 @@
+{
+ "model": "BB_Ymin.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "filled",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Month2": "07",
+     "DM": "06-15",
+     "DM2": "06-14",
+     "Window": "06/09",
+     "Window2": "06/09"
+    }
+   }
+  },
+  {
+   "name": "seeded",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Month2": "07",
+     "DM": "06-15",
+     "DM2": "06-14",
+     "Window": "06/09",
+     "Window2": "06/09",
+     "NyM": "42",
+     "NmM": "42",
+     "NyDM": "42",
+     "NdDM": "42",
+     "NmDM": "42",
+     "NyC": "42",
+     "NdC": "42",
+     "NdiffC": "42",
+     "NdiffF": "42",
+     "NBY": "42",
+     "NyBY": "42",
+     "DcopyM": "1999-01-01",
+     "DshiftC": "1999-01-01"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}
