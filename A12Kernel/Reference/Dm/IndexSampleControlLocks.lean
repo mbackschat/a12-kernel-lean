@@ -227,6 +227,26 @@ example : (SampleAcceptanceCapture.agreed defaultReads.model defaultReads.reques
 example : ComputeCapture.agreed defaultReads.model defaultReads.request defaultReads.artifact = true := by
   native_decide
 
+private def goalControls : List Capture :=
+  [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/IPadGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/request-IPadGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/artifact-IPadGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/IPadRepGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/request-IPadRepGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/artifact-IPadRepGoal.json" } ]
+
+/-- The [goal capture](../../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/MANIFEST.sha256)
+adds field fillability's goal rule for the key to `IPad` (`FieldNotFilled(N/K)`) and to `IPadRep`
+(`NumberOfFilledFields(R*/K) == 0`), each declared in the root: the witness leaving the key to its padded
+default is still accepted, so the key is fillable only through its default. Codes and acceptance agree. -/
+example : goalControls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [[("witness", [], true), ("noN", ["GN", "KEmpty", "VFill"], true), ("none", ["GN", "KEmpty", "VFill"], true)],
+      [("witness", [], true), ("twoRows", ["mandatoryField", "mandatoryField"], true), ("none", ["GR", "One"], true)]] := by
+  native_decide
+
+example : goalControls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 /-! ## Empty rows
 
 The [empty-row capture](../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/MANIFEST.sha256) reads

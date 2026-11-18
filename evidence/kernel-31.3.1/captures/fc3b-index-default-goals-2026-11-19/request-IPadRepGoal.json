@@ -1,0 +1,43 @@
+{
+ "model": "IPadRepGoal.json",
+ "clock": "2026-11-19T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoRows",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}
