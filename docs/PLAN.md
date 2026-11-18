@@ -7,7 +7,7 @@ This is the cross-session resumption packet: the active programme, its open item
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
-- `in-flight`: FC2b, as its item below states; FC1b's `joins` waits on FC3c.
+- `in-flight`: FC3b, as its item below states; FC1b's `joins` waits on FC3c.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
@@ -17,6 +17,7 @@ This is the cross-session resumption packet: the active programme, its open item
   - FC1b `lists`: [proposal](upstream/FC1B-LISTS-UPSTREAM-PROPOSAL.md).
   - FC1b `containing`: [proposal](upstream/FC1B-CONTAINING-UPSTREAM-PROPOSAL.md).
   - FC1b `self-group`: [proposal](upstream/FC1B-SELF-GROUP-UPSTREAM-PROPOSAL.md), carrying `SPEC-2026-11-17-02`.
+  - FC2b: [proposal](upstream/FC2B-UPSTREAM-PROPOSAL.md), carrying `SPEC-2026-11-14-06`.
 - `owner-blocked`: [IV-P8b and IV-P8c](#interpreter-verification-checklist) wait for the owner's hand-off of their [proposal](upstream/INTERPRETER-COMPUTATION-LAWS-PROPOSAL.md).
 - `baseline`: the committed Lean state passes the integrated build, `lake test` and the trust audit of the [tier gates](TESTING.md#tier-gates); the population replay follows its [cadence](TESTING.md#population-replay-cadence).
 - `stop`: stop the programme at its `finish` rule. A genuine blocker keeps its item unchecked. Do not append an automatic conformance-tail programme.
@@ -103,7 +104,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
     - `lean`: Lean refuses the unrunnable band, reads `YearFromDate(BaseYear)` as 0 beyond ±999999999 but not the date-typed `BaseYear`'s other readers there nor a shift of it below 1, the `baseYearDate` residual, faults a reached omitted-year constant on every route and a `BaseYear` range bound on every measured route but three, reads a stored day and month from 10000 as empty in every Date spelling, and refuses a document whose stored `MM` or month-only cell completes below year 1 or past the millisecond range.
     - `residuals`: admitting that cell, which faults on every completing read, is the [SG6 Base Year bullet](gaps/numeric-and-temporal.md#gap-sg6)'s `storedYearless` residual and needs a representation decision first, as do the three bound reads of its `rangeBounds` residual, whose atoms carry no model zone.
   - `scope`: unreached completions, and `BaseYear` below 1 or beyond ±999999999, refuse wholesale; FC2c admits them by reader.
-  - `next`: the [contract](MODEL-ANALYSIS-CONTRACT.md#fc2b-base-year-bounds) and its [proposal](upstream/FC2B-UPSTREAM-PROPOSAL.md) are drafted, with controls captured and locked ([controls](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-controls)); the request is sent once its implementer dry run passes.
+  - `sent`: the [contract](MODEL-ANALYSIS-CONTRACT.md#fc2b-base-year-bounds) and its [proposal](upstream/FC2B-UPSTREAM-PROPOSAL.md), with controls captured and locked ([controls](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-controls)), sent on 2026-11-18, awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
 - [ ] `FC2c unreached completions and BaseYear reads`: an omitted-year constant or `BaseYear` range bound whose completion is unreached, and `BaseYear` read below 1 or beyond ±999999999, which FC2b refuses, admitted reader by reader once each reader is measured and Lean agrees on it; repartitioned out of FC2b on 2026-11-18 and 2026-11-19, each time after two consecutive dry runs found net-new blockers in its reader positions.
   - `blocked-on`: FC2b's handback, and for the three bound readers Lean does not fault, SG6's `rangeBounds` representation decision.
 - [x] `FC3 index fields` (26): closed 2026-11-15; accepted by the [FC3 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15); contract [FC3](MODEL-ANALYSIS-CONTRACT.md#fc3-index-fields).
