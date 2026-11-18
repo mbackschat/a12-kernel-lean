@@ -88,14 +88,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-15-03"></a>
 ### SPEC-2026-11-15-03 — A group operand of a quantifier or count references a group target it names or contains; a lone starred root count and one fixed field under the admitting pair are admitted
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/07 §1.4](../spec/07-repetition-and-iteration.md#14-the-reference-set)'s group-target paragraph and [§1.7](../spec/07-repetition-and-iteration.md#17-a-group-as-error-entity)'s root-target bullet; [spec/02 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands)'s starred-operand count cell, its repeatable-root paragraph and its field-fill arity paragraph.
 - `delta`: a group error target is referenced by a group-list quantifier's group operand and by a filled-group count's operand, fixed or starred, naming it or a group containing it, not only by group presence; a starred operand binds no level at or below its first star. A repeatable root is a target referenced through its own star, from a subgroup reporting `../..`, firing once at the bare root pointer while the root has no row. A lone starred repeatable root is admitted under `NumberOfFilledGroups` in a rule and counts the root's rows, the root class answering only beside another operand. One fixed field is admitted by `NoFieldFilled` and `AtLeastOneFieldFilled` and refused `MVK_PARAMSIZE_INVALIDN` by the other five field-fill quantifiers. The former wording listed only presence as a group target's reference and left the lone root and the singleton field unstated.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC11 fillability entities](sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities) (`goals`, `targets`, `arity`).
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 579 rows, and its goal rules built on these admissions pass the Kernel's model check in FC11's controls.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `47559102bfefb641e429ee26786ff083b473d895`, its evidence at `474c329f13ec1b6e695393b574d456d21c7eb609`.
+- `disposition`: the interpreter agrees without correction, its sources equal to `489436a3d913fdb69ce2e7d0e490f5f0b0a3c4f6`'s, on all 579 rows of the entity capture, and every goal rule passes the Kernel's model check in FC11's controls ([FC11 review](sources/inbound-test-data-generator.md#src-inbound-2026-11-18b)).
 
 <a id="spec-2026-11-15-02"></a>
 ### SPEC-2026-11-15-02 — A Global field joins even an empty relevant set

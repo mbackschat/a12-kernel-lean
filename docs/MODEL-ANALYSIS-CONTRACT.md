@@ -9,7 +9,7 @@
 - `trust`: replay and tabulation run through the a12-dmkits interpreter, so the trust anchor is that calibrated interpreter rather than the Lean theory, which stays the semantic reference the encoding is checked against. Results carry the result labels of the [U03 kit](IMPLEMENTER-KIT-SMT.md#encoding-rules).
 - `strength`: answer strength is not coverage: an UNSAT answer stays a solver report within the searched row bounds, which may be set to a group's declared capacity, and contradiction detection returns one explanation.
 - `profile`: each request that widens admission names the next profile version, so a result's bytes never change meaning under one name; the result's contract revision is the a12-kernel-lean revision the request pins.
-- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) `test-data-v7` ([FC7](#fc7-operator-shapes)) `test-data-v8` ([FC8](#fc8-patterns)) `test-data-v9` ([FC9](#fc9-callbacks)) and `test-data-v10` ([FC10](#fc10-partial-validation)); the sent request names `test-data-v11` (FC11).
+- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) `test-data-v7` ([FC7](#fc7-operator-shapes)) `test-data-v8` ([FC8](#fc8-patterns)) `test-data-v9` ([FC9](#fc9-callbacks)) `test-data-v10` ([FC10](#fc10-partial-validation)) and `test-data-v11` ([FC11](#fc11-fillability-entities)).
 
 <a id="q2-generate-test-data"></a>
 ## Q2 accepted samples: `model generate-test-data`
@@ -357,7 +357,7 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `controls`: the [partial-control capture](sources/kernel-31-calibration-probes.md#src-fc10-partial-controls); [`sampleAcceptancePartial`](../A12Kernel/Reference/Dm/SampleAcceptance.lean), composing the existing partial preliminary and rule plans, agrees with every observed row, locked by [`PartialSampleControlLocks`](../A12Kernel/Reference/Dm/PartialSampleControlLocks.lean).
 
 <a id="fc11-fillability-entities"></a>
-## FC11 fillability entities (sent)
+## FC11 fillability entities: `test-data-v11`
 
 - `question`: decided 2026-11-15. Field fillability's question, asked of every group and of a field in a repeatable root: whether an accepted document holds content in the entity, asked of the goal model with [field fillability](#q2-field-fillability)'s reading, explanation and result. A field holds content when it is filled in some row; a group when some instance of it does as `GroupFilled` reads it ([spec/07 §5.1](../spec/07-repetition-and-iteration.md#51-group-presence)): an instantiated repeatable row is content even when empty, while an instantiated non-repeatable group is content only through a filled field or a row below it.
 - `goals`: the goal rule counts over the entity's path starred at every repeatable level, a repeatable root written absolutely as `/R*`, since the relative `R*` names no entity and an iterating `FieldNotFilled` is refused. A field below a repeatable root reads `NumberOfFilledFields(/R*/…/E) == 0`; a non-root group `G` reads `GroupNotFilled(G)` below no repeatable level and `NumberOfFilledGroups(…*/G) == 0` otherwise, `G` starred when it repeats, both declared in the root holding the entity and reporting on it.
@@ -397,6 +397,6 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `customFieldInComputation` | refused | FC9b |
 | partial validation | admitted, `test-data-v10` | FC10 |
 | `partialOutsideFragment` | refused | FC10b |
-| field fillability's excluded entities | request sent | FC11 |
+| field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | none yet |
 | reader differences | refused | none yet |
