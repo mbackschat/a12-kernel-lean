@@ -697,8 +697,10 @@ the joined route reached its guard's target ban. -/
   -- The index stage follows the condition reads, so a classed refusal keeps its class while a
   -- classless one, or an admission, onto an index field draws the index class (spec/09; 2026-10-21
   -- §2.11). Each carrier's own index refusal is subsumed here, and `checkComputation` lets the
-  -- generated rule's condition class precede it.
-  let indexTarget := (targetOf language model computation).toOption.any (model.isIndexField ·.id)
+  -- generated rule's condition class precede it. A fixed group's nominated key is an index field here
+  -- too, as the model check measures (fc1b-index-computed-key-2026-11-18).
+  let indexTarget := (targetOf language model computation).toOption.any fun target =>
+    model.isIndexField target.id || model.nonrepeatableIndexFields.any (·.2 == target.id)
   let checked ← match lowered with
     | .error refusal =>
         if indexTarget && refusal.kernelClass?.isNone then

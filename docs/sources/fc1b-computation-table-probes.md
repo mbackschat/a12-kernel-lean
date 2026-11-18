@@ -43,6 +43,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: the measurement does not separate the implicit row guard's group read from the target itself as the reference.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/MANIFEST.sha256) SHA-256 `c2d24d5c6940e4b63c7f9f6659a1f97e6dc72f94bd69a3a40530193a3f59c47b`.
 
+<a id="src-fc1b-index-computed-key"></a>
+#### On kernel 31.3.1 the model check refuses a computation writing a fixed group's nominated key as it refuses one writing a repeatable group's index, measured 2026-11-18
+
+- `producer`: `dmtool model check` at the measurement checkout of [table admission](#src-fc1b-table-admission), kernel runtime 31.3.1, `source.state: CLEAN`, after a12-dmkits' letter `a12-dmkits-agent-20261118T152204Z-fc1b-index-computed-key-precedence`, archive SHA-256 `8347c9644ae89f0cd8bb383d3123b0ad0235bc295767db8b48aac022b232e2bc`.
+- `models`: from the [row target](#src-fc1b-index-row-target)'s `target-only-true`. `computed-key-model`, the letter's, nominates `Mass`, which `SetMass` computes, as `Parcels`' index. `fixed-key-model`, built here, adds `SetZone`, writing `5` to `Zone`, the key the fixed `Route` nominates.
+- `runtime`: both models are invalid with one `MVK_ERROR_INDEX_AS_CALCULATED_FIELD` each, at `SetMass` and `SetZone`. On the letter's `model analyze-computations` the first draws `unsupported` with feature `modelCheck`.
+- `local`: Lean drew the class only for a repeatable group's index and admitted `SetZone`. The [computation reader](../../A12Kernel/Reference/Dm/Compute.lean) now counts a fixed nomination's key as an index target, locked by [`DeclarationWalkLocks`](../../A12Kernel/Reference/Dm/DeclarationWalkLocks.lean).
+- `limits`: one fixed nomination directly under the root group and one constant operation were measured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-index-computed-key-2026-11-18/), the model check projected to codes and element paths, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-index-computed-key-2026-11-18/MANIFEST.sha256) SHA-256 `ee21e01aadeb2917db503e753e0730c084a7476595577a7d977be888ac1e463f`.
+
 <a id="src-fc1b-table-temporal"></a>
 #### On kernel 31.3.1 a computation table over dates and times reads the request's world, aborts where a Date leaves the runtime range or a Date target's format, and reads a computed temporal target's stored form, measured 2026-11-15
 

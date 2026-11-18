@@ -418,4 +418,25 @@ example :
     defined [field "Other"] [timeDefinition "", timeDefinition ""] = unbuilt := by
   native_decide
 
+
+/-- The class `checkComputation` draws for the named computation of a model, or why there is none. -/
+private def computationClass (json : String) (name : String) : String :=
+  match Json.parse json |>.bind (readModel ·) with
+  | Except.error reason => s!"unread {reason}"
+  | Except.ok dm => match dm.computations.find? (·.name == name), Language.ofCode? dm.conditionLanguage with
+    | some computation, some language => match checkComputation dm language computation with
+      | .ok _ => "admitted"
+      | .error refusal => refusal.kernelClass?.getD refusal.construct
+    | _, _ => "missing"
+
+/- A computation writing a nominated key draws the index class on a fixed group as on a repeatable one, the
+   Kernel's model check naming `SetZone` and `SetMass`
+   ([computed-key checkpoint](../../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-index-computed-key)). -/
+example :
+    computationClass (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-computed-key-2026-11-18/fixed-key-model.json") "SetZone" =
+      "MVK_ERROR_INDEX_AS_CALCULATED_FIELD" ∧
+    computationClass (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-computed-key-2026-11-18/computed-key-model.json") "SetMass" =
+      "MVK_ERROR_INDEX_AS_CALCULATED_FIELD" := by
+  native_decide
+
 end A12Kernel.Dm.DeclarationWalkLocks

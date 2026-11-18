@@ -1,0 +1,36 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "computed-key-model.json",
+   "valid": false,
+   "diagnostics": [
+    {
+     "code": "MVK_ERROR_INDEX_AS_CALCULATED_FIELD",
+     "where": {
+      "rule": "/Freight/Route/Parcels/SetMass"
+     }
+    }
+   ]
+  },
+  {
+   "model": "fixed-key-model.json",
+   "valid": false,
+   "diagnostics": [
+    {
+     "code": "MVK_ERROR_INDEX_AS_CALCULATED_FIELD",
+     "where": {
+      "rule": "/Freight/Route/SetZone"
+     }
+    }
+   ]
+  }
+ ]
+}
