@@ -33,6 +33,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: whether the nested case follows from the row computation's own reach is not isolated, nor whether a computed field never counts because the call's checks read its input or because computed fields are excluded; a String or Enumeration key in these layouts and a computed key are unmeasured. The inner capture agrees with Lean on all 36 rows with no change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-index-layouts-2026-11-15/MANIFEST.sha256) SHA-256 `bc683ad526a432b3bfe707a95350785e0bd352a4721444bc651d8282a1e3879d`; [inner capture](../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/), [manifest](../../evidence/kernel-31.3.1/captures/fc1b-index-inner-2026-11-15/MANIFEST.sha256) SHA-256 `a55e82029d9efe498e85d0bdfac1728048aa6495277e747561592234f86645d1`.
 
+<a id="src-fc1b-index-row-target"></a>
+#### On kernel 31.3.1 a row below a fixed nomination counts in a compute call when a computation only targets a field of its group, measured 2026-11-18
+
+- `producer`: a12-dmkits' letter `a12-dmkits-agent-20261118T150858Z-fc1b-index-row-target`, archive SHA-256 `b57cd60c0dd71c084a304d0c9844be6878cdf24d407822d72a6b7b5d0fc437ba`, re-run here as two `:adapter:kernelProbe` requests at the measurement checkout of [table admission](#src-fc1b-table-admission), observing `validateFull` and `compute` at `2026-11-14T23:30:00.700Z`, both engines agreeing on every row and with the letter's artifacts, `source.state: CLEAN`.
+- `models`: a fixed `Freight/Route` nominating a Number `Zone`, read from the root as `ZoneAfter := [Route/Zone] + 1`, above a two-slot repeatable `Route/Parcels` with a Number `Mass`. `target-only-true` adds one computation in `Parcels` writing `5` to `Mass` behind `[../../Enabled] > 0`; `target-only-false` lacks it. Each runs zero, one and two empty rows with `Enabled` 0.
+- `runtime`: with that computation, one or two empty rows draw `mandatoryField` on `Zone` among the call's operand errors and `ZoneAfter` is not stored; without it, and with no row under either, `ZoneAfter` is 1. Full validation draws the finding on every row document under both.
+- `local`: Lean agrees on every row with no change, its operand inventory holding `Mass` through the target's implicit `GroupFilled(Parcels)`; locked by [`ComputationTableAdmissionLocks`](../../A12Kernel/Reference/Dm/ComputationTableAdmissionLocks.lean).
+- `limits`: the measurement does not separate the implicit row guard's group read from the target itself as the reference.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/MANIFEST.sha256) SHA-256 `c2d24d5c6940e4b63c7f9f6659a1f97e6dc72f94bd69a3a40530193a3f59c47b`.
+
 <a id="src-fc1b-table-temporal"></a>
 #### On kernel 31.3.1 a computation table over dates and times reads the request's world, aborts where a Date leaves the runtime range or a Date target's format, and reads a computed temporal target's stored form, measured 2026-11-15
 

@@ -1,0 +1,134 @@
+{
+  "header" : {
+    "id" : "freight-route-controls",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "freight-route-controls",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "Europe/Berlin",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Freight",
+        "name" : "Freight",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Freight/ZoneAfter",
+            "name" : "ZoneAfter",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Field",
+            "id" : "/Freight/Enabled",
+            "name" : "Enabled",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Group",
+            "id" : "/Freight/Route",
+            "name" : "Route",
+            "Group" : {
+              "repeatability" : 1,
+              "indexFieldName" : "Zone",
+              "elements" : [ {
+                "type" : "Field",
+                "id" : "/Freight/Route/Zone",
+                "name" : "Zone",
+                "Field" : {
+                  "fieldType" : {
+                    "type" : "NumberType",
+                    "NumberType" : {
+                      "maxFractionalDigits" : 0
+                    }
+                  }
+                }
+              }, {
+                "type" : "Group",
+                "id" : "/Freight/Route/Parcels",
+                "name" : "Parcels",
+                "Group" : {
+                  "repeatability" : 2,
+                  "elements" : [ {
+                    "type" : "Field",
+                    "id" : "/Freight/Route/Parcels/Mass",
+                    "name" : "Mass",
+                    "Field" : {
+                      "fieldType" : {
+                        "type" : "NumberType",
+                        "NumberType" : {
+                          "maxFractionalDigits" : 0
+                        }
+                      }
+                    }
+                  }, {
+                    "type" : "Computation",
+                    "id" : "/Freight/Route/Parcels/SetMass",
+                    "name" : "SetMass",
+                    "Computation" : {
+                      "computedFieldRelPath" : "../Mass",
+                      "commonPrecondition" : "[../../Enabled] > 0",
+                      "computationAlternatives" : [ {
+                        "operation" : "5"
+                      } ],
+                      "errorMessage" : [ {
+                        "locale" : "en_US",
+                        "text" : "Use the specified mass."
+                      } ]
+                    }
+                  } ]
+                }
+              } ]
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Freight/AdvanceZone",
+            "name" : "AdvanceZone",
+            "Computation" : {
+              "computedFieldRelPath" : "../ZoneAfter",
+              "computationAlternatives" : [ {
+                "operation" : "[Route/Zone] + 1"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Advance the zone."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

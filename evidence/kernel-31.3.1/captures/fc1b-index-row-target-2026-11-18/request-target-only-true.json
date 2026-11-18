@@ -1,0 +1,49 @@
+{
+  "model": "target-only-true.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "observe": [
+    "validateFull",
+    "compute"
+  ],
+  "rows": [
+    {
+      "name": "rows-0",
+      "documentInline": {
+        "Freight": {
+          "Enabled": 0,
+          "Route": {
+            "Parcels": []
+          }
+        }
+      }
+    },
+    {
+      "name": "rows-1",
+      "documentInline": {
+        "Freight": {
+          "Enabled": 0,
+          "Route": {
+            "Parcels": [
+              {}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "rows-2",
+      "documentInline": {
+        "Freight": {
+          "Enabled": 0,
+          "Route": {
+            "Parcels": [
+              {},
+              {}
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -270,4 +270,20 @@ example : [
     ] == List.replicate 6 true := by
   native_decide
 
+/-- A row below a fixed nomination counts when the only computation of its group targets a field there,
+behind a guard that is false: the target's implicit row guard reads the group, so the empty rows draw the
+finding and the root's read of the empty key stores nothing, while the same documents without that
+computation compute 1 ([row-target checkpoint](../../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-index-row-target)). -/
+example : [
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/target-only-true.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/request-target-only-true.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/artifact-target-only-true.json"),
+    ComputeCapture.agreed
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/target-only-false.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/request-target-only-false.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-index-row-target-2026-11-18/artifact-target-only-false.json")
+    ] == [true, true] := by
+  native_decide
+
 end A12Kernel.Dm.ComputationTableAdmissionLocks
