@@ -729,7 +729,7 @@ reads the date-typed `BaseYear` by comparison, `DifferenceInDays`, `AddDays`, a 
 year, so no row's computed outcomes compare. At 2000 and 10000 the codes agree. At -1 Lean faults
 `AddDays(BaseYear, 1) > [Full]`, which the Kernel reads as year -1's 2 January, and at 1000000000, where
 the Kernel reads `BaseYear` as no date and fires nothing, Lean fires three comparisons and faults the
-compute call: FC2b refuses these reads as `baseYearDate`. -/
+compute call: FC2b refuses every `BaseYear` read below 1 and beyond ±999999999 as `baseYearRead`. -/
 example : (dateReaders.mapM carrierRows ==
     some [
       [("full", some false, false, some false), ("empty", some true, false, some true)],
