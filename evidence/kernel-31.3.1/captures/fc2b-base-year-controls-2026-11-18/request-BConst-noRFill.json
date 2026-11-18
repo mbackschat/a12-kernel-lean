@@ -1,0 +1,32 @@
+{
+ "model": "BConst-noRFill.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "early",
+   "documentInline": {
+    "P": {
+     "Full": "0001-01-01"
+    }
+   }
+  },
+  {
+   "name": "late",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "model": "BRng20.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "filled",
+   "documentInline": {
+    "P": {
+     "R": "06-01/06-15"
+    }
+   }
+  }
+ ]
+}

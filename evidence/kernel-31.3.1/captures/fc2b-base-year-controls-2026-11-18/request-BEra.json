@@ -1,0 +1,32 @@
+{
+ "model": "BEra.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "m1",
+   "documentInline": {
+    "P": {
+     "N": -1
+    }
+   }
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "P": {
+     "N": 2
+    }
+   }
+  }
+ ]
+}

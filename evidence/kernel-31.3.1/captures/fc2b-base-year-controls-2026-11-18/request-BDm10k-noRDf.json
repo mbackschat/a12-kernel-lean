@@ -1,0 +1,24 @@
+{
+ "model": "BDm10k-noRDf.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "filled",
+   "documentInline": {
+    "P": {
+     "D": "06-15"
+    }
+   }
+  }
+ ]
+}

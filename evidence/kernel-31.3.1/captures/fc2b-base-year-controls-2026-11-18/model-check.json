@@ -1,0 +1,84 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "BDm10k.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDm20.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BConst.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBound.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BMonth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BEra.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BFar.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BRng.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BRng20.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDm10k-noRDf.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BConst-noRFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BConst-noRCmp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBound-noRFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBound-noRB.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

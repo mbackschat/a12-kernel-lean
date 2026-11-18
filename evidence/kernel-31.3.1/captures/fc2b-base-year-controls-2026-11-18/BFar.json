@@ -1,0 +1,110 @@
+{
+ "header": {
+  "id": "BFar",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BFar",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "1000000000"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RN",
+        "name": "RN",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "RN",
+         "errorCondition": "FieldNotFilled(N)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RN"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RBy",
+        "name": "RBy",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "RBy",
+         "errorCondition": "[N] != BaseYear",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RBy"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RYe",
+        "name": "RYe",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "RYe",
+         "errorCondition": "FieldFilled(N) And YearFromDate(BaseYear) != 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RYe"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

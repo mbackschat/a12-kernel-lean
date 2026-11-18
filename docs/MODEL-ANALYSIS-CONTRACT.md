@@ -293,6 +293,19 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `sample-safety`: the `samples` exclusion means the first-match compute cascade, its cascaded instance an unmeasured inference from the failing target write, and a result may be the `unknown` unsettled answer with a detail where safety cannot be established.
 - `controls`: the [controls capture](sources/kernel-31-calibration-probes.md#src-fc2-sample-controls) with `TSpell` of the [effective-spelling checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-effective-spelling) and `TDateComp` of the [Date-computation checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-date-computation), locked by [`TemporalSampleControlLocks`](../A12Kernel/Reference/Dm/TemporalSampleControlLocks.lean).
 
+<a id="fc2b-base-year-bounds"></a>
+## FC2b Base Year bounds: `test-data-v12`
+
+- `profile`: `test-data-v12` is `test-data-v11` with a Base Year outside 1 to 9999 admitted, the `baseYear` refusal narrowing to `refused`'s three shapes, each refusing the model. Q3 keeps FC1b [`temporal`](#fc1b-temporal)'s per-table refusal of such a Base Year: its tables over these models wait on FC1b's `temporal` and `filters` requests, and its narrowing follows them.
+- `admitted`: every other Base Year the 31.3.1 model check admits, read as [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year paragraphs state ([`SPEC-2026-11-14-06`](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-06)) and the [bounds](sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), [carriers](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers), [reads](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-reads) and [bound routes](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-bound-routes) checkpoints measure.
+- `refused`: three shapes keep `baseYear`. A yearless value is unreached where its completion is no date from year 1 whose midnight in the model zone the runtime can hold, as spec/05 states.
+  - `unrunnable`: a Base Year within ±999999999 whose 1 January is unreached, a model the Kernel's runtime fails to load.
+  - `storedYearless`: an `MM` Date or fragment or a month-only DateRange whose completion of some storable month is unreached, the range's finish at its month's last day. Every read completing such a cell faults while its document is admitted, a cell Lean does not represent ([SG6](gaps/numeric-and-temporal.md#gap-sg6) `storedYearless`).
+  - `rangeBounds`: an unreached `StartOfDateRange(BaseYear)` or `EndOfDateRange(BaseYear)` read anywhere but where both reproduce its fault: as a comparison operand, directly or in a `Having` filter, as a `DifferenceInDays` operand, and in a computation's operation, outside a `Having` filter and a constructed Date, as a component extractor's or shift's source or the computed value. A precondition's read stays refused, as do a component extractor in a rule, a `Having` numeric atom, a constructed Date's component, `DifferenceInMonths` and `DifferenceInYears`, which Lean does not fault or no capture measures ([SG6](gaps/numeric-and-temporal.md#gap-sg6) `rangeBounds`).
+- `domains`: a stored day and month outside 1 to 9999 draws `datumFormatFalsch` and a day-and-month DateRange `datumBereichFormatFalsch`, so neither fills an accepted document.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the [controls capture](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-controls), locked by [`BaseYearSampleControlLocks`](../A12Kernel/Reference/Dm/BaseYearSampleControlLocks.lean).
+
 <a id="fc3-index-fields"></a>
 ## FC3 index fields: `test-data-v4`
 

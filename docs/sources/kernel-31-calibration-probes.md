@@ -341,6 +341,16 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one zone; `DifferenceInMonths` and `DifferenceInYears` over a bound, `Valid(Date(...))` over a bound's component and a bound in a precondition are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/MANIFEST.sha256) SHA-256 `829d713f175096f62c40df67158ce9d00c1f84a783edf95fc4a6c77812efa611`.
 
+<a id="src-fc2b-base-year-controls"></a>
+#### On kernel 31.3.1 nine sample controls each turn on one Base Year mechanism outside 1 to 9999, measured 2026-11-18
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 14 `:adapter:kernelProbe` requests of 33 rows observing `validateFull` at the clock `2026-11-18T12:00:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`. `dmtool model check` admits all 14 models.
+- `models`: authored by script for FC2b in DM 29.8.0 format under UTC: `BDm10k`, `BDm20`, `BConst`, `BBound`, `BMonth`, `BEra`, `BFar`, `BRng` and `BRng20`, which [`BaseYearSampleControlLocks`](../../A12Kernel/Reference/Dm/BaseYearSampleControlLocks.lean) tabulates, and the single-removal models of the three contradictory ones.
+- `runtime`: `BDm10k`, `BConst` and `BBound` accept no listed document while each single removal accepts one: a filled `MM-dd` draws `datumFormatFalsch` beside `FieldNotFilled` under 10000, and a filled Date compared with `"13.07."` or with `StartOfDateRange(BaseYear)` under -1 faults as a `VALUE_ERROR` without references. `BDm20` accepts `06-15`, `BMonth` the month `01` under 10000, `BEra` the Number `-1`, `BFar` the Number `1000000000`, `BRng` only the empty document, a filled day-and-month range drawing `datumBereichFormatFalsch` under 10000, and `BRng20` both.
+- `local`: the lock agrees with every row's codes and judges each model's answer by Lean alone over the listed documents.
+- `limits`: one zone; one clock; one value per mechanism.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2b-base-year-controls-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2b-base-year-controls-2026-11-18/MANIFEST.sha256) SHA-256 `9cc29101a5b9a6537267b0ee786301f2a6f531feccafddbf2017e5a3dd37986f`.
+
 <a id="src-fc2-year-shift-range"></a>
 #### On kernel 31.3.1 the runtime calendar runs through year 0 and below up to the millisecond range, the year extracts and renders as its year of era, and a filtered overlap scan's lookahead holds in validation, measured 2026-11-14
 
