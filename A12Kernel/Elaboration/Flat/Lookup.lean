@@ -423,6 +423,15 @@ def FlatModel.semanticIndexGroupAtFast? (model : FlatModel) (path : GroupPath) :
   -- The two sides differ only in their match auxiliaries.
   rfl
 
+/-- Every indexed group at or above `path`, outermost first, repeatable or not.
+
+Defined after `semanticIndexGroupAt?_eq_fast` so that its compiled body reads the tables: a `csimp` rewrites
+only code compiled after it, and declared beside `semanticIndexGroupAt?` this kept the scan of every repeatable
+group, which lowering paid per depth of every indexed source, growing with the groups times the operands
+(scaling guard, 2026-11-18). -/
+def FlatModel.semanticIndexGroupsOnPath (model : FlatModel) (path : GroupPath) : List SemanticIndexGroup :=
+  (List.range path.length).filterMap fun depth => model.semanticIndexGroupAt? (path.take (depth + 1))
+
 /-- The repeatable groups whose path is a prefix of `path`, outermost first, those at one path in model
 order. Read by depth rather than filtered from the model's list, because elaborators ask it per operand and
 per rule, and by depth a path's few prefixes are each one table read. A model read from its tree lists a group

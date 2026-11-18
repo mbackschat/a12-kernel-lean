@@ -570,10 +570,6 @@ def FlatModel.semanticIndexGroupAt? (model : FlatModel) (path : GroupPath) : Opt
   | some group => some (.repeatable group)
   | none => (model.nonrepeatableIndexFields.find? (·.1 == path)).map fun (path, field) => .single path field
 
-/-- Every indexed group at or above `path`, outermost first, repeatable or not. -/
-def FlatModel.semanticIndexGroupsOnPath (model : FlatModel) (path : GroupPath) : List SemanticIndexGroup :=
-  (List.range path.length).filterMap fun depth => model.semanticIndexGroupAt? (path.take (depth + 1))
-
 /-- The year the Kernel completes a yearless date fragment with: the declared Base Year, else `2000`
 (read in the Kernel's runtime source, `getBaseYearOrDefault`). With no Base Year declared, a day
 difference over a yearless `MM-dd` value measures a leap default year
