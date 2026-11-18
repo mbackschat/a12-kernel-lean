@@ -183,7 +183,16 @@ A cold reviewer supplements rather than replaces the same-context assessment. Ru
 
 Before the owner carries an upstream proposal, run the review as an implementer's dry run: a fresh agent reads only the proposal at its pinned revision, its pointers and the sibling sources, says how it would meet each gate and emit each output, and reports every statement that cannot be met, allows two readings or contradicts `spec/`, Lean or the Kernel.
 
+Before each dry run the implementer checks the request against the defect classes that blocked earlier rounds (FC1b `lists` and `containing`, FC2b, 2026-11-17 to 2026-11-19), and fixes what it finds:
+- `admission`: every admitted shape or position is a closed list, each member backed by a control or a captured row. A positional admission that cannot be listed so refuses the whole family, and admitting it position by position becomes a follow-on item.
+- `definitions`: each admitted or refused class names the model part it is decided from, and each term in it has one reading in this repository's vocabulary.
+- `bytes`: every output field that changes is listed. Each refusal states its gated feature and detail, its precedence among the request's other refusals and its place in the existing refusal order. The effects on other questions' results, Q3's included, are stated.
+- `mutants`: each mutant names the layer it is planted in, and the named control's expected answer or refusal provably changes.
+- `scope`: each admitted read is either measured or stated as following a named `spec/` account.
+
 The dry run reads the revision the owner carries. A fix that changes what the request admits or refuses, or one of its gates, is dry-run again before hand-off, since Q2's witness form was written in the commit that answered one and reached a12-dmkits unread; a wording-only fix is not, and the proposal's Status line names it unreviewed until the handback. A fix round adds no scope. The dry runs end at a blocker-free run whose fixes are wording-only, or at the second consecutive blocker-free run (owner direction of 2026-11-18).
+
+A repeat dry run reads the whole proposal and its contract section again, but is told the revision of its predecessor. It re-verifies a factual claim, such as a count, hash, control answer or reached class, only where the claim's text or its evidence changed since a round that verified it. It re-derives the implementation plan only where a gate, the wire form or a refusal changed, or the sibling revision moved (owner direction of 2026-11-19).
 
 A dry run's findings change the proposal, and a repartition changes the receiving item's scope line; their round-by-round history belongs in the commit message, never in `PLAN.md`. A proposal's Status line records its draft, sent message and pin until it is deleted. A new or materially changed clean-room mechanism or kernel-oracle/evidence route is also a trigger; the fact that ordinary semantic work is clean-room work is not. Do not pay for a cold review after every routine capsule.
 
