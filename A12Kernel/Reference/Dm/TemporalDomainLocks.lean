@@ -291,7 +291,7 @@ private def baseYearRows (c : Capture) : Option (List (String × Option Bool × 
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
   let codes := prepareCodes world dm
-  let planned := ComputeCapture.planned? dm
+  let planned := ComputeCapture.planned? dm world
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let doc ← (row.getObjVal? "documentInline").toOption
@@ -536,8 +536,6 @@ private def carrierRows (c : Capture) : Option (List (String × Option Bool × B
     (pairs.toArray.qsort (fun a b => a.1 < b.1 || (a.1 == b.1 && !a.2 && b.2))).toList
   let ruleCodes := dm.rules.map (·.errorCode)
   let codes := prepareCodes world dm
-  -- Computations run at the request's clock as the Kernel's did; `planned?`'s default world resolves no
-  -- zone label, so a filter comparing a Date with a `BaseYear` bound would read nothing there.
   let planned := ComputeCapture.planned? dm world
   let checkedRules := dm.rules.mapM fun rule => (checkValidationRule dm language rule world).toOption
   requested.toList.mapM fun row => do

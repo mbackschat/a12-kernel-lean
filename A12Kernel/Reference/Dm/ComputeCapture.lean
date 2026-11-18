@@ -38,8 +38,9 @@ structure PlannedComputations (dm : DmModel) where
   /-- `none` when the model computes nothing. -/
   plan : Option (PreparedMixedComputationPlan dm.flat builtinStringPatternCompiler)
 
-/-- Plan the model's computations in `world`; `none` when the model is not represented. -/
-def planned? (dm : DmModel) (world : World := fixedWorld) : Option (PlannedComputations dm) := do
+/-- Plan the model's computations in `world`; `none` when the model is not represented. A capture's caller
+passes its request's world, since the clock and zone decide `Today`, `BaseYear` bounds and zoned reads. -/
+def planned? (dm : DmModel) (world : World) : Option (PlannedComputations dm) := do
   -- Check the model once for everything elaborated below (`FlatModel.Validity`). The outcome is bound
   -- before the instance so that the compiler cannot copy the check into a loop (LF229).
   let validity := dm.flat.checkValidity

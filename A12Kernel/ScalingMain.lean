@@ -242,8 +242,8 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let read ← fastest repeats text fun text =>
     pure ((parseModelJson text).bind (readModel ·)).toBool
   let .ok dm := (parseModelJson text).bind (readModel ·) | throw (IO.userError "the model does not read")
-  let plan ← fastest repeats dm fun dm => pure (planned? dm).isSome
-  let some planned := planned? dm | throw (IO.userError "the model does not plan")
+  let plan ← fastest repeats dm fun dm => pure (planned? dm fixedWorld).isSome
+  let some planned := planned? dm fixedWorld | throw (IO.userError "the model does not plan")
   let check ← fastest repeats dm fun dm => pure (prepareAcceptance fixedWorld dm).isSome
   let some acceptance := prepareAcceptance fixedWorld dm | throw (IO.userError "the rules do not check")
   let compute ← fastest repeats doc fun doc => pure (leanOutcomesPlanned dm planned doc).isSome
@@ -290,9 +290,9 @@ def phaseOnce (phase : String) (size : Nat) : Option Bool :=
   | .error _ => some false
   | .ok dm => match phase with
     | "read" => some true
-    | "plan" => some (planned? dm).isSome
+    | "plan" => some (planned? dm fixedWorld).isSome
     | "check" => some (prepareAcceptance fixedWorld dm).isSome
-    | "compute" => some ((planned? dm).bind fun planned => leanOutcomesPlanned dm planned (document size)).isSome
+    | "compute" => some ((planned? dm fixedWorld).bind fun planned => leanOutcomesPlanned dm planned (document size)).isSome
     | "validate" => some ((prepareAcceptance fixedWorld dm).bind fun acceptance =>
         acceptance.full (document size)).isSome
     | "selected" => some (selectedRun size == some size)
