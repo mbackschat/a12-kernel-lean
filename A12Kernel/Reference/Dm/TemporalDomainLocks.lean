@@ -558,10 +558,10 @@ private def carrierRows (c : Capture) : Option (List (String × Option Bool × B
 
 /-- Every `empty` row agrees: an omitted-year constant faults where its completion leaves year 1 or the
 millisecond range, and the date-typed `BaseYear` reads 0 beyond ±999999999, as the Kernel's do. From 1 to
-9999, and from 10000 where a stored `MM-dd` reads as empty, every row agrees. One residual remains: Lean
-refuses a document filling a stored `MM` Date or month-only range below 1, and reads one without the
-Kernel's fault beyond 999999999 and where its completion leaves the millisecond range under 292278994.
-The five models whose Kernel runtime fails to load are refused. -/
+9999, and from 10000 where a stored `MM-dd` reads as empty, every row agrees. Every other row is refused:
+Lean has no cell for a stored `MM` Date or month-only range completed below year 1 or past the millisecond
+range, which the Kernel admits while every read completing it faults. So are the five models whose Kernel
+runtime fails to load. -/
 example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson m).bind (readModel ·)).toOption.isNone) ==
     (some [
       [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
@@ -574,10 +574,10 @@ example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson 
       [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
       [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
       [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
-      [("filled", some true, true, some false), ("seeded", some true, true, some false), ("empty", some true, true, some true),
-        ("late", some false, false, some false), ("lateDM", some true, true, some true)],
-      [("filled", some true, false, some false), ("seeded", some true, false, some false), ("empty", some true, true, some true)],
-      [("filled", some true, false, some false), ("seeded", some true, false, some false), ("empty", some true, true, some true)]],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true),
+        ("late", none, false, none), ("lateDM", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)]],
      [true, true, true, true, true])) = true := by
   native_decide
 

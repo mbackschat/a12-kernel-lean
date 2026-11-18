@@ -408,6 +408,12 @@ def resolveYearlessForModel (zoneId : String) (baseYear : Option Int)
             pure (.rejected .dateRangeInvalid)
           else if checksPosition && decide (start.Before CivilDate.gregorianFloor.parts) then
             pure (.rejected .dateRangeTooEarly)
+          -- An endpoint completed below year 1 or past the millisecond `Date`, a month-only finish at its
+          -- month's last day included, is admitted by the Kernel but faults on every read that completes it;
+          -- with no representation for that cell yet, the endpoint is unresolvable and the document refused
+          -- (src-fc2b-base-year-carriers).
+          else if !(profile.constantReached start false && profile.constantReached finish false) then
+            throw (.unresolvableEndpoint (if profile.constantReached start false then finish else start))
           else
             let startValue ← match profile.resolveCompletedDateParts? start with
               | some value => pure value

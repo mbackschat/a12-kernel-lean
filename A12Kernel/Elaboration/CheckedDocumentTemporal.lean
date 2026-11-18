@@ -76,8 +76,11 @@ def canonicalTemporalCell? (model : FlatModel) (declaration : FlatFieldDecl) (st
                 match owner.classifyStoredForModel profile model.baseYear stored with
                 | .presentEmpty => some .presentEmpty
                 | .rejected cause => some (.rejected cause)
-                | .admitted value =>
-                    (value.earliestCivil? model.baseYearOrDefault).bind (canonicalDateCell? model)
+                -- A completion below year 1 or past the millisecond `Date` is admitted by the Kernel but
+                -- faults on every read that completes it; with no representation for that cell yet, it
+                -- resolves to no instant and the document is refused (src-fc2b-base-year-carriers).
+                | .admitted value => (value.earliestCivil? model.baseYearOrDefault).bind fun date =>
+                    if profile.constantReached date.parts false then canonicalDateCell? model date else none
       | .error _, .error _ =>
           if components == TemporalComponents.fullDate then
             (certifyFullDateInputField declaration).toOption.map fun owner =>
