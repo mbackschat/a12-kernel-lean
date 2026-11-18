@@ -327,6 +327,7 @@ public import A12Kernel.Elaboration.NumberToStringComputationRun
 public import A12Kernel.Elaboration.StringToNumberComputationRun
 public import A12Kernel.Elaboration.ScalarComputationRun
 public import A12Kernel.Elaboration.MixedComputationPlan
+public import A12Kernel.Elaboration.MixedComputationKernelOrder
 public import A12Kernel.Elaboration.ScalarComputationRunRelation
 public import A12Kernel.Elaboration.ScalarComputationRunResult
 public import A12Kernel.Elaboration.ScalarComputationFormalInput

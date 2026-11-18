@@ -7,7 +7,7 @@ public import A12Kernel.FieldBuckets
 
 /-! # Shared computation dependency check and authored order
 
-The first helper checks one invariant shared by typed computation families: a step may not read a target owned by a later supplied step. The second puts an authored plan into dependency order by running the earliest authored step that reads no other pending target. Both deliberately say nothing about a step reading its own target; each family must state separately what its checked construction establishes. Neither constructs a graph or erases the family's checked step type.
+The first helper checks one invariant shared by typed computation families: a step may not read a target owned by a later supplied step. The second puts a plan's steps into dependency order by running the earliest supplied step that reads no other pending target. Both deliberately say nothing about a step reading its own target; each family must state separately what its checked construction establishes. Neither constructs a graph or erases the family's checked step type.
 -/
 
 namespace A12Kernel
@@ -40,12 +40,12 @@ def firstReadyComputationStep?
         (firstReadyComputationStep? targetOf references pending rest).map
           fun (ready, remaining) => (ready, step :: remaining)
 
-/-- Run the earliest authored step that reads no other pending target, then repeat. When every
+/-- Run the earliest supplied step that reads no other pending target, then repeat. When every
 pending step reads another pending target, the steps left form or wait on a cycle and stay in
-authored order, where the family's certification reports the first forward read among them.
-Among the orders that run every producer before its readers, the result is the least by authored
-position, compared step by step. Which of those orders the Kernel takes is unmeasured: independent
-steps read nothing of each other, and no retained row separates two of them. -/
+supplied order, where the family's certification reports the first forward read among them.
+Among the orders that run every producer before its readers, the result is the least by supplied
+position, compared step by step. The Kernel takes the least by full name; the DM reader supplies its
+steps already in that order. -/
 def computationAuthoredOrder
     (targetOf : Step → FieldId)
     (references : Step → FieldId → Bool) : Nat → List Step → List Step

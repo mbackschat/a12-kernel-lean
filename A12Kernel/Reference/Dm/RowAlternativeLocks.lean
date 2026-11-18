@@ -104,7 +104,7 @@ example : run [definition "Text" [guarded "\"A\"" "FieldFilled(Gate)"],
     some [("Form/Rows/Gate", "value 1"), ("Form/Rows/Text", "value A")] ∧
     run [definition "Text" [guarded "\"A\"" "GroupFilled(/Form/Rows)"],
       definition "Gate" [guarded "1" "GroupFilled(/Form/Rows)"]] [""] =
-    some [("Form/Rows/Text", "value A"), ("Form/Rows/Gate", "value 1")] := by native_decide
+    some [("Form/Rows/Gate", "value 1"), ("Form/Rows/Text", "value A")] := by native_decide
 
 private def boxDefinition (target value : String) : DmComputation :=
   { definition target [guarded value "GroupFilled(/Form/Rows/Box)"] with

@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-17-02"></a>
+### SPEC-2026-11-17-02 — Computed fields run in the least topological order by full name, measured
+
+- `status`: pending
+- `canonical`: [spec/09 §1.1](../spec/09-computations.md#11-group-derived-scheduling-dependencies)'s run-order paragraph.
+- `delta`: Adds that, among computed fields whose required producers have run, the Kernel runs the one with the least full name in Java's `String` order, not the next in model order, and a field waiting on a producer holds back no other; a pair the conditional rule leaves unordered observes it.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [self-group checkpoint](sources/fc1b-computation-table-probes.md#src-fc1b-table-self-group): `QSelf` against `QSelfB`, which differ only in the producer's name; `QSelfDeep`, `QSelfDeepRule` and `QSelfFlat`, which only the full name orders alike; `QOrderKahn`, which a depth-first sort by name would order otherwise.
+- `acceptance`: a12-dmkits' interpreter agrees with the Kernel's computed outcomes on every row of the self-group capture's run-order models: the six `QSelf` models, `QSelfDeep`, `QSelfDeepRule`, `QSelfFlat` and `QOrderKahn`.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-17-01"></a>
 ### SPEC-2026-11-17-01 — An operand list is scanned in authored order, one star after the other, measured
 

@@ -1,0 +1,507 @@
+{
+ "header": {
+  "id": "QSelfOkE_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QSelfOkE_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Dst",
+     "name": "Dst",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Dst/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/E",
+        "name": "E",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/E5",
+        "name": "E5",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EComp",
+        "name": "EComp",
+        "Computation": {
+         "computedFieldRelPath": "../E",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Aux/Sub/C] >= 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Dst/Z] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/E5Comp",
+        "name": "E5Comp",
+        "Computation": {
+         "computedFieldRelPath": "../E5",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Aux/Sub)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Dst/Z] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "E5Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/EGuard",
+        "name": "EGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/EGuardS",
+        "name": "EGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/EAlt1",
+        "name": "EAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/EAlt2",
+        "name": "EAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/EAlt1S",
+        "name": "EAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/EAlt2S",
+        "name": "EAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Dst/ETgtS",
+        "name": "ETgtS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EGuardComp",
+        "name": "EGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EGuardSComp",
+        "name": "EGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[/Dst/EGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EAlt1Comp",
+        "name": "EAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../EAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Aux/Sub/C] >= 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EAlt2Comp",
+        "name": "EAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../EAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Dst/Z] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EAlt1SComp",
+        "name": "EAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../EAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[/Dst/EAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/EAlt2SComp",
+        "name": "EAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../EAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[/Dst/EAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Dst/ETgtSComp",
+        "name": "ETgtSComp",
+        "Computation": {
+         "computedFieldRelPath": "../ETgtS",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(/Dst/E)",
+           "operation": "2"
+          },
+          {
+           "precondition": "FieldNotFilled(/Dst/E)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ETgtSComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Aux",
+     "name": "Aux",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Aux/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Aux/Sub",
+        "name": "Sub",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Aux/Sub/C",
+           "name": "C",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Aux/Sub/CComp",
+           "name": "CComp",
+           "Computation": {
+            "computedFieldRelPath": "../C",
+            "computationAlternatives": [
+             {
+              "precondition": "GroupFilled(/Aux)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "CComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Aux/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Aux/YGuarded",
+        "name": "YGuarded",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Aux)",
+           "operation": "3"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YGuarded"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Aux/YPlain",
+        "name": "YPlain",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Aux)",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YPlain"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -59,25 +59,25 @@ namespace A12Kernel.Dm.ComputationTableContainingLocks
 open Lean ComputeCapture ComputationTableControlLocks
 
 /-- One document's outcome at `pointer`, if any. -/
-private def valueAt (outcomes : List ComputedOutcome) (pointer : String) : Option String :=
+def valueAt (outcomes : List ComputedOutcome) (pointer : String) : Option String :=
   (outcomes.find? (·.pointer == pointer)).map (·.outcome)
 
 /-- Each document's outcomes below `root`, renamed below `Probe/`, as the control judge reads its probes. -/
-private def under (all : List (List ComputedOutcome)) (root : String) : List (List ComputedOutcome) :=
+def under (all : List (List ComputedOutcome)) (root : String) : List (List ComputedOutcome) :=
   all.map (·.filterMap fun o =>
     if o.pointer.startsWith root then some { o with pointer := "Probe/" ++ (o.pointer.drop root.length).toString }
     else none)
 
-/-- Whether a replay's probes read, document by document, what `QContain`'s own target at `truth` shows: its
-guard and second alternative known-true, its first known-true exactly where the target holds 1, its status
+/-- Whether a replay's probes read, document by document, what the original target at `truth` shows: its
+guard and every later alternative known-true, its first known-true exactly where the target holds 1, its status
 probe reporting the target filled where it holds a value, and, for a replay that drops the target, its copy
 holding the target's value. -/
-private def faithful (original replay : List (List ComputedOutcome)) (target truth : String) (copied : Bool) :
-    Bool :=
+def faithful (original replay : List (List ComputedOutcome)) (target truth : String) (copied : Bool)
+    (alternatives : Nat := 2) : Bool :=
   original.length == replay.length && (original.zip replay).all fun (o, r) =>
     stateOf r s!"{target}Guard" == some .knownTrue &&
     stateOf r s!"{target}Alt1" == some (if valueAt o truth == some "value 1" then .knownTrue else .fallsThrough) &&
-    stateOf r s!"{target}Alt2" == some .knownTrue &&
+    (List.range (alternatives - 1)).all (fun i => stateOf r s!"{target}Alt{i + 2}" == some .knownTrue) &&
     (!copied || valueAt r s!"Probe/{target}Copy" == valueAt o truth) &&
     valueAt r s!"Probe/{target}TgtS" == some (if (valueAt o truth).isSome then "value 2" else "value 1")
 

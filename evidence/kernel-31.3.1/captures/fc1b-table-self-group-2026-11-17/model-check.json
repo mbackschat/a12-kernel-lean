@@ -1,0 +1,89 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QSelfCY.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfYC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfAuxCY.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfAuxYC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfBCY.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfBYC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfOkCY.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfOkYC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfOkE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfOkE5.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfOkC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfDeep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfDeepRule.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QSelfFlat.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QOrderKahn.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

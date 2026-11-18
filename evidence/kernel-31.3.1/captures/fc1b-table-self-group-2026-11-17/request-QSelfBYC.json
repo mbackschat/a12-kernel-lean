@@ -1,0 +1,45 @@
+{
+ "model": "QSelfBYC.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "emptyAux",
+   "documentInline": {
+    "Aux": {}
+   }
+  },
+  {
+   "name": "emptySub",
+   "documentInline": {
+    "Aux": {
+     "Sub": {}
+    }
+   }
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "Aux": {
+     "A": 1
+    }
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "Dst": {
+     "Z": 1
+    }
+   }
+  }
+ ]
+}

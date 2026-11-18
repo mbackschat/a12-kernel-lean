@@ -17,7 +17,8 @@ kind needs both at once, so this plan composes them rather than choosing one: ev
 checked family and evaluator, and the plan owns only the order and what a step reads.
 
 **The order** is the shared authored-order rule (`computationAuthoredOrder`), so a step runs after
-its required producer dependencies, with independent steps in authored order.
+its required producer dependencies, with independent steps in supplied order, which the DM reader makes the
+Kernel's full-name order.
 
 **What a step reads** is one overlay, the rule both component plans already apply: a completed
 target at its exact address through the cell its outcome reads back as, every other address of a

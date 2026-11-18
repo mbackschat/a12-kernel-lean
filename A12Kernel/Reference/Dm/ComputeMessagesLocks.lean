@@ -71,12 +71,12 @@ private def cleared (targets : List String) : List ComputedOutcome :=
 
 /-- Both targets clear, but only the one whose no-instant label is reached before the invalid `Clock` reports; the
 invalid operand and token report at their own cells. -/
-example : (run "bad" "Z" == some (cleared ["Left", "Right", "Hit"],
+example : (run "bad" "Z" == some (cleared ["Hit", "Left", "Right"],
     [{ pointer := "Form/Clock", code := "datumFormatFalsch" }, { pointer := "Form/Kind", code := "stringFalschesMuster" },
       { pointer := "Form/Left", code := "berechnungsWertFehler" }])) = true := by native_decide
 
 /-- A valid `Clock` lets both orders reach the label, and a computed instance carries no message. -/
-example : (run "10:00:00" "A" == some (cleared ["Left", "Right"] ++ [{ pointer := "Form/Hit", outcome := "value 1" }],
+example : (run "10:00:00" "A" == some ([{ pointer := "Form/Hit", outcome := "value 1" }] ++ cleared ["Left", "Right"],
     [{ pointer := "Form/Left", code := "berechnungsWertFehler" },
       { pointer := "Form/Right", code := "berechnungsWertFehler" }])) = true := by native_decide
 

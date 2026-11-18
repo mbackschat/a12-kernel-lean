@@ -95,10 +95,11 @@ def scan (states : List PreconditionState) : ScanResult :=
   | some (_, _) => .aborts
   | none => .noSelection
 
-/-- One document's guard state and alternative states for `table`'s two alternatives. -/
-private def statesAt (outcomes : List ComputedOutcome) (table : String) :
+/-- One document's guard state and alternative states for `table`'s alternatives, two unless stated. -/
+private def statesAt (outcomes : List ComputedOutcome) (table : String) (alternatives : Nat := 2) :
     Option (PreconditionState × List PreconditionState) := do
-  pure (← stateOf outcomes s!"{table}Guard", ← [1, 2].mapM fun i => stateOf outcomes s!"{table}Alt{i}")
+  pure (← stateOf outcomes s!"{table}Guard",
+    ← (List.range alternatives).mapM fun i => stateOf outcomes s!"{table}Alt{i + 1}")
 
 /-- A table's answers over the listed documents, judged by Lean alone. -/
 structure Answers where
@@ -107,7 +108,7 @@ structure Answers where
   guarded : Bool
   /-- Per alternative, in table order: some document's scan selects it. -/
   selected : List Bool
-  /-- Some document makes both alternatives known-true. -/
+  /-- Some document makes both alternatives known-true; false for a lone alternative, which has no pair. -/
   overlap : Bool
   /-- Some document is guarded while every alternative falls through cleanly, no poisoned read reached. -/
   gap : Bool
@@ -117,12 +118,13 @@ structure Answers where
 
 /-- `table`'s answers over the documents' computed outcomes; `none` when a probe reports a status no
 probe yields. -/
-@[no_expose] def answersOver (outcomes : List (List ComputedOutcome)) (table : String) : Option Answers := do
-  let states ← outcomes.mapM (statesAt · table)
+@[no_expose] def answersOver (outcomes : List (List ComputedOutcome)) (table : String) (alternatives : Nat := 2) :
+    Option Answers := do
+  let states ← outcomes.mapM (statesAt · table alternatives)
   pure {
     guarded := states.any (·.1 == .knownTrue)
-    selected := [1, 2].map fun i => states.any (scan ·.2 == .selects i)
-    overlap := states.any (·.2.all (· == .knownTrue))
+    selected := (List.range alternatives).map fun i => states.any (scan ·.2 == .selects (i + 1))
+    overlap := alternatives ≥ 2 && states.any (·.2.all (· == .knownTrue))
     gap := states.any fun (guard, alternatives) => guard == .knownTrue && scan alternatives == .noSelection
     aborts := states.any (scan ·.2 == .aborts) }
 

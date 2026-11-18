@@ -170,57 +170,57 @@ private def extensibleComponents (repeated : Bool) (values : List String) (arity
   pure (outcomes.map (fun outcome => outcome.pointer ++ ":" ++ outcome.outcome), messages)
 
 example : extensibleComponents false ["+1"] = some (
-    ["Form/D:value 2000-02-01", "Form/T:value 01:00:00", "Form/N:value 1", "Form/H:value 1"],
+    ["Form/D:value 2000-02-01", "Form/N:value 1", "Form/T:value 01:00:00", "Form/H:value 1"],
     [["Form/C:VALUE_ERROR"], ["Form/C:VALUE_ERROR"]]) := by native_decide
 
 example : extensibleComponents true ["+1", "2"] = some (
     ["Form/Rows/D:value 2000-02-01", "Form/Rows[2]/D:value 2000-02-02",
-     "Form/Rows/T:value 01:00:00", "Form/Rows[2]/T:value 02:00:00",
-     "Form/Rows/N:value 1", "Form/Rows[2]/N:value 2", "Form/Rows/H:value 1", "Form/Rows[2]/H:value 2"],
+     "Form/Rows/N:value 1", "Form/Rows[2]/N:value 2",
+     "Form/Rows/T:value 01:00:00", "Form/Rows[2]/T:value 02:00:00", "Form/Rows/H:value 1", "Form/Rows[2]/H:value 2"],
     [["Form/Rows/C:VALUE_ERROR"], ["Form/Rows/C:VALUE_ERROR"]]) := by native_decide
 
 example : extensibleComponents false [""] = some (
-    ["Form/D:cleared", "Form/T:cleared", "Form/N:value 0", "Form/H:value 0"], [[], []]) ∧
+    ["Form/D:cleared", "Form/N:value 0", "Form/T:cleared", "Form/H:value 0"], [[], []]) ∧
     extensibleComponents false ["x"] = some (
-    ["Form/D:cleared", "Form/T:cleared", "Form/N:cleared", "Form/H:cleared"],
+    ["Form/D:cleared", "Form/N:cleared", "Form/T:cleared", "Form/H:cleared"],
     [["Form/C:VALUE_ERROR"], ["Form/C:VALUE_ERROR"]]) ∧
     extensibleComponents false ["123"] = some (
-    ["Form/D:cleared", "Form/T:cleared", "Form/N:cleared", "Form/H:cleared"], [[], []]) := by native_decide
+    ["Form/D:cleared", "Form/N:cleared", "Form/T:cleared", "Form/H:cleared"], [[], []]) := by native_decide
 
 example : extensibleComponents false [".5"] = some (
-    ["Form/D:cleared", "Form/T:value 00:00:00", "Form/N:value 0", "Form/H:value 0"], [[], []]) ∧
+    ["Form/D:cleared", "Form/N:value 0", "Form/T:value 00:00:00", "Form/H:value 0"], [[], []]) ∧
     extensibleComponents false ["١"] = extensibleComponents false ["+1"] ∧
     extensibleComponents false ["+1"] 2 = extensibleComponents false ["+1"] := by native_decide
 
 example : (extensibleComponents false ["+1"] 4).map (·.1) = some (
-    ["Form/D:value 2001-02-01", "Form/T:value 01:00:00", "Form/N:value 1", "Form/H:value 1"]) := by native_decide
+    ["Form/D:value 2001-02-01", "Form/N:value 1", "Form/T:value 01:00:00", "Form/H:value 1"]) := by native_decide
 
 example : (extensibleComponents false ["123"] 3 "x" "x").map (·.2) =
     some [["Form/C:VALUE_ERROR"], ["Form/C:VALUE_ERROR"]] := by native_decide
 
 example : extensibleComponents true ["2", "x"] = some (
     ["Form/Rows/D:value 2000-02-02", "Form/Rows[2]/D:cleared",
-     "Form/Rows/T:value 02:00:00", "Form/Rows[2]/T:cleared",
-     "Form/Rows/N:value 2", "Form/Rows[2]/N:cleared", "Form/Rows/H:value 2", "Form/Rows[2]/H:cleared"],
+     "Form/Rows/N:value 2", "Form/Rows[2]/N:cleared",
+     "Form/Rows/T:value 02:00:00", "Form/Rows[2]/T:cleared", "Form/Rows/H:value 2", "Form/Rows[2]/H:cleared"],
     [["Form/Rows/C:VALUE_ERROR"], ["Form/Rows/C:VALUE_ERROR"]]) := by native_decide
 
 /-- Year 2e9 lies above the constructor calendar's largest year, so the Date is unreal; year 3e8 is a real
 label whose midnight leaves the millisecond range, so constructing it fails as a non-numeric component does
 (spec/05 §3.1). -/
 example : extensibleComponents false ["+1"] 3 "2e9" = some (
-      ["Form/D:cleared", "Form/T:value 01:00:00", "Form/N:value 0", "Form/H:value 1"],
+      ["Form/D:cleared", "Form/N:value 0", "Form/T:value 01:00:00", "Form/H:value 1"],
       [[], ["Form/C:VALUE_ERROR"]]) ∧
     extensibleComponents false ["+1"] 3 "3e8" = some (
-      ["Form/D:cleared", "Form/T:value 01:00:00", "Form/N:cleared", "Form/H:value 1"],
+      ["Form/D:cleared", "Form/N:cleared", "Form/T:value 01:00:00", "Form/H:value 1"],
       [["Form/C:VALUE_ERROR"], ["Form/C:VALUE_ERROR"]]) := by native_decide
 
 example : extensibleComponents false ["+1"] 3 "2e8" = some (
-    ["Form/D:errored +200000000-02-01", "Form/T:value 01:00:00", "Form/N:cleared", "Form/H:value 1"],
+    ["Form/D:errored +200000000-02-01", "Form/N:cleared", "Form/T:value 01:00:00", "Form/H:value 1"],
     [[], ["Form/C:VALUE_ERROR"]]) := by native_decide
 
 example : [(".5", "1"), ("-0", "2")].all (fun (century, day) =>
     (extensibleComponents false [day] 4 "2e3" "0" century).map (·.1) == some (
-      ["Form/D:cleared", "Form/T:value 0" ++ day ++ ":00:00", "Form/N:value 0", "Form/H:value " ++ day])) := by native_decide
+      ["Form/D:cleared", "Form/N:value 0", "Form/T:value 0" ++ day ++ ":00:00", "Form/H:value " ++ day])) := by native_decide
 
 private def completedLiteralResult (year : Int) (phase : Phase) (source : String) :
     Option (TemporalComponents × SimpleComparisonOperand ScalarTemporalValue) := do

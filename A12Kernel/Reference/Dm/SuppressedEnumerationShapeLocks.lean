@@ -102,24 +102,22 @@ example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A"
       ("Form/Lines[2]/LOut2", "errored Z"),
       ("Form/Lines/LOut3", "errored 9x"),
       ("Form/Lines[2]/LOut3", "errored Zx"),
-      ("Form/Supply/SOut1", "value 9"),
-      ("Form/Supply[2]/SOut1", "cleared"),
-      ("Form/Supply[2]/SOut2", "cleared"),
       ("Form/OutA", "value 9"),
       ("Form/OutB", "value 9"),
       ("Form/OutC", "value 9"),
       ("Form/OutD", "value 9"),
       ("Form/OutE", "value 9"),
       ("Form/OutF", "value 9"),
-      ("Form/OutG", "value 9")] := by
+      ("Form/OutG", "value 9"),
+      ("Form/Supply/SOut1", "value 9"),
+      ("Form/Supply[2]/SOut1", "cleared"),
+      ("Form/Supply[2]/SOut2", "cleared")] := by
   native_decide
 
 -- A declared value's label on every shape errors the target with that text; `FieldValueAsString` offers the Number's text.
 example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A","OutF":"A","OutG":"A","OutI":"A","Text":"Alpha","Text2":"","Wide":"B","Count":"5","Cats":[{"Key":"k1","Code":"Alpha"}],"Lines":[{"LOut1":"A","LOut2":"A","LOut3":"A","LText":"Alpha"}],"Demand":[{"Dept":"d1","DLabel":"Alpha","DCode":"B"}],"Supply":[{"Dept":"d1","SOut1":"A","SOut2":"A"}]}}"# = some [("Form/Lines/LOut1", "errored Alpha"),
       ("Form/Lines/LOut2", "errored Alpha"),
       ("Form/Lines/LOut3", "errored Alphax"),
-      ("Form/Supply/SOut1", "errored Alpha"),
-      ("Form/Supply/SOut2", "errored B"),
       ("Form/OutA", "errored Alpha"),
       ("Form/OutB", "errored Alpha"),
       ("Form/OutC", "errored Alpha"),
@@ -127,15 +125,15 @@ example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A"
       ("Form/OutE", "errored Alpha"),
       ("Form/OutF", "errored 5"),
       ("Form/OutG", "errored Alpha"),
-      ("Form/OutI", "errored B")] := by
+      ("Form/OutI", "errored B"),
+      ("Form/Supply/SOut1", "errored Alpha"),
+      ("Form/Supply/SOut2", "errored B")] := by
   native_decide
 
 -- An undeclared text on every shape errors the target with that text.
 example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A","OutF":"A","OutG":"A","OutI":"A","Text":"Z","Text2":"","Wide":"B","Count":"77","Cats":[{"Key":"k1","Code":"Z"}],"Lines":[{"LOut1":"A","LOut2":"A","LOut3":"A","LText":"Z"}],"Demand":[{"Dept":"d1","DLabel":"Z","DCode":"B"}],"Supply":[{"Dept":"d1","SOut1":"A","SOut2":"A"}]}}"# = some [("Form/Lines/LOut1", "errored Z"),
       ("Form/Lines/LOut2", "errored Z"),
       ("Form/Lines/LOut3", "errored Zx"),
-      ("Form/Supply/SOut1", "errored Z"),
-      ("Form/Supply/SOut2", "errored B"),
       ("Form/OutA", "errored Z"),
       ("Form/OutB", "errored Z"),
       ("Form/OutC", "errored Z"),
@@ -143,15 +141,15 @@ example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A"
       ("Form/OutE", "errored Z"),
       ("Form/OutF", "errored 77"),
       ("Form/OutG", "errored Z"),
-      ("Form/OutI", "errored B")] := by
+      ("Form/OutI", "errored B"),
+      ("Form/Supply/SOut1", "errored Z"),
+      ("Form/Supply/SOut2", "errored B")] := by
   native_decide
 
 -- Empty sources clear every target but a concatenation with a literal part, whose `"x"` the target refuses.
 example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A","OutF":"A","OutG":"A","OutI":"A","Lines":[{"LOut1":"A","LOut2":"A","LOut3":"A"}],"Supply":[{"Dept":"d1","SOut1":"A","SOut2":"A"}]}}"# = some [("Form/Lines/LOut1", "cleared"),
       ("Form/Lines/LOut2", "cleared"),
       ("Form/Lines/LOut3", "errored x"),
-      ("Form/Supply/SOut1", "cleared"),
-      ("Form/Supply/SOut2", "cleared"),
       ("Form/OutA", "cleared"),
       ("Form/OutB", "cleared"),
       ("Form/OutC", "cleared"),
@@ -159,7 +157,9 @@ example : run r#"{"Form":{"OutA":"A","OutB":"A","OutC":"A","OutD":"A","OutE":"A"
       ("Form/OutE", "cleared"),
       ("Form/OutF", "cleared"),
       ("Form/OutG", "cleared"),
-      ("Form/OutI", "cleared")] := by
+      ("Form/OutI", "cleared"),
+      ("Form/Supply/SOut1", "cleared"),
+      ("Form/Supply/SOut2", "cleared")] := by
   native_decide
 
 -- First-filled scans skip an empty earlier member and judge the one they select: a later Enumeration member's undeclared `B` errors the target rather than falling through.

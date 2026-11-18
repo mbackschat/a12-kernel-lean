@@ -9,6 +9,7 @@ public import A12Kernel.Reference.Dm.LowerRows
 public import A12Kernel.Elaboration.RepeatableNumberPlan
 public import A12Kernel.Elaboration.MixedComputationExecution
 public import A12Kernel.Elaboration.ComputationNumericGuard
+public import A12Kernel.Elaboration.MixedComputationKernelOrder
 
 @[expose] public section
 
@@ -750,8 +751,8 @@ its result, whose message channel is scoped by that plan. -/
 def runCheckedComputations (world : World) (prepared : PreparedFlatStringContext model compilePattern)
     (checked : CheckedDocument model) (lowered : List (LoweredComputation model)) :
     Lowering (CheckedMixedComputationPlan model compilePattern × MixedComputationCheckedResult) := do
-  let steps := lowered.map (·.toMixedStep compilePattern)
-  let plan ← elaborated "ComputationPlan" (certifyAuthoredMixedComputationPlan steps)
+  let plan ← elaborated "ComputationPlan"
+    (certifyAuthoredMixedComputationPlan (kernelOrderedSteps (lowered.map (·.toMixedStep compilePattern))))
   let result ← elaborated "ComputationRun" (plan.executeResultWithFormalInputs world prepared.patterns checked)
   pure (plan, result)
 
@@ -761,8 +762,8 @@ document cost steps² and fields² × steps per document ([performance programme
 A selection that does not bind is refused as `runCheckedComputations` refuses it. -/
 def planLoweredComputations (lowered : List (LoweredComputation model)) :
     Lowering (PreparedMixedComputationPlan model compilePattern) := do
-  let steps := lowered.map (·.toMixedStep compilePattern)
-  let plan ← elaborated "ComputationPlan" (certifyAuthoredMixedComputationPlan steps)
+  let plan ← elaborated "ComputationPlan"
+    (certifyAuthoredMixedComputationPlan (kernelOrderedSteps (lowered.map (·.toMixedStep compilePattern))))
   elaborated "ComputationRun" (plan.prepare.mapError
     (ComputationFormalInputRunFault.formalInput (Cause := MixedComputationPlanFault)))
 

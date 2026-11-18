@@ -171,26 +171,26 @@ example : computed (staffing
     [[("Department", "A"), ("Headcount", "1"), ("Note", "x"), ("Due", "2026-09-01")] ++ outs,
      [("Department", "B"), ("Note", "ab")] ++ outs,
      [("Department", "C"), ("Headcount", "3"), ("Note", "yy"), ("Due", "2026-12-01")] ++ outs]) = some (
-    changes "Own" ["value 11", "value 20", "value 3"] ++
     changes "Cross" ["value 11", "value 20", "cleared"] ++
-    changes "Partner" ["value 11", "value 20", "cleared"] ++
-    changes "Temporal" ["value 11", "cleared", "cleared"] ++
     changes "Member" ["value 11", "cleared", "cleared"] ++
-    changes "Root" ["value 11", "value 20", "value 3"]) := by native_decide
+    changes "Own" ["value 11", "value 20", "value 3"] ++
+    changes "Partner" ["value 11", "value 20", "cleared"] ++
+    changes "Root" ["value 11", "value 20", "value 3"] ++
+    changes "Temporal" ["value 11", "cleared", "cleared"]) := by native_decide
 
 -- A partner row holding only its key is present content; an empty partner Date decides no comparison.
 example : computed (staffing
     [[("Department", "A")], [("Department", "B"), ("Stamp", "2026-01-01"), ("Kind", "a")]]
     [[("Department", "A")] ++ outs, [("Department", "B"), ("Headcount", "2"), ("Due", "2026-02-01")] ++ outs]
     [("PlanName", "P")]) = some (
-    changes "Own" ["value 0", "value 2"] ++ changes "Cross" ["cleared", "value 2"] ++
-    changes "Partner" ["value 0", "value 2"] ++ changes "Temporal" ["cleared", "cleared"] ++
-    changes "Member" ["cleared", "value 2"] ++ changes "Root" ["value 0", "value 2"]) := by native_decide
+    changes "Cross" ["cleared", "value 2"] ++ changes "Member" ["cleared", "value 2"] ++
+    changes "Own" ["value 0", "value 2"] ++ changes "Partner" ["value 0", "value 2"] ++
+    changes "Root" ["value 0", "value 2"] ++ changes "Temporal" ["cleared", "cleared"]) := by native_decide
 
 example : computed (Json.mkObj [("Staffing", Json.mkObj [("Supply", Json.arr #[
     row ([("Department", "A"), ("Headcount", "5"), ("Note", "x")] ++ outs)])])]) = some (
-    changes "Own" ["value 5"] ++ changes "Cross" ["cleared"] ++ changes "Partner" ["cleared"] ++
-    changes "Temporal" ["cleared"] ++ changes "Member" ["cleared"] ++ changes "Root" ["value 5"]) := by
+    changes "Cross" ["cleared"] ++ changes "Member" ["cleared"] ++ changes "Own" ["value 5"] ++
+    changes "Partner" ["cleared"] ++ changes "Root" ["value 5"] ++ changes "Temporal" ["cleared"]) := by
   native_decide
 
 -- A negative read of the target's own group is a reference to the computed field.

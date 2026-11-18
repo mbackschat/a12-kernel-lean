@@ -151,7 +151,7 @@ example : groupGuardRun false .number .splitGuardFirst = some (.outcomes ["clear
     groupGuardRun true .number .splitGuardFirst = some (.outcomes ["value 1", "value 1"]) ∧
     groupGuardRun true .number .splitPlainFirst = some (.outcomes ["value 1", "value 2"]) := by native_decide
 example : groupGuardRun true .string .splitGuardFirst = some (.outcomes ["value 1", "value ready"]) ∧
-    groupGuardRun true .string .splitPlainFirst = some (.outcomes ["value fallback", "value 1"]) := by native_decide
+    groupGuardRun true .string .splitPlainFirst = some (.outcomes ["value 1", "value fallback"]) := by native_decide
 
 private def standaloneGroupPlans (stringTargets : Bool) : Option Bool := do
   let kind := if stringTargets then FieldKind.string else .number { scale := 0, signed := true }
