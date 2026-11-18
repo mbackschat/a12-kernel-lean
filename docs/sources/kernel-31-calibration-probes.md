@@ -757,6 +757,16 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/MANIFEST.sha256) SHA-256 `3fb50acf5b10ad793b6112ac7cf687e6c037f925576c6eaafe8cce7dfc071bbb`.
 - `limits`: partial validation is unmeasured.
 
+<a id="src-fc3b-index-default-reads"></a>
+#### On kernel 31.3.1 validation's readers see a staged index default, measured 2026-11-19
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; one `:adapter:kernelProbe` request of 9 rows at the clock `2026-11-19T12:00:00.700Z` observing `validateFull` and `compute`, both engines agreeing on every row, `source.state: CLEAN`; the model passes `model check`.
+- `models`: in `DGoal` a non-repeatable group `N` and a repeatable group `R` each nominate an Enumeration index `K` of `A` and `B` with the `sValue` `A`, beside a field `V` and a field `Echo` computed as `[K]` (`EchoComp`, `REchoComp`); its rules fire on `FieldNotFilled(N/K)` (`GN`) and on `NumberOfFilledFields(R*/K) == 0` (`GR`).
+- `runtime`: in `N`, a stored `Echo` of `B` fires `EchoComp` beside an empty key and `A` does not, also where `Echo` is `N`'s only content, while an explicit key `B` matches it; `GN` fires only where `N` has no instance. `GR` fires in every document without an `R` row, not over a lone row with an empty key, and not over two rows with empty keys, which each draw `mandatoryField`.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes, acceptance and computed outcomes, without a Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/MANIFEST.sha256) SHA-256 `d514161b768fe9c974b50a244fbfe498b022a87dee6f5a28eaccb1b0e92c1d1c`.
+- `limits`: partial validation, other readers of the default and a non-repeatable nomination under a starred count are unmeasured.
+
 <a id="src-fc3-keyed-runtime"></a>
 #### On kernel 31.3.1 a keyed read in each consumer family reads a match through a compromised column and an unmatched key as empty or UNKNOWN, measured 2026-11-14
 

@@ -1,0 +1,111 @@
+{
+ "model": "DGoal.json",
+ "clock": "2026-11-19T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "nV",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "nEchoA",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x",
+      "Echo": "A"
+     }
+    }
+   }
+  },
+  {
+   "name": "nEchoB",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x",
+      "Echo": "B"
+     }
+    }
+   }
+  },
+  {
+   "name": "nEchoOnly",
+   "documentInline": {
+    "P": {
+     "N": {
+      "Echo": "B"
+     }
+    }
+   }
+  },
+  {
+   "name": "noN",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "nKB",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "B",
+      "Echo": "B"
+     }
+    }
+   }
+  },
+  {
+   "name": "rLone",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rTwo",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rLoneKB",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "B"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

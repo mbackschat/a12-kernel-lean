@@ -202,6 +202,31 @@ example : ComputeCapture.agreed
     (include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/artifact-DComp.json") = true := by
   native_decide
 
+private def defaultReads : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/DGoal.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/request-DGoal.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/artifact-DGoal.json" }
+
+/-- The [default reads capture](../../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/MANIFEST.sha256)
+reads a staged default `A` three ways. The computation's generated validation rule compares a stored
+`Echo` with it: `B` fires `EchoComp` and `A` does not, also where `Echo` is `N`'s only content
+(`nEchoOnly`), while an explicit key `B` (`nKB`) matches `B`. `FieldNotFilled(N/K)` counts the default as
+filled and fires only where `N` has no instance. The starred count `NumberOfFilledFields(R*/K) == 0` counts
+a lone row's default (`rLone`); two rows with empty keys draw their mandatory findings and leave it unfired
+(`rTwo`). Codes, acceptance and computed outcomes agree with the Kernel on every row. -/
+example : (codeRows defaultReads).map (·.map fun (n, k, l) => (n, k, k == l)) =
+    some [("nV", ["GR"], true), ("nEchoA", ["GR"], true), ("nEchoB", ["EchoComp", "GR"], true),
+      ("nEchoOnly", ["EchoComp", "GR"], true), ("noN", ["GN", "GR"], true), ("nKB", ["GR"], true),
+      ("rLone", ["GN"], true), ("rTwo", ["GN", "mandatoryField", "mandatoryField"], true),
+      ("rLoneKB", ["GN"], true)] := by
+  native_decide
+
+example : (SampleAcceptanceCapture.agreed defaultReads.model defaultReads.request defaultReads.artifact).isSome := by
+  native_decide
+
+example : ComputeCapture.agreed defaultReads.model defaultReads.request defaultReads.artifact = true := by
+  native_decide
+
 /-! ## Empty rows
 
 The [empty-row capture](../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/MANIFEST.sha256) reads
