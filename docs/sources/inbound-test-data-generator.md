@@ -2,6 +2,17 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-18c"></a>
+## Reviewed the 2026-11-18 FC1b `admission` handback: Q3 over authored rules, suppressed codes and Confirm targets passes gates 1 to 4 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261118T195726Z-fc1b-admission-final-handback`, posted on the owner's agent channel, with its canonical letter, SHA-256 `1ff0b9caf8d328523ee0506e5a4aaa58bd9f0635ad8c91200935021a101f4ce6`, and its unpacked bundle, manifest SHA-256 `0743642d83f044477536504fcf6f98f2f743320d6e65c82d2a002d290285c12d`, all 5,653 entries verified and none unlisted, kept as no file here.
+- `revision`: a12-dmkits `ce5f68b01ce678654911a6aeef11036d8467703f`, read with `git` only, descending from the implementation `912fd3f6098bba763f9986bf07080e52873bde20` and the interpreter correction `3029d19757adae1b3c8461eda49e8df10e908c82`, whose interpreter sources it keeps unchanged. Its successor `4ae5c85177515d23e77717fe4d43040e71f9a783` adds the retained evidence, manifest SHA-256 `6e4f8e39c7f3ca5773e30523fc51dfebf7b28090b8dc6459f573ec959ddba407`, and one documentation file, and changes no code. Every Q3 result names the contract a12-kernel-lean `e7abb06df658cc5d8c01a18f0b825cb582fd4600`; the generator's own results keep FC11's.
+- `answers`: all 42 gate-1 answers equal the request's table for the seven `QAdmit` targets. No construct is refused under `interpreterSupport` among the controls and their witnesses.
+- `oracle`: kernel 31.3.1, both strategies, re-run here for all 26 witnesses on their targets' derived models on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each holds its relation through the replay's guard, alternative and target-status probes, both engines agree, and every computed outcome equals the bundle's. Lean's replay agrees with the Kernel on all 4,680 compared lines.
+- `gates`: gate 3's interpreter outcomes at `ce5f68b01`, compared here with the capture's artifacts at `e7abb06df`, which its audit hashes match for all 15 models, equal both engines' on all 452 computation rows, outcomes and operand errors alike, and on `QIndex`'s 163 validation rows. Gate 4's six mutants are each killed by their named control, their logs in the bundle. The two unguarded seams are answered as the request asks: Q3 judges an authored rule by the Kernel model check alone, and each replay probe carries its source's effective suppression preamble.
+- `limits`: the letter's invalid-operand observation on `GateDefault`, a leading-space `V` beside the empty defaulted key `K`, lies outside the request's searched documents. Re-measured here, it shows Lean departing from the Kernel as well ([invalid operand](fc1b-computation-table-probes.md#src-fc1b-admission-invalid-operand)).
+- `adopted`: no semantic change here; the interpreter correction is [SPEC-2026-11-14-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04)'s admission portion, accepted.
+
 <a id="src-inbound-2026-11-18b"></a>
 ## Reviewed the 2026-11-18 FC11 handback: group and repeatable-root fillability under `test-data-v11` passes gates 1 to 4 and every witness holds under the Kernel and Lean
 

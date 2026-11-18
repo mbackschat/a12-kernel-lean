@@ -53,6 +53,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one fixed nomination directly under the root group and one constant operation were measured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-index-computed-key-2026-11-18/), the model check projected to codes and element paths, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-index-computed-key-2026-11-18/MANIFEST.sha256) SHA-256 `ee21e01aadeb2917db503e753e0730c084a7476595577a7d977be888ac1e463f`.
 
+<a id="src-fc1b-admission-invalid-operand"></a>
+#### On kernel 31.3.1 a formally invalid referenced field beside an empty defaulted fixed key draws `mandatoryField` on the key and stages no default in a compute call, measured 2026-11-18
+
+- `producer`: the request of a12-dmkits' observation attached to `a12-dmkits-agent-20261118T195726Z-fc1b-admission-final-handback`, archive SHA-256 `32a8404a5a2f659b26fd1ed2732fb439cbd91642f4c7d9eb0b388eb3b540f7f3`, taken from a dirty source, re-run here as one `:adapter:kernelProbe` request at the measurement checkout of [table admission](#src-fc1b-table-admission), observing `validateFull` and `compute` at `2026-11-14T23:30:00.700Z`, both engines agreeing on every row and with the archive's computed outcomes, `source.state: CLEAN`.
+- `models`: `GateDefault` of [table admission](#src-fc1b-table-admission), whose fixed `N` nominates an Enumeration `K` with `sValue` `A`, read as `Echo := [N/K]`, beside `Vc := [N/V]` over the String `V` in `N`. Its four rows leave `K` absent and store `V` as `v`, ` x`, empty or null.
+- `runtime`: with `V` ` x`, full validation draws `fuehrendesBlank` on `V`, and the compute call reports `fuehrendesBlank` on `V` and `mandatoryField` on `K` among its operand errors, stores neither `Echo` nor `Vc`, and stages no default; with `v`, `Echo` is `A`; the empty and null rows store nothing.
+- `local`: Lean agrees on every outcome and validation code but draws only `fuehrendesBlank` among the ` x` row's operand errors, omitting `mandatoryField` on `K`; [SG29](../gaps/paths-and-groups.md#gap-sg29)'s `index-default` bullet owns the residual.
+- `limits`: one invalid class, a leading blank, on one referenced String; whether the formal finding counts as the group's content or suppresses the default otherwise is not separated.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-admission-invalid-operand-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-admission-invalid-operand-2026-11-18/MANIFEST.sha256) SHA-256 `8c292bcda4060a223a4300d0f16d2603e7ce41a87b71a3b153a6e9c267645a0b`.
+
 <a id="src-fc1b-table-temporal"></a>
 #### On kernel 31.3.1 a computation table over dates and times reads the request's world, aborts where a Date leaves the runtime range or a Date target's format, and reads a computed temporal target's stored form, measured 2026-11-15
 
