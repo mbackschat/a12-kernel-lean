@@ -9,7 +9,7 @@
 - `trust`: replay and tabulation run through the a12-dmkits interpreter, so the trust anchor is that calibrated interpreter rather than the Lean theory, which stays the semantic reference the encoding is checked against. Results carry the result labels of the [U03 kit](IMPLEMENTER-KIT-SMT.md#encoding-rules).
 - `strength`: answer strength is not coverage: an UNSAT answer stays a solver report within the searched row bounds, which may be set to a group's declared capacity, and contradiction detection returns one explanation.
 - `profile`: each request that widens admission names the next profile version, so a result's bytes never change meaning under one name; the result's contract revision is the a12-kernel-lean revision the request pins.
-- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) `test-data-v7` ([FC7](#fc7-operator-shapes)) `test-data-v8` ([FC8](#fc8-patterns)) and `test-data-v9` ([FC9](#fc9-callbacks)); the sent requests name `test-data-v10` (FC10) and `test-data-v11` (FC11).
+- `profiles`: accepted are `test-data-v1` ([Q2](#q2-profile)), `test-data-v2` ([FC1](#fc1-computations)), `test-data-v3` ([FC2](#fc2-dates-and-times)), `test-data-v4` ([FC3](#fc3-index-fields)) `test-data-v5` ([FC4](#fc4-nested-repetition)) `test-data-v6` ([FC5](#fc5-relative-requiredness) and [FC6](#fc6-global-role)) `test-data-v7` ([FC7](#fc7-operator-shapes)) `test-data-v8` ([FC8](#fc8-patterns)) `test-data-v9` ([FC9](#fc9-callbacks)) and `test-data-v10` ([FC10](#fc10-partial-validation)); the sent request names `test-data-v11` (FC11).
 
 <a id="q2-generate-test-data"></a>
 ## Q2 accepted samples: `model generate-test-data`
@@ -349,7 +349,7 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `controls`: the [callback-control capture](sources/kernel-31-calibration-probes.md#src-fc9-callback-controls), locked by [`CallbackControlLocks`](../A12Kernel/Reference/Dm/CallbackControlLocks.lean) through the shared [`DeclaredCallbacks`](../A12Kernel/Reference/Dm/DeclaredCallbacks.lean) reader; spec/10 §2's failed-call paragraph states the acceptance consequence. `customValidators` narrows to `customFieldInComputation` (FC9b).
 
 <a id="fc10-partial-validation"></a>
-## FC10 partial validation (sent)
+## FC10 partial validation: `test-data-v10`
 
 - `question`: decided 2026-11-15. Q2's operations take one caller relevant set in `model eval --relevant`'s spelling, cover-equivalent to the kernel probe's `relevant`, and ask whether some document's partial call over it is message-free or error-free; each witness replays through `validatePart` with the same set. Full validation's questions stay as they are.
 - `fragment`: the partial call over scalar and presence reads under Kleene UNKNOWN, error-field gating per row, the covered cells' formal findings, generated requirements, skipped filtered and group-target rules, rows the document lacks firing empty-as-0, Global fields and the empty set ([spec/10 §5.1–§5.3](../spec/10-validation-and-polarity.md#5-full-vs-partial-validation)); a requirement constrains a partial question only where the call reports it.
@@ -395,7 +395,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `patternOutsideFragment` | refused | FC8b |
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | `customFieldInComputation` | refused | FC9b |
-| partial validation | request sent | FC10 |
+| partial validation | admitted, `test-data-v10` | FC10 |
 | `partialOutsideFragment` | refused | FC10b |
 | field fillability's excluded entities | request sent | FC11 |
 | root iteration | refused | none yet |
