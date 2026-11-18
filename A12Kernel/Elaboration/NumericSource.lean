@@ -100,11 +100,11 @@ def admittedIn (literal : AuthoredDateLiteral) (model : FlatModel) (anchorYear :
 def completedParts? (literal : AuthoredDateLiteral) (model : FlatModel) : Option DateParts :=
   if literal.valid then some (literal.parts model.baseYearOrDefault) else none
 
-/-- A date constant is the instant of its completed label's model-zone midnight as a stored label resolves (spec/05 §1): the proleptic instant, except that under UTC a Julian leap day keeps its Julian instant and under Europe/Berlin it has none. -/
+/-- A date constant is the instant of its completed label's model-zone midnight as a stored label resolves (spec/05 §1): the proleptic instant, except that under UTC a Julian leap day keeps its Julian instant and under Europe/Berlin it has none. A constant `constantReached` refuses has none either. -/
 def comparisonInstant? (literal : AuthoredDateLiteral) (model : FlatModel) : Option Instant := do
   let parts ← literal.completedParts? model
   let profile ← ModelZone.ConcreteProfile.ofId? model.timeZoneId
-  (profile.resolveConstantDateParts? parts).map (·.instant)
+  (profile.resolveReachedConstant? parts literal.year.isSome).map (·.instant)
 
 end AuthoredDateLiteral
 
@@ -137,7 +137,7 @@ def references (field : FieldId) : ResolvedDateDifferenceOperand FlatTemporalFie
 
 def validationOperand (context : FlatContext) :
     ResolvedDateDifferenceOperand → DateDifferenceOperand
-  | .literal source year profile => DateDifferenceOperand.ofConstant profile (source.parts year)
+  | .literal source year profile => DateDifferenceOperand.ofConstant profile (source.parts year) source.year.isSome
   | .field source => DateDifferenceOperand.ofObservation
       (context.observeValidationAt source.id)
   | .baseYear year source => .value (source.parts year)
@@ -149,7 +149,8 @@ def validationOperand (context : FlatContext) :
 def calendarDayValidationOperand (profile : ModelZone.ConcreteProfile)
     (context : FlatContext) :
     ResolvedDateDifferenceOperand FlatTemporalField true → CalendarDayDifferenceOperand
-  | .literal source year sourceProfile => CalendarDayDifferenceOperand.ofConstant sourceProfile (source.parts year)
+  | .literal source year sourceProfile =>
+      CalendarDayDifferenceOperand.ofConstant sourceProfile (source.parts year) source.year.isSome
   | .field source => CalendarDayDifferenceOperand.ofObservation
       (context.observeValidationAt source.id)
   | .baseYear year source =>

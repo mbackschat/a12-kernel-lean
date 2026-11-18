@@ -465,4 +465,121 @@ example : (constructions.mapM constructionRows == some [
     [("unreal-past", [], [])]]) = true := by
   native_decide
 
+/-! ## Yearless carriers beyond the Base Years 1 to 9999 (FC2b)
+
+The [carrier capture](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/MANIFEST.sha256)
+reads stored `MM` and `MM-dd` Dates, `MM` DateRanges, omitted-year constants and both `BaseYear` sources
+under UTC at Base Years from -2147483648 to 2147483647, and keeps five models whose Kernel runtime fails to
+load. Each row compares the codes and computed outcomes as above, and each authored rule's message as its
+code and whether it is a runtime fault, the Kernel's carrying no references. -/
+
+private def carriers : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ymin.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ymin.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ymin.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ynldout.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ynldout.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ynldout.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ynmsin.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ynmsin.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ynmsin.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Yn5.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Yn5.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Yn5.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Yz.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Yz.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Yz.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ytop.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ytop.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ytop.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Y5.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Y5.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Y5.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ymsok.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ymsok.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ymsok.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Yldout.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Yldout.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Yldout.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ymax.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/request-BB_Ymax.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/artifact-BB_Ymax.json" }]
+
+private def unrunnable : List String := [
+  include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ynld.json",
+  include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ynmsout.json",
+  include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ynms.json",
+  include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ymsout.json",
+  include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Yld.json"]
+
+/-- Per row: its name, whether the codes agree, whether the computed outcomes agree, and whether the
+authored rules' messages agree as code and fault; `none` where Lean does not represent the document. -/
+private def carrierRows (c : Capture) : Option (List (String × Option Bool × Bool × Option Bool)) := do
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let request ← (Json.parse c.request).toOption
+  let artifact ← (Json.parse c.artifact).toOption
+  let world := SampleAcceptanceCapture.requestWorld request
+  let language ← Language.ofCode? dm.conditionLanguage
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
+  let sortPairs (pairs : List (String × Bool)) :=
+    (pairs.toArray.qsort (fun a b => a.1 < b.1 || (a.1 == b.1 && !a.2 && b.2))).toList
+  let ruleCodes := dm.rules.map (·.errorCode)
+  let codes := prepareCodes world dm
+  let planned := ComputeCapture.planned? dm
+  let checkedRules := dm.rules.mapM fun rule => (checkValidationRule dm language rule world).toOption
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    let kernel ← kernelCodes kernelRow
+    let engine ← (kernelRow.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
+    let kernelRules ← (engine.getObjValAs? (Array Json) "messages").toOption >>= (·.toList.filterMapM fun message => do
+      let code ← (message.getObjValAs? String "code").toOption
+      let referenced ← (message.getObjValAs? (Array Json) "referenced").toOption
+      pure (if ruleCodes.contains code then some (code, referenced.isEmpty) else none))
+    let leanRules := (codes.bind (·.validated doc)).bind fun validated => checkedRules.bind fun rules =>
+      (rules.flatMapM fun checkedRule => do
+        let messages ← (runValidationRule world validated checkedRule).toOption
+        pure (messages.map fun message => (message.errorCode, message.origin == .runtimeFailure)))
+    pure (name, (codes.bind (·.codes doc)).map (sort · == sort kernel),
+      planned.bind (ComputeCapture.leanOutcomesPlanned dm · doc) == ComputeCapture.kernelOutcomes kernelRow,
+      leanRules.map (sortPairs · == sortPairs kernelRules))
+
+/-- Every `empty` row agrees: an omitted-year constant faults where its completion leaves year 1 or the
+millisecond range, and the date-typed `BaseYear` reads 0 beyond ±999999999, as the Kernel's do. From 1 to
+9999 every row agrees. Two residuals remain. Lean refuses a document filling a stored `MM` Date or month-only
+range below 1, and reads one without the Kernel's fault beyond 999999999 and for a late month under
+292278994. From 10000, a stored `MM-dd`'s
+computations store nothing where the Kernel's read it as empty. The five models whose Kernel runtime fails
+to load are refused. -/
+example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson m).bind (readModel ·)).toOption.isNone) ==
+    (some [
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, false, some true), ("seeded", some false, false, some true), ("empty", some true, true, some true)],
+      [("filled", some true, false, some true), ("seeded", some false, false, some true), ("empty", some true, true, some true)],
+      [("filled", some true, false, some false), ("seeded", some false, false, some false), ("empty", some true, true, some true),
+        ("late", some false, false, some false), ("lateDM", some true, true, some true)],
+      [("filled", some true, false, some false), ("seeded", some true, false, some false), ("empty", some true, true, some true)],
+      [("filled", some true, false, some false), ("seeded", some true, false, some false), ("empty", some true, true, some true)]],
+     [true, true, true, true, true])) = true := by
+  native_decide
+
 end A12Kernel.Dm.TemporalDomainLocks

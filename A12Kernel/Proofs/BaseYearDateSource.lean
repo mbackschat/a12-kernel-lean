@@ -14,17 +14,20 @@ namespace A12Kernel
 
 /-- The direct Base-Year date source exposes January 1 and the expected four numeric components.
 
-    A Base Year below 1 is excluded: the extractor reads a year of era, and on the Kernel each read
-    completing such a year faults instead
-    ([Base Year bounds](../../docs/sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds)). -/
-theorem baseYearDateSource_components (year : Int) (positive : 0 < year) :
+    A Base Year below 1 is excluded, since the extractor reads its year of era, and one past
+    `calendarMaxYear`, since the Base Year is then no date and every component reads 0
+    ([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
+theorem baseYearDateSource_components (year : Int) (positive : 0 < year)
+    (bounded : year ≤ calendarMaxYear) :
     baseYearDateParts year = { year, month := 1, day := 1 } ∧
       baseYearNumericPart year .day = 1 ∧
       baseYearNumericPart year .month = 1 ∧
       baseYearNumericPart year .quarter = 1 ∧
       baseYearNumericPart year .year = year := by
+  have isDate : baseYearIsDate year = true :=
+    decide_eq_true ⟨by unfold calendarMaxYear at bounded ⊢; omega, bounded⟩
   simp [baseYearDateParts, baseYearNumericPart,
-    BaseYearDateSource.parts, baseYearDateSourceNumericPart,
+    BaseYearDateSource.parts, baseYearDateSourceNumericPart, isDate,
     DateNumericPart.extract, DateParts.yearOfEra, positive]
 
 /-- Range extraction exposes the exact first and final calendar labels of the configured year. -/
@@ -46,13 +49,16 @@ theorem baseYearRangeNumericPart_start_eq_direct
   rfl
 
 /-- The selected finish label exposes the final day, month, quarter, and configured year, for a Base
-    Year from 1 as above. -/
-theorem baseYearRangeFinish_numericParts (year : Int) (positive : 0 < year) :
+    Year from 1 to `calendarMaxYear` as above. -/
+theorem baseYearRangeFinish_numericParts (year : Int) (positive : 0 < year)
+    (bounded : year ≤ calendarMaxYear) :
     baseYearRangeNumericPart year .finish .day = 31 ∧
       baseYearRangeNumericPart year .finish .month = 12 ∧
       baseYearRangeNumericPart year .finish .quarter = 4 ∧
       baseYearRangeNumericPart year .finish .year = year := by
-  simp [baseYearRangeNumericPart, baseYearDateSourceNumericPart,
+  have isDate : baseYearIsDate year = true :=
+    decide_eq_true ⟨by unfold calendarMaxYear at bounded ⊢; omega, bounded⟩
+  simp [baseYearRangeNumericPart, baseYearDateSourceNumericPart, isDate,
     BaseYearDateSource.parts, DateNumericPart.extract, DateParts.yearOfEra, positive]
 
 end A12Kernel

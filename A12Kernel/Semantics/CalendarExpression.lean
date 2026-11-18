@@ -21,6 +21,21 @@ def resolveConstantDateParts? (profile : ConcreteProfile) (parts : DateParts) : 
   let label ← profile.calendarLabel? instant
   pure { instant, parts := label.parts }
 
+/-- Whether a date constant completed to `parts` is a runtime date when it is reached. A written year
+always passes the year test. A yearless constant completes against the Base Year, and the Kernel's
+completion of a yearless value forms no date below year 1; the completed midnight must also fit the
+millisecond `Date`. Reaching a constant that fails either test fails the evaluation as a value failure, as
+reaching one with no instant does
+([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
+def constantReached (profile : ConcreteProfile) (parts : DateParts) (yearPresent : Bool) : Bool :=
+  (yearPresent || decide (1 ≤ parts.year)) &&
+    (profile.resolveCalendarLabel? (CalendarLabel.midnight parts)).all Instant.fitsRuntimeDate
+
+/-- `resolveConstantDateParts?` for a constant that `constantReached` admits, and none otherwise. -/
+def resolveReachedConstant? (profile : ConcreteProfile) (parts : DateParts) (yearPresent : Bool) :
+    Option DateValue :=
+  if profile.constantReached parts yearPresent then profile.resolveConstantDateParts? parts else none
+
 private def isFebruary28 (parts : DateParts) : Bool :=
   parts.month == 2 && parts.day == 28
 

@@ -70,7 +70,7 @@ def componentsWith (fieldComponents : Field → TemporalComponents) :
 def readDateOperand [Monad m] (read : Field → m CellObservation)
     (today : ModelZone.ConcreteProfile → m DateDifferenceOperand) :
     ResolvedDateDifferenceOperand Field → m DateDifferenceOperand
-  | .literal source year profile => pure (.ofConstant profile (source.parts year))
+  | .literal source year profile => pure (.ofConstant profile (source.parts year) source.year.isSome)
   | .field source => DateDifferenceOperand.ofObservation <$> read source
   | .baseYear year source => pure (.value (source.parts year))
   | .today profile => today profile
@@ -81,7 +81,7 @@ def readDayOperand [Monad m] (profile : ModelZone.ConcreteProfile)
     (read : Field → m CellObservation) (today : ModelZone.ConcreteProfile → m CalendarDayDifferenceOperand)
     (now : ModelZone.ConcreteProfile → m CalendarDayDifferenceOperand) :
     ResolvedDateDifferenceOperand Field clock → m CalendarDayDifferenceOperand
-  | .literal source year sourceProfile => pure (.ofConstant sourceProfile (source.parts year))
+  | .literal source year sourceProfile => pure (.ofConstant sourceProfile (source.parts year) source.year.isSome)
   | .field source => CalendarDayDifferenceOperand.ofObservation <$> read source
   | .baseYear year source => pure (.ofBaseYear profile year source)
   | .today sourceProfile => today sourceProfile

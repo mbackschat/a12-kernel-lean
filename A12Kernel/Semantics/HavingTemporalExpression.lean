@@ -238,7 +238,7 @@ private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option In
       let some instant := profile.resolveStoredLabel? value | throw context.temporalValueFailure
       pure (.value (.instant instant) true)
   | .dateLiteral value yearPresent => do
-      let some date := profile.resolveConstantDateParts? value | throw context.temporalValueFailure
+      let some date := profile.resolveReachedConstant? value yearPresent | throw context.temporalValueFailure
       pure (.value (if yearPresent || baseYear.isSome then .date date
         else .yearless date { month := date.parts.month, day := date.parts.day } 0) true)
   | .baseYearBound bound => do

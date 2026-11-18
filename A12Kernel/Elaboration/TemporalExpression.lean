@@ -454,7 +454,7 @@ private def readScalarTemporalAtom (model : FlatModel) (phase : Phase) (context 
       | some instant => pure (.value (.instant instant) true)
       | none => throw .temporalValueFailure
   | .dateLiteral profile value yearPresent =>
-      match profile.resolveConstantDateParts? value with
+      match profile.resolveReachedConstant? value yearPresent with
       | some value => pure (.value (if yearPresent || model.hasBaseYear then .date value else
           .yearless value { month := value.parts.month, day := value.parts.day } 0) true)
       | none => throw .temporalValueFailure

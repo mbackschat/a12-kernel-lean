@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Semantics.DateConstructionNumeric
+public import A12Kernel.Semantics.ModelZone
 
 @[expose] public section
 
@@ -43,10 +44,34 @@ def baseYearDateParts (year : Int) : DateParts :=
 def baseYearRangeParts (year : Int) : BaseYearRangeEndpoint → DateParts
   | endpoint => (BaseYearDateSource.range endpoint).parts year
 
-/-- Apply one direct numeric date-component extractor after selecting its Base-Year source label. -/
+/-- The runtime calendar's largest year in magnitude, refused before any instant is formed. A constructed
+Date of a later year is unreal, measured on the Kernel's conversion helper (spec/05 §3.1). The date-typed
+Base Year is no date beyond either sign of it, measured through `YearFromDate(BaseYear)` at ±1000000000
+([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
+def calendarMaxYear : Int := 999999999
+
+/-- Whether the date-typed Base Year is a date at all: within the runtime calendar's years. -/
+def baseYearIsDate (year : Int) : Bool :=
+  decide (-calendarMaxYear ≤ year ∧ year ≤ calendarMaxYear)
+
+/-- Apply one direct numeric date-component extractor after selecting its Base-Year source label. Where the
+Base Year is no date every component reads 0, as an empty Date's does
+([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
 def baseYearDateSourceNumericPart (year : Int) (source : BaseYearDateSource)
     (part : DateNumericPart) : Rat :=
-  part.extract (source.parts year)
+  if baseYearIsDate year then part.extract (source.parts year) else 0
+
+/-- Whether the Kernel's runtime fails to load a model declaring `year`: its 1 January is a date whose
+midnight in the model zone lies outside the millisecond `Date`, which the runtime's metadata construction
+converts and overflows, before any row is validated. The model check admits such a model. Measured under
+UTC at 292278995, 999999999, -292275055, -292275056 and -999999999, against 292278994, -292275054 and
+±1000000000, which load
+([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
+def baseYearLoadFails (profile : ModelZone.ConcreteProfile) (year : Int) : Bool :=
+  baseYearIsDate year &&
+    match profile.resolveCalendarLabel? (.midnight (baseYearDateParts year)) with
+    | some instant => !instant.fitsRuntimeDate
+    | none => false
 
 /-- Apply one direct date component extractor to the Base-Year date source. -/
 def baseYearNumericPart (year : Int) (part : DateNumericPart) : Rat :=

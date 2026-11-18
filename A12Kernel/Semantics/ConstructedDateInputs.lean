@@ -317,19 +317,14 @@ private def availableAmount? : CheckedConstructedDateComponent → Option Int
                 (availableAmount? day) (availableAmount? month)
                 (availableAmount? year))
 
-/-- The constructor calendar's largest year. That calendar refuses a later one before forming any
-instant, so it reads as unreal, while every earlier real label past the millisecond range fails; measured
-on the Kernel's conversion helper, not through a model, since only the extensible String alternative
-reaches it (spec/05 §3.1). -/
-def constructedDateMaxYear : Int := 999999999
-
 /-- Resolve a real label at local midnight in the selected profile: `none` when the zone skips that
-midnight or the year exceeds `constructedDateMaxYear`, either leaving the Date unreal, and a runtime
-failure when the instant leaves the millisecond `Date`, as a construction past year 292278994's
-August 17 does (spec/05 §3.1). -/
+midnight or the year exceeds `calendarMaxYear`, either leaving the Date unreal, and a runtime failure
+when the instant leaves the millisecond `Date`, as a construction past year 292278994's August 17 does.
+Both were measured on the Kernel's conversion helper, not through a model, since only the extensible String
+alternative reaches them (spec/05 §3.1). -/
 def ResolvedConstructedDateComponents.resolveFreshInstant (checked : ResolvedConstructedDateComponents Source)
     (parts : DateParts) : Except ConstructedDateComponentFault (Option Instant) :=
-  if constructedDateMaxYear < parts.year then pure none else
+  if calendarMaxYear < parts.year then pure none else
   match checked.profile.resolveCalendarLabel? {
       parts, time := { hour := 0, minute := 0, second := 0, valid := by decide } } with
   | none => pure none

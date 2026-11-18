@@ -709,6 +709,11 @@ private def readModelCore (json : Json)
   let fieldId (group : GroupPath) (name : String) : Option FieldId := (fieldAt.find? (group, name)).map (·.id)
   let indexAtLevel := FirstTable.of state.indexFields.toList (·.1)
   let baseYear ← intMember? info "baseYear"
+  -- An empty id reads as an absent one, which is UTC (spec/05 §5); a blank non-empty id is not empty.
+  let timeZoneId := match frame.timeZone with | some "" | none => "UTC" | some zone => zone
+  if let some year := baseYear then
+    if (ModelZone.ConcreteProfile.ofId? timeZoneId).any (baseYearLoadFails · year) then
+      throw s!"the model's runtime fails to load Base Year {year}, whose 1 January lies outside the millisecond Date"
   let mut refusals := converted.sentences.map (fun (sentence, path) => (path, sentence.label)) ++
     state.refusals.toList
   let groups := state.groups.toList.map fun group =>
@@ -732,8 +737,7 @@ private def readModelCore (json : Json)
     legalCharset
     fieldRefByShortNameAllowed := ← booleanMember? config "fieldRefByShortNameAllowed"
     baseYear
-    -- An empty id reads as an absent one, which is UTC (spec/05 §5); a blank non-empty id is not empty.
-    timeZoneId := match frame.timeZone with | some "" | none => "UTC" | some zone => zone }
+    timeZoneId }
   refusals := refusals ++ nominationRefusals flat state
   pure ({
     flat

@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Semantics.BaseYearDateSource
+public import A12Kernel.Semantics.CalendarExpression
 public import A12Kernel.Semantics.CalendarArithmetic
 public import A12Kernel.Semantics.DateShift
 public import A12Kernel.Semantics.DateTimeDayDifference
@@ -138,9 +139,11 @@ def ofObservation : CellObservation Value → DateDifferenceOperand
   | .value _ => .unavailable .malformed
   | .unknown cause | .poison cause => .unavailable cause
 
-/-- A date constant as a completed-period difference reads it when reached (spec/05 §1). A label real on the proleptic calendar is its own date. A Julian leap day the proleptic calendar lacks reads as the date of the label decoded at its Julian instant under UTC, and has no instant under Europe/Berlin. -/
-def ofConstant (profile : ModelZone.ConcreteProfile) (parts : DateParts) : DateDifferenceOperand :=
-  if parts.isJulianOnly then
+/-- A date constant as a completed-period difference reads it when reached (spec/05 §1). A label real on the proleptic calendar is its own date. A Julian leap day the proleptic calendar lacks reads as the date of the label decoded at its Julian instant under UTC, and has no instant under Europe/Berlin. A constant `constantReached` refuses has no instant either. -/
+def ofConstant (profile : ModelZone.ConcreteProfile) (parts : DateParts) (yearPresent : Bool) :
+    DateDifferenceOperand :=
+  if !profile.constantReached parts yearPresent then .noInstantConstant
+  else if parts.isJulianOnly then
     match (profile.resolveStoredLabel? (CalendarLabel.midnight parts)).bind profile.calendarLabel? with
     | some label => .value label.parts
     | none => .noInstantConstant
@@ -191,9 +194,10 @@ def ofParts (profile : ModelZone.ConcreteProfile)
   | some instant => .value label instant
   | none => .unsupportedCalendar
 
-/-- Resolve an authored date constant as a stored label resolves (spec/05 §1): under UTC a Julian leap day the proleptic calendar lacks keeps its Julian instant, and the label then decodes to the day that instant names. Under Europe/Berlin such a constant has no instant and the difference fails when reached. -/
+/-- Resolve an authored date constant as a stored label resolves (spec/05 §1): under UTC a Julian leap day the proleptic calendar lacks keeps its Julian instant, and the label then decodes to the day that instant names. Under Europe/Berlin such a constant has no instant and the difference fails when reached, as it does for a constant `constantReached` refuses. -/
 def ofConstant (profile : ModelZone.ConcreteProfile)
-    (parts : DateParts) : CalendarDayDifferenceOperand :=
+    (parts : DateParts) (yearPresent : Bool) : CalendarDayDifferenceOperand :=
+  if !profile.constantReached parts yearPresent then .noInstantConstant else
   match profile.resolveStoredLabel? (CalendarLabel.midnight parts) with
   | some instant =>
       match profile.calendarLabel? instant with

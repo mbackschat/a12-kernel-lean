@@ -57,8 +57,8 @@ Europe/Berlin it has no instant: there is no outcome, and the carrier raises the
 DateTime constant carrier raises. -/
 def CheckedDateLiteralComputation.outcome? (operation : CheckedDateLiteralComputation model) :
     Option FullDateTargetOutcome :=
-  (operation.dateTarget.profile.resolveConstantDateParts?
-    (operation.source.parts model.baseYearOrDefault)).map fun value =>
+  (operation.dateTarget.profile.resolveReachedConstant?
+    (operation.source.parts model.baseYearOrDefault) operation.source.year.isSome).map fun value =>
       operation.dateTarget.evaluateParts value.parts
 
 end A12Kernel
