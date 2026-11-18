@@ -1,0 +1,374 @@
+{
+ "header": {
+  "id": "BM_Yn5",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BM_Yn5",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "-10000"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Month",
+        "name": "Month",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DM",
+        "name": "DM",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Full",
+        "name": "Full",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyS",
+        "name": "NyS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyS",
+        "name": "CNyS",
+        "Computation": {
+         "computedFieldRelPath": "../NyS",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(StartOfDateRange(BaseYear))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyS"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyE",
+        "name": "NyE",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyE",
+        "name": "CNyE",
+        "Computation": {
+         "computedFieldRelPath": "../NyE",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(EndOfDateRange(BaseYear))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyE"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NdE",
+        "name": "NdE",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNdE",
+        "name": "CNdE",
+        "Computation": {
+         "computedFieldRelPath": "../NdE",
+         "computationAlternatives": [
+          {
+           "operation": "DayFromDate(EndOfDateRange(BaseYear))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNdE"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyAY",
+        "name": "NyAY",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyAY",
+        "name": "CNyAY",
+        "Computation": {
+         "computedFieldRelPath": "../NyAY",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(AddYears(\"13.07.\", 1))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyAY"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NmAM",
+        "name": "NmAM",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNmAM",
+        "name": "CNmAM",
+        "Computation": {
+         "computedFieldRelPath": "../NmAM",
+         "computationAlternatives": [
+          {
+           "operation": "MonthFromDate(AddMonths(\"13.07.\", 1))",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNmAM"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NdiffBY",
+        "name": "NdiffBY",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNdiffBY",
+        "name": "CNdiffBY",
+        "Computation": {
+         "computedFieldRelPath": "../NdiffBY",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(StartOfDateRange(BaseYear), \"13.07.\")",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNdiffBY"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RmMD",
+        "name": "RmMD",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RmMD",
+         "errorCondition": "[Month] < [DM]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RmMD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RsT",
+        "name": "RsT",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RsT",
+         "errorCondition": "FieldFilled(Full) And StartOfDateRange(BaseYear) < Today",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RsT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReT",
+        "name": "ReT",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "ReT",
+         "errorCondition": "FieldFilled(Full) And EndOfDateRange(BaseYear) > [Full]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RdtN",
+        "name": "RdtN",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RdtN",
+         "errorCondition": "FieldFilled(Full) And DateTime(\"13.07.\", \"10:00:00\") < Now",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdtN"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RfM",
+        "name": "RfM",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RfM",
+         "errorCondition": "[Full] > [Month]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RfM"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1221 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "BS_Yctl.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-18T12:00:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "days",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RnfFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [
+                "P/FrM"
+              ]
+            },
+            {
+              "code" : "RnfFrMD",
+              "field" : "P/FrMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrMD"
+              ],
+              "fillToFix" : [
+                "P/FrMD"
+              ]
+            },
+            {
+              "code" : "RnfRgDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot"
+              ],
+              "fillToFix" : [
+                "P/RgDot"
+              ]
+            },
+            {
+              "code" : "RnfRgMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD"
+              ],
+              "fillToFix" : [
+                "P/RgMD"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RnfFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [
+                "P/FrM"
+              ]
+            },
+            {
+              "code" : "RnfFrMD",
+              "field" : "P/FrMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrMD"
+              ],
+              "fillToFix" : [
+                "P/FrMD"
+              ]
+            },
+            {
+              "code" : "RnfRgDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot"
+              ],
+              "fillToFix" : [
+                "P/RgDot"
+              ]
+            },
+            {
+              "code" : "RnfRgMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD"
+              ],
+              "fillToFix" : [
+                "P/RgMD"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "frags",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RnfCdm",
+              "field" : "P/Cdm",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cdm"
+              ],
+              "fillToFix" : [
+                "P/Cdm"
+              ]
+            },
+            {
+              "code" : "RnfCmd",
+              "field" : "P/Cmd",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cmd"
+              ],
+              "fillToFix" : [
+                "P/Cmd"
+              ]
+            },
+            {
+              "code" : "RnfDot",
+              "field" : "P/Dot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Dot"
+              ],
+              "fillToFix" : [
+                "P/Dot"
+              ]
+            },
+            {
+              "code" : "RnfRgDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot"
+              ],
+              "fillToFix" : [
+                "P/RgDot"
+              ]
+            },
+            {
+              "code" : "RnfRgMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD"
+              ],
+              "fillToFix" : [
+                "P/RgMD"
+              ]
+            },
+            {
+              "code" : "RyFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "6"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RnfCdm",
+              "field" : "P/Cdm",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cdm"
+              ],
+              "fillToFix" : [
+                "P/Cdm"
+              ]
+            },
+            {
+              "code" : "RnfCmd",
+              "field" : "P/Cmd",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cmd"
+              ],
+              "fillToFix" : [
+                "P/Cmd"
+              ]
+            },
+            {
+              "code" : "RnfDot",
+              "field" : "P/Dot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Dot"
+              ],
+              "fillToFix" : [
+                "P/Dot"
+              ]
+            },
+            {
+              "code" : "RnfRgDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot"
+              ],
+              "fillToFix" : [
+                "P/RgDot"
+              ]
+            },
+            {
+              "code" : "RnfRgMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD"
+              ],
+              "fillToFix" : [
+                "P/RgMD"
+              ]
+            },
+            {
+              "code" : "RyFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "15"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "6"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "ranges",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot",
+                "P/RgDot2"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ReqMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD",
+                "P/RgMD2"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RnfCdm",
+              "field" : "P/Cdm",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cdm"
+              ],
+              "fillToFix" : [
+                "P/Cdm"
+              ]
+            },
+            {
+              "code" : "RnfCmd",
+              "field" : "P/Cmd",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cmd"
+              ],
+              "fillToFix" : [
+                "P/Cmd"
+              ]
+            },
+            {
+              "code" : "RnfDot",
+              "field" : "P/Dot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Dot"
+              ],
+              "fillToFix" : [
+                "P/Dot"
+              ]
+            },
+            {
+              "code" : "RnfFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [
+                "P/FrM"
+              ]
+            },
+            {
+              "code" : "RnfFrMD",
+              "field" : "P/FrMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrMD"
+              ],
+              "fillToFix" : [
+                "P/FrMD"
+              ]
+            },
+            {
+              "code" : "RovDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot",
+                "P/RgDot2"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RovMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD",
+                "P/RgMD2"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot",
+                "P/RgDot2"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ReqMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD",
+                "P/RgMD2"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RnfCdm",
+              "field" : "P/Cdm",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cdm"
+              ],
+              "fillToFix" : [
+                "P/Cdm"
+              ]
+            },
+            {
+              "code" : "RnfCmd",
+              "field" : "P/Cmd",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cmd"
+              ],
+              "fillToFix" : [
+                "P/Cmd"
+              ]
+            },
+            {
+              "code" : "RnfDot",
+              "field" : "P/Dot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Dot"
+              ],
+              "fillToFix" : [
+                "P/Dot"
+              ]
+            },
+            {
+              "code" : "RnfFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [
+                "P/FrM"
+              ]
+            },
+            {
+              "code" : "RnfFrMD",
+              "field" : "P/FrMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrMD"
+              ],
+              "fillToFix" : [
+                "P/FrMD"
+              ]
+            },
+            {
+              "code" : "RovDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot",
+                "P/RgDot2"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RovMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD",
+                "P/RgMD2"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "empty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RnfCdm",
+              "field" : "P/Cdm",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cdm"
+              ],
+              "fillToFix" : [
+                "P/Cdm"
+              ]
+            },
+            {
+              "code" : "RnfCmd",
+              "field" : "P/Cmd",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cmd"
+              ],
+              "fillToFix" : [
+                "P/Cmd"
+              ]
+            },
+            {
+              "code" : "RnfDot",
+              "field" : "P/Dot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Dot"
+              ],
+              "fillToFix" : [
+                "P/Dot"
+              ]
+            },
+            {
+              "code" : "RnfFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [
+                "P/FrM"
+              ]
+            },
+            {
+              "code" : "RnfFrMD",
+              "field" : "P/FrMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrMD"
+              ],
+              "fillToFix" : [
+                "P/FrMD"
+              ]
+            },
+            {
+              "code" : "RnfRgDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot"
+              ],
+              "fillToFix" : [
+                "P/RgDot"
+              ]
+            },
+            {
+              "code" : "RnfRgMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD"
+              ],
+              "fillToFix" : [
+                "P/RgMD"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RnfCdm",
+              "field" : "P/Cdm",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cdm"
+              ],
+              "fillToFix" : [
+                "P/Cdm"
+              ]
+            },
+            {
+              "code" : "RnfCmd",
+              "field" : "P/Cmd",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Cmd"
+              ],
+              "fillToFix" : [
+                "P/Cmd"
+              ]
+            },
+            {
+              "code" : "RnfDot",
+              "field" : "P/Dot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Dot"
+              ],
+              "fillToFix" : [
+                "P/Dot"
+              ]
+            },
+            {
+              "code" : "RnfFrM",
+              "field" : "P/FrM",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrM"
+              ],
+              "fillToFix" : [
+                "P/FrM"
+              ]
+            },
+            {
+              "code" : "RnfFrMD",
+              "field" : "P/FrMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/FrMD"
+              ],
+              "fillToFix" : [
+                "P/FrMD"
+              ]
+            },
+            {
+              "code" : "RnfRgDot",
+              "field" : "P/RgDot",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgDot"
+              ],
+              "fillToFix" : [
+                "P/RgDot"
+              ]
+            },
+            {
+              "code" : "RnfRgMD",
+              "field" : "P/RgMD",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RgMD"
+              ],
+              "fillToFix" : [
+                "P/RgMD"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdCdm",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NdFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NmFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyCmd",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyDot",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NyFrMD",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

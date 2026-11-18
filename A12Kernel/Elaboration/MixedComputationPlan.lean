@@ -550,7 +550,8 @@ structure MixedComputationCheckedResult where
 pointer. The target check refuses the Base-Year re-completion as no real date, and the store then re-parses
 that completion and fails again, so the call cannot assemble its result (spec/05 §3.1, spec/09's result
 assembly; a12-dmkits KF666 reads the mechanism from source). A five-digit year or a value below the floor
-draws one diagnostic. -/
+draws one diagnostic, as does a day and month refused only for a Base Year past 9999, which errors alone
+and lets the call assemble (FC2b reads capture, 2026-11-18). -/
 def DocumentTargetOutcome.drawsSecondDiagnostic (model : FlatModel) (target : FieldId) :
     DocumentTargetOutcome → Bool
   | .fullDate (.errored attempted _) => reCompletionFails attempted.text
@@ -563,7 +564,7 @@ where
         | .temporal _ components, .ok field =>
             components.day && components.month && !components.year &&
               match field.classifyStoredForModel profile model.baseYear text with
-              | .rejected .dateFormat | .rejected .wideBaseYearDateFormat => true
+              | .rejected .dateFormat => true
               | _ => false
         | _, _ => false
     | _, _ => false

@@ -1,0 +1,36 @@
+{
+ "model": "BM_Yctl.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "full",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15",
+     "DM": "06-15"
+    }
+   }
+  },
+  {
+   "name": "month",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15",
+     "Month": "06",
+     "DM": "06-15"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

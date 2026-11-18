@@ -1,0 +1,47 @@
+{
+ "model": "BS_Yctl.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "days",
+   "documentInline": {
+    "P": {
+     "Cmd": "0615",
+     "Cdm": "1506",
+     "Dot": "15.06."
+    }
+   }
+  },
+  {
+   "name": "frags",
+   "documentInline": {
+    "P": {
+     "FrM": "06",
+     "FrMD": "06-15"
+    }
+   }
+  },
+  {
+   "name": "ranges",
+   "documentInline": {
+    "P": {
+     "RgMD": "06-14/06-15",
+     "RgMD2": "06-14/06-15",
+     "RgDot": "14.06-15.06",
+     "RgDot2": "14.06-15.06"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

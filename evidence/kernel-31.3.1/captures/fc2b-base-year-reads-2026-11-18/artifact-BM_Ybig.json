@@ -1,0 +1,401 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "BM_Ybig.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-18T12:00:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "full",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReT",
+              "field" : "P/Full",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Full"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/DM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/DM"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "31"
+              },
+              {
+                "field" : "P/NdiffBY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "194"
+              },
+              {
+                "field" : "P/NmAM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "8"
+              },
+              {
+                "field" : "P/NyAY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10001"
+              },
+              {
+                "field" : "P/NyE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              },
+              {
+                "field" : "P/NyS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReT",
+              "field" : "P/Full",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Full"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/DM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/DM"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "31"
+              },
+              {
+                "field" : "P/NdiffBY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "194"
+              },
+              {
+                "field" : "P/NmAM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "8"
+              },
+              {
+                "field" : "P/NyAY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10001"
+              },
+              {
+                "field" : "P/NyE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              },
+              {
+                "field" : "P/NyS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "month",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReT",
+              "field" : "P/Full",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Full"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/DM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/DM"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "31"
+              },
+              {
+                "field" : "P/NdiffBY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "194"
+              },
+              {
+                "field" : "P/NmAM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "8"
+              },
+              {
+                "field" : "P/NyAY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10001"
+              },
+              {
+                "field" : "P/NyE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              },
+              {
+                "field" : "P/NyS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReT",
+              "field" : "P/Full",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Full"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "P/DM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/DM"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "31"
+              },
+              {
+                "field" : "P/NdiffBY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "194"
+              },
+              {
+                "field" : "P/NmAM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "8"
+              },
+              {
+                "field" : "P/NyAY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10001"
+              },
+              {
+                "field" : "P/NyE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              },
+              {
+                "field" : "P/NyS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "empty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "31"
+              },
+              {
+                "field" : "P/NdiffBY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "194"
+              },
+              {
+                "field" : "P/NmAM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "8"
+              },
+              {
+                "field" : "P/NyAY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10001"
+              },
+              {
+                "field" : "P/NyE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              },
+              {
+                "field" : "P/NyS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NdE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "31"
+              },
+              {
+                "field" : "P/NdiffBY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "194"
+              },
+              {
+                "field" : "P/NmAM",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "8"
+              },
+              {
+                "field" : "P/NyAY",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10001"
+              },
+              {
+                "field" : "P/NyE",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              },
+              {
+                "field" : "P/NyS",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10000"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

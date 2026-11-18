@@ -1,0 +1,94 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "BR_Ym1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BR_Yctl.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BR_Ybig.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BR_Ymsok.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BR_Yfar.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BS_Ym1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BS_Yctl.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BS_Ybig.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BS_Ymsok.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BS_Yfar.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BM_Yn5.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BM_Ym1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BM_Yctl.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BM_Ybig.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BM_Y5.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BM_Yfar.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

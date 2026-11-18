@@ -252,8 +252,8 @@ def OmittingDateFormat.completesPastFourDigits (format : OmittingDateFormat)
 
 /-- Stored input and computed rendering use the same format-owned classifier. Empty input is handled
 before formal checking, and position failures retain the distinct `dateInvalid` observation. A stored
-day and month refused only for its wide Base Year takes `wideBaseYearDateFormat`; a dependent read of a
-computed target's text shares this, which the carriers capture does not measure. -/
+day and month refused only for its wide Base Year takes `wideBaseYearDateFormat`. A computed `MM-dd`
+target from 10000 errors, its readers storing nothing, as the reads capture locks. -/
 def CheckedOmittingDateInputField.classifyStoredForModel
     (checked : CheckedOmittingDateInputField) (profile : ModelZone.ConcreteProfile)
     (baseYear : Option Int) (text : String) : OmittingDateInputCell :=

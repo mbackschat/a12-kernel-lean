@@ -168,6 +168,21 @@ private def lowerHavingRangeOperand : Expr → Lowering SurfaceHavingDateRangeOp
       | none => refuse "Having" "DateRange value path"
   | _ => refuse "Having" "DateRange comparison operand"
 
+/-- Whether a comparison operand is a date constant the model's Base Year leaves unreached (spec/05 §1).
+The direct route resolves its constant once, with no failure channel; the recursive route reads it when
+the comparison is reached and faults there, as the Kernel does, a computation's comparison even over an
+empty field and no row (src-fc2b-base-year-reads). -/
+private def unreachedDateConstant (typing : Option (FlatModel × GroupPath)) : Expr → Bool
+  | .braces source => unreachedDateConstant typing source
+  | .string text =>
+      match typing, authoredDateLiteral? text with
+      | some (model, _), some literal =>
+          match literal.completedParts? model, ModelZone.ConcreteProfile.ofId? model.timeZoneId with
+          | some parts, some profile => !profile.constantReached parts literal.year.isSome
+          | _, _ => false
+      | _, _ => false
+  | _ => false
+
 private def isRangeConstruction : Expr → Bool
   | .braces source => isRangeConstruction source
   | .call "DateRange" _ _ _ => true
@@ -269,7 +284,8 @@ repetition atoms. Typed field pairs, Boolean/text literals and presence retain t
       if isRangeConstruction left || isRangeConstruction right then
         return .dateRange (.compare surfaceOp (← lowerHavingRangeOperand left) (← lowerHavingRangeOperand right))
       if left.havingTemporalConstructor (temporalHavingSelection typing) ||
-          right.havingTemporalConstructor (temporalHavingSelection typing) then
+          right.havingTemporalConstructor (temporalHavingSelection typing) ||
+          unreachedDateConstant typing left || unreachedDateConstant typing right then
         return .compareTemporalExpression surfaceOp
           (← lowerHavingTemporalExpression false left) (← lowerHavingTemporalExpression false right)
       let stringComparison := havingOperandClass? typing left == some .text ||

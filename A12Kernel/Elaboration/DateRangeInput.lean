@@ -390,6 +390,11 @@ def resolveYearlessForModel (zoneId : String) (baseYear : Option Int)
       let profile ← match ModelZone.ConcreteProfile.ofId? zoneId with
         | some profile => pure profile
         | none => throw (.unsupportedZone zoneId)
+      -- A stored day and month is a range format failure under every Base Year outside 1 to 9999, read
+      -- unknown and poison like any other, where the same text in a Date reads as empty from 10000
+      -- (src-fc2b-base-year-reads); a month-only range is not, its formal check reading no year.
+      if (match yearless with | .yearlessMonthDay _ _ => true | _ => false) && (year < 1 || 9999 < year) then
+        return .rejected .dateRangeFormat
       -- An uninterpreted wrapping pair stays in the Base Year, where the order check refuses it.
       let (startYear, finishYear) := (completionYears interpretation year yearless).getD (year, year)
       match DateRangeInputFormat.completedParts profile startYear finishYear yearless with

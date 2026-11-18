@@ -581,5 +581,101 @@ example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson 
      [true, true, true, true, true])) = true := by
   native_decide
 
+/-! ## Comparisons, filters and day-month spellings beyond the Base Years 1 to 9999 (FC2b)
+
+The [reads capture](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/MANIFEST.sha256)
+compares a year-bearing Date with omitted-year constants directly, in a precondition and in a `Having`
+filter, reads a stored `MM-dd` through `FieldNotFilled`, and computes an `MM-dd` target and its readers; its
+second set stores the `MMdd`, `ddMM` and `dd.MM.` Dates, the `MM` and `MM-dd` fragments and the `MM-dd` and
+`dd.MM` DateRanges, all under UTC at the Base Years -1, 2000, 10000, 292278994 and 1000000000. -/
+
+private def reads : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BR_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BR_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BR_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BR_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BR_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BR_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BR_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BR_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BR_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BR_Ymsok.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BR_Ymsok.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BR_Ymsok.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BR_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BR_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BR_Yfar.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BS_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BS_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BS_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BS_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BS_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BS_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BS_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BS_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BS_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BS_Ymsok.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BS_Ymsok.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BS_Ymsok.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BS_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BS_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BS_Yfar.json" }]
+
+/-- Every row agrees but the `frags` rows under -1 and 1000000000, whose `MM` fragment is the stored
+month-only cell the carriers lock refuses. A reached unreachable constant faults on every route, a
+computation's even where its field is empty, a day-month Date or fragment reads as empty from 10000 and
+as unknown below 1 and beyond ±999999999, a day-month DateRange is a range format failure at every Base
+Year outside 1 to 9999, and a computed `MM-dd` target from 10000 errors with one finding. -/
+example : (reads.mapM carrierRows ==
+    some [
+      [("filled", some true, true, some true), ("nodm", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("nodm", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("nodm", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("nodm", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("nodm", some true, true, some true), ("empty", some true, true, some true)],
+      [("days", some true, true, some true), ("frags", none, false, none), ("ranges", some true, true, some true), ("empty", some true, true, some true)],
+      [("days", some true, true, some true), ("frags", some true, true, some true), ("ranges", some true, true, some true), ("empty", some true, true, some true)],
+      [("days", some true, true, some true), ("frags", some true, true, some true), ("ranges", some true, true, some true), ("empty", some true, true, some true)],
+      [("days", some true, true, some true), ("frags", some true, true, some true), ("ranges", some true, true, some true), ("empty", some true, true, some true)],
+      [("days", some true, true, some true), ("frags", none, false, none), ("ranges", some true, true, some true), ("empty", some true, true, some true)]]) = true := by
+  native_decide
+
+private def bounds : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BM_Yn5.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BM_Yn5.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BM_Yn5.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BM_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BM_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BM_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BM_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BM_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BM_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BM_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BM_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BM_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BM_Y5.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BM_Y5.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BM_Y5.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/BM_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/request-BM_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/artifact-BM_Yfar.json" }]
+
+/-- The capture's third set reads the `BaseYear` range bounds, `AddYears` and `AddMonths` of an
+omitted-year constant, `DateTime` over one, and an `MM` Date against an `MM-dd` and a full Date, at the
+Base Years -10000, -1, 2000, 10000, 99999 and 1000000000. From 10000 to 99999 every row agrees. Below 1
+and beyond ±999999999 the Kernel faults every read of `StartOfDateRange(BaseYear)` and
+`EndOfDateRange(BaseYear)`, as for an omitted-year constant completed there, where Lean reads their
+dates, so those `full` and `empty` rows differ; FC2b owns the residual. The `month` rows there are the
+stored `MM` cell the carriers lock refuses. -/
+example : (bounds.mapM carrierRows ==
+    some [
+      [("full", some false, false, some false), ("month", none, false, none), ("empty", some true, false, some true)],
+      [("full", some false, false, some false), ("month", none, false, none), ("empty", some true, false, some true)],
+      [("full", some true, true, some true), ("month", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("month", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("month", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some false, false, some false), ("month", none, false, none), ("empty", some true, false, some true)]]) = true := by
+  native_decide
+
 end A12Kernel.Dm.TemporalDomainLocks
 

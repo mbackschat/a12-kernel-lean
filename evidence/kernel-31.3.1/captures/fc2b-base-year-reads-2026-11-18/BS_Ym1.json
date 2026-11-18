@@ -1,0 +1,677 @@
+{
+ "header": {
+  "id": "BS_Ym1",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BS_Ym1",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "-1"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Cmd",
+        "name": "Cmd",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MMdd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Cdm",
+        "name": "Cdm",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "ddMM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Dot",
+        "name": "Dot",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "dd.MM."
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/FrM",
+        "name": "FrM",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/FrMD",
+        "name": "FrMD",
+        "Field": {
+         "fieldType": {
+          "type": "DateFragmentType",
+          "DateFragmentType": {
+           "formatOfFragment": "MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/RgMD",
+        "name": "RgMD",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM-dd",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/RgMD2",
+        "name": "RgMD2",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "MM-dd",
+           "rangeSeparator": "/"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/RgDot",
+        "name": "RgDot",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/RgDot2",
+        "name": "RgDot2",
+        "Field": {
+         "fieldType": {
+          "type": "DateRangeType",
+          "DateRangeType": {
+           "format": "dd.MM",
+           "rangeSeparator": "-"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NdCmd",
+        "name": "NdCmd",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNdCmd",
+        "name": "CNdCmd",
+        "Computation": {
+         "computedFieldRelPath": "../NdCmd",
+         "computationAlternatives": [
+          {
+           "operation": "DayFromDate(Cmd)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNdCmd"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyCmd",
+        "name": "NyCmd",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyCmd",
+        "name": "CNyCmd",
+        "Computation": {
+         "computedFieldRelPath": "../NyCmd",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(Cmd)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyCmd"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NdCdm",
+        "name": "NdCdm",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNdCdm",
+        "name": "CNdCdm",
+        "Computation": {
+         "computedFieldRelPath": "../NdCdm",
+         "computationAlternatives": [
+          {
+           "operation": "DayFromDate(Cdm)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNdCdm"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NdDot",
+        "name": "NdDot",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNdDot",
+        "name": "CNdDot",
+        "Computation": {
+         "computedFieldRelPath": "../NdDot",
+         "computationAlternatives": [
+          {
+           "operation": "DayFromDate(Dot)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNdDot"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyDot",
+        "name": "NyDot",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyDot",
+        "name": "CNyDot",
+        "Computation": {
+         "computedFieldRelPath": "../NyDot",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(Dot)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyDot"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NmFrM",
+        "name": "NmFrM",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNmFrM",
+        "name": "CNmFrM",
+        "Computation": {
+         "computedFieldRelPath": "../NmFrM",
+         "computationAlternatives": [
+          {
+           "operation": "MonthFromDate(FrM)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNmFrM"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyFrM",
+        "name": "NyFrM",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyFrM",
+        "name": "CNyFrM",
+        "Computation": {
+         "computedFieldRelPath": "../NyFrM",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(FrM)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyFrM"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NdFrMD",
+        "name": "NdFrMD",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNdFrMD",
+        "name": "CNdFrMD",
+        "Computation": {
+         "computedFieldRelPath": "../NdFrMD",
+         "computationAlternatives": [
+          {
+           "operation": "DayFromDate(FrMD)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNdFrMD"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NyFrMD",
+        "name": "NyFrMD",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNyFrMD",
+        "name": "CNyFrMD",
+        "Computation": {
+         "computedFieldRelPath": "../NyFrMD",
+         "computationAlternatives": [
+          {
+           "operation": "YearFromDate(FrMD)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNyFrMD"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfCmd",
+        "name": "RnfCmd",
+        "Rule": {
+         "errorEntityRelPath": "../Cmd",
+         "errorCode": "RnfCmd",
+         "errorCondition": "FieldNotFilled(Cmd)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfCmd"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfCdm",
+        "name": "RnfCdm",
+        "Rule": {
+         "errorEntityRelPath": "../Cdm",
+         "errorCode": "RnfCdm",
+         "errorCondition": "FieldNotFilled(Cdm)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfCdm"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfDot",
+        "name": "RnfDot",
+        "Rule": {
+         "errorEntityRelPath": "../Dot",
+         "errorCode": "RnfDot",
+         "errorCondition": "FieldNotFilled(Dot)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfDot"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfFrM",
+        "name": "RnfFrM",
+        "Rule": {
+         "errorEntityRelPath": "../FrM",
+         "errorCode": "RnfFrM",
+         "errorCondition": "FieldNotFilled(FrM)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfFrM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfFrMD",
+        "name": "RnfFrMD",
+        "Rule": {
+         "errorEntityRelPath": "../FrMD",
+         "errorCode": "RnfFrMD",
+         "errorCondition": "FieldNotFilled(FrMD)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfFrMD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RyFrM",
+        "name": "RyFrM",
+        "Rule": {
+         "errorEntityRelPath": "../FrM",
+         "errorCode": "RyFrM",
+         "errorCondition": "YearFromDate(FrM) > 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RyFrM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfRgMD",
+        "name": "RnfRgMD",
+        "Rule": {
+         "errorEntityRelPath": "../RgMD",
+         "errorCode": "RnfRgMD",
+         "errorCondition": "FieldNotFilled(RgMD)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfRgMD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RnfRgDot",
+        "name": "RnfRgDot",
+        "Rule": {
+         "errorEntityRelPath": "../RgDot",
+         "errorCode": "RnfRgDot",
+         "errorCondition": "FieldNotFilled(RgDot)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RnfRgDot"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RovMD",
+        "name": "RovMD",
+        "Rule": {
+         "errorEntityRelPath": "../RgMD",
+         "errorCode": "RovMD",
+         "errorCondition": "DateRangesOverlap(RgMD, RgMD2)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RovMD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqMD",
+        "name": "ReqMD",
+        "Rule": {
+         "errorEntityRelPath": "../RgMD",
+         "errorCode": "ReqMD",
+         "errorCondition": "[RgMD] == [RgMD2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqMD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RovDot",
+        "name": "RovDot",
+        "Rule": {
+         "errorEntityRelPath": "../RgDot",
+         "errorCode": "RovDot",
+         "errorCondition": "DateRangesOverlap(RgDot, RgDot2)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RovDot"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqDot",
+        "name": "ReqDot",
+        "Rule": {
+         "errorEntityRelPath": "../RgDot",
+         "errorCode": "ReqDot",
+         "errorCondition": "[RgDot] == [RgDot2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqDot"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
