@@ -23,7 +23,8 @@ The Kernel runs computed fields in the least topological order of their full nam
 declare `Sub` before or after `Y`, `Aux…` declares `Aux` before `Dst`, and `B…` renames `Y` to `B`: only the
 rename moves the producer ahead of `C`, which then reads `Aux` filled on every document. `QSelfDeep` and
 `QSelfDeepRule` rename `C` to `Z`, its computation `ZComp` or `AComp`, and `QSelfFlat` moves `C` into `Aux`, its
-computation `ZComp`; `QOrderKahn` separates Kahn's walk from a depth-first sort. `QSelfOkE` and
+computation `ZComp`; `QOrderKahn` separates Kahn's walk from a depth-first sort and `QOrderPass` from a scan
+running every ready field per pass. `QSelfOkE` and
 `QSelfOkE5` replay `E` and `E5` as FC1 `tables` does; `QSelfOkC` replays `C` with its computation dropped and
 its probes and copy in a new root `Tdg`. -/
 
@@ -53,6 +54,8 @@ private def files : String → Option (String × String × String)
       include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/artifact-QSelfFlat.json")
   | "Kahn" => some (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/QOrderKahn.json", include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/request-QOrderKahn.json",
       include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/artifact-QOrderKahn.json")
+  | "Pass" => some (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/QOrderPass.json", include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/request-QOrderPass.json",
+      include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/artifact-QOrderPass.json")
   | "OkCY" => some (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/QSelfOkCY.json", include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/request-QSelfOkCY.json",
       include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/artifact-QSelfOkCY.json")
   | "OkYC" => some (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/QSelfOkYC.json", include_str "../../../evidence/kernel-31.3.1/captures/fc1b-table-self-group-2026-11-17/request-QSelfOkYC.json",
@@ -91,6 +94,12 @@ example : ((capture "Kahn").map fun rows => rows.map (valueAt · "Aux/A")) ==
     some [some "value 2", some "value 2", some "value 2"] := by
   native_decide
 
+/-- In `QOrderPass`, `/R/A` and `/R/Y` read `R`, omit each other and wait for `/R/Mid/Z`, which clears without
+`/S/W`. Kahn runs the least ready name after `Z`, so `A` runs on an empty `R` and clears, where a scan running
+every ready field in name order per pass would run `Y` after `Z` in one pass and `A` would hold 1. -/
+example : ((capture "Pass").map fun rows => rows.map (valueAt · "R/A")) == some [none, none, some "value 1"] := by
+  native_decide
+
 /-- The DM reader's walk (`kernelOrderedSteps`) against its definition, the plan's order over the steps sorted
 by full name, on every model; `QOrderKahn` sorts `A` before its producer `Z`. -/
 private def ordersAgree (name : String) : Option Bool := do
@@ -108,8 +117,8 @@ private def ordersAgree (name : String) : Option Bool := do
   pure ((kernelOrderedSteps steps).map (·.targetField) ==
     reference.map (·.targetField))
 
-example : ["CY", "YC", "AuxCY", "AuxYC", "BCY", "BYC", "Deep", "DeepRule", "Flat", "Kahn", "OkCY", "OkYC", "OkE",
-    "OkE5", "OkC"].all (ordersAgree · == some true) := by
+example : ["CY", "YC", "AuxCY", "AuxYC", "BCY", "BYC", "Deep", "DeepRule", "Flat", "Kahn", "Pass", "OkCY", "OkYC",
+    "OkE", "OkE5", "OkC"].all (ordersAgree · == some true) := by
   native_decide
 
 /-- With `Y` guarded by `GroupFilled(/Aux)` in both declarations, `Y` fills only an `Aux` already holding

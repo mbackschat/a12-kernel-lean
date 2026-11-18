@@ -1,0 +1,203 @@
+{
+ "header": {
+  "id": "QOrderPass_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QOrderPass_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/R",
+     "name": "R",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/R/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/R/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/R/Mid",
+        "name": "Mid",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/R/Mid/Z",
+           "name": "Z",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/R/Mid/ZComp",
+           "name": "ZComp",
+           "Computation": {
+            "computedFieldRelPath": "../Z",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/S/W)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "ZComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/R/AComp",
+        "name": "AComp",
+        "Computation": {
+         "computedFieldRelPath": "../A",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/R)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/R/YGuarded",
+        "name": "YGuarded",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/R)",
+           "operation": "3"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YGuarded"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/R/YPlain",
+        "name": "YPlain",
+        "Computation": {
+         "computedFieldRelPath": "../Y",
+         "computationAlternatives": [
+          {
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "YPlain"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/S",
+     "name": "S",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/S/W",
+        "name": "W",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "model": "QOrderPass.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "emptyR",
+   "documentInline": {
+    "R": {}
+   }
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "S": {
+     "W": 1
+    }
+   }
+  }
+ ]
+}

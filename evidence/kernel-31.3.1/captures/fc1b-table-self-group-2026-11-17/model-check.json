@@ -84,6 +84,11 @@
    "model": "QOrderKahn.json",
    "valid": true,
    "codes": []
+  },
+  {
+   "model": "QOrderPass.json",
+   "valid": true,
+   "codes": []
   }
  ]
 }
