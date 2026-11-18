@@ -14,16 +14,16 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 | Item | Owner of the statement | Executable check |
 |---|---|---|
-| What a Base Year outside 1 to 9999 reads: the numeric and date-typed `BaseYear`, yearless completion, omitted-year constants, the range bounds, stored day and month spellings and day-and-month ranges | [spec/05](../../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year paragraphs, ledger entry [`SPEC-2026-11-14-06`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-06) | [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean), on the evaluation rows |
+| What a Base Year outside 1 to 9999 reads: the numeric and date-typed `BaseYear`, yearless completion, omitted-year constants, the range bounds, stored day and month spellings and day-and-month ranges | [spec/05](../../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year paragraphs, ledger entry [`SPEC-2026-11-14-06`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-06) | [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean), locking Lean's agreement and its recorded departures; the Kernel artifacts are the oracle |
 | What is admitted, the four refused shapes and the refusal's bytes | [FC2b](../MODEL-ANALYSIS-CONTRACT.md#fc2b-base-year-bounds) | gate 1's refusal controls; no Lean lock decides the shapes |
 | Controls | the [controls checkpoint](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-controls) | [`BaseYearSampleControlLocks`](../../A12Kernel/Reference/Dm/BaseYearSampleControlLocks.lean) |
-| Evaluation rows | the [bounds](../sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), [carriers](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers), [reads](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-reads), [bound routes](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-bound-routes) and [date readers](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-date-readers) checkpoints | [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) |
+| Evaluation rows | the [bounds](../sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), [carriers](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers), [reads](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-reads), [bound routes](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-bound-routes) and [date readers](../sources/kernel-31-calibration-probes.md#src-fc2b-base-year-date-readers) checkpoints | [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean), as above |
 
 In short:
 - The numeric `BaseYear` is the declared year. The date-typed one is its 1 January, read by year of era through `YearFromDate`, and no date beyond ±999999999, where its readers read it as empty.
 - An omitted-year constant or a `BaseYear` range bound completes against the Base Year. Where the completion is unreached, every read reaching it faults: a rule as a `VALUE_ERROR` without references, a computation with `berechnungsWertFehler`.
 - A stored day and month in any Date spelling draws `datumFormatFalsch` outside 1 to 9999, reading as empty from 10000 where it completes and as any formally invalid value below 1, beyond ±999999999 and past the millisecond range; a day-and-month DateRange draws `datumBereichFormatFalsch`.
-- The four refused shapes are the Kernel's unloadable band, stored month-only cells completing unreached, every unreached constant or range bound, and, below 1 and beyond ±999999999, `BaseYear` outside five numeric or year-reading positions, with `Date(Day, Month)` outside 1 to 9999.
+- The four refused shapes are the Kernel's unloadable band, stored month-only cells completing unreached, every unreached constant or range bound, and, below 1 and beyond ±999999999, `BaseYear` outside four syntactic positions, with `Date(Day, Month)` outside 1 to 9999.
 
 The pointers decide where this summary is shorter.
 
@@ -38,9 +38,9 @@ The pointers decide where this summary is shorter.
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
     - every Q1 and Q2 result for a model declaring a Base Year outside 1 to 9999, now an answer, a refusal whose detail names its shape, or a refusal later in the order;
-    - a Q3 result for a model of the unloadable band without temporal declarations, which Q3 analyses today, where the interpreter's decline of that model reaches it; the handback names each.
+    - a Q3 result for a model of the unloadable band without temporal declarations, which Q3 analyses today, where the interpreter's decline of that model reaches it; the handback names each. The Kernel's load failure is measured only on models with temporal fields, and the decline follows spec/05's account for the rest.
 
-    Q3's results otherwise change only in their `profile` and run-identity `contractRevision`; its refusal keeps the detail `baseYear`. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
+    Q3's results otherwise change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details; its refusal keeps the detail `baseYear`. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v11` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: `SPEC-2026-11-14-06` is this request's semantic basis. Gate 3 requires the interpreter's agreement on its rows; the handback states whether the interpreter agreed or was corrected.
 - **This repository** owns the semantics in `spec/` and the contract in FC2b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
@@ -82,11 +82,19 @@ The pointers decide where this summary is shorter.
    - The date-typed `BaseYear` beyond ±999999999 read as a date: killed by `BFar`.
    - Each of the four refused shapes admitted: killed by its refusal control, `BB_Ymsout`'s by its detail, `unreachedCompletion`'s for constants by `BConst` and for range bounds by `BBound`.
 
-   No control separates these seams: a stored day and month read as empty from 10000 without `datumFormatFalsch`, which `BDm10k` cannot tell from the expected answer; a day-and-month DateRange's domain, which gate 3 reads; `storedYearless` at 292278994, where only some months complete unreached; and the edges of the unloadable band, which the carriers capture's load failures measure under UTC alone.
+   No control separates these seams:
+   - A stored day and month read as empty from 10000 without `datumFormatFalsch`, which `BDm10k` cannot tell from the expected answer.
+   - A day-and-month DateRange's domain, which gate 3 reads.
+   - `storedYearless` at 292278994, where only some months complete unreached.
+   - The edges of the unloadable band, which the carriers capture's load failures measure under UTC alone.
+   - `unrunnable`'s negative band.
+   - `storedYearless`'s month-only range arm, its `MM` fragment and kinds other than DATE.
+   - `baseYearDate` below 1, its two-argument `Date(Day, Month)` arm and its admitted positions other than a comparison with a Number field.
+   - The date-typed `BaseYear` beyond ±999999999 read as UNKNOWN rather than as empty, which `BFar` cannot tell apart.
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC1b's accepted `admission` and Q3. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4, run end to end over this repository's archived contract, whose `AGENTS.md` and `spec/AGENTS.md` are symbolic links that stopped FC11's original command. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC1b's accepted `admission` and Q3. It reports:
 - per control, each answer and its witness, explanation or refusal;
 - the mutation kill table;
 - the inputs an interpreter correction changed from their `test-data-v11` answer;
@@ -96,4 +104,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Admitting the four refused shapes, unreached completions by reader (FC2c), a gated Q1 answer on an admitted model, Q3's analysis over these models, including its existing analysis of an unloadable-band model without temporal declarations, how a message parameter renders the Base Year, a zone other than UTC in the controls, the retained corpus's closure (FC12) and certified UNSAT.
+Admitting the four refused shapes, unreached completions by reader (FC2c), a gated Q1 answer on an admitted model, Q3's analysis over these models, how a message parameter renders the Base Year, a zone other than UTC in the controls, the retained corpus's closure (FC12) and certified UNSAT.
