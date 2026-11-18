@@ -563,7 +563,7 @@ where
         | .temporal _ components, .ok field =>
             components.day && components.month && !components.year &&
               match field.classifyStoredForModel profile model.baseYear text with
-              | .rejected .dateFormat => true
+              | .rejected .dateFormat | .rejected .wideBaseYearDateFormat => true
               | _ => false
         | _, _ => false
     | _, _ => false

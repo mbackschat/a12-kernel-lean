@@ -55,7 +55,7 @@ theorem invalidStringDependency_fieldValueAsNumber_poison
       .ok (.poison .computedDependency) := by
   apply numericComputation_fieldValueAsNumber_poison_preservesCause
   rw [dependencyCell_shadows_target]
-  exact computation_observes_single_poison .computedDependency (by decide)
+  exact computation_observes_single_poison .computedDependency (by decide) (by decide)
 
 /-- The heterogeneous run exposes both completions as their exact rich family outcomes rather than a common projection. -/
 theorem stringToNumberRun_preservesFamilyOutcomes

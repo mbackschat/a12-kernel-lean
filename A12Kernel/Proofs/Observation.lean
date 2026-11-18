@@ -39,19 +39,26 @@ theorem observeAdmittedRawCell_parsed (phase : Phase) (value : α) :
     observeAdmittedRawCell phase (.parsed value) = .value value := by
   cases phase <;> rfl
 
-/-- Typed parser rejection preserves its cause as validation unavailability. -/
+/-- Typed parser rejection preserves its cause as validation unavailability, except a wide Base Year's
+date-format finding, which reads as empty. -/
 theorem observeAdmittedRawCell_rejected_validation
-    (cause : BaseFormalCause) :
+    (cause : BaseFormalCause) (ordinary : cause ≠ .wideBaseYearDateFormat) :
     observeAdmittedRawCell .validation (.rejected cause : RawCell α) =
       .unknown cause.toFormalCause := by
-  rfl
+  cases cause <;> first | contradiction | rfl
 
-/-- Typed parser rejection preserves its cause as computation poison. -/
+/-- Typed parser rejection preserves its cause as computation poison, except a wide Base Year's
+date-format finding, which a computation reads as empty. -/
 theorem observeAdmittedRawCell_rejected_computation
-    (cause : BaseFormalCause) :
+    (cause : BaseFormalCause) (ordinary : cause ≠ .wideBaseYearDateFormat) :
     observeAdmittedRawCell .computation (.rejected cause : RawCell α) =
       .poison cause.toFormalCause := by
-  cases cause <;> rfl
+  cases cause <;> first | contradiction | rfl
+
+/-- A wide Base Year's date-format finding reads as empty in both phases. -/
+theorem wideBaseYearDateFormat_reads_empty (phase : Phase) :
+    observeAdmittedRawCell phase (.rejected .wideBaseYearDateFormat : RawCell α) = .empty := by
+  cases phase <;> rfl
 
 theorem withFinding_preserves_wellFormed {α : Type} (cell : CheckedCell α)
     (cause : FormalCause)
@@ -106,9 +113,9 @@ theorem computation_observes_clean_value {α : Type} (value : α) :
       findings := [] } = .value value := by
   rfl
 
-/-- A synthetic computation cell with one non-required finding exposes that finding as poison and ignores its absent parsed payload. -/
+/-- A synthetic computation cell with one finding other than the two empty-read ones exposes that finding as poison and ignores its absent parsed payload. -/
 theorem computation_observes_single_poison (cause : FormalCause)
-    (notRequired : cause ≠ .required) :
+    (notRequired : cause ≠ .required) (notWide : cause ≠ .wideBaseYearDateFormat) :
     observeCell .computation ({
       rawPresent := true
       parsed := none
@@ -116,17 +123,18 @@ theorem computation_observes_single_poison (cause : FormalCause)
         (.poison cause : CellObservation Value) := by
   cases cause <;> first | contradiction | rfl
 
-/-- Any typed checked cell uses the same validation face for its first formal finding. -/
+/-- Any typed checked cell uses the same validation face for its first formal finding, other than a wide
+Base Year's date-format finding. -/
 theorem typed_validation_observes_single_unknown (α : Type)
-    (cause : FormalCause) :
+    (cause : FormalCause) (notWide : cause ≠ .wideBaseYearDateFormat) :
     observeCell .validation
       ({ rawPresent := true, parsed := none, findings := [cause] } : CheckedCell α) =
         .unknown cause := by
-  rfl
+  cases cause <;> first | contradiction | rfl
 
-/-- Any typed checked cell uses the same computation poison face for a non-required formal finding. -/
+/-- Any typed checked cell uses the same computation poison face for a formal finding other than the two empty-read ones. -/
 theorem typed_computation_observes_single_poison (α : Type)
-    (cause : FormalCause) (notRequired : cause ≠ .required) :
+    (cause : FormalCause) (notRequired : cause ≠ .required) (notWide : cause ≠ .wideBaseYearDateFormat) :
     observeCell .computation
       ({ rawPresent := true, parsed := none, findings := [cause] } : CheckedCell α) =
         .poison cause := by
@@ -142,10 +150,12 @@ theorem required_empty_observes_empty_in_computation (policy : FieldPolicy) :
   rfl
 
 theorem ordinary_finding_still_poisons_computation (policy : FieldPolicy)
-    (cause : BaseFormalCause) :
+    (cause : BaseFormalCause) (ordinary : cause ≠ .wideBaseYearDateFormat) :
     observeCell .computation ((formalCheck policy (.rejected cause)).withFinding .required) =
       .poison cause.toFormalCause := by
-  cases cause <;> simp [formalCheck, BaseFormalCause.toFormalCause,
-    CheckedCell.withFinding, observeCell] <;> rfl
+  cases cause
+  case wideBaseYearDateFormat => contradiction
+  all_goals (simp [formalCheck, BaseFormalCause.toFormalCause,
+    CheckedCell.withFinding, observeCell] <;> rfl)
 
 end A12Kernel

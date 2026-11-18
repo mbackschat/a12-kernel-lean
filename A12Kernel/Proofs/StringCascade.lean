@@ -92,7 +92,7 @@ theorem erroredDependency_reads_computedDependencyPoison
   rw [show observeCell .computation
       (StringDependencyCell.poison .computedDependency).checked =
         .poison .computedDependency by
-    exact computation_observes_single_poison .computedDependency (by decide)]
+    exact computation_observes_single_poison .computedDependency (by decide) (by decide)]
   rfl
 
 /-- Dependency overlays retain the capability context required by later custom target callbacks. -/
@@ -117,7 +117,7 @@ theorem inheritedDependency_reads_computedDependencyPoison
     rw [dependencyCell_shadows_target]
     rw [show observeCell .computation
         (StringDependencyCell.poison _).checked = .poison _ by
-      exact computation_observes_single_poison .computedDependency (by decide)]
+      exact computation_observes_single_poison .computedDependency (by decide) (by decide)]
     rfl
 
 /-- A guard's runtime value failure shares the cause-blind invalid-producer readback, while the

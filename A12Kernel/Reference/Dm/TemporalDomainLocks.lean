@@ -302,9 +302,9 @@ private def baseYearRows (c : Capture) : Option (List (String × Option Bool × 
 
 /-- From Base Year 1 to 9999 every row agrees, codes and computations, and a stored `MM-dd` draws the
 format error under 10000 as under -1 and 0. Under a Base Year below 1 Lean does not represent a document
-filling `Month` or `Window`, which the Kernel admits while each read completing its year faults; and
-under 10000 a computation reading the formally invalid `DM` stores 0 on the Kernel and nothing in Lean.
-Both residuals are FC2b's. -/
+filling `Month` or `Window`, which the Kernel admits while each read completing its year faults, the
+residual the carriers lock below also shows. Under 10000 the formally invalid `DM` reads as empty, so a
+computation reading it stores 0 on both. -/
 example : baseYears.mapM baseYearRows =
     some [
       [("seeded", none, false), ("unseeded", none, false), ("dayMonth", some true, true), ("monthOnly", none, false)],
@@ -312,7 +312,7 @@ example : baseYears.mapM baseYearRows =
       [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)],
       [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)],
       [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)],
-      [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, false), ("monthOnly", some true, true)]] := by
+      [("seeded", some true, true), ("unseeded", some true, true), ("dayMonth", some true, true), ("monthOnly", some true, true)]] := by
   native_decide
 
 /-! ## Year shifts past the first year and past the millisecond range
@@ -558,11 +558,10 @@ private def carrierRows (c : Capture) : Option (List (String × Option Bool × B
 
 /-- Every `empty` row agrees: an omitted-year constant faults where its completion leaves year 1 or the
 millisecond range, and the date-typed `BaseYear` reads 0 beyond ±999999999, as the Kernel's do. From 1 to
-9999 every row agrees. Two residuals remain. Lean refuses a document filling a stored `MM` Date or month-only
-range below 1, and reads one without the Kernel's fault beyond 999999999 and for a late month under
-292278994. From 10000, a stored `MM-dd`'s
-computations store nothing where the Kernel's read it as empty. The five models whose Kernel runtime fails
-to load are refused. -/
+9999, and from 10000 where a stored `MM-dd` reads as empty, every row agrees. One residual remains: Lean
+refuses a document filling a stored `MM` Date or month-only range below 1, and reads one without the
+Kernel's fault beyond 999999999 and where its completion leaves the millisecond range under 292278994.
+The five models whose Kernel runtime fails to load are refused. -/
 example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson m).bind (readModel ·)).toOption.isNone) ==
     (some [
       [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
@@ -573,9 +572,9 @@ example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson 
       [("filled", none, false, none), ("seeded", none, false, none), ("empty", some true, true, some true)],
       [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
       [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
-      [("filled", some true, false, some true), ("seeded", some false, false, some true), ("empty", some true, true, some true)],
-      [("filled", some true, false, some true), ("seeded", some false, false, some true), ("empty", some true, true, some true)],
-      [("filled", some true, false, some false), ("seeded", some false, false, some false), ("empty", some true, true, some true),
+      [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some true), ("seeded", some true, true, some true), ("empty", some true, true, some true)],
+      [("filled", some true, true, some false), ("seeded", some true, true, some false), ("empty", some true, true, some true),
         ("late", some false, false, some false), ("lateDM", some true, true, some true)],
       [("filled", some true, false, some false), ("seeded", some true, false, some false), ("empty", some true, true, some true)],
       [("filled", some true, false, some false), ("seeded", some true, false, some false), ("empty", some true, true, some true)]],
@@ -583,3 +582,4 @@ example : ((carriers.mapM carrierRows, unrunnable.map fun m => ((parseModelJson 
   native_decide
 
 end A12Kernel.Dm.TemporalDomainLocks
+

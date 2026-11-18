@@ -32,13 +32,14 @@ theorem repetitionKey_checkedToken_empty_exact (rawPresent : Bool) :
   rfl
 
 @[simp]
-theorem repetitionKey_checkedToken_rejection_exact (cause : FormalCause) :
+theorem repetitionKey_checkedToken_rejection_exact (cause : FormalCause)
+    (notWide : cause ≠ .wideBaseYearDateFormat) :
     RepetitionKeyComponent.ofCheckedTokenCell {
       rawPresent := true
       parsed := (none : Option String)
       findings := [cause]
     } = .unknown cause := by
-  rfl
+  cases cause <;> first | contradiction | rfl
 
 /-- A custom validator's complete project rejection survives key classification, making the row ineligible without collapsing the cause to a generic invalid-key marker. -/
 theorem repetitionKey_registeredCustomRejection_exact

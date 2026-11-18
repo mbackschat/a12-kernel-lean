@@ -218,10 +218,10 @@ def OmittingDateFormat.classifyStored (format : OmittingDateFormat) (profile : M
     else do
       let value ← (format.parseYearlessComponents? text).getDM (throw formatError)
       let year := if format == .month then 1970 else baseYear.getD 2000
-      -- The completed check reads a year of at most four digits: under UTC a stored `06-15` is admitted
-      -- under Base Year 9999 and draws the format error under 10000, where a stored `MM` still completes
-      -- to 10000 at runtime (Base Year bounds capture); years above 10000 are unmeasured.
-      if year > 9999 then throw formatError
+      -- The completed check reads a year from 1 to four digits: under UTC a stored `06-15` is admitted
+      -- under Base Years 1 and 9999 and draws the format error below 1 and from 10000, where a stored `MM`
+      -- still completes at runtime (Base Year bounds and carriers captures).
+      if year < 1 || 9999 < year then throw formatError
       pure (({ year, month := value.month, day := value.day } : DateParts), some value)
   if !profile.storedLabelReal parts then throw formatError
   if parts.Before CivilDate.gregorianFloor.parts then throw .beforeGregorianFloor
@@ -235,14 +235,34 @@ def OmittingDateFormat.classifyStored (format : OmittingDateFormat) (profile : M
         pure (.yearBearing (.omittedDay (← (OmittedDayDate.ofYearMonth? parts.year parts.month).getDM
           (throw formatError))))
 
+/-- Whether a stored day and month completes, under a Base Year past 9999, to a date the runtime reaches:
+from year 1 and within the millisecond `Date`, as `constantReached` tests a yearless constant. The
+Kernel then draws the format finding but a computation reads the cell as empty, while one it cannot
+complete, beyond 999999999 or `12-31` under 292278994, poisons. A generated check over the cell fires as
+over an empty one, so validation reads it as empty too
+([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
+def OmittingDateFormat.completesPastFourDigits (format : OmittingDateFormat)
+    (profile : ModelZone.ConcreteProfile) (baseYear : Option Int) (text : String) : Bool :=
+  !format.carriesYear && format != .month &&
+    match baseYear, format.parseYearlessComponents? text with
+    | some completion, some value =>
+        let parts : DateParts := { year := completion, month := value.month, day := value.day }
+        9999 < completion && profile.storedLabelReal parts && profile.constantReached parts false
+    | _, _ => false
+
 /-- Stored input and computed rendering use the same format-owned classifier. Empty input is handled
-before formal checking, and position failures retain the distinct `dateInvalid` observation. -/
+before formal checking, and position failures retain the distinct `dateInvalid` observation. A stored
+day and month refused only for its wide Base Year takes `wideBaseYearDateFormat`; a dependent read of a
+computed target's text shares this, which the carriers capture does not measure. -/
 def CheckedOmittingDateInputField.classifyStoredForModel
     (checked : CheckedOmittingDateInputField) (profile : ModelZone.ConcreteProfile)
     (baseYear : Option Int) (text : String) : OmittingDateInputCell :=
   if text.isEmpty then .presentEmpty
   else match checked.format.classifyStored profile baseYear text with
     | .ok value => .admitted value
+    | .error (.renderingRejected .dateFormat) =>
+        .rejected (if checked.format.completesPastFourDigits profile baseYear text
+          then .wideBaseYearDateFormat else .dateFormat)
     | .error (.renderingRejected cause) => .rejected cause
     | .error .beforeGregorianFloor => .rejected .dateInvalid
 

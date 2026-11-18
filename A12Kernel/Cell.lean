@@ -26,6 +26,9 @@ structure RegisteredCustomRejection where
 inductive FormalCause where
   | malformed                -- not well-formed for the field's type (bad date/number/…)
   | dateFormat               -- stored Date text does not match its declaration or a real calendar day
+  | wideBaseYearDateFormat   -- a stored day and month whose Base Year completion is a runtime date past
+                             -- year 9999: the `dateFormat` finding, but both phases read the cell as
+                             -- empty (src-fc2b-base-year-carriers)
   | dateInvalid              -- the stored Date is rejected as a *date* rather than as a spelling:
                              -- below the universal floor, or a partially known value whose omission
                              -- is deeper than the declared precision allows. One kernel code covers

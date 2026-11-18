@@ -627,6 +627,7 @@ run_cmd do
 #print axioms A12Kernel.observeAdmittedRawCell_parsed
 #print axioms A12Kernel.observeAdmittedRawCell_rejected_validation
 #print axioms A12Kernel.observeAdmittedRawCell_rejected_computation
+#print axioms A12Kernel.wideBaseYearDateFormat_reads_empty
 #print axioms A12Kernel.flatTemporalDate_projects_instant_and_component
 #print axioms A12Kernel.dateRangeValue_toResolvedDateRange_of_endpoints
 #print axioms A12Kernel.dateRangeTarget_evaluateComputationResult_noValue

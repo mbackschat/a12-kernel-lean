@@ -99,18 +99,19 @@ theorem valueAsDate_evaluate_unknown
     CheckedValueAsDateSource.observe, observeCell,
     CellObservation.resolvePartiallyKnownDate]
 
-/-- A preceding parser rejection keeps its exact formal cause and suppresses endpoint evaluation. -/
+/-- A preceding parser rejection keeps its exact formal cause and suppresses endpoint evaluation; a wide
+Base Year's date-format finding reads as empty instead. -/
 @[simp] theorem valueAsDate_evaluateRaw_rejected
     (checked : CheckedValueAsDateComparison model)
-    (cause : BaseFormalCause) :
+    (cause : BaseFormalCause) (ordinary : cause ≠ .wideBaseYearDateFormat) :
     checked.evaluateRaw (.rejected cause) = .unknown := by
-  simp [CheckedValueAsDateComparison.evaluateRaw,
+  cases cause <;> first | contradiction | simp [CheckedValueAsDateComparison.evaluateRaw,
     CheckedValueAsDateComparison.checkSourceRaw,
     CheckedValueAsDateSource.checkSourceRaw, checkRawCellWith,
     CheckedValueAsDateComparison.evaluate,
     CheckedValueAsDateComparison.observe,
     CheckedValueAsDateSource.observe, observeCell,
-    CellObservation.resolvePartiallyKnownDate]
+    CellObservation.resolvePartiallyKnownDate, BaseFormalCause.toFormalCause]
 
 /-- A reached poison in the right numeric operand still dominates an empty left value because generated argument evaluation reaches it before the calendar helper. -/
 theorem valueAsDateShift_evaluate_empty_amountPoison

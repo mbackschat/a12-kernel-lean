@@ -123,12 +123,13 @@ theorem requiredOnlyFieldNotFilled_holds
 
 /-- An ordinary formal finding still poisons direct presence even when requiredness is also attached. -/
 theorem ordinaryFindingFieldNotFilled_poisons
-    (policy : FieldPolicy) (field : FieldId) (cause : BaseFormalCause) :
+    (policy : FieldPolicy) (field : FieldId) (cause : BaseFormalCause)
+    (ordinary : cause ≠ .wideBaseYearDateFormat) :
     (ComputationCondition.fieldNotFilled field).eval {
       read := fun _ => (formalCheck policy (.rejected cause)).withFinding .required
     } = .poison cause.toFormalCause := by
   apply fieldNotFilled_observedPoison_preserves
-  exact ordinary_finding_still_poisons_computation policy cause
+  exact ordinary_finding_still_poisons_computation policy cause ordinary
 
 /-- `FieldNotFilled` is not Boolean negation at the poison boundary: both presence predicates retain the same cause. -/
 theorem presencePredicates_agree_on_poison

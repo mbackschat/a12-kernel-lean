@@ -45,6 +45,7 @@ structure FieldPolicy where
 inductive BaseFormalCause where
   | malformed
   | dateFormat
+  | wideBaseYearDateFormat
   | dateInvalid
   | dateRangeSeparator
   | dateRangeFormat
@@ -62,6 +63,7 @@ inductive BaseFormalCause where
 def BaseFormalCause.toFormalCause : BaseFormalCause → FormalCause
   | .malformed => .malformed
   | .dateFormat => .dateFormat
+  | .wideBaseYearDateFormat => .wideBaseYearDateFormat
   | .dateInvalid => .dateInvalid
   | .dateRangeSeparator => .dateRangeSeparator
   | .dateRangeFormat => .dateRangeFormat
@@ -80,7 +82,7 @@ namespace FormalCause
 
 /-- Fixed runtime formal-error code for causes whose message identity does not depend on a declaration or registered validator. -/
 def fixedFormalErrorCode? : FormalCause → Option String
-  | .dateFormat => some "datumFormatFalsch"
+  | .dateFormat | .wideBaseYearDateFormat => some "datumFormatFalsch"
   | .dateInvalid => some "datumFalsch"
   | .dateRangeSeparator => some "datumBereichTrennerFehlt"
   | .dateRangeFormat => some "datumBereichFormatFalsch"
@@ -182,19 +184,22 @@ def CheckedCell.withFinding {α : Type} (cell : CheckedCell α)
     (cause : FormalCause) : CheckedCell α :=
   { cell with findings := cell.findings ++ [cause] }
 
-private def firstComputationFinding : List FormalCause → Option FormalCause
-  | [] => none
-  | .required :: rest => firstComputationFinding rest
-  | cause :: _ => some cause
+/-- The first finding a phase reads. A wide Base Year's date-format finding is read in neither phase,
+the cell reading as empty: a computation stores what it stores for an empty cell and a generated
+check over it fires as over an empty one, while the finding itself is still reported
+([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
+@[simp] def firstReadFinding : Phase → List FormalCause → Option FormalCause
+  | _, [] => none
+  | phase, .wideBaseYearDateFormat :: rest => firstReadFinding phase rest
+  | .computation, .required :: rest => firstReadFinding .computation rest
+  | _, cause :: _ => some cause
 
-/-- Read a checked cell in the requested phase. Validation exposes the first finding as
+/-- Read a checked cell in the requested phase. Validation exposes the first finding it reads as
     unknown. Computation ignores the validation-scoped required finding but turns any
     ordinary formal invalidity it actually reads into poison. -/
 @[no_expose] def observeCell {α : Type} (phase : Phase)
     (cell : CheckedCell α) : CellObservation α :=
-  let finding := match phase with
-    | .validation => cell.findings.head?
-    | .computation => firstComputationFinding cell.findings
+  let finding := firstReadFinding phase cell.findings
   match finding, cell.parsed with
   | some cause, _ => match phase with
     | .validation => .unknown cause
