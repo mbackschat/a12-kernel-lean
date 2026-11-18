@@ -6,7 +6,7 @@
 
 The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model declaring a Base Year outside 1 to 9999, which `test-data-v11` refuses with the feature `interpreterSupport` and the detail `baseYear`. It does so under a new profile `test-data-v12`: `test-data-v11` with that refusal narrowed to the four shapes [FC2b](../MODEL-ANALYSIS-CONTRACT.md#fc2b-base-year-bounds)'s `refused` names, `unrunnable`, `storedYearless`, `unreachedCompletion` and `baseYearRead`, each still refusing the model.
 
-The work builds on FC11's accepted handback, a12-dmkits `47559102bfefb641e429ee26786ff083b473d895` under contract a12-kernel-lean `35bcea95a0b6661e94865654b4c639f451dbddcf`; it starts from the revision that lands it or a later one. Q3 keeps its `baseYear` refusal unchanged, as the contract's `profile` states.
+The work builds on FC11's accepted handback, a12-dmkits `47559102bfefb641e429ee26786ff083b473d895` under contract a12-kernel-lean `35bcea95a0b6661e94865654b4c639f451dbddcf`; it starts from the revision that lands it or a later one. Q3's handling of a Base Year outside 1 to 9999 stays as the starting revision draws it, as the contract's `profile` states.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -39,7 +39,7 @@ The pointers decide where this summary is shorter.
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
     - every Q1 and Q2 result for a model declaring a Base Year outside 1 to 9999, now an answer, a refusal whose detail names its shape, or a refusal later in the order;
 
-    Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details; its refusal keeps the detail `baseYear`. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
+    Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Whatever Q3 draws for a Base Year outside 1 to 9999 at the starting revision stays: the model-level `baseYear` refusal, or, once FC1b's `temporal` request has landed, its per-table `computationConstruct` refusal of each table reading or computing a temporal value. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v11` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: `SPEC-2026-11-14-06` is this request's semantic basis. Gate 3 requires the interpreter's agreement on its rows; the handback states whether the interpreter agreed or was corrected.
 - **This repository** owns the semantics in `spec/` and the contract in FC2b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
