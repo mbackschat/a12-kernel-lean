@@ -4,9 +4,9 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model declaring a Base Year outside 1 to 9999, which `test-data-v11` refuses with the feature `interpreterSupport` and the detail `baseYear`. It does so under a new profile `test-data-v12`: `test-data-v11` with that refusal narrowed to the four shapes [FC2b](../MODEL-ANALYSIS-CONTRACT.md#fc2b-base-year-bounds)'s `refused` names, `unrunnable`, `storedYearless`, `rangeBounds` and `baseYearDate`, each still refusing the model.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model declaring a Base Year outside 1 to 9999, which `test-data-v11` refuses with the feature `interpreterSupport` and the detail `baseYear`. It does so under a new profile `test-data-v12`: `test-data-v11` with that refusal narrowed to the four shapes [FC2b](../MODEL-ANALYSIS-CONTRACT.md#fc2b-base-year-bounds)'s `refused` names, `unrunnable`, `storedYearless`, `unreachedCompletion` and `baseYearDate`, each still refusing the model.
 
-The work builds on FC11's accepted handback, a12-dmkits `47559102bfefb641e429ee26786ff083b473d895` under contract a12-kernel-lean `35bcea95a0b6661e94865654b4c639f451dbddcf`; it starts from the revision that lands it or a later one. Q3 keeps its refusal of such a Base Year, as the contract's `profile` states.
+The work builds on FC11's accepted handback, a12-dmkits `47559102bfefb641e429ee26786ff083b473d895` under contract a12-kernel-lean `35bcea95a0b6661e94865654b4c639f451dbddcf`; it starts from the revision that lands it or a later one. Q3 keeps its `baseYear` refusal unchanged, as the contract's `profile` states.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -22,8 +22,8 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short:
 - The numeric `BaseYear` is the declared year. The date-typed one is its 1 January, read by year of era through `YearFromDate`, and no date beyond ±999999999, where its readers read it as empty.
 - An omitted-year constant or a `BaseYear` range bound completes against the Base Year. Where the completion is unreached, every read reaching it faults: a rule as a `VALUE_ERROR` without references, a computation with `berechnungsWertFehler`.
-- A stored day and month in any Date spelling draws `datumFormatFalsch` outside 1 to 9999, reading as empty from 10000 where it completes and as any formally invalid value below 1 and beyond; a day-and-month DateRange draws `datumBereichFormatFalsch`.
-- The four refused shapes are the Kernel's unloadable band, stored month-only cells completing unreached, and the range-bound and date-typed `BaseYear` reads Lean does not reproduce or no capture measures.
+- A stored day and month in any Date spelling draws `datumFormatFalsch` outside 1 to 9999, reading as empty from 10000 where it completes and as any formally invalid value below 1, beyond ±999999999 and past the millisecond range; a day-and-month DateRange draws `datumBereichFormatFalsch`.
+- The four refused shapes are the Kernel's unloadable band, stored month-only cells completing unreached, every unreached constant or range bound, and the date-typed `BaseYear`'s reads below 1 and beyond ±999999999 other than `YearFromDate`, where Lean departs from the Kernel or no capture measures the read.
 
 The pointers decide where this summary is shorter.
 
@@ -37,10 +37,10 @@ The pointers decide where this summary is shorter.
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every result for a model declaring a Base Year outside 1 to 9999, now an answer or a refusal whose detail names its shape.
+    - every Q1 and Q2 result for a model declaring a Base Year outside 1 to 9999, now an answer or a refusal whose detail names its shape.
 
-    Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
-  - `unchanged`: for every other input `test-data-v11` answers, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+    Q3's results change only in their `profile` and run-identity `contractRevision`; its refusal keeps the detail `baseYear`. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
+  - `unchanged`: for every other input `test-data-v11` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: `SPEC-2026-11-14-06` is this request's semantic basis. Gate 3 requires the interpreter's agreement on its rows; the handback states whether the interpreter agreed or was corrected.
 - **This repository** owns the semantics in `spec/` and the contract in FC2b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
@@ -55,40 +55,37 @@ The pointers decide where this summary is shorter.
    | `BEra` | -1 | `verifiedSat`, `N` `-1` | no contradiction |
    | `BFar` | 1000000000 | `verifiedSat`, `N` `1000000000` | no contradiction |
    | `BDm10k` | 10000 | `solverReportedUnsatWithinBounds` | a verified explanation equal to `{/P/RDf}` |
-   | `BConst` | -1 | `solverReportedUnsatWithinBounds` | a verified explanation equal to `{/P/RFill, /P/RCmp}` |
-   | `BBound` | -1 | `solverReportedUnsatWithinBounds` | a verified explanation equal to `{/P/RFill, /P/RB}` |
 
-   Each captured single-removal model, `BDm10k`, `BConst` and `BBound` each without one of its rules, answers `verifiedSat` under `model generate-test-data`; each explanation's irreducibility is verified on the generator's own reduced models. `BRng` and `BRng20` are not gate-1 controls; gate 3 reads their rows.
+   `BDm10k-noRDf`, `BDm10k` without its rule, answers `verifiedSat` under `model generate-test-data`; the explanation's irreducibility is verified on the generator's own reduced models. `BConst`, `BBound`, their single removals, `BRng` and `BRng20` are not answer controls; gate 3 reads their rows.
 
-   Each operation refuses four models of the earlier captures, with the feature `interpreterSupport` and the detail given:
+   Each operation refuses these models, with the feature `interpreterSupport` and the detail given:
 
    | Model | Base Year | Detail | Why |
    |---|---|---|---|
    | [`BB_Ymsout.json`](../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ymsout.json) | 292278995 | `baseYear.unrunnable` | its 1 January leaves the millisecond range; its `MM` fields also reach `storedYearless`, which the precedence ranks later |
    | [`BB_Ym1.json`](../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/BB_Ym1.json) | -1 | `baseYear.storedYearless` | its `MM` Dates and month-only ranges |
-   | [`BN_Ym1.json`](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/BN_Ym1.json) | -1 | `baseYear.rangeBounds` | a rule's component extractor over `EndOfDateRange(BaseYear)`, among others |
+   | [`BConst.json`](../../evidence/kernel-31.3.1/captures/fc2b-base-year-controls-2026-11-18/BConst.json) | -1 | `baseYear.unreachedCompletion` | its omitted-year constant `"13.07."` |
+   | [`BBound.json`](../../evidence/kernel-31.3.1/captures/fc2b-base-year-controls-2026-11-18/BBound.json) | -1 | `baseYear.unreachedCompletion` | its `StartOfDateRange(BaseYear)` |
    | [`BP_Yfar.json`](../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/BP_Yfar.json) | 1000000000 | `baseYear.baseYearDate` | its comparisons, shifts and difference over the date-typed `BaseYear` |
 
    The same models refuse alike under `model detect-dead-rules`, which shares the admission.
 2. **Witness agreement.** Every gate-1 witness is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing, the witnesses of the reduced models included.
-3. **Evaluation.** Read the six captures from this repository at the pinned revision: the [bounds](../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/), [carriers](../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/), [reads](../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/), [bound routes](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/), [date readers](../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/) and [controls](../../evidence/kernel-31.3.1/captures/fc2b-base-year-controls-2026-11-18/) captures. On each of their 167 rows the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields, and where the row observes `compute` its computed outcomes and formal-error channel equal the Kernel's, on rows of a model the generator refuses too.
+3. **Evaluation.** Read the six captures from this repository at the pinned revision: the [bounds](../../evidence/kernel-31.3.1/captures/fc2-base-year-bounds-2026-11-14/), [carriers](../../evidence/kernel-31.3.1/captures/fc2b-base-year-carriers-2026-11-18/), [reads](../../evidence/kernel-31.3.1/captures/fc2b-base-year-reads-2026-11-18/), [bound routes](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/), [date readers](../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/) and [controls](../../evidence/kernel-31.3.1/captures/fc2b-base-year-controls-2026-11-18/) captures. Each request runs at its own clock. On each of the 167 rows the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields, and where the row observes `compute` its computed outcomes and formal-error channel equal the Kernel's, on rows of a model the generator refuses too.
 
    The carriers capture's five models without an artifact are those whose runtime fails to load, which its `load-failures.json` records. The interpreter declines to evaluate each; no gate compares how.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a changed witness value, a refusal, a changed refusal detail and `replayRejected` included. The interpreter's own seams are gate 3's.
    - Every Base Year outside 1 to 9999 still refused: killed by `BEra`.
    - A stored day and month admitted as a valid value from 10000: killed by `BDm10k`.
-   - An unreached omitted-year constant read as a date: killed by `BConst`.
-   - An unreached `BaseYear` range bound read as a date: killed by `BBound`.
    - A stored `MM` month treated like a day and month, formally invalid from 10000: killed by `BMonth`.
    - The date-typed `BaseYear`'s year read as the declared year: killed by `BEra`.
    - The date-typed `BaseYear` beyond ±999999999 read as a date: killed by `BFar`.
-   - Each of the four refused shapes admitted: killed by its refusal control, `BB_Ymsout`'s by its detail.
+   - Each of the four refused shapes admitted: killed by its refusal control, `BB_Ymsout`'s by its detail, `unreachedCompletion`'s for constants by `BConst` and for range bounds by `BBound`.
 
    No control separates these seams: a day-and-month DateRange's domain, which gate 3 reads; `storedYearless` at 292278994, where only some months complete unreached; and the edges of the unloadable band, which the carriers capture's load failures measure under UTC alone.
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4. At that revision the test data generator request's own gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11 and Q3. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC1b's accepted `admission` and Q3. It reports:
 - per control, each answer and its witness, explanation or refusal;
 - the mutation kill table;
 - the inputs an interpreter correction changed from their `test-data-v11` answer;
@@ -98,4 +95,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Admitting the four refused shapes, Q3's analysis over these models, a zone other than UTC in the controls, the retained corpus's closure (FC12) and certified UNSAT.
+Admitting the four refused shapes, unreached completions by reader (FC2c), Q3's analysis over these models, including its existing analysis of an unloadable-band model without temporal declarations, how a message parameter renders the Base Year, a zone other than UTC in the controls, the retained corpus's closure (FC12) and certified UNSAT.
