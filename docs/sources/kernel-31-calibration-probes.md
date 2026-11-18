@@ -341,6 +341,19 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one zone; `DifferenceInMonths` and `DifferenceInYears` over a bound, `Valid(Date(...))` over a bound's component and a bound in a precondition are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/MANIFEST.sha256) SHA-256 `829d713f175096f62c40df67158ce9d00c1f84a783edf95fc4a6c77812efa611`.
 
+<a id="src-fc2b-base-year-date-readers"></a>
+#### On kernel 31.3.1 the date-typed `BaseYear` is year -1's 1 January to its readers under -1 but renders by year of era, and reads as empty beyond ±999999999, measured 2026-11-18
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 4 `:adapter:kernelProbe` requests of 8 rows observing `validateFull` and `compute` at the clock `2026-11-18T12:00:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`. `dmtool model check` admits all 4 models.
+- `models`: `BP_` at -1, 2000, 10000 and 1000000000 under UTC, authored by script for FC2b in DM 29.8.0 format: computations `DayFromDate(BaseYear)`, `DifferenceInDays(BaseYear, Full)` and the Date targets `BaseYear` and `AddDays(BaseYear, 1)`; rules conjoining `FieldFilled(Full)` with `[Full] < BaseYear`, `DifferenceInDays(BaseYear, Full) < 0`, `AddDays(BaseYear, 1) > [Full]` and `Sum(R*/RN Having [RD] < BaseYear) > 0`. Rows `full`, `Full` `2000-06-15` and one group row, and `empty`.
+- `runtime`:
+  - `below`: under -1 the readers take year -1's 1 January: `DifferenceInDays` to `2000-06-15` is `731016` and no comparison fires. The Date targets error with the year-of-era texts `0002-01-01` and `0002-01-02`.
+  - `beyond`: under 1000000000 `BaseYear` is no date: no rule fires, `DayFromDate` and `DifferenceInDays` store 0 and the Date targets store nothing, with no formal error.
+  - `controls`: under 2000 and 10000 each reads 1 January; every rule fires under 10000, and the Date targets there error with their five-digit texts.
+- `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) locks every row. Lean refuses a Date target computing `BaseYear` at every year, so no row's computed outcomes compare. Its codes agree under 2000 and 10000. Under -1 Lean faults `AddDays(BaseYear, 1) > [Full]`, and under 1000000000 it fires three comparisons and faults the compute call, [FC2b](../PLAN.md#q2-full-coverage-programme)'s `baseYearDate` residual.
+- `limits`: one zone; the two-argument `Date(Day, Month)` and the date-typed `BaseYear` in a precondition are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/MANIFEST.sha256) SHA-256 `f5ad1c9c49f330109efdd51135e8f59253dc76ada059372a0bc08abe015c9fff`.
+
 <a id="src-fc2b-base-year-controls"></a>
 #### On kernel 31.3.1 nine sample controls each turn on one Base Year mechanism outside 1 to 9999, measured 2026-11-18
 

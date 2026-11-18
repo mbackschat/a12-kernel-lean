@@ -709,5 +709,34 @@ example : (boundRoutes.mapM carrierRows ==
       [("full", some false, false, some false), ("empty", some true, false, some true)]]) = true := by
   native_decide
 
+private def dateReaders : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/BP_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/request-BP_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/artifact-BP_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/BP_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/request-BP_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/artifact-BP_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/BP_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/request-BP_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/artifact-BP_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/BP_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/request-BP_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/artifact-BP_Yfar.json" }]
+
+/-- The [date readers capture](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/MANIFEST.sha256)
+reads the date-typed `BaseYear` by comparison, `DifferenceInDays`, `AddDays`, a `Having` filter and
+`DayFromDate`, and as a Date target, at -1, 2000, 10000 and 1000000000. Lean refuses the target at every
+year, so no row's computed outcomes compare. At 2000 and 10000 the codes agree. At -1 Lean faults
+`AddDays(BaseYear, 1) > [Full]`, which the Kernel reads as year -1's 2 January, and at 1000000000, where
+the Kernel reads `BaseYear` as no date and fires nothing, Lean fires three comparisons and faults the
+compute call: FC2b refuses these reads as `baseYearDate`. -/
+example : (dateReaders.mapM carrierRows ==
+    some [
+      [("full", some false, false, some false), ("empty", some true, false, some true)],
+      [("full", some true, false, some true), ("empty", some true, false, some true)],
+      [("full", some true, false, some true), ("empty", some true, false, some true)],
+      [("full", some false, false, some false), ("empty", some true, false, some true)]]) = true := by
+  native_decide
+
 end A12Kernel.Dm.TemporalDomainLocks
 
