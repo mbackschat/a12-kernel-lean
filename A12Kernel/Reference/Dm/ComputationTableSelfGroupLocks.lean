@@ -23,8 +23,8 @@ The Kernel runs computed fields in the least topological order of their full nam
 declare `Sub` before or after `Y`, `Aux…` declares `Aux` before `Dst`, and `B…` renames `Y` to `B`: only the
 rename moves the producer ahead of `C`, which then reads `Aux` filled on every document. `QSelfDeep` and
 `QSelfDeepRule` rename `C` to `Z`, its computation `ZComp` or `AComp`, and `QSelfFlat` moves `C` into `Aux`, its
-computation `ZComp`; `QOrderKahn` separates Kahn's walk from a depth-first sort and `QOrderPass` from a scan
-running every ready field per pass. `QSelfOkE` and
+computation `ZComp`; `QOrderKahn` separates Kahn's walk from a depth-first sort and `QOrderPass` from a sweep
+in name order running each field as soon as its producers have run. `QSelfOkE` and
 `QSelfOkE5` replay `E` and `E5` as FC1 `tables` does; `QSelfOkC` replays `C` with its computation dropped and
 its probes and copy in a new root `Tdg`. -/
 
@@ -95,8 +95,8 @@ example : ((capture "Kahn").map fun rows => rows.map (valueAt · "Aux/A")) ==
   native_decide
 
 /-- In `QOrderPass`, `/R/A` and `/R/Y` read `R`, omit each other and wait for `/R/Mid/Z`, which clears without
-`/S/W`. Kahn runs the least ready name after `Z`, so `A` runs on an empty `R` and clears, where a scan running
-every ready field in name order per pass would run `Y` after `Z` in one pass and `A` would hold 1. -/
+`/S/W`. Kahn runs the least ready name after `Z`, so `A` runs on an empty `R` and clears, where a sweep in name
+order running each field as soon as its producers have run would run `Y` after `Z` and `A` would hold 1. -/
 example : ((capture "Pass").map fun rows => rows.map (valueAt · "R/A")) == some [none, none, some "value 1"] := by
   native_decide
 
