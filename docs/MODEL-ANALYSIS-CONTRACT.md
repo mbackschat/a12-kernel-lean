@@ -373,17 +373,17 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
   - `self`: a non-repeatable root group itself, its content gating the check alone.
 
   Every other nomination is FC3's, or refused.
-- `checks`: the new nomination arms its own group kind's generated checks: on a repeatable `G` the mandatory check at each instance holding content or created empty and the uniqueness check across its instances, on a fixed `G`, the root included, the mandatory check only where `G` holds content, a nested group's content included ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements)).
+- `checks`: the new nomination arms its own group kind's generated checks: on a repeatable `G` the mandatory check at each instance holding content or created empty and the uniqueness check across its instances, on a fixed `G`, the root included, the mandatory check only where `G` holds content, a nested group's content included ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content)).
 - `refused`: in a model holding a new nomination, these keep or draw the `indexRoles` refusal:
-  - a keyed read of any nomination;
-  - a non-empty `sValue` on any nomination;
+  - a keyed read of the nomination;
+  - a non-empty `sValue` on the nomination;
   - a computation;
   - a rule whose reads iterate two repeatable groups neither of which lies inside the other, no witness of which is known, since the model check asks a key of both, so its admission test may be shown on the predicate;
   - in Q3, the model itself, which narrows FC1b `index`'s admission of what `indexRoles` admits, as FC3b's `Q3` did.
 
   These stay refused as `test-data-v14` refuses them: a nomination on a repeatable root, which FC3c's `root` answers; any second nomination beside the new one, which FC3c's `second` answers; a nomination spelled as a path, which FC3c's `spellings` answers; any other placement; and a repeatable group inside a repeatable one, under `nestedRepetition`, which [FC4](#fc4-nested-repetition)'s FC4b owns.
 - `wire`: a refused model keeps or draws the refusal `test-data-v14` writes for a refused nomination, the feature `indexRoles` with its detail, none at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`, decided at the declaration stage, so its place in the refusal order is unchanged.
-- `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, so a model whose only `indexRoles` refusal came from its new nomination now draws the first refusal later in the order, `partialOutsideFragment` where no other precedes it.
+- `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, so a model this profile now admits draws the first refusal later in the order there, `partialOutsideFragment` where no other precedes it.
 - `constraints`: each index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s, removed by writing its group without `indexFieldName`. Each answer control's every constraint is an explanation member, and its removal passes the model check, as `model-check.json` records, so no constraint is fixed by admission.
 - `world`: as FC3's.
 - `controls`: the answer controls are `CDeepU`, `CDeepM` and `CSelfM` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls), each contradictory only through its new nomination's generated checks; `PRoot` of the [placement capture](sources/fc3c-index-key-probes.md#src-fc3c-placements) is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean); `PRoot`'s rows are locked as Lean's account, no lock deciding a profile refusal.
@@ -474,7 +474,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
 | `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | none yet |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
-| `indexRoles`: a keyed read, default, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
+| `indexRoles`: a keyed read, typeable default, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
 | relative requiredness | admitted, `test-data-v6` | FC5 |

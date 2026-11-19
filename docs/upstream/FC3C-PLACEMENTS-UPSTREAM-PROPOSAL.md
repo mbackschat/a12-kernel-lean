@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose only index nomination lies inside a fixed group directly below a non-repeatable root group, or on such a root group itself, which `test-data-v14` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v15`, defined by [FC3c index placements](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-placements): `test-data-v14` with that refusal lifted for exactly a model whose only nomination is new as the contract's `new` defines it and which otherwise meets FC3's `fragment`, every other refused nomination keeping its refusal. Q3 keeps refusing every model holding a new nomination.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose only index nomination lies directly inside a fixed group directly below a non-repeatable root group, or on such a root group itself, which `test-data-v14` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v15`, defined by [FC3c index placements](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-placements): `test-data-v14` with that refusal lifted for exactly a model that `test-data-v15`'s `profile` admits and its `refused` does not refuse, every other refused nomination keeping its refusal. Q3 keeps refusing every model holding a new nomination.
 
 The work builds on FC3c's `keyed` request, `test-data-v14`; it starts from the revision that lands that request's handback or a later one.
 
@@ -34,7 +34,7 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result for a model whose only `indexRoles` refusal came from its sole, new nomination and which the contract's `refused` does not refuse, now an answer or the first refusal later in the order.
+    - every Q1 and Q2 result for a model that `test-data-v15`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v14` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -47,17 +47,18 @@ In short, the contract deciding where this is shorter:
 
    | Model | `model generate-test-data` | `model detect-contradictions` |
    |---|---|---|
-   | [`CDeepU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `F/R` |
-   | [`CDeepM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedN` and the index declaration of `F/N` |
-   | [`CSelfM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedV` and the index declaration of `P` |
+   | [`CDeepU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `/P/F/R` |
+   | [`CDeepM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedN` and the index declaration of `/P/F/N` |
+   | [`CSelfM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedV` and the index declaration of `/P` |
    | [`PRoot`](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PRoot.json) | refused, `indexRoles` | refused, `indexRoles` |
 
    Each answer control's only index declaration is its new nomination, and its constraints are exactly the explanation's members. In `CDeepU` `Two` asks two rows of a group indexed by a one-value Enumeration: rows keyed by that value draw the uniqueness check and rows with an empty key the mandatory check, so the index declaration rejects every document beside `Two`. In `CDeepM` and `CSelfM` the content rule asks content of the fixed nomination's group while `KFill` forbids its key, so the mandatory check rejects every document. Each single removal of a member accepts a document, as the capture's `-without-` models measure, so each member is necessary, and every removal passes the model check, as `model-check.json` records.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
-3. **Evaluation.** Read these 66 rows from this repository at the pinned revision, each request at its own clock: the requests of `PDeepR`, `PDeepN` and `PSelf` in the [placement capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/), and those of `CDeepU`, `CDeepM` and `CSelfM` with their `-without-` models in the [placement control capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/). On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are FC3c `root`'s.
+3. **Evaluation.** Read these 77 rows from this repository at the pinned revision, each request at its own clock: the requests of `PDeepR`, `PDeepN` and `PSelf` in the [placement capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/), every request of the [placement content capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/), and those of `CDeepU`, `CDeepM` and `CSelfM` with their `-without-` models in the [placement control capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/). On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are FC3c `root`'s.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
    - Admission: a new nomination still refused: killed by every answer control.
    - Encoding: a repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`, a witness of two rows keyed alike replaying rejected.
+   - Encoding: a repeatable nomination inside a fixed group armed with no mandatory check: killed by `CDeepU`, a witness of a row keyed by the one value beside a row with an empty key replaying rejected.
    - Encoding: a fixed nomination inside a fixed group armed with no mandatory check: killed by `CDeepM`.
    - Encoding: the root's own nomination armed with no mandatory check: killed by `CSelfM`.
    - Encoding: a fixed nomination's mandatory check armed unconditionally: killed by `CDeepM`'s and `CSelfM`'s explanations, which no longer need `NeedN` or `NeedV`.
@@ -65,9 +66,10 @@ In short, the contract deciding where this is shorter:
    - Admission: a repeatable root's nomination admitted: killed by `PRoot`.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
-   - A fixed nomination's content judged by its group's direct fields only, missing a nested group's content: `PSelf`'s `sOnly` row measures it, and the handback names the encoding test with a document of that shape it rejects and one without the content it accepts.
+   - A fixed nomination's content judged by its group's direct fields only, missing a nested group's content: `PSelf`'s `sOnly` and the placement content capture's `qEmptyRow`, `qRow` and `sOnly` rows measure it, and the handback names the encoding test with a document of each shape it rejects and the same documents without the nested content, which it accepts.
    - An inner fixed nomination's check gated by its parent's content rather than its own group's: `PDeepN`'s `fOnly` row measures it, and the handback names the encoding test with a document holding content in `F` alone, which the encoding accepts.
-   - The refusals beside a new nomination, of a keyed read, a default, a computation, an iteration over two unnested repeatable groups and Q3, and the kept refusals of any second nomination and a path spelling: the handback names each admission test with a refused and an admitted input.
+   - Any other placement admitted, such as `inner` read at any depth: the handback names the admission test with a refused and an admitted input.
+   - The refusals beside a new nomination, of a keyed read, a default, a computation, an iteration over two unnested repeatable groups and Q3, and the kept refusals of any second nomination and a path spelling: the handback names each admission test with a refused and an admitted input, the iteration refusal's on its predicate, since no model the model check admits is known to reach it.
    - Q1's reading of a new nomination, which no gate here answers.
 
 ## Handback
