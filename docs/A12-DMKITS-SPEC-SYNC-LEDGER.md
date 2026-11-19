@@ -40,26 +40,26 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-19-02"></a>
 ### SPEC-2026-11-19-02 — A shifted yearless Date reaching a leap day fails a day-month target's whole compute call under a common Base Year, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §3.1](../spec/05-dates-and-time.md#31-date)'s computed component-omitting target paragraph.
 - `delta`: Adds that a shift of a yearless source fails the whole call alike wherever the year it reaches makes the day-month label `02-29` under a common Base Year, as `AddDays` by 365 and 366 under Base Year 2023 do, while a direct copy and a shift by 1 store.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [shifted yearless checkpoint](sources/fc1b-computation-table-probes.md#src-fc1b-yearless-shift), re-running a12-dmkits' own observation.
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 15 rows, the two whole-call failures included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `ac1692a9dd90d360c76f394d0a1de6f022eafa06`, its evidence at `ab7bfd59a3f17780ac3720b3b2ae76a57297fb22`.
+- `disposition`: the interpreter at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` agrees on all 15 rows of the shifted yearless capture, the two whole-call failures raised on both sides ([FC1b `temporal` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19b)).
 
 <a id="spec-2026-11-19-01"></a>
 ### SPEC-2026-11-19-01 — `Today` and `DateFromDateTime(Now)` fail a computation on the first representable UTC day, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §7](../spec/05-dates-and-time.md#7-the-point-in-time-and-reference-sources)'s first-representable-day bullet.
 - `delta`: Adds that a day whose model-zone midnight precedes the millisecond range is no runtime date: on the first representable UTC day `Today` and `DateFromDateTime(Now)` fail as a shift landing past the range does, a computation whose precondition reaches either reporting `berechnungsWertFehler` and storing nothing, and from the next midnight both read as dates.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [first representable day](sources/fc1b-computation-table-probes.md#src-fc1b-first-representable-day), re-running a12-dmkits' own observation.
 - `acceptance`: a12-dmkits' interpreter agrees with the first-day capture's 16 rows, computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `ac1692a9dd90d360c76f394d0a1de6f022eafa06`, its evidence at `ab7bfd59a3f17780ac3720b3b2ae76a57297fb22`.
+- `disposition`: the interpreter at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` agrees on all 16 rows of the first-day capture, computed outcomes, operand errors and validation codes ([FC1b `temporal` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19b)).
 
 <a id="spec-2026-11-17-02"></a>
 ### SPEC-2026-11-17-02 — Computed fields run in the least topological order by full name, measured
@@ -100,14 +100,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-15-04"></a>
 ### SPEC-2026-11-15-04 — A computation reaching a constructed Date's runtime-range failure clears its target, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05 §3.1](../spec/05-dates-and-time.md#31-date)'s runtime-instant paragraph.
 - `delta`: States as measured, where it was assumed, that a computation reaching a constructed Date whose model-zone midnight leaves the runtime range clears its target with `berechnungsWertFehler`, and adds that a precondition reaching it poisons its computation's scan and that under `Europe/Berlin` August 18 of 292278994 fails while August 17 constructs.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [temporal tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-temporal) (`faults`).
 - `acceptance`: a12-dmkits' interpreter agrees with the temporal-table capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `ac1692a9dd90d360c76f394d0a1de6f022eafa06`, its evidence at `ab7bfd59a3f17780ac3720b3b2ae76a57297fb22`.
+- `disposition`: the interpreter, corrected at `36d9aa06cecd54f752a149508ea940cbb9cfee2c` to respect a precondition guarding a temporal overflow, agrees at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` on all 58 rows of the temporal-table capture, computed outcomes, operand errors and validation codes ([FC1b `temporal` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19b)).
 
 <a id="spec-2026-11-15-03"></a>
 ### SPEC-2026-11-15-03 — A group operand of a quantifier or count references a group target it names or contains; a lone starred root count and one fixed field under the admitting pair are admitted
