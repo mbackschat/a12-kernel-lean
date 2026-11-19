@@ -380,7 +380,7 @@ private def refused : List (String × String × String) := [
 /-- Whether Lean's rule check admits every rule of a model; `none` where the model does not read. -/
 private def leanAdmitsAll (model request : String) : Option Bool := do
   let dm ← ((parseModelJson model).bind (readModel ·)).toOption
-  let world := SampleAcceptanceCapture.requestWorld (← (Json.parse request).toOption)
+  let world ← SampleAcceptanceCapture.requestWorld (← (Json.parse request).toOption)
   let language ← Language.ofCode? dm.conditionLanguage
   pure (dm.rules.all fun rule => match checkValidationRule dm language rule world with | .ok _ => true | .error _ => false)
 

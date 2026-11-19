@@ -70,9 +70,9 @@ UTC at 292278995, 999999999, -292275055, -292275056 and -999999999, against 2922
 ([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
 def baseYearLoadFails (profile : ModelZone.ConcreteProfile) (year : Int) : Bool :=
   baseYearIsDate year &&
-    match profile.resolveCalendarLabel? (.midnight (baseYearDateParts year)) with
-    | some instant => !instant.fitsRuntimeDate
-    | none => false
+    match profile.midnightReading (baseYearDateParts year) with
+    | .outsideRuntime _ => true
+    | .unresolved | .runtime _ => false
 
 /-- Whether a `BaseYear` range bound is a runtime date when read. `StartOfDateRange(BaseYear)` and
 `EndOfDateRange(BaseYear)` complete as the omitted-year constants of their day and month do, unlike the

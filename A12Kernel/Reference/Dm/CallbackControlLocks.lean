@@ -242,7 +242,7 @@ private def standInCodes (c : Capture) : Option (List (String × Option (List St
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Lean.Json.parse c.request).toOption
   let artifact ← (Lean.Json.parse c.artifact).toOption
-  let declared := SampleAcceptanceCapture.requestWorld request
+  let declared ← SampleAcceptanceCapture.requestWorld request
   let unregistered : RegisteredCustomFieldValidator := fun _ _ => some { projectCode := unregisteredMarker }
   let lookup := fun name => (declared.customFieldValidator? name).getD unregistered
   let world : World := { declared with customFieldValidator? := fun name => some (lookup name) }

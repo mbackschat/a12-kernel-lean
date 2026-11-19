@@ -50,11 +50,15 @@ def clockMillis? (text : String) : Option Int := do
 /-- The fixed world a request names: its clock, epoch 0 when it names none, and the measured model-zone
 rules, so `Today`, `Now` and every zone-dependent temporal reading match the run that produced the
 artifact, and the custom field validators the request declares; a request whose declaration the reader
-refuses registers none, and [`rows`](#rows) refuses it. -/
-def requestWorld (request : Json) : World :=
-  { now := { epochMillis := ((request.getObjValAs? String "clock").toOption.bind clockMillis?).getD 0 }
-    modelZoneRules := ModelZone.concreteRules
-    customFieldValidator? := (DeclaredCallbacks.fieldTypes request).toOption.getD fun _ => none }
+refuses registers none, and [`rows`](#rows) refuses it. `none` when the request names a clock this reader
+cannot parse, rather than reading it as the epoch and comparing a capture against another instant. -/
+def requestWorld (request : Json) : Option World := do
+  let epochMillis ← match request.getObjValAs? String "clock" with
+    | .ok text => clockMillis? text
+    | .error _ => if (request.getObjVal? "clock").toOption.isSome then none else pure 0
+  pure { now := { epochMillis }
+         modelZoneRules := ModelZone.concreteRules
+         customFieldValidator? := (DeclaredCallbacks.fieldTypes request).toOption.getD fun _ => none }
 
 /-- The acceptance the Kernel's messages on `channel` imply for one artifact row, `messages` for full
 validation and `partialMessages` for the row's partial call, `none` when the engines disagree. A full
@@ -101,7 +105,7 @@ def rows (modelText requestText artifactText : String) :
   let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  let acceptance := prepareAcceptance (requestWorld request) dm locale registry
+  let acceptance := prepareAcceptance (← requestWorld request) dm locale registry
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption
@@ -130,7 +134,7 @@ def rowsPartial (modelText requestText artifactText : String) :
   let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  let acceptance := prepareAcceptance (requestWorld request) dm locale registry
+  let acceptance := prepareAcceptance (← requestWorld request) dm locale registry
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption

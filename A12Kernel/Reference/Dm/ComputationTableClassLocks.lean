@@ -138,7 +138,7 @@ private def valueCodes : Option (List (List String × List String)) := do
   let dm ← ((parseModelJson valueModel).bind (readModel ·)).toOption
   let request ← (Json.parse valueRequest).toOption
   let artifact ← (Json.parse valueArtifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList

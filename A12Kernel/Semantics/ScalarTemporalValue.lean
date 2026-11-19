@@ -276,12 +276,11 @@ def ScalarTemporalConstructorOp.apply (operation : ScalarTemporalConstructorOp)
       match source with
       | .value (.instant instant) given =>
           let some label := profile.calendarLabel? instant | throw .calendarUnavailable
-          let midnight := { label with time := { hour := 0, minute := 0, second := 0, valid := by decide } }
-          let some instant := profile.resolveCalendarLabel? midnight | throw .temporalValueFailure
           -- On the first representable UTC day the midnight precedes the millisecond range, and the
           -- Kernel's conversion fails as `Today`'s does (spec/05 §7).
-          if !instant.fitsRuntimeDate then throw .temporalValueFailure
-          pure (.value (.date { instant, parts := label.parts }) given)
+          match profile.midnightReading label.parts with
+          | .runtime instant => pure (.value (.date { instant, parts := label.parts }) given)
+          | .unresolved | .outsideRuntime _ => throw .temporalValueFailure
       | .value .noValue given => pure (.value .noValue given)
       | .value .nonRelevant _ => pure (.value .nonRelevant true)
       | .notEvaluated => pure .notEvaluated

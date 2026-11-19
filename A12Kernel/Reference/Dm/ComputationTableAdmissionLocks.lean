@@ -109,7 +109,7 @@ private def indexSearched : Option (List (Bool × Bool)) := do
   let dm ← ((parseModelJson indexModel).bind (readModel ·)).toOption
   let request ← (Json.parse indexRequest).toOption
   let artifact ← (Json.parse indexArtifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList

@@ -42,9 +42,9 @@ def dateFromDateTime? (profile : ModelZone.ConcreteProfile) :
       let civil ← CivilDate.ofParts? parts
       let full ← FullDate.ofCivil? civil
       let midnightLabel ← LocalDateTime.ofDateHms? full 0 0 0
-      let midnight ← profile.resolveLocal? midnightLabel
-      if !midnight.fitsRuntimeDate then none
-      pure { instant := midnight, parts := full.civil.parts }
+      match ModelZone.MidnightReading.of (profile.resolveLocal? midnightLabel) with
+      | .runtime midnight => pure { instant := midnight, parts := full.civil.parts }
+      | .unresolved | .outsideRuntime _ => none
   | .date _ | .time _ _ => none
 
 end A12Kernel

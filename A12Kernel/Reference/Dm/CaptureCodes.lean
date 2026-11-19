@@ -111,7 +111,7 @@ def rows (w : Capture) : Option (List (String × String × List String × List S
   let dm ← ((parseModelJson w.model).bind (readModel ·)).toOption
   let request ← (Json.parse w.request).toOption
   let artifact ← (Json.parse w.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let registry ← (DeclaredCallbacks.conditions dm.flat request).toOption
   let _ ← (DeclaredCallbacks.fieldTypes request).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption

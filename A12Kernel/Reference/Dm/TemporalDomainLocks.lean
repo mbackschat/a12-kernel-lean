@@ -286,7 +286,7 @@ private def baseYearRows (c : Capture) : Option (List (String × Option Bool × 
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let artifact ← (Json.parse c.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
@@ -427,7 +427,7 @@ private def constructionRows (c : Capture) :
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let artifact ← (Json.parse c.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let language ← Language.ofCode? dm.conditionLanguage
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
@@ -527,7 +527,7 @@ private def carrierRows (c : Capture) : Option (List (String × Option Bool × B
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let artifact ← (Json.parse c.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let language ← Language.ofCode? dm.conditionLanguage
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
@@ -744,6 +744,15 @@ example : [SampleAcceptanceCapture.clockMillis? "-292275055-05-16T16:47:04.192Z"
     SampleAcceptanceCapture.clockMillis? "+10000-01-01T00:00:00Z",
     SampleAcceptanceCapture.clockMillis? "1970-01-01T00:00:00Z"] =
     [some (-9223372036854775808), some (-9223372036828800000), some 253402300800000, some 0] := by
+  native_decide
+
+/-- A request naming no clock runs at the epoch, as 346 retained requests did on 2026-11-19, while one
+naming a clock this reader cannot parse, malformed text or a non-string, has no world: reading it as the
+epoch compared a capture against another instant than the one its Kernel run used. -/
+example : [SampleAcceptanceCapture.requestWorld (Json.mkObj []),
+    SampleAcceptanceCapture.requestWorld (Json.mkObj [("clock", Json.str "not-a-clock")]),
+    SampleAcceptanceCapture.requestWorld (Json.mkObj [("clock", Json.num 5)])].map
+      (·.map (·.now.epochMillis)) = [some 0, none, none] := by
   native_decide
 
 private def firstDay : List Capture := [

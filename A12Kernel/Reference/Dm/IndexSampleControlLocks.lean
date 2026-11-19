@@ -66,7 +66,7 @@ private def codeRows (c : Capture) : Option (List (String × List String × List
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let artifact ← (Json.parse c.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (l : List String) := (l.toArray.qsort (· < ·)).toList

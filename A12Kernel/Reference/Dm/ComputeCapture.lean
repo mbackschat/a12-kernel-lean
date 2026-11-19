@@ -93,7 +93,7 @@ def agreedOutcomes (modelText requestText artifactText : String) : Option (List 
   let artifact ← (Json.parse artifactText).toOption
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  let planned ← planned? dm (SampleAcceptanceCapture.requestWorld request)
+  let planned ← planned? dm (← SampleAcceptanceCapture.requestWorld request)
   requested.toList.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let document ← (row.getObjVal? "documentInline").toOption

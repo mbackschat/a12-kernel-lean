@@ -325,10 +325,10 @@ alternative reaches them (spec/05 §3.1). -/
 def ResolvedConstructedDateComponents.resolveFreshInstant (checked : ResolvedConstructedDateComponents Source)
     (parts : DateParts) : Except ConstructedDateComponentFault (Option Instant) :=
   if calendarMaxYear < parts.year then pure none else
-  match checked.profile.resolveCalendarLabel? {
-      parts, time := { hour := 0, minute := 0, second := 0, valid := by decide } } with
-  | none => pure none
-  | some instant => if instant.fitsRuntimeDate then pure (some instant) else throw (.dateOutOfRange parts)
+  match checked.profile.midnightReading parts with
+  | .unresolved => pure none
+  | .outsideRuntime _ => throw (.dateOutOfRange parts)
+  | .runtime instant => pure (some instant)
 
 def ResolvedConstructedDateComponents.applyProfileReality (checked : ResolvedConstructedDateComponents Source) :
     ConstructedDateObservation → Except ConstructedDateComponentFault ConstructedDateObservation

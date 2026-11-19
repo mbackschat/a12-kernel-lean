@@ -57,6 +57,21 @@ end A12Kernel
 
 namespace A12Kernel.ModelZone
 
+/-- How a resolved midnight reads at runtime: `unresolved` when the zone names no such instant,
+`outsideRuntime` when the instant leaves the millisecond `Date` the runtime converts it to, and `runtime`
+otherwise. The range judgement lives only here; each reader decides what the first two mean for it, a value
+failure, no date or a refused model (spec/05 §3.1 and §7). -/
+inductive MidnightReading where
+  | unresolved
+  | outsideRuntime (instant : Instant)
+  | runtime (instant : Instant)
+  deriving Repr, DecidableEq
+
+/-- Classify a resolved midnight against the runtime range. -/
+def MidnightReading.of : Option Instant → MidnightReading
+  | none => .unresolved
+  | some instant => if instant.fitsRuntimeDate then .runtime instant else .outsideRuntime instant
+
 /-- The two model-zone profiles concretely implemented by this theory. This is a bounded selector, not the kernel's complete legal zone-id domain. -/
 inductive ConcreteProfile where
   | utc
@@ -98,6 +113,10 @@ def resolveLabel? (profile : ConcreteProfile) (label : CalendarLabel) (milliseco
 def resolveCalendarLabel? (profile : ConcreteProfile) (label : CalendarLabel) : Option Instant :=
   profile.resolveLabel? label 0 none
 
+/-- A date's midnight in the zone, read against the runtime range. -/
+def midnightReading (profile : ConcreteProfile) (parts : DateParts) : MidnightReading :=
+  .of (profile.resolveCalendarLabel? (CalendarLabel.midnight parts))
+
 /-- Stored-text reality (spec/05 §4): the proleptic calendar, except that outside Europe/Berlin a Julian leap day the proleptic calendar lacks, such as 1500-02-29, is still real. Measured for UTC and Berlin only. -/
 def storedLabelReal (profile : ConcreteProfile) (parts : DateParts) : Bool :=
   parts.isReal || (profile == .utc && parts.isJulianOnly)
@@ -124,9 +143,9 @@ def readStoredParts (profile : ConcreteProfile) (parts : DateParts) : DateParts 
 /-- `Today` as its calendar date and that date's resolved midnight. The date is read at the evaluation instant's offset, the midnight under its own offset. A midnight outside the runtime's millisecond `Date` has none: on the first representable UTC day the Kernel's truncation of the clock fails the computation reading it ([first representable day](../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-first-representable-day)). -/
 def todayLabel? (profile : ConcreteProfile) (instant : Instant) : Option (DateParts × Instant) := do
   let label ← profile.calendarLabel? instant
-  let midnight ← profile.resolveCalendarLabel? (CalendarLabel.midnight label.parts)
-  if !midnight.fitsRuntimeDate then none
-  pure (label.parts, midnight)
+  match profile.midnightReading label.parts with
+  | .runtime midnight => pure (label.parts, midnight)
+  | .unresolved | .outsideRuntime _ => none
 
 def today? (profile : ConcreteProfile) (instant : Instant) :
     Option Instant :=

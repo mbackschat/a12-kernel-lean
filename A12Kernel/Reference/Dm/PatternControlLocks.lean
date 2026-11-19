@@ -84,7 +84,7 @@ private def fieldAgreement (c : Capture) : Option (List (String × Bool × Nat))
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let artifact ← (Json.parse c.artifact).toOption
-  let world := SampleAcceptanceCapture.requestWorld request
+  let world ← SampleAcceptanceCapture.requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let codes := prepareCodes world dm
@@ -363,7 +363,7 @@ example : admissionModels.all (fun (name, model) =>
 /-- The rules Lean's rule check refuses in one model, each as its name and Kernel class. -/
 private def refusedRules (model request : String) : Option (List (String × Option String)) := do
   let dm ← ((parseModelJson model).bind (readModel ·)).toOption
-  let world := SampleAcceptanceCapture.requestWorld (← (Json.parse request).toOption)
+  let world ← SampleAcceptanceCapture.requestWorld (← (Json.parse request).toOption)
   let language ← Language.ofCode? dm.conditionLanguage
   pure (dm.rules.filterMap fun rule => match checkValidationRule dm language rule world with
     | .ok _ => none

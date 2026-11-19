@@ -29,7 +29,9 @@ reaching one with no instant does
 ([Base Year carriers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers)). -/
 def constantReached (profile : ConcreteProfile) (parts : DateParts) (yearPresent : Bool) : Bool :=
   (yearPresent || decide (1 ≤ parts.year)) &&
-    (profile.resolveCalendarLabel? (CalendarLabel.midnight parts)).all Instant.fitsRuntimeDate
+    match profile.midnightReading parts with
+    | .outsideRuntime _ => false
+    | .unresolved | .runtime _ => true
 
 /-- `resolveConstantDateParts?` for a constant that `constantReached` admits, and none otherwise. -/
 def resolveReachedConstant? (profile : ConcreteProfile) (parts : DateParts) (yearPresent : Bool) :

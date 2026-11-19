@@ -45,7 +45,7 @@ private def searchedFlags (modelText requestText artifactText : String) : Option
   let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
   let request ← (Json.parse requestText).toOption
   let artifact ← (Json.parse artifactText).toOption
-  let world := requestWorld request
+  let world ← requestWorld request
   let requested ← (request.getObjValAs? (Array Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
   let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
@@ -127,7 +127,7 @@ private def yearlessRows (c : Capture) : Option (List (String × String × Strin
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let observed ← ((← (Json.parse c.artifact).toOption).getObjValAs? (Array Json) "rows").toOption
-  let planned ← planned? dm (requestWorld request)
+  let planned ← planned? dm (← requestWorld request)
   ((← (request.getObjValAs? (Array Json) "rows").toOption).toList).mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
     let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
