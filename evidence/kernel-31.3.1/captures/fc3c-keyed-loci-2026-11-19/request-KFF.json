@@ -1,0 +1,111 @@
+{
+ "model": "KFF.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "rA",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rAnoV",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rB",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "b",
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rBA",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "b",
+       "V": 1
+      },
+      {
+       "K": "a",
+       "V": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nA",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a",
+      "V": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "nAnoV",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a"
+     }
+    }
+   }
+  },
+  {
+   "name": "nB",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "b",
+      "V": 1
+     }
+    }
+   }
+  }
+ ]
+}

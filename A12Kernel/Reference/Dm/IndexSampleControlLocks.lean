@@ -535,7 +535,8 @@ example : keyedForcing.all fun c => (SampleAcceptanceCapture.agreed c.model c.re
 The [keyed locus capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/MANIFEST.sha256)
 places keyed reads of a repeatable `R` of two slots indexed by a String `K` in rules declared in a sibling
 repeatable `L` of six (`KL6`) and of three slots (`KL3`) and in a fixed sibling `M` (`KM`), in a rule declared
-inside a fixed nomination `N` (`KNIn`), and over an Enumeration index (`KEnum`). -/
+inside a fixed nomination `N` (`KNIn`), and over an Enumeration index (`KEnum`); `KFF` reads
+`FieldFilled` by key over both group kinds. -/
 
 private def keyedLoci : List Capture :=
   [
@@ -553,7 +554,10 @@ private def keyedLoci : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KNIn.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KEnum.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KEnum.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KEnum.json" } ]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KEnum.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KFF.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KFF.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KFF.json" } ]
 
 /-- `L`'s field-keyed rule walks `L`'s own declared slots at three, the keyed level adding nothing to
 the declared product, and the occupied prefixes at six, where `R`'s row occupies the first. A rule in a
@@ -566,7 +570,9 @@ example : keyedLoci.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n,
       [("rOnly", ["LFld", "LFld", "LFld"], true), ("none", [], true), ("lOne", ["LFld", "LFld"], true), ("lTwoBad", ["LFld", "LFld"], true)],
       [("none", [], true), ("rA7", ["MFld"], true), ("rA7q", [], true), ("rB7", ["MFld", "MSel"], true), ("mOnly", ["MFld", "MSel"], true), ("rA7m", ["MFld"], true)],
       [("none", ["NInNF"], true), ("zOnly", ["NIn", "NInNF"], true), ("nA7", [], true), ("nA3", ["NIn"], true), ("nB7", ["NIn", "NInNF"], true), ("nEmpty", ["NInNF"], true), ("nVonly", ["mandatoryField"], true)],
-      [("none", ["ENF"], true), ("a7b1", [], true), ("a3", ["ENF", "ESel"], true), ("b7", ["ESel"], true), ("bNoV", ["ENF"], true)]] := by
+      [("none", ["ENF"], true), ("a7b1", [], true), ("a3", ["ENF", "ESel"], true), ("b7", ["ESel"], true), ("bNoV", ["ENF"], true)],
+      [("none", [], true), ("zOnly", [], true), ("rA", ["RFF"], true), ("rAnoV", [], true), ("rB", [], true), ("rBA", ["RFF"], true),
+        ("nA", ["NFF"], true), ("nAnoV", [], true), ("nB", [], true)]] := by
   native_decide
 
 example : keyedLoci.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by

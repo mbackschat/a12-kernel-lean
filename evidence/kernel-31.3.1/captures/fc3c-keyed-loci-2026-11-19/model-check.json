@@ -34,6 +34,11 @@
    "model": "KEnum.json",
    "valid": true,
    "codes": []
+  },
+  {
+   "model": "KFF.json",
+   "valid": true,
+   "codes": []
   }
  ]
 }
