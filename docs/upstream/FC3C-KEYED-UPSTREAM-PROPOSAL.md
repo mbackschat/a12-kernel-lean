@@ -1,0 +1,96 @@
+# FC3c keyed: keyed reads in a12-dmkits' test data generator
+
+> **Status:** temporary upstream proposal, the `keyed` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+
+## Request
+
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose validation rule holds a keyed read, which `test-data-v13` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v14`, defined by [FC3c keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-reads): `test-data-v13` with that refusal lifted for the keyed reads, keys and rule placements the contract's `reads` names, except the shapes its `refused` lists. Every other `indexRoles` refusal stays, and Q3 keeps refusing every keyed read.
+
+The work builds on FC3b's request, `test-data-v13`; it starts from the revision that lands FC3b's handback or a later one.
+
+The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
+
+## The contract, by pointer
+
+| Item | Owner of the statement | Executable check |
+|---|---|---|
+| What a key selects, how a no-match reads, and which levels a keyed read iterates | [spec/08 §4](../../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-) and [spec/07 §1.3](../../spec/07-repetition-and-iteration.md#13-evaluation-domains), ledger entry [`SPEC-2026-11-19-03`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-19-03) | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
+| What is admitted and what stays refused | [FC3c keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-reads) | gate 1 |
+| Answer controls | the [keyed forcing](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-force) checkpoint's `KForce`, `KForceRep` and `KForceG`, and the [separator](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-separators) checkpoint's `KSep`, `KSepN`, `KSepG` and `KRF`, with their goal models | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean), locking the captured rows the answers derive from |
+| Refusal control | the [non-repeatable keyed](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep) checkpoint's `KR1` | its rows by [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean); no Lean lock decides a refusal |
+| Evaluation rows | the [key](../sources/kernel-31-calibration-probes.md#src-fc3-index-keys), [non-repeatable keyed](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), [keyed forcing](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-force), [keyed locus](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-loci) and [separator](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-separators) checkpoints | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
+
+In short:
+- A key selects the instance of a nomination directly below the root whose stored key equals it, a Number key by value.
+- No match, an empty field key, and an absent or present-empty fixed instance read as a clean no-match: an empty value, the field not filled and the group not filled, never UNKNOWN.
+- A keyed read iterates no level: a rule in a repeatable group walks that group's own rule iteration domain, and a rule in a fixed group runs as a root rule.
+- The captures measure a Number field read by equality and inequality and the field and group presences. The contract's `readers` states, marked unverified, that every other admitted reader reads the selected cell as an ordinary read of it.
+
+The pointers decide where this summary is shorter.
+
+## Responsibilities
+
+- **a12-dmkits** reads these models as the pointers state, in the generator's encoding and in its interpreter. Where its interpreter's account differs from `SPEC-2026-11-19-03` or the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
+- **Profile and bytes.** `test-data-v14` replaces `test-data-v13`, which retires, and `test-data-v14-with-smt2` replaces `test-data-v13-with-smt2`.
+  - `changed`: results change only in these places:
+    - the `profile`, which reads `test-data-v14`;
+    - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
+    - the schema constants naming them;
+    - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
+    - every Q1 and Q2 result for a model whose `indexRoles` refusal came only from an admitted keyed read, now an answer, a refusal later in the order, or the same `indexRoles` refusal where the model holds a `refused` shape.
+
+    Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
+  - `unchanged`: for every other input `test-data-v13` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+  - `spec-delta`: `SPEC-2026-11-19-03` is this request's semantic basis for keyed reads. Gate 3 requires the interpreter's agreement on the evaluation rows; the handback states whether the interpreter agreed or was corrected.
+- **This repository** owns the semantics in `spec/` and the contract in FC3c, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
+
+## Acceptance gates
+
+1. **Controls.** Run these models at their requests' clock, `2026-11-14T23:30:00.700Z`, through the operations of the table under both acceptance relations. A witness is any accepted document; the table names what a witness must hold where it is forced.
+
+   | Model | `model generate-test-data` | `model detect-contradictions --field /P/Z` |
+   |---|---|---|
+   | [`KForce`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForce.json) | `verifiedSat`: `Z` empty | `solverReportedUnsatWithinBounds`, explained by `KSel` and `KZ` together |
+   | [`KForceRep`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceRep.json) | `verifiedSat`: `Z` empty | `solverReportedUnsatWithinBounds`, explained by `KSel` and `KZ` together |
+   | [`KForceG`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceG.json) | `verifiedSat`: `Z` empty, `N` keyed `a` | `solverReportedUnsatWithinBounds`, explained by `KSel` and `KZ` together |
+   | [`KSep`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSep.json) | `verifiedSat` | `verifiedSat`: `Q` equal to the key of an `R` row holding `V` 7, and no row keyed `a` holding `V` 7 |
+   | [`KSepN`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepN.json) | `verifiedSat` | `verifiedSat`: `N` keyed `Q`'s value, other than `a`, holding `V` 7 |
+   | [`KSepG`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepG.json) | `verifiedSat` | `verifiedSat`: `N` keyed other than `a` |
+   | [`KRF`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KRF.json) | `verifiedSat` | `verifiedSat`: a row keyed `b` and none keyed `a` |
+   | [`KR1`](../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/KR1.json) | refused, `indexRoles` | not asked |
+
+   In the forcing models `KSel` rejects a document unless the group keyed `a` holds `V` 7 or, in `KForceG`, exists, a root holding nothing excepted in the value forms, and `KZ` rejects a filled `Z` beside that selection, so no accepted document fills `Z`. The goal models `KForceGoal`, `KForceRepGoal` and `KForceGGoal` add field fillability's goal rule `GZ`, `FieldNotFilled(Z)`, declared in the root as [field fillability](../MODEL-ANALYSIS-CONTRACT.md#q2-field-fillability) states. Each single removal of `KSel` and `KZ` admits a document filling `Z`, as the capture measures on the `GoalNoSel` and `GoalNoZ` models, so each member is necessary.
+
+   The index declaration is fixed, since the model check refuses its removal with `MVK_NO_INDEX_FIELD`, as `model-check.json` records for the `GoalNoIdx` models. In the separator models `KA` and `KB` admit a filled `Z` only beside a group keyed other than `a`, so a read blind to its key would make `Z` unfillable. `KR1` reads `GroupFilled(/P/R For "a")` reporting on `R`.
+2. **Witness agreement.** Every gate-1 witness is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
+3. **Evaluation.** Read these 224 rows from this repository at the pinned revision, each request at its own clock: `KIn`, `LC`, `LK` and `NK` of the [key capture](../../evidence/kernel-31.3.1/captures/fc3-index-keys-2026-11-14/), `NKey` and `NKeyG` of the [non-repeatable keyed capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/), and every request of the [keyed forcing](../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/), [keyed locus](../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/) and [separator](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/) captures. On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields.
+4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
+   - Keyed reads still refused: killed by every answer control.
+   - A no-match read as UNKNOWN, so that its comparison does not fire: killed by `KForce`'s and `KForceRep`'s `--field`, which turn `verifiedSat`.
+   - A value read blind to its key, selecting the first or the only instance: killed by `KSep`'s and `KSepN`'s `--field`, which turn `solverReportedUnsatWithinBounds`.
+   - A group presence blind to its key: killed by `KSepG`'s and `KRF`'s `--field`.
+   - A field key left unread, read as empty: killed by `KSep`'s and `KSepN`'s `--field`.
+   - The index declaration a removable member, or `KSel` or `KZ` missing from it: killed by the forcing models' explanations.
+   - Every keyed group presence admitted on a group target: killed by `KR1`.
+
+   No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the evaluation rows, and gate 2 catches a generator mutant here only if it changes a witness:
+   - A keyed level counted in a reading rule's declared product: `KL3`'s rows.
+   - A rule in a fixed group gated otherwise than a root rule: `KM`'s and `KNIn`'s rows.
+   - A Number key matched as text, or an Enumeration key otherwise than by its stored value: `NK`'s and `KEnum`'s rows.
+   - A `refused` shape other than `KR1`'s admitted, or a refusal broader than `refused`: no gate-1 model holds such a shape, and the handback names each refusal with its admission test.
+   - Q1's reading of a keyed read, which no gate here answers.
+
+## Handback
+
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, Q3 and every FC1b request landed by then. It reports:
+- per control, each answer and its witness or explanation;
+- the mutation kill table;
+- per `refused` shape, the admission test that refuses it;
+- the inputs an interpreter correction changed from their `test-data-v13` answer;
+- per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
+- a public API change, as an observation;
+- any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
+
+## Excluded
+
+Q3's and a computation's keyed reads, the other `refused` shapes, a keyed read under a partial call (FC10b), FC3c's `placements` and `kinds`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
