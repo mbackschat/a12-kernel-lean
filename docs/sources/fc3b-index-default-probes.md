@@ -15,7 +15,7 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: partial validation, other readers of the default and a non-repeatable nomination under a starred count are unmeasured.
 
 <a id="src-fc3b-index-default-force"></a>
-#### On kernel 31.3.1 a declared `sValue` alone decides whether an index's group holding content is accepted, measured 2026-11-19
+#### On kernel 31.3.1 a declared default makes an empty key read as its value, so rules rejecting every declared value reject each group holding content, measured 2026-11-19
 
 - `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; ten `:adapter:kernelProbe` requests of 55 rows at the clock `2026-11-14T23:30:00.700Z` observing `validateFull`, both engines agreeing on every row, `source.state: CLEAN`; all ten models pass `model check`, recorded in the capture's `model-check.json`.
 - `models`: `DForce` is the [index-default capture](kernel-31-calibration-probes.md#src-fc3-index-default)'s `DRoot` and `DForceRep` its `DRep`, each adding the rule `KisB`, `[K] == "B"`, beside `KisA`, `[K] == "A"`, in the nominating group; the Enumeration index `K` of `A` and `B` declares the `sValue` `A`. Their goal models add field fillability's goal rule for `V`, declared in the root: `GN`, `FieldNotFilled(N/V)`, and `GR`, `NumberOfFilledFields(R*/V) == 0`. Each goal model's three single removals drop `KisA`, `KisB` or the group's `indexFieldName`.
