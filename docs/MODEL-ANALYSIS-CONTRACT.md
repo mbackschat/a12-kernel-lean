@@ -319,11 +319,16 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 <a id="fc3b-index-defaults"></a>
 ## FC3b index defaults: `test-data-v13`
 
-- `profile`: `test-data-v13` is `test-data-v12` with an Enumeration index declaring a non-empty `sValue` text, a blank one included, admitted in Q1 and Q2 wherever FC3's `fragment` admits the same index without it, except the `refused` shapes below; every other `indexRoles` refusal stays. Q3 keeps whatever its starting revision draws for such an index, which is its `indexRoles` refusal at every revision up to and including FC1b `index`'s landing, although [FC1b `index`](#fc1b-index) admits what `indexRoles` admits: Q3's reading of a default is a Q3 follow-on of FC3b.
+- `profile`: `test-data-v13` is `test-data-v12` with an Enumeration index declaring a non-empty `sValue` JSON string, a blank one included, admitted in Q1 and Q2 wherever FC3's `fragment` admits the same index without it, except the `refused` shapes below; every other `indexRoles` refusal stays. Q3 keeps whatever its starting revision draws for such an index, although [FC1b `index`](#fc1b-index) admits what `indexRoles` admits: Q3's reading of a default is a Q3 follow-on of FC3b.
 - `staging`: full validation stages the `sValue` as written into the empty key's evaluation cell, in a repeatable group's lone row and in every instance of a non-repeatable nominating group where its mandatory check would fire, which the default replaces; sibling rows, an absent or empty group instance and a key declaring a requiredness receive none ([spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set), [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [`SPEC-2026-11-14-04`](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04)). A padded or blank `sValue` is staged as written, filled and equal to no value.
-- `readers`: an authored or generated rule's condition reads the staged cell, a computation's generated rule and field fillability's goal rule included, while the key's formal check reads the stored cell. The captures measure equality, `FieldFilled`, `FieldNotFilled`, a starred `NumberOfFilledFields` and a computation's generated rule; other condition readers follow spec/10 §5.3's staging.
+- `readers`: an authored or generated rule's condition reads the staged cell, a computation's generated rule and field fillability's goal rule included, while the key's formal check reads the stored cell. The captures measure equality with a text constant, `FieldFilled`, `FieldNotFilled`, a starred `NumberOfFilledFields` and a computation's generated rule. Where the `sValue` equals a declared value as written, every other condition reader follows spec/10 §5.3's staging, since the staged text is an ordinary token; a padded or blank `sValue`, equal to no declared value as written, is admitted only where those measured readers are the key's only condition readers.
 - `compute`: a compute call reads a key's default as spec/03 §B.4 states: a repeatable lone row's default, and a non-repeatable one only where the computations' referenced fields give the group content.
-- `refused`: these keep the `indexRoles` refusal, since no capture measures how they read a default and a12-dmkits' generator and interpreter read them apart: a category read of a key whose index declares an `sValue`; a `CustomCondition` or custom validator receiving such a key; and such a key declaring a requiredness other than the mode `absoluteOrRelativeToNextRepAncestor` on a non-repeatable nomination, the one requiredness `DRootMand` measures.
+- `refused`: these keep the `indexRoles` refusal, since no capture measures how they read a default and a12-dmkits' generator and interpreter read some of them apart:
+  - a category read, in a condition, of a key whose index declares an `sValue`;
+  - `Valid` or `Invalid` over such a key;
+  - any `CustomCondition` in a model holding such an index, since its callback receives the whole document;
+  - such a key with a padded or blank `sValue` read in a condition by any reader `readers` does not list as measured, `FieldValueAsNumber` among them;
+  - such a key carrying a `requirednessConfig` of any mode other than `absoluteOrRelativeToNextRepAncestor` on a non-repeatable nomination directly below the root, the one requiredness `DRootMand` measures.
 - `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, so no partial question reads a default.
 - `constraints`: the index declaration stays [FC3](#fc3-index-fields)'s one removable constraint; removing it removes its default with its generated checks, since only an index is staged ([spec/01](../spec/01-data-model.md#index-field-s-value-and-custom-field)'s S-value), which no capture measures.
 - `world`: as FC3's.
@@ -412,6 +417,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `baseYear` outside 1 to 9999 | refused | FC2b |
 | index role | fragment admitted, `test-data-v4` | FC3 |
 | `indexRoles`: non-empty Enumeration `sValue` | refused | FC3b |
+| `indexRoles`: FC3b's `refused` shapes, and Q3's reading of a default | refused | none yet |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |

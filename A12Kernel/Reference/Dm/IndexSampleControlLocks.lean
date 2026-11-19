@@ -247,6 +247,21 @@ example : goalControls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => 
 example : goalControls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+private def padRows : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/IPadRep.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-rows-2026-11-19/request-IPadRepN9.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-rows-2026-11-19/artifact-IPadRepN9.json" }
+
+/-- The [control rows capture](../../../evidence/kernel-31.3.1/captures/fc3b-index-default-rows-2026-11-19/MANIFEST.sha256)
+gives `IPadRep` a lone row holding nothing, accepted since its default fills the key and `V` is empty,
+and a lone row typing ` A`, which draws its leading-blank finding. Codes and acceptance agree. -/
+example : (codeRows padRows).map (·.map fun (n, k, l) => (n, k, k == l)) =
+    some [("emptyRow", [], true), ("typedPad", ["blank"], true)] := by
+  native_decide
+
+example : (SampleAcceptanceCapture.agreed padRows.model padRows.request padRows.artifact).isSome := by
+  native_decide
+
 /-! ## Empty rows
 
 The [empty-row capture](../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/MANIFEST.sha256) reads

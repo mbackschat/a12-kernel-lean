@@ -1,0 +1,33 @@
+{
+ "model": "IPadRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "emptyRow",
+   "documentInline": {
+    "P": {
+     "R": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "typedPad",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": " A",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose Enumeration index declares a non-empty `sValue`, which `test-data-v11` and `test-data-v12` refuse under the feature `indexRoles`. It does so under a new profile `test-data-v13`, defined by [FC3b](../MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults): `test-data-v12` with that refusal lifted wherever FC3's `fragment` admits the same index without its `sValue`, except three shapes the contract's `refused` keeps: a category read of the key, a `CustomCondition` or custom validator receiving it, and a requiredness on it other than the one measured. Every other `indexRoles` refusal stays, and Q3 keeps whatever its starting revision draws for such an index.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose Enumeration index declares a non-empty `sValue`, which `test-data-v11` and `test-data-v12` refuse under the feature `indexRoles`. It does so under a new profile `test-data-v13`, defined by [FC3b](../MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults): `test-data-v12` with that refusal lifted wherever FC3's `fragment` admits the same index without its `sValue`, except the shapes the contract's `refused` keeps: a category read of the key, `Valid` or `Invalid` over it, any `CustomCondition` beside it, an unmeasured reader of a padded or blank `sValue`, and a requiredness on the key other than the one measured. Every other `indexRoles` refusal stays, and Q3 keeps whatever its starting revision draws for such an index.
 
 The work builds on FC2b's request, `test-data-v12`; it starts from the revision that lands FC2b's handback or a later one.
 
@@ -16,7 +16,8 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 |---|---|---|
 | Where a default is staged, what reads it, and how a compute call reads it | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and [spec/10 §5.3](../../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set), ledger entry [`SPEC-2026-11-14-04`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04) | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
 | What is admitted and what stays refused | [FC3b](../MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults) | gate 1 |
-| Controls | the [index-default checkpoint](../sources/kernel-31-calibration-probes.md#src-fc3-index-default)'s `IPad` and `IPadRep`, the [default reads checkpoint](../sources/kernel-31-calibration-probes.md#src-fc3b-index-default-reads)'s goal models, and the [table-admission checkpoint](../sources/fc1b-computation-table-probes.md#src-fc1b-table-admission)'s `GateDefault` | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean), locking the captured rows the answers derive from |
+| Controls | the [index-default checkpoint](../sources/kernel-31-calibration-probes.md#src-fc3-index-default)'s `IPad` and `IPadRep` and the [default reads checkpoint](../sources/kernel-31-calibration-probes.md#src-fc3b-index-default-reads)'s goal models and control rows | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean), locking the captured rows the answers derive from |
+| Q3's refusal control | the [table-admission checkpoint](../sources/fc1b-computation-table-probes.md#src-fc1b-table-admission)'s `GateDefault` | its rows by [`ComputationTableAdmissionLocks`](../../A12Kernel/Reference/Dm/ComputationTableAdmissionLocks.lean); no Lean lock decides Q3's refusal |
 | Evaluation rows | the [index-default](../sources/kernel-31-calibration-probes.md#src-fc3-index-default) and [default reads](../sources/kernel-31-calibration-probes.md#src-fc3b-index-default-reads) checkpoints | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
 
 In short:
@@ -35,7 +36,7 @@ The pointers decide where this summary is shorter.
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result for a model whose `indexRoles` refusal came only from an Enumeration index's non-empty `sValue`, now an answer or a refusal later in the order.
+    - every Q1 and Q2 result for a model whose `indexRoles` refusal came only from an Enumeration index's non-empty `sValue`, now an answer, a refusal later in the order, or the same `indexRoles` refusal where the model holds a `refused` shape.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v12` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -51,7 +52,7 @@ The pointers decide where this summary is shorter.
    | [`IPad`](../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/IPad.json) | `verifiedSat`: `N` present, `N/V` filled, `N/K` absent or empty | no contradiction | `N/K`: `verifiedSat`, `N` present, `N/V` filled, `N/K` absent or empty |
    | [`IPadRep`](../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/IPadRep.json) | `verifiedSat`: one `R` row, its `K` absent or empty, `Z` empty | no contradiction | `R/K`: `verifiedSat`, one `R` row, its `K` absent or empty, `Z` empty |
 
-   Each model's `sValue` is ` A`, and its rules fire on a key `A` or `B` and on a key read as empty, in `IPadRep` only beside a filled `V`; a typed ` A` draws its leading-blank finding. So only a key left to its default is accepted, where `V` is unconstrained in `IPadRep`. The field-fillability goal models are the [goal capture](../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/)'s `IPadGoal` and `IPadRepGoal`, the goal rule declared in the root as [field fillability](../MODEL-ANALYSIS-CONTRACT.md#q2-field-fillability) states; a `--field` witness replays against its goal model.
+   Each model's `sValue` is ` A`, and its rules fire on a key `A` or `B` and on a key read as empty, in `IPadRep` only beside a filled `V`; a typed ` A` draws its leading-blank finding. So only a key left to its default is accepted, where `V` is unconstrained in `IPadRep`: the [control rows capture](../../evidence/kernel-31.3.1/captures/fc3b-index-default-rows-2026-11-19/) measures its lone row holding nothing as accepted and its typed ` A` as drawing that finding, and both models pass `model check`. The field-fillability goal models are the [goal capture](../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/)'s `IPadGoal` and `IPadRepGoal`, the goal rule declared in the root as [field fillability](../MODEL-ANALYSIS-CONTRACT.md#q2-field-fillability) states; a `--field` witness replays against its goal model.
 
    Q3's `model analyze-computations` refuses [`GateDefault`](../../evidence/kernel-31.3.1/captures/fc1b-table-admission-2026-11-15/GateDefault.json), whose fixed `N` nominates `K` with `sValue` `A` read by `Echo := [N/K]`, with the feature `indexRoles`, as at the starting revision.
 2. **Witness agreement.** Every gate-1 witness is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
@@ -62,14 +63,16 @@ The pointers decide where this summary is shorter.
    - A non-repeatable nomination receiving no default: killed by `IPad`.
    - A repeatable lone row receiving no default: killed by `IPadRep`'s `--field R/K`, since `IPadRep` also accepts a lone row holding nothing.
    - Q3 admitting an index with an `sValue`: killed by `GateDefault`.
-   - A category read, a `CustomCondition` or an unmeasured requiredness on a defaulted key admitted: no gate-1 model holds one; each is a refusal the handback names with its test.
+   - A refusal broader than `refused`, such as one reaching every padded `sValue` or every requiredness: killed by `IPad` and `IPadRep`, which hold a padded `sValue` read by the measured readers and declare no requiredness.
+
+   The `refused` shapes are not gate-1 seams: no gate-1 model holds one, and the handback names each refusal with its admission test.
    - The `sValue` staged trimmed: killed by `IPad`, whose trimmed default `A` fires its rule.
    - Field fillability's goal rule not reading the default: killed by `IPad`'s `--field N/K`.
 
    No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the named rows, and gate 2 catches a generator mutant here only if it changes a witness:
    - A default staged in each of several sibling rows: `DRep`'s `twoEmpty`, `DComp`'s `repTwo`, `DGoal`'s `rTwo`, and `twoRows` of `IPadRep` and `IPadRepGoal`.
-   - A default staged for a key declaring a requiredness: `DRootMand`'s rows.
-   - A non-repeatable default staged in an absent or empty group instance: the `noN`, `emptyN` and `none` rows.
+   - A default staged for a key declaring a requiredness: `DRootMand`'s `empty`.
+   - A non-repeatable default staged in an absent or empty group instance: the `noN` and `emptyN` rows of `DNest` and `DRoot`, and `IPad`'s and `IPadGoal`'s `noN` and `none`.
    - A blank `sValue` staged as none: `DRootBlank`'s rows.
    - Q1's reading of a default, which no gate here answers.
 
