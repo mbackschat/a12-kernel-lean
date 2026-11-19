@@ -49,7 +49,7 @@ Order                       group (root, non-repeatable)
 
 A repeatable A12 group may designate at most one direct value-validating child as its **index field**; table-backed Enumeration and no-value-validation profiles are not legal index declarations. Generated validation requires that field when the group row is present and requires its stored value to be unique among sibling rows under the same parent. Every admitted non-Number scalar kind uses exact stored-text identity for that uniqueness relation, while Number uses normalized numeric equality. How a nomination is admitted is [§1.3](#index-and-sort-nomination-admission)'s; the generated checks, and a non-repeatable group's nomination, are [§4 B.4](03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s.
 
-An ordinary closed Enumeration may additionally designate one stored token as its **S-value**. This is a model-owned index default, not a document value: the validation call may transiently supply it only under the eligibility rules in [§12](10-validation-and-polarity.md#5-full-vs-partial-validation).
+An ordinary closed Enumeration may additionally designate one stored token as its **S-value**. This is a model-owned index default, not a document value: full validation may transiently supply it only under the eligibility rules in [§12](10-validation-and-polarity.md#5-full-vs-partial-validation), and a compute call reads it as [§4 B.4](03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) states.
 
 A Custom field names a registered validator and preserves whether its optional length bounds were declared; the exact formal-check contract is in [§7](06-strings-and-enumerations.md#a3-custom-field-type-validation).
 
