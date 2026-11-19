@@ -1,0 +1,65 @@
+{
+ "model": "CDeepU-without-Two.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": "A"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": "A"
+       },
+       {
+        "K": "A"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "twoAZ",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "F": {
+      "R": [
+       {
+        "K": "A"
+       },
+       {
+        "K": "A"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

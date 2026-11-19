@@ -1,0 +1,97 @@
+{
+ "model": "PDeepR.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "fEmpty",
+   "documentInline": {
+    "P": {
+     "F": {}
+    }
+   }
+  },
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": "a"
+       },
+       {
+        "K": "b"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": "a"
+       },
+       {
+        "K": "a"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "missing",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "V": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "emptyRow",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "emptyRows",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {},
+       {}
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

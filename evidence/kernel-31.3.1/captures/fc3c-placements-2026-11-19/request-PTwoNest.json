@@ -1,0 +1,73 @@
+{
+ "model": "PTwoNest.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {
+        "K2": "x"
+       }
+      },
+      {
+       "K": "b",
+       "N": {
+        "K2": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nNoKey",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rNoKey",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "N": {
+        "K2": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nEmpty",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {}
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

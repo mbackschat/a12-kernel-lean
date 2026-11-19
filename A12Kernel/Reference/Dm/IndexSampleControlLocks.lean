@@ -631,4 +631,182 @@ example : keyedSeparators.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) 
 example : keyedSeparators.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-! ## Index placements
+
+The [placement capture](../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/MANIFEST.sha256)
+nominates an index outside FC3's placements: on a repeatable root (`PRoot`), on the non-repeatable root
+itself (`PSelf`), on a repeatable or a fixed group inside a fixed one (`PDeepR`, `PDeepN`), as a second
+nomination inside an indexed repeatable group, beside a sibling inside an unindexed one or on a second
+repeatable group (`PTwoNest`, `PTwoSib`, `PTwoR`), and spelled `./K` or `../R/K` (`PPathRel`, `PPathUp`). -/
+
+private def placements : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PRoot.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PRoot.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PRoot.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PSelf.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PSelf.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PSelf.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PDeepR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PDeepR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PDeepR.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PDeepN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PDeepN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PDeepN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PTwoNest.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PTwoNest.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PTwoNest.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PTwoSib.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PTwoSib.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PTwoSib.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PTwoR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PTwoR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PTwoR.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PPathRel.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PPathRel.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PPathRel.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PPathUp.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/request-PPathUp.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/artifact-PPathUp.json" } ]
+
+/-- Each nomination draws the generated checks of its own group's kind wherever it lies: a repeatable
+group's, the repeatable root's included, per instance holding content or created empty, and unique across
+its instances; a fixed group's, the root's own included, only where that group holds content. A path
+spelling names the same field. Codes and acceptance agree. -/
+example : placements.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("none", [], true), ("rows0", [], true), ("emptyInst", ["mandatoryField"], true), ("oneKey", [], true), ("oneV", ["mandatoryField"], true), ("two", [], true), ("twoSame", ["uniqueIndex", "uniqueIndex"], true), ("twoNoKey", ["mandatoryField", "mandatoryField"], true), ("aAndEmpty", ["mandatoryField"], true)],
+      [("none", [], true), ("empty", [], true), ("vOnly", ["mandatoryField"], true), ("kOnly", [], true), ("sOnly", ["mandatoryField"], true), ("sEmpty", [], true)],
+      [("none", [], true), ("fEmpty", [], true), ("ok", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("missing", ["mandatoryField"], true), ("emptyRow", ["mandatoryField"], true), ("emptyRows", ["mandatoryField", "mandatoryField"], true)],
+      [("none", [], true), ("fOnly", [], true), ("nV", ["mandatoryField"], true), ("nK", [], true), ("nEmpty", [], true)],
+      [("ok", [], true), ("nNoKey", ["mandatoryField"], true), ("rNoKey", ["mandatoryField"], true), ("nEmpty", [], true)],
+      [("ok", [], true), ("n1NoKey", ["mandatoryField"], true), ("n2NoKey", ["mandatoryField"], true), ("uOnly", [], true)],
+      [("ok", [], true), ("dup2", ["uniqueIndex", "uniqueIndex"], true), ("miss1", ["mandatoryField"], true)],
+      [("ok", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("missing", ["mandatoryField"], true), ("emptyRow", ["mandatoryField"], true)],
+      [("ok", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("missing", ["mandatoryField"], true), ("emptyRow", ["mandatoryField"], true)]] := by
+  native_decide
+
+example : placements.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+/-! ## Placement controls
+
+The [placement control capture](../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/MANIFEST.sha256)
+repeats `IUnique` and `IMand` on the new placements: `CDeepU`, `CPathU` and `CTwoU` ask two rows of a group
+indexed by a one-value Enumeration inside a fixed group, through `./K`, or beside another indexed group;
+`CDeepM`, `CSelfM`, `CTwoNestM` and `CTwoSibM` ask content of a fixed nomination, inside a fixed group, on
+the root itself, inside an indexed repeatable group or beside a sibling nomination, and forbid its key. -/
+
+private def placementControls : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepM-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepM-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM-without-KFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepM-without-KFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepM-without-KFill.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM-without-NeedN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepM-without-NeedN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepM-without-NeedN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepU-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepU-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CDeepU-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CDeepU-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CPathU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CPathU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CPathU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CPathU-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CPathU-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CPathU-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CPathU-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CPathU-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CPathU-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CSelfM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CSelfM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CSelfM-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CSelfM-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM-without-KFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CSelfM-without-KFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CSelfM-without-KFill.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM-without-NeedV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CSelfM-without-NeedV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CSelfM-without-NeedV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoNestM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoNestM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoNestM-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoNestM-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM-without-KFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoNestM-without-KFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoNestM-without-KFill.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM-without-NeedW.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoNestM-without-NeedW.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoNestM-without-NeedW.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoSibM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoSibM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoSibM-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoSibM-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM-without-KFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoSibM-without-KFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoSibM-without-KFill.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM-without-NeedW.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoSibM-without-NeedW.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoSibM-without-NeedW.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoU-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoU-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoU-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoU-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/request-CTwoU-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/artifact-CTwoU-without-Two.json" } ]
+
+/-- Every base model rejects each row, and each single removal of a rule or of the index declaration
+accepts one, so every rule and the index are necessary. Codes and acceptance agree. -/
+example : placementControls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("empty", ["NeedN"], true), ("nV", ["mandatoryField"], true), ("nK", ["KFill"], true), ("nKV", ["KFill"], true)],
+      [("empty", ["NeedN"], true), ("nV", [], true), ("nK", ["KFill"], true), ("nKV", ["KFill"], true)],
+      [("empty", ["NeedN"], true), ("nV", ["mandatoryField"], true), ("nK", [], true), ("nKV", [], true)],
+      [("empty", [], true), ("nV", ["mandatoryField"], true), ("nK", ["KFill"], true), ("nKV", ["KFill"], true)],
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoAZ", ["Two", "uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true), ("twoAZ", ["Two"], true)],
+      [("empty", [], true), ("oneA", [], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoAZ", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true)],
+      [("empty", [], true), ("oneA", [], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true)],
+      [("none", ["NeedV"], true), ("empty", ["NeedV"], true), ("v", ["mandatoryField"], true), ("k", ["KFill", "NeedV"], true), ("kv", ["KFill"], true)],
+      [("none", ["NeedV"], true), ("empty", ["NeedV"], true), ("v", [], true), ("k", ["KFill", "NeedV"], true), ("kv", ["KFill"], true)],
+      [("none", ["NeedV"], true), ("empty", ["NeedV"], true), ("v", ["mandatoryField"], true), ("k", ["NeedV"], true), ("kv", [], true)],
+      [("none", [], true), ("empty", [], true), ("v", ["mandatoryField"], true), ("k", ["KFill"], true), ("kv", ["KFill"], true)],
+      [("empty", ["NeedW"], true), ("w", ["mandatoryField"], true), ("wk", ["KFill"], true), ("wNoRK", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", ["NeedW"], true), ("w", [], true), ("wk", ["KFill"], true), ("wNoRK", ["mandatoryField"], true)],
+      [("empty", ["NeedW"], true), ("w", ["mandatoryField"], true), ("wk", [], true), ("wNoRK", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", [], true), ("w", ["mandatoryField"], true), ("wk", ["KFill"], true), ("wNoRK", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", ["NeedW"], true), ("w", ["mandatoryField"], true), ("wk", ["KFill"], true), ("wN1", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", ["NeedW"], true), ("w", [], true), ("wk", ["KFill"], true), ("wN1", ["mandatoryField"], true)],
+      [("empty", ["NeedW"], true), ("w", ["mandatoryField"], true), ("wk", [], true), ("wN1", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", [], true), ("w", ["mandatoryField"], true), ("wk", ["KFill"], true), ("wN1", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoAr1", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true), ("twoAr1", [], true)],
+      [("empty", [], true), ("oneA", [], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoAr1", ["uniqueIndex", "uniqueIndex"], true)]] := by
+  native_decide
+
+example : placementControls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

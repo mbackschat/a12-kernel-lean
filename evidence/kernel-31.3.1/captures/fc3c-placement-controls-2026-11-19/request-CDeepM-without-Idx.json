@@ -1,0 +1,53 @@
+{
+ "model": "CDeepM-without-Idx.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "nV",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "V": "v"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "nK",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "nKV",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k",
+       "V": "v"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

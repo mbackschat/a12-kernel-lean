@@ -1,0 +1,45 @@
+{
+ "model": "CSelfM-without-KFill.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "kv",
+   "documentInline": {
+    "P": {
+     "K": "k",
+     "V": "v"
+    }
+   }
+  }
+ ]
+}

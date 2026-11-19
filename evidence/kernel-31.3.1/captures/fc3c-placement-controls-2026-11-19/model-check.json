@@ -1,0 +1,139 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CDeepM-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDeepM-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDeepM-without-NeedN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDeepM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDeepU-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDeepU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDeepU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathU-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSelfM-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSelfM-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSelfM-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSelfM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestM-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestM-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestM-without-NeedW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM-without-NeedW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoU-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoU.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

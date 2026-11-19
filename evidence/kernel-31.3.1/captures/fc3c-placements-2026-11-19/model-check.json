@@ -1,0 +1,66 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "PRoot.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PSelf.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PDeepR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PDeepN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PTwoNest.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PTwoSib.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PTwoR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PPathRel.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PPathUp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PPath.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_INDEX_FIELD"
+   ]
+  }
+ ]
+}

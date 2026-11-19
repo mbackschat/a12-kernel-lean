@@ -1,0 +1,61 @@
+{
+ "model": "CTwoNestM-without-KFill.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wk",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {
+        "K2": "k",
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wNoRK",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "N": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

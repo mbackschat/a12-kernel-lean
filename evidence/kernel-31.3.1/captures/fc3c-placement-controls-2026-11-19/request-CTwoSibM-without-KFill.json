@@ -1,0 +1,62 @@
+{
+ "model": "CTwoSibM-without-KFill.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N2": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wk",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N2": {
+        "K2": "k",
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wN1",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N1": {
+        "W": "x"
+       },
+       "N2": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

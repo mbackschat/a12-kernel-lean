@@ -1,0 +1,73 @@
+{
+ "model": "PTwoSib.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N1": {
+        "K1": "a"
+       },
+       "N2": {
+        "K2": "a"
+       }
+      },
+      {
+       "N1": {
+        "K1": "a"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "n1NoKey",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N1": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "n2NoKey",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "X": "x",
+       "N2": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "uOnly",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "X": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

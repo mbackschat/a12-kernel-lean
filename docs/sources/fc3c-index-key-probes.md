@@ -42,3 +42,30 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/MANIFEST.sha256) SHA-256 `ce4faec56174e0a45bf3099f77517dba793423b1a482b44830683473ee322b5d`.
 - `limits`: validation only; String keys; one index level.
+
+<a id="src-fc3c-placements"></a>
+#### On kernel 31.3.1 every index placement draws its own group kind's generated checks, and a nomination may be spelled as a relative path, measured 2026-11-19
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; nine `:adapter:kernelProbe` requests of 46 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` on ten models, recorded in the capture's `model-check.json`.
+- `models`: each nominates a String `K` beside a Number `V`, with no rule:
+  - `PRoot` on a repeatable root `P` of three instances, and `PSelf` on the non-repeatable root `P` itself, beside a fixed `S` holding a String `W`;
+  - `PDeepR` and `PDeepN` on a repeatable `R` of three slots and on a fixed `N`, each inside a fixed `F` below the root;
+  - `PTwoNest` on a repeatable `R` and on a fixed `N` inside it, `PTwoSib` on two fixed groups `N1` and `N2` inside one unindexed repeatable `U`, and `PTwoR` on two repeatable siblings `R1` and `R2`;
+  - `PPathRel` and `PPathUp` on a repeatable `R` by the spellings `./K` and `../R/K`, and `PPath` on `R` by `S/K`, `K` lying in a fixed `S` inside `R`.
+- `runtime`: a repeatable nomination, the repeatable root's included, draws `mandatoryField` at each instance holding content or created empty and `uniqueIndex` at each instance sharing a key; a fixed nomination, the root's own included, draws `mandatoryField` only where its group holds content, nothing over a group present and holding nothing. Each nomination of the two-nomination models draws its own checks independently. The two path spellings behave as `K`.
+- `static`: `PPath` fails the model check with `MVK_INVALID_INDEX_FIELD`; the other nine pass. An absolute spelling `/P/R/K` was refused by the instrument's model loader, before any Kernel gate, and is not retained.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/MANIFEST.sha256) SHA-256 `d66117e0cefde78486ed1ce3b0a48501f747f67058ec1b8e5303df0299ed1409`.
+- `limits`: validation only; String keys; no rule reads these keys; a repeatable group inside a repeatable one is FC4b's.
+
+<a id="src-fc3c-placement-controls"></a>
+#### On kernel 31.3.1 each new placement's generated checks are necessary to a contradiction, measured 2026-11-19
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; 25 `:adapter:kernelProbe` requests of 101 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row; all 25 models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: each base model holds a root String `Z`, and each `-without-` model removes one rule or the index declaration:
+  - `CDeepU`, `CPathU` and `CTwoU` ask, by the root rule `Two` reporting on `Z`, two rows of a repeatable group of two slots indexed by a one-value Enumeration: inside a fixed `F`, nominated as `./K`, and beside a String-indexed repeatable `R1`.
+  - `CDeepM` asks content of a fixed nomination `N` inside a fixed `F` by `NeedN`, `GroupNotFilled(/P/F/N) Or FieldFilled(Z)`, while `N`'s rule `KFill`, `FieldFilled(K)`, forbids its key; `CSelfM` nominates `K` on the root itself and asks `V` by `NeedV`, `FieldNotFilled(V)`; `CTwoNestM` and `CTwoSibM` ask a filled `W` of a fixed nomination inside the String-indexed repeatable `R` or beside a sibling nomination `N1` inside an unindexed `U`, by `NeedW`, a filled-field count below 1 `Or FieldFilled(Z)`.
+- `runtime`: every base model rejects each of its rows. Removing the index accepts the documents the generated checks alone rejected, removing `Two` an empty root or one row, removing `KFill` a filled key beside the content, and removing the content rule an empty root.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/MANIFEST.sha256) SHA-256 `8eb9c08147fa15b11615c7890e1fb499829503fc7c2e57fe87fbde1bd3fdb329`.
+- `limits`: validation only; that no document satisfies a base model is the rules' consequence, its rows sampling it.

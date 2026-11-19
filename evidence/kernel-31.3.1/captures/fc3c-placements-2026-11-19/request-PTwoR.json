@@ -1,0 +1,64 @@
+{
+ "model": "PTwoR.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dup2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a"
+      },
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "V": 1
+      }
+     ],
+     "R2": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "model": "PRoot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "rows0",
+   "documentInline": {
+    "P": []
+   }
+  },
+  {
+   "name": "emptyInst",
+   "documentInline": {
+    "P": [
+     {}
+    ]
+   }
+  },
+  {
+   "name": "oneKey",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     }
+    ]
+   }
+  },
+  {
+   "name": "oneV",
+   "documentInline": {
+    "P": [
+     {
+      "V": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     },
+     {
+      "K": "b"
+     }
+    ]
+   }
+  },
+  {
+   "name": "twoSame",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     },
+     {
+      "K": "a"
+     }
+    ]
+   }
+  },
+  {
+   "name": "twoNoKey",
+   "documentInline": {
+    "P": [
+     {
+      "V": 1
+     },
+     {
+      "V": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "aAndEmpty",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     },
+     {}
+    ]
+   }
+  }
+ ]
+}
