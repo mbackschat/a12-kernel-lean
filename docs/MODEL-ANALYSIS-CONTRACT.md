@@ -364,6 +364,30 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 
   `KR1` of the [non-repeatable keyed capture](sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), a keyed repeatable group's presence reporting on that group, is the refusal control; the lock holds Lean's refusal of it, not its rows.
 
+<a id="fc3c-index-placements"></a>
+## FC3c index placements: `test-data-v15`
+
+- `profile`: `test-data-v15` is `test-data-v14` with index nominations admitted in Q1 and Q2 at the placements `placements` lists, beside those [FC3](#fc3-index-fields)'s `fragment` admits, of the kinds and declarations that fragment admits; every other `indexRoles` refusal stays.
+- `placements`: a nomination `indexFieldName` on a group `G` is admitted where `G` is:
+  - `inner`: a repeatable or a fixed group directly inside a fixed group that lies directly below the non-repeatable root;
+  - `root`: the non-repeatable root itself;
+  - `nested`: a fixed group directly inside a repeatable group that lies directly below the non-repeatable root and is itself indexed;
+  - `second`: any other placement FC3 or this list admits, beside other nominations in the same model, so that several repeatable groups directly below the root, or several fixed groups inside one unindexed repeatable group, each nominate.
+
+  The nomination may be spelled as a relative path the model check admits, which by [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission) names the direct child field its last segment names, as `./K` and `../R/K` name `K` in `R`.
+- `checks`: each nomination arms its own group kind's generated checks, independently of every other nomination: on a repeatable `G` the mandatory check at each instance holding content or created empty and the uniqueness check across its instances, on a fixed `G`, the root included, the mandatory check only where `G` holds content ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements)). Each placement and the path spelling are measured by captured rows, and their combinations follow that independence.
+- `refused`: these keep the `indexRoles` refusal:
+  - a nomination on a repeatable root, which its own FC3c item answers;
+  - any other placement, a repeatable group inside a repeatable one among them, which FC4b owns;
+  - a non-empty `sValue` on a placement this request admits;
+  - a keyed read of a nomination this request admits, since FC3c `keyed` admits only a nomination directly below a non-repeatable root;
+  - a model holding both a computation and a nomination at a placement this request admits;
+  - in Q3, every model holding such a nomination.
+- `wire`: a refused nomination keeps the refusal `test-data-v14` writes for it, the feature `indexRoles` with its detail, at its place in the refusal order.
+- `constraints`: each index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s, removed by writing its group without `indexFieldName`; every control's removal passes the model check.
+- `world`: as FC3's.
+- `controls`: the answer controls are `CDeepU`, `CDeepM`, `CSelfM`, `CPathU`, `CTwoU`, `CTwoNestM` and `CTwoSibM` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls), each contradictory only through its index's generated checks; `PRoot` of the [placement capture](sources/fc3c-index-key-probes.md#src-fc3c-placements) is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean); `PRoot`'s rows are locked as Lean's account, no lock deciding a profile refusal.
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 

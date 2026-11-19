@@ -1,0 +1,92 @@
+# FC3c placements: index placements in a12-dmkits' test data generator
+
+> **Status:** temporary upstream proposal, the `placements` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+
+## Request
+
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model nominating an index at a placement FC3's `fragment` does not admit, which `test-data-v14` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v15`, defined by [FC3c index placements](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-placements): `test-data-v14` with that refusal lifted at exactly the placements the contract's `placements` lists, every other nomination keeping it. Q3 keeps refusing every model holding such a nomination.
+
+The work builds on FC3c's `keyed` request, `test-data-v14`; it starts from the revision that lands that request's handback or a later one.
+
+The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
+
+## The contract, by pointer
+
+| Item | Owner of the statement | Executable check |
+|---|---|---|
+| Which checks each nomination arms, and how a spelled nomination resolves | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and [spec/01](../../spec/01-data-model.md#index-and-sort-nomination-admission), ledger entry [`SPEC-2026-11-19-04`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-19-04) | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
+| What is admitted and what stays refused | [FC3c index placements](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-placements) | gate 1 |
+| Answer controls | the [placement control](../sources/fc3c-index-key-probes.md#src-fc3c-placement-controls) checkpoint's `CDeepU`, `CDeepM`, `CSelfM`, `CPathU`, `CTwoU`, `CTwoNestM` and `CTwoSibM`, with their single-removal models | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean), locking the captured rows the answers derive from |
+| Refusal control | the [placement](../sources/fc3c-index-key-probes.md#src-fc3c-placements) checkpoint's `PRoot`, which passes the model check | its rows locked as Lean's account; no Lean lock decides a profile refusal |
+| Evaluation rows | the [placement](../sources/fc3c-index-key-probes.md#src-fc3c-placements) and [placement control](../sources/fc3c-index-key-probes.md#src-fc3c-placement-controls) checkpoints | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
+
+In short:
+- A nomination is admitted inside a fixed group directly below the root, on the non-repeatable root itself, on a fixed group inside an indexed repeatable group, and beside other nominations, spelled by its field's name or a relative path naming it.
+- Each nomination arms its own group kind's checks independently: a repeatable group's mandatory and uniqueness checks per instance, a fixed group's mandatory check where it holds content.
+- A repeatable root's index, another placement, a default on a new placement, a keyed read of one, a computation beside one, and Q3 over one keep the refusal.
+
+The pointers decide where this summary is shorter.
+
+## Responsibilities
+
+- **a12-dmkits** reads these models as the pointers state, in the generator's encoding and in its interpreter. Where its interpreter's account differs from `SPEC-2026-11-19-04` or the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
+- **Profile and bytes.** `test-data-v15` replaces `test-data-v14`, which retires, and `test-data-v15-with-smt2` replaces `test-data-v14-with-smt2`.
+  - `changed`: results change only in these places:
+    - the `profile`, which reads `test-data-v15`;
+    - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
+    - the schema constants naming them;
+    - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
+    - every Q1 and Q2 result for a model whose `indexRoles` refusal came only from nominations at admitted placements, now an answer or a refusal later in the order; a model holding any other refused nomination or shape keeps its refusal.
+
+    Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
+  - `unchanged`: for every other input `test-data-v14` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+  - `spec-delta`: `SPEC-2026-11-19-04` is this request's semantic basis for index placements. Gate 3 requires the interpreter's agreement on the evaluation rows; the handback states whether the interpreter agreed or was corrected.
+- **This repository** owns the semantics in `spec/` and the contract in FC3c, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
+
+## Acceptance gates
+
+1. **Controls.** Run these models at their requests' clock, `2026-11-14T23:30:00.700Z`, through `model generate-test-data` under both acceptance relations. Each answer control is answered `solverReportedUnsatWithinBounds`, with a contradiction explanation of exactly the members the table names; the refusal control is refused.
+
+   | Model | Answer | Explanation |
+   |---|---|---|
+   | [`CDeepU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU.json) | `solverReportedUnsatWithinBounds` | `Two` and the index declaration of `F/R` |
+   | [`CPathU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CPathU.json) | `solverReportedUnsatWithinBounds` | `Two` and the index declaration of `R` |
+   | [`CTwoU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoU.json) | `solverReportedUnsatWithinBounds` | `Two` and the index declaration of `R2` |
+   | [`CDeepM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedN` and the index declaration of `F/N` |
+   | [`CSelfM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedV` and the index declaration of `P` |
+   | [`CTwoNestM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedW` and the index declaration of `R/N` |
+   | [`CTwoSibM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedW` and the index declaration of `U/N2` |
+   | [`PRoot`](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PRoot.json) | refused, `indexRoles` | none |
+
+   In the `U` controls `Two` asks two rows of a group indexed by a one-value Enumeration, so only the uniqueness check rejects every document; in the `M` controls the content rule asks content of a fixed nomination while `KFill` forbids its key, so only the mandatory check rejects every document. Each single removal of an explanation member accepts a document, as the capture's `-without-` models measure, so each member is necessary; the other index declarations, of `R1`, `R` and `U/N1`, are no member, since a document satisfies them. Every removal passes the model check, as `model-check.json` records.
+2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
+3. **Evaluation.** Read these 147 rows from this repository at the pinned revision, each request at its own clock: every request of the [placement](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/) and [placement control](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/) captures. On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are the interpreter's alone, since the generator refuses that model.
+4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
+   - Every new placement still refused: killed by every answer control.
+   - A repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`.
+   - A fixed nomination inside a fixed group armed with no mandatory check: killed by `CDeepM`.
+   - The root's own nomination armed with no mandatory check: killed by `CSelfM`.
+   - A spelled nomination read as a field named by the whole spelling, so that no field is nominated: killed by `CPathU`.
+   - Only the first nomination of a model encoded: killed by `CTwoU`, `CTwoNestM` and `CTwoSibM`, whose contradictory index comes second in model order.
+   - An index declaration classified as fixed: killed by every answer control's explanation, which names it.
+   - A repeatable root's nomination admitted: killed by `PRoot`.
+
+   No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the evaluation rows, and gate 2 catches a generator mutant here only if it changes a witness:
+   - A fixed nomination's mandatory check armed over a group present and holding nothing: the `nEmpty` rows of `PDeepN` and `PTwoNest` and `PSelf`'s `sEmpty`.
+   - The refusals beside a new placement, of a default, a keyed read, a computation and Q3: no gate-1 model holds them, and the handback names each refusal's admission test with a refused and an admitted input.
+   - Q1's reading of a new placement, which no gate here answers.
+
+## Handback
+
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, Q3 and every FC1b request landed by then. It reports:
+- per control, each answer and its explanation;
+- the mutation kill table;
+- per admission test of `placements` and of `refused`, an input it admits and one it refuses;
+- the inputs an interpreter correction changed from their `test-data-v14` answer;
+- per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
+- a public API change, as an observation;
+- any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
+
+## Excluded
+
+A repeatable root's index, a repeatable group inside a repeatable one (FC4b), a default, keyed read or computation beside a new placement, Q3 over one, a nomination under a partial call (FC10b), FC3c's `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
