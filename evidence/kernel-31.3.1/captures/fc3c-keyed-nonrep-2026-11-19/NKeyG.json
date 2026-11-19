@@ -1,0 +1,150 @@
+{
+ "header": {
+  "id": "NKeyG",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NKeyG",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Q",
+        "name": "Q",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/N/S",
+           "name": "S",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/N/S/W",
+              "name": "W",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NGNF",
+        "name": "NGNF",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "NGNF",
+         "errorCondition": "GroupNotFilled(/P/N For \"a\")",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGNF"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NGF",
+        "name": "NGF",
+        "Rule": {
+         "errorEntityRelPath": "../N",
+         "errorCode": "NGF",
+         "errorCondition": "GroupFilled(/P/N For \"a\")",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGF"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

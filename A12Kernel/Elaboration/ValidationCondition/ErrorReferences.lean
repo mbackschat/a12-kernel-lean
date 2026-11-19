@@ -503,6 +503,19 @@ private def groupListTargetReference? (model : FlatModel) :
   | .starredGroupPresence source => some { path := source.groupPath, binds := source.path.bindingScope, starred := true }
   | .indexed _ | .keyed _ | .field _ => none
 
+/-- A keyed group's presence outside every repeatable level references its targets as the group's own
+presence does ([non-repeatable keyed reads](../../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep),
+`NKeyG`). A keyed repeatable group reports at its bare path, which no Lean placement represents, so it
+references nothing here and its rule stays refused (`KR1`, `KR3`); a keyed operand of a group-list
+quantifier is unmeasured and references nothing either. -/
+private def keyedGroupTargetReference? (model : FlatModel) (source : CheckedKeyedEntityExtent model) :
+    Option GroupTargetReference :=
+  match source.target with
+  | .group path =>
+      if (model.repeatableScopeForGroupPath path).isEmpty then some { path, binds := [], starred := false }
+      else none
+  | .starredGroup _ | .star _ => none
+
 private def groupCountTargetReference (model : FlatModel) :
     CheckedGroupCountOperand model → GroupTargetReference
   | .fixed reference => fixedGroupTargetReference model reference
@@ -524,6 +537,7 @@ private def groupTargetReferences : ValidationCondition model → GroupPath → 
   | .leaf leaf, target =>
       let operands := match leaf with
         | .groupPresence _ reference => [fixedGroupTargetReference model reference]
+        | .keyedGroupPresence _ source => (keyedGroupTargetReference? model source).toList
         | .groupList _ operands => operands.filterMap (groupListTargetReference? model)
         | .numeric _ comparison =>
             (comparison.left.atoms ++ comparison.right.atoms).flatMap fun (atom : NumericValidationAtom) =>

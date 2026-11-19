@@ -1,0 +1,126 @@
+{
+ "model": "NKey.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "noRoot",
+   "documentInline": {}
+  },
+  {
+   "name": "emptyRoot",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "noN",
+   "documentInline": {
+    "P": {
+     "Q": "a"
+    }
+   }
+  },
+  {
+   "name": "emptyN",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {}
+    }
+   }
+  },
+  {
+   "name": "nOnlyS",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {
+      "S": [
+       {
+        "W": "w"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "keyA7",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {
+      "K": "a",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "keyA3",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {
+      "K": "a",
+      "V": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "keyB7",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {
+      "K": "b",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "keyAnoV",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {
+      "K": "a"
+     }
+    }
+   }
+  },
+  {
+   "name": "qEmpty",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "keyAS",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "N": {
+      "K": "a",
+      "S": [
+       {
+        "W": "w"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

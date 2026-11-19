@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-19-03"></a>
+### SPEC-2026-11-19-03 — A keyed read over an absent or empty fixed instance is a clean no-match, and a keyed group presence may report on its group, measured
+
+- `status`: pending
+- `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-)'s fixed-group selection bullets.
+- `delta`: Adds that a key over a fixed indexed group reads an absent instance, and one present and holding nothing, as a clean no-match, that over an absent or empty root only the presence negations fire, that `GroupFilled(N For "a")` may report on `N` itself, and that over an indexed repeatable `R` the keyed group presence reporting on `R` or a group inside it reports at the bare group path.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [non-repeatable keyed reads](sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's `NKey` and `NKeyG` rows, under FC3c's `keyed` request.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-19-02"></a>
 ### SPEC-2026-11-19-02 — A shifted yearless Date reaching a leap day fails a day-month target's whole compute call under a common Base Year, measured
 

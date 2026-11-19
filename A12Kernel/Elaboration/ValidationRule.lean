@@ -97,10 +97,17 @@ reuse its first-row read of the unindexed level unmeasured. A custom condition i
 when reached ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-k22-group-target-custom-abort)).
 A group-list quantifier and a fixed filled-group count are measured reporting on a group they name
 ([FC11 capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)); a fixed
-count is admitted only beside literals, its other numeric reads unmeasured on a group target. -/
+count is admitted only beside literals, its other numeric reads unmeasured on a group target. A keyed
+group's presence is measured outside every repeatable level
+([non-repeatable keyed reads](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), `NKeyG`);
+over a repeatable group it reports at a bare path no placement represents. -/
 private def ValidationConditionLeaf.supportsGroupTarget : ValidationConditionLeaf model → Bool
   | .flat _ | .repeatableFieldPresence _ _ | .groupPresence _ _ | .orderedNumeric _ _
   | .customCondition _ | .groupList _ _ => true
+  | .keyedGroupPresence _ source =>
+      match source.target with
+      | .group path => (model.repeatableScopeForGroupPath path).isEmpty
+      | .starredGroup _ | .star _ => false
   | .numeric _ comparison =>
       let groupCount : NumericValidationAtom → Bool
         | .filledGroupCount _ => true

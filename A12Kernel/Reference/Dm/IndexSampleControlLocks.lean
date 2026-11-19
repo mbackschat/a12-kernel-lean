@@ -409,4 +409,55 @@ example : keyCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (
 example : keyCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-! ## Keyed reads over a non-repeatable nomination
+
+The [non-repeatable keyed capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/MANIFEST.sha256)
+reads a non-repeatable `N` indexed by a String `K` from root rules, by value (`NKey`) and by group presence
+(`NKeyG`), and a repeatable `R` by group presence reporting on `R` (`KR1`) and on its fixed `T` (`KR3`). -/
+
+private def keyedCapture (name : String) (model request artifact : String) : String × Capture :=
+  (name, { model, request, artifact })
+
+private def keyedNonRep : List (String × Capture) :=
+  [ keyedCapture "NKey"
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/NKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/request-NKey.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/artifact-NKey.json"),
+    keyedCapture "NKeyG"
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/NKeyG.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/request-NKeyG.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/artifact-NKeyG.json"),
+    keyedCapture "KR1"
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/KR1.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/request-KR1.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/artifact-KR1.json"),
+    keyedCapture "KR3"
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/KR3.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/request-KR3.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/artifact-KR3.json") ]
+
+/-- An absent, empty or differently keyed `N` is a clean no-match, each value rule firing at the
+placeholder row and `GroupNotFilled` firing; a selected `N` is filled by its key alone. `N` holding
+content without a key draws only the key's mandatory check, no keyed rule firing. A root that is absent,
+or present and empty, fires only `FieldNotFilled` and `GroupNotFilled`. The keyed group presence reaches
+its group target here only because Lean counts it as a reference outside every repeatable level. -/
+example : (keyedNonRep.take 2).mapM (fun (_, c) => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("noRoot", ["NNF"], true), ("emptyRoot", ["NNF"], true), ("noN", ["NLit", "NNF", "NQ"], true),
+        ("emptyN", ["NLit", "NNF", "NQ"], true), ("nOnlyS", ["mandatoryField"], true), ("keyA7", [], true),
+        ("keyA3", ["NLit", "NQ"], true), ("keyB7", ["NLit", "NNF", "NQ"], true),
+        ("keyAnoV", ["NLit", "NNF", "NQ"], true), ("qEmpty", ["NQ"], true), ("keyAS", ["NLit", "NNF", "NQ"], true)],
+      [("noRoot", ["NGNF"], true), ("emptyRoot", ["NGNF"], true), ("noN", ["NGNF"], true),
+        ("emptyN", ["NGNF"], true), ("nOnlyS", ["mandatoryField"], true), ("keyA7", ["NGF"], true),
+        ("keyA3", ["NGF"], true), ("keyB7", ["NGNF"], true), ("keyAnoV", ["NGF"], true), ("qEmpty", ["NGF"], true),
+        ("keyAS", ["NGF"], true)]] := by
+  native_decide
+
+/-- Deliberately refused: the Kernel reports a keyed repeatable group's presence at the bare group path,
+which no Lean placement represents ([SG29](../../../docs/gaps/paths-and-groups.md#gap-sg29),
+`keyed-group-target`). -/
+example : (keyedNonRep.drop 2).map (fun (name, c) => (name, (codeRows c).isNone)) =
+    [("KR1", true), ("KR3", true)] := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

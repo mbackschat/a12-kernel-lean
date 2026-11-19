@@ -1,0 +1,82 @@
+{
+ "model": "KR3.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "noR",
+   "documentInline": {
+    "P": {
+     "Q": "q"
+    }
+   }
+  },
+  {
+   "name": "rowA",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "R": [
+      {
+       "K": "a",
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowB",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "R": [
+      {
+       "K": "b",
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowAT",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "R": [
+      {
+       "K": "a",
+       "T": {
+        "X": "x"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowsBA",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "R": [
+      {
+       "K": "b",
+       "V": 1
+      },
+      {
+       "K": "a",
+       "T": {
+        "X": "x"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
