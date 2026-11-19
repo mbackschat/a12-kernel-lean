@@ -572,4 +572,49 @@ example : keyedLoci.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n,
 example : keyedLoci.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-! ## Key-separating controls
+
+The [separator capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/MANIFEST.sha256)
+fills a root String `Z` only beside a group keyed other than `"a"`: `KA` rejects a filled `Z` beside the
+group keyed `a`, holding `V` 7 (`KSep` over a repeatable `R`, `KSepN` over a fixed `N`) or existing
+(`KSepG`), and `KB` rejects it unless the group the root String `Q` names holds `V` 7, or, in `KSepG`,
+unless `N` exists. A read blind to the key makes `KA` and `KB` exclusive, so no document would fill `Z`. -/
+
+private def keyedSeparators : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSep.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSepGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSepN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepNGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSepNGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepNGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepG.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSepG.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepG.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepGGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSepGGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepGGoal.json" } ]
+
+/-- Each witness, `Q` and the key `b` beside `V` 7 or `N` keyed `b`, is accepted with `Z` filled, by the goal
+models too, while the `a`-keyed group, an empty or unmatched `Q` and an absent or empty `N` are rejected.
+Codes and acceptance agree. -/
+example : keyedSeparators.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("wit", [], true), ("wit2", [], true), ("aRow", ["KA", "KB"], true), ("qA", ["KA"], true), ("qEmpty", ["KB"], true), ("qMiss", ["KB"], true), ("bThenA", ["KA"], true), ("noZ", [], true)],
+      [("wit", [], true), ("wit2", [], true), ("aRow", ["KA", "KB"], true), ("qA", ["KA"], true), ("qEmpty", ["KB"], true), ("qMiss", ["KB"], true), ("bThenA", ["KA"], true), ("noZ", ["GZ"], true)],
+      [("wit", [], true), ("aN", ["KA", "KB"], true), ("qA", ["KA"], true), ("qEmpty", ["KB"], true), ("noN", ["KB"], true), ("noZ", [], true)],
+      [("wit", [], true), ("aN", ["KA", "KB"], true), ("qA", ["KA"], true), ("qEmpty", ["KB"], true), ("noN", ["KB"], true), ("noZ", ["GZ"], true)],
+      [("wit", [], true), ("witV", [], true), ("aN", ["KA"], true), ("noN", ["KB"], true), ("emptyN", ["KB"], true), ("noZ", [], true)],
+      [("wit", [], true), ("witV", [], true), ("aN", ["KA"], true), ("noN", ["KB"], true), ("emptyN", ["KB"], true), ("noZ", ["GZ"], true)]] := by
+  native_decide
+
+example : keyedSeparators.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

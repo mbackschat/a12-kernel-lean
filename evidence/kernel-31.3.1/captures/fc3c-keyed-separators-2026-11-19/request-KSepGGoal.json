@@ -1,0 +1,71 @@
+{
+ "model": "KSepGGoal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "wit",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "b"
+     }
+    }
+   }
+  },
+  {
+   "name": "witV",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "b",
+      "V": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "aN",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "a"
+     }
+    }
+   }
+  },
+  {
+   "name": "noN",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "emptyN",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {}
+    }
+   }
+  },
+  {
+   "name": "noZ",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a"
+     }
+    }
+   }
+  }
+ ]
+}

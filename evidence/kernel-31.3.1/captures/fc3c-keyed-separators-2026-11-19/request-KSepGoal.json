@@ -1,0 +1,130 @@
+{
+ "model": "KSepGoal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "wit",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "Q": "b",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "wit2",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "Q": "b",
+     "R": [
+      {
+       "K": "a",
+       "V": 3
+      },
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "aRow",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "Q": "b",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qA",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "Q": "a",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qEmpty",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qMiss",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "Q": "c",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bThenA",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "Q": "b",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      },
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noZ",
+   "documentInline": {
+    "P": {
+     "Q": "b"
+    }
+   }
+  }
+ ]
+}
