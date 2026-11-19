@@ -25,7 +25,7 @@ In short:
 - A keyed read is admitted in a closed list of positions: a Number value read compared by `==` or `!=`, a Number field's presence, and a group's presence, over a nomination directly below a non-repeatable root. A key selects the instance whose stored key equals it, a Number key by value.
 - No match, an empty field key, and an absent or present-empty fixed instance read as a clean no-match: an empty value, the field not filled and the group not filled, never UNKNOWN.
 - A keyed read adds no iteration level: a field key in a repeatable group iterates that group, and a rule whose only repeatable references are keyed runs once, wherever it is declared.
-- A message at a keyed no-match keeps `-5` at the unresolved level, and a `groupsOfPossiblyCausingEntities` member gains the interpreter's `semanticIndexValueForUnknownIndexGroup` as a string where the interpreter carries one.
+- A message at a keyed no-match keeps `-5` at the unresolved level in its pointers, which keep their two members; the key the interpreter carries on a possibly-causing member is not written.
 
 The pointers decide where this summary is shorter.
 
@@ -39,8 +39,8 @@ The pointers decide where this summary is shorter.
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
     - every Q1 and Q2 result for a model whose `indexRoles` refusal came only from keyed reads in admitted positions, now an answer or a refusal later in the order; a model holding any other keyed read keeps its refusal;
-    - a message pointer in a `verifiedSat` or `replayRejected` result, which may carry `-5` and, on a `groupsOfPossiblyCausingEntities` member, `semanticIndexValueForUnknownIndexGroup`, as the contract's `pointers` states;
-    - the `pointer` definition of `test-data-search-result.schema.json`, which admits both, and so the `test-data-result`, `rule-reachability-result` and `contradiction-detection-result` schemas that reference it, as they do at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`; `computation-analysis-result` references that file's identity, clock and group definitions only, so Q3's schema and bytes stay as stated below.
+    - a message pointer in a `verifiedSat` or `replayRejected` result, which may carry `-5`, as the contract's `pointers` states;
+    - the `pointer` definition of `test-data-search-result.schema.json`, which admits `-5`, and so the `test-data-result`, `rule-reachability-result` and `contradiction-detection-result` schemas that reference it, as they do at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`; `computation-analysis-result` references that file's identity, clock and group definitions only, so Q3's schema and bytes stay as stated below.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v13` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -82,7 +82,7 @@ The pointers decide where this summary is shorter.
    - A keyed level counted in a reading rule's declared product: `KL3`'s rows.
    - A rule in a fixed group gated otherwise than a root rule: `KM`'s and `KNIn`'s rows.
    - An Enumeration key matched otherwise than by its stored value: `KEnum`'s rows.
-   - A message pointer's `semanticIndexValueForUnknownIndexGroup` written otherwise than `pointers` states: no gate-1 witness carries a message, so the handback shows one serialized `groupsOfPossiblyCausingEntities` member per index kind.
+   - A pointer at a keyed no-match written otherwise than `pointers` states, its `-5` dropped or the interpreter's key written: no gate-1 witness carries a message, so the handback shows one serialized message at a keyed no-match.
    - A keyed read in a position `reads` does not list admitted, or a listed one refused: no gate-1 model holds such a shape but `KR1`, and the handback names each admission test with a refused and an admitted input.
    - Q1's reading of a keyed read, which no gate here answers.
 
@@ -92,7 +92,7 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - per control, each answer and its witness or explanation;
 - the mutation kill table;
 - per admission test of `reads`, an input it admits and one it refuses, the admitted inputs including a rule in a repeatable group other than `G` whose keyed reads take literal keys, which no capture measures and spec/07 §1.1 decides, with its witness replayed as gate 2 replays;
-- one serialized `groupsOfPossiblyCausingEntities` member carrying `semanticIndexValueForUnknownIndexGroup` per admitted index kind, String, Number and Enumeration;
+- one serialized message at a keyed no-match, its pointers carrying `-5`;
 - the inputs an interpreter correction changed from their `test-data-v13` answer;
 - per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
 - a public API change, as an observation;
@@ -100,4 +100,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Q3's and a computation's keyed reads, the other `refused` shapes, a keyed read under a partial call (FC10b), FC3c's `placements` and `kinds`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
+Writing the interpreter's `semanticIndexValueForUnknownIndexGroup` (FC3c `pointers`), Q3's and a computation's keyed reads, the other `refused` shapes, a keyed read under a partial call (FC10b), FC3c's `placements` and `kinds`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
