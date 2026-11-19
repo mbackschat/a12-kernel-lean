@@ -73,6 +73,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/MANIFEST.sha256) SHA-256 `52373cd76065e659dcb0c76cf0c43fda38c9bbf357c1e108eb1c319657ff93f7`.
 - `limits`: a rule reaching the failure, the field read first, other zones and the range's other end are unmeasured.
 
+<a id="src-fc1b-yearless-shift"></a>
+#### On kernel 31.3.1 a shifted yearless Date reaching 29 February of a leap year fails a day-month target's whole compute call under a common Base Year, measured 2026-11-19
+
+- `producer`: the five requests of a12-dmkits' observation attached to `a12-dmkits-agent-20261119T011848Z-fc1b-yearless-shift`, archive SHA-256 `e098615cd641253b32e71ddcbe8ed30585c8573024f7d5bb54293b9155a74c8b`, captured at a12-dmkits `eeac382bcfb06513155b8764c3259e37b57c3c26` with dmtool 0.16.0, re-run here unchanged as five `:adapter:kernelProbe` requests at the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), dmtool `0.15.0`, Kernel `31.3.1` built and runtime, observing `validateFull` and `compute`, both engines agreeing on every row and every row equal to the archive's apart from run identity, `source.state: CLEAN`.
+- `models`: under UTC and Base Year 2023, the optional `MM-dd` Date `Dock/Due` computed from the optional `MM-dd` Date `Dock/Filed` as a copy (`Copy`) and by `AddDays` of 1 (`Next`), 365 (`Leap`) and 366 (`LeapTwo`), and from a `yyyy-MM-dd` `Filed` by `AddDays` of 1 (`Full`), each over `Filed` February 28, March 1 and December 31, of 2023 in `Full`.
+- `runtime`: the copy stores its source; a shift by 1 stores `03-01`, `03-02` and `01-01` from either source; `Leap` stores `02-28` and `12-30` and its call fails at `03-01`, and `LeapTwo` stores `03-01` and `12-31` and fails at `02-28`, each failure a whole-call assembly fault on `/Dock[1]/Due[1]`, where the reached 29 February 2024 renders a label Base Year 2023 makes unreal.
+- `local`: Lean raises its assembly duplicate-pointer fault on exactly the two failing rows and agrees on every other row's stored value, without a change; [`ComputationTableTemporalLocks`](../../A12Kernel/Reference/Dm/ComputationTableTemporalLocks.lean) locks every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-yearless-shift-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-yearless-shift-2026-11-19/MANIFEST.sha256) SHA-256 `4676ff315fa69b0272712adac787be217440d45c85fd83e0faf1a1d37c5135f9`.
+- `limits`: `AddDays` only; other shift operators over a yearless source, a leap Base Year, other zones, Date fragments and the other day-month formats are unmeasured.
+
 <a id="src-fc1b-table-temporal"></a>
 #### On kernel 31.3.1 a computation table over dates and times reads the request's world, aborts where a Date leaves the runtime range or a Date target's format, and reads a computed temporal target's stored form, measured 2026-11-15
 

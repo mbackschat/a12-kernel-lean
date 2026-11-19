@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-19-02"></a>
+### SPEC-2026-11-19-02 — A shifted yearless Date reaching a leap day fails a day-month target's whole compute call under a common Base Year, measured
+
+- `status`: pending
+- `canonical`: [spec/05 §3.1](../spec/05-dates-and-time.md#31-date)'s computed component-omitting target paragraph.
+- `delta`: Adds that a shift of a yearless source fails the whole call alike wherever the year it reaches makes the day-month label `02-29` under a common Base Year, as `AddDays` by 365 and 366 under Base Year 2023 do, while a direct copy and a shift by 1 store.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [shifted yearless checkpoint](sources/fc1b-computation-table-probes.md#src-fc1b-yearless-shift), re-running a12-dmkits' own observation.
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 15 rows, the two whole-call failures included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-19-01"></a>
 ### SPEC-2026-11-19-01 — `Today` and `DateFromDateTime(Now)` fail a computation on the first representable UTC day, measured
 

@@ -1,0 +1,35 @@
+{
+  "model": "LeapTwo.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "observe": [
+    "validateFull",
+    "compute"
+  ],
+  "rows": [
+    {
+      "name": "02-28",
+      "documentInline": {
+        "Dock": {
+          "Filed": "02-28"
+        }
+      }
+    },
+    {
+      "name": "03-01",
+      "documentInline": {
+        "Dock": {
+          "Filed": "03-01"
+        }
+      }
+    },
+    {
+      "name": "12-31",
+      "documentInline": {
+        "Dock": {
+          "Filed": "12-31"
+        }
+      }
+    }
+  ]
+}

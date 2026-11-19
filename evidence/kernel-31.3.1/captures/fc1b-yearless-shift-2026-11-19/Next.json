@@ -1,0 +1,79 @@
+{
+  "header" : {
+    "id" : "port-receipt",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "port-receipt",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "baseYear" : "2023",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "UTC",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Dock",
+        "name" : "Dock",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Dock/Filed",
+            "name" : "Filed",
+            "Field" : {
+              "fieldType" : {
+                "type" : "DateType",
+                "DateType" : {
+                  "format" : "MM-dd"
+                }
+              }
+            }
+          }, {
+            "type" : "Field",
+            "id" : "/Dock/Due",
+            "name" : "Due",
+            "Field" : {
+              "fieldType" : {
+                "type" : "DateType",
+                "DateType" : {
+                  "format" : "MM-dd"
+                }
+              }
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Dock/AssignReceipt",
+            "name" : "AssignReceipt",
+            "Computation" : {
+              "computedFieldRelPath" : "../Due",
+              "computationAlternatives" : [ {
+                "operation" : "AddDays(Filed, 1)"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Review the receipt."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}
