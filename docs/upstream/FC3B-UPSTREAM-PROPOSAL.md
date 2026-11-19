@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose Enumeration index declares a typeable declared value as its `sValue`, equal as written to one of its declared values and storable in the key without a formal finding, which `test-data-v11` and `test-data-v12` refuse under the feature `indexRoles`. It does so under a new profile `test-data-v13`, defined by [FC3b](../MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults): `test-data-v12` with that refusal lifted wherever FC3's `fragment` admits the same index without its `sValue`, except the shapes the contract's `refused` lists. Any other non-empty `sValue`, equal to no declared value or untypeable as a padded, blank or line-breaking one is, stays refused and is FC3d's. Every other `indexRoles` refusal stays, and Q3 keeps refusing every index declaring a non-empty `sValue`.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose Enumeration index declares a typeable declared value as its `sValue`, equal as written to one of its declared values and storable in the key without a formal finding, which `test-data-v11` and `test-data-v12` refuse under the feature `indexRoles`. It does so under a new profile `test-data-v13`, defined by [FC3b](../MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults): `test-data-v12` with that refusal lifted wherever FC3's `fragment` admits the same index without its `sValue`, except the shapes the contract's `refused` lists. Any other non-empty `sValue`, equal to no declared value or untypeable as one padded with or made of ASCII spaces, or holding a line break, is, stays refused and is FC3d's. Every other `indexRoles` refusal stays, and Q3 keeps refusing every index declaring a non-empty `sValue`.
 
 The work builds on FC2b's request, `test-data-v12`; it starts from the revision that lands FC2b's handback or a later one.
 
@@ -31,7 +31,7 @@ The pointers decide where this summary is shorter.
 ## Responsibilities
 
 - **a12-dmkits** reads these models as the pointers state, in the generator's encoding and in its interpreter. Where its interpreter's account differs from `SPEC-2026-11-14-04` or the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names. FC3's handback replayed the index-default capture report-only and found three rows differing, `DComp`'s `empty` in its computation outcome and `DNest`'s and `DRoot`'s `emptyN` in validation; gate 3 requires them.
-- **Predicted differences.** Staging into an empty group instance predicts that the forcing capture's `emptyN` rows of `DForce`, `DForceGoal` and `DForceGoalNoB` differ too: derived from a12-dmkits' source, not run.
+- **Predicted differences.** Staging into an empty group instance predicts that the forcing capture's `emptyN` rows of `DForce`, `DForceGoal` and `DForceGoalNoB` differ too: derived from a12-dmkits' source at `eeac382bcfb06513155b8764c3259e37b57c3c26`, not run.
 - **Admission reads the model's JSON.** An `sValue` that is not a JSON string, and a `requirednessConfig` whose mode is blank, unknown or `notRequired`, are judged as written, not through a reader that converts the one to text or maps the other to no requiredness. An absent, `null` or empty `sValue` declares no default, as `test-data-v12` reads it.
 - **Profile and bytes.** `test-data-v13` replaces `test-data-v12`, which retires, and `test-data-v13-with-smt2` replaces `test-data-v12-with-smt2`.
   - `changed`: results change only in these places:
@@ -63,15 +63,14 @@ The pointers decide where this summary is shorter.
 3. **Evaluation.** Read the five captures from this repository at the pinned revision: the [index-default](../../evidence/kernel-31.3.1/captures/fc3-index-default-2026-11-14/), [default reads](../../evidence/kernel-31.3.1/captures/fc3b-index-default-reads-2026-11-19/), [goal](../../evidence/kernel-31.3.1/captures/fc3b-index-default-goals-2026-11-19/), [control rows](../../evidence/kernel-31.3.1/captures/fc3b-index-default-rows-2026-11-19/) and [forcing](../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/) captures. Each request runs at its own clock. On each of their 106 rows the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields, and where the row observes `compute` its computed outcomes and formal-error channel equal the Kernel's.
    - The control rows capture's request names `IPadRep.json`, read from the index-default capture.
    - The rows of padded and blank `sValue` models are the interpreter's alone, since the generator refuses those models.
-4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a changed witness value, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
+4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness value other than one the table forces, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
    - A declared `sValue` still refused: killed by `DForce`.
    - A non-repeatable nomination's empty key read as empty, with neither default nor mandatory check: killed by `DForce`'s `--field /P/N/V`, whose witness with an empty key replays rejected.
    - A repeatable lone row's empty key read as empty, with neither default nor mandatory check: killed by `DForceRep`'s `--field /P/R/V`.
 
-   A mutant that stages no default but keeps the mandatory check changes no Q1 or Q2 answer, only how a witness spells the key: the typeable default reads as the same value typed, which a witness may hold instead, and gate 2 accepts either spelling. It is therefore no seam here.
 
    - The index declaration missing from the removable constraints: killed by either `--field` explanation.
-   - A padded `sValue` admitted: killed by `IPad`.
+   - The as-written equality replaced by a trimmed comparison: killed by `IPad`, whose ` A` trims to the declared `A`.
    - Q3 admitting an index with an `sValue`: killed by `GateDefault`.
 
    No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the evaluation rows, and gate 2 catches a generator mutant here only if it changes a witness:
@@ -79,10 +78,13 @@ The pointers decide where this summary is shorter.
    - A default staged for a key declaring a requiredness: `DRootMand`'s `empty`.
    - A non-repeatable default staged in an absent or empty group instance: the `noN` and `emptyN` rows of `DNest` and `DRoot`, `DGoal`'s `noN`, and `DForce`'s `none` and `emptyN`.
    - Field fillability's goal rule not reading the default: `DGoal`'s `nV` and `rLone`, where `FieldNotFilled(N/K)` and `NumberOfFilledFields(R*/K) == 0`, the goal rules' forms, read the declared default as filled.
-   - A `refused` shape admitted, or a refusal broader than `refused`: no gate-1 model holds such a shape, and the handback names each refusal with its admission test.
+   - The typeability tests dropped, admitting a declared value padded with an ASCII space, holding a line break or outside the character set as the `sValue`: no gate-1 model declares such a value, and the handback names the admission test.
+   - A `refused` shape other than `IPad`'s admitted, or a refusal broader than `refused`: no gate-1 model holds such a shape, and the handback names each refusal with its admission test.
    - Q1's reading of a default, which no gate here answers.
 
    A compute call's reading of a default is the interpreter's alone, gate 3's `DComp` and `DGoal` rows.
+
+   A mutant that stages no default but keeps the mandatory check is no seam here. Under the contract's `readers`, unverified beyond its five measured readers, the typeable default reads as the same value typed: such a mutant answers as expected, its witness at most holding the key typed where the table forces nothing about it, and gate 2 accepts that witness.
 
 ## Handback
 
@@ -97,4 +99,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Q3's reading of a default, an `sValue` equal to no declared value (FC3d), the other `refused` shapes, a default under a partial call (FC10b), the shapes FC3c lists, a compute call's operand errors beside a formally invalid referenced field, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
+Q3's reading of a default, an `sValue` that is no typeable declared value (FC3d), the other `refused` shapes, a default under a partial call (FC10b), the shapes FC3c lists, a compute call's operand errors beside a formally invalid referenced field, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
