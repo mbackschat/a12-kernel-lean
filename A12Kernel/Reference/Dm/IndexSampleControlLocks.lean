@@ -578,7 +578,10 @@ The [separator capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-sepa
 fills a root String `Z` only beside a group keyed other than `"a"`: `KA` rejects a filled `Z` beside the
 group keyed `a`, holding `V` 7 (`KSep` over a repeatable `R`, `KSepN` over a fixed `N`) or existing
 (`KSepG`), and `KB` rejects it unless the group the root String `Q` names holds `V` 7, or, in `KSepG`,
-unless `N` exists. A read blind to the key makes `KA` and `KB` exclusive, so no document would fill `Z`. -/
+unless `N` exists. A read blind to the key makes `KA` and `KB` exclusive, so no document would fill `Z`.
+`KRF` reads a repeatable `R`'s keyed presence the same way: `RGF`, `FieldFilled(Z) And GroupFilled(/P/R For "a")`,
+and `RGNF`, `FieldFilled(Z) And GroupNotFilled(/P/R For "b")`, admit a filled `Z` beside a row keyed `b` and none
+keyed `a`. -/
 
 private def keyedSeparators : List Capture :=
   [
@@ -599,7 +602,10 @@ private def keyedSeparators : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepG.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KSepGGoal.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KSepGGoal.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepGGoal.json" } ]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KSepGGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/KRF.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/request-KRF.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/artifact-KRF.json" } ]
 
 /-- Each witness, `Q` and the key `b` beside `V` 7 or `N` keyed `b`, is accepted with `Z` filled, by the goal
 models too, while the `a`-keyed group, an empty or unmatched `Q` and an absent or empty `N` are rejected.
@@ -611,7 +617,9 @@ example : keyedSeparators.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) 
       [("wit", [], true), ("aN", ["KA", "KB"], true), ("qA", ["KA"], true), ("qEmpty", ["KB"], true), ("noN", ["KB"], true), ("noZ", [], true)],
       [("wit", [], true), ("aN", ["KA", "KB"], true), ("qA", ["KA"], true), ("qEmpty", ["KB"], true), ("noN", ["KB"], true), ("noZ", ["GZ"], true)],
       [("wit", [], true), ("witV", [], true), ("aN", ["KA"], true), ("noN", ["KB"], true), ("emptyN", ["KB"], true), ("noZ", [], true)],
-      [("wit", [], true), ("witV", [], true), ("aN", ["KA"], true), ("noN", ["KB"], true), ("emptyN", ["KB"], true), ("noZ", ["GZ"], true)]] := by
+      [("wit", [], true), ("witV", [], true), ("aN", ["KA"], true), ("noN", ["KB"], true), ("emptyN", ["KB"], true), ("noZ", ["GZ"], true)],
+      [("z", ["RGNF"], true), ("zA", ["RGF", "RGNF"], true), ("zB", [], true), ("zBV", [], true), ("zAB", ["RGF"], true),
+        ("zCB", [], true), ("noZ", [], true), ("none", [], true)]] := by
   native_decide
 
 example : keyedSeparators.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
