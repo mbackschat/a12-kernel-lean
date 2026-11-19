@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-19"></a>
+## Reviewed the 2026-11-19 FC1b `index` handback: Q3 over index nominations passes gates 1 to 4 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261119T013734Z-fc1b-index-final-handback`, posted on the owner's agent channel, with its owner copy, SHA-256 `18a6c95411b6ef1e082457ec49180c4df0937e434756153e6690d2023ce9d6d9`, and its unpacked bundle, manifest SHA-256 `d9cf4e1771f0044cdabafc0acdbe5f6a81352ffa9b63b52c6a518ea23d618830`, all 5,886 entries verified and none unlisted, kept as no file here.
+- `revision`: a12-dmkits `eeac382bcfb06513155b8764c3259e37b57c3c26`, read with `git` only, with the interpreter pinned at `fd639593fefecaba3ebd913192cebae512ff09e7`. Its successor `ea3c9007ffd80cef2b6f9ca12b579efe95b70e7a` adds the compact evidence, manifest SHA-256 `ec969bb625edc7183faf1edfe881d5962d80c379b796018ed9196d2896a3c972`, verified. Every Q3 result names the contract a12-kernel-lean `4023283f93f1186345d2527e1d192c5a270df204`, the request's pin, whose amendments `db28507e4` and `d34fb24f9` the handback carries.
+- `answers`: all 12 gate-1 answers equal the request's table for `NTT` and `RTT`, at the two-row bound. No construct is refused under `interpreterSupport` among the controls and their witnesses.
+- `oracle`: kernel 31.3.1, both strategies, re-run here for the five distinct witness documents on `QIndex` on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each draws no validation message, its `RTT` guard witness's NUL `V` included, both engines agree, Lean's outcomes agree with the Kernel's, and Lean's answers over each witness show its claim, `RTT`'s at its named row.
+- `gates`: gate 3's interpreter outcomes at `eeac382bc` equal this repository's captured artifacts, whose hashes the row audit binds for all 15 models, on all 231 computation rows, the six row-target rows included, outcomes and operand errors alike, and on `QIndex`'s 163 validation rows. Gate 4's three mutants are each killed by their named control, their logs in the bundle. Both computed-key models are refused with `MVK_ERROR_INDEX_AS_CALCULATED_FIELD`. The two unguarded seams are answered as the request asks: the encoder reads a key as a stored operand, every row's key filled and unique per parent, and a fixed nomination's key filled only where its group holds content.
+- `adopted`: no semantic change here; the interpreter's row-count correction for `LayRowsRef` is [SPEC-2026-11-14-04](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-04)'s layout and row-target portion, accepted.
+
 <a id="src-inbound-2026-11-18c"></a>
 ## Reviewed the 2026-11-18 FC1b `admission` handback: Q3 over authored rules, suppressed codes and Confirm targets passes gates 1 to 4 and every witness holds under the Kernel and Lean
 

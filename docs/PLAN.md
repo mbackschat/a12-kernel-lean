@@ -9,7 +9,6 @@ This is the cross-session resumption packet: the active programme, its open item
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
 - `in-flight`: FC3b, as its item below states; FC1b's `joins` waits on FC3c.
 - `awaiting`: a12-dmkits' handback of each sent request:
-  - FC1b `index`: [proposal](upstream/FC1B-INDEX-UPSTREAM-PROPOSAL.md).
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
   - FC1b `filters`: [proposal](upstream/FC1B-FILTERS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
@@ -90,7 +89,8 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `decomposition`: decided 2026-11-15, in this order: `admission`, `index`, `temporal`, `rows`, `filters`, `joins` (spec/09 §5.4's keyed parallel joins) and `containing` (the group reads the replay disturbs). Custom targets follow FC9, and constructs the profile refuses follow their items, beside FC7d.
   - `order`: `filters` went ahead of `joins` on 2026-11-15, since a keyed join needs a second indexed repeatable group, which Q2 admits only once FC3c lands.
   - `admission`: closed 2026-11-18; accepted by the [FC1b `admission` handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-18c); contract [`admission`](MODEL-ANALYSIS-CONTRACT.md#fc1b-admission). The request file was then deleted, its last text being at `e7abb06df`.
-  - `sent`: `index`, `temporal`, `rows` and `filters`, each awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
+  - `index`: closed 2026-11-19; accepted by the [FC1b `index` handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19); contract [`index`](MODEL-ANALYSIS-CONTRACT.md#fc1b-index). The request file was then deleted, its last text being at `e537cde87`.
+  - `sent`: `temporal`, `rows` and `filters`, each awaiting a12-dmkits' handback ([`awaiting`](#active-unit)).
   - `seams`: closed 2026-11-15: the owner asked that the sent `rows` and `filters` requests leave no seam unguarded; both proposals now carry the [`seams`](MODEL-ANALYSIS-CONTRACT.md#fc1b-seams) controls and operator restriction and await the handback.
   - `star-operators`: the [operators over a star](MODEL-ANALYSIS-CONTRACT.md#fc1b-star-operators) the `rows` and `filters` requests leave refused, with controls captured, their answers judged and locked; its [proposal](upstream/FC1B-STAR-OPERATORS-UPSTREAM-PROPOSAL.md), narrowed to single-star field lists, is sent and awaits a handback.
   - `lists`: a field list holding a star beside other operands, and `FirstFilledValue` over an unfiltered star alone ([`lists`](MODEL-ANALYSIS-CONTRACT.md#fc1b-lists)), with controls captured and locked ([star lists](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists)); its [proposal](upstream/FC1B-LISTS-UPSTREAM-PROPOSAL.md) is sent and awaits a handback.
