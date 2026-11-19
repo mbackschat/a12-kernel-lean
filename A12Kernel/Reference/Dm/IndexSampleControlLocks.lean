@@ -530,4 +530,46 @@ example : keyedForcing.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => 
 example : keyedForcing.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-! ## Keyed read loci
+
+The [keyed locus capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/MANIFEST.sha256)
+places keyed reads of a repeatable `R` of two slots indexed by a String `K` in rules declared in a sibling
+repeatable `L` of six (`KL6`) and of three slots (`KL3`) and in a fixed sibling `M` (`KM`), in a rule declared
+inside a fixed nomination `N` (`KNIn`), and over an Enumeration index (`KEnum`). -/
+
+private def keyedLoci : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KL6.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KL6.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KL6.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KL3.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KL3.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KL3.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KNIn.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KNIn.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KNIn.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/KEnum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/request-KEnum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-loci-2026-11-19/artifact-KEnum.json" } ]
+
+/-- `L`'s field-keyed rule walks `L`'s own declared slots at three, the keyed level adding nothing to
+the declared product, and the occupied prefixes at six, where `R`'s row occupies the first. A rule in a
+fixed sibling or inside `N` runs as a root rule, so over a root holding nothing only a presence negation
+fires; an empty field key is a no-match, and a nomination holding content without its key draws only the
+mandatory check. An Enumeration key selects as a String one. Codes and acceptance agree. -/
+example : keyedLoci.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("rOnly", ["LFld"], true), ("none", [], true), ("lOne", [], true), ("lTwoBad", ["LFld"], true)],
+      [("rOnly", ["LFld", "LFld", "LFld"], true), ("none", [], true), ("lOne", ["LFld", "LFld"], true), ("lTwoBad", ["LFld", "LFld"], true)],
+      [("none", [], true), ("rA7", ["MFld"], true), ("rA7q", [], true), ("rB7", ["MFld", "MSel"], true), ("mOnly", ["MFld", "MSel"], true), ("rA7m", ["MFld"], true)],
+      [("none", ["NInNF"], true), ("zOnly", ["NIn", "NInNF"], true), ("nA7", [], true), ("nA3", ["NIn"], true), ("nB7", ["NIn", "NInNF"], true), ("nEmpty", ["NInNF"], true), ("nVonly", ["mandatoryField"], true)],
+      [("none", ["ENF"], true), ("a7b1", [], true), ("a3", ["ENF", "ESel"], true), ("b7", ["ESel"], true), ("bNoV", ["ENF"], true)]] := by
+  native_decide
+
+example : keyedLoci.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

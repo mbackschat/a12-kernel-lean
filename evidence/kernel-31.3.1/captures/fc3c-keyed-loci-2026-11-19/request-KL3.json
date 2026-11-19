@@ -1,0 +1,68 @@
+{
+ "model": "KL3.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "rOnly",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "lOne",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "a"
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lTwoBad",
+   "documentInline": {
+    "P": {
+     "L": [
+      {
+       "C": "a"
+      },
+      {
+       "C": "b"
+      }
+     ],
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

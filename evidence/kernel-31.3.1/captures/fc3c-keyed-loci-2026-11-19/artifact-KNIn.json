@@ -1,0 +1,361 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "KNIn.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "zOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NIn",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            },
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NIn",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            },
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "nA7",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "nA3",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NIn",
+              "field" : "P/N/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K",
+                "P/N/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NIn",
+              "field" : "P/N/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K",
+                "P/N/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "nB7",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NIn",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            },
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NIn",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            },
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "nEmpty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NInNF",
+              "field" : "/P[1]/N[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/N[-5]/K",
+                "/P[1]/N[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "nVonly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

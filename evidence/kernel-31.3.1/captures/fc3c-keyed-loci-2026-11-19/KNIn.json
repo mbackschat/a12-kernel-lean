@@ -1,0 +1,120 @@
+{
+ "header": {
+  "id": "KNIn",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KNIn",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NIn",
+           "name": "NIn",
+           "Rule": {
+            "errorEntityRelPath": "../V",
+            "errorCode": "NIn",
+            "errorCondition": "[/P/N/V For \"a\"] != 7",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NIn"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NInNF",
+           "name": "NInNF",
+           "Rule": {
+            "errorEntityRelPath": "../V",
+            "errorCode": "NInNF",
+            "errorCondition": "FieldNotFilled(/P/N/V For \"a\")",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NInNF"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "model": "KEnum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "a7b1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "b",
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a3",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bNoV",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      },
+      {
+       "K": "b"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "model": "KNIn.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "nA7",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "nA3",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a",
+      "V": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "nB7",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "b",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "nEmpty",
+   "documentInline": {
+    "P": {
+     "N": {}
+    }
+   }
+  },
+  {
+   "name": "nVonly",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": 7
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "model": "KM.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "rA7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rA7q",
+   "documentInline": {
+    "P": {
+     "Q": "a",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rB7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mOnly",
+   "documentInline": {
+    "P": {
+     "M": {
+      "Y": "y"
+     }
+    }
+   }
+  },
+  {
+   "name": "rA7m",
+   "documentInline": {
+    "P": {
+     "M": {
+      "Y": "y"
+     },
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
