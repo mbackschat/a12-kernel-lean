@@ -121,10 +121,12 @@ def readStoredParts (profile : ConcreteProfile) (parts : DateParts) : DateParts 
       (·.parts)).getD parts
   else parts
 
-/-- `Today` as its calendar date and that date's resolved midnight. The date is read at the evaluation instant's offset, the midnight under its own offset. -/
+/-- `Today` as its calendar date and that date's resolved midnight. The date is read at the evaluation instant's offset, the midnight under its own offset. A midnight outside the runtime's millisecond `Date` has none: on the first representable UTC day the Kernel's truncation of the clock fails the computation reading it ([first representable day](../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-first-representable-day)). -/
 def todayLabel? (profile : ConcreteProfile) (instant : Instant) : Option (DateParts × Instant) := do
   let label ← profile.calendarLabel? instant
-  pure (label.parts, ← profile.resolveCalendarLabel? (CalendarLabel.midnight label.parts))
+  let midnight ← profile.resolveCalendarLabel? (CalendarLabel.midnight label.parts)
+  if !midnight.fitsRuntimeDate then none
+  pure (label.parts, midnight)
 
 def today? (profile : ConcreteProfile) (instant : Instant) :
     Option Instant :=

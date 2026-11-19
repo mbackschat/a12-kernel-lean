@@ -63,6 +63,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one invalid class, a leading blank, on one referenced String; whether the formal finding counts as the group's content or suppresses the default otherwise is not separated.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-admission-invalid-operand-2026-11-18/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-admission-invalid-operand-2026-11-18/MANIFEST.sha256) SHA-256 `8c292bcda4060a223a4300d0f16d2603e7ce41a87b71a3b153a6e9c267645a0b`.
 
+<a id="src-fc1b-first-representable-day"></a>
+#### On kernel 31.3.1 `Today` and `DateFromDateTime(Now)` fail a computation on the first representable UTC day, measured 2026-11-19
+
+- `producer`: the eight requests of a12-dmkits' observation attached to `a12-dmkits-agent-20261119T002353Z-fc1b-temporal-first-day`, archive SHA-256 `36333f1561aa9f504b588c98d200fe517b279255e3906fa14203183abf3d7694`, captured at a12-dmkits `eeac382bcfb06513155b8764c3259e37b57c3c26` with dmtool 0.16.0, re-run here unchanged as eight `:adapter:kernelProbe` requests at the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), dmtool `0.15.0`, Kernel `31.3.1` built and runtime, observing `validateFull` and `compute`, both engines agreeing on every row and every row equal to the archive's, `source.state: CLEAN`.
+- `models`: under UTC, `Visit/Code := 1` under the precondition `Today < [Filed]` (`Today`) or `DateFromDateTime(Now) < [Filed]` (`Now`), over `Filed` `1584-02-01` and over an empty document, at the clocks `-292275055-05-16T16:47:04.192Z` (Java's minimum instant), `-292275055-05-16T23:59:59.999Z`, `-292275055-05-17T00:00:00Z` and `1970-01-01T00:00:00Z`.
+- `runtime`: at the first two clocks both models report `berechnungsWertFehler` at `Visit/Code` and store nothing, for the filled and the empty document; at the midnight the filled document stores `1`, and the empty one, like both at the epoch, stores nothing and reports nothing.
+- `local`: Lean's capture reader parsed no signed-year clock and read it as the epoch, and `Today` and `DateFromDateTime` read the first day as a date; [`clockMillis?`](../../A12Kernel/Reference/Dm/SampleAcceptanceCapture.lean) now reads a signed year exactly, and both sources raise the temporal value failure where their day's midnight is no runtime `Date`. [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) agrees with every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/MANIFEST.sha256) SHA-256 `52373cd76065e659dcb0c76cf0c43fda38c9bbf357c1e108eb1c319657ff93f7`.
+- `limits`: a rule reaching the failure, the field read first, other zones and the range's other end are unmeasured.
+
 <a id="src-fc1b-table-temporal"></a>
 #### On kernel 31.3.1 a computation table over dates and times reads the request's world, aborts where a Date leaves the runtime range or a Date target's format, and reads a computed temporal target's stored form, measured 2026-11-15
 

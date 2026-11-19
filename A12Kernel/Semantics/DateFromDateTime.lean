@@ -30,11 +30,12 @@ a plain Date source is refused at the operator itself. -/
 namespace A12Kernel
 
 /-- Extract the Date a complete DateTime value carries, or `none` when the payload is not a DateTime or
-its own wall date has no resolvable midnight in this profile.
+its own wall date has no midnight in this profile that is a runtime `Date`.
 
-The second failure is reachable only for a forged payload, because a checked DateTime cell resolves its
-label at classification. It is kept rather than defaulted so an impossible value cannot acquire a
-fabricated date. -/
+A checked DateTime cell resolves its label at classification, so an unresolvable midnight comes only from
+a forged payload. A midnight before the millisecond range is reachable: `Now` on the first representable
+UTC day, `-292275055-05-16`, has a date whose midnight precedes `Long.MIN_VALUE`, and the Kernel's
+conversion of it fails the computation reading it ([first representable day](../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-first-representable-day)). -/
 def dateFromDateTime? (profile : ModelZone.ConcreteProfile) :
     TemporalValue → Option DateValue
   | .dateTime _ parts _ => do
@@ -42,6 +43,7 @@ def dateFromDateTime? (profile : ModelZone.ConcreteProfile) :
       let full ← FullDate.ofCivil? civil
       let midnightLabel ← LocalDateTime.ofDateHms? full 0 0 0
       let midnight ← profile.resolveLocal? midnightLabel
+      if !midnight.fitsRuntimeDate then none
       pure { instant := midnight, parts := full.civil.parts }
   | .date _ | .time _ _ => none
 

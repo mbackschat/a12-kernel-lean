@@ -1,0 +1,23 @@
+{
+  "model": "Now.json",
+  "locale": "en_US",
+  "clock": "1970-01-01T00:00:00Z",
+  "observe": [
+    "validateFull",
+    "compute"
+  ],
+  "rows": [
+    {
+      "name": "selected-witness",
+      "documentInline": {
+        "Visit": {
+          "Filed": "1584-02-01"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "documentInline": {}
+    }
+  ]
+}

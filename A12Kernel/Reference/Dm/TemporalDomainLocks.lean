@@ -736,5 +736,51 @@ example : (dateReaders.mapM carrierRows ==
       [("full", some false, false, some false), ("empty", some true, false, some true)]]) = true := by
   native_decide
 
+/-- A clock as a12-dmkits captures it, the year signed beyond 0000 to 9999, reads as its exact epoch
+millisecond: Java's minimum instant is `Long.MIN_VALUE`, and its first midnight follows it by the rest of
+that day. -/
+example : [SampleAcceptanceCapture.clockMillis? "-292275055-05-16T16:47:04.192Z",
+    SampleAcceptanceCapture.clockMillis? "-292275055-05-17T00:00:00Z",
+    SampleAcceptanceCapture.clockMillis? "+10000-01-01T00:00:00Z",
+    SampleAcceptanceCapture.clockMillis? "1970-01-01T00:00:00Z"] =
+    [some (-9223372036854775808), some (-9223372036828800000), some 253402300800000, some 0] := by
+  native_decide
+
+private def firstDay : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Today.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Today-edge.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Today-edge.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Today.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Today-before-midnight.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Today-before-midnight.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Today.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Today-midnight.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Today-midnight.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Today.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Today-control.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Today-control.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Now.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Now-edge.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Now-edge.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Now.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Now-before-midnight.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Now-before-midnight.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Now.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Now-midnight.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Now-midnight.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/Now.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/request-Now-control.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/artifact-Now-control.json" }]
+
+/-- The [first representable day capture](../../../evidence/kernel-31.3.1/captures/fc1b-first-representable-day-2026-11-19/MANIFEST.sha256)
+computes `Code := 1` under the precondition `Today < [Filed]` and under `DateFromDateTime(Now) < [Filed]`
+at Java's minimum instant, a millisecond before the first UTC midnight, at that midnight and at the epoch.
+Before the midnight the day's own midnight precedes the millisecond range, and the Kernel fails the
+computation with `berechnungsWertFehler` whether `Filed` is filled or empty; from the midnight on it
+computes. Lean agrees on every row's codes and computed outcomes. -/
+example : firstDay.all (fun c => ComputeCapture.agreed c.model c.request c.artifact &&
+    (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome) = true := by
+  native_decide
+
 end A12Kernel.Dm.TemporalDomainLocks
 

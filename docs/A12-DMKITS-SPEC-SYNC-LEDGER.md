@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-19-01"></a>
+### SPEC-2026-11-19-01 — `Today` and `DateFromDateTime(Now)` fail a computation on the first representable UTC day, measured
+
+- `status`: pending
+- `canonical`: [spec/05 §7](../spec/05-dates-and-time.md#7-the-point-in-time-and-reference-sources)'s first-representable-day bullet.
+- `delta`: Adds that a day whose model-zone midnight precedes the millisecond range is no runtime date: on the first representable UTC day `Today` and `DateFromDateTime(Now)` fail as a shift landing past the range does, a computation whose precondition reaches either reporting `berechnungsWertFehler` and storing nothing, and from the next midnight both read as dates.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [first representable day](sources/fc1b-computation-table-probes.md#src-fc1b-first-representable-day), re-running a12-dmkits' own observation.
+- `acceptance`: a12-dmkits' interpreter agrees with the first-day capture's 16 rows, computed outcomes and operand errors.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-17-02"></a>
 ### SPEC-2026-11-17-02 — Computed fields run in the least topological order by full name, measured
 

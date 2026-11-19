@@ -474,9 +474,14 @@ private def readScalarTemporalAtom (model : FlatModel) (phase : Phase) (context 
   | .now => pure (match context.world with
       | some world => .value (.instant world.now) true
       | none => .unknown .malformed)
-  | .today profile => pure (match context.world.bind (fun world => profile.todayLabel? world.now) with
-      | some (parts, instant) => .value (.date { instant, parts }) true
-      | none => .unknown .malformed)
+  | .today profile =>
+      -- A clock is given but its day has no runtime midnight: the Kernel's conversion fails as a
+      -- shift landing outside the millisecond range does.
+      match context.world with
+      | none => pure (.unknown .malformed)
+      | some world => match profile.todayLabel? world.now with
+        | some (parts, instant) => pure (.value (.date { instant, parts }) true)
+        | none => throw .temporalValueFailure
   | .valueAsDate source =>
       readScalarValueAsDate phase source (context.read source.source.target.id)
         (context.storedText source.source.target.id)

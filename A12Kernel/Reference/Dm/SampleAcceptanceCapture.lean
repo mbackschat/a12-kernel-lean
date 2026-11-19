@@ -21,19 +21,25 @@ namespace A12Kernel.Dm.SampleAcceptanceCapture
 open Lean
 
 /-- `2026-10-02T00:00:00Z`, or with a three-digit fraction `2026-10-02T00:00:00.700Z`, as epoch milliseconds; any
-other spelling is not a clock. -/
+other spelling is not a clock. The year may carry a sign, as Java's `Instant` spells one before year 0 or past
+year 9999 (`-292275055-05-16T16:47:04.192Z`, `+10000-01-01T00:00:00Z`); splitting the signed date on `-`
+would otherwise refuse the earliest instants a12-dmkits captures. -/
 def clockMillis? (text : String) : Option Int := do
   let [date, time] := text.splitOn "T" | none
-  let [year, month, day] := date.splitOn "-" | none
+  let (sign, unsigned) :=
+    if date.startsWith "-" then ((-1 : Int), (date.drop 1).toString)
+    else if date.startsWith "+" then (1, (date.drop 1).toString) else (1, date)
+  let [yearDigits, month, day] := unsigned.splitOn "-" | none
   let [hour, minute, secondText] := (time.dropEndWhile (· == 'Z')).toString.splitOn ":" | none
   let (second, millis) ← match secondText.splitOn "." with
     | [second] => pure (second, "000")
     | [second, fraction] => if fraction.length == 3 then pure (second, fraction) else none
     | _ => none
-  let (y, m, d) := (← year.toInt?, ← month.toInt?, ← day.toInt?)
+  let (y, m, d) := (sign * (← yearDigits.toNat?), ← month.toInt?, ← day.toInt?)
   -- Days from the civil date by the proleptic Gregorian era formula.
   let y' := if m ≤ 2 then y - 1 else y
-  let era := (if y' ≥ 0 then y' else y' - 399) / 400
+  -- Lean's `Int` division floors, so the era needs no adjustment for a negative year.
+  let era := y' / 400
   let yoe := y' - era * 400
   let doy := (153 * (if m > 2 then m - 3 else m + 9) + 2) / 5 + d - 1
   let doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
