@@ -62,14 +62,14 @@ The pointers decide where this summary is shorter.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
 3. **Evaluation.** Read these 147 rows from this repository at the pinned revision, each request at its own clock: every request of the [placement](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/) and [placement control](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/) captures. On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are the interpreter's alone, since the generator refuses that model.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
-   - Every new placement still refused: killed by every answer control.
-   - A repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`.
-   - A fixed nomination inside a fixed group armed with no mandatory check: killed by `CDeepM`.
-   - The root's own nomination armed with no mandatory check: killed by `CSelfM`.
-   - A spelled nomination read as a field named by the whole spelling, so that no field is nominated: killed by `CPathU`.
-   - Only the first nomination of a model encoded: killed by `CTwoU`, `CTwoNestM` and `CTwoSibM`, whose contradictory index comes second in model order.
-   - An index declaration classified as fixed: killed by every answer control's explanation, which names it.
-   - A repeatable root's nomination admitted: killed by `PRoot`.
+   - Admission: every new placement still refused: killed by every answer control.
+   - Encoding: a repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`.
+   - Encoding: a fixed nomination inside a fixed group armed with no mandatory check: killed by `CDeepM`.
+   - Encoding: the root's own nomination armed with no mandatory check: killed by `CSelfM`.
+   - Encoding: a spelled nomination read as a field named by the whole spelling, so that no field is nominated: killed by `CPathU`.
+   - Encoding: only the first nomination of a model encoded: killed by `CTwoU`, `CTwoNestM` and `CTwoSibM`, whose contradictory index comes second in model order.
+   - Explanation's constraint classification: an index declaration at a new placement classified as fixed: killed by every answer control's explanation, which names it.
+   - Admission: a repeatable root's nomination admitted: killed by `PRoot`.
 
    No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the evaluation rows, and gate 2 catches a generator mutant here only if it changes a witness:
    - A fixed nomination's mandatory check armed over a group present and holding nothing: the `nEmpty` rows of `PDeepN` and `PTwoNest` and `PSelf`'s `sEmpty`.
