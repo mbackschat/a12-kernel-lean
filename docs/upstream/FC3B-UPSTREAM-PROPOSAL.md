@@ -76,7 +76,7 @@ The pointers decide where this summary is shorter.
    - A default staged for a key declaring a requiredness: `DRootMand`'s `empty`.
    - A non-repeatable default staged in an absent or empty group instance: the `noN` and `emptyN` rows of `DNest` and `DRoot`, `DGoal`'s `noN`, and `DForce`'s `none` and `emptyN`.
    - Field fillability's goal rule not reading the default: `DGoal`'s `nV` and `rLone`, where `FieldNotFilled(N/K)` and `NumberOfFilledFields(R*/K) == 0`, the goal rules' forms, read the declared default as filled.
-   - Any finer change to the `typeable` predicate, such as its equality made trimmed or one of its typeability tests dropped: `IPad`'s ` A` is refused by its leading-space test whether or not the equality trims, and no gate-1 model holds an `sValue` such as `A` followed by a tab, equal to no declared `A` as written, or a declared value only those tests refuse. The handback names each admission test of `typeable` with the input it refuses.
+   - A finer change to the `typeable` predicate that `IPad` does not separate, such as its equality alone made trimmed or one of its typeability tests dropped: `IPad`'s ` A` is refused by its leading-space test whether or not the equality trims, and no gate-1 model holds an `sValue` such as `A` followed by a tab, equal to no declared `A` as written, or a declared value only those tests refuse. The handback names each admission test of `typeable` with an input it refuses, a unit input of the predicate sufficing.
    - A `refused` shape other than `IPad`'s admitted, or a refusal broader than `refused`: no gate-1 model holds such a shape, and the handback names each refusal with its admission test.
    - Q1's reading of a default, which no gate here answers.
 
@@ -89,7 +89,7 @@ The pointers decide where this summary is shorter.
 The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, Q3 and every FC1b request landed by then. It reports:
 - per control, each answer and its witness or explanation;
 - the mutation kill table;
-- per `refused` shape, the admission test that refuses it;
+- per `refused` shape, the admission test that refuses it, and per admission test of `typeable`, an input it refuses;
 - the inputs an interpreter correction changed from their `test-data-v12` answer;
 - per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
 - a public API change, as an observation;
