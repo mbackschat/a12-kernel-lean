@@ -17,6 +17,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | What a key selects, how a no-match reads, and which levels a keyed read iterates | [spec/08 §4](../../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-), [spec/07 §1.1](../../spec/07-repetition-and-iteration.md#11-iteration-scope) and [§1.3](../../spec/07-repetition-and-iteration.md#13-evaluation-domains), ledger entry [`SPEC-2026-11-19-03`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-19-03) | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
 | What is admitted and what stays refused, and how a message pointer at a keyed no-match is written | [FC3c keyed reads](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-reads) | gate 1 |
 | Answer controls | the [keyed forcing](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-force) checkpoint's `KForce`, `KForceRep` and `KForceG`, the [separator](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-separators) checkpoint's `KSep`, `KSepN`, `KSepG` and `KRF`, and the [key](../sources/kernel-31-calibration-probes.md#src-fc3-index-keys) checkpoint's `NK`, with goal models captured for the forcing and separator controls but `KRF` | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean), locking the captured rows the answers derive from |
+| Model check | the [key](../sources/kernel-31-calibration-probes.md#src-fc3-index-keys) checkpoint's `model-check.json` for `NK` and its goal model, and each FC3c capture's | the Kernel's `dmtool model check`, recorded |
 | Refusal control | the [non-repeatable keyed](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep) checkpoint's `KR1`, which passes the model check | its rows are captured, not locked; [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) locks only Lean's own refusal of it, and no Lean lock decides a profile refusal |
 | Evaluation rows | the [key](../sources/kernel-31-calibration-probes.md#src-fc3-index-keys), [non-repeatable keyed](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), [keyed forcing](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-force), [keyed locus](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-loci) and [separator](../sources/fc3c-index-key-probes.md#src-fc3c-keyed-separators) checkpoints | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
 
@@ -24,7 +25,7 @@ In short:
 - A keyed read is admitted in a closed list of positions: a Number value read compared by `==` or `!=`, a Number field's presence, and a group's presence, over a nomination directly below a non-repeatable root. A key selects the instance whose stored key equals it, a Number key by value.
 - No match, an empty field key, and an absent or present-empty fixed instance read as a clean no-match: an empty value, the field not filled and the group not filled, never UNKNOWN.
 - A keyed read adds no iteration level: a field key in a repeatable group iterates that group, and a rule whose only repeatable references are keyed runs once, wherever it is declared.
-- A message at a keyed no-match keeps `-5` at the unresolved level, and its pointer's JSON gains the interpreter's `semanticIndexValueForUnknownIndexGroup` as a string where the interpreter carries one.
+- A message at a keyed no-match keeps `-5` at the unresolved level, and a `groupsOfPossiblyCausingEntities` member gains the interpreter's `semanticIndexValueForUnknownIndexGroup` as a string where the interpreter carries one.
 
 The pointers decide where this summary is shorter.
 
@@ -38,7 +39,8 @@ The pointers decide where this summary is shorter.
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
     - every Q1 and Q2 result for a model whose `indexRoles` refusal came only from keyed reads in admitted positions, now an answer or a refusal later in the order; a model holding any other keyed read keeps its refusal;
-    - a message pointer in a `verifiedSat` or `replayRejected` result, which gains `semanticIndexValueForUnknownIndexGroup` where the contract's `pointers` states.
+    - a message pointer in a `verifiedSat` or `replayRejected` result, which may carry `-5` and, on a `groupsOfPossiblyCausingEntities` member, `semanticIndexValueForUnknownIndexGroup`, as the contract's `pointers` states;
+    - the `pointer` definition of `test-data-search-result.schema.json`, which admits both, and so the `test-data-result`, `rule-reachability-result` and `contradiction-detection-result` schemas that reference it, as they do at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`; `computation-analysis-result` references that file's identity, clock and group definitions only, so Q3's schema and bytes stay as stated below.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v13` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -73,14 +75,14 @@ The pointers decide where this summary is shorter.
    - A group presence blind to its key: killed by `KSepG`'s and `KRF`'s `--field`.
    - A field key left unread, read as empty: killed by `KSep`'s and `KSepN`'s `--field`.
    - The index declaration classified as removable, planted in the explanation's constraint classification, or `KSel` or `KZ` missing from the explanation: killed by the forcing models' explanations, which state the index fixed.
-   - A Number key matched by its text rather than its value: killed by `NK`'s `--field`, since no stored key's text equals all four spellings, so it answers `solverReportedUnsatWithinBounds`.
+   - A Number key matched by its text rather than its value: killed by `NK`'s `--field`, which answers `solverReportedUnsatWithinBounds`: no stored key of a Number index refusing leading zeros reads `05`, so `K05` always fires, and the other three spellings would need three rows where `R` holds two.
    - Every keyed group presence admitted on a group target: killed by `KR1`.
 
    No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the evaluation rows, and gate 2 catches a generator mutant here only if it changes a witness:
    - A keyed level counted in a reading rule's declared product: `KL3`'s rows.
    - A rule in a fixed group gated otherwise than a root rule: `KM`'s and `KNIn`'s rows.
    - An Enumeration key matched otherwise than by its stored value: `KEnum`'s rows.
-   - A message pointer's `semanticIndexValueForUnknownIndexGroup` written otherwise than `pointers` states: no gate-1 witness carries a message, so the handback shows one serialized pointer per index kind.
+   - A message pointer's `semanticIndexValueForUnknownIndexGroup` written otherwise than `pointers` states: no gate-1 witness carries a message, so the handback shows one serialized `groupsOfPossiblyCausingEntities` member per index kind.
    - A keyed read in a position `reads` does not list admitted, or a listed one refused: no gate-1 model holds such a shape but `KR1`, and the handback names each admission test with a refused and an admitted input.
    - Q1's reading of a keyed read, which no gate here answers.
 
@@ -89,8 +91,8 @@ The pointers decide where this summary is shorter.
 The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, Q3 and every FC1b request landed by then. It reports:
 - per control, each answer and its witness or explanation;
 - the mutation kill table;
-- per admission test of `reads`, an input it admits and one it refuses;
-- one serialized message pointer carrying `semanticIndexValueForUnknownIndexGroup` per admitted index kind;
+- per admission test of `reads`, an input it admits and one it refuses, the admitted inputs including a rule in a repeatable group other than `G` whose keyed reads take literal keys, which no capture measures and spec/07 §1.1 decides, with its witness replayed as gate 2 replays;
+- one serialized `groupsOfPossiblyCausingEntities` member carrying `semanticIndexValueForUnknownIndexGroup` per admitted index kind, String, Number and Enumeration;
 - the inputs an interpreter correction changed from their `test-data-v13` answer;
 - per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
 - a public API change, as an observation;
