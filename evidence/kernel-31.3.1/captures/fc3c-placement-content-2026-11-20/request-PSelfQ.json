@@ -1,0 +1,53 @@
+{
+ "model": "PSelfQ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "qRows0",
+   "documentInline": {
+    "P": {
+     "Q": []
+    }
+   }
+  },
+  {
+   "name": "qEmptyRow",
+   "documentInline": {
+    "P": {
+     "Q": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "qRow",
+   "documentInline": {
+    "P": {
+     "Q": [
+      {
+       "W": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qRowKey",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "Q": [
+      {
+       "W": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

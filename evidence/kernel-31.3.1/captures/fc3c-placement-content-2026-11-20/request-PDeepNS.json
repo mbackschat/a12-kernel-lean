@@ -1,0 +1,51 @@
+{
+ "model": "PDeepNS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "sOnly",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "S": {
+        "W": "x"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "sEmpty",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "S": {}
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "sKey",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "a",
+       "S": {
+        "W": "x"
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

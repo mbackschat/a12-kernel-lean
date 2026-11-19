@@ -69,3 +69,13 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/MANIFEST.sha256) SHA-256 `8eb9c08147fa15b11615c7890e1fb499829503fc7c2e57fe87fbde1bd3fdb329`.
 - `limits`: validation only; that no document satisfies a base model is the rules' consequence, its rows sampling it.
+
+<a id="src-fc3c-placement-content"></a>
+#### On kernel 31.3.1 a nested group's content arms the root's own and an inner fixed nomination's check, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; three `:adapter:kernelProbe` requests of 11 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all three models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: `PSelfQ` nominates `K` on the non-repeatable root `P` beside a Number `V` and a repeatable `Q` of three slots holding a String `W`; `PDeepNQ` and `PDeepNS` nominate `K` on a fixed `N` inside a fixed `F` below the root, `N` holding `V` and a repeatable `Q` or a fixed `S`, each holding `W`.
+- `runtime`: a row of `Q`, an empty one included, and an `S` holding `W` draw `mandatoryField` at the empty key, while `Q` written with no row and an `S` holding nothing draw nothing, as [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) states for FC3's placements; a filled key draws nothing.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/MANIFEST.sha256) SHA-256 `f237466ec6245253f0b441572363b63a713a60b1e59143a5300f7ecf1d5aef3d`.
+- `limits`: validation only; String keys; no rule.
