@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-19-04"></a>
+### SPEC-2026-11-19-04 — Every index placement arms its own group kind's checks, and a repeatable root's index alone is admitted, measured
+
+- `status`: pending
+- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and [spec/07 §1.5](../spec/07-repetition-and-iteration.md#15-error-field-admission)'s root-group cascade bullets.
+- `delta`: Adds that a nomination arms its own group kind's checks wherever it lies, the repeatable root and the non-repeatable root's own nomination included, independently of a second nomination, and narrows spec/07's statement that a repeatable root carrying an index draws `MVK_MULTIPLE_INDEX_FIELDS` to the measured model, whose cross-reading chain then holds two indexed groups.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements) and [placement controls](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls); the narrowed statement's Kernel 30.8.1 [checkpoint](sources/model-structure-and-declaration-probes.md#src-error-target-declaration).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, under FC3c's `placements` request.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-19-03"></a>
 ### SPEC-2026-11-19-03 — Keyed reads: an absent or empty fixed instance is a clean no-match, a keyed group presence may report on its group, and a keyed level is not iterated, measured
 
