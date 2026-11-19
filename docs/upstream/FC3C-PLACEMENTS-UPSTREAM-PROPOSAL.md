@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model nominating an index at a placement FC3's `fragment` does not admit, which `test-data-v14` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v15`, defined by [FC3c index placements](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-placements): `test-data-v14` with that refusal lifted at exactly the placements the contract's `placements` lists, every other nomination keeping it. Q3 keeps refusing every model holding such a nomination.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model nominating an index at a placement FC3's `fragment` does not admit, which `test-data-v14` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v15`, defined by [FC3c index placements](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-placements): `test-data-v14` with that refusal lifted for exactly the new nominations the contract's `new` defines, at the placements and spellings its `placements` lists, every other refused nomination keeping it. Q3 keeps refusing every model holding a new nomination.
 
 The work builds on FC3c's `keyed` request, `test-data-v14`; it starts from the revision that lands that request's handback or a later one.
 
@@ -21,9 +21,9 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Evaluation rows | the [placement](../sources/fc3c-index-key-probes.md#src-fc3c-placements) and [placement control](../sources/fc3c-index-key-probes.md#src-fc3c-placement-controls) checkpoints | [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
 
 In short:
-- A nomination is admitted inside a fixed group directly below the root, on the non-repeatable root itself, on a fixed group inside an indexed repeatable group, and beside other nominations, spelled by its field's name or a relative path naming it.
+- A nomination is new when it lies inside a fixed group directly below the root, on the non-repeatable root itself or on a fixed group inside an indexed repeatable group, when it is spelled as a relative path landing on its group's own field, or when it shares a model with another nomination on or below a repeatable group; new nominations are admitted.
 - Each nomination arms its own group kind's checks independently: a repeatable group's mandatory and uniqueness checks per instance, a fixed group's mandatory check where it holds content.
-- A repeatable root's index, another placement, a default on a new placement, a keyed read of one, a computation beside one, and Q3 over one keep the refusal.
+- A repeatable root's index, another placement or spelling, a default on a new nomination, a keyed read of one, a computation beside one, and Q3 over one keep the refusal; a repeatable group inside a repeatable one keeps `nestedRepetition`.
 
 The pointers decide where this summary is shorter.
 
@@ -45,43 +45,48 @@ The pointers decide where this summary is shorter.
 
 ## Acceptance gates
 
-1. **Controls.** Run these models at their requests' clock, `2026-11-14T23:30:00.700Z`, through `model generate-test-data` under both acceptance relations. Each answer control is answered `solverReportedUnsatWithinBounds`, with a contradiction explanation of exactly the members the table names; the refusal control is refused.
+1. **Controls.** Run these models at their requests' clock, `2026-11-14T23:30:00.700Z`, through the operations of the table under both acceptance relations.
 
-   | Model | Answer | Explanation |
+   | Model | `model generate-test-data` | `model detect-contradictions` |
    |---|---|---|
-   | [`CDeepU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU.json) | `solverReportedUnsatWithinBounds` | `Two` and the index declaration of `F/R` |
-   | [`CPathU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CPathU.json) | `solverReportedUnsatWithinBounds` | `Two` and the index declaration of `R` |
-   | [`CTwoU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoU.json) | `solverReportedUnsatWithinBounds` | `Two` and the index declaration of `R2` |
-   | [`CDeepM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedN` and the index declaration of `F/N` |
-   | [`CSelfM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedV` and the index declaration of `P` |
-   | [`CTwoNestM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedW` and the index declaration of `R/N` |
-   | [`CTwoSibM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM.json) | `solverReportedUnsatWithinBounds` | `KFill`, `NeedW` and the index declaration of `U/N2` |
-   | [`PRoot`](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PRoot.json) | refused, `indexRoles` | none |
+   | [`CDeepU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `F/R` |
+   | [`CPathU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CPathU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `R` |
+   | [`CTwoU`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `R2` |
+   | [`CDeepM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CDeepM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedN` and the index declaration of `F/N` |
+   | [`CSelfM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CSelfM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedV` and the index declaration of `P` |
+   | [`CTwoNestM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoNestM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedW` and the index declaration of `R/N` |
+   | [`CTwoSibM`](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/CTwoSibM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedW` and the index declaration of `U/N2` |
+   | [`PRoot`](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PRoot.json) | refused, `indexRoles` | refused, `indexRoles` |
 
-   In the `U` controls `Two` asks two rows of a group indexed by a one-value Enumeration, so only the uniqueness check rejects every document; in the `M` controls the content rule asks content of a fixed nomination while `KFill` forbids its key, so only the mandatory check rejects every document. Each single removal of an explanation member accepts a document, as the capture's `-without-` models measure, so each member is necessary; the other index declarations, of `R1`, `R` and `U/N1`, are no member, since a document satisfies them. Every removal passes the model check, as `model-check.json` records.
+   Every explained index declaration is a new nomination, by `new`'s placement, spelling or second-nomination condition. In the `U` controls `Two` asks two rows of a group indexed by a one-value Enumeration: rows keyed by that value draw the uniqueness check and rows with an empty key the mandatory check, so the index declaration rejects every document. In the `M` controls the content rule asks content of a fixed nomination while `KFill` forbids its key, so the mandatory check rejects every document. Each single removal of an explanation member accepts a document, as the capture's `-without-` models measure, so each member is necessary; the other index declarations, of `R1`, `R` and `U/N1`, are no member, since the named members alone already reject every document, and an explanation is irreducible. Every removal passes the model check, as `model-check.json` records.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
 3. **Evaluation.** Read these 147 rows from this repository at the pinned revision, each request at its own clock: every request of the [placement](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/) and [placement control](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/) captures. On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are the interpreter's alone, since the generator refuses that model.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
-   - Admission: every new placement still refused: killed by every answer control.
-   - Encoding: a repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`.
+   - Admission: every new nomination still refused: killed by every answer control.
+   - Encoding: a repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`, a witness of two rows keyed alike replaying rejected.
    - Encoding: a fixed nomination inside a fixed group armed with no mandatory check: killed by `CDeepM`.
    - Encoding: the root's own nomination armed with no mandatory check: killed by `CSelfM`.
-   - Encoding: a spelled nomination read as a field named by the whole spelling, so that no field is nominated: killed by `CPathU`.
+   - Encoding: a spelled nomination arming no check, as when its spelling is looked up as a field name: killed by `CPathU`.
    - Encoding: only the first nomination of a model encoded: killed by `CTwoU`, `CTwoNestM` and `CTwoSibM`, whose contradictory index comes second in model order.
-   - Explanation's constraint classification: an index declaration at a new placement classified as fixed: killed by every answer control's explanation, which names it.
+   - Explanation's constraint classification: a new nomination's index declaration classified as fixed: killed by every answer control's explanation, which names it.
    - Admission: a repeatable root's nomination admitted: killed by `PRoot`.
 
    No gate-1 answer separates these generator seams; gate 3 checks only the interpreter on the evaluation rows, and gate 2 catches a generator mutant here only if it changes a witness:
    - A fixed nomination's mandatory check armed over a group present and holding nothing: the `nEmpty` rows of `PDeepN` and `PTwoNest` and `PSelf`'s `sEmpty`.
-   - The refusals beside a new placement, of a default, a keyed read, a computation and Q3: no gate-1 model holds them, and the handback names each refusal's admission test with a refused and an admitted input.
-   - Q1's reading of a new placement, which no gate here answers.
+   - A fixed nomination's content judged by its direct fields only, missing a nested group's content: `PSelf`'s `sOnly`.
+   - A uniqueness check armed on a fixed nomination across the rows of its repeatable parent: `PTwoNest`'s `ok`.
+   - A spelling admitted that lands outside its group's own child field: no gate-1 model holds one.
+   - The refusals beside a new nomination, of a default, a keyed read, a computation and Q3: no gate-1 model holds them.
+   - Q1's reading of a new nomination, which no gate here answers.
+
+   For each seam the generator's gates do not separate, the handback names its admission or encoding test with a refused and an admitted input, or with a document the encoding accepts and one it rejects.
 
 ## Handback
 
 The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, Q3 and every FC1b request landed by then. It reports:
 - per control, each answer and its explanation;
 - the mutation kill table;
-- per admission test of `placements` and of `refused`, an input it admits and one it refuses;
+- per admission test of `new`, `placements` and `refused`, an input it admits and one it refuses, and per unseparated seam of gate 4 its test;
 - the inputs an interpreter correction changed from their `test-data-v14` answer;
 - per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
 - a public API change, as an observation;
@@ -89,4 +94,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-A repeatable root's index, a repeatable group inside a repeatable one (FC4b), a default, keyed read or computation beside a new placement, Q3 over one, a nomination under a partial call (FC10b), FC3c's `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
+A repeatable root's index (FC3c `root`), a repeatable group inside a repeatable one (FC4b), a spelling landing outside its group's own child, a default, keyed read or computation beside a new nomination, Q3 over one, a nomination under a partial call (FC10b), FC3c's `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
