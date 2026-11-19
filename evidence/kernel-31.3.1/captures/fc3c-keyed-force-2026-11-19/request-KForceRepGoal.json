@@ -1,0 +1,121 @@
+{
+ "model": "KForceRepGoal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a7z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "R": [
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a3",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b7z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "aOnly",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "aOnlyZ",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "R": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b7a7z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "R": [
+      {
+       "K": "b",
+       "V": 7
+      },
+      {
+       "K": "a",
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

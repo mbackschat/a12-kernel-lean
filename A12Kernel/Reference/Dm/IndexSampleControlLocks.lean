@@ -460,4 +460,74 @@ example : (keyedNonRep.drop 2).map (fun (name, c) => (name, (codeRows c).isNone)
     [("KR1", true), ("KR3", true)] := by
   native_decide
 
+/-! ## Keyed forcing controls
+
+The [keyed forcing capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/MANIFEST.sha256)
+reads a non-repeatable `N` (`KForce`) and a repeatable `R` (`KForceRep`) by value, and `N` by group presence
+(`KForceG`), each keyed `"a"`, beside a root String `Z`. -/
+
+private def keyedForcing : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForce.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForce.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForce.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceGoalNoSel.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceGoalNoSel.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceGoalNoSel.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceGoalNoZ.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceGoalNoZ.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceGoalNoZ.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceRep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceRep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceRep.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceRepGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceRepGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceRepGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceRepGoalNoSel.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceRepGoalNoSel.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceRepGoalNoSel.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceRepGoalNoZ.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceRepGoalNoZ.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceRepGoalNoZ.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceG.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceG.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceG.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceGGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceGGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceGGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceGGoalNoSel.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceGGoalNoSel.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceGGoalNoSel.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/KForceGGoalNoZ.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/request-KForceGGoalNoZ.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-force-2026-11-19/artifact-KForceGGoalNoZ.json" } ]
+
+/-- `KSel` rejects a document unless the group keyed `a` holds `V` 7 (by value) or exists (by group
+presence), the value form excepting a root holding nothing, where only presence negations fire; `KZ`
+rejects a filled `Z` beside that selection, so no accepted document fills `Z`. The goal models add field fillability's goal rule `FieldNotFilled(Z)`, and each single
+removal of `KSel` or `KZ` accepts a document filling `Z`; removing the index declaration fails the model
+check with `MVK_NO_INDEX_FIELD`, recorded in the capture's `model-check.json`, so the index is fixed. Codes and
+acceptance agree. -/
+example : keyedForcing.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k.isEmpty, k == l))) =
+    some [
+      [("none", true, true), ("zOnly", false, true), ("a7", true, true), ("a7z", false, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", false, true), ("a7z", false, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true)],
+      [("none", false, true), ("zOnly", true, true), ("a7", false, true), ("a7z", false, true), ("a3", false, true), ("b7z", true, true), ("aOnly", false, true), ("aOnlyZ", true, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", false, true), ("a7z", true, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true)],
+      [("none", true, true), ("zOnly", false, true), ("a7", true, true), ("a7z", false, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true), ("b7a7z", false, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", false, true), ("a7z", false, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true), ("b7a7z", false, true)],
+      [("none", false, true), ("zOnly", true, true), ("a7", false, true), ("a7z", false, true), ("a3", false, true), ("b7z", true, true), ("aOnly", false, true), ("aOnlyZ", true, true), ("b7a7z", false, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", false, true), ("a7z", true, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true), ("b7a7z", true, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", true, true), ("a7z", false, true), ("a3", true, true), ("b7z", false, true), ("aOnly", true, true), ("aOnlyZ", false, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", false, true), ("a7z", false, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", false, true)],
+      [("none", false, true), ("zOnly", true, true), ("a7", false, true), ("a7z", false, true), ("a3", false, true), ("b7z", true, true), ("aOnly", false, true), ("aOnlyZ", false, true)],
+      [("none", false, true), ("zOnly", false, true), ("a7", false, true), ("a7z", true, true), ("a3", false, true), ("b7z", false, true), ("aOnly", false, true), ("aOnlyZ", true, true)]] := by
+  native_decide
+
+example : keyedForcing.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexSampleControlLocks

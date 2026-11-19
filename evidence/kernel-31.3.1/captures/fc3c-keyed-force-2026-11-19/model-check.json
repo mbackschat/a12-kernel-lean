@@ -1,0 +1,95 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KForce.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGoal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGoalNoSel.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGoalNoZ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGoalNoIdx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KForceRep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceRepGoal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceRepGoalNoSel.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceRepGoalNoZ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceRepGoalNoIdx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KForceG.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGGoal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGGoalNoSel.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGGoalNoZ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KForceGGoalNoIdx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

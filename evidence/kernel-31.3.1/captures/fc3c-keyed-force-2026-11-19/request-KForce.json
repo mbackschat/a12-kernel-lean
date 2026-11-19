@@ -1,0 +1,91 @@
+{
+ "model": "KForce.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "zOnly",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "a7z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "a",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "a3",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a",
+      "V": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "b7z",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "b",
+      "V": 7
+     }
+    }
+   }
+  },
+  {
+   "name": "aOnly",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a"
+     }
+    }
+   }
+  },
+  {
+   "name": "aOnlyZ",
+   "documentInline": {
+    "P": {
+     "Z": "z",
+     "N": {
+      "K": "a"
+     }
+    }
+   }
+  }
+ ]
+}
