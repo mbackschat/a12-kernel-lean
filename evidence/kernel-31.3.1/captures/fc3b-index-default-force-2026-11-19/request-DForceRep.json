@@ -1,0 +1,79 @@
+{
+ "model": "DForceRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "emptyRow",
+   "documentInline": {
+    "P": {
+     "R": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowV",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowA",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowB",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "B",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoRows",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

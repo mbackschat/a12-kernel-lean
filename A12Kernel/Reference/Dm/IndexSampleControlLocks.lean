@@ -262,6 +262,62 @@ example : (codeRows padRows).map (·.map fun (n, k, l) => (n, k, k == l)) =
 example : (SampleAcceptanceCapture.agreed padRows.model padRows.request padRows.artifact).isSome := by
   native_decide
 
+private def forcing : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForce.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForce.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForce.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceGoalNoA.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceGoalNoA.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceGoalNoA.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceGoalNoB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceGoalNoB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceGoalNoB.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceGoalNoIdx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceGoalNoIdx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceGoalNoIdx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceRep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceRep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceRep.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceRepGoal.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceRepGoal.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceRepGoal.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceRepGoalNoA.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceRepGoalNoA.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceRepGoalNoA.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceRepGoalNoB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceRepGoalNoB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceRepGoalNoB.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/DForceRepGoalNoIdx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/request-DForceRepGoalNoIdx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/artifact-DForceRepGoalNoIdx.json" } ]
+
+/-- The [forcing capture](../../../evidence/kernel-31.3.1/captures/fc3b-index-default-force-2026-11-19/MANIFEST.sha256)
+adds the rule `[K] == "B"` beside `DRoot`'s and `DRep`'s `[K] == "A"`, their declared `sValue` `A`: a
+non-repeatable `N` or an `R` row holding content is then rejected, its empty key read as the default `A`,
+while a typed key fires either rule; only a document without such content is accepted. The goal models add
+field fillability's goal rule for `V`, `FieldNotFilled(N/V)` and `NumberOfFilledFields(R*/V) == 0`, and each
+of their single removals of `KisA`, `KisB` and the index declaration accepts a document filling `V`, so
+every one of the three explains why `V` cannot be filled. Codes and acceptance agree. -/
+example : forcing.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k.isEmpty, k == l))) =
+    some [[("none", true, true), ("emptyN", true, true), ("nV", false, true), ("nA", false, true), ("nB", false, true)],
+      [("none", false, true), ("emptyN", false, true), ("nV", false, true), ("nA", false, true), ("nB", false, true)],
+      [("none", false, true), ("emptyN", false, true), ("nV", true, true), ("nA", true, true), ("nB", false, true)],
+      [("none", false, true), ("emptyN", false, true), ("nV", false, true), ("nA", false, true), ("nB", true, true)],
+      [("none", false, true), ("emptyN", false, true), ("nV", true, true), ("nA", false, true), ("nB", false, true)],
+      [("none", true, true), ("emptyRow", false, true), ("rowV", false, true), ("rowA", false, true), ("rowB", false, true), ("twoRows", false, true)],
+      [("none", false, true), ("emptyRow", false, true), ("rowV", false, true), ("rowA", false, true), ("rowB", false, true), ("twoRows", false, true)],
+      [("none", false, true), ("emptyRow", false, true), ("rowV", true, true), ("rowA", true, true), ("rowB", false, true), ("twoRows", false, true)],
+      [("none", false, true), ("emptyRow", false, true), ("rowV", false, true), ("rowA", false, true), ("rowB", true, true), ("twoRows", false, true)],
+      [("none", false, true), ("emptyRow", false, true), ("rowV", true, true), ("rowA", false, true), ("rowB", false, true), ("twoRows", true, true)]] := by
+  native_decide
+
+example : forcing.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 /-! ## Empty rows
 
 The [empty-row capture](../../../evidence/kernel-31.3.1/captures/fc3-index-rows-2026-11-14/MANIFEST.sha256) reads

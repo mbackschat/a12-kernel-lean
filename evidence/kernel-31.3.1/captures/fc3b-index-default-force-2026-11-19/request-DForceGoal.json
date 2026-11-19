@@ -1,0 +1,59 @@
+{
+ "model": "DForceGoal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "emptyN",
+   "documentInline": {
+    "P": {
+     "N": {},
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "nV",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "nA",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "A",
+      "V": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "nB",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "B",
+      "V": "x"
+     }
+    }
+   }
+  }
+ ]
+}

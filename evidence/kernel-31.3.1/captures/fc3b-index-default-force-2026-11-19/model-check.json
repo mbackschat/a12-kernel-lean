@@ -1,0 +1,64 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "DForce.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceGoal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceGoalNoA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceGoalNoB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceGoalNoIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceRep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceRepGoal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceRepGoalNoA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceRepGoalNoB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "DForceRepGoalNoIdx.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
