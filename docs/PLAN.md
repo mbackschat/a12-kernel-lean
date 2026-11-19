@@ -7,7 +7,7 @@ This is the cross-session resumption packet: the active programme, its open item
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
-- `in-flight`: FC3b, as its item below states; FC1b's `joins` waits on FC3c.
+- `in-flight`: FC3c, as its item below states; FC1b's `joins` waits on it.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC1b `temporal`: [proposal](upstream/FC1B-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC1b `rows`: [proposal](upstream/FC1B-ROWS-UPSTREAM-PROPOSAL.md), with its `seams` amendment.
@@ -17,6 +17,7 @@ This is the cross-session resumption packet: the active programme, its open item
   - FC1b `containing`: [proposal](upstream/FC1B-CONTAINING-UPSTREAM-PROPOSAL.md).
   - FC1b `self-group`: [proposal](upstream/FC1B-SELF-GROUP-UPSTREAM-PROPOSAL.md), carrying `SPEC-2026-11-17-02`.
   - FC2b: [proposal](upstream/FC2B-UPSTREAM-PROPOSAL.md), carrying `SPEC-2026-11-14-06`.
+  - FC3b: [proposal](upstream/FC3B-UPSTREAM-PROPOSAL.md), carrying the index-default portion of `SPEC-2026-11-14-04`.
 - `owner-blocked`: [IV-P8b and IV-P8c](#interpreter-verification-checklist) wait for the owner's hand-off of their [proposal](upstream/INTERPRETER-COMPUTATION-LAWS-PROPOSAL.md).
 - `baseline`: the committed Lean state passes the integrated build, `lake test` and the trust audit of the [tier gates](TESTING.md#tier-gates); the population replay follows its [cadence](TESTING.md#population-replay-cadence).
 - `stop`: stop the programme at its `finish` rule. A genuine blocker keeps its item unchecked. Do not append an automatic conformance-tail programme.
@@ -114,7 +115,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
   - `controls`: `DForce` and `DForceRep` of the [forcing checkpoint](sources/fc3b-index-default-probes.md#src-fc3b-index-default-force), whose declared default makes an empty key read `A`, so a `K` rule rejects each group holding content; `IPad` as the padded refusal control.
   - `reads`: the [default reads checkpoint](sources/fc3b-index-default-probes.md#src-fc3b-index-default-reads) measures a computation's generated validation rule, `FieldNotFilled` and a starred count reading the default, Lean agreeing.
   - `open`: Lean's operand errors beside a formally invalid referenced field ([SG29](gaps/paths-and-groups.md#gap-sg29)).
-  - `next`: the [contract](MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults) and its [proposal](upstream/FC3B-UPSTREAM-PROPOSAL.md) are drafted, with the forcing controls captured and locked; the request is sent once its implementer dry runs end without blockers.
+  - `sent`: the [contract](MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults) and its [proposal](upstream/FC3B-UPSTREAM-PROPOSAL.md), with the forcing controls captured and locked, sent on 2026-11-19 after an implementer dry run without blockers, awaiting a12-dmkits' handback.
   - `review`: refinements of the `typeable` admission are seams the handback names by their admission tests, gate 4 killing only the predicate dropped whole; FC3b admits nothing further.
 - [ ] `FC3d untypeable index defaults`: an Enumeration index whose non-empty `sValue` is no typeable declared value as the [FC3b contract](MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults) defines it, which FC3b refuses, admitted reader by reader once each reader is measured and Lean agrees on it.
   - `semantics`: a text padded with ASCII spaces and equal to no declared value is staged filled and equals no value a document can type, so `IPad` and `IPadRep` accept only the key left to its default ([index-default checkpoint](sources/kernel-31-calibration-probes.md#src-fc3-index-default)); a12-dmkits' generator and interpreter read such a text apart under `FieldValueAsNumber`, by FC3b's second dry run.
