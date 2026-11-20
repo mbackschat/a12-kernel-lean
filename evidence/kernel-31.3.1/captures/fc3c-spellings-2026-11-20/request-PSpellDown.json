@@ -1,0 +1,52 @@
+{
+ "model": "PSpellDown.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      },
+      {
+       "K": "b"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      },
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowNoKey",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

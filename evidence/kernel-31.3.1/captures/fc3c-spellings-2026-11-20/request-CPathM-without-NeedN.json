@@ -1,0 +1,47 @@
+{
+ "model": "CPathM-without-NeedN.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "nV",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "nK",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "k"
+     }
+    }
+   }
+  },
+  {
+   "name": "nKV",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "k",
+      "V": "v"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "model": "PPathUN.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "uOnly",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "X": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nV",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N": {
+        "V": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nK",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N": {
+        "K": "a"
+       }
+      },
+      {
+       "N": {
+        "K": "a"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mixed",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "N": {
+        "K": "a"
+       }
+      },
+      {
+       "N": {
+        "V": 1
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

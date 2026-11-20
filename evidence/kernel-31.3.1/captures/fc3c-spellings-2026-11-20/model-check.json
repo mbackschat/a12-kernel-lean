@@ -1,0 +1,89 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CPathUpU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathUpU-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathUpU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathM-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathM-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPathM-without-NeedN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellOutU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellOutU-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellOutU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PPathN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PPathUN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PSpellOut.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PSpellDown.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PSpellInner.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
