@@ -1,6 +1,6 @@
 # FC3c depth: index nominations at any depth and in any number in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `depth` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `depth` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the third, blocker-free dry run, the measured list, the partial detail's resolved form, `PRootN`'s basis, the clock and the touching mutant's construction, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -16,7 +16,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 |---|---|---|
 | Which checks each nomination arms, wherever it lies and beside any others | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), ledger entry [`SPEC-2026-11-19-04`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-19-04) | [`IndexDepthLocks`](../../A12Kernel/Reference/Dm/IndexDepthLocks.lean) |
 | What is admitted and what stays refused | [FC3c nominations at any depth](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-depth) | gate 1 |
-| Contradiction, witness and refusal controls | `CD3M`, `CDRU`, `CThreeU`, `CSpellPairU`, `CDUS` and `PJoinDeep` of the [depth](../sources/fc3c-index-key-probes.md#src-fc3c-depth) checkpoint, with the contradiction controls' single-removal models, a removal of a non-member index checked by the model check alone, as the capture's `model-check.json` records; `PRootN` of the [root](../sources/fc3c-index-key-probes.md#src-fc3c-root) checkpoint and `PSpellInner` of the [spelling](../sources/fc3c-index-key-probes.md#src-fc3c-spellings) checkpoint, earlier refusal controls this profile admits, as unforced witness controls | `IndexDepthLocks` for codes and acceptance, and the spelling locks for `PSpellInner`'s rows; the captured Kernel artifacts for referenced fields and addresses |
+| Contradiction, witness and refusal controls | `CD3M`, `CDRU`, `CThreeU`, `CSpellPairU`, `CDUS` and `PJoinDeep` of the [depth](../sources/fc3c-index-key-probes.md#src-fc3c-depth) checkpoint, with the contradiction controls' single-removal models, a removal of a non-member index checked by the model check alone, as the capture's `model-check.json` records; `PRootN` of the [root](../sources/fc3c-index-key-probes.md#src-fc3c-root) checkpoint and `PSpellInner` of the [spelling](../sources/fc3c-index-key-probes.md#src-fc3c-spellings) checkpoint, earlier refusal controls this profile admits, as unforced witness controls, `PRootN` model-checked only | `IndexDepthLocks` for codes and acceptance, and the spelling locks for `PSpellInner`'s rows, `PRootN` resting on spec/03 §B.4 and gate 2; the captured Kernel artifacts for referenced fields and addresses |
 | Evaluation rows | the requests gate 3 names | as above |
 
 In short, the contract deciding where this is shorter:
@@ -43,7 +43,7 @@ In short, the contract deciding where this is shorter:
 
 ## Acceptance gates
 
-1. **Controls.** Run these models at their requests' clock, `2026-11-14T23:30:00.700Z`, through the operations of the table under both acceptance relations. A witness is any accepted document; the table names what a witness must hold where it is forced. Every contradiction control's explanation lists no constraint fixed by admission.
+1. **Controls.** Run these models at the clock `2026-11-14T23:30:00.700Z`, through the operations of the table under both acceptance relations. A witness is any accepted document; the table names what a witness must hold where it is forced. Every contradiction control's explanation lists no constraint fixed by admission.
 
    | Model | `model generate-test-data` | `model detect-contradictions` |
    |---|---|---|
@@ -63,7 +63,7 @@ In short, the contract deciding where this is shorter:
 3. **Evaluation.** Read these 57 rows from this repository at the pinned revision, each request at its own clock: those of `CD3M`, `CDRU`, `CThreeU` and `CSpellPairU`, each with its run `-without-` models, and of `CDUS` in the [depth capture](../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/), and that of `PSpellInner` in the [spelling capture](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/). On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation. `PJoinDeep`'s rows are FC3c `joins`' later requests'.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a new model still refused: killed by every control but `PJoinDeep`.
-   - Admission: a touching rule admitted in a new model: killed by `PJoinDeep`.
+   - Admission: a touching rule admitted in a new model, a construction admitting `PJoinDeep`'s `J` among them: killed by `PJoinDeep`.
    - Encoding: a nomination off the placements earlier requests admit left unarmed: killed by `CD3M` and `CDRU`.
    - Encoding: only the first two nominations in element pre-order encoded: killed by `CThreeU`, whose explained nomination `R` comes third.
    - Encoding: a fixed nomination's uniqueness check armed across the rows of a repeatable group enclosing it: killed by `CDUS`, which then answers `solverReportedUnsatWithinBounds`.
