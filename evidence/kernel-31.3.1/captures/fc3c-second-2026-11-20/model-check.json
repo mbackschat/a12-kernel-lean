@@ -31,6 +31,56 @@
    "codes": []
   },
   {
+   "model": "CTwoU1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoU1-without-R1Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoU1-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestU-without-RIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM1-without-N1Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM1-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM1-without-NeedW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
    "model": "CTwoU-without-R1Idx.json",
    "valid": true,
    "codes": []
@@ -42,6 +92,21 @@
   },
   {
    "model": "CTwoSibM-without-N1Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoU1-without-R2Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestU-without-NIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM1-without-N2Idx.json",
    "valid": true,
    "codes": []
   }

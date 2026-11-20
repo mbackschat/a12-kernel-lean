@@ -1,0 +1,58 @@
+{
+ "model": "CTwoU1-without-R1Idx.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A"
+      },
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoV",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
