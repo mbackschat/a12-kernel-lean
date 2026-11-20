@@ -65,7 +65,7 @@ private def kinds : List Capture :=
 
 /-- Equal keys draw `uniqueIndex` on both rows in every kind: a temporal, Boolean or Confirm key by its
 stored text, a Boolean `"true"` beside a JSON `true` included, and a leading-zero Number by its value, so
-`007` beside `7` and `07` beside `7.00` collide. A key its format or its registered validator rejects meets
+`007` beside `7` and `07` beside `7.00` collide. A key its formal check or its registered validator rejects meets
 no uniqueness check: equal rejected custom keys draw only the rejection, read by a rule or not, and a
 Confirm `false` only its formal finding. Codes and acceptance agree. -/
 example : kinds.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =

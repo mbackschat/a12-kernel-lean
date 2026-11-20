@@ -1,6 +1,6 @@
 # FC3c kinds: temporal, Boolean, Confirm, leading-zero Number and custom index keys in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `kinds` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `kinds` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the third, blocker-free dry run, gate 1's reasoning, the admission and storage mutants, the empty-key reason and the measured placements, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -20,7 +20,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Evaluation rows | the requests gate 3 names | as above |
 
 In short, the contract deciding where this is shorter:
-- Any key kind is admitted on any nomination `test-data-v20` admits, admission deciding from the model alone; one format per temporal kind, a repeatable placement and one registered pattern are measured, and other formats, fixed placements of these kinds, an unregistered custom key and two document texts stored as one are assumed alike, **unverified**.
+- Any key kind is admitted on any nomination `test-data-v20` admits, admission deciding from the model alone; one format per temporal kind, a repeatable group below a non-repeatable root and one registered pattern are measured, and other formats, every other placement of these kinds, an unregistered custom key and two document texts stored as one are assumed alike, **unverified**.
 - Two keys are equal when their stored texts, after the reader's folding and conversion, are, but Number keys, leading-zero ones included, when their values are: `007` beside `7` collide. A key the formal check or its validator rejects meets no uniqueness check, and a Confirm key is `true` or formally invalid.
 - In a new model a keyed read, a non-empty `sValue`, a computation, a rule touching two unnested repeatable groups and Q3 draw `indexRoles`, every earlier refusal preceding, a temporal configuration's in Q1 and Q2 among them; any later refusal now answers.
 
@@ -57,14 +57,14 @@ In short, the contract deciding where this is shorter:
    | [`CKCustom`](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKCustom.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `/P/R` |
    | [`CKBoolS`](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKBoolS.json) | `verifiedSat`: two rows of `R`, one keyed `true` and one `false` | `verifiedSat` |
 
-   In every contradiction control `Two` asks two rows of `R`, or `Three` three, and forbids `Z`. `Pin` holds the key at one value through component extractors, or by `[K] != 7` in `CKLz`, a Number allowing leading zeros; the Boolean has two values for three rows, the Confirm one valid value, and `CKCustom`'s registered pattern `A` one valid text. So every document the row count accepts holds two equal keys, which the uniqueness check rejects, `CKLz`'s keys being equal by value whatever their leading zeros.
+   In every contradiction control `Two` asks two rows of `R`, or `Three` three, and forbids `Z`. `Pin` holds the key at one value through component extractors, or by `[K] != 7` in `CKLz`, a Number allowing leading zeros; the Boolean has two values for three rows, the Confirm one valid value, and `CKCustom`'s registered pattern `A` one valid text. So every document the row count, `Pin`, the kind's domain or validator and the mandatory check accept holds two equal keys, which the uniqueness check rejects, `CKLz`'s keys being equal by value whatever their leading zeros.
 
    Each single removal of a member accepts a document, as the capture's `-without-` models measure (`empty` without the row count, `same` or `three` without the index, `other` without `Pin`), so each member is necessary, and every removal passes the model check, as the capture's `model-check.json` records. A kind's formal domain and a registered validator are no constraints. In `CKBoolS` `Two` asks two Boolean rows, so every accepted document keys them `true` and `false`.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock and registry, both strategies agreeing.
 3. **Evaluation.** Read these 136 rows from this repository at the pinned revision, each request at its own clock and registry: every request of the [kind-control capture](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/) and of the [kinds capture](../../evidence/kernel-31.3.1/captures/fc3c-kinds-2026-11-20/). On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
-   - Admission: a new model still refused: killed by every control.
-   - Encoding: one kind's nomination left unarmed: killed by that kind's contradiction control, which then answers with a witness or `replayRejected`.
+   - Admission: every new kind still refused: killed by every control; one new kind still refused: killed by that kind's controls.
+   - Encoding: one key storage the encoder arms, such as the temporal, Boolean and Confirm, Number or custom one, left unarmed: killed by the contradiction controls of the kinds it stores, which then answer `replayRejected` or fail.
    - Encoding: every new kind's uniqueness armed but its mandatory check left unarmed: killed by `CKBool`, `CKConfirm` and `CKCustom`, whose rows could then leave the key empty.
    - Encoding: a Number allowing leading zeros compared by its text: killed by `CKLz`, whose rows could then be keyed `007` and `7`, as the encoding's kept leading-zero text allows.
    - Encoding: a Confirm key admitted as `false`: killed by `CKConfirm`, whose two rows could then be keyed apart, a witness or `replayRejected`.
@@ -72,7 +72,7 @@ In short, the contract deciding where this is shorter:
    - Explanation's constraint classification: an index declaration of a new model classified as fixed: killed by the explanations of the nine contradiction controls, each of which names it and lists no constraint fixed by admission.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
-   - one temporal or leading-zero Number kind's mandatory check alone left unarmed, since whether `Pin` rejects an empty key is unmeasured: the handback names an encoding test of each such kind with an empty key;
+   - one temporal or leading-zero Number kind's mandatory check alone left unarmed, since its control stays unsatisfiable: an empty key reads the fillable `0` through the extractors and `[K] != 7` ([spec/03 §A](../../spec/03-empty-and-required.md)), so `Pin` rejects it too; the handback names an encoding test of each such kind with an empty key;
    - other temporal formats, a fixed nomination of these kinds, two document texts stored as one, a custom key's line-break spelling, an unregistered custom key, and a rejected key meeting the uniqueness check, which no accepted document holds;
    - the refusals of a keyed read, a non-empty `sValue`, a computation, a touching rule and Q3 in a new model, the partial refusal a new model now draws and a later refusal now answering one: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a new model, and field and entity fillability over one, which no gate here answers.
