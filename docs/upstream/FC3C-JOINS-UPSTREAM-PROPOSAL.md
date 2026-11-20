@@ -1,6 +1,6 @@
 # FC3c joins: keyed joins of two indexed repeatable siblings in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `joins` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the second, blocker-free dry run, to the joined `-5` member's wire form, `second`'s exceptions, the Q1 tests, `PJoin0`'s place among the controls and gate 3's address comparison, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `joins` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T024707Z-fc3c-joins` at `ba66f6ff03a1c15bc70b35a44430fba3d6053f4c`. The wording fixes after the second, blocker-free dry run, to the joined `-5` member's wire form, `second`'s exceptions, the Q1 tests, `PJoin0`'s place among the controls and gate 3's address comparison, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
