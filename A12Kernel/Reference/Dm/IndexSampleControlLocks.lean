@@ -693,7 +693,7 @@ example : placements.all fun c => (SampleAcceptanceCapture.agreed c.model c.requ
 
 The [placement content capture](../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/MANIFEST.sha256) gives the root's own nomination (`PSelfQ`) and a fixed
 nomination inside a fixed group (`PDeepNQ`, `PDeepNS`) a nested repeatable or fixed group, which alone holds
-what the document writes. -/
+what the document writes, and keys a repeatable nomination inside a fixed group by a Number (`PDeepRNum`). -/
 
 private def placementContent : List Capture :=
   [
@@ -705,16 +705,21 @@ private def placementContent : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/artifact-PDeepNQ.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/PDeepNS.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/request-PDeepNS.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/artifact-PDeepNS.json" } ]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/artifact-PDeepNS.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/PDeepRNum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/request-PDeepRNum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/artifact-PDeepRNum.json" } ]
 
 /-- A fixed nomination's content counts a nested group's: a row of a nested repeatable group, an empty one
 included, and a nested fixed group holding a field arm its mandatory check, while no rows or a nested group
-holding nothing arm none. Codes and acceptance agree. -/
+holding nothing arm none. A Number key's equal values draw the uniqueness check there. Codes and acceptance
+agree. -/
 example : placementContent.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
     some [
       [("qRows0", [], true), ("qEmptyRow", ["mandatoryField"], true), ("qRow", ["mandatoryField"], true), ("qRowKey", [], true)],
       [("qRows0", [], true), ("qEmptyRow", ["mandatoryField"], true), ("qRow", ["mandatoryField"], true), ("qRowKey", [], true)],
-      [("sOnly", ["mandatoryField"], true), ("sEmpty", [], true), ("sKey", [], true)]] := by
+      [("sOnly", ["mandatoryField"], true), ("sEmpty", [], true), ("sKey", [], true)],
+      [("dupInt", ["uniqueIndex", "uniqueIndex"], true), ("dupFrac", ["uniqueIndex", "uniqueIndex"], true), ("distinct", [], true), ("nearFrac", [], true), ("missing", ["mandatoryField"], true)]] := by
   native_decide
 
 example : placementContent.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by

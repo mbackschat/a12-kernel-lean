@@ -24,6 +24,11 @@
    "model": "PDeepNS.json",
    "valid": true,
    "codes": []
+  },
+  {
+   "model": "PDeepRNum.json",
+   "valid": true,
+   "codes": []
   }
  ]
 }

@@ -1,0 +1,92 @@
+{
+ "model": "PDeepRNum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "dupInt",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": 5
+       },
+       {
+        "K": 5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "dupFrac",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": 5.5
+       },
+       {
+        "K": 5.5
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "distinct",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": 5
+       },
+       {
+        "K": 6
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "nearFrac",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "K": 5
+       },
+       {
+        "K": 5.01
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "missing",
+   "documentInline": {
+    "P": {
+     "F": {
+      "R": [
+       {
+        "V": 1
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
