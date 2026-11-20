@@ -1,0 +1,33 @@
+{
+ "model": "KRConfirm.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "true",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": true,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": []
+    }
+   }
+  }
+ ]
+}

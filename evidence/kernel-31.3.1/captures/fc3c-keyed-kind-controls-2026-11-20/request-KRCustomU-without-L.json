@@ -1,0 +1,47 @@
+{
+ "model": "KRCustomU-without-L.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "B",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "A"
+  }
+ }
+}

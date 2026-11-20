@@ -1,0 +1,38 @@
+{
+ "model": "KRFrag.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01",
+     "R": [
+      {
+       "K": "2020-01",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01",
+     "R": [
+      {
+       "K": "2020-02",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

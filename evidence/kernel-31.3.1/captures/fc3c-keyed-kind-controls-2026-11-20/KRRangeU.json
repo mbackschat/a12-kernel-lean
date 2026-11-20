@@ -1,0 +1,141 @@
+{
+ "header": {
+  "id": "KRRangeU",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KRRangeU",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "DateRangeType",
+             "DateRangeType": {
+              "format": "yyyy-MM-dd",
+              "rangeSeparator": "/"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/Pin",
+           "name": "Pin",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "Pin",
+            "errorCondition": "FieldFilled(K) And (YearFromDate(StartOfDateRange(K)) != 2020 Or MonthFromDate(StartOfDateRange(K)) != 1 Or DayFromDate(StartOfDateRange(K)) != 2 Or YearFromDate(EndOfDateRange(K)) != 2020 Or MonthFromDate(EndOfDateRange(K)) != 1 Or DayFromDate(EndOfDateRange(K)) != 2)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Pin"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/L",
+        "name": "L",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "L",
+         "errorCondition": "FieldFilled(/P/R/V For \"2020-01-02/2020-01-02\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "L"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedV",
+        "name": "NeedV",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedV",
+         "errorCondition": "NumberOfFilledFields(/P/R*/V) < 1 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedV"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

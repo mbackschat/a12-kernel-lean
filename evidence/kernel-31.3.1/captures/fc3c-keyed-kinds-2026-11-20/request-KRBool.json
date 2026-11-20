@@ -1,0 +1,56 @@
+{
+ "model": "KRBool.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "true",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": true,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "false",
+   "documentInline": {
+    "P": {
+     "Q": false,
+     "R": [
+      {
+       "K": false,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "P": {
+     "Q": false,
+     "R": [
+      {
+       "K": true,
+       "V": "v"
+      },
+      {
+       "K": false,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

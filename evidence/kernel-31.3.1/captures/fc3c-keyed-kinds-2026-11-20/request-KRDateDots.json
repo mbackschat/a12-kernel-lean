@@ -1,0 +1,40 @@
+{
+ "model": "KRDateDots.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "02.01.2020",
+     "QD": "2020-01-02",
+     "R": [
+      {
+       "K": "02.01.2020",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss",
+   "documentInline": {
+    "P": {
+     "Q": "02.01.2020",
+     "QD": "2020-01-02",
+     "R": [
+      {
+       "K": "03.01.2020",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

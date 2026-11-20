@@ -1,0 +1,55 @@
+{
+ "model": "KRLzU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lz",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "007",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "8",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KRBoolU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRBoolU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRBoolU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRBoolU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRConfirmU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRConfirmU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRConfirmU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCustomU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCustomU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCustomU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateFmtS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateTimeU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateTimeU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateTimeU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateTimeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRFragU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRFragU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRFragU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRFragU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRLzU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRLzU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRLzU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRLzU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRRangeU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRRangeU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRRangeU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRRangeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRTimeU-without-L.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRTimeU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRTimeU-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRTimeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRBoolU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRConfirmU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRCustomU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRDateTimeU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRDateU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRFragU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRLzU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRRangeU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KRTimeU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

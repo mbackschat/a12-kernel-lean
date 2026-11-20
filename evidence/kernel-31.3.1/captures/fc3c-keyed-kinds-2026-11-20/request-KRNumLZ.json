@@ -1,0 +1,52 @@
+{
+ "model": "KRNumLZ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "plain",
+   "documentInline": {
+    "P": {
+     "Q": "007",
+     "R": [
+      {
+       "K": "7",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lz",
+   "documentInline": {
+    "P": {
+     "Q": "7",
+     "R": [
+      {
+       "K": "007",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "scale",
+   "documentInline": {
+    "P": {
+     "Q": "07",
+     "R": [
+      {
+       "K": "7.00",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

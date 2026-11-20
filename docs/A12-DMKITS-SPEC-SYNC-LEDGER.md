@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-20-03"></a>
+### SPEC-2026-11-20-03 — A keyed read over every key kind selects by the declared index field's identity, measured
+
+- `status`: pending
+- `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-)'s key identity at lookup.
+- `delta`: Extends the measured scope: over a Number index allowing leading zeros, `7`, `007` and `7.00` select one another as literal, field or stored keys; a key spelled as its index stores selects over Time, DateTime, date-range, date-fragment, Boolean and Confirm indexes; a `dd.MM.yyyy` field key never selects a `yyyy-MM-dd` Date index's row of the same day; and a stored Custom key its registered validator rejects selects nothing.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [keyed reads over key kinds](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kinds) and [their controls](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kind-controls).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows under the FC3c request that admits these keyed reads.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-20-02"></a>
 ### SPEC-2026-11-20-02 — A temporal join key pairs by its stored text, so one day in two formats never pairs, measured
 

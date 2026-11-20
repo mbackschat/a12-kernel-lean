@@ -210,3 +210,31 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexJoinWideLocks`](../../A12Kernel/Reference/Dm/IndexJoinWideLocks.lean) agrees with every row's codes and acceptance.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/MANIFEST.sha256) SHA-256 `b804b0ae0b1b34828f11b0a100802b38d0234224e3c7d278cf34bb2b2b543e46`.
 - `limits`: validation only.
+
+<a id="src-fc3c-keyed-kinds"></a>
+#### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; ten `:adapter:kernelProbe` requests of 22 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all ten models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: a non-repeatable root `P` holding a String `Z` its rules report on, a field `Q` of the index's kind and a repeatable `R` of three slots indexed by `K` beside a String `V`; each rule in `P` is a keyed read `FieldFilled(/P/R/V For key) And FieldNotFilled(Z)`, `L1` onward by literal keys and `FQ` by the field key `Q`.
+  - `KRDate` and `KRDateDots` key by Date at `yyyy-MM-dd` and at `dd.MM.yyyy`, each with a second field key `QD` in the other format, `FQD`.
+  - `KRTime`, `KRDateTime`, `KRRange` and `KRFrag` key by Time at `HH:mm:ss`, DateTime, a date range at `yyyy-MM-dd` around `/` and a date fragment at `yyyy-MM`.
+  - `KRBool` and `KRConfirm` key by Boolean, read by `"true"` and `"false"`, and by Confirm, read by `"true"`.
+  - `KRNumLZ` keys by a Number allowing leading zeros at most two fraction digits, read by `"7"`, `"007"` and `"7.00"`.
+  - `KRCustom` keys by a custom type `Code` of minimum length 3 registered with the pattern `[A-Z]{2}[0-9]`, read by `"AB1"` and `"xx1"`.
+- `runtime`: a key spelled as the index stores selects its row and another value selects nothing; a Date field key in the other format selects nothing in either direction; over the leading-zero Number index every literal and field key selects the row stored `7`, `007` or `7.00`; a Boolean key selects each value; a stored custom key the validator rejects draws its pattern finding and is selected by no key.
+- `local`: [`IndexKeyedKindLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kinds-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kinds-2026-11-20/MANIFEST.sha256) SHA-256 `fc1d84af083e34bb8a0c1e50cc6e1c1761f4cf10d34bd023132dc4173facfbde`.
+- `limits`: validation only; `FieldFilled` as the only keyed leaf; one format per temporal kind but Date.
+
+<a id="src-fc3c-keyed-kind-controls"></a>
+#### On kernel 31.3.1 a keyed read over each key kind rejects every document a few rules allow, measured 2026-11-20
+
+- `producer`: as [the keyed-kind capture](#src-fc3c-keyed-kinds)'s; thirty-five requests of 107 rows, both engines agreeing on every row, `source.state: CLEAN`; all thirty-five models pass `dmtool model check`, while each of the nine check-only models removing a contradiction control's index declaration fails it with `MVK_NO_INDEX_FIELD`, all recorded in the capture's `model-check.json`.
+- `models`: the keyed-kind capture's `P`, `Z` and `R`, without `Q` but in `KRDateFmtS`.
+  - `KRDateU`, `KRTimeU`, `KRDateTimeU`, `KRRangeU`, `KRFragU`, `KRBoolU`, `KRConfirmU`, `KRLzU` and `KRCustomU`: `L`, `FieldFilled(/P/R/V For key) And FieldNotFilled(Z)`, and `NeedV`, `NumberOfFilledFields(/P/R*/V) < 1 Or FieldFilled(Z)`, in `P`, and in `R` a `Pin` holding every filled key at the literal key's value, guarded by `FieldFilled(K)`. `KRConfirmU` needs no pin, a Confirm key being `true` or formally invalid, and `KRCustomU` none, its registered pattern `A` admitting only the key `A`. `KRLzU`'s index allows leading zeros and its key is `"7"`.
+  - `KRDateFmtS`: `R` at `yyyy-MM-dd` and `Q` at `dd.MM.yyyy`, `J`, `FieldFilled(/P/R/V For Q) And FieldNotFilled(Z)`, `NeedV`, `NeedQ` asking a filled `Q` and `PinQ` and `Pin` holding `Q` and every filled key at 2 January 2020, with no removals.
+  - each contradiction control comes with one model per removal of a rule and a check-only model removing the index declaration.
+- `runtime`: each contradiction control rejects every row, `KRLzU`'s `007` included, and each removal accepts one; `KRDateFmtS` accepts `Q` at `02.01.2020` beside a row keyed `2020-01-02`.
+- `local`: [`IndexKeyedKindLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLocks.lean) agrees with every row's codes and acceptance.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-controls-2026-11-20/MANIFEST.sha256) SHA-256 `3439eceb94ebc523159d9c3bc26f4ec3a055d49b5362e2b85f33d60e991236ad`.
+- `limits`: validation only.

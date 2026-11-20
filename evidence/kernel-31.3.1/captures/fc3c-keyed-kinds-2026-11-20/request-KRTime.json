@@ -1,0 +1,38 @@
+{
+ "model": "KRTime.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "10:00:00",
+     "R": [
+      {
+       "K": "10:00:00",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss",
+   "documentInline": {
+    "P": {
+     "Q": "10:00:00",
+     "R": [
+      {
+       "K": "10:00:01",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

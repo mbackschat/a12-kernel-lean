@@ -1,0 +1,42 @@
+{
+ "model": "KRFragU-without-NeedV.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "2020-01",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "2020-02",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

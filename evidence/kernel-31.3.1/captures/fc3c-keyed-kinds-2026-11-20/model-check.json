@@ -1,0 +1,64 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KRBool.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRConfirm.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCustom.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateDots.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRDateTime.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRFrag.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumLZ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRRange.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRTime.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

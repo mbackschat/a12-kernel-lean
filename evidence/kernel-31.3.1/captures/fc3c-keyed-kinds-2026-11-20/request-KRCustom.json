@@ -1,0 +1,43 @@
+{
+ "model": "KRCustom.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "Q": "AB1",
+     "R": [
+      {
+       "K": "AB1",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rejected",
+   "documentInline": {
+    "P": {
+     "Q": "xx1",
+     "R": [
+      {
+       "K": "xx1",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]{2}[0-9]"
+  }
+ }
+}
