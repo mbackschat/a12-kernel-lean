@@ -434,6 +434,29 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the contradiction controls are `CTwoU`, `CTwoNestM` and `CTwoSibM` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls), each explained by its pair's second nomination in element pre-order, and `CTwoU1`, `CTwoNestU` and `CTwoSibM1` of the second-nomination capture, each by its first; the witness controls are `CTwoNestS`, `CTwoSibS` and `CTwoRS` of the [second-nomination capture](sources/fc3c-index-key-probes.md#src-fc3c-second), each satisfiable only by a document holding one key in both scopes; `PJoin0` of that capture is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) and [`IndexSecondLocks`](../A12Kernel/Reference/Dm/IndexSecondLocks.lean); `PJoin0`'s rows are locked as Lean's account, no lock deciding a profile refusal.
 
+<a id="fc3c-index-joins"></a>
+## FC3c keyed joins: `test-data-v18`
+
+- `profile`: `test-data-v18` is `test-data-v17`, [FC3c second index nominations](#fc3c-index-second)' profile, with Q2's operations, `model generate-test-data` and `model detect-contradictions` with or without `--field`, admitting a model holding a `repeatable siblings` pair whose two keys are of one kind, both String or both Enumeration, beside one or more rules of the `joining` shape, the model otherwise one `test-data-v17` admits. Q1 and Q3 keep refusing such a model. Should another request take `test-data-v18` first, this profile takes the next free number and builds on that request's profile: every `test-data-v17` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v18` the next free number.
+- `joining`: decided from the model, a rule:
+  - declared directly in one sibling, its error side, and reporting on a field directly in it;
+  - whose condition is built with `And` and `Or` from `FieldFilled` and `FieldNotFilled` leaves, each reading unstarred a field directly in either sibling;
+  - with at least one leaf reading a field of the other sibling, its partner side.
+
+  Such a rule touches both siblings and no other repeatable group under the touching definition of [FC3c second index nominations](#fc3c-index-second)' `refused`; the model check decides its static legality, the parallel guard and the error field's join among it.
+- `checks`: a joining rule is evaluated once per key either sibling holds, by [spec/07 §2.1](../spec/07-repetition-and-iteration.md#21-frames)'s empty common frame and [§2.3](../spec/07-repetition-and-iteration.md#23-join-construction): a key on both sides binds both rows, and a key on one side binds that row and reads every field of the other side as empty, by [§2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row), the error side's at its `-5` address. Keys pair by equal value of their kind, so two Enumerations with disjoint values never pair. Each visit fires on its own ([joins](sources/fc3c-index-key-probes.md#src-fc3c-joins)).
+- `clean`: in a document either acceptance relation accepts, every row of either sibling holds a filled key unique in its group, since [FC3c second index nominations](#fc3c-index-second)' checks reject a duplicate key, an empty key and a row created empty. So the join's rules for a duplicate or an empty key, which [§2.3](../spec/07-repetition-and-iteration.md#23-join-construction) reads as UNKNOWN, never decide a Q2 answer, and an encoding may leave a joining rule's firing unconstrained in a document the index checks reject. Q1 counts a firing in a document those checks reject, which is why it keeps refusing.
+- `refused`: in a model holding a `repeatable siblings` pair, these keep or draw the `indexRoles` refusal:
+  - a rule touching both siblings and no other repeatable group that is not of the `joining` shape, such as `PJoin1`'s comparison;
+  - such a rule beside keys of another kind, a Number key included, or of two kinds;
+  - in Q1 and Q3, a model holding a joining rule;
+  - every shape `test-data-v17` refuses beside a pair, a keyed read, a non-empty `sValue` and a computation among them.
+- `wire`: a refused model keeps or draws the refusal `test-data-v17` writes for a refused nomination, the feature `indexRoles` with its detail, none at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`, decided at the declaration stage, so its place in the refusal order is unchanged.
+- `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, with the detail `test-data-v17` writes, so a model this profile now admits draws the first refusal later in the order there, `partialOutsideFragment` where no other precedes it.
+- `constraints`: each rule is one removable constraint. A joined sibling's index declaration is fixed by admission, since its removal fails the model check, `MVK_ERROR_FIELD_NO_INDEX` on the error side and `MVK_NO_WILDCARD` on the partner, as the capture's `model-check.json` records; every rule's removal passes the model check and this profile's admission, the removal leaving the pair beside no refused shape.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the contradiction controls are `JOuterU` and `JPartnerU`, the witness controls `JMatchS` and `JApartS`, and the refusal control `PJoin1`, all of the [join capture](sources/fc3c-index-key-probes.md#src-fc3c-joins) and locked by [`IndexJoinLocks`](../A12Kernel/Reference/Dm/IndexJoinLocks.lean); `PJoin1`'s rows are locked as Lean's account, no lock deciding a profile refusal.
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -523,7 +546,8 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
 | `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, a spelling outside its admitted form, and Q3 over one | refused | none yet |
 | `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `second` pair | refused | none yet |
-| `indexRoles`: a rule touching both groups of an FC3c `second` `repeatable siblings` pair and no other repeatable group | refused | FC3c `joins` |
+| a joining rule beside an FC3c `second` `repeatable siblings` pair of String or Enumeration keys, in Q2 | admitted, `test-data-v18` | FC3c `joins` |
+| `indexRoles`: any other rule touching both groups of a `repeatable siblings` pair and no other repeatable group, a joining rule beside keys of another kind, and Q1 over a joining rule | refused | FC3c `joins` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | none yet |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | none yet |
