@@ -1,0 +1,113 @@
+{
+ "model": "TSibDense-noLow.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "O": [
+      {
+       "I": [
+        {
+         "N": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneFull",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "O": [
+      {
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "full",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "O": [
+      {
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 1
+        }
+       ]
+      },
+      {
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "withJ",
+   "documentInline": {
+    "P": {
+     "Q": "q",
+     "O": [
+      {
+       "I": [
+        {
+         "N": 1
+        }
+       ],
+       "J": [
+        {
+         "K": "k"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qOnly",
+   "documentInline": {
+    "P": {
+     "Q": "q"
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

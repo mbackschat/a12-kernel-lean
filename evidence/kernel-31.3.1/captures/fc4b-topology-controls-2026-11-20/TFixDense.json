@@ -1,0 +1,179 @@
+{
+ "header": {
+  "id": "TFixDense_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "TFixDense_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Q",
+        "name": "Q",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/W",
+        "name": "W",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/F",
+           "name": "F",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Group",
+              "id": "/P/O/F/I",
+              "name": "I",
+              "Group": {
+               "repeatability": 2,
+               "elements": [
+                {
+                 "type": "Group",
+                 "id": "/P/O/F/I/H",
+                 "name": "H",
+                 "Group": {
+                  "repeatability": 1,
+                  "elements": [
+                   {
+                    "type": "Field",
+                    "id": "/P/O/F/I/H/N",
+                    "name": "N",
+                    "Field": {
+                     "fieldType": {
+                      "type": "NumberType",
+                      "NumberType": {
+                       "maxFractionalDigits": 0
+                      }
+                     }
+                    }
+                   }
+                  ]
+                 }
+                },
+                {
+                 "type": "Rule",
+                 "id": "/P/O/F/I/Low",
+                 "name": "Low",
+                 "Rule": {
+                  "errorEntityRelPath": "../H/N",
+                  "errorCode": "Low",
+                  "errorCondition": "[/P/O/F/I/H/N] < 1",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                   {
+                    "locale": "en_US",
+                    "text": "Low"
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/QFill",
+        "name": "QFill",
+        "Rule": {
+         "errorEntityRelPath": "../Q",
+         "errorCode": "QFill",
+         "errorCondition": "FieldNotFilled(Q)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "QFill"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Cap",
+        "name": "Cap",
+        "Rule": {
+         "errorEntityRelPath": "../W",
+         "errorCode": "Cap",
+         "errorCondition": "NumberOfFilledGroups(/P/O*/F/I*) > 2 Or FieldFilled(W)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Cap"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

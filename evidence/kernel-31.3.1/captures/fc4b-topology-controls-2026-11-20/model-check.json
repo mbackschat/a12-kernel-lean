@@ -1,0 +1,184 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "TOcc.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOcc-noLow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOcc-noTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOcc-noMost.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOuter.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOuter-noLow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOuter-noTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TOuter-noMost.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TFixDense.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TFixDense-noLow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TFixDense-noCap.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TFixDense-noQFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TFixSparse.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TSibDense.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TSibDense-noLow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TSibDense-noCap.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TSibDense-noQFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "T3Bind.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Root.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Root-noTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Root-noHave.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Root-noUniq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Outer1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Outer2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Outer2-noTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Outer2-noHave.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Outer2-noUniq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "U3Middle.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "T3Occ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TRootDense.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TRootDense-noNeed.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TRootDense-noLow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TRootDense-noCap.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TRootSparse.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
