@@ -1,6 +1,6 @@
 # FC3c depth: index nominations at any depth and in any number in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `depth` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the third, blocker-free dry run, the measured list, the partial detail's resolved form, `PRootN`'s basis, the clock and the touching mutant's construction, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `depth` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T043839Z-fc3c-depth` at `43205d5d7f812e2f13fd50744de4b489e3f993eb`. The wording fixes after the third, blocker-free dry run, the measured list, the partial detail's resolved form, `PRootN`'s basis, the clock and the touching mutant's construction, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
