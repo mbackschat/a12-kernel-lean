@@ -115,7 +115,7 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
   - `JOuterU`: the same `J` and `NeedV`, with `NoR2` forbidding a filled `R2` row.
   - `JPartnerU`: `J` is `FieldNotFilled(V) And FieldFilled(/P/R2/V)`, with `NeedR2V` asking a filled `R2` `V` and `NoR1` forbidding a filled `R1` row.
   - `JApartS`: `J` is `FieldFilled(V) And FieldFilled(/P/R2/V)`, `R1` keyed by a one-value Enumeration `A` and `R2` by a one-value Enumeration `B`, with `NeedV` and `NeedR2V`.
-  - `PJoin1`: `J` is `[V] == [/P/R2/V]`, both keys Strings, without root rules.
+  - `PJoin1`: `J` is `[V] == [/P/R2/V]`, both keys Strings, each sibling of three slots, without root rules.
   - each contradiction control comes with one model per removal of a rule, run, and per removal of either index declaration, checked only; `JApartS`'s index removals are checked too.
 - `runtime`: the rule is visited once per key either sibling holds. A key on both sides binds both rows; a key on one side binds that row and reads the other side's fields as empty, an unmatched error side at its `-5` address, as `JPartnerU`'s row `w` fires `J` at `/P[1]/R1[-5]/V`; and the disjoint Enumeration keys of `JApartS` never pair. So `JOuterU` and `JPartnerU` reject every row, each removal of a rule accepts a row, `JMatchS` rejects `R1` and `R2` rows keyed apart, and `JApartS` accepts its document.
 - `static`: every base model and every rule removal passes the model check, while removing either joined group's index declaration fails it, `MVK_ERROR_FIELD_NO_INDEX` for the error side's and `MVK_NO_WILDCARD` for the partner's.

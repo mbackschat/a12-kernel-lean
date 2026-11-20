@@ -15,7 +15,8 @@ on its `V` and reading `R2`'s `V` unstarred, joins the two groups: `JMatchS` for
 partner holding one, `JOuterU` adds a root rule forbidding `R2` rows, so an unmatched `R1` row still fires,
 `JPartnerU` forbids `R1` rows while `J` fires on an empty error side beside a filled partner, so a partner-only
 key is visited at the error side's `-5` address, and `JApartS` keys the two groups by disjoint Enumeration
-values, so no row ever pairs. `PJoin1` compares the two `V`s, a joining rule the first request refuses. Each contradiction control comes with one model per removal of a rule; the
+values, so no row ever pairs. `PJoin1` compares the two `V`s, a touching rule outside the first request's
+joining shape, which it refuses. Each contradiction control comes with one model per removal of a rule; the
 joined groups' index removals fail the model check, as the capture's `model-check.json` records.
 
 Each row's Kernel codes are compared with Lean's formal findings, the index preliminary's generated
