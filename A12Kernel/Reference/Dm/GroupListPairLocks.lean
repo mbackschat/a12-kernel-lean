@@ -37,24 +37,8 @@ private def captures : List (String × Capture) := [
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc7-group-list-composition-2026-11-16/request.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7-group-list-composition-2026-11-16/artifact.json" })]
 
-/-- Per document of one capture: its Kernel and its Lean codes, each sorted. -/
-private def codeRows (c : Capture) : Option (List (List String × List String)) := do
-  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
-  let request ← (Json.parse c.request).toOption
-  let artifact ← (Json.parse c.artifact).toOption
-  let world ← SampleAcceptanceCapture.requestWorld request
-  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
-  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
-  let codes := prepareCodes world dm
-  requested.toList.mapM fun row => do
-    let name ← (row.getObjValAs? String "name").toOption
-    let doc ← (row.getObjVal? "documentInline").toOption
-    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (sort (← kernelCodes kernelRow), sort (← codes.bind (·.codes doc)))
-
 /-- One document of the first capture and five of the second, each agreeing on its codes. -/
-example : (captures.mapM fun (_, c) => (codeRows c).map fun rs => (rs.length, rs.all fun (k, l) => k == l)) =
+example : (captures.mapM fun (_, c) => (codeRows c).map fun rs => (rs.length, rs.all fun (_, k, l) => k == l)) =
     some [(1, true), (5, true)] := by
   native_decide
 

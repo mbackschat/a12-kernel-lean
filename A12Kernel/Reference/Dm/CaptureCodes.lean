@@ -129,4 +129,21 @@ def rows (w : Capture) : Option (List (String × String × List String × List S
     let sort (codes : List String) := (codes.toArray.qsort (· < ·)).toList
     pure (name, text, sort (← kernelCodes kernelRow), sort (← codes.bind (·.codes doc)))
 
+/-- Per row of one capture, in request order: its name and its Kernel and Lean codes, each sorted, Lean's with
+the full index preliminary's generated findings, which a model nominating no index leaves empty. -/
+def codeRows (c : Capture) : Option (List (String × List String × List String)) := do
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let request ← (Json.parse c.request).toOption
+  let artifact ← (Json.parse c.artifact).toOption
+  let world ← SampleAcceptanceCapture.requestWorld request
+  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
+  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
+  let sort (l : List String) := (l.toArray.qsort (· < ·)).toList
+  let codes := prepareCodes world dm
+  requested.toList.mapM fun row => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let doc ← (row.getObjVal? "documentInline").toOption
+    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
+    pure (name, sort (← kernelCodes kernelRow), sort (← codes.bind (·.codesWithIndex doc)))
+
 end A12Kernel.Dm.CaptureCodes

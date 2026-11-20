@@ -61,22 +61,6 @@ private def captures : List Capture := [
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/request-IKey.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/artifact-IKey.json" }]
 
-/-- Per row: its name and its sorted Kernel and Lean codes. -/
-private def codeRows (c : Capture) : Option (List (String × List String × List String)) := do
-  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
-  let request ← (Json.parse c.request).toOption
-  let artifact ← (Json.parse c.artifact).toOption
-  let world ← SampleAcceptanceCapture.requestWorld request
-  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
-  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  let sort (l : List String) := (l.toArray.qsort (· < ·)).toList
-  let codes := prepareCodes world dm
-  requested.toList.mapM fun row => do
-    let name ← (row.getObjValAs? String "name").toOption
-    let doc ← (row.getObjVal? "documentInline").toOption
-    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    pure (name, sort (← kernelCodes kernelRow), sort (← codes.bind (·.codesWithIndex doc)))
-
 private def allRows : Option (List (List (String × List String × List String))) := captures.mapM codeRows
 
 /-- Every row's codes agree, and so does its acceptance under both relations. -/
