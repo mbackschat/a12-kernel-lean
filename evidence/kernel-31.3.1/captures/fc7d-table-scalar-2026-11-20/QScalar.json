@@ -3339,6 +3339,468 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/UpNegT",
+        "name": "UpNegT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNegGuard",
+        "name": "UpNegGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNegGuardS",
+        "name": "UpNegGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNegAlt1",
+        "name": "UpNegAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNegAlt1S",
+        "name": "UpNegAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNegAlt2",
+        "name": "UpNegAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/UpNegAlt2S",
+        "name": "UpNegAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegComp",
+        "name": "UpNegComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegT",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundUpValue(G, 0) == -2 And [G] < -2",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegGuardComp",
+        "name": "UpNegGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegGuardSComp",
+        "name": "UpNegGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[UpNegGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegAlt1Comp",
+        "name": "UpNegAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "RoundUpValue(G, 0) == -2 And [G] < -2",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegAlt1SComp",
+        "name": "UpNegAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[UpNegAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegAlt2Comp",
+        "name": "UpNegAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/UpNegAlt2SComp",
+        "name": "UpNegAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../UpNegAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[UpNegAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "UpNegAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosT",
+        "name": "AbsPosT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosGuard",
+        "name": "AbsPosGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosGuardS",
+        "name": "AbsPosGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosAlt1",
+        "name": "AbsPosAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosAlt1S",
+        "name": "AbsPosAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosAlt2",
+        "name": "AbsPosAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AbsPosAlt2S",
+        "name": "AbsPosAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosComp",
+        "name": "AbsPosComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosT",
+         "computationAlternatives": [
+          {
+           "precondition": "AbsValue(X) > 8.5",
+           "operation": "1"
+          },
+          {
+           "precondition": "[A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosGuardComp",
+        "name": "AbsPosGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosGuardSComp",
+        "name": "AbsPosGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[AbsPosGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosAlt1Comp",
+        "name": "AbsPosAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AbsValue(X) > 8.5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosAlt1SComp",
+        "name": "AbsPosAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[AbsPosAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosAlt2Comp",
+        "name": "AbsPosAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AbsPosAlt2SComp",
+        "name": "AbsPosAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AbsPosAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[AbsPosAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AbsPosAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/DownET",
         "name": "DownET",
         "Field": {

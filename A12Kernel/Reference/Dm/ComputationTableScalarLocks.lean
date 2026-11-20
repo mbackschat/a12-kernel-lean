@@ -28,9 +28,10 @@ than the account is separated only by a first alternative the account never sele
 | Tables | First alternative | Its answer separates |
 |---|---|---|
 | `AbsE`, `DownE`, `UpE`, `AccE`, `FvnE`, `FvnCE` | the read of an absent `X`, `NE` or `NC` against 0 or below 1 | an absent source reads 0, not UNKNOWN |
-| `AbsN` | `AbsValue(G) > 8.5` | the absolute value, not the stored negative |
+| `AbsN`, `AbsPos` | `AbsValue` of `G` and of `X` above 8.5 | the absolute value, not the signed value or its negation |
 | `DownN`, `UpX`, `DownOmit` | a rounding equal to the integer just past `G` or `X` | `FLOOR` and `CEILING` reach it; omitted places are 0 |
 | `DownNo`, `UpNo` | a rounding equal to the integer on the far side | never: nearest or truncation would reach it |
+| `UpNeg` | `RoundUpValue(G, 0) == -2 And [G] < -2` | `CEILING`, not away from zero, below 0 |
 | `AccTie`, `AccTieUp` | `RoundAccountingValue` of −2.5 equal to −3, of 2.5 equal to 3 | a tie rounds away from zero, not to even or toward one infinity |
 | `AccNo` | `RoundAccountingValue(G, 0) == -3 And [G] > -2.5` | never: `FLOOR` would reach it |
 | `DownDig`, `DownDigNo` | `RoundDownValue(Y, 1)` equal to 2.5 above it, to 2.6 below it | the places are read, and floor at them |
@@ -51,8 +52,9 @@ open Lean ComputeCapture ComputationTableControlLocks
 
 private def tables : List String :=
   ["AbsE", "AbsN", "DownN", "UpX", "AccTie", "DownDig", "DownNo", "UpNo", "AccNo", "AccTieUp", "DownDigNo",
-    "DownOmit", "DownE", "UpE", "AccE", "AbsPoi", "AccPoi", "FvnE", "FvnN", "FvnC", "FvnCE", "AbsNone", "FvnEv",
-    "FvnEvE", "FvnPoi", "RdUp", "RdUpE", "RdAbsE", "RdFvnE", "RdFvnC", "RdDownE", "RdAccE", "RdFvnCE"]
+    "DownOmit", "UpNeg", "AbsPos", "DownE", "UpE", "AccE", "AbsPoi", "AccPoi", "FvnE", "FvnN", "FvnC", "FvnCE",
+    "AbsNone", "FvnEv", "FvnEvE", "FvnPoi", "RdUp", "RdUpE", "RdAbsE", "RdFvnE", "RdFvnC", "RdDownE", "RdAccE",
+    "RdFvnCE"]
 
 /-- Every table's answers, and whether every target follows its scan, from one agreeing run. -/
 private def scalar : Option (List Answers × Bool) := do
@@ -78,6 +80,7 @@ example : scalar == some ([
     answer true [false, true] false false false, answer true [false, true] false false false,
     answer true [false, true] false false false, answer true [true, true] true false false,
     answer true [false, true] false false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
     answer true [true, true] true false false, answer true [true, true] true false false,
     answer true [true, true] true false false, answer true [false, true] false false true,
     answer true [false, true] false false true, answer true [true, true] true false false,
