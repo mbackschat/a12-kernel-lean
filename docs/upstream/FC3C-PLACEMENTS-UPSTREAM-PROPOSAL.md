@@ -22,7 +22,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short, the contract deciding where this is shorter:
 - A model's only nomination is admitted on a repeatable or a fixed group directly inside a fixed group directly below a non-repeatable root group, or on such a root group itself, the model otherwise within FC3's `fragment`.
-- It arms its own group kind's checks: a repeatable group's mandatory and uniqueness checks per instance, a fixed group's mandatory check where the group holds content.
+- It arms its own group kind's checks: on a repeatable group the mandatory check at each instance holding content or created empty and the uniqueness check across its instances, on a fixed group the mandatory check only where the group holds content, a nested group's content included.
 - Beside it a keyed read, a default, a computation, an iteration over two unnested repeatable groups, and Q3 are refused; a repeatable root's index, any second nomination, a path spelling and every other placement keep their `test-data-v14` refusal.
 
 ## Responsibilities
@@ -54,11 +54,11 @@ In short, the contract deciding where this is shorter:
 
    Each answer control's only index declaration is its new nomination, and its constraints are exactly the explanation's members. In `CDeepU` `Two` asks two rows of a group indexed by a one-value Enumeration: rows keyed by that value draw the uniqueness check and rows with an empty key the mandatory check, so the index declaration rejects every document beside `Two`. In `CDeepM` and `CSelfM` the content rule asks content of the fixed nomination's group while `KFill` forbids its key, so the mandatory check rejects every document. Each single removal of a member accepts a document, as the capture's `-without-` models measure, so each member is necessary, and every removal passes the model check, as `model-check.json` records.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
-3. **Evaluation.** Read these 77 rows from this repository at the pinned revision, each request at its own clock: the requests of `PDeepR`, `PDeepN` and `PSelf` in the [placement capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/), every request of the [placement content capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/), and those of `CDeepU`, `CDeepM` and `CSelfM` with their `-without-` models in the [placement control capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/). On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are FC3c `root`'s.
+3. **Evaluation.** Read these 82 rows from this repository at the pinned revision, each request at its own clock: the requests of `PDeepR`, `PDeepN` and `PSelf` in the [placement capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/), every request of the [placement content capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/), and those of `CDeepU`, `CDeepM` and `CSelfM` with their `-without-` models in the [placement control capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-controls-2026-11-19/). On each row the interpreter's messages equal the Kernel's in code, multiplicity and referenced fields. `PRoot`'s rows are FC3c `root`'s.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The interpreter's own seams are gate 3's.
    - Admission: a new nomination still refused: killed by every answer control.
    - Encoding: a repeatable nomination inside a fixed group armed with no uniqueness check: killed by `CDeepU`, which no longer answers `solverReportedUnsatWithinBounds`, a witness of two rows keyed alike replaying rejected.
-   - Encoding: a repeatable nomination inside a fixed group armed with no mandatory check: killed by `CDeepU`, a witness of a row keyed by the one value beside a row with an empty key replaying rejected.
+   - Encoding: a repeatable nomination inside a fixed group armed with no mandatory check: killed by `CDeepU`, a witness holding a row with an empty key, such as one beside a row keyed by the one value, replaying rejected.
    - Encoding: a fixed nomination inside a fixed group armed with no mandatory check: killed by `CDeepM`.
    - Encoding: the root's own nomination armed with no mandatory check: killed by `CSelfM`.
    - Encoding: a fixed nomination's mandatory check armed unconditionally: killed by `CDeepM`'s and `CSelfM`'s explanations, which no longer need `NeedN` or `NeedV`.
@@ -74,10 +74,10 @@ In short, the contract deciding where this is shorter:
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, Q3 and every FC1b request landed by then. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, FC3c `pointers` if landed, Q3 and every FC1b request landed by then. It reports:
 - per control, each answer and its explanation;
 - the mutation kill table;
-- per admission test of `new` and `refused`, an input it admits and one it refuses, and the encoding test gate 4 names;
+- per admission test of `new` and `refused`, an input it admits and one it refuses, and the encoding tests gate 4 names;
 - the inputs an interpreter correction changed from their `test-data-v14` answer;
 - per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
 - a public API change, as an observation;

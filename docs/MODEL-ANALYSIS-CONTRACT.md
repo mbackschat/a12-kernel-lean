@@ -370,10 +370,10 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `profile`: `test-data-v15` is `test-data-v14` with Q1 and Q2 admitting a model whose only index nomination is new, as `new` defines it, and otherwise meets [FC3](#fc3-index-fields)'s `fragment`: its kinds and declarations, and its spelling exactly a direct child field's name. Every other `indexRoles` refusal stays.
 - `new`: a nomination `indexFieldName` on a group `G` is new when `G` is, decided from the model:
   - `inner`: a repeatable or a fixed group directly inside a fixed group that lies directly below a non-repeatable root group;
-  - `self`: a non-repeatable root group itself, its content gating the check alone.
+  - `self`: a non-repeatable root group itself, its check gated by that root group's content as `checks` states.
 
   Every other nomination is FC3's, or refused.
-- `checks`: the new nomination arms its own group kind's generated checks: on a repeatable `G` the mandatory check at each instance holding content or created empty and the uniqueness check across its instances, on a fixed `G`, the root included, the mandatory check only where `G` holds content, a nested group's content included ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content)).
+- `checks`: the new nomination arms its own group kind's generated checks: on a repeatable `G` the mandatory check at each instance holding content or created empty and the uniqueness check across its instances, on a fixed `G`, the root included, the mandatory check only where `G` holds content, a nested group's content included ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content)). The rows measure String, Enumeration and Number keys, the last on an `inner` repeatable group; a Number key's identity across spellings under the uniqueness check is FC3's, measured at FC3's placements, and assumed here, since the placement decides where a check is armed and the key's kind what it compares.
 - `refused`: in a model holding a new nomination, these keep or draw the `indexRoles` refusal:
   - a keyed read of the nomination;
   - a non-empty `sValue` on the nomination;
@@ -474,7 +474,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
 | `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | none yet |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
-| `indexRoles`: a keyed read, typeable default, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
+| `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
 | relative requiredness | admitted, `test-data-v6` | FC5 |
