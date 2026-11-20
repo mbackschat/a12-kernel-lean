@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-20"></a>
+## Reviewed the 2026-11-20 FC1b `rows` handback: Q3 across row scopes passes gates 1 to 4 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261120T072135Z-fc1b-rows-final-handback`, posted on the owner's agent channel, with its owner copy, SHA-256 `c08caf38bfb326751f0a7697ecc9df13bb52cfbcfbff7b8388d94efedc2f73e1`, and the bundle it shares with FC1b `filters`, archive SHA-256 `c9c003629cef6566797c7ab74519f41222fabf63db709144add0e66c8f78a103`, manifest SHA-256 `71c3707df1fcc4d89d088c891f94c2152d3e3ac36c657ca96d3fc2f81d541b82`, all 6,333 entries verified and none unlisted, kept as no file here.
+- `revision`: a12-dmkits `624888388918ffe75cafeb134c2852deacf76250`, read with `git` only, with the interpreter pinned at `c2c2d08918f13281d637347b00f1b675a3e4b21d`. Its successor `7d5e7c22fc01936b7a1eb6340fbfbf0f9b221c41` adds the compact evidence, manifest SHA-256 `4dd34f693c3bf813630cd500a83560a4c498b60dbb066c647226b6bf2a6eecde`, verified, and two documentation files, and changes no code. Every Q3 result names the contract a12-kernel-lean `ef99287790db56aa6e5ed25fab077f646a5850cc`, the request's pin with its `seams` amendment; the generator's own results keep FC11's.
+- `answers`: all 84 gate-1 answers equal the request's table for the 14 targets of `QRows` and `QSeams`. No construct is refused under `interpreterSupport` among the controls and their witnesses.
+- `oracle`: kernel 31.3.1, both strategies, re-run here for the 34 distinct witness documents on `QRows` and `QSeams` on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each draws no validation message, both engines agree, and Lean's answers over each witness show all 44 claims, a row target's at its named row.
+- `gates`: gate 3's interpreter outcomes at `624888388` equal this repository's captured artifacts, unchanged since the pin, on `QRows`' 125 and `QSeams`' 329 rows, computed outcomes, operand errors and validation codes alike. Gate 4's 14 mutants, covering each seam the request names, are each killed by their named control, their logs in the bundle.
+- `adopted`: no semantic change here.
+
 <a id="src-inbound-2026-11-19b"></a>
 ## Reviewed the 2026-11-19 FC1b `temporal` handback: Q3 over temporal reads and targets passes gates 1 to 4 and every witness holds under the Kernel and Lean
 
