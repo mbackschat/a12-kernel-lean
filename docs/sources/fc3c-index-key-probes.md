@@ -267,3 +267,13 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexKeyedKindLeafControlLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafControlLocks.lean) agrees with every row's codes and acceptance.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaf-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaf-controls-2026-11-20/MANIFEST.sha256) SHA-256 `6c75f045bbac27ab59c64c52cf40f534f54685b039bf370e946c1647cda97fdf`.
 - `limits`: validation only.
+
+<a id="src-fc3c-keyed-coinciding"></a>
+#### On kernel 31.3.1 an `MMdd` field key over a `ddMM` Date index selects by text as the converse pair does, measured 2026-11-20
+
+- `producer`: as [the keyed-kind leaf capture](#src-fc3c-keyed-kind-leaves)'s; one `:adapter:kernelProbe` request of 2 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the model passes `dmtool model check`, recorded in the capture's `model-check.json`.
+- `model`: `KLCoDateRev`, the leaf capture's `KLCoDate` with its two formats swapped: `R` keyed by a Date at `ddMM`, `Q` a Date at `MMdd`, and the rules `VFq`, `GFq`, `GNq` and `FFq`.
+- `runtime`: `Q` `0102`, the second of January, selects the row `0102`, the first of February, so `VFq`, `GFq` and `FFq` fire; `Q` `0201`, the same day as the row, selects nothing, so only `GNq` fires.
+- `local`: [`IndexKeyedKindLeafLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafLocks.lean) agrees with both rows' codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/MANIFEST.sha256) SHA-256 `e456e0a98c8f2ff277ac15a2ee4a239eea0cdc3ec8075513a6685bb623ab07d1`.
+- `limits`: validation only; no control.

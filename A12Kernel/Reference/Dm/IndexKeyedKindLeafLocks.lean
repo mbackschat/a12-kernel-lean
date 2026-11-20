@@ -85,4 +85,18 @@ example : captures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, 
 example : captures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+private def converse : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/KLCoDateRev.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/request-KLCoDateRev.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/artifact-KLCoDateRev.json" }
+
+/-- The [converse capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/MANIFEST.sha256) swaps `KLCoDate`'s formats: over a `ddMM` index an `MMdd` key `0102`,
+the second of January, selects the row `0102`, the first of February, and the same day spelled `0201` selects nothing. -/
+example : (codeRows converse).map (·.map fun (n, k, l) => (n, k, k == l)) =
+    some [("same-text", ["FFq", "GFq", "VFq"], true), ("same-date", ["GNq"], true)] := by
+  native_decide
+
+example : (SampleAcceptanceCapture.agreed converse.model converse.request converse.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexKeyedKindLeafLocks
