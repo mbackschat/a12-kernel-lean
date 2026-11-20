@@ -81,6 +81,11 @@
    "codes": []
   },
   {
+   "model": "PJoinDeep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
    "model": "CThreeU-without-PIdx.json",
    "valid": true,
    "codes": []

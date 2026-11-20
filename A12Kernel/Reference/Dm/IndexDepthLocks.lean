@@ -15,7 +15,8 @@ groups deep, its key forbidden by `KFill` while `NeedW` asks its `W`; `CDUS` on 
 `F` within an unindexed repeatable `U`, two rows of which hold one key; `CDRU` on a repeatable `R` below two
 fixed groups, keyed by a one-value Enumeration while `Two` asks two rows; `CThreeU` on the root itself, a
 fixed `N` and a repeatable `R` at once, `Two` asking two rows of `R`; and `CSpellPairU` on two repeatable
-siblings, `R1`'s spelled `./K`, `Two` asking two rows of `R1`.
+siblings, `R1`'s spelled `./K`, `Two` asking two rows of `R1`. `PJoinDeep` joins a repeatable `R1` inside a
+fixed `F` with a repeatable sibling `R2` of `F`, a touching rule the depth request refuses.
 
 Each row's Kernel codes are compared with Lean's formal findings, the index preliminary's generated
 findings and the authored rules' messages, and its acceptance under both relations with
@@ -68,7 +69,10 @@ private def depth : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/artifact-CSpellPairU-without-Two.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/CSpellPairU-without-R1Idx.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/request-CSpellPairU-without-R1Idx.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/artifact-CSpellPairU-without-R1Idx.json" } ]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/artifact-CSpellPairU-without-R1Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/PJoinDeep.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/request-PJoinDeep.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/artifact-PJoinDeep.json" } ]
 
 /-- Each nomination arms its own group kind's checks wherever it lies and beside any others: a fixed key
 is required where its group holds content and never compared across its parent's rows, and a repeatable key
@@ -89,7 +93,8 @@ example : depth.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, 
       [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true), ("twoV", [], true)],
       [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoV", ["mandatoryField", "mandatoryField"], true)],
       [("empty", [], true), ("oneA", [], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoV", ["mandatoryField", "mandatoryField"], true)],
-      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true), ("twoV", [], true)]] := by
+      [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true), ("twoV", [], true)],
+      [("match", ["J"], true), ("noMatch", [], true)]] := by
   native_decide
 
 example : depth.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
