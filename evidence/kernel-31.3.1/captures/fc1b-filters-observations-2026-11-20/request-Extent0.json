@@ -1,0 +1,36 @@
+{
+ "model": "Extent0.json",
+ "locale": "en_US",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "sibling-rows",
+   "documentInline": {
+    "Dispatch": {
+     "Returns": [
+      {
+       "Load": 1
+      },
+      {
+       "Load": 1
+      }
+     ],
+     "Depot": {
+      "Spares": [
+       {
+        "Load": 1
+       },
+       {
+        "Load": 1
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

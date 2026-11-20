@@ -1,0 +1,161 @@
+{
+  "header" : {
+    "id" : "dispatch-orders",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "dispatch-orders",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "Europe/Berlin",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Dispatch",
+        "name" : "Dispatch",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Dispatch/Score",
+            "name" : "Score",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Field",
+            "id" : "/Dispatch/Count",
+            "name" : "Count",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Group",
+            "id" : "/Dispatch/Orders",
+            "name" : "Orders",
+            "Group" : {
+              "repeatability" : 3,
+              "elements" : [ {
+                "type" : "Field",
+                "id" : "/Dispatch/Orders/Load",
+                "name" : "Load",
+                "Field" : {
+                  "fieldType" : {
+                    "type" : "NumberType",
+                    "NumberType" : {
+                      "maxFractionalDigits" : 0
+                    }
+                  }
+                }
+              } ]
+            }
+          }, {
+            "type" : "Group",
+            "id" : "/Dispatch/Returns",
+            "name" : "Returns",
+            "Group" : {
+              "repeatability" : 3,
+              "elements" : [ {
+                "type" : "Field",
+                "id" : "/Dispatch/Returns/Load",
+                "name" : "Load",
+                "Field" : {
+                  "fieldType" : {
+                    "type" : "NumberType",
+                    "NumberType" : {
+                      "maxFractionalDigits" : 0
+                    }
+                  }
+                }
+              } ]
+            }
+          }, {
+            "type" : "Group",
+            "id" : "/Dispatch/Depot",
+            "name" : "Depot",
+            "Group" : {
+              "repeatability" : 1,
+              "elements" : [ {
+                "type" : "Group",
+                "id" : "/Dispatch/Depot/Spares",
+                "name" : "Spares",
+                "Group" : {
+                  "repeatability" : 3,
+                  "elements" : [ {
+                    "type" : "Field",
+                    "id" : "/Dispatch/Depot/Spares/Load",
+                    "name" : "Load",
+                    "Field" : {
+                      "fieldType" : {
+                        "type" : "NumberType",
+                        "NumberType" : {
+                          "maxFractionalDigits" : 0
+                        }
+                      }
+                    }
+                  } ]
+                }
+              } ]
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Dispatch/ScoreOrders",
+            "name" : "ScoreOrders",
+            "Computation" : {
+              "computedFieldRelPath" : "../Score",
+              "computationAlternatives" : [ {
+                "operation" : "1",
+                "precondition" : "Sum(Orders*/Load Having CurrentRepetition(Orders) == 2 And AddYears(Today, 292276970) < Today) >= 0"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Score the dispatch."
+              } ]
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Dispatch/CountLoads",
+            "name" : "CountLoads",
+            "Computation" : {
+              "computedFieldRelPath" : "../Count",
+              "computationAlternatives" : [ {
+                "operation" : "0"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Count the loads."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "header" : {
+    "id" : "sample-round",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "sample-round",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "Europe/Berlin",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Round",
+        "name" : "Round",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Round/Score",
+            "name" : "Score",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Group",
+            "id" : "/Round/Checks",
+            "name" : "Checks",
+            "Group" : {
+              "repeatability" : 3,
+              "elements" : [ {
+                "type" : "Field",
+                "id" : "/Round/Checks/Day",
+                "name" : "Day",
+                "Field" : {
+                  "fieldType" : {
+                    "type" : "DateType",
+                    "DateType" : {
+                      "format" : "yyyy-MM-dd"
+                    }
+                  }
+                }
+              } ]
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Round/RecordedScores",
+            "name" : "RecordedScores",
+            "Computation" : {
+              "computedFieldRelPath" : "../Score",
+              "computationAlternatives" : [ {
+                "operation" : "1",
+                "precondition" : "FirstFilledValue(Checks*/Day Having FieldFilled(Checks/Day) Or AddYears(Today, 1) < Today) == Today"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Review the score."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

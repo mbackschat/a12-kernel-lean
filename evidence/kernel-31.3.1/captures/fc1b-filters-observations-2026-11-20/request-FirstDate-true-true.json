@@ -1,0 +1,1 @@
+{"model": "FirstDate-true-true.json", "locale": "en_US", "clock": "2026-11-14T23:30:00.700Z", "observe": ["validateFull", "compute"], "rows": [{"name": "no-root", "documentInline": {}}, {"name": "no-row", "documentInline": {"Round": {}}}, {"name": "filled-row", "documentInline": {"Round": {"Checks": [{"Day": "2026-11-15"}]}}}]}

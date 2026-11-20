@@ -2,6 +2,17 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-20b"></a>
+## Reviewed the 2026-11-20 FC1b `filters` handback: Q3 over computation filters passes gates 1 to 4 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261120T072446Z-fc1b-filters-final-handback`, posted on the owner's agent channel, with its owner copy, SHA-256 `4962f44b1e39cfd28eaa33e4bd4b4b28aa1804cb31484c86aab6c6f7e1376468`, the bundle it shares with FC1b `rows`, reviewed in [that handback's review](#src-inbound-2026-11-20), and its integration evidence, archive SHA-256 `19b6872e298067a1b14b33b614348bdf0973d6bfecc8f3d7cf24a5ffc7cba47d`, manifest verified, both kept as no file here.
+- `revision`: a12-dmkits `624888388918ffe75cafeb134c2852deacf76250`, read with `git` only, with the interpreter pinned at `c2c2d08918f13281d637347b00f1b675a3e4b21d`. The evidence commit `58408eb5e898ce6c8fecc8445fab442498824edf`, after the `rows` evidence, adds the compact evidence, manifest SHA-256 `386ab6a11f5b580e186bedd0ba06a419b0640ee09ff7d5015db133d7dbd5141c`, verified, and three documentation files, and changes no code. Every Q3 result names the contract a12-kernel-lean `ef99287790db56aa6e5ed25fab077f646a5850cc`, the request's pin with its `seams` amendment.
+- `answers`: all 96 gate-1 answers equal the request's table for the 16 targets of `QFilters` and `QSeams`. No construct is refused under `interpreterSupport` among the controls and their witnesses.
+- `oracle`: kernel 31.3.1, both strategies, re-run here for the 47 distinct witness documents on `QFilters` and `QSeams` on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each draws no validation message, both engines agree, and Lean's answers over each witness show all 64 claims, a row target's at its named row.
+- `gates`: gate 3's interpreter outcomes at `624888388` equal this repository's captured artifacts, unchanged since the pin, on `QFilters`' 365 and `QSeams`' 329 rows, computed outcomes, operand errors and validation codes alike. Gate 4's 13 mutants, covering each seam the request names, are each killed by their named control.
+- `observations`: the letter's seven integration requests beyond the request's table, re-run here, are the [filter observations](fc1b-computation-table-probes.md#src-fc1b-filters-observations), on which Lean departs on four models.
+- `adopted`: SPEC-2026-11-15-05 is accepted; no semantic change here.
+
 <a id="src-inbound-2026-11-20"></a>
 ## Reviewed the 2026-11-20 FC1b `rows` handback: Q3 across row scopes passes gates 1 to 4 and every witness holds under the Kernel and Lean
 
