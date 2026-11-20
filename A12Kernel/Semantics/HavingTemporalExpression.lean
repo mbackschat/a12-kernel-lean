@@ -190,6 +190,14 @@ def componentsWith (baseYear : Option Int) :
 def components? (source : HavingTemporalExpression) : Option TemporalComponents :=
   componentsWith source.baseYear source.core
 
+/-- A primitive fault in the caller's error domain: a missing calendar stays the structural refusal, while a
+value the runtime cannot produce, such as a shift leaving the millisecond range, is the Kernel's value fault
+(spec/05 §2.7). Collapsing both into the refusal turned a filter's measured `berechnungsWertFehler` into a
+refused run ([filter observations](../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-filters-observations)). -/
+def primitiveFault (context : ResolvingCorrelationContext Error) : ScalarTemporalPrimitiveFault → Error
+  | .calendarUnavailable => context.unsupportedDateCalendar
+  | .temporalValueFailure => context.temporalValueFailure
+
 mutual
 private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option Int) (phase : Phase)
     (context : ResolvingCorrelationContext Error) (frame : CorrelationFrame) :
@@ -200,7 +208,7 @@ private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option In
       if phase == .computation then
         if let .unknown _ := source then return source
       let amount ← readAmount profile baseYear phase context frame amount
-      (applyScalarTemporalShift source amount (shiftScalarTemporalValue profile unit)).mapError fun _ => context.unsupportedDateCalendar
+      (applyScalarTemporalShift source amount (shiftScalarTemporalValue profile unit)).mapError (primitiveFault context)
   | .partialDate source => do
       let reference := source.reference
       let cell ← context.read (frame.envAt reference.origin) reference.field.id
@@ -223,7 +231,7 @@ private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option In
   | .rangeBound origin field components bound => do
       let cell ← context.read (frame.envAt origin) field.id
       (projectScalarRangeBoundObservation profile (!components.year && baseYear.isNone)
-        bound (observeCell phase cell)).mapError fun _ => context.unsupportedDateCalendar
+        bound (observeCell phase cell)).mapError (primitiveFault context)
   | .timeConstruction components => do
       pure (← readTimeComponents profile baseYear phase context frame components).asScalarTemporalOperand
   | .dateConstruction components => do
@@ -275,9 +283,7 @@ private def evaluateCore (profile : ModelZone.ConcreteProfile) (baseYear : Optio
         | .constructor operation => operation.apply profile operands
         | .extremum operator => pure (evalTemporalExtremumAggregate (ScalarTemporalValue.select operator)
             { operands, hasUninstantiatedTail := false, hasHaving := false })
-      let value ← result.mapError fun
-        | .calendarUnavailable => .inr context.unsupportedDateCalendar
-        | .temporalValueFailure => .inr context.temporalValueFailure
+      let value ← result.mapError (Sum.inr ∘ primitiveFault context)
       reached value)
   match result with
   | .ok value => .ok value
@@ -293,7 +299,7 @@ private def readAmount (profile : ModelZone.ConcreteProfile) (baseYear : Option 
     let value ← (source.readArithmetic phase context frame
       (fun part source _ => do
         let source ← evaluateCore profile baseYear phase context frame source
-        (part.observeScalarCore profile source NumericValidationUnavailable.formal .nonRelevant).mapError fun _ => context.unsupportedDateCalendar)
+        (part.observeScalarCore profile source NumericValidationUnavailable.formal .nonRelevant).mapError (primitiveFault context))
       (fun unit left right _ _ => do
         let pair ← readTemporalPair phase (fun first : Bool =>
           if first then evaluateCore profile baseYear phase context frame left
@@ -302,7 +308,7 @@ private def readAmount (profile : ModelZone.ConcreteProfile) (baseYear : Option 
         match pair with
         | .error cause => pure (.error (.formal cause))
         | .ok (first, second) =>
-            (observeScalarTemporalDifference profile unit first second NumericValidationUnavailable.formal .nonRelevant).mapError fun _ => context.unsupportedDateCalendar)).mapError Sum.inr
+            (observeScalarTemporalDifference profile unit first second NumericValidationUnavailable.formal .nonRelevant).mapError (primitiveFault context))).mapError Sum.inr
     match phase, value with
     | .computation, .error (.formal cause) => throw (.inl cause)
     | _, value => pure value
@@ -321,7 +327,7 @@ private def readDateOperand (profile : ModelZone.ConcreteProfile) (baseYear : Op
   | .expression part source =>
       let value ← liftM (evaluateCore profile baseYear phase context frame source)
       let numeric ← liftM (((TemporalNumericPart.date part).observeScalarCore profile value some none).mapError
-        fun _ => context.unsupportedDateCalendar)
+        (primitiveFault context))
       (constructorComponentOfNumeric numeric).asDateComponent
 termination_by sizeOf component
 
@@ -341,7 +347,7 @@ private def readTimeComponents (profile : ModelZone.ConcreteProfile) (baseYear :
     | .expression part source =>
         let value ← evaluateCore profile baseYear phase context frame source
         let numeric ← ((TemporalNumericPart.time part).observeScalarCore profile value some none).mapError
-          fun _ => context.unsupportedDateCalendar
+          (primitiveFault context)
         pure (constructorComponentOfNumeric numeric)) phase
 termination_by sizeOf components
 decreasing_by all_goals first | decreasing_tactic | omega | (simp_all +arith; omega)
@@ -366,7 +372,7 @@ def readNumeric (source : HavingTemporalExpression) (part : TemporalNumericPart)
     (formal : FormalCause → Unavailable) (nonRelevant : Unavailable) :
     Except Error (Except Unavailable NumericArithmeticOutcome) := do
   let value ← source.evaluate phase context frame
-  (part.observeScalarCore source.profile value formal nonRelevant).mapError fun _ => context.unsupportedDateCalendar
+  (part.observeScalarCore source.profile value formal nonRelevant).mapError (primitiveFault context)
 
 /-- Recursive differences share the phase-specific operand order with ordinary temporal expressions. -/
 def readDifference (left right : HavingTemporalExpression) (unit : TemporalOperationUnit) (phase : Phase)
@@ -377,7 +383,7 @@ def readDifference (left right : HavingTemporalExpression) (unit : TemporalOpera
       scalarTemporalFormalCause? left right with
   | .error cause => pure (.error (formal cause))
   | .ok (first, second) =>
-      (observeScalarTemporalDifference left.profile unit first second formal nonRelevant).mapError fun _ => context.unsupportedDateCalendar
+      (observeScalarTemporalDifference left.profile unit first second formal nonRelevant).mapError (primitiveFault context)
 
 end HavingTemporalExpression
 
