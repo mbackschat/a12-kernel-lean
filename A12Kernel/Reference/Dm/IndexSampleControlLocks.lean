@@ -712,14 +712,14 @@ private def placementContent : List Capture :=
 
 /-- A fixed nomination's content counts a nested group's: a row of a nested repeatable group, an empty one
 included, and a nested fixed group holding a field arm its mandatory check, while no rows or a nested group
-holding nothing arm none. A Number key's equal values draw the uniqueness check there. Codes and acceptance
-agree. -/
+holding nothing arm none. A Number key's equal values draw the uniqueness check there, written at one scale or
+two. Codes and acceptance agree. -/
 example : placementContent.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
     some [
       [("qRows0", [], true), ("qEmptyRow", ["mandatoryField"], true), ("qRow", ["mandatoryField"], true), ("qRowKey", [], true)],
       [("qRows0", [], true), ("qEmptyRow", ["mandatoryField"], true), ("qRow", ["mandatoryField"], true), ("qRowKey", [], true)],
       [("sOnly", ["mandatoryField"], true), ("sEmpty", [], true), ("sKey", [], true)],
-      [("dupInt", ["uniqueIndex", "uniqueIndex"], true), ("dupFrac", ["uniqueIndex", "uniqueIndex"], true), ("distinct", [], true), ("nearFrac", [], true), ("missing", ["mandatoryField"], true)]] := by
+      [("dupInt", ["uniqueIndex", "uniqueIndex"], true), ("dupFrac", ["uniqueIndex", "uniqueIndex"], true), ("dupScale", ["uniqueIndex", "uniqueIndex"], true), ("dupScaleFrac", ["uniqueIndex", "uniqueIndex"], true), ("distinct", [], true), ("nearFrac", [], true), ("missing", ["mandatoryField"], true)]] := by
   native_decide
 
 example : placementContent.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by

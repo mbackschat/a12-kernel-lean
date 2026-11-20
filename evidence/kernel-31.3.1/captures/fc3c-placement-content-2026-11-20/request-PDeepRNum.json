@@ -41,6 +41,14 @@
    }
   },
   {
+   "name": "dupScale",
+   "documentInline": {"P": {"F": {"R": [{"K": 5}, {"K": 5.00}]}}}
+  },
+  {
+   "name": "dupScaleFrac",
+   "documentInline": {"P": {"F": {"R": [{"K": 5.5}, {"K": 5.50}]}}}
+  },
+  {
    "name": "distinct",
    "documentInline": {
     "P": {
