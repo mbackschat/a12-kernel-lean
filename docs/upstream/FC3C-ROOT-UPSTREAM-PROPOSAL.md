@@ -16,7 +16,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 |---|---|---|
 | Which checks the nomination arms across the root's instances | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), ledger entry [`SPEC-2026-11-19-04`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-19-04) | [`IndexRootLocks`](../../A12Kernel/Reference/Dm/IndexRootLocks.lean) and [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) |
 | What is admitted and what stays refused | [FC3c index on a repeatable root](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-root) | gate 1 |
-| Contradiction, witness and refusal controls | `CRootU`, `CRootM`, `CRootS` and `PRootN` of the [root](../sources/fc3c-index-key-probes.md#src-fc3c-root) checkpoint, with the contradiction controls' single-removal models; `PRootN` is checked by the model check alone, as the capture's `model-check.json` records | `IndexRootLocks`, locking the captured rows the answers derive from |
+| Contradiction, witness and refusal controls | `CRootU`, `CRootM`, `CRootS` and `PRootN` of the [root](../sources/fc3c-index-key-probes.md#src-fc3c-root) checkpoint, and `PRoot` of the [placement](../sources/fc3c-index-key-probes.md#src-fc3c-placements) checkpoint, an unforced witness control, with the contradiction controls' single-removal models; `PRootN` is checked by the model check alone, as the capture's `model-check.json` records | `IndexRootLocks`, locking the captured rows the answers derive from |
 | Evaluation rows | the requests gate 3 names | `IndexRootLocks` and `IndexSampleControlLocks` for codes and acceptance; the captured Kernel artifacts for referenced fields and addresses |
 
 In short, the contract deciding where this is shorter:
@@ -49,6 +49,7 @@ In short, the contract deciding where this is shorter:
    | [`CRootU`](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/CRootU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `Two` and the index declaration of `/P`, no constraint fixed by admission |
    | [`CRootM`](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/CRootM.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `KFill`, `NeedV` and the index declaration of `/P`, no constraint fixed by admission |
    | [`CRootS`](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/CRootS.json) | `verifiedSat`: two instances of `P`, keyed `A` and `B` | `verifiedSat` |
+   | [`PRoot`](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/PRoot.json) | `verifiedSat` | `verifiedSat` |
    | [`PRootN`](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/PRootN.json) | refused, `indexRoles` | refused, `indexRoles` |
 
    In `CRootU` `Two` asks two instances of `P`, keyed by a one-value Enumeration: instances keyed by that value draw the uniqueness check and instances with an empty key the mandatory check, so the index declaration rejects every document `Two` accepts within the declared values. In `CRootM` `NeedV` asks a filled `V` of some instance while `KFill` forbids its key, so the mandatory check rejects every document. Each single removal accepts a document, as the capture's `-without-` models measure (`empty` or `twoA` in `CRootU`, `w`, `wk` or `empty` in `CRootM`), so each member is necessary; every removal passes the model check, as the capture's `model-check.json` records. In `CRootS` `Two` asks two instances, whose keys the two-value Enumeration and the uniqueness check force apart.
@@ -60,18 +61,22 @@ In short, the contract deciding where this is shorter:
    - Encoding: the root's uniqueness check left out or confined to one instance: killed by `CRootU`.
    - Encoding: the root's mandatory check left out: killed by `CRootM`.
    - Encoding: the root's checks armed as a fixed group's, mandatory only where content lies and no uniqueness: killed by `CRootU`.
+   - Encoding: a created-empty instance's mandatory check left out: expected to be killed by `CRootU`, two created-empty instances satisfying `Two` by [spec/02 §A.4.8](../../spec/02-logic-and-formal-errors.md#a48-numberoffilledgroups)'s row count, which is unmeasured on a repeatable root read from another root, **unverified**; the handback reports whether it was.
    - Explanation's constraint classification: the root's index declaration classified as fixed: killed by the explanations of `CRootU` and `CRootM`, each of which names it and lists no constraint fixed by admission.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
-   - a created-empty instance's mandatory check, which `PRoot`'s rows measure but no control forces: `CRootU` may kill its omission if `Two` counts created-empty instances, **unverified**, and the handback reports whether it did;
    - the refusals of a keyed read of the root, a default, a computation and Q3: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a root nomination, and field and entity fillability over one, such as `--field /P/K`, which no gate here answers;
    - the refusal a partial call now draws, `partialOutsideFragment` in place of `indexRoles`, and a refusal later in the order than `indexRoles` that now answers a model holding a root nomination, such as `root-iteration`'s `contentFreeRepeatableRoot`: the handback names an admission test of each;
-   - the witness of `CRootU` without its index, which may be two instances created empty and counted by `Two` from the second root, a count the capture measures only on keyed instances: **unverified**, and replayed by gate 2.
+   - the witness of `CRootU` without its index, which may be two instances created empty and counted by `Two` from the second root, a count the capture measures on instances holding a key or a value (`twoA`, `twoV`), never on instances created empty: **unverified**, and replayed by gate 2.
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, `placements`, `spellings`, `second` and `joins`, FC3c `pointers` if landed, Q3 and every FC1b request landed by then. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, `placements`, `spellings`, `second` and `joins`, FC3c `pointers` if landed, Q3 and every FC1b request landed by then.
+
+From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v19` admits is excepted and answers as this request states; across the sent requests' gate tables these are `placements`' `PRoot` row, which at `test-data-v19` answers `verifiedSat` under both operations, as gate 1 states, its mutant admitting a repeatable root's nomination, whose kill `PRootN` takes here, and any `placements` admission test whose refused input is a sole nomination on a repeatable root.
+
+The handback reports:
 - per control, each answer and its explanation, with its constraints fixed by admission, or its witness;
 - the mutation kill table;
 - per admission test of `profile` and `refused`, an input it admits and one it refuses;
