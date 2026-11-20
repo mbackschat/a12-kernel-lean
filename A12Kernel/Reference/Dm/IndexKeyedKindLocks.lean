@@ -56,8 +56,9 @@ private def reads : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kinds-2026-11-20/artifact-KRTime.json" } ]
 
 /-- A temporal key selects by stored text, so a Date field key in the other format (`FQD`) selects nothing;
-a Number key allowing leading zeros by value, so `7`, `007`, `07` and `7.00` select one row; a Boolean or
-Confirm key by value; and a custom key its registered validator rejects is never selected. -/
+a Number key allowing leading zeros by value, so each literal `7`, `007` and `7.00` selects each stored
+spelling and the field keys `007`, `7` and `07` the rows `7`, `007` and `7.00` respectively; a Boolean or
+Confirm key by stored text; and a custom key its registered validator rejects is never selected. -/
 example : reads.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
     some [
       [("true", ["FQ", "L1"], true), ("false", ["FQ", "L2"], true), ("both", ["FQ", "L1", "L2"], true)],
@@ -183,7 +184,8 @@ private def controls : List Capture :=
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-controls-2026-11-20/request-KRTimeU.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-controls-2026-11-20/artifact-KRTimeU.json" } ]
 
-/-- Each `U` control pins every filled key to its literal's value and asks a filled `V`, so the keyed read
+/-- Each `U` control holds every filled key at its literal's value, by a pin, by the Confirm domain for
+`KRConfirmU` or by the registered pattern for `KRCustomU`, and asks a filled `V`, so the keyed read
 selects that row and rejects every document, `KRLzU`'s `007` included; `KRDateFmtS` accepts one day stored in
 two formats, which never select each other. Each single removal accepts a row. -/
 example : controls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =

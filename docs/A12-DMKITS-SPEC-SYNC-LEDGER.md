@@ -42,7 +42,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 - `status`: pending
 - `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-)'s key identity at lookup.
-- `delta`: Extends the measured scope: over a Number index allowing leading zeros, `7`, `007` and `7.00` select one another as literal, field or stored keys; a key spelled as its index stores selects over Time, DateTime, date-range, date-fragment, Boolean and Confirm indexes; a `dd.MM.yyyy` field key never selects a `yyyy-MM-dd` Date index's row of the same day; and a stored Custom key its registered validator rejects selects nothing.
+- `delta`: Extends the measured scope: over a Number index allowing leading zeros, each of the literal keys `7`, `007` and `7.00` selects each of the stored keys `7`, `007` and `7.00`, and the field keys `007`, `7` and `07` select the stored keys `7`, `007` and `7.00` respectively; a key spelled as its index stores selects over Time, DateTime, date-range, date-fragment, Boolean, Confirm and Custom indexes; a `dd.MM.yyyy` field key never selects a `yyyy-MM-dd` Date index's row of the same day, nor the converse; and a stored Custom key its registered validator rejects selects nothing.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [keyed reads over key kinds](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kinds) and [their controls](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kind-controls).
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows under the FC3c request that admits these keyed reads.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
