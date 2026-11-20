@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose index nominations `test-data-v20` admits but for their key kinds, each key a Date, Time, DateTime, date range or date fragment, a Boolean, a Confirm, a Number allowing leading zeros or a custom type the registry declares, which `test-data-v20` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v21`, defined by [FC3c index key kinds](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-kinds): `test-data-v20` with that refusal lifted for exactly a model that `test-data-v21`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every new model.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose index nominations `test-data-v20` admits but for their key kinds, each key a Date, Time, DateTime, date range or date fragment, a Boolean, a Confirm, a Number allowing leading zeros or a custom type, registered or not, which `test-data-v20` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v21`, defined by [FC3c index key kinds](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-kinds): `test-data-v20` with that refusal lifted for exactly a model that `test-data-v21`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every new model.
 
 The work builds on FC3c's `depth` request, `test-data-v20`; it starts from the revision that lands that request's handback or a later one.
 
@@ -20,9 +20,9 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Evaluation rows | the requests gate 3 names | as above |
 
 In short, the contract deciding where this is shorter:
-- Any key kind is admitted on any nomination `test-data-v20` admits; one format per temporal kind, a repeatable placement and one registered pattern are measured, and other formats, fixed placements of these kinds and a custom key's line-break spelling are assumed alike, **unverified**.
-- Two keys are equal when their stored texts are, but Number keys, leading-zero ones included, when their values are: `007` beside `7` collide. A key the formal check or its validator rejects meets no uniqueness check, and a Confirm key is `true` or formally invalid.
-- In a new model a keyed read, a non-empty `sValue`, a computation, a rule touching two unnested repeatable groups and Q3 draw `indexRoles`, `modelCheck` and `nestedRepetition` preceding; any later refusal now answers.
+- Any key kind is admitted on any nomination `test-data-v20` admits, admission deciding from the model alone; one format per temporal kind, a repeatable placement and one registered pattern are measured, and other formats, fixed placements of these kinds, an unregistered custom key and two document texts stored as one are assumed alike, **unverified**.
+- Two keys are equal when their stored texts, after the reader's folding and conversion, are, but Number keys, leading-zero ones included, when their values are: `007` beside `7` collide. A key the formal check or its validator rejects meets no uniqueness check, and a Confirm key is `true` or formally invalid.
+- In a new model a keyed read, a non-empty `sValue`, a computation, a rule touching two unnested repeatable groups and Q3 draw `indexRoles`, every earlier refusal preceding, a temporal configuration's in Q2 among them; any later refusal now answers.
 
 ## Responsibilities
 
@@ -64,14 +64,15 @@ In short, the contract deciding where this is shorter:
 3. **Evaluation.** Read these 136 rows from this repository at the pinned revision, each request at its own clock and registry: every request of the [kind-control capture](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/) and of the [kinds capture](../../evidence/kernel-31.3.1/captures/fc3c-kinds-2026-11-20/). On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a new model still refused: killed by every control.
-   - Encoding: one kind's nomination left unarmed: killed by that kind's contradiction control, which then answers with a witness.
-   - Encoding: a Confirm key admitted as `false`: killed by `CKConfirm`, whose two rows could then be keyed apart.
-   - Encoding: a custom key's registry ignored, any text admitted: killed by `CKCustom`, whose two rows could then be keyed apart.
+   - Encoding: one kind's nomination left unarmed: killed by that kind's contradiction control, which then answers with a witness or `replayRejected`.
+   - Encoding: a new kind's uniqueness armed but its mandatory check left unarmed: killed by every contradiction control, whose rows could then leave the key empty.
+   - Encoding: a Number allowing leading zeros compared by its text: killed by `CKLz`, whose rows could then be keyed `007` and `7`, as the encoding's kept leading-zero text allows.
+   - Encoding: a Confirm key admitted as `false`: killed by `CKConfirm`, whose two rows could then be keyed apart, a witness or `replayRejected`.
+   - Encoding: a custom key's registry ignored, any text admitted: killed by `CKCustom`, whose two rows could then be keyed apart, a witness or `replayRejected`.
    - Explanation's constraint classification: an index declaration of a new model classified as fixed: killed by the explanations of the nine contradiction controls, each of which names it and lists no constraint fixed by admission.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
-   - a Number allowing leading zeros compared by text, which `CKLz` separates only where the encoding writes a kept leading-zero text: the handback names an encoding test with `007` beside `7`;
-   - other temporal formats, a fixed nomination of these kinds, two texts of one value in a non-Number kind, a custom key's line-break spelling, and a rejected key meeting the uniqueness check, which no accepted document holds;
+   - other temporal formats, a fixed nomination of these kinds, two document texts stored as one, a custom key's line-break spelling, an unregistered custom key, and a rejected key meeting the uniqueness check, which no accepted document holds;
    - the refusals of a keyed read, a non-empty `sValue`, a computation, a touching rule and Q3 in a new model, the partial refusal a new model now draws and a later refusal now answering one: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a new model, and field and entity fillability over one, which no gate here answers.
 
@@ -79,14 +80,14 @@ In short, the contract deciding where this is shorter:
 
 The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, `placements`, `spellings`, `second`, `joins`, `root` and `depth`, FC3c `pointers` if landed, Q3 and every FC1b request landed by then.
 
-From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v21` admits, or answers with a refusal later in the order than `indexRoles`, is excepted and answers as this request states, an excepted admission test taking a refused input outside the profile. These include every earlier admission test whose refused input is a nomination of a kind this profile admits, such as FC3's temporal, Boolean, Confirm, leading-zero Number or custom-typed index.
+From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v21` admits, or answers with a refusal later in the order than `indexRoles`, is excepted and answers as this request states, an excepted admission test taking a refused input outside the profile. These include the original request's profile-gate fixture `refused: index roles`, a Date index with no rule, which at `test-data-v21` answers `verifiedSat`, the profile gate taking an input still refused under `indexRoles` instead, such as a keyed read beside a Date key; and every earlier admission test whose refused input is a nomination of a kind this profile admits, such as FC3's temporal, Boolean, Confirm, leading-zero Number or custom-typed index.
 
 The handback reports:
 - per control, each answer and its explanation, with its constraints fixed by admission, or its witness;
 - the mutation kill table;
 - per admission test of `profile` and `refused`, an input it admits and one it refuses;
 - the inputs an interpreter correction changed from their `test-data-v20` answer;
-- per SPEC entry of `spec-delta`, the interpreter's agreement or correction;
+- per SPEC entry of `spec-delta`, the interpreter's agreement or correction, and for `SPEC-2026-11-20-01` the a12-dmkits revision whose KF669 row and `CustomTestRangeLawsTest` test name no longer state `uniqueIndex` beside a rejection;
 - a public API change, as an observation;
 - any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
 
