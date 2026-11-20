@@ -496,6 +496,27 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the contradiction controls are `CD3M`, `CDRU`, `CThreeU` and `CSpellPairU`, the witness control `CDUS`, and the refusal control `PJoinDeep`, all of the [depth capture](sources/fc3c-index-key-probes.md#src-fc3c-depth) and locked by [`IndexDepthLocks`](../A12Kernel/Reference/Dm/IndexDepthLocks.lean); `PJoinDeep`'s rows are locked as Lean's account, no lock deciding a profile refusal. The witness controls `PRootN` of the [root capture](sources/fc3c-index-key-probes.md#src-fc3c-root) and `PSpellInner` of the [spelling capture](sources/fc3c-index-key-probes.md#src-fc3c-spellings), refusal controls of earlier profiles, carry no rule; `PRootN` is model-checked only, its answer resting on [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and gate 2's replay.
 
+<a id="fc3c-index-kinds"></a>
+## FC3c index key kinds: `test-data-v21`
+
+- `profile`: `test-data-v21` is `test-data-v20`, [FC3c nominations at any depth](#fc3c-index-depth)' profile, with Q1 and Q2 admitting a model whose index nominations `test-data-v20` admits but for their key kinds, each key being a String, Enumeration or Number, a Number allowing leading zeros included, a Date, Time, DateTime, date range or date fragment of any format [FC2](#fc2-dates-and-times) admits, a Boolean, a Confirm, or a custom type [FC9](#fc9-callbacks)'s registry declares. Such a model is "new" here when it holds a nomination of a kind `test-data-v20` refuses. Every other `indexRoles` refusal stays, and a model `test-data-v20` admits keeps its answer.
+  - `numbering`: should another request take `test-data-v21` first, this profile takes the next free number and builds on that request's profile: every `test-data-v20` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v21` the next free number.
+- `checks`: each nomination arms its group kind's checks as [FC3c nominations at any depth](#fc3c-index-depth)' `checks` states, whatever its key kind. Two keys are equal for the uniqueness check when their stored texts are equal, but for a Number, a Number allowing leading zeros included, whose keys are equal when their values are, as [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) states. A key the formal check or its registered validator rejects meets no uniqueness check, and a Confirm key is either `true` or formally invalid ([kinds](sources/fc3c-index-key-probes.md#src-fc3c-kinds), [kind controls](sources/fc3c-index-key-probes.md#src-fc3c-kind-controls)).
+- `measured`: one format of each temporal kind, a Boolean, a Confirm, a leading-zero Number at scale `0` and `2`, and a custom type with one registered pattern, each on a repeatable group below a non-repeatable root. Other formats, a fixed nomination of these kinds, two texts of one value in a non-Number kind, which one format makes rare, and a custom key's line-break spelling are assumed to compare by text alike, **unverified**.
+- `refused`: in a new model, these keep or draw the `indexRoles` refusal, the `modelCheck` and `nestedRepetition` refusals preceding it as in `test-data-v20`:
+  - a keyed read of any nomination;
+  - a non-empty `sValue` on any nomination;
+  - a computation;
+  - a rule touching two repeatable groups neither of which lies inside the other, under [FC3c second index nominations](#fc3c-index-second)' touching definition, whatever its shape;
+  - in Q3, the model itself.
+
+  These have no owner yet. Any other refusal later in the order than `indexRoles` now answers a new model, as the proposal's `changed` states.
+- `wire`: as [FC3c nominations at any depth](#fc3c-index-depth)' `wire`.
+- `partial`: as [FC3c nominations at any depth](#fc3c-index-depth)' `partial`, so a model this profile now admits draws the first refusal later in the order under a partial call, `partialOutsideFragment` where no other precedes it.
+- `constraints`: each index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s; a kind's formal domain and a custom type's registered validator are no constraints. Each contradiction control's every removal passes the model check, as the capture's `model-check.json` records, and this profile's admission, so no constraint is fixed by admission.
+- `world`: as [FC2](#fc2-dates-and-times)'s, with [FC9](#fc9-callbacks)'s registry.
+- `controls`: the contradiction controls `CKDate`, `CKTime`, `CKDateTime`, `CKRange`, `CKFrag`, `CKBool`, `CKConfirm`, `CKLz` and `CKCustom` and the witness control `CKBoolS` of the [kind-control capture](sources/fc3c-index-key-probes.md#src-fc3c-kind-controls), with the [kinds capture](sources/fc3c-index-key-probes.md#src-fc3c-kinds)' rows, locked by [`IndexKindLocks`](../A12Kernel/Reference/Dm/IndexKindLocks.lean).
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -595,6 +616,8 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | a second nomination beside an FC3c `root` nomination, in Q1 and Q2 | admitted, `test-data-v20` | FC3c `depth` |
 | any number of nominations at any placement, a spelled one among them, in Q1 and Q2 | admitted, `test-data-v20` | FC3c `depth` |
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `depth` model, and Q3 over one | refused | none yet; a touching rule FC3c `joins` |
+| Date, Time, DateTime, date-range, date-fragment, Boolean, Confirm, leading-zero Number and custom-typed index keys, in Q1 and Q2 | admitted, `test-data-v21` | FC3c `kinds` |
+| `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `kinds` nomination, and Q3 over one | refused | none yet |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
 | relative requiredness | admitted, `test-data-v6` | FC5 |
