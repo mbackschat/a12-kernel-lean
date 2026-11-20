@@ -1,6 +1,6 @@
 # FC3c second: two index nominations in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `second` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `second` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the fourth, blocker-free dry run, to the owners of touching rules and of Q3, the starred-read premise and the sibling-key assumption, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -23,7 +23,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short, the contract deciding where this is shorter:
 - A model whose nominations are exactly one pair is admitted: a repeatable group directly below the root with a fixed group directly inside it, two fixed groups directly inside one unindexed repeatable group, or two repeatable groups directly below the same root; each written by its field's name, the model otherwise within FC3's `fragment` but for its count of nominations on or below a repeatable group and a `nested` pair's indexed parent. A Number key is assumed to arm as the measured String and Enumeration keys do, **unverified**.
-- Each nomination arms its own group kind's checks within its own group: a fixed nomination's key is checked for presence only, and two repeatable siblings' keys for uniqueness each within its own group, even when the key fields share a name.
+- Each nomination arms its own group kind's checks within its own group: a fixed nomination's key is checked for presence only, and two repeatable siblings' keys for uniqueness each within its own group, measured where the key fields share a name, key fields named apart assumed alike, **unverified**.
 - Beside a pair a keyed read, a default, a computation, a rule touching two unnested repeatable groups, its declaring group, error target and unstarred reads lying at or below both, a read of such a group itself included, and Q3 are refused; two or more nominations on or below a repeatable group other than exactly a listed pair, a spelled nomination beside another and a pair beside a `test-data-v15` placement keep their `test-data-v16` refusal, and a model `test-data-v16` admits keeps its answer.
 
 ## Responsibilities
@@ -94,4 +94,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-A third nomination, any pair `pairs` does not list, a spelled nomination beside another and a pair beside a `test-data-v15` placement (FC3c `depth`), a rule touching both groups of a `repeatable siblings` pair (FC3c `joins`), Q3 over a `repeatable siblings` pair (FC1b `joins`), any other touching rule beside a pair, a keyed read, default or computation beside a pair and Q3 over another pair (no owner yet), a nomination under a partial call (FC10b), FC3c's `root`, `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
+A third nomination, any pair `pairs` does not list, a spelled nomination beside another and a pair beside a `test-data-v15` placement (FC3c `depth`), a rule touching both groups of a `repeatable siblings` pair and no other repeatable group (FC3c `joins`), Q3 over a `repeatable siblings` pair (FC1b `joins`), any other touching rule beside a pair, a keyed read, default or computation beside a pair and Q3 over another pair (no owner yet), a nomination under a partial call (FC10b), FC3c's `root`, `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
