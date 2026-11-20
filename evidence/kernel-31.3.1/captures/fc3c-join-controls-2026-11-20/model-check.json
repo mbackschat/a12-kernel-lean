@@ -189,6 +189,90 @@
    "model": "JStrS.json",
    "valid": true,
    "codes": []
+  },
+  {
+   "model": "JCmpOuterU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JCmpOuterU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JCmpPartnerU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JCmpPartnerU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKBoolU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKBoolU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKDateU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKDateU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKEnumU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKEnumU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKNumU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKNumU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
   }
  ]
 }

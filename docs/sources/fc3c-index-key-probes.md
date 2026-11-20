@@ -199,14 +199,14 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 <a id="src-fc3c-join-controls"></a>
 #### On kernel 31.3.1 comparison leaves and Number, Date, Boolean and Enumeration keys alone reject every document a few rules allow, measured 2026-11-20
 
-- `producer`: as [the join-leaf capture](#src-fc3c-join-leaves)'s; thirty-six requests of 193 rows, both engines agreeing on every row, `source.state: CLEAN`; all thirty-six models pass `dmtool model check`.
+- `producer`: as [the join-leaf capture](#src-fc3c-join-leaves)'s; thirty-six requests of 193 rows, both engines agreeing on every row, `source.state: CLEAN`; all thirty-six models pass `dmtool model check`, while each of the twelve check-only models removing one sibling's index declaration from a contradiction control fails it, `MVK_ERROR_FIELD_NO_INDEX` for `R1` and `MVK_NO_WILDCARD` for `R2`, all recorded in the capture's `model-check.json`.
 - `models`: the join-leaf capture's siblings, `P` holding a String `Z` its rules report on, each rule in `P` ending `Or FieldFilled(Z)`.
   - `JCmpOuterU`: `J`, `[N] > [/P/R2/N]`, and `Pos`, `FieldFilled(N) And [N] <= 0`, in `R1`, with `NeedN`, `NumberOfFilledFields(/P/R1*/N) < 1`, and `NoR2`, `NumberOfFilledGroups(/P/R2*) > 0`.
   - `JCmpPartnerU`: `J` in `R1` and `Neg`, `FieldFilled(N) And [N] >= 0`, in `R2`, with `NeedN` over `R2` and `NoR1`.
   - `JStrS`: `J`, `[V] != [/P/R2/V]`, with `NeedV` over `R1` and `NoR2`.
   - `JKNumU`, `JKDateU`, `JKEnumU` and `JKBoolU`: the presence `J` with `Pin1` and `Pin2` holding each side's key at one value (`5`, `2020-01-02`, `A`, `true`), a Number or Date pin guarded by `FieldFilled(K)`, and `NeedV1` and `NeedV2` asking a filled `V` on each side; `JKNumU`'s `R2` key has two fraction digits at least and at most. `JKDateFmtS` is `JKDateU` with `R2` at `dd.MM.yyyy`, with no removals.
-  - each contradiction control comes with one model per removal of a rule.
+  - each contradiction control comes with one model per removal of a rule, and two check-only models, `-without-R1Idx` and `-without-R2Idx`, per removal of a sibling's index declaration.
 - `runtime`: each contradiction control rejects every row and each removal accepts one; `JKNumU`'s `5` beside `5.00` fires `J` twice, once per rendered token. `JStrS` accepts an `R1` row with no partner, and `JKDateFmtS` the same day in both formats.
 - `local`: [`IndexJoinWideLocks`](../../A12Kernel/Reference/Dm/IndexJoinWideLocks.lean) agrees with every row's codes and acceptance.
-- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/MANIFEST.sha256) SHA-256 `f2fe0d77827813a468b8890b20aa885e12cd6c6aaa19769341d043486ea07a81`.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/MANIFEST.sha256) SHA-256 `b804b0ae0b1b34828f11b0a100802b38d0234224e3c7d278cf34bb2b2b543e46`.
 - `limits`: validation only.
