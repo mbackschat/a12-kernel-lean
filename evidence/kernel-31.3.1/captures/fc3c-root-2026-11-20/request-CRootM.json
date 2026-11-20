@@ -1,0 +1,45 @@
+{
+ "model": "CRootM.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "P": [
+     {
+      "V": "w"
+     }
+    ]
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": [
+     {
+      "K": "k"
+     }
+    ]
+   }
+  },
+  {
+   "name": "wk",
+   "documentInline": {
+    "P": [
+     {
+      "K": "k",
+      "V": "w"
+     }
+    ]
+   }
+  }
+ ]
+}

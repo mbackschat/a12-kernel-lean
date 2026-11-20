@@ -1,0 +1,46 @@
+{
+ "model": "CRootS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": [
+     {
+      "K": "A"
+     },
+     {
+      "K": "B"
+     }
+    ]
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": [
+     {
+      "K": "A"
+     },
+     {
+      "K": "A"
+     }
+    ]
+   }
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": [
+     {
+      "K": "A"
+     }
+    ]
+   }
+  }
+ ]
+}

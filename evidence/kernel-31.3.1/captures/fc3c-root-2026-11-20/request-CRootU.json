@@ -1,0 +1,50 @@
+{
+ "model": "CRootU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": [
+     {
+      "K": "A"
+     }
+    ]
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": [
+     {
+      "K": "A"
+     },
+     {
+      "K": "A"
+     }
+    ]
+   }
+  },
+  {
+   "name": "twoV",
+   "documentInline": {
+    "P": [
+     {
+      "V": "v"
+     },
+     {
+      "V": "w"
+     }
+    ]
+   }
+  }
+ ]
+}

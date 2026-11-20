@@ -110,6 +110,7 @@ import A12Kernel.Reference.Dm.IndexSampleControlLocks
 import A12Kernel.Reference.Dm.IndexSpellingLocks
 import A12Kernel.Reference.Dm.IndexSecondLocks
 import A12Kernel.Reference.Dm.IndexJoinLocks
+import A12Kernel.Reference.Dm.IndexRootLocks
 import A12Kernel.Reference.Dm.PowerScaleRangeLocks
 import A12Kernel.Reference.Dm.FormalDomainLocks
 import A12Kernel.Reference.Dm.SampleFormCompletenessLocks
