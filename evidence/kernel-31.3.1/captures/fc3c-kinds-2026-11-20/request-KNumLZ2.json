@@ -1,0 +1,70 @@
+{
+ "model": "KNumLZ2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "scale",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7"
+      },
+      {
+       "K": "7.00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lzPlain",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "07"
+      },
+      {
+       "K": "7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lzScale",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "07"
+      },
+      {
+       "K": "7.00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lzFrac",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "07.5"
+      },
+      {
+       "K": "7.50"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

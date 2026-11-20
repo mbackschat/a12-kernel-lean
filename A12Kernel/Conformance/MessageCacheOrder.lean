@@ -526,17 +526,12 @@ example : ["testIDNummer", "cacheProbe.reject"].all (fun code =>
     customIndexResult ["TEST"] code == unavailableIndexResult 1 code) = true := by
   native_decide
 
-/- Locked: a12-dmkits `CustomTestRangeLawsTest` (`aRejectionBesideADuplicateIndexReportsBothOnEveryRow`) at `1124b523f`, kernel 31.1.1. Two equal rejected index cells still meet the uniqueness check by their stored text, so validation reports `uniqueIndex` beside the rejection on both rows, under `testIDNummer` exactly as under an ordinary code. The test compares messages only: the cell's population count, absent message key and phase observations are this account's, unmeasured on 31.1.1. -/
+/- Measured on kernel 31.3.1 for an ordinary code (FC3c kinds capture, `KCustom`): a rejected index cell meets no uniqueness check, so two equal rejected keys draw only their rejection, as distinct ones do; `testIDNummer` is one more ordinary code there. The cell's population count, absent message key and phase observations are this account's. -/
 example : ["testIDNummer", "cacheProbe.reject"].all (fun code =>
-    customIndexResult ["TEST", "TEST"] code ==
-      (unavailableIndexResult 2 code).map fun (head, observed, findings) =>
-        (head, observed, findings ++ [.duplicateIndex])) = true ∧
+    customIndexResult ["TEST", "TEST"] code == unavailableIndexResult 2 code &&
+      customIndexResult ["TEST", "OTHER"] code == unavailableIndexResult 2 code) = true ∧
     secondRowFindings ["TEST", "TEST"] = some
-      [.registeredCustomValidation { projectCode := "testIDNummer" }, .duplicateIndex] := by
-  native_decide
-
-/- Unmeasured on 31.1.1. Distinct rejected keys draw no duplicate finding, so the uniqueness scan above is not merely triggered by the rejection. -/
-example : customIndexResult ["TEST", "OTHER"] == unavailableIndexResult 2 "testIDNummer" := by
+      [.registeredCustomValidation { projectCode := "testIDNummer" }] := by
   native_decide
 
 private def topologyModel : FlatModel := {

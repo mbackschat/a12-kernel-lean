@@ -169,7 +169,7 @@ def _root_.A12Kernel.CheckedDocument.carriesFindingAt (input : CheckedDocument m
   | .ok cell => !cell.findings.isEmpty
   | .error _ => false
 
-/-- Project generated mandatory and uniqueness findings only at selected noncomputed operand indexes. A placement that already carries a cached finding keeps it as its one diagnostic, so a duplicate key its validator rejected reports the rejection alone and the call assembles (a12-dmkits `ComputationDiagnosticAssemblyLawsTest` at `1124b523f`, KF669). -/
+/-- Project generated mandatory and uniqueness findings only at selected noncomputed operand indexes. A placement that already carries a cached finding keeps it as its one diagnostic, so a key its validator rejected reports the rejection alone and the call assembles (a12-dmkits `ComputationDiagnosticAssemblyLawsTest` at `1124b523f`). -/
 def preliminaryFindings (plan : CheckedComputationFormalInputPlan model)
     (preliminary : CheckedIndexPreliminary model) :
     List ComputationFormalInputFinding :=

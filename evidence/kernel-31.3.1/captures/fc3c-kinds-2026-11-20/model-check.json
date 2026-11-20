@@ -1,0 +1,74 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KDateDots.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTime.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KDateTime.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRange.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFrag.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBool.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KConfirm.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KNumLZ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KNumLZ2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KCustom.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KCustomRead.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

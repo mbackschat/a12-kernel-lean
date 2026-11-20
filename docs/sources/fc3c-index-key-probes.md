@@ -154,3 +154,18 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexDepthLocks`](../../A12Kernel/Reference/Dm/IndexDepthLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/MANIFEST.sha256) SHA-256 `904e124bd4e412e2c432505a2403401dd02f692d019ae47df1b453268791d25d`.
 - `limits`: validation only; String and Enumeration keys; one repeatable level.
+
+<a id="src-fc3c-kinds"></a>
+#### On kernel 31.3.1 an index key of every kind meets the uniqueness check by its stored text, a Number by its value, and a rejected key not at all, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; twelve `:adapter:kernelProbe` requests of 37 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`, runtime 31.3.1; all twelve models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: a non-repeatable root `P` holding a repeatable `R` of three slots nominating its `K` beside a String `V`, each row writing two rows of `R`.
+  - `K` is a Date at `yyyy-MM-dd` (`KDate`) and at `dd.MM.yyyy` (`KDateDots`), a Time at `HH:mm:ss`, a DateTime, a date range at `yyyy-MM-dd` with separator `/`, a date fragment at `yyyy-MM`, a Boolean, a Confirm, and a Number allowing leading zeros at `maxFractionalDigits` `0` (`KNumLZ`) and `2` (`KNumLZ2`).
+  - `KCustom`: a custom type `Code` of `minLength` 3 whose request registers the pattern `[A-Z]{2}[0-9]`; `KCustomRead` drops the length and adds `Readable`, `FieldFilled(K)`, in `R`, reporting on `K`.
+- `runtime`: equal keys draw `uniqueIndex` on both rows and distinct keys nothing.
+  - Temporal, Boolean and Confirm keys compare by their text: a Boolean `"true"` beside a JSON `true` collides, and `false` twice does too, while a Confirm `false` draws only `feldJaFalsch` and a Confirm beside an empty row `mandatoryField`.
+  - A leading-zero Number compares by value: `007` beside `7`, `007` beside `07`, `0` beside `00`, `7` beside `7.00`, `07` beside `7.00` and `07.5` beside `7.50` collide.
+  - A formally invalid key meets no uniqueness check: a Date `2020-13-45` twice draws `datumFormatFalsch` alone, and equal custom keys the validator rejects draw `customFieldType.pattern` alone, read by `Readable` or not, while `Readable` is suppressed on a duplicated or rejected key and fires on the accepted one beside a rejection.
+- `local`: [`IndexKindLocks`](../../A12Kernel/Reference/Dm/IndexKindLocks.lean) agrees with every row's codes and acceptance after Lean's custom-rejection branch, which kept a rejected key in the uniqueness check, was removed.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-kinds-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-kinds-2026-11-20/MANIFEST.sha256) SHA-256 `eebec64e3c422a136275ebbd9f321888742455ed4db1eca1111b62974fe04f2f`.
+- `limits`: validation only; one text per value in each non-Number kind, so whether two texts of one value collide there is unmeasured; one rejection code.

@@ -1,0 +1,70 @@
+{
+ "model": "KBool.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": true
+      },
+      {
+       "K": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": true
+      },
+      {
+       "K": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "falses",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": false
+      },
+      {
+       "K": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "strTrue",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "true"
+      },
+      {
+       "K": true
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

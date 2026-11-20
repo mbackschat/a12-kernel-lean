@@ -1,0 +1,60 @@
+{
+ "model": "KCustomRead.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "AB1"
+      },
+      {
+       "K": "AB1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rejected",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "xx1"
+      },
+      {
+       "K": "xx1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mixed",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "AB1"
+      },
+      {
+       "K": "xx1"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]{2}[0-9]"
+  }
+ }
+}

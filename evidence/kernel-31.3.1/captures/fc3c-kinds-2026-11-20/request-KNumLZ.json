@@ -1,0 +1,85 @@
+{
+ "model": "KNumLZ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "lzPlain",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "007"
+      },
+      {
+       "K": "7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lzLz",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "007"
+      },
+      {
+       "K": "007"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lzOther",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "007"
+      },
+      {
+       "K": "07"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "plain",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7"
+      },
+      {
+       "K": "7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "zeros",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "0"
+      },
+      {
+       "K": "00"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

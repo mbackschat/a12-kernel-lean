@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-20-01"></a>
+### SPEC-2026-11-20-01 — A rejected index key meets no uniqueness check, and every key kind's identity is its stored text but Number's value, measured
+
+- `status`: pending
+- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique).
+- `delta`: Replaces the statement that two equal keys a registered custom validator rejects draw `uniqueIndex` beside the rejection on every row: on kernel 31.3.1 they draw only the rejection, read by a rule or not. Adds that a temporal, date-range, date-fragment, Boolean or Confirm key meets the check by its stored text, and a Number key allowing leading zeros by its value.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [kinds](sources/fc3c-index-key-probes.md#src-fc3c-kinds). a12-dmkits' interpreter at `35bcbe2cd64a2620b878ac19926661b99fa414f4` already excludes a formally invalid key from index identity (`FormalResultCache.participatesInIdentityAt`), while its KF669 table row and the name of `CustomTestRangeLawsTest.aRejectionBesideADuplicateIndexReportsBothOnEveryRow` state the replaced account; whether kernel 31.1.1 differed is unmeasured.
+- `acceptance`: a12-dmkits' KF669 row and that test's name no longer state `uniqueIndex` beside a rejection on kernel 31.3.1, and its interpreter agrees with the capture's 37 rows.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-19-04"></a>
 ### SPEC-2026-11-19-04 — Every index placement and spelling arms its own group kind's checks, and a repeatable root's index alone is admitted, measured
 
