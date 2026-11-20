@@ -1,6 +1,6 @@
 # FC3c keyed value comparisons and group presences over further key kinds in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the keyed-leaf request of item FC3c's `kinds` of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), to be sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the keyed-leaf request of item FC3c's `kinds` of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T162240Z-fc3c-keyed-kind-leaves` at `e4865dc7db3d0fb114403c1f0b5da452ae4e352e`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
