@@ -659,6 +659,26 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `constraints`: the declared pattern, kind `pattern` at the String field's expanded path and removed with its pattern message, is a removable member of `PatDeclU` and `PatAsciiU` and fixed by admission in `PatFvn`, whose number read the model check refuses without it.
 - `controls`: the [pattern-control](sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls), [review](sources/kernel-31-calibration-probes.md#src-fc8-pattern-review) and [composition](sources/kernel-31-calibration-probes.md#src-fc8-pattern-compositions) captures, locked by [`PatternControlLocks`](../A12Kernel/Reference/Dm/PatternControlLocks.lean); `PatCompV`'s validation alone isolates a pattern precondition, since the generator runs no computation.
 
+<a id="fc7d"></a>
+## FC7d computation-table shapes
+
+Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1b](#fc1b) leave it, by shapes FC7's and FC8's profiles admit in authored rules; Q3's `table`, `question`, `level`, `operands` and `result` stand, each sub-contract's `level` adding its forms' readings. The requests' order and state are in [the programme](PLAN.md#q2-full-coverage-programme).
+
+<a id="fc7d-scalar"></a>
+### `scalar`
+
+- `operators`: in a table's preconditions and operations, and in a computed operand's table, transitively, Q3 admits the field forms `AbsValue(F)`, `RoundDownValue(F[, n])`, `RoundUpValue(F[, n])` and `RoundAccountingValue(F[, n])` over a Number field, and `FieldValueAsNumber(F)` and `FieldValueAsNumber(F -> C)` over an Enumeration field, `F` a plain read of a field by absolute or relative path, with no star, key, `$` mark or category read, that the table may read as `[F]` at that place under Q3's admission; a form inside a `Having` filter or a `SumOfTerms` term, or over any other read, keeps its refusal.
+- `level`: a field form reads as its operation form over `[F]`, `Abs`, `RoundDown`, `RoundUp` and `RoundAccounting` with the same places, omitted places being 0 ([spec/04](../spec/04-numbers-and-decimals.md)); `FieldValueAsNumber` reads a stored token as the number it spells, and with `-> C` the token's value in the category `C`, as [spec/04 §4.5](../spec/04-numbers-and-decimals.md#45-number-valued-sources) and its [spec/14 row](../spec/14-operator-reference.md#coercions) states. An empty or absent `F` reads 0 under each, by its spec/14 N cell; a computed `F` reads its outcome as Q3's `operands` states, a clean no value as empty and poison, a rejected attempt included, aborting the scan by its C cell. As an operation, the value is fitted to the target as any Number operation's ([spec/09 §4.3](../spec/09-computations.md#43-number-string-enumeration-and-custom-targets)), so an empty source computes a filled 0.
+- `measured`: the [scalar capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-scalar)'s cells; beyond them each reading is assumed alike, **unverified**:
+  - places: one place read and floored at by `RoundDownValue` in a precondition; omitted places read as 0 by `RoundDownValue` here and by the three roundings in `QValue`'s operations; `RoundUpValue` and `RoundAccountingValue` otherwise at 0 places only, and every operation at 0 or omitted places;
+  - absent source: 0 in a precondition and a filled 0 as an operation, under every form; a present-empty Number under the field forms by [`QValue`](sources/kernel-31-calibration-probes.md#src-q3b-computation-table-classes), a present-empty Enumeration under `FieldValueAsNumber` unmeasured;
+  - computed source: poison under `AbsValue`, `RoundAccountingValue` and the stored `FieldValueAsNumber`, a clean no value under `AbsValue` and the stored `FieldValueAsNumber`, a value under the stored `FieldValueAsNumber`; every other form over a computed source unmeasured;
+  - fitting: a result past its target's bound rejected under `RoundUpValue` only;
+  - tokens: unsigned integers only; a signed or decimal token and a category over a computed Enumeration are unmeasured;
+  - placement: every table and operand at a non-repeatable root; in a row's table unmeasured.
+- `refused`: `FieldValueAsNumber` over a String field, whose numeric declaration is a pattern, follows FC7d's `patterns`; a starred operand draws the Kernel model check's refusal; every other construct keeps Q3's refusal as the requests before this one leave it.
+- `controls`: `QScalar` of the [scalar capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-scalar), locked by [`ComputationTableScalarLocks`](../A12Kernel/Reference/Dm/ComputationTableScalarLocks.lean).
+
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
 
@@ -732,7 +752,8 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | global role | admitted, `test-data-v6` | FC6 |
 | operator shapes, `DateRange` constructor, `ValueAsDate` | admitted, `test-data-v7` | FC7 |
 | `nestedPowerBase` | refused | FC7c |
-| FC7's shapes and FC8's pattern conditions in Q3 | refused | FC7d |
+| the field forms and `FieldValueAsNumber` over an Enumeration, over a plain read outside filters and terms, in Q3 | admitted, FC7d [`scalar`](#fc7d-scalar) | FC7d |
+| FC7's other shapes and FC8's pattern conditions in Q3 | refused | FC7d |
 | patterns in the fragment | admitted, `test-data-v8` | FC8 |
 | `patternOutsideFragment` | refused | FC8b |
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
