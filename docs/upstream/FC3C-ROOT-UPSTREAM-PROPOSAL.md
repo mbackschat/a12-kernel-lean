@@ -1,6 +1,6 @@
 # FC3c root: an index on a repeatable root in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `root` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `root` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the fifth, blocker-free dry run, to the exception's members and its admission tests, the retired `placements` mutant, the created-empty kill and the `nestedRepetition` condition, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -61,7 +61,7 @@ In short, the contract deciding where this is shorter:
    - Encoding: the root's uniqueness check left out or confined to one instance: killed by `CRootU`.
    - Encoding: the root's mandatory check left out: killed by `CRootM`.
    - Encoding: the root's checks armed as a fixed group's, mandatory only where content lies and no uniqueness: killed by `CRootU`.
-   - Encoding: a created-empty instance's mandatory check left out: expected to be killed by `CRootU`, two created-empty instances satisfying `Two` by [spec/02 §A.4.8](../../spec/02-logic-and-formal-errors.md#a48-numberoffilledgroups)'s row count, which is unmeasured on a repeatable root read from another root, **unverified**; the handback reports whether it was.
+   - Encoding: a created-empty instance's mandatory check left out: expected to be killed by `CRootU`, two created-empty instances satisfying `Two` by [spec/02 §A.4.8](../../spec/02-logic-and-formal-errors.md#a48-numberoffilledgroups)'s row count, which is unmeasured on a repeatable root read from another root, **unverified** at the Kernel; the kill rests on the generator counting rows as spec/02 states, so a surviving mutant is a defect the handback reports.
    - Explanation's constraint classification: the root's index declaration classified as fixed: killed by the explanations of `CRootU` and `CRootM`, each of which names it and lists no constraint fixed by admission.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
@@ -74,7 +74,7 @@ In short, the contract deciding where this is shorter:
 
 The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, `placements`, `spellings`, `second` and `joins`, FC3c `pointers` if landed, Q3 and every FC1b request landed by then.
 
-From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v19` admits is excepted and answers as this request states; across the sent requests' gate tables these are `placements`' `PRoot` row, which at `test-data-v19` answers `verifiedSat` under both operations, as gate 1 states, its mutant admitting a repeatable root's nomination, whose kill `PRootN` takes here, and any `placements` admission test whose refused input is a sole nomination on a repeatable root.
+From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v19` admits is excepted and answers as this request states, an excepted admission test taking a refused input outside the profile, such as `PRootN`'s. These include `placements`' `PRoot` row, which at `test-data-v19` answers `verifiedSat` under both operations, as gate 1 states; its mutant admitting a repeatable root's nomination, which `test-data-v19` retires, its seam taken by this request's mutant admitting a second nomination, killed by `PRootN`; and every earlier admission test whose refused input is a sole nomination on a repeatable root, FC3's arm refusing one among them.
 
 The handback reports:
 - per control, each answer and its explanation, with its constraints fixed by admission, or its witness;
