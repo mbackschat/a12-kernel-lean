@@ -136,14 +136,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-17-01"></a>
 ### SPEC-2026-11-17-01 — An operand list is scanned in authored order, one star after the other, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/02 A.4.1](../spec/02-logic-and-formal-errors.md#a41-operand-expansion)'s operand-list paragraph.
 - `delta`: Adds that a computation's field list is one stream in authored order, each operand's cells completed before the next's, a star's in row order and a filtered star's kept rows only, so two stars over one group are read star by star rather than row by row, a third operand and an unfiltered star after a filtered one included, that `FieldsNotCollectivelyFilled`'s and `NotExactlyOneFieldFilled`'s second scans restart the stream, that the operators reading every cell reach every kept cell in either order, and that under a declared-range scan a star's missing declared slots follow its own rows, before the next operand.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [star-list tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-lists) and the [star-operator tables](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-operators)' `lists` row.
 - `acceptance`: a12-dmkits' interpreter agrees with the star-list capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `a11e8dfadc4f54766782f7e26a2724d2228e2776`, its evidence at `dd333260557c7f249258452b5e79d26611851426`.
+- `disposition`: the interpreter at `c2c2d08918f13281d637347b00f1b675a3e4b21d` agrees on all 140 rows of the star-list capture and all 428 of the star-operator capture, computed outcomes, operand errors and validation codes ([FC1b `star-operators` and `lists` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-20c)).
 
 <a id="spec-2026-11-15-05"></a>
 ### SPEC-2026-11-15-05 — A computed `SumOfTerms` reads a row's term only where its filter keeps the row, measured

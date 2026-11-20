@@ -2,6 +2,16 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-20c"></a>
+## Reviewed the 2026-11-20 joint FC1b `star-operators` and `lists` handback: Q3 over star operators and ordered field lists passes gates 1 to 4 and every witness holds under the Kernel and Lean
+
+- `source`: Peer handback `a12-dmkits-agent-20261120T145411Z-fc1b-star-lists-final-handback`, posted on the owner's agent channel, with its owner copy, SHA-256 `40e90c43fac48e232c070d61b7016749f92c0e880a18ac97d0ea0a2ded203dac`, and its raw archive, SHA-256 `75b73804de4816433fde3e8e91e2bb0e28a63a31b0d18153d42469d6f3be41f6`, run manifest SHA-256 `e530007c4fddbe2307fdef7aefb140a7b8a51d8c2791c01040cfe3b9769ae0a2`, both manifests verified, kept as no file here.
+- `revision`: a12-dmkits `a11e8dfadc4f54766782f7e26a2724d2228e2776`, read with `git` only, with the interpreter pinned at `c2c2d08918f13281d637347b00f1b675a3e4b21d`. The evidence commit `dd333260557c7f249258452b5e79d26611851426`, its child, adds the compact evidence, manifest verified and each file equal to its archive member, and two documentation files, and changes no code. Every Q3 result names the contract a12-kernel-lean `ed8552652346a3b7a42d62d986a2af38289026cc`, the `lists` request's pin, which supersedes the `star-operators` request's refusal of mixed field lists.
+- `answers`: all 234 `star-operators` answers equal its request's table for its 39 targets of `QStarOps`, and all 426 `lists` answers equal its request's table for the 71 targets of `QStarLists`, `QStarSlots` and `QStarOps`' `Mix` tables. The six named refusals, `FiltMoreKeepFirstT`, `FiltMoreKeepLastT` and their `Alt1` and `Alt1S` fields, are refused under `computationConstruct` and every other target is admitted, as the run's `ComputationListInventoryTest`, exiting 0, asserts.
+- `oracle`: kernel 31.3.1, both strategies, re-run here for the 95 distinct witness documents on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each draws no validation message, both engines agree, and Lean's answers over each witness show all 412 claims, `WMinMaxT`'s at its named row.
+- `gates`: gate 3's interpreter outcomes equal this repository's captured artifacts, unchanged since the pin, on `QStarLists`' 121, `QStarSlots`' 19 and `QStarOps`' 428 rows, computed outcomes, operand errors and validation codes alike. Each of the 53 `star-operators` and 47 `lists` mutants changes a control answer, each seam the requests name killed by its named controls.
+- `adopted`: SPEC-2026-11-17-01 is accepted; no semantic change here.
+
 <a id="src-inbound-2026-11-20b"></a>
 ## Reviewed the 2026-11-20 FC1b `filters` handback: Q3 over computation filters passes gates 1 to 4 and every witness holds under the Kernel and Lean
 
