@@ -1,0 +1,46 @@
+{
+ "model": "CTwoNestS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {
+        "K2": "A"
+       }
+      },
+      {
+       "K": "b",
+       "N": {
+        "K2": "A"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": {
+        "K2": "A"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

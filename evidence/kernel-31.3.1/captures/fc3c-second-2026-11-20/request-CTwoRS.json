@@ -1,0 +1,39 @@
+{
+ "model": "CTwoRS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A"
+      }
+     ],
+     "R2": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "onlyR1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
