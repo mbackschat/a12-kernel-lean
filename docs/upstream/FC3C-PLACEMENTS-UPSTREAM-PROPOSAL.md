@@ -1,6 +1,6 @@
 # FC3c placements: index placements in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `placements` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted. The wording fixes after the seventh, blocker-free dry run, to the profile-name fallback, the fixed nomination's key-kind assumption, gate 3's number reading and two citations, are unreviewed until the handback.
+> **Status:** temporary upstream proposal, the `placements` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T003739Z-fc3c-placements` at `201cb7bc62c0636cf577f9b6e50605c24d6a1189`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted. The wording fixes after the seventh, blocker-free dry run, to the profile-name fallback, the fixed nomination's key-kind assumption, gate 3's number reading and two citations, are unreviewed until the handback.
 
 ## Request
 
