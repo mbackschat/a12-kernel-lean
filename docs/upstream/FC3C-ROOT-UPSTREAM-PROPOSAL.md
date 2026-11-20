@@ -20,9 +20,9 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Evaluation rows | the requests gate 3 names | `IndexRootLocks` and `IndexSampleControlLocks` for codes and acceptance; the captured Kernel artifacts for referenced fields and addresses |
 
 In short, the contract deciding where this is shorter:
-- A model whose only nomination is declared on a repeatable root group itself, written by its field's name and of FC3's kinds, is admitted; a Number key is assumed to arm as the measured String and Enumeration keys do, **unverified**.
+- A model whose only nomination is declared on a repeatable root group itself and otherwise meets FC3's `fragment` is admitted; a Number key is assumed to arm as the measured String and Enumeration keys do, **unverified**.
 - The nomination arms a repeatable group's checks across the root's instances: each instance holding content or created empty needs a key, and instances sharing a key draw the uniqueness check.
-- A second nomination anywhere, a keyed read of the root, a default, a computation and Q3 draw `indexRoles`; every other shape stays refused as `test-data-v18` refuses it in the same model without the root's nomination, under its own feature.
+- A second nomination anywhere, a keyed read of the root, a default, a computation and Q3 draw `indexRoles`, a shape the model check refuses keeping `modelCheck`; a repeatable group inside the root keeps `nestedRepetition`, and any other refusal later in the order than `indexRoles` now answers.
 
 ## Responsibilities
 
@@ -66,7 +66,7 @@ In short, the contract deciding where this is shorter:
    - a created-empty instance's mandatory check, which `PRoot`'s rows measure but no control forces;
    - the refusals of a keyed read of the root, a default, a computation and Q3: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a root nomination, and field and entity fillability over one, such as `--field /P/K`, which no gate here answers;
-   - the refusal a partial call now draws, `partialOutsideFragment` in place of `indexRoles`, and a refusal later in the order than `indexRoles` that now answers a model holding a root nomination, such as `root-iteration`'s: the handback names an admission test of each;
+   - the refusal a partial call now draws, `partialOutsideFragment` in place of `indexRoles`, and a refusal later in the order than `indexRoles` that now answers a model holding a root nomination, such as `root-iteration`'s `contentFreeRepeatableRoot`: the handback names an admission test of each;
    - the witness of `CRootU` without its index, which may be two instances created empty and counted by `Two` from the second root, a count the capture measures only on keyed instances: **unverified**, and replayed by gate 2.
 
 ## Handback
