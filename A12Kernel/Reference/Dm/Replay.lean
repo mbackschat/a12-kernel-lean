@@ -118,8 +118,7 @@ private def compareReferences (lean kernel : List ObservedReferences) : RuleStat
 message-cache inputs of full validation for selected operands, and compare them as sets. Full validation's
 inputs and its message-cache inputs depend on the document alone, so the caller builds them once per document
 (`input`, `documentInputs`); built per rule they were most of a replay's time (2026-11-16). -/
-@[no_expose] def replayReferences (model : FlatModel) (document : CheckedDocument model)
-    (rule : CheckedResolvedValidationRule model) (fired : List (Env × FlatRuleMessage))
+@[no_expose] def replayReferences (model : FlatModel) (rule : CheckedResolvedValidationRule model) (fired : List (Env × FlatRuleMessage))
     (kernel : List ObservedReferences) (input : Option (FullValidationInput model))
     (documentInputs : Option MessageReferenceInputs) : RuleStatus :=
   let repetitionAt := (input.bind (rule.fullRowsAndRepetitionResultsFrom · |>.toOption)).map
@@ -290,7 +289,7 @@ through `registry`, the host's factories. -/
             let references := match checked', fired with
               | .parallel parallel, _ => some (replayParallelReferences model.flat document parallel
                   (referencesAt.get key) (some world) registry input)
-              | .ordinary ordinary, some fired => some (replayReferences model.flat document ordinary fired
+              | .ordinary ordinary, some fired => some (replayReferences model.flat ordinary fired
                   (referencesAt.get key) input (input.bind (·.references.get.toOption)))
               | .ordinary _, none => none
             { rule, status := .matched, references }
