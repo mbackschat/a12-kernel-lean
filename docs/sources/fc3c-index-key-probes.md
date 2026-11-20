@@ -79,3 +79,15 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-placement-content-2026-11-20/MANIFEST.sha256) SHA-256 `9d208aec0b8a787921d116a63b5bcc24ccf6a328b4e2451c25ad6f7d73993c72`.
 - `limits`: validation only; String keys but `PDeepRNum`'s; no rule; a key's scale reaches the Kernel through the instrument's reading of the request's JSON number, which keeps the written scale, as its `KernelProbeDocumentFidelityTest` checks at `5.00`.
+
+<a id="src-fc3c-spellings"></a>
+#### On kernel 31.3.1 a path-spelled nomination arms the checks of its group's own field its last segment names, wherever the path lands, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; 15 `:adapter:kernelProbe` requests of 61 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 15 models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`:
+  - `PPathN` nominates `../N/K` on a fixed `N` below the root, `PPathUN` `./K` on a fixed `N` inside an unindexed repeatable `U`, `PSpellOut` `../K` on a repeatable `R` below a root that holds a String `K` too, `PSpellDown` `R/K` written in `R` itself, and `PSpellInner` `./K` on a repeatable `R` inside a fixed `F`.
+  - `CPathUpU` asks, by the root rule `Two`, two rows of a repeatable group of two slots nominating `../R/K`, a one-value Enumeration; `CSpellOutU` asks the same of a group nominating `../K` beside a root String `K`; `CPathM` asks content of a fixed `N` below the root nominating `./K`, by `NeedN`, while `KFill` forbids the key. Each `-without-` model removes one rule or the index declaration.
+- `runtime`: every spelling draws the checks of its group's own direct field named by its last segment, as a repeatable or a fixed group's at its placement: `../K` and `R/K` arm `R/K`, a filled root `K` changing nothing, and `PSpellInner` arms `F/R/K` as `PDeepR` arms its unspelled key. Every base control model rejects each row, and each single removal accepts one.
+- `local`: [`IndexSpellingLocks`](../../A12Kernel/Reference/Dm/IndexSpellingLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/MANIFEST.sha256) SHA-256 `de4b007c7dc9c5ff1255cb0c4d9f517034263e444310b42153acefc714f50ed9`.
+- `limits`: validation only; String and Enumeration keys; each model nominates once; the spellings measured are `./K`, `../K`, `../N/K`, `../R/K` and `R/K`.

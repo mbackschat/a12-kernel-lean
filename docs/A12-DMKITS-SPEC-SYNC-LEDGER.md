@@ -38,13 +38,13 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 ## Current queue
 
 <a id="spec-2026-11-19-04"></a>
-### SPEC-2026-11-19-04 — Every index placement arms its own group kind's checks, and a repeatable root's index alone is admitted, measured
+### SPEC-2026-11-19-04 — Every index placement and spelling arms its own group kind's checks, and a repeatable root's index alone is admitted, measured
 
 - `status`: pending
-- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) and [spec/07 §1.5](../spec/07-repetition-and-iteration.md#15-error-field-admission)'s root-group cascade bullets.
-- `delta`: Adds that a nomination arms its own group kind's checks wherever it lies, the repeatable root and the non-repeatable root's own nomination included, independently of a second nomination, that a nomination spelled `./K` or `../R/K` arms `K`'s checks at runtime as spec/01's admission account resolves it, and narrows spec/07's statement that a repeatable root carrying an index draws `MVK_MULTIPLE_INDEX_FIELDS` to the measured model, whose cross-reading chain then holds two indexed groups.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [placement content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content) and [placement controls](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls); the narrowed statement's Kernel 30.8.1 [checkpoint](sources/model-structure-and-declaration-probes.md#src-error-target-declaration).
-- `acceptance`: a12-dmkits' interpreter agrees with the three captures' rows, each under the FC3c request owning its placement: `placements`, `second`, `spellings` and `root`.
+- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [spec/07 §1.5](../spec/07-repetition-and-iteration.md#15-error-field-admission)'s root-group cascade bullets and [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission)'s runtime nomination bullet.
+- `delta`: Adds that a nomination arms its own group kind's checks wherever it lies, the repeatable root and the non-repeatable root's own nomination included, independently of a second nomination, that a path-spelled nomination arms at runtime the checks of its group's own field its last segment names, wherever the path lands, as spec/01's admission account resolves it, and narrows spec/07's statement that a repeatable root carrying an index draws `MVK_MULTIPLE_INDEX_FIELDS` to the measured model, whose cross-reading chain then holds two indexed groups.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [placement content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content), [placement controls](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls) and [spellings](sources/fc3c-index-key-probes.md#src-fc3c-spellings); the narrowed statement's Kernel 30.8.1 [checkpoint](sources/model-structure-and-declaration-probes.md#src-error-target-declaration).
+- `acceptance`: a12-dmkits' interpreter agrees with the four captures' rows, each under the FC3c request owning its placement: `placements`, `second`, `spellings` and `root`.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.
