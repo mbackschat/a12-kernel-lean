@@ -33,7 +33,7 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result for a model that `test-data-v19`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order.
+    - every Q1 and Q2 result that `test-data-v18` answers with `indexRoles` for a model that `test-data-v19`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `indexRoles`; a model a refusal earlier in the order answers, such as `numberProfile` or `modelCheck`, keeps it.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v18` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -63,7 +63,7 @@ In short, the contract deciding where this is shorter:
    - Explanation's constraint classification: the root's index declaration classified as fixed: killed by the explanations of `CRootU` and `CRootM`, each of which names it and lists no constraint fixed by admission.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
-   - a created-empty instance's mandatory check, which `PRoot`'s rows measure but no control forces;
+   - a created-empty instance's mandatory check, which `PRoot`'s rows measure but no control forces: `CRootU` may kill its omission if `Two` counts created-empty instances, **unverified**, and the handback reports whether it did;
    - the refusals of a keyed read of the root, a default, a computation and Q3: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a root nomination, and field and entity fillability over one, such as `--field /P/K`, which no gate here answers;
    - the refusal a partial call now draws, `partialOutsideFragment` in place of `indexRoles`, and a refusal later in the order than `indexRoles` that now answers a model holding a root nomination, such as `root-iteration`'s `contentFreeRepeatableRoot`: the handback names an admission test of each;
