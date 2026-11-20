@@ -240,7 +240,7 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: validation only.
 
 <a id="src-fc3c-keyed-kind-leaves"></a>
-#### On kernel 31.3.1 every keyed-read position selects a temporal, Boolean, Confirm, leading-zero Number or custom key as `FieldFilled` does, and coinciding spellings pair by text, measured 2026-11-20
+#### On kernel 31.3.1 keyed value comparisons and presences select a temporal, Boolean, Confirm, leading-zero Number or custom key as `FieldFilled` does, and coinciding spellings pair by text, measured 2026-11-20
 
 - `producer`: as [the keyed-kind capture](#src-fc3c-keyed-kinds)'s; twelve `:adapter:kernelProbe` requests of 74 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all twelve models pass `dmtool model check`, recorded in the capture's `model-check.json`.
 - `models`: a non-repeatable root `P` holding a String `Z` its rules report on, a field key `Q` and a repeatable `R` of three slots indexed by `K` beside a String `V` and a Number `N`; each rule in `P` ends `And FieldNotFilled(Z)`.

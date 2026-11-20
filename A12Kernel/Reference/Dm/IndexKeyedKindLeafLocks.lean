@@ -10,8 +10,8 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 /-! # FC3c's keyed value comparisons and group presences over further key kinds
 
 The [keyed-kind leaf capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaves-2026-11-20/MANIFEST.sha256) reads a repeatable `R`, indexed by each key kind
-`FC3c kinds` covers, in every keyed position, value comparisons, both field-presence polarities and both group-presence
-polarities, by a literal key and by a root field key `Q`, and pairs an `MMdd` index with a `ddMM` key and a Time index
+`FC3c kinds` covers, in value comparisons, both field-presence polarities and both group-presence polarities, by a
+literal key and by a root field key `Q`, and pairs an `MMdd` index with a `ddMM` key and a Time index
 with a clock-format Date key, whose spellings coincide.
 
 Each row's Kernel codes are compared with Lean's formal findings, the index preliminary's generated
