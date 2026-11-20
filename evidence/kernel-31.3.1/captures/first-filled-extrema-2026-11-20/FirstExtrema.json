@@ -1,0 +1,241 @@
+{
+ "header": {
+  "id": "sample-round",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "sample-round",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Round",
+     "name": "Round",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Round/Reference",
+        "name": "Reference",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Round/Day",
+        "name": "Day",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Round/Spare",
+        "name": "Spare",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Round/High",
+        "name": "High",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Round/Low",
+        "name": "Low",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Round/Checks",
+        "name": "Checks",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Round/Checks/At",
+           "name": "At",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Round/HighComp",
+        "name": "HighComp",
+        "Computation": {
+         "computedFieldRelPath": "../High",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "Max(FirstFilledValue(Checks*/At Having FieldFilled(Checks/At)), [Reference]) == [Reference]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Review the value."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Round/LowComp",
+        "name": "LowComp",
+        "Computation": {
+         "computedFieldRelPath": "../Low",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "Min(FirstFilledValue(Checks*/At Having FieldFilled(Checks/At)), [Reference]) == [Reference]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Review the value."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Round/MaxCheck",
+        "name": "MaxCheck",
+        "Rule": {
+         "errorEntityRelPath": "../Reference",
+         "errorCode": "MaxCheck",
+         "errorCondition": "FieldFilled(Reference) And Max(FirstFilledValue(Day, Spare), [Reference]) == [Reference]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxCheck"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Round/MinCheck",
+        "name": "MinCheck",
+        "Rule": {
+         "errorEntityRelPath": "../Reference",
+         "errorCode": "MinCheck",
+         "errorCondition": "FieldFilled(Reference) And Min(FirstFilledValue(Day, Spare), [Reference]) == [Reference]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinCheck"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Round/MaxNot",
+        "name": "MaxNot",
+        "Rule": {
+         "errorEntityRelPath": "../Reference",
+         "errorCode": "MaxNot",
+         "errorCondition": "Max(FirstFilledValue(Day, Spare), [Reference]) != [Reference]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MaxNot"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Round/MinSecond",
+        "name": "MinSecond",
+        "Rule": {
+         "errorEntityRelPath": "../Reference",
+         "errorCode": "MinSecond",
+         "errorCondition": "Min([Reference], FirstFilledValue(Day, Spare)) == [Reference]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "MinSecond"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

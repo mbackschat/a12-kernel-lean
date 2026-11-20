@@ -389,6 +389,8 @@ private def firstFilledComparisonPointers (operand : CheckedFirstFilledCompariso
   | .indexed source _ => source.referencePointers environment inputs
   | .boolean _ => pure []
   | .temporal source => temporalExpressionPointers source.core environment inputs
+  | .extremum _ members _ => (·.flatten) <$> members.mapM (·.elim (·.source.referencePointers environment inputs)
+      (temporalExpressionPointers ·.core environment inputs))
 
 private def tokenComparisonPointers (operand : CheckedTokenComparisonOperand model)
     (environment : Env) (inputs : Option MessageReferenceInputs) :

@@ -64,8 +64,9 @@ example : filters == some ([
   native_decide
 
 /-- Whether Lean's computed outcomes and operand errors equal the Kernel's on the
-[filter observations](../../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-filters-observations) without
-a temporal `Max`: `Extent0` to `Extent2`, then `FirstDate` with and without the shift leaving the range. -/
+[filter observations](../../../docs/sources/fc1b-computation-table-probes.md#src-fc1b-filters-observations):
+`Extent0` to `Extent2`, then `FirstDate` with and without the shift leaving the range, each with and without the
+`Max` beside `Today`. -/
 private def observations : List Bool := [
     agreed (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/Extent0.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/request-Extent0.json")
@@ -79,14 +80,20 @@ private def observations : List Bool := [
     agreed (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/FirstDate-true-false.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/request-FirstDate-true-false.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/artifact-FirstDate-true-false.json"),
+    agreed (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/FirstDate-true-true.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/request-FirstDate-true-true.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/artifact-FirstDate-true-true.json"),
     agreed (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/FirstDate-false-false.json")
       (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/request-FirstDate-false-false.json")
-      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/artifact-FirstDate-false-false.json")]
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/artifact-FirstDate-false-false.json"),
+    agreed (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/FirstDate-false-true.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/request-FirstDate-false-true.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc1b-filters-observations-2026-11-20/artifact-FirstDate-false-true.json")]
 
 /-- A filter reaching a shift that leaves the representable range fails its computation with the Kernel's value
-fault at the target, not a calendar refusal, as `Extent1` and `FirstDate-true-false`'s rowless documents
-measure. -/
-example : observations == [true, true, true, true, true] := by
+fault at the target, not a calendar refusal, as the rowless documents of `Extent1` and of both `FirstDate-true`
+models measure; a `Max` over the cleanly exhausted selection keeps `Today`. -/
+example : observations == [true, true, true, true, true, true, true] := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableFilterLocks

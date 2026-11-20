@@ -35,7 +35,9 @@ year supplementation in spec/05; the configured/unconfigured stamp grid locks bo
 private def scalarComponents (model : FlatModel) (components : TemporalComponents) : TemporalComponents :=
   if components.hasDate then components.withBaseYear model.hasBaseYear else components
 
-private def temporalConstant : SurfaceScalarTemporalExpression → Bool
+/-- A clock or literal, braced or not: an operand-list `Min` or `Max` admits at most one per call
+(spec/04, the operand-list constant budget). -/
+def temporalConstant : SurfaceScalarTemporalExpression → Bool
   | .now | .today | .dateLiteral _ _ | .timeLiteral _ | .dateTimeLiteral _ => true
   | .group source => temporalConstant source
   | _ => false

@@ -137,6 +137,7 @@ import A12Kernel.Reference.Dm.IndexedPatternLocks
 import A12Kernel.Reference.Dm.NestedFirstFilledLocks
 import A12Kernel.Reference.Dm.FirstFilledPrefixLocks
 import A12Kernel.Reference.Dm.FirstFilledExtentPrefixLocks
+import A12Kernel.Reference.Dm.FirstFilledExtremaLocks
 import A12Kernel.Reference.Dm.PartialValueListExtentLocks
 import A12Kernel.Reference.Dm.SelectedValueListExtentLocks
 import A12Kernel.Reference.Dm.BoundGroupCountLocks

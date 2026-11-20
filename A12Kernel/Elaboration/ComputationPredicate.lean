@@ -426,16 +426,16 @@ private def readSelectedComparisonOperand (context : ScalarComputationContext)
       let observation ← (source.observeColumnWith .computation context.semanticIndexColumnReader
         context.row context.read context.storedText).mapError .indexSelection
       pure (projectComparisonObservation model source.targetDeclaration observation)
-  | .firstFilled source => do
-      projectFirstFilledValue model source.first <$> firstSelectedComparison context filterRead filterStoredText filterNumberText source.source.operands {}
-  | .temporal expression => do
-      let result ← (expression.evalResult .computation
-        { read := context.read, storedText := context.storedText, world := context.world }
-        context.addressed context.row (filtered := context.filteredAmountReader model)).mapError temporalError
-      pure (match result with
-        | .notEvaluated => .notEvaluated
-        | .unknown cause => .unknown cause
-        | .value value given => .value (.temporal value) given)
+  | .firstFilled source => firstFilled source
+  | .temporal expression => temporal expression
+  | .extremum operator members _ => foldFirstFilledExtremum operator <$> members.mapM (·.elim firstFilled temporal)
+where
+  firstFilled (source : CheckedTypedFirstFilledSource model) :=
+    projectFirstFilledValue model source.first <$> firstSelectedComparison context filterRead filterStoredText filterNumberText source.source.operands {}
+  temporal (expression : CheckedScalarTemporalExpression model) :=
+    mapFirstFilledOperand FirstFilledComparisonValue.temporal <$> (expression.evalResult .computation
+      { read := context.read, storedText := context.storedText, world := context.world }
+      context.addressed context.row (filtered := context.filteredAmountReader model)).mapError temporalError
 
 private def temporalIdentity (field : FieldId) (cell : CheckedCell) (stored : Option String) :
     Except ComputationPredicateError (ValueListCell .token) :=

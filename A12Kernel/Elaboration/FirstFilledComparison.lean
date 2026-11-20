@@ -40,12 +40,20 @@ private def firstFilledProfile? (declaration : FlatFieldDecl) (allowPartial : Bo
       .dateRange <$> DateRangeInputFormat.ofPolicy? policy
   | _ => none
 
+/-- One operand of an operand-list `Max` or `Min` that holds a `FirstFilledValue`. The Kernel's call takes
+any operation, and a `FirstFilledValue` is an operation rather than a date operand, so the shared temporal
+tree cannot carry it; a member is either the selection or an ordinary temporal expression. -/
+inductive SurfaceFirstFilledExtremumMember where
+  | firstFilled (source : SurfaceFieldEntitySource)
+  | temporal (expression : SurfaceScalarTemporalExpression)
+
 inductive SurfaceFirstFilledComparisonOperand where
   | firstFilled (source : SurfaceFieldEntitySource)
   | field (reference : SurfaceFieldPath)
   | indexed (source : SurfaceSemanticIndex)
   | boolean (value : Bool)
   | temporal (expression : SurfaceScalarTemporalExpression)
+  | extremum (operator : TemporalExtremumOp) (members : List SurfaceFirstFilledExtremumMember)
 
 inductive FirstFilledComparisonElabError where
   | model (cause : ResolveError)
@@ -74,12 +82,62 @@ structure CheckedTypedFirstFilledSource (model : FlatModel) where
   first : FlatFieldDecl
   profile : FirstFilledComparisonProfile
 
+/-- A checked `Max` or `Min` member. It never nests another extremum, so every walk over the operands
+stays a plain match. -/
+inductive CheckedFirstFilledExtremumMember (model : FlatModel) where
+  | firstFilled (source : CheckedTypedFirstFilledSource model)
+  | temporal (expression : CheckedScalarTemporalExpression model)
+
 inductive CheckedFirstFilledComparisonOperand (model : FlatModel) where
   | firstFilled (source : CheckedTypedFirstFilledSource model)
   | field (declaration : FlatFieldDecl) (profile : FirstFilledComparisonProfile)
   | indexed (source : CheckedSemanticIndexSource model) (profile : FirstFilledComparisonProfile)
   | boolean (value : Bool)
   | temporal (expression : CheckedScalarTemporalExpression model)
+  /-- `components` is the members' agreed set, a date's completed by the Base Year. -/
+  | extremum (operator : TemporalExtremumOp) (members : List (CheckedFirstFilledExtremumMember model))
+      (components : TemporalComponents)
+
+namespace CheckedTypedFirstFilledSource
+
+def fieldIds (source : CheckedTypedFirstFilledSource model) : List FieldId :=
+  source.source.declarations.map (·.id)
+
+def referencesField (source : CheckedTypedFirstFilledSource model) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool) : Bool :=
+  source.source.operands.any (·.referencesField field filterReads)
+
+def bindingScopes (source : CheckedTypedFirstFilledSource model) : List (List RepeatableLevel) :=
+  source.source.operands.flatMap (·.bindingScopes)
+
+end CheckedTypedFirstFilledSource
+
+namespace CheckedFirstFilledExtremumMember
+
+def elim (firstFilled : CheckedTypedFirstFilledSource model → α)
+    (temporal : CheckedScalarTemporalExpression model → α) : CheckedFirstFilledExtremumMember model → α
+  | .firstFilled source => firstFilled source
+  | .temporal expression => temporal expression
+
+def fieldIds : CheckedFirstFilledExtremumMember model → List FieldId
+  | .firstFilled source => source.fieldIds
+  | .temporal expression => expression.fieldIds
+
+def hasHaving : CheckedFirstFilledExtremumMember model → Bool
+  | .firstFilled source => source.source.hasHaving
+  | .temporal expression => expression.core.hasHaving
+
+def referencesField (member : CheckedFirstFilledExtremumMember model) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool) : Bool :=
+  match member with
+  | .firstFilled source => source.referencesField field filterReads
+  | .temporal expression => expression.referencesWith field (fun having => filterReads having field)
+
+def bindingScopes : CheckedFirstFilledExtremumMember model → List (List RepeatableLevel)
+  | .firstFilled source => source.bindingScopes
+  | .temporal expression => expression.bindingScopes
+
+end CheckedFirstFilledExtremumMember
 
 namespace CheckedFirstFilledComparisonOperand
 
@@ -89,34 +147,39 @@ def profile : CheckedFirstFilledComparisonOperand model → FirstFilledCompariso
   | .indexed _ profile => profile
   | .boolean _ => .boolean
   | .temporal expression => .temporal "" expression.components
+  | .extremum _ _ components => .temporal "" components
 
 def fieldIds : CheckedFirstFilledComparisonOperand model → List FieldId
-  | .firstFilled source => source.source.declarations.map (·.id)
+  | .firstFilled source => source.fieldIds
   | .field declaration _ => [declaration.id]
   | .indexed source _ => [source.targetDeclaration.id, source.indexDeclaration.id] ++
       (match source.key with | .field declaration => [declaration.id] | .literal _ _ => [])
   | .boolean _ => []
   | .temporal expression => expression.fieldIds
+  | .extremum _ members _ => members.flatMap (·.fieldIds)
 
 def hasHaving : CheckedFirstFilledComparisonOperand model → Bool
   | .firstFilled source => source.source.hasHaving
   | .temporal expression => expression.core.hasHaving
+  | .extremum _ members _ => members.any (·.hasHaving)
   | _ => false
 
 def referencesField (operand : CheckedFirstFilledComparisonOperand model) (field : FieldId)
     (filterReads : CorrelatedHaving → FieldId → Bool) : Bool :=
   match operand with
-  | .firstFilled source => source.source.operands.any (·.referencesField field filterReads)
+  | .firstFilled source => source.referencesField field filterReads
   | .indexed source _ => source.referencesField field
   | .temporal expression => expression.referencesWith field (fun having => filterReads having field)
+  | .extremum _ members _ => members.any (·.referencesField field filterReads)
   | _ => operand.fieldIds.contains field
 
 def bindingScopes : CheckedFirstFilledComparisonOperand model → List (List RepeatableLevel)
-  | .firstFilled source => source.source.operands.flatMap (·.bindingScopes)
+  | .firstFilled source => source.bindingScopes
   | .field declaration _ => [declaration.repeatableScope]
   | .indexed source _ => source.bindingScopes
   | .boolean _ => []
   | .temporal expression => expression.bindingScopes
+  | .extremum _ members _ => members.flatMap (·.bindingScopes)
 
 end CheckedFirstFilledComparisonOperand
 
@@ -126,6 +189,48 @@ structure CheckedFirstFilledComparison (model : FlatModel) where
   right : CheckedFirstFilledComparisonOperand model
   operator : TemporalComparisonOp
   modelWellFormed : model.validate.isOk = true
+
+private def checkTypedFirstFilledSource (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
+    (authored : SurfaceFieldEntitySource) :
+    Except FirstFilledComparisonElabError (CheckedTypedFirstFilledSource model) := do
+  let _ ← (elaborateFieldEntityShapeIn model declaringGroup
+    (model.repeatableScopeForGroupPath bindingGroup) authored
+    (writtenGroup := bindingGroup) (groupReadScope := .ruleBound)).mapError .shape
+  let source ← (elaborateFieldFillList model declaringGroup authored bindingGroup).mapError .source
+  if let some declaration := source.declarations.find? (·.policy.kind.surfaceKind == .confirm) then
+    throw (.confirmOperand declaration.path)
+  let first :: _ := source.declarations | throw .unsupportedSource
+  let some profile := firstFilledProfile? first true | throw .unsupportedSource
+  for declaration in source.declarations do
+    let some candidate := firstFilledProfile? declaration true | throw .unsupportedSource
+    if candidate != profile then throw .varyingProfiles
+  pure { source, first, profile }
+
+/-- Members agree on one component set, a date's completed by the Base Year, as the operands of the
+shared temporal `Min` and `Max` do; the call spends at most one constant (spec/04). A partially known
+Date member is refused: the extrema accept only full precision, and its reading here is unmeasured. A
+list without a selection is the shared temporal tree's. -/
+private def checkFirstFilledExtremumMembers (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
+    (members : List SurfaceFirstFilledExtremumMember) :
+    Except FirstFilledComparisonElabError (List (CheckedFirstFilledExtremumMember model) × TemporalComponents) := do
+  if (members.filter fun | .temporal expression => temporalConstant expression | .firstFilled _ => false).length > 1 then
+    throw .unsupportedSource
+  if !members.any (fun | .firstFilled _ => true | .temporal _ => false) then throw .noSelection
+  let lift (components : TemporalComponents) :=
+    if components.hasDate then components.withBaseYear model.hasBaseYear else components
+  let checked ← members.mapM fun
+    | .firstFilled authored => do
+        let source ← checkTypedFirstFilledSource model declaringGroup bindingGroup authored
+        let .temporal _ components := source.profile | throw .incompatibleComparison
+        if source.source.declarations.any (·.toTemporalTargetPolicy?.any (·.partialMode != .full)) then
+          throw .unsupportedSource
+        pure (CheckedFirstFilledExtremumMember.firstFilled source, lift components)
+    | .temporal expression => do
+        let checked ← (elaborateScalarTemporalExpression model declaringGroup expression (some bindingGroup)).mapError .temporal
+        pure (.temporal checked, lift checked.components)
+  let (_, components) :: _ := checked | throw .noSelection
+  if checked.any (·.2 != components) then throw (.temporal .incompatibleFormats)
+  pure (checked.map (·.1), components)
 
 private def checkFirstFilledComparisonOperand (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
     SurfaceFirstFilledComparisonOperand → Except FirstFilledComparisonElabError (CheckedFirstFilledComparisonOperand model)
@@ -143,19 +248,10 @@ private def checkFirstFilledComparisonOperand (model : FlatModel) (declaringGrou
   | .temporal expression => do
       let checked ← (elaborateScalarTemporalExpression model declaringGroup expression (some bindingGroup)).mapError .temporal
       pure (.temporal checked)
-  | .firstFilled authored => do
-      let _ ← (elaborateFieldEntityShapeIn model declaringGroup
-        (model.repeatableScopeForGroupPath bindingGroup) authored
-        (writtenGroup := bindingGroup) (groupReadScope := .ruleBound)).mapError .shape
-      let source ← (elaborateFieldFillList model declaringGroup authored bindingGroup).mapError .source
-      if let some declaration := source.declarations.find? (·.policy.kind.surfaceKind == .confirm) then
-        throw (.confirmOperand declaration.path)
-      let first :: _ := source.declarations | throw .unsupportedSource
-      let some profile := firstFilledProfile? first true | throw .unsupportedSource
-      for declaration in source.declarations do
-        let some candidate := firstFilledProfile? declaration true | throw .unsupportedSource
-        if candidate != profile then throw .varyingProfiles
-      pure (.firstFilled { source, first, profile })
+  | .firstFilled authored => .firstFilled <$> checkTypedFirstFilledSource model declaringGroup bindingGroup authored
+  | .extremum operator members => do
+      let (members, components) ← checkFirstFilledExtremumMembers model declaringGroup bindingGroup members
+      pure (.extremum operator members components)
 
 def elaborateFirstFilledComparison (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
     (operator : TemporalComparisonOp) (left right : SurfaceFirstFilledComparisonOperand) :
@@ -166,7 +262,8 @@ def elaborateFirstFilledComparison (model : FlatModel) (declaringGroup bindingGr
       let left ← checkFirstFilledComparisonOperand model declaringGroup bindingGroup left
       let right ← checkFirstFilledComparisonOperand model declaringGroup bindingGroup right
       if !(match left, right with
-          | .firstFilled _, _ | _, .firstFilled _ | .indexed _ _, _ | _, .indexed _ _ => true
+          | .firstFilled _, _ | _, .firstFilled _ | .indexed _ _, _ | _, .indexed _ _
+          | .extremum .., _ | _, .extremum .. => true
           | _, _ => false) then
         throw .noSelection
       let equality := operator == .equal || operator == .notEqual
@@ -239,7 +336,7 @@ inductive FirstFilledComparisonValue where
   | temporal (value : ScalarTemporalValue)
   | dateRange (value : DateRangeCellValue)
 
-private def mapFirstFilledOperand (wrap : α → β) : SimpleComparisonOperand α → SimpleComparisonOperand β
+def mapFirstFilledOperand (wrap : α → β) : SimpleComparisonOperand α → SimpleComparisonOperand β
   | .notEvaluated => .notEvaluated
   | .unknown cause => .unknown cause
   | .value value given => .value (wrap value) given
@@ -281,6 +378,45 @@ def projectComparisonObservation (model : FlatModel) (declaration : FlatFieldDec
       (observation.asBooleanComparisonOperand (declaration.policy.kind == .confirm))
   | _ => projectFirstFilledValue model declaration observation.asValidationSimpleOperand
 
+/-- An operand-list `Max` or `Min` over its members' values, in order: an empty member does not compete,
+so an exhausted selection leaves the other members' extremum, and the result is given only when every
+member is ([first-filled extrema](../../docs/sources/temporal-runtime-fold-probes.md#src-first-filled-extrema)). -/
+def foldFirstFilledExtremum (operator : TemporalExtremumOp)
+    (values : List (SimpleComparisonOperand FirstFilledComparisonValue)) :
+    SimpleComparisonOperand FirstFilledComparisonValue :=
+  let temporal : SimpleComparisonOperand FirstFilledComparisonValue → SimpleComparisonOperand ScalarTemporalValue
+    | .value (.temporal value) given => .value value given
+    | .value _ _ => .unknown .malformed
+    | .notEvaluated => .notEvaluated
+    | .unknown cause => .unknown cause
+  mapFirstFilledOperand .temporal (evalTemporalExtremumAggregate (ScalarTemporalValue.select operator)
+    { operands := values.map temporal, hasUninstantiatedTail := false, hasHaving := false })
+
+private def evaluateTemporalOperand (document : CheckedDocument model) (outer : Env) (context : FlatContext)
+    (filtered : FilteredShiftAmountReader model) (selected : SelectedIndexPreliminaries document)
+    (expression : CheckedScalarTemporalExpression model) :
+    Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) (SimpleComparisonOperand FirstFilledComparisonValue) := do
+  -- Every resolvable read, not only bound fields: an expanded amount reads its extent's bound
+  -- row through this view (`scalarAmountReadContext`).
+  let fields := expression.fieldIds.filter fun field =>
+    (outer.pathForScope (model.fieldRepeatableScope field)).isOk
+  let cells ← fields.mapM fun field => do
+    let cell ← (document.fullValidationAddressedCell outer field).mapError Sum.inl
+    pure (field, cell.cell)
+  let context := { context with
+    read := fun field => ((cells.find? (·.1 == field)).map (·.2)).getD malformedCheckedCell
+    storedText := document.storedTextIn outer }
+  mapFirstFilledOperand .temporal <$> (expression.evalResult .validation context
+    (some (document.indexedComputationFillContext selected)) outer (filtered := filtered)).mapError
+      ScalarTemporalEvaluationFault.separateAddressing
+
+private def evaluateTypedFirstFilled (document : CheckedDocument model) (outer : Env) (context : FlatContext)
+    (selected : SelectedIndexPreliminaries document) (source : CheckedTypedFirstFilledSource model) :
+    Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) (SimpleComparisonOperand FirstFilledComparisonValue) := do
+  let result ← (scanTypedFirstFilled (world := context.world) document outer selected
+    source.source.operands {}).mapError Sum.inl
+  pure (projectFirstFilledValue model source.first result)
+
 private def CheckedFirstFilledComparisonOperand.evaluate
     (document : CheckedDocument model) (outer : Env) (context : FlatContext)
     (filtered : FilteredShiftAmountReader model)
@@ -288,30 +424,18 @@ private def CheckedFirstFilledComparisonOperand.evaluate
     CheckedFirstFilledComparisonOperand model →
       Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) (SimpleComparisonOperand FirstFilledComparisonValue)
   | .boolean value => pure (.value (.boolean value) true)
-  | .temporal expression => do
-      -- Every resolvable read, not only bound fields: an expanded amount reads its extent's bound
-      -- row through this view (`scalarAmountReadContext`).
-      let fields := expression.fieldIds.filter fun field =>
-        (outer.pathForScope (model.fieldRepeatableScope field)).isOk
-      let cells ← fields.mapM fun field => do
-        let cell ← (document.fullValidationAddressedCell outer field).mapError Sum.inl
-        pure (field, cell.cell)
-      let context := { context with
-        read := fun field => ((cells.find? (·.1 == field)).map (·.2)).getD malformedCheckedCell
-        storedText := document.storedTextIn outer }
-      mapFirstFilledOperand .temporal <$> (expression.evalResult .validation context
-        (some (document.indexedComputationFillContext selected)) outer (filtered := filtered)).mapError
-          ScalarTemporalEvaluationFault.separateAddressing
+  | .temporal expression => evaluateTemporalOperand document outer context filtered selected expression
   | .field declaration _ => do
       let addressed ← (document.fullValidationAddressedCell outer declaration.id).mapError Sum.inl
       pure (projectComparisonObservation model declaration (observeCell .validation addressed.cell))
   | .indexed source _ => do
       let observation ← (source.observeDocument document outer .validation selected).mapError Sum.inl
       pure (projectComparisonObservation model source.targetDeclaration observation)
-  | .firstFilled source => do
-      let result ← (scanTypedFirstFilled (world := context.world) document outer selected
-        source.source.operands {}).mapError Sum.inl
-      pure (projectFirstFilledValue model source.first result)
+  | .firstFilled source => evaluateTypedFirstFilled document outer context selected source
+  | .extremum operator members _ => do
+      foldFirstFilledExtremum operator <$> members.mapM (·.elim
+        (evaluateTypedFirstFilled document outer context selected)
+        (evaluateTemporalOperand document outer context filtered selected))
 
 private def partialFirstFilledFields? (outer : Env) :
     CheckedFieldFillOperand model → Except CheckedAddressingError (Option DeclaredPartialFields)
@@ -364,6 +488,24 @@ private def scanPartialTypedFirstFilled (document : CheckedDocument model) (oute
       | .inl next => scanPartialTypedFirstFilled document outer scope read rest next
       | .inr result => pure result
 
+private def evaluatePartialTypedFirstFilled (document : CheckedDocument model) (outer : Env)
+    (scope : ValidationRelevanceScope)
+    (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell))
+    (source : CheckedTypedFirstFilledSource model) :
+    Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) (Option (SimpleComparisonOperand FirstFilledComparisonValue)) := do
+  let value ← (scanPartialTypedFirstFilled document outer scope read source.source.operands {}).mapError Sum.inl
+  pure (value.map (projectFirstFilledValue model source.first))
+
+private def evaluatePartialTemporal (document : CheckedDocument model) (outer : Env) (context : FlatContext)
+    (scope : ValidationRelevanceScope)
+    (read : Env → FieldId → Except CheckedAddressingError (Option CheckedCell))
+    (expression : CheckedScalarTemporalExpression model) :
+    Except (Sum CheckedAddressingError ScalarTemporalEvaluationFault) (Option (SimpleComparisonOperand FirstFilledComparisonValue)) := do
+  let partialRead : TemporalPartialReadContext model := { document, scope, read }
+  let result ← (expression.evalResult .validation context (row := outer)
+    (partialRead? := some partialRead)).mapError ScalarTemporalEvaluationFault.separateAddressing
+  pure (some (mapFirstFilledOperand .temporal result))
+
 private def CheckedFirstFilledComparisonOperand.evaluatePartial
     (document : CheckedDocument model) (outer : Env) (context : FlatContext)
     (scope : ValidationRelevanceScope)
@@ -378,14 +520,12 @@ private def CheckedFirstFilledComparisonOperand.evaluatePartial
   | .indexed source _ => do
       let observation ← (source.observePartialDocument document scope outer read).mapError Sum.inl
       pure (observation.map (projectComparisonObservation model source.targetDeclaration))
-  | .firstFilled source => do
-      let value ← (scanPartialTypedFirstFilled document outer scope read source.source.operands {}).mapError Sum.inl
-      pure (value.map (projectFirstFilledValue model source.first))
-  | .temporal expression => do
-      let partialRead : TemporalPartialReadContext model := { document, scope, read }
-      let result ← (expression.evalResult .validation context (row := outer)
-        (partialRead? := some partialRead)).mapError ScalarTemporalEvaluationFault.separateAddressing
-      pure (some (mapFirstFilledOperand .temporal result))
+  | .firstFilled source => evaluatePartialTypedFirstFilled document outer scope read source
+  | .temporal expression => evaluatePartialTemporal document outer context scope read expression
+  | .extremum operator members _ => do
+      let values ← members.mapM (·.elim (evaluatePartialTypedFirstFilled document outer scope read)
+        (evaluatePartialTemporal document outer context scope read))
+      pure ((values.mapM id).map (foldFirstFilledExtremum operator))
 
 namespace CheckedFirstFilledComparison
 

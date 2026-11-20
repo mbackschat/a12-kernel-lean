@@ -155,6 +155,13 @@ def lowerTokenComparisonOperand (model : FlatModel) [FlatModel.Validity model] (
       | some field => pure (.field field)
       | none => refuse "TokenComparison" expression.construct
 
+/-- An operand-list `Max` or `Min` with a `FirstFilledValue` operand, which the first-filled comparison
+reads; without one the call stays the shared temporal tree's. -/
+def isFirstFilledExtremum : Expr → Bool
+  | .call "Max" operands none none | .call "Min" operands none none =>
+      operands.any fun | .mk (.call "FirstFilledValue" _ none none) none => true | _ => false
+  | _ => false
+
 def lowerFirstFilledComparisonOperand (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (bindingGroup? : Option GroupPath) (expression : Expr) (suppress : Bool := false) :
     Lowering SurfaceFirstFilledComparisonOperand := do
@@ -169,6 +176,15 @@ def lowerFirstFilledComparisonOperand (model : FlatModel) [FlatModel.Validity mo
       (.firstFilled ·) <$> lowerFirstFilledEntitySource model rowGroup arguments bindingGroup? suppress
   | .constant "True" => pure (.boolean true)
   | .constant "False" => pure (.boolean false)
+  | .call name operands none none =>
+      if isFirstFilledExtremum expression then do
+        let members ← operands.mapM fun
+          | .mk (.call "FirstFilledValue" arguments none none) none =>
+              (.firstFilled ·) <$> lowerFirstFilledEntitySource model rowGroup arguments bindingGroup? suppress
+          | .mk operand none => (.temporal ·) <$> lowerScalarTemporalExpression model rowGroup operand suppress
+          | _ => refuse name "operand modifier"
+        pure (.extremum (if name == "Min" then .minimum else .maximum) members)
+      else (.temporal ·) <$> lowerScalarTemporalExpression model rowGroup expression suppress
   | expression => match expression.fieldValue? with
       | some path => pure (.field path)
       | none => (.temporal ·) <$> lowerScalarTemporalExpression model rowGroup expression suppress
@@ -257,7 +273,8 @@ private def leafCarriers (model : FlatModel) [FlatModel.Validity model] (rowGrou
         let indexed : Expr → Bool
           | .value { index := some _, .. } => true
           | _ => false
-        if !selected left && !selected right && !indexed left && !indexed right then [] else
+        if !selected left && !selected right && !indexed left && !indexed right &&
+            !isFirstFilledExtremum left && !isFirstFilledExtremum right then [] else
         match op.toSurface?, lowerFirstFilledComparisonOperand model rowGroup filterBinding? left suppress,
             lowerFirstFilledComparisonOperand model rowGroup filterBinding? right suppress with
         | some op, .ok left, .ok right => [do

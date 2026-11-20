@@ -305,6 +305,8 @@ private def typedOperandReferenceAt? (field : FieldId) (query : ReferenceQuery) 
   | .indexed source _ => some (selectedReferenceAt field query (.inl source))
   | .boolean _ => some false
   | .temporal source => temporalReferenceAt? field query source.core
+  | .extremum _ members _ => anyReference (members.map (·.elim (fillReferenceAt? field query ·.source)
+      (temporalReferenceAt? field query ·.core)))
 
 private def numericAtomReferenceAt? (field : FieldId) (query : ReferenceQuery)
     (atom : OrderedNumericValidationAtom model) : Option Bool :=

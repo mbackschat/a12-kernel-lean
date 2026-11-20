@@ -381,3 +381,20 @@ How temporal operands actually fold at run time: the declared-format text parser
 - `lean-replay`: `a12-kernel-replay` matches all 97 instances of row `amountOnlyEmpty` in the effects request with no Lean change.
 - `limit`: one producer of such a component, a shift over an empty amount, and the hour component of `Time(...)` only. Other producers, such as arithmetic over an empty field, minute and second components and `Date(...)` are unmeasured.
 - `sync`: none: [spec/05 §3.5](../../spec/05-dates-and-time.md#35-reasons-and-their-composition) gains only a pointer to §3.2.
+
+<a id="src-first-filled-extrema"></a>
+#### An operand-list `Max` or `Min` holding a `FirstFilledValue` of Dates skips an exhausted selection and keeps its missing provenance, measured 2026-11-20
+
+- `producer`: one `:adapter:kernelProbe` request at the measurement checkout a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, observing `validateFull` and `compute` at `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the model passes `dmtool model check`.
+- `redundancy-check`: the peer's `KERNEL-FINDINGS.md` at `94e8c366ec3ba61fe6052471d4b48f1cabecea94`, `kf95`, already states that a filtered `FirstFilledValue` over a Date with no kept row leaves `Min` and `Max` their other operand, locked by its `FirstFilledTemporalExtremaDiffTest` at `e54f32c04d80b702adf38165bec4c87191a84c36`, so nothing goes outbound. This capture adds local rows for both routes, the message types, `!=`, the selection as second operand and an empty other operand.
+- `model`: `FirstExtrema`, a non-repeatable `Round` with the Dates `Reference`, `Day` and `Spare`, the Numbers `High` and `Low`, and a repeatable `Checks` of three slots holding a Date `At`. `High` and `Low` compute `1` where `Max(F, [Reference]) == [Reference]` and `Min(F, [Reference]) == [Reference]`, `F` being `FirstFilledValue(Checks*/At Having FieldFilled(Checks/At))`. The rules on `Reference` read `G`, `FirstFilledValue(Day, Spare)`: `MaxCheck` and `MinCheck` are `FieldFilled(Reference) And Max(G, [Reference]) == [Reference]` and its `Min` twin, `MaxNot` is `Max(G, [Reference]) != [Reference]` and `MinSecond` is `Min([Reference], G) == [Reference]`. `Reference` is 2026-11-15 where present.
+- `runtime`:
+  - `exhausted`, no other field filled: `High` and `Low` store 1, and `MaxCheck`, `MinCheck` and `MinSecond` fire as OMISSION.
+  - `earlier`, `Day` and `At` 2026-11-10: `High` stores 1 and `MaxCheck` fires as VALUE.
+  - `later`, `Day` empty, `Spare` and `At` 2026-11-20: `Low` stores 1, and `MaxNot`, `MinCheck` and `MinSecond` fire as OMISSION.
+  - `skipped`, `Day` empty, `Spare` 2026-11-10, a first `Checks` row without `At` and a second with 2026-11-10: `High` stores 1 and `MaxCheck` fires as OMISSION.
+  - `invalid`, `Day` and `At` `invalid`: only the two date-format findings, at `Day` and `At`; no computation stores a value, and `At`'s finding is the computations' operand error.
+  - `no-reference`, `Reference` empty, `Day` and `At` 2026-11-10: nothing fires and nothing is stored.
+- `local`: [`FirstFilledExtremaLocks`](../../A12Kernel/Reference/Dm/FirstFilledExtremaLocks.lean) agrees with every row's rule codes, message types, outcomes and operand errors, and [`ComputationTableFilterLocks`](../../A12Kernel/Reference/Dm/ComputationTableFilterLocks.lean) with the two [filter observation](fc1b-computation-table-probes.md#src-fc1b-filters-observations) models that wrap their selection in `Max`.
+- `limits`: Dates in one declared format, a two-member call, and the selection's members in `Day, Spare` order. A Time or DateTime selection, a partially known Date member, an extremum nested in another, a member list with two selections, a call outside a comparison, such as a computation's operation, and partial validation are unmeasured locally.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/first-filled-extrema-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/first-filled-extrema-2026-11-20/MANIFEST.sha256) SHA-256 `f61c8664f841ee59154377b31f9512a23ba757e236a1520d862b6de03fd0214a`.

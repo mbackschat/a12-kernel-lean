@@ -109,6 +109,8 @@ private def typedErrorSelections (field : FieldId) :
   | .firstFilled source => fillErrorSelections field source.source
   | .indexed source _ => selectedErrorReference field (.inl source)
   | .temporal source => temporalErrorSelections field source.core
+  | .extremum _ members _ => members.flatMap (·.elim (fillErrorSelections field ·.source)
+      (temporalErrorSelections field ·.core))
   | .field _ _ | .boolean _ => []
 
 private def numericErrorSelections (field : FieldId) :
