@@ -409,6 +409,29 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the answer controls are `CPathU` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls) and `CPathUpU`, `CSpellOutU`, `CSpellOutM` and `CPathM` of the [spelling capture](sources/fc3c-index-key-probes.md#src-fc3c-spellings), each contradictory only through its spelled nomination's generated checks; `PSpellInner` of the spelling capture is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) and [`IndexSpellingLocks`](../A12Kernel/Reference/Dm/IndexSpellingLocks.lean); `PSpellInner`'s rows are locked as Lean's account, no lock deciding a profile refusal.
 
+<a id="fc3c-index-second"></a>
+## FC3c second index nominations: `test-data-v17`
+
+- `profile`: `test-data-v17` is `test-data-v16`, [FC3c index spellings](#fc3c-index-spellings)' profile, with Q1 and Q2 admitting a model holding exactly two index nominations in one of the pairs `pairs` lists, each written by its field's name and of the kinds [FC3](#fc3-index-fields)'s `fragment` admits, the model otherwise meeting that `fragment` but for its count of nominations on or below a repeatable group. Every other `indexRoles` refusal stays. Should another request take `test-data-v17` first, this profile takes the next free number and builds on that request's profile: every `test-data-v16` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v17` the next free number.
+- `pairs`: decided from the model, with the root a non-repeatable root group:
+  - `nested`: a repeatable group `R` directly below the root and a fixed group directly inside `R`, both nominating;
+  - `fixed siblings`: two fixed groups directly inside one unindexed repeatable group that lies directly below the root;
+  - `repeatable siblings`: two repeatable groups directly below the root.
+- `checks`: each nomination arms its own group kind's generated checks within its own group, as a sole nomination at FC3's placement does: a fixed nomination's key is checked for presence only, never for uniqueness across its parent's rows, and two repeatable siblings' keys are checked for uniqueness each within its own group, whether or not the key fields share a name ([placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [second nominations](sources/fc3c-index-key-probes.md#src-fc3c-second)).
+- `refused`: in a model holding such a pair, these keep or draw the `indexRoles` refusal:
+  - a keyed read of either nomination;
+  - a non-empty `sValue` on either nomination;
+  - a computation;
+  - a rule whose reads iterate two repeatable groups neither of which lies inside the other, such as the join `PJoin0` measures, which FC1b's `joins` owns;
+  - in Q3, the model itself, which narrows FC1b `index`'s admission of what `indexRoles` admits, as FC3b's `Q3` did.
+
+  These stay refused as `test-data-v16` refuses them: a third nomination on or below a repeatable group, any other pair, a spelled nomination beside another, and a pair beside a `test-data-v15` placement, each FC3c `depth`'s; and every other shape `test-data-v16` refuses.
+- `wire`: a refused model keeps or draws the refusal `test-data-v16` writes for a refused nomination, the feature `indexRoles` with its detail, none at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`, decided at the declaration stage, so its place in the refusal order is unchanged.
+- `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, so a model this profile now admits draws the first refusal later in the order there, `partialOutsideFragment` where no other precedes it.
+- `constraints`: each index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s, removed by writing its group without `indexFieldName`. Each answer control's every removal passes the model check, as the two captures' `model-check.json` record, the explanation's non-members included, and this profile's admission, the removal leaving one nomination FC3 admits, so no constraint is fixed by admission.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the contradiction controls are `CTwoU`, `CTwoNestM` and `CTwoSibM` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls); the witness controls are `CTwoNestS`, `CTwoSibS` and `CTwoRS` of the [second-nomination capture](sources/fc3c-index-key-probes.md#src-fc3c-second), each satisfiable only by a document holding one key in both scopes; `PJoin0` of that capture is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) and [`IndexSecondLocks`](../A12Kernel/Reference/Dm/IndexSecondLocks.lean); `PJoin0`'s rows are locked as Lean's account, no lock deciding a profile refusal.
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -497,8 +520,9 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
 | `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, a spelling outside its admitted form, and Q3 over one | refused | none yet |
-| `indexRoles`: a second nomination beside a spelled one, on or below a repeatable group | refused | FC3c `second` |
-| `indexRoles`: a second nomination beside a spelled one elsewhere, and a spelled nomination at a placement FC3 does not admit | refused | FC3c `depth` |
+| `indexRoles`: a second nomination beside a spelled one, on or below a repeatable group | refused | FC3c `depth` |
+| `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `second` pair, and Q3 over one | refused | none yet; the iteration FC1b `joins` |
+| `indexRoles`: a second nomination beside a spelled one elsewhere, a spelled nomination at a placement FC3 does not admit, a third nomination, and any pair FC3c `second` does not list | refused | FC3c `depth` |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
 | relative requiredness | admitted, `test-data-v6` | FC5 |
