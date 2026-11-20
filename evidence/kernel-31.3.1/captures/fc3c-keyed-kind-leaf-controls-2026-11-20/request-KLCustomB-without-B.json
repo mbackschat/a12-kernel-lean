@@ -1,0 +1,64 @@
+{
+ "model": "KLCustomB-without-B.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "q",
+   "documentInline": {
+    "P": {
+     "Q": "A"
+    }
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "A",
+     "R": [
+      {
+       "K": "A",
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qother",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A",
+       "N": 5
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "A"
+  }
+ }
+}

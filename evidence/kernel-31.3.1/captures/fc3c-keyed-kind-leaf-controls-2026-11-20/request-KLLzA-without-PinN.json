@@ -1,0 +1,62 @@
+{
+ "model": "KLLzA-without-PinN.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "hit5",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7",
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hit6",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7",
+       "N": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bare",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

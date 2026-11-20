@@ -1,0 +1,40 @@
+{
+ "model": "KLCoKind.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "same-text",
+   "documentInline": {
+    "P": {
+     "Q": "10:00:00",
+     "R": [
+      {
+       "K": "10:00:00",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "Q": "10:00:01",
+     "R": [
+      {
+       "K": "10:00:00",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

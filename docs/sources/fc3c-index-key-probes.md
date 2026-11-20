@@ -238,3 +238,32 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexKeyedKindLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLocks.lean) agrees with every row's codes and acceptance.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-controls-2026-11-20/MANIFEST.sha256) SHA-256 `3439eceb94ebc523159d9c3bc26f4ec3a055d49b5362e2b85f33d60e991236ad`.
 - `limits`: validation only.
+
+<a id="src-fc3c-keyed-kind-leaves"></a>
+#### On kernel 31.3.1 every keyed-read position selects a temporal, Boolean, Confirm, leading-zero Number or custom key as `FieldFilled` does, and coinciding spellings pair by text, measured 2026-11-20
+
+- `producer`: as [the keyed-kind capture](#src-fc3c-keyed-kinds)'s; twelve `:adapter:kernelProbe` requests of 74 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all twelve models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: a non-repeatable root `P` holding a String `Z` its rules report on, a field key `Q` and a repeatable `R` of three slots indexed by `K` beside a String `V` and a Number `N`; each rule in `P` ends `And FieldNotFilled(Z)`.
+  - `KLDate`, `KLDateDots`, `KLTime`, `KLDateTime`, `KLRange`, `KLFrag`, `KLBool`, `KLConfirm`, `KLNumLZ` and `KLCustom` key `R` by the [keyed-kind capture](#src-fc3c-keyed-kinds)'s kinds, `Q` of the index field's type. Their rules read one literal key, `KLNumLZ`'s `"007"`: `VEq` and `VNe`, `[/P/R/N For k] == 5` and `!= 5`; `NNot`, `FieldNotFilled(/P/R/V For k)`; `NNum` and `NNumNot`, `FieldFilled` and `FieldNotFilled(/P/R/N For k)`; `GF` and `GN`, `GroupFilled` and `GroupNotFilled(/P/R For k)`; and, by the field key, `VFq`, `GFq` and `GNq`, `[/P/R/N For Q] == 5` and `GroupFilled` and `GroupNotFilled(/P/R For Q)`.
+  - `KLCoDate` keys `R` by a Date at `MMdd` and `Q` is a Date at `ddMM`; `KLCoKind` keys `R` by a Time at `HH:mm:ss` and `Q` is a Date at `HH:mm:ss`. Their rules are `VFq`, `GFq`, `GNq` and `FFq`, `FieldFilled(/P/R/V For Q)`.
+- `runtime`:
+  - each kind model: a row keyed as the read selects reads its cells, so `VEq` fires at `N` 5 and `VNe` at `N` 7 or empty, and a row holding only its key is a filled group; no matching row, no `R` and an empty `Q` read as a clean no-match, so `VNe`, `NNot`, `NNumNot`, `GN` and `GNq` fire there and the other rules do not; `KLNumLZ`'s `"007"` and field key `07` select the row stored `7`.
+  - `KLCustom`: a stored key its registered validator rejects draws its pattern finding and silences every rule, the negations included, both beside a `Q` the validator rejects too and beside a sound `Q` matching no row (`rejectedKey`).
+  - `KLCoDate`: `Q` `0102`, the first of February, selects the row `0102`, the second of January, and `Q` `0201`, the same day as the row, selects nothing; `KLCoKind`: `Q` `10:00:00` selects the row `10:00:00`.
+- `local`: [`IndexKeyedKindLeafLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaves-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaves-2026-11-20/MANIFEST.sha256) SHA-256 `83a45060e5db547f872f44174ba1d2f5b983dc2853894c450c1d8477de626d81`.
+- `limits`: validation only; every rule declared in `P` and reporting on `Z`; one literal key per model; one format per temporal kind but Date; one coinciding pair per crossing.
+
+<a id="src-fc3c-keyed-kind-leaf-controls"></a>
+#### On kernel 31.3.1 a keyed value comparison and group presence over each key kind rejects every document a few rules allow, measured 2026-11-20
+
+- `producer`: as [the keyed-kind leaf capture](#src-fc3c-keyed-kind-leaves)'s; ninety-five requests of 485 rows, both engines agreeing on every row, `source.state: CLEAN`; all ninety-five models pass `dmtool model check`, while each of the nineteen check-only models removing a control's index declaration fails it with `MVK_NO_INDEX_FIELD`, all recorded in the capture's `model-check.json`.
+- `models`: the leaf capture's `P`, `Z`, `Q` and `R`, `Q` of the index field's type; every rule of `P` ends `And FieldNotFilled(Z)` but `ZOff`, `FieldFilled(Z)`; `k` is the [keyed-kind control capture](#src-fc3c-keyed-kind-controls)' literal of each kind, its `KRLzU` index and `KRCustomU` registry included.
+  - `KLDateA`, `KLTimeA`, `KLDateTimeA`, `KLRangeA`, `KLFragA`, `KLBoolA`, `KLConfirmA`, `KLLzA` and `KLCustomA`: `A`, `[/P/R/N For k] == 5`, `C`, `FieldNotFilled(/P/R/N For k)`, `ZOff`, and in `R` `PinN`, `FieldFilled(N) And [N] != 5`.
+  - their `B` twins: `B`, `[/P/R/N For k] != 5`, `D`, `GroupFilled(/P/R For Q)`, `ZOff`, and `PinQ`, a filled `Q` held at `k`'s value by the keyed-kind controls' pins or, for Confirm and custom keys, `Q` asked filled.
+  - `KLCoU`: `R` keyed by a Date at `MMdd` and `Q` a Date at `ddMM`; `J`, `GroupFilled(/P/R For Q)`, `NeedR`, `GroupNotFilled(/P/R For "0102")`, `PinQ`, `Q` asked filled on the first of February, and `ZOff`.
+  - each control comes with one model per removal of a rule and a check-only model removing the index declaration.
+- `runtime`: each control rejects every row: an `A` control's row keyed `k` at `N` 5 draws `A`; a `B` control fires `B` beside a `Q` but no row keyed `k`, `D` beside the row `Q` keys, `KLLzB`'s `Q` `007` beside the row `7` included; `KLCoU`'s `Q` `0102` beside the row `0102` draws `J`. Each removal accepts a row.
+- `local`: [`IndexKeyedKindLeafControlLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafControlLocks.lean) agrees with every row's codes and acceptance.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaf-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaf-controls-2026-11-20/MANIFEST.sha256) SHA-256 `6c75f045bbac27ab59c64c52cf40f534f54685b039bf370e946c1647cda97fdf`.
+- `limits`: validation only.

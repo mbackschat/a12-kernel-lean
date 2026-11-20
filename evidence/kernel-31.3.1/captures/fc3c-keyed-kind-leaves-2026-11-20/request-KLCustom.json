@@ -1,0 +1,139 @@
+{
+ "model": "KLCustom.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "hit5",
+   "documentInline": {
+    "P": {
+     "Q": "AB1",
+     "R": [
+      {
+       "K": "AB1",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hit7",
+   "documentInline": {
+    "P": {
+     "Q": "AB1",
+     "R": [
+      {
+       "K": "AB1",
+       "N": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bare",
+   "documentInline": {
+    "P": {
+     "Q": "AB1",
+     "R": [
+      {
+       "K": "AB1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "Q": "AB1"
+    }
+   }
+  },
+  {
+   "name": "qempty",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "AB1",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss",
+   "documentInline": {
+    "P": {
+     "Q": "AB1",
+     "R": [
+      {
+       "K": "CD2",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qmiss",
+   "documentInline": {
+    "P": {
+     "Q": "CD2",
+     "R": [
+      {
+       "K": "AB1",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rejected",
+   "documentInline": {
+    "P": {
+     "Q": "xx1",
+     "R": [
+      {
+       "K": "xx1",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rejectedKey",
+   "documentInline": {
+    "P": {
+     "Q": "AB1",
+     "R": [
+      {
+       "K": "xx1",
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]{2}[0-9]"
+  }
+ }
+}

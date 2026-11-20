@@ -1,0 +1,74 @@
+{
+ "model": "KLLzB-without-D.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "q",
+   "documentInline": {
+    "P": {
+     "Q": "7"
+    }
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "7",
+     "R": [
+      {
+       "K": "7",
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qother",
+   "documentInline": {
+    "P": {
+     "Q": "8",
+     "R": [
+      {
+       "K": "7",
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qlz",
+   "documentInline": {
+    "P": {
+     "Q": "007",
+     "R": [
+      {
+       "K": "7",
+       "N": 5
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

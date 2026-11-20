@@ -1,0 +1,104 @@
+{
+ "model": "KLBool.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "hit5",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": true,
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "hit7",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": true,
+       "N": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bare",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "Q": true
+    }
+   }
+  },
+  {
+   "name": "qempty",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": true,
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": false,
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qmiss",
+   "documentInline": {
+    "P": {
+     "Q": false,
+     "R": [
+      {
+       "K": true,
+       "N": 5,
+       "V": "v"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "model": "KLCoU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "sameText",
+   "documentInline": {
+    "P": {
+     "Q": "0102",
+     "R": [
+      {
+       "K": "0102"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noQ",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "0102"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sameDate",
+   "documentInline": {
+    "P": {
+     "Q": "0201",
+     "R": [
+      {
+       "K": "0102"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noRow",
+   "documentInline": {
+    "P": {
+     "Q": "0102"
+    }
+   }
+  }
+ ]
+}

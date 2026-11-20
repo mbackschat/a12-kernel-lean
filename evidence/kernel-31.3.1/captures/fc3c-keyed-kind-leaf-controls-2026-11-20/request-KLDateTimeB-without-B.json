@@ -1,0 +1,60 @@
+{
+ "model": "KLDateTimeB-without-B.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "q",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01-02T10:00:00"
+    }
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01-02T10:00:00",
+     "R": [
+      {
+       "K": "2020-01-02T10:00:00",
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qother",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01-02T10:00:01",
+     "R": [
+      {
+       "K": "2020-01-02T10:00:00",
+       "N": 5
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

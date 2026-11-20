@@ -1,0 +1,74 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KLBool.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoKind.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirm.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustom.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateDots.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTime.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFrag.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLNumLZ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRange.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTime.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

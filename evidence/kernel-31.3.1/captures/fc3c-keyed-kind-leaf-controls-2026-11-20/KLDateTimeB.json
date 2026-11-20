@@ -1,0 +1,181 @@
+{
+ "header": {
+  "id": "KLDateTimeB",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KLDateTimeB",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Q",
+        "name": "Q",
+        "Field": {
+         "fieldType": {
+          "type": "DateTimeType",
+          "DateTimeType": {
+           "format": "yyyy-MM-dd'T'HH:mm:ss"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "DateTimeType",
+             "DateTimeType": {
+              "format": "yyyy-MM-dd'T'HH:mm:ss"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/N",
+           "name": "N",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {}
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/B",
+        "name": "B",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "B",
+         "errorCondition": "[/P/R/N For \"2020-01-02T10:00:00\"] != 5 And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "B"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/D",
+        "name": "D",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "D",
+         "errorCondition": "GroupFilled(/P/R For Q) And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "D"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/PinQ",
+        "name": "PinQ",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "PinQ",
+         "errorCondition": "(FieldNotFilled(Q) Or YearFromDate(DateFromDateTime(Q)) != 2020 Or MonthFromDate(DateFromDateTime(Q)) != 1 Or DayFromDate(DateFromDateTime(Q)) != 2 Or HoursFromTime(TimeFromDateTime(Q)) != 10 Or MinutesFromTime(TimeFromDateTime(Q)) != 0 Or SecondsFromTime(TimeFromDateTime(Q)) != 0) And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PinQ"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ZOff",
+        "name": "ZOff",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "ZOff",
+         "errorCondition": "FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ZOff"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

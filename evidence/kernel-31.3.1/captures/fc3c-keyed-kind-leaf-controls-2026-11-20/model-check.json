@@ -1,0 +1,622 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KLBoolA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLConfirmB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoU-without-NeedR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoU-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCoU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLCustomB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLDateTimeB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLFragB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLLzB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLRangeB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeA-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeA-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeA-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeA-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeB-without-B.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeB-without-D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeB-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLTimeB-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KLBoolA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLBoolB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLConfirmA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLConfirmB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLCoU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLCustomA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLCustomB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLDateA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLDateB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLDateTimeA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLDateTimeB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLFragA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLFragB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLLzA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLLzB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLRangeA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLRangeB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLTimeA-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KLTimeB-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

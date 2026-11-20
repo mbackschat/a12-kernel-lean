@@ -1,0 +1,60 @@
+{
+ "model": "KLBoolB-without-PinQ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "q",
+   "documentInline": {
+    "P": {
+     "Q": true
+    }
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": true,
+     "R": [
+      {
+       "K": true,
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qother",
+   "documentInline": {
+    "P": {
+     "Q": false,
+     "R": [
+      {
+       "K": true,
+       "N": 5
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

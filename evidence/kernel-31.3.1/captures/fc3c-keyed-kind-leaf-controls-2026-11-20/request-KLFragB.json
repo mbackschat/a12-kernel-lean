@@ -1,0 +1,60 @@
+{
+ "model": "KLFragB.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "z",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "q",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01"
+    }
+   }
+  },
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "Q": "2020-01",
+     "R": [
+      {
+       "K": "2020-01",
+       "N": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "qother",
+   "documentInline": {
+    "P": {
+     "Q": "2020-02",
+     "R": [
+      {
+       "K": "2020-01",
+       "N": 5
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

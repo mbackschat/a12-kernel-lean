@@ -1,0 +1,921 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "KLConfirm.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "hit5",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VEq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VEq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "hit7",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VNe",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VNe",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "bare",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNumNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VNe",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GFq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Q",
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNumNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VNe",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GN",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GNq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNumNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VNe",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GN",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GNq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/V",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNumNot",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VNe",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "P/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "qempty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GNq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VEq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GF",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/R/V",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "GNq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[-5]/K",
+                "/P[1]/R[-5]/N",
+                "/P[1]/R[-5]/V",
+                "P/Q",
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/Z"
+              ]
+            },
+            {
+              "code" : "VEq",
+              "field" : "P/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ],
+              "fillToFix" : [
+                "P/R/K",
+                "P/R/N",
+                "P/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
