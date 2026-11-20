@@ -389,6 +389,26 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the answer controls are `CDeepU`, `CDeepM` and `CSelfM` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls), each contradictory only through its new nomination's generated checks; `PRoot` of the [placement capture](sources/fc3c-index-key-probes.md#src-fc3c-placements) is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean); `PRoot`'s rows are locked as Lean's account, no lock deciding a profile refusal.
 
+<a id="fc3c-index-spellings"></a>
+## FC3c index spellings: `test-data-v16`
+
+- `profile`: `test-data-v16` is `test-data-v15`, [FC3c index placements](#fc3c-index-placements)' profile, with Q1 and Q2 admitting a model whose only index nomination is spelled, as `spelled` defines it, on a group at a placement [FC3](#fc3-index-fields)'s `fragment` admits, the model otherwise meeting that `fragment` with the spelled nomination read as the field it nominates. Every other `indexRoles` refusal stays. Should another request take `test-data-v16` first, this profile takes the next free number and builds on that request's profile, every name here following.
+- `spelled`: a nomination is spelled when its `indexFieldName` holds a `/`, decided from the model. It nominates the direct child field of its group that the spelling's last segment names, whatever group the whole path lands on, as [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission) states; a model the model check refuses, such as one whose last segment names no direct child field, is answered as any such model is.
+- `checks`: the nominated field arms its group kind's generated checks at its placement, as the same nomination written by the field's name does ([spellings](sources/fc3c-index-key-probes.md#src-fc3c-spellings)).
+  - `measured`: `./K`, `../K`, `../N/K`, `../R/K` and `R/K`, on a repeatable group below the root, a fixed group below the root and a fixed group inside an unindexed repeatable one, with String and Enumeration keys; `../K` and `R/K` land elsewhere than the nominated field. A Number key is assumed to arm alike, since the spelling decides only which field is nominated.
+- `refused`: in a model holding a spelled nomination, these keep or draw the `indexRoles` refusal:
+  - a keyed read of the nomination;
+  - a non-empty `sValue` on the nomination;
+  - a computation;
+  - in Q3, the model itself, which narrows FC1b `index`'s admission of what `indexRoles` admits, as FC3b's `Q3` did.
+
+  These stay refused as `test-data-v15` refuses them: a spelled nomination at a placement FC3's `fragment` does not admit, `test-data-v15`'s `inner` and `self` among them; any second nomination beside a spelled one; and every other shape `test-data-v15` refuses.
+- `wire`: as [FC3c index placements](#fc3c-index-placements)' `wire`.
+- `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, so a model this profile now admits draws the first refusal later in the order there, `partialOutsideFragment` where no other precedes it.
+- `constraints`: the index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s, removed by writing its group without `indexFieldName`. Each answer control's every constraint is an explanation member, and its removal passes the model check, as `model-check.json` records, and this profile's admission, the removal leaving no nomination or the spelled one alone beside no refused shape, so no constraint is fixed by admission.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the answer controls are `CPathU` of the [placement control capture](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls) and `CPathUpU`, `CSpellOutU` and `CPathM` of the [spelling capture](sources/fc3c-index-key-probes.md#src-fc3c-spellings), each contradictory only through its spelled nomination's generated checks; `PSpellInner` of the spelling capture is the refusal control. Their rows are locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) and [`IndexSpellingLocks`](../A12Kernel/Reference/Dm/IndexSpellingLocks.lean); `PSpellInner`'s rows are locked as Lean's account, no lock deciding a profile refusal.
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -476,6 +496,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | none yet |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
+| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, and Q3 over one | refused | none yet |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
 | relative requiredness | admitted, `test-data-v6` | FC5 |
