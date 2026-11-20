@@ -458,6 +458,22 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the contradiction controls are `JOuterU` and `JPartnerU`, the witness controls `JMatchS` and `JApartS`, and the refusal control `PJoin1`, all of the [join capture](sources/fc3c-index-key-probes.md#src-fc3c-joins) and locked by [`IndexJoinLocks`](../A12Kernel/Reference/Dm/IndexJoinLocks.lean), and `PJoin0` of the [second-nomination capture](sources/fc3c-index-key-probes.md#src-fc3c-second), an unforced witness control locked by [`IndexSecondLocks`](../A12Kernel/Reference/Dm/IndexSecondLocks.lean); `PJoin1`'s rows are locked as Lean's account, no lock deciding a profile refusal.
 
+<a id="fc3c-index-root"></a>
+## FC3c index on a repeatable root: `test-data-v19`
+
+- `profile`: `test-data-v19` is `test-data-v18`, [FC3c keyed joins](#fc3c-index-joins)' profile, with Q1 and Q2 admitting a model whose only index nomination lies on a repeatable root group, written by its field's name and of the kinds [FC3](#fc3-index-fields)'s `fragment` admits, the model otherwise one `test-data-v18` admits but for that placement. String and Enumeration keys are measured; a Number key is assumed to arm alike, **unverified**, since the placement changes only which instances are checked. Should another request take `test-data-v19` first, this profile takes the next free number and builds on that request's profile: every `test-data-v18` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v19` the next free number.
+- `checks`: the nomination arms a repeatable group's checks across the root's instances: every instance holding content or created empty draws `mandatoryField` without a key, and instances sharing a key draw `uniqueIndex` ([spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [root](sources/fc3c-index-key-probes.md#src-fc3c-root)).
+- `refused`: in a model holding such a nomination, these keep or draw the `indexRoles` refusal:
+  - a second nomination anywhere, such as `PRootN`'s on a fixed group of another root, which FC3c's `depth` owns;
+  - a keyed read of the root, a non-empty `sValue` on the nomination and a computation, with no owner yet;
+  - in Q3, the model itself, with no owner yet;
+  - every other shape `test-data-v18` refuses, the [`root-iteration`](#refusals) refusal among them.
+- `wire`: a refused model keeps or draws the refusal `test-data-v18` writes for a refused nomination, the feature `indexRoles` with its detail, none at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`, decided at the declaration stage, so its place in the refusal order is unchanged.
+- `partial`: [FC10](#fc10-partial-validation)'s `partialOutsideFragment` keeps refusing an index under a partial call, with the detail `test-data-v18` writes, so a model this profile now admits draws the first refusal later in the order there, `partialOutsideFragment` where no other precedes it.
+- `constraints`: the index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s, removed by writing the root without `indexFieldName`. Each contradiction control's every removal passes the model check, as the capture's `model-check.json` records, and this profile's admission, the removal leaving no nomination or the root's beside no refused shape, so no constraint is fixed by admission.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the contradiction controls are `CRootU` and `CRootM`, the witness control `CRootS`, and the refusal control `PRootN`, all of the [root capture](sources/fc3c-index-key-probes.md#src-fc3c-root) and locked by [`IndexRootLocks`](../A12Kernel/Reference/Dm/IndexRootLocks.lean), `PRootN` checked only; `PRoot` of the [placement capture](sources/fc3c-index-key-probes.md#src-fc3c-placements), locked by [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean), measures the checks themselves.
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -552,6 +568,9 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | none yet |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | none yet |
+| an FC3c `root` nomination, a model's only one on a repeatable root, in Q1 and Q2 | admitted, `test-data-v19` | FC3c `root` |
+| `indexRoles`: a keyed read of the root, a non-empty `sValue` or a computation beside an FC3c `root` nomination, and Q3 over one | refused | none yet |
+| `indexRoles`: a second nomination beside an FC3c `root` nomination | refused | FC3c `depth` |
 | `indexRoles`: a second nomination beside a spelled one, a spelled nomination at a placement FC3 does not admit, a third nomination, and any pair FC3c `second` does not list | refused | FC3c `depth` |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |
