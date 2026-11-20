@@ -1,0 +1,113 @@
+{
+ "model": "NFOuter.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "own",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "b",
+       "I": [
+        {
+         "F": "b",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "crossed",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "b",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "b",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "firstT",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "b",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mixed",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "b",
+         "V": "v"
+        },
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

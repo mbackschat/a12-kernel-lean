@@ -260,6 +260,9 @@ import A12Kernel.Reference.Dm.TemporalSampleControlLocks
 import A12Kernel.Reference.Dm.BaseYearSampleControlLocks
 import A12Kernel.Reference.Dm.NestedSampleControlLocks
 import A12Kernel.Reference.Dm.TopologySampleControlLocks
+import A12Kernel.Reference.Dm.KeyedNestedSampleControlLocks
+import A12Kernel.Reference.Dm.NestedComputationSampleControlLocks
+import A12Kernel.Reference.Dm.NestedFilterSampleControlLocks
 import A12Kernel.Reference.Dm.RequirednessSampleControlLocks
 import A12Kernel.Reference.Dm.GlobalRoleLocks
 import A12Kernel.Reference.Dm.OperatorShapeLocks

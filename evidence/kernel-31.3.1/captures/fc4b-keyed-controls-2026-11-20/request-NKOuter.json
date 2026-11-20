@@ -1,0 +1,124 @@
+{
+ "model": "NKOuter.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "A",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "B"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bFirst",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "B"
+      },
+      {
+       "K": "A",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "split",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "A",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "B",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "underB",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "A"
+      },
+      {
+       "K": "B",
+       "I": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "A",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "B"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "model": "NFReq.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "full",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "Q": "q",
+       "I": [
+        {
+         "V": "v",
+         "N": {
+          "R": "r",
+          "S": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noN",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "Q": "q",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nWithoutR",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "Q": "q",
+       "I": [
+        {
+         "N": {
+          "S": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noQ",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "secondNoQ",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "Q": "q"
+      },
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noO",
+   "documentInline": {
+    "P": {
+     "Z": "z"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

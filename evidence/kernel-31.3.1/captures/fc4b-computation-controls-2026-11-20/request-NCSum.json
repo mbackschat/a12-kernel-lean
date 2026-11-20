@@ -1,0 +1,126 @@
+{
+ "model": "NCSum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "each3",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "S": 3,
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 2
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "S": 3,
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "split",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "S": 3,
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 2
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "S": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneO",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "S": 3,
+       "I": [
+        {
+         "N": 1
+        },
+        {
+         "N": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sNoRows",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "S": 3
+      },
+      {
+       "T": "t",
+       "S": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sUnfilled",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "N": 1
+        }
+       ]
+      },
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

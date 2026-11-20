@@ -1,0 +1,85 @@
+{
+ "model": "NFFromO.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "perParent",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "within",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "F": "a"
+        },
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "I": [
+        {
+         "F": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "distinct",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "F": "a"
+        },
+        {
+         "F": "b"
+        }
+       ]
+      },
+      {
+       "I": [
+        {
+         "F": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

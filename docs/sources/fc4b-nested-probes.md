@@ -1,0 +1,65 @@
+# FC4b nested-composition checkpoints
+
+Measurements this repository takes on kernel 31.3.1 through the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) for [FC4b](../PLAN.md#q2-full-coverage-programme)'s nested-composition requests, one checkpoint per capture. FC4's own two-level controls are in the [kernel 31 calibration probes](kernel-31-calibration-probes.md#src-fc4-nested-controls).
+
+<a id="src-fc4b-topology-controls"></a>
+#### On kernel 31.3.1 occupancy spans sibling groups, fixed groups and siblings add no factor, three levels bind and scope uniqueness, and a repeatable root joins the product as spec/07 states, measured 2026-11-20
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 34 `:adapter:kernelProbe` requests of 176 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC4b's `topology` in DM 29.8.0 format: `TOcc`, `TOuter`, `TFixDense`, `TFixSparse`, `TSibDense`, `T3Bind`, `U3Root`, `U3Outer1`, `U3Outer2`, `U3Middle`, `T3Occ`, `TRootDense` and `TRootSparse`, which [`TopologySampleControlLocks`](../../A12Kernel/Reference/Dm/TopologySampleControlLocks.lean) tabulates, and the single-removal models of the seven contradictory ones, `TOcc`, `TOuter`, `TFixDense`, `TSibDense`, `U3Root`, `U3Outer2` and `TRootDense`.
+- `runtime`:
+  - `occupancy`: `[/P/O/I/N] < 1`, with no positive guard, over `1 × 2 × 3` fires at an outer row's second inner slot when that row's sibling inner group `J` holds two rows, and at the first inner slot of a second outer slot that only a sibling outer group `Q`'s second row occupies, as [spec/07 §1.3](../../spec/07-repetition-and-iteration.md#13-evaluation-domains)'s document-wide occupancy states.
+  - `fixed`: with a fixed group between `O` and `I` and one inside `I`, `[N] < 1` fires at every slot of `1 × 2 × 2`, an absent second outer row's included, and over `1 × 2 × 3` only at each first slot and instantiated rows.
+  - `sibling`: beside a sibling inner group `J` of capacity 3, `[N] < 1` over `I` of 2 under `O` of 2 fires at every slot of `1 × 2 × 2`, so a sibling's capacity is no factor of the product.
+  - `binding`: over `A`, `B` and `C` below the non-repeatable `P`, each repeating twice, `[/P/A/B/C/X] != [/P/A/K]` reads its own `A` row's `K` under either middle row.
+  - `uniqueness`: `RepetitionNotUnique(/P/A/B/C/K)` declared at the root fires on equal keys under two `A` rows, declared in `A` only under one `A` row, across its `B` rows, and declared in `B` only within one `B` row, as [spec/07 §6.2](../../spec/07-repetition-and-iteration.md#62-the-duplicate-relation) states.
+  - `levels`: `[N] < 1` over `1 × 2 × 2 × 2` fires at the first innermost slot of a middle row holding no innermost row and at an empty instantiated row, never at a middle slot that only another outer row's second middle row occupies.
+  - `root`: under a repeatable root `R` holding a repeatable `O`, `[/R/O/N] < 1` fires at the second `O` slot of a root instance holding one row over `2 × 2`, not over `3 × 2`; a root instance holding only `Q` fires at its first slot under both. A second, non-repeatable root `S`'s `NumberOfFilledFields(/R*/Q) < 1 Or FieldFilled(Z)` fires on a document without a root instance.
+- `gate`: `dmtool model check` admits every model with no diagnostic, the comparison `[N] < 1` with no positive guard, which [spec/07 §1.8](../../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard)'s guard admits, and the large-side `NumberOfFilledGroups(/R/O*) > 1` under the repeatable root included, as the capture's `model-check.json` records; a first capture without the forcing counts is superseded, its bytes not retained.
+- `local`: Lean's replay and [`TopologySampleControlLocks`](../../A12Kernel/Reference/Dm/TopologySampleControlLocks.lean) agree with every row's codes, with no evaluator change.
+- `limits`: one sibling repeatable group per model, at the inner or the outer level; one fixed group per place; three levels of capacity 2, and no nesting under a repeatable root deeper than one level; a root capacity of 2 or 3; no filter, `$` correlation, `@From`, computation, index or relative requiredness.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-topology-controls-2026-11-20/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-topology-controls-2026-11-20/MANIFEST.sha256) SHA-256 `1b5bdad20b0a3736eabee6dfe4ba594f5108148f31fd8ee89356fe5444cba7a2`.
+
+<a id="src-fc4b-keyed-controls"></a>
+#### On kernel 31.3.1 an index in a nested model is unique per parent row and read per parent row, and a star below an outer key reads the selected row, as spec/08 §4.1 states, measured 2026-11-20
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 11 `:adapter:kernelProbe` requests of 60 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC4b's `keyed` in DM 29.8.0 format, a non-repeatable root `P` holding a repeatable `O` of two rows that holds a repeatable `I` of two: `NKUniq`, `NKDup`, `NKRead` and `NKOuter`, which [`KeyedNestedSampleControlLocks`](../../A12Kernel/Reference/Dm/KeyedNestedSampleControlLocks.lean) tabulates, and the single-removal models of `NKDup`, its index removal included, and of `NKRead`.
+- `runtime`:
+  - `uniqueness`: with `I` indexed by a one-value Enumeration `K`, one `A` under each of two `O` rows draws nothing, two under one `O` row draw `uniqueIndex`, and an inner row without `K` draws `mandatoryField`, as [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s checks are scoped by [spec/08 §4.1](../../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields)'s parent column.
+  - `read`: at `O`, `FieldFilled(T) And FieldNotFilled(/P/O/I/V For "A")` fires at an `O` row holding no inner row although the other `O` row holds `A`, in either order, so the read takes its own `O` row's column.
+  - `outer`: with `O` indexed by `K` of `A` and `B`, `NumberOfFilledFields(/P/O/I*/V For "A")` counts only the inner rows of the row keyed `A`, in either row order, and the `B` count only the row keyed `B`.
+- `gate`: `dmtool model check` admits every model with no diagnostic, the negative keyed presence at `O` behind `FieldFilled(T)` included, as the capture's `model-check.json` records.
+- `local`: Lean's replay and [`KeyedNestedSampleControlLocks`](../../A12Kernel/Reference/Dm/KeyedNestedSampleControlLocks.lean) agree with every row's codes, the index's generated findings included, with no evaluator change.
+- `limits`: two levels of capacity 2; one index, on `I` or on `O`, an Enumeration key; literal keys only; keyed presence and keyed starred counts only; no keyed read crossing an unbound level, no join, no computation and no sibling or three-level topology.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-keyed-controls-2026-11-20/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-keyed-controls-2026-11-20/MANIFEST.sha256) SHA-256 `e16286b27e4d055685aa1b6debb8a79232cfa3eebe5b744d1c8a4cb88f23d86b`.
+
+<a id="src-fc4b-computation-controls"></a>
+#### On kernel 31.3.1 a computation's generated rule in a nested model reads its own outer row, measured 2026-11-20
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 11 `:adapter:kernelProbe` requests of 67 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC4b's `computations` in DM 29.8.0 format, a non-repeatable root `P` holding a repeatable `O` of two rows that holds a repeatable `I` of two: `NCBind` and `NCSum`, which [`NestedComputationSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedComputationSampleControlLocks.lean) tabulates, and each one's single-removal models, its computation's included.
+- `runtime`:
+  - `binding`: an inner computation `[/P/O/K]` of `C` agrees with each inner row's own `O` row's `K`: with `K` 1 and 2 and `C` 1 under both, its generated rule fires under the second `O` row only, and with an empty `K` it fires on a filled `C`.
+  - `aggregate`: an outer computation `Sum(/P/O/I*/N)` of `S` sums its own `O` row's inner rows: `S` 3 under an `O` row whose inner rows sum to 3 draws nothing, and under an `O` row without inner rows fires although the document's inner rows sum to 3.
+  - `explanation`: each model is contradictory and each of its single removals, the computation's included, accepts a listed document.
+- `gate`: `dmtool model check` admits every model with no diagnostic, as the capture's `model-check.json` records.
+- `local`: Lean's replay and [`NestedComputationSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedComputationSampleControlLocks.lean) agree with every row's codes, the generated rules' included, with no evaluator change.
+- `limits`: two levels of capacity 2; one alternative without precondition per computation; Number operations only; full validation only, no computation run; no keyed operand, sibling or three-level topology.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-computation-controls-2026-11-20/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-computation-controls-2026-11-20/MANIFEST.sha256) SHA-256 `4a3acfdeb4d06ed358493521601e084bf8206ecc01f4c77544579d55a94b5627`.
+
+<a id="src-fc4b-filter-controls"></a>
+#### On kernel 31.3.1 filters, correlation, `CurrentRepetition` and `@From` in a nested model bind per outer row unless `@From` names the outer group, and relative requiredness follows the direct parent, measured 2026-11-20
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 6 `:adapter:kernelProbe` requests of 24 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC4b's `filters` in DM 29.8.0 format, a non-repeatable root `P` holding a repeatable `O` of two rows that holds a repeatable `I` of two: `NFOuter`, `NFCorr`, `NFRep`, `NFFromO`, `NFFromI` and `NFReq`, which [`NestedFilterSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedFilterSampleControlLocks.lean) tabulates.
+- `runtime`:
+  - `having`: at `O`, `NumberOfFilledFields(/P/O/I*/V Having [/P/O/I/F] == [/P/O/T]) < 1` fires at `O[2]` alone when both `O` rows' inner `F` equal the first row's `T`, and at both when the values are crossed, so the filter reads the rule's own `O` row's inner rows and `T`.
+  - `correlation`: at `I`, a filter over `/P/O/I*` matching `[$/P/O/I/F]` in another inner row by `CurrentRepetition` fires on an equal `F` within one `O` row, at both inner rows, and not on one `a` under each `O` row.
+  - `numbering`: `CurrentRepetition(/P/O/I) > 1` fires at `O/I[2]` and not at `O[2]/I`; `CurrentRepetition(/P/O) > 1` fires at `O[2]/I`.
+  - `from`: `RepetitionNotUnique(/P/O/I/F @From /P/O)` fires at both rows of one `a` under each `O` row, and `@From /P/O/I` only on two `a` within one `O` row.
+  - `requiredness`: `relativeToParent` on the inner `R` below a fixed `N` draws `mandatoryField` at `O/I/N/R` when `N` holds `S`, never on an inner row without `N`; on the outer `Q` it draws at each `O` row lacking it, never on an absent `O`.
+- `gate`: `dmtool model check` admits the six models with no diagnostic, as the capture's `model-check.json` records.
+- `local`: Lean's replay and [`NestedFilterSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedFilterSampleControlLocks.lean) agree with every row's codes, the generated requiredness findings included, with no evaluator change.
+- `limits`: two levels of capacity 2; String fields only; one filter per rule; `@From` over one key; no filter over the outer level from an inner rule, no computation carrier, no keyed read and no sibling or three-level topology.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-filter-controls-2026-11-20/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-filter-controls-2026-11-20/MANIFEST.sha256) SHA-256 `85fb0e241d02a3a013ae6451ed5142e09d50f69daabc1753b7ebaa75d338de38`.

@@ -1,0 +1,121 @@
+{
+ "model": "NKRead-noOneM.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "aFirstOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "M": "m"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "aSecondOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "M": "m"
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bothA",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mWithRow",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "M": "m",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "M": "m"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

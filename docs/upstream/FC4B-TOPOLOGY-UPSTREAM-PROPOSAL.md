@@ -16,7 +16,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 |---|---|---|
 | Binding, uniqueness scope, iteration domain and occupancy at any depth | [FC4b `semantics`](../MODEL-ANALYSIS-CONTRACT.md#fc4b-topology), [spec/07 §1.3](../../spec/07-repetition-and-iteration.md#13-evaluation-domains), [§1.8](../../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard), [§4.1](../../spec/07-repetition-and-iteration.md#41-binding), [§6.2](../../spec/07-repetition-and-iteration.md#62-the-duplicate-relation) | [`TopologySampleControlLocks`](../../A12Kernel/Reference/Dm/TopologySampleControlLocks.lean) |
 | What is admitted, what stays refused, rows and samples | [FC4b `profile`, `refused` and `rows`](../MODEL-ANALYSIS-CONTRACT.md#fc4b-topology) | gate 1 |
-| Separating controls | the [topology checkpoint](../sources/kernel-31-calibration-probes.md#src-fc4b-topology-controls) and its [capture](../../evidence/kernel-31.3.1/captures/fc4b-topology-controls-2026-11-20) | [`TopologySampleControlLocks`](../../A12Kernel/Reference/Dm/TopologySampleControlLocks.lean) |
+| Separating controls | the [topology checkpoint](../sources/fc4b-nested-probes.md#src-fc4b-topology-controls) and its [capture](../../evidence/kernel-31.3.1/captures/fc4b-topology-controls-2026-11-20) | [`TopologySampleControlLocks`](../../A12Kernel/Reference/Dm/TopologySampleControlLocks.lean) |
 
 In short, the pointers deciding where this is shorter:
 - A row belongs to one row of the level above and reads that row's fields, at any depth.

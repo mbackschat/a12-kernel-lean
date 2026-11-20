@@ -1,0 +1,69 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "NCBind.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCBind-noCComp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCBind-noMatch.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCBind-noHaveC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCBind-noTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCBind-noKUniq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCSum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCSum-noSComp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCSum-noEq3.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCSum-noTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCSum-noTotal.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "model": "NKDup-noTwo.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "perParent",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "within",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        },
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noKey",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "withinBoth",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        },
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        },
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneOuter",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "K": "A",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "NFCorr.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "perParent",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "within",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Dup",
+              "field" : "P/O/I/F",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I/F"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I/F"
+              ]
+            },
+            {
+              "code" : "Dup",
+              "field" : "P/O/I[2]/F",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I[2]/F"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I[2]/F"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Dup",
+              "field" : "P/O/I/F",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I/F"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I/F"
+              ]
+            },
+            {
+              "code" : "Dup",
+              "field" : "P/O/I[2]/F",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I[2]/F"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[0]/F",
+                "P/O/I[2]/F"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "distinct",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    }
+  ]
+}
