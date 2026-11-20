@@ -126,13 +126,14 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 <a id="src-fc3c-root"></a>
 #### On kernel 31.3.1 a repeatable root's index checks every instance, beside rules of a second root counting its instances, measured 2026-11-20
 
-- `producer`: as [the placement capture](#src-fc3c-placements)'s; eight `:adapter:kernelProbe` requests of 31 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all eight models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; eight `:adapter:kernelProbe` requests of 31 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all nine models pass `dmtool model check`, recorded in the capture's `model-check.json`.
 - `models`: a repeatable root `P` of two instances nominating `K` beside a String `V`, and a non-repeatable root `Q` holding a String `Z`, whose rules read `P` starred and report on `Z`.
   - `CRootU`: `K` a one-value Enumeration, with `Two`, `NumberOfFilledGroups(/P*) < 2 Or FieldFilled(Z)`.
   - `CRootM`: `K` a String, with `NeedV`, `NumberOfFilledFields(/P*/V) < 1 Or FieldFilled(Z)`, and `KFill`, `FieldFilled(K)` declared in `P` and reporting on `K`.
   - `CRootS`: `K` a two-value Enumeration, with `Two`.
   - each of `CRootU` and `CRootM` comes with one model per removal of a rule or of `P`'s index declaration.
+  - `PRootN`: `CRootS`' roots without rules, `Q` holding a fixed `N` nominating a String `K2`, checked only.
 - `runtime`: every instance of `P` holding content draws `mandatoryField` without a key and `uniqueIndex` beside an instance of the same key, so `CRootU` and `CRootM` reject every row, each removal accepts a row, and `CRootS` accepts two instances keyed `A` and `B`.
 - `local`: [`IndexRootLocks`](../../A12Kernel/Reference/Dm/IndexRootLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
-- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/MANIFEST.sha256) SHA-256 `728d275872534c5434bab2da70e3f0599bbe9135038b95eacd75aad7c7463b99`.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/MANIFEST.sha256) SHA-256 `0c2c4f9bbf1bc77f1e4942c20c09b13b96d95c191a695d8ed6057ab8fbb6270c`.
 - `limits`: validation only; String and Enumeration keys; a sole nomination; rules reading the root from a second root or from inside it.
