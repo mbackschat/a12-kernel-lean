@@ -1,6 +1,6 @@
 # FC3c keyed reads over further key kinds: temporal, Boolean, Confirm, leading-zero Number and custom keys in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the keyed-read request of item FC3c's `kinds` of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), to be sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule) after a blocker-free dry run. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the keyed-read request of item FC3c's `kinds` of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T091148Z-fc3c-keyed-kinds` at `608e4d50757f182fdebe65da55555bc6786e4f5c`. The wording fixes after the seventh, blocker-free dry run, the Excluded clause's declared Date formats, the refusals-table row's root placement and the lock docstrings' wrapping, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
