@@ -75,7 +75,7 @@ private def depth : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/artifact-PJoinDeep.json" } ]
 
 /-- Each nomination arms its own group kind's checks wherever it lies and beside any others: a fixed key
-is required where its group holds content and never compared across its parent's rows, and a repeatable key
+is required where its group holds content and never compared across an enclosing repeatable group's rows, and a repeatable key
 is required and unique across its group's rows. So the contradiction controls reject every row, each
 removal of a member accepts one, and `CDUS` accepts two rows holding one key. Codes and acceptance agree. -/
 example : depth.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
