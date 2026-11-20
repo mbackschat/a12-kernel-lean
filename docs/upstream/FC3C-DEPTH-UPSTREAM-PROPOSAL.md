@@ -20,9 +20,9 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Evaluation rows | the requests gate 3 names | as above |
 
 In short, the contract deciding where this is shorter:
-- Any set of nominations is admitted, each on any group, by name or by `spellings`' admitted form, of FC3's kinds, within the profile's single repetition level; a Number key, a spelled nomination off FC3's placements and compositions not measured are assumed to arm alike, **unverified**.
+- Any set of nominations is admitted, each on any group, by name or by `spellings`' admitted form, of FC3's kinds, within the profile's single repetition level; a Number key, spelled nominations off FC3's placements but `PSpellInner`'s, a fixed key's content gate over content nested below its group and compositions not measured are assumed to arm alike, **unverified**.
 - Each nomination arms its own group kind's checks within its own group, beside any others: a fixed key is required where its group holds content and never compared across the rows of any repeatable group enclosing it, a repeatable key is required at each row holding content or created empty and unique across its group's rows.
-- In a new model a keyed read, a default, a computation, a rule touching two unnested repeatable groups (the `joins` shape included) and Q3 draw `indexRoles`, `modelCheck` and `nestedRepetition` preceding; any later refusal now answers.
+- In a new model a keyed read, a default, a computation, a rule touching two unnested repeatable groups (whatever its shape, a sibling pair's join included) and Q3 draw `indexRoles`, `modelCheck` and `nestedRepetition` preceding; any later refusal now answers.
 
 ## Responsibilities
 
@@ -35,7 +35,6 @@ In short, the contract deciding where this is shorter:
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
     - every Q1 and Q2 result that `test-data-v19` answers with `indexRoles` for a model that `test-data-v20`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `indexRoles`; a model a refusal earlier in the order answers keeps it.
 
-    - the `partialOutsideFragment` detail of a model whose first nominating group's nomination is spelled with `..`, which names that group's own field as spec/01 does.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v19` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -64,7 +63,7 @@ In short, the contract deciding where this is shorter:
 3. **Evaluation.** Read these 57 rows from this repository at the pinned revision, each request at its own clock: those of `CD3M`, `CDRU`, `CThreeU` and `CSpellPairU`, each with its run `-without-` models, and of `CDUS` in the [depth capture](../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/), and that of `PSpellInner` in the [spelling capture](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/). On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation. `PJoinDeep`'s rows are FC3c `joins`' later requests'.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a new model still refused: killed by every control but `PJoinDeep`.
-   - Admission: a joining-shaped touching rule admitted in a new model: killed by `PJoinDeep`.
+   - Admission: a touching rule admitted in a new model: killed by `PJoinDeep`.
    - Encoding: a nomination off the placements earlier requests admit left unarmed: killed by `CD3M` and `CDRU`.
    - Encoding: only the first two nominations in element pre-order encoded: killed by `CThreeU`, whose explained nomination `R` comes third.
    - Encoding: a fixed nomination's uniqueness check armed across the rows of a repeatable group enclosing it: killed by `CDUS`, which then answers `solverReportedUnsatWithinBounds`.
@@ -73,7 +72,8 @@ In short, the contract deciding where this is shorter:
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - a Number key, a spelled nomination off FC3's placements, whose resolution `PSpellInner`'s witness does not force, and compositions not measured;
-   - the refusals of a keyed read, a default, a computation and Q3 in a new model, and of a touching rule outside the joining shape and by each of `second`'s touching arms in one: the handback names each admission test with a refused and an admitted input;
+   - a fixed nomination's content gate read from an ancestor's content or ignoring content nested below its group, since `CD3M` fills only `N`'s own `W`: the handback names an encoding test of each;
+   - the refusals of a keyed read, a default, a computation and Q3 in a new model, and of a touching rule in one by each of `second`'s touching arms, the `joining` shape between siblings beside a further nomination included, the partial refusal a new model now draws and a later refusal now answering one: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a new model, and field and entity fillability over one, which no gate here answers.
 
 ## Handback
