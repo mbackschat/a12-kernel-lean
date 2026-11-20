@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q2's operations a model whose `repeatable siblings` index pair is joined by one or more validation rules of a narrow shape, which `test-data-v17` refuses under the feature `indexRoles` because the rule touches both siblings. It does so under a new profile `test-data-v18`, defined by [FC3c keyed joins](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins): `test-data-v17` with that refusal lifted for exactly a model that `test-data-v18`'s `profile` admits and its `refused` does not refuse. Q1 and Q3 keep refusing every model holding a joining rule.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose `repeatable siblings` index pair is joined by one or more validation rules of a narrow shape, which `test-data-v17` refuses under the feature `indexRoles` because the rule touches both siblings. It does so under a new profile `test-data-v18`, defined by [FC3c keyed joins](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins): `test-data-v17` with that refusal lifted for exactly a model that `test-data-v18`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every model holding a joining rule.
 
 The work builds on FC3c's `second` request, `test-data-v17`; it starts from the revision that lands that request's handback or a later one.
 
@@ -18,12 +18,12 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | The index checks beside the join | [spec/03 §B.4](../../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique), ledger entry [`SPEC-2026-11-19-04`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-19-04) | [`IndexSecondLocks`](../../A12Kernel/Reference/Dm/IndexSecondLocks.lean) |
 | What is admitted and what stays refused | [FC3c keyed joins](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins) | gate 1 |
 | Contradiction, witness and refusal controls | `JOuterU`, `JPartnerU`, `JMatchS`, `JApartS` and `PJoin1` of the [join](../sources/fc3c-index-key-probes.md#src-fc3c-joins) checkpoint, with the contradiction controls' single-removal models; the index removals are checked by the model check alone, as the capture's `model-check.json` records | the lock, locking the captured rows the answers derive from |
-| Evaluation rows | the requests gate 3 names | `IndexJoinLocks` and `IndexSecondLocks` |
+| Evaluation rows | the requests gate 3 names | `IndexJoinLocks` and `IndexSecondLocks` for codes and acceptance; the captured Kernel artifacts for referenced fields and pointers |
 
 In short, the contract deciding where this is shorter:
-- Beside a `repeatable siblings` pair keyed both by String or both by Enumeration, Q2 admits rules declared directly in one sibling, reporting on a field directly in it, whose condition combines `FieldFilled` and `FieldNotFilled` leaves with `And` and `Or`, each leaf reading a field directly in either sibling unstarred and at least one the other sibling's.
-- Such a rule is evaluated once per key either sibling holds: a key on both sides binds both rows, and a key on one side reads the other side's fields as empty, the error side's at its `-5` address; keys pair by equal value, so disjoint Enumerations never pair.
-- In a document Q2 accepts every sibling row holds a filled, unique key, so the join's duplicate- and empty-key rules never decide an answer; Q1, which counts firings in rejected documents too, and Q3 keep refusing.
+- Beside a `repeatable siblings` pair keyed both by String or both by Enumeration, Q1 and Q2 admit rules declared directly in one sibling, reporting on a field directly in it, whose condition combines `FieldFilled` and `FieldNotFilled` leaves with `And` and `Or`, each leaf reading a field directly in either sibling unstarred and at least one the other sibling's.
+- Such a rule is evaluated once per key either sibling holds: a key on both sides binds both rows, and a key on one side reads the other side's fields as empty, the error side's at its `-5` address; keys pair by equal value, so disjoint Enumerations never pair, equal Enumeration values pairing **unverified** for a join.
+- Every document Q1 and Q2 search holds the index checks, so every sibling row holds a filled, unique key and the join's duplicate- and empty-key rules never decide an answer; Q3 keeps refusing.
 - A joined sibling's index declaration is fixed by admission, since its removal fails the model check.
 
 ## Responsibilities
@@ -35,9 +35,9 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q2 result for a model that `test-data-v18`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order.
+    - every Q1 and Q2 result for a model that `test-data-v18`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order.
 
-    Q1's and Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
+    Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as FC11 left it, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v17` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: spec/07 §2.1, §2.3 and §2.4 are this request's semantic basis for the join, and `SPEC-2026-11-19-04` for the index checks beside it. Gate 3 requires the interpreter's agreement on the evaluation rows; the handback states whether the interpreter agreed or was corrected.
 - **This repository** owns the semantics in `spec/` and the contract in FC3c, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
@@ -52,6 +52,7 @@ In short, the contract deciding where this is shorter:
    | [`JPartnerU`](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/JPartnerU.json) | `solverReportedUnsatWithinBounds` | `solverReportedUnsatWithinBounds`, explained by `J`, `NeedR2V` and `NoR1`, the index declarations of `/P/R1` and `/P/R2` fixed by admission |
    | [`JMatchS`](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/JMatchS.json) | `verifiedSat`: a row of `R1` holding `V`, and for each such row a row of `R2` of the same key holding `V` | `verifiedSat` |
    | [`JApartS`](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/JApartS.json) | `verifiedSat`: a row of `R1` keyed `A` and a row of `R2` keyed `B`, each holding `V` | `verifiedSat` |
+   | [`PJoin0`](../../evidence/kernel-31.3.1/captures/fc3c-second-2026-11-20/PJoin0.json) | `verifiedSat` | `verifiedSat` |
    | [`PJoin1`](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/PJoin1.json) | refused, `indexRoles` | refused, `indexRoles` |
 
    In `JOuterU` `NeedV` asks a filled `V` of `R1` and `NoR2` forbids a filled row of `R2`, while a row created empty draws its mandatory check, so the `R1` row's key has no partner and `J`, reading the partner's `V` as empty, fires on it. In `JPartnerU` `NeedR2V` asks a filled `V` of `R2` and `NoR1` forbids a filled row of `R1`, so the `R2` row's key has no `R1` row and `J`, reading the unmatched error side's `V` as empty, fires at its `-5` address. Each single removal of a rule accepts a document, as the capture's `-without-` models measure (`v`, `empty` or `matched` in `JOuterU`, `w`, `empty` or `matched` in `JPartnerU`), so each rule is necessary, and the index declarations' removals fail the model check, as the capture's `model-check.json` records.
@@ -61,7 +62,7 @@ In short, the contract deciding where this is shorter:
 3. **Evaluation.** Read these 41 rows from this repository at the pinned revision, each request at its own clock: the requests of `JMatchS`, `JApartS`, and `JOuterU` and `JPartnerU` with their run `-without-` models in the [join capture](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/), and that of `PJoin0` in the [second-nomination capture](../../evidence/kernel-31.3.1/captures/fc3c-second-2026-11-20/), whose rule is of the `joining` shape. On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and pointers, the `-5` address included. `PJoin1`'s rows are FC3c `joins`' later requests'.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a joining rule still refused: killed by every control but `PJoin1`.
-   - Admission: a touching rule outside the `joining` shape admitted: killed by `PJoin1`.
+   - Admission: a value comparison between the siblings admitted: killed by `PJoin1`.
    - Encoding: only keys both sides hold visited, an inner join: killed by `JOuterU` and `JPartnerU`.
    - Encoding: only the error side's keys visited: killed by `JPartnerU`.
    - Encoding: an unmatched side's fields left unconstrained, or read so that neither presence leaf fires on them: killed by `JOuterU` and `JPartnerU`.
@@ -70,11 +71,13 @@ In short, the contract deciding where this is shorter:
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - an error side declared in the second sibling, an `Or` connective, matched Enumeration keys and several joining rules in one model;
-   - the refusals of other key kinds, of touching rules outside the shape besides `PJoin1`'s comparison, and of Q1 and Q3 over a joining rule: the handback names each admission test with a refused and an admitted input.
+   - a matched visit reading the partner at the error row's slot rather than at the row its key selects, which a witness keyed in slot order does not separate: the handback names an encoding test whose matched key lies at different slots on the two sides;
+   - the refusals of other key kinds, of touching rules outside the shape besides `PJoin1`'s comparison, and of Q3 over a joining rule: the handback names each admission test with a refused and an admitted input;
+   - Q1's reading of a joining rule, which no gate here answers.
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, `placements`, `spellings` and `second`, FC3c `pointers` if landed, Q3 and every FC1b request landed by then. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive as a12-dmkits has since `acac5d679`. The earlier requests' gates may be shown by receipts at the same revision, as the FC9 to FC11 reviews accepted. At that revision the original test data generator request's gates 1 to 4 still pass, as do the gates of Q2-P9, Q2-P10, Q2-P11, FC1 to FC11, FC2b, FC3b, FC3c `keyed`, `placements`, `spellings` and `second`, `second`'s `PJoin0` row and its touching mutant excepted: at `test-data-v18` `PJoin0` answers `verifiedSat` under both operations, as gate 1 states, and `PJoin1` kills that mutant instead, FC3c `pointers` if landed, Q3 and every FC1b request landed by then. It reports:
 - per control, each answer and its explanation, with its constraints fixed by admission, or its witness;
 - the mutation kill table;
 - per admission test of `joining` and `refused`, an input it admits and one it refuses;
@@ -85,4 +88,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Joining rules of any other shape, such as a value comparison, `Not`, a group operand, a starred or keyed read, a filter or a read outside the two siblings; keys of another kind or of two kinds; Q1 and Q3 over a joining rule (FC3c `joins`, its Q3 route FC1b `joins`); a join under a frame or beside nested repetition (FC4b); a partial call (FC10b); the retained corpus's closure (FC12) and certified UNSAT.
+Joining rules of any other shape, such as a value comparison, `Not`, a group operand, a starred or keyed read, a filter or a read outside the two siblings; keys of another kind or of two kinds; Q3 over a joining rule (FC1b `joins`); a join under a frame or beside nested repetition (FC4b); a partial call (FC10b); the retained corpus's closure (FC12) and certified UNSAT.
