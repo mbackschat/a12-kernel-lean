@@ -1,0 +1,140 @@
+{
+ "header": {
+  "id": "CDUS",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CDUS",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/U",
+        "name": "U",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/U/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/F",
+           "name": "F",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Group",
+              "id": "/P/U/F/N",
+              "name": "N",
+              "Group": {
+               "repeatability": 1,
+               "elements": [
+                {
+                 "type": "Field",
+                 "id": "/P/U/F/N/K",
+                 "name": "K",
+                 "Field": {
+                  "fieldType": {
+                   "type": "EnumerationType",
+                   "EnumerationType": {
+                    "values": [
+                     {
+                      "value": "A"
+                     }
+                    ]
+                   }
+                  }
+                 }
+                },
+                {
+                 "type": "Field",
+                 "id": "/P/U/F/N/W",
+                 "name": "W",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                }
+               ],
+               "indexFieldName": "K"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedTwo",
+        "name": "NeedTwo",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedTwo",
+         "errorCondition": "NumberOfFilledFields(/P/U*/F/N/K) < 2 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedTwo"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

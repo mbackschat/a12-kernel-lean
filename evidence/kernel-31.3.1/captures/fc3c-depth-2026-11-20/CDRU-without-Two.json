@@ -1,0 +1,113 @@
+{
+ "header": {
+  "id": "CDRU-without-Two",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CDRU-without-Two",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/F",
+        "name": "F",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/F/G",
+           "name": "G",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Group",
+              "id": "/P/F/G/R",
+              "name": "R",
+              "Group": {
+               "repeatability": 2,
+               "elements": [
+                {
+                 "type": "Field",
+                 "id": "/P/F/G/R/K",
+                 "name": "K",
+                 "Field": {
+                  "fieldType": {
+                   "type": "EnumerationType",
+                   "EnumerationType": {
+                    "values": [
+                     {
+                      "value": "A"
+                     }
+                    ]
+                   }
+                  }
+                 }
+                },
+                {
+                 "type": "Field",
+                 "id": "/P/F/G/R/V",
+                 "name": "V",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                }
+               ],
+               "indexFieldName": "K"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

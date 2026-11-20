@@ -1,0 +1,57 @@
+{
+ "model": "CD3M.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "P": {
+     "F": {
+      "G": {
+       "N": {
+        "W": "w"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "F": {
+      "G": {
+       "N": {
+        "K": "k"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "wk",
+   "documentInline": {
+    "P": {
+     "F": {
+      "G": {
+       "N": {
+        "K": "k",
+        "W": "w"
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "header": {
+  "id": "CD3M-without-Idx",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CD3M-without-Idx",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/F",
+        "name": "F",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/F/G",
+           "name": "G",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Group",
+              "id": "/P/F/G/N",
+              "name": "N",
+              "Group": {
+               "repeatability": 1,
+               "elements": [
+                {
+                 "type": "Field",
+                 "id": "/P/F/G/N/K",
+                 "name": "K",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                },
+                {
+                 "type": "Field",
+                 "id": "/P/F/G/N/W",
+                 "name": "W",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                },
+                {
+                 "type": "Rule",
+                 "id": "/P/F/G/N/KFill",
+                 "name": "KFill",
+                 "Rule": {
+                  "errorEntityRelPath": "../K",
+                  "errorCode": "KFill",
+                  "errorCondition": "FieldFilled(K)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                   {
+                    "locale": "en_US",
+                    "text": "KFill"
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedW",
+        "name": "NeedW",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedW",
+         "errorCondition": "FieldNotFilled(/P/F/G/N/W) Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedW"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

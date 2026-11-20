@@ -1,0 +1,59 @@
+{
+ "model": "CThreeU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": {
+     "K0": "k",
+     "R": [
+      {
+       "K2": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": {
+     "K0": "k",
+     "R": [
+      {
+       "K2": "A"
+      },
+      {
+       "K2": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoV",
+   "documentInline": {
+    "P": {
+     "K0": "k",
+     "R": [
+      {
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

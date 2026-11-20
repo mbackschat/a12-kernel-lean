@@ -137,3 +137,19 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexRootLocks`](../../A12Kernel/Reference/Dm/IndexRootLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/MANIFEST.sha256) SHA-256 `0c2c4f9bbf1bc77f1e4942c20c09b13b96d95c191a695d8ed6057ab8fbb6270c`.
 - `limits`: validation only; String and Enumeration keys; a sole nomination; rules reading the root from a second root or from inside it.
+
+<a id="src-fc3c-depth"></a>
+#### On kernel 31.3.1 every index nomination arms its own group kind's checks at any depth and beside any others, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; fourteen `:adapter:kernelProbe` requests of 54 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all seventeen models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: a non-repeatable root `P` holding a String `Z`, the root rules reporting on `Z`.
+  - `CD3M`: `P/F/G/N`, fixed groups throughout, `N` nominating a String `K` beside a String `W`, with `KFill`, `FieldFilled(K)` in `N`, and `NeedW`, `FieldNotFilled(/P/F/G/N/W) Or FieldFilled(Z)`.
+  - `CDUS`: an unindexed repeatable `U` of two slots holding a fixed `F` holding a fixed `N` nominating a one-value Enumeration `K`, with `NeedTwo`, `NumberOfFilledFields(/P/U*/F/N/K) < 2 Or FieldFilled(Z)`.
+  - `CDRU`: a repeatable `R` of two slots inside fixed `F` and `G`, nominating a one-value Enumeration `K`, with `Two`, `NumberOfFilledGroups(/P/F/G/R*) < 2 Or FieldFilled(Z)`.
+  - `CThreeU`: `P` nominating its String `K0`, a fixed `N` its String `K1` and a repeatable `R` of two slots its one-value Enumeration `K2`, with `Two` over `R`.
+  - `CSpellPairU`: repeatable siblings `R1` and `R2` of two slots, `R1` nominating its one-value Enumeration `K` spelled `./K` and `R2` its String `K`, with `Two` over `R1`.
+  - each contradiction control comes with one model per removal of a rule or of the explained index, run, and per removal of another index, checked only.
+- `runtime`: each nomination draws its own group kind's findings: a fixed one `mandatoryField` where its group holds content, never compared across its parent's rows, and a repeatable one `mandatoryField` at each row holding content without a key and `uniqueIndex` at rows sharing a key. So `CD3M`, `CDRU`, `CThreeU` and `CSpellPairU` reject every row, each run removal accepts a row, and `CDUS` accepts two `U` rows keyed alike.
+- `local`: [`IndexDepthLocks`](../../A12Kernel/Reference/Dm/IndexDepthLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-depth-2026-11-20/MANIFEST.sha256) SHA-256 `51d0915bd9035ca11baf27d68700a6e4ad23aa78b12a76f62970099a84897c32`.
+- `limits`: validation only; String and Enumeration keys; one repeatable level.

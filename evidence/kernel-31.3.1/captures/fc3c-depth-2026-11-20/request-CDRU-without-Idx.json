@@ -1,0 +1,68 @@
+{
+ "model": "CDRU-without-Idx.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": {
+     "F": {
+      "G": {
+       "R": [
+        {
+         "K": "A"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": {
+     "F": {
+      "G": {
+       "R": [
+        {
+         "K": "A"
+        },
+        {
+         "K": "A"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "twoV",
+   "documentInline": {
+    "P": {
+     "F": {
+      "G": {
+       "R": [
+        {
+         "V": "v"
+        },
+        {
+         "V": "w"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

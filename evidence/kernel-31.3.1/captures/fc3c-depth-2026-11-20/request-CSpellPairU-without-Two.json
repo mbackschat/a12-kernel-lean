@@ -1,0 +1,56 @@
+{
+ "model": "CSpellPairU-without-Two.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "oneA",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoA",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A"
+      },
+      {
+       "K": "A"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoV",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

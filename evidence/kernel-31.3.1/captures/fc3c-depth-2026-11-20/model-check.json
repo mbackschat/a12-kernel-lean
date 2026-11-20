@@ -1,0 +1,99 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CD3M.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CD3M-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CD3M-without-NeedW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CD3M-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDUS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDRU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDRU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CDRU-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CThreeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CThreeU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CThreeU-without-RIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellPairU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellPairU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellPairU-without-R1Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CThreeU-without-PIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CThreeU-without-NIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellPairU-without-R2Idx.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
