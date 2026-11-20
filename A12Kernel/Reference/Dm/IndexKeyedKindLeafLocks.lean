@@ -61,9 +61,10 @@ private def captures : List Capture :=
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaves-2026-11-20/request-KLTime.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaves-2026-11-20/artifact-KLTime.json" } ]
 
-/-- A selected row reads its cells and a row holding only its key is a filled group; a no-match, an empty `Q` and no
-`R` read as a clean no-match, so `VNe` and the negations fire there; `KLNumLZ`'s `"007"` and `07` select the row stored
-`7`; a stored custom key its pattern rejects silences every keyed read, the field key's included (`rejectedKey`); and a
+/-- A selected row reads its cells and a row holding only its key is a filled group; a key no row carries, an empty
+`Q` and no `R` read as a clean no-match for the reads they key, so `VNe` and those negations fire there; `KLNumLZ`'s
+`"007"` and `07` select the row stored `7`; a stored custom key its pattern rejects, as `R`'s only row, compromises the
+column and silences every keyed read, the sound field key's included (`rejectedKey`); and a
 coinciding spelling selects by text, `KLCoDate`'s `0102` at `ddMM` the `MMdd` row `0102` though they name two days. -/
 example : captures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
     some [

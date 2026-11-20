@@ -38,11 +38,11 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 ## Current queue
 
 <a id="spec-2026-11-20-04"></a>
-### SPEC-2026-11-20-04 — A key spelling that coincides across formats or kinds selects by text, and every keyed position reads each key kind alike, measured
+### SPEC-2026-11-20-04 — A key spelling that coincides across formats or kinds selects by text, and keyed value comparisons and presences read each key kind alike, measured
 
 - `status`: pending
 - `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-)'s key identity at lookup.
-- `delta`: Adds that a field key of another format or kind whose spelling coincides with a stored key selects that row even for another day, as a `ddMM` field key `0102` selects an `MMdd` index's row `0102` while the same day spelled `0201` selects nothing, and a Date field key declaring `HH:mm:ss` selects a Time index's row of its spelling; and extends the measured scope of the temporal, Boolean, Confirm, leading-zero Number and Custom key kinds to every keyed position, the value comparisons `==` and `!=`, both field-presence polarities over a Number or String field and both group-presence polarities, a no-match reading as a clean no-match and a rejected stored Custom key leaving every keyed read of its model silent, either polarity included.
+- `delta`: Adds that a field key of another format or kind whose spelling coincides with a stored key selects that row even for another day, as a `ddMM` field key `0102` selects an `MMdd` index's row `0102` while the same day spelled `0201` selects nothing, and a Date field key declaring `HH:mm:ss` selects a Time index's row of its spelling; and extends the measured scope of the temporal, Boolean, Confirm, leading-zero Number and Custom key kinds to the value comparisons `==` and `!=`, both field-presence polarities over a Number or String field and both group-presence polarities, a no-match reading as a clean no-match, and a rejected stored Custom key, as its group's only row, compromising the column so that every keyed read reads UNKNOWN and stays silent, either polarity included.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [keyed-kind leaves](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kind-leaves) and [their controls](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kind-leaf-controls).
 - `acceptance`: a12-dmkits' interpreter agrees with both captures' rows under the FC3c request that admits these keyed reads.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
