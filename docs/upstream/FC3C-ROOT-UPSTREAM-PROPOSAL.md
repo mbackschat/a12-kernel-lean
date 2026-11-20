@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose only index nomination lies on a repeatable root group, which `test-data-v18` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v19`, defined by [FC3c index on a repeatable root](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-root): `test-data-v18` with that refusal lifted for exactly a model that `test-data-v19`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every model holding such a nomination.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model whose only index nomination is declared on a repeatable root group itself, which `test-data-v18` refuses under the feature `indexRoles`. It does so under a new profile `test-data-v19`, defined by [FC3c index on a repeatable root](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-root): `test-data-v18` with that refusal lifted for exactly a model that `test-data-v19`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every model holding such a nomination.
 
 The work builds on FC3c's `joins` request, `test-data-v18`; it starts from the revision that lands that request's handback or a later one.
 
@@ -20,9 +20,9 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Evaluation rows | the requests gate 3 names | `IndexRootLocks` and `IndexSampleControlLocks` for codes and acceptance; the captured Kernel artifacts for referenced fields and addresses |
 
 In short, the contract deciding where this is shorter:
-- A model whose only nomination lies on a repeatable root, written by its field's name and of FC3's kinds, is admitted; a Number key is assumed to arm as the measured String and Enumeration keys do, **unverified**.
+- A model whose only nomination is declared on a repeatable root group itself, written by its field's name and of FC3's kinds, is admitted; a Number key is assumed to arm as the measured String and Enumeration keys do, **unverified**.
 - The nomination arms a repeatable group's checks across the root's instances: each instance holding content or created empty needs a key, and instances sharing a key draw the uniqueness check.
-- A second nomination anywhere, a keyed read of the root, a default, a computation and Q3 stay refused, as does every other shape `test-data-v18` refuses.
+- A second nomination anywhere, a keyed read of the root, a default, a computation and Q3 draw `indexRoles`; every other shape stays refused as `test-data-v18` refuses it in the same model without the root's nomination, under its own feature.
 
 ## Responsibilities
 
@@ -53,7 +53,7 @@ In short, the contract deciding where this is shorter:
 
    In `CRootU` `Two` asks two instances of `P`, keyed by a one-value Enumeration: instances keyed by that value draw the uniqueness check and instances with an empty key the mandatory check, so the index declaration rejects every document `Two` accepts within the declared values. In `CRootM` `NeedV` asks a filled `V` of some instance while `KFill` forbids its key, so the mandatory check rejects every document. Each single removal accepts a document, as the capture's `-without-` models measure (`empty` or `twoA` in `CRootU`, `w`, `wk` or `empty` in `CRootM`), so each member is necessary; every removal passes the model check, as the capture's `model-check.json` records. In `CRootS` `Two` asks two instances, whose keys the two-value Enumeration and the uniqueness check force apart.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
-3. **Evaluation.** Read these 40 rows from this repository at the pinned revision, each request at its own clock: those of `CRootU`, `CRootM` with their `-without-` models and `CRootS` in the [root capture](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/), and that of `PRoot` in the [placement capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/). On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation.
+3. **Evaluation.** Read these 40 rows from this repository at the pinned revision, each request at its own clock: those of `CRootU` and `CRootM`, each with its `-without-` models, and of `CRootS` in the [root capture](../../evidence/kernel-31.3.1/captures/fc3c-root-2026-11-20/), and that of `PRoot` in the [placement capture](../../evidence/kernel-31.3.1/captures/fc3c-placements-2026-11-19/). On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a root nomination still refused: killed by every control but `PRootN`.
    - Admission: a second nomination beside a root nomination admitted: killed by `PRootN`.
@@ -65,7 +65,9 @@ In short, the contract deciding where this is shorter:
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - a created-empty instance's mandatory check, which `PRoot`'s rows measure but no control forces;
    - the refusals of a keyed read of the root, a default, a computation and Q3: the handback names each admission test with a refused and an admitted input;
-   - Q1's reading of a root nomination, which no gate here answers.
+   - Q1's reading of a root nomination, and field and entity fillability over one, such as `--field /P/K`, which no gate here answers;
+   - the refusal a partial call now draws, `partialOutsideFragment` in place of `indexRoles`, and a refusal later in the order than `indexRoles` that now answers a model holding a root nomination, such as `root-iteration`'s: the handback names an admission test of each;
+   - the witness of `CRootU` without its index, which may be two instances created empty and counted by `Two` from the second root, a count the capture measures only on keyed instances: **unverified**, and replayed by gate 2.
 
 ## Handback
 
