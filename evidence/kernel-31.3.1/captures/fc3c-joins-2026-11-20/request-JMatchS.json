@@ -1,0 +1,67 @@
+{
+ "model": "JMatchS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "apart",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ],
+     "R2": [
+      {
+       "K": "b",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noR2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

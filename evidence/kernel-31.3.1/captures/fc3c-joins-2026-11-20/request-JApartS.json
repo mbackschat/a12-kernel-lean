@@ -1,0 +1,48 @@
+{
+ "model": "JApartS.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A",
+       "V": "v"
+      }
+     ],
+     "R2": [
+      {
+       "K": "B",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "onlyR1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

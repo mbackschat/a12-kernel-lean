@@ -1,0 +1,111 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "JMatchS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOuterU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOuterU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOuterU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOuterU-without-NoR2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JPartnerU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JPartnerU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JPartnerU-without-NeedR2V.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JPartnerU-without-NoR1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JApartS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PJoin1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOuterU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JOuterU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JPartnerU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JPartnerU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JApartS-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JApartS-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  }
+ ]
+}

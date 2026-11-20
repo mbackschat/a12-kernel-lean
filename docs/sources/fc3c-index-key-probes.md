@@ -105,3 +105,20 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexSecondLocks`](../../A12Kernel/Reference/Dm/IndexSecondLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-second-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-second-2026-11-20/MANIFEST.sha256) SHA-256 `e0c78e33adbe90dfd4037860f7c5e210b6b777679f2525381aa8ad66d80e4624`.
 - `limits`: validation only; String and Enumeration keys; the join is measured on one rule shape only.
+
+<a id="src-fc3c-joins"></a>
+#### On kernel 31.3.1 a rule reading two indexed repeatable siblings joins them by key as an outer join, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; eleven `:adapter:kernelProbe` requests of 41 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all seventeen models are checked by `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: two repeatable siblings `R1` and `R2` of two slots below a non-repeatable root `P`, each holding a key `K` it nominates and a String `V`, with a rule `J` declared in `R1` and reporting on its `V`, and root rules reading the siblings starred and reporting on the root's `Z`.
+  - `JMatchS`: `J` is `FieldFilled(V) And FieldNotFilled(/P/R2/V)`, with `NeedV` asking a filled `R1` `V`.
+  - `JOuterU`: the same `J` and `NeedV`, with `NoR2` forbidding a filled `R2` row.
+  - `JPartnerU`: `J` is `FieldNotFilled(V) And FieldFilled(/P/R2/V)`, with `NeedR2V` asking a filled `R2` `V` and `NoR1` forbidding a filled `R1` row.
+  - `JApartS`: `J` is `FieldFilled(V) And FieldFilled(/P/R2/V)`, `R1` keyed by a one-value Enumeration `A` and `R2` by a one-value Enumeration `B`, with `NeedV` and `NeedR2V`.
+  - `PJoin1`: `J` is `[V] == [/P/R2/V]`, both keys Strings, without root rules.
+  - each contradiction control comes with one model per removal of a rule, run, and per removal of either index declaration, checked only; `JApartS`'s index removals are checked too.
+- `runtime`: the rule is visited once per key either sibling holds. A key on both sides binds both rows; a key on one side binds that row and reads the other side's fields as empty, an unmatched error side at its `-5` address, as `JPartnerU`'s row `w` fires `J` at `/P[1]/R1[-5]/V`; and the disjoint Enumeration keys of `JApartS` never pair. So `JOuterU` and `JPartnerU` reject every row, each removal of a rule accepts a row, `JMatchS` rejects `R1` and `R2` rows keyed apart, and `JApartS` accepts its document.
+- `static`: every base model and every rule removal passes the model check, while removing either joined group's index declaration fails it, `MVK_ERROR_FIELD_NO_INDEX` for the error side's and `MVK_NO_WILDCARD` for the partner's.
+- `local`: [`IndexJoinLocks`](../../A12Kernel/Reference/Dm/IndexJoinLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-joins-2026-11-20/MANIFEST.sha256) SHA-256 `df9778c660abbece4df9fac4539c69b8b6ee33e292075a880d8d37e2b226cebb`.
+- `limits`: validation only; String and Enumeration keys; presence leaves and one value comparison; a rule declared in the first sibling only.

@@ -1,0 +1,61 @@
+{
+ "model": "JOuterU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matched",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "r2Only",
+   "documentInline": {
+    "P": {
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

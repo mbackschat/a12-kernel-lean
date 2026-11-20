@@ -1,0 +1,66 @@
+{
+ "model": "JPartnerU-without-NoR1.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "P": {
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matched",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "r1Only",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

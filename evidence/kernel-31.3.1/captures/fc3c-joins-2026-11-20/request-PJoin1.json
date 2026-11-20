@@ -1,0 +1,48 @@
+{
+ "model": "PJoin1.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "match",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noMatch",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "b",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
