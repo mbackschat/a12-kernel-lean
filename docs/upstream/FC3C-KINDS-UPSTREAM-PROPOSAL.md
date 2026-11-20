@@ -1,6 +1,6 @@
 # FC3c kinds: temporal, Boolean, Confirm, leading-zero Number and custom index keys in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `kinds` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the third, blocker-free dry run, gate 1's reasoning, the admission and storage mutants, the empty-key reason and the measured placements, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `kinds` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T055112Z-fc3c-kinds` at `794c79ba0d907dbb4ef279948ccd7e6ee1c90199`. The wording fixes after the third, blocker-free dry run, gate 1's reasoning, the admission and storage mutants, the empty-key reason and the measured placements, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
