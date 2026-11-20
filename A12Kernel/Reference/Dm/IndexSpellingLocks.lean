@@ -15,7 +15,9 @@ one (`PPathUN`), `../K` on a repeatable group whose parent holds a field of that
 `R/K` written in `R` itself (`PSpellDown`), and `./K` on a repeatable group inside a fixed one
 (`PSpellInner`). `CPathUpU` asks two rows of a group indexed as `../R/K` by a one-value Enumeration, and
 `CPathM` asks content of a fixed group nominated as `./K` while forbidding its key, and `CSpellOutU` asks
-`CPathUpU`'s two rows of a group indexed as `../K` beside a parent field `K`, each with its single removals. The [placement locks](IndexSampleControlLocks.lean) hold the `./K` and `../R/K` spellings of a
+`CPathUpU`'s two rows of a group indexed as `../K` beside a parent field `K`, and `CSpellOutM` asks a
+filled row of that group while forbidding its key, so a filled parent `K` cannot stand in for it, each with
+its single removals. The [placement locks](IndexSampleControlLocks.lean) hold the `./K` and `../R/K` spellings of a
 repeatable group below the root.
 
 Each row's Kernel codes are compared with Lean's formal findings, the index preliminary's generated
@@ -90,7 +92,19 @@ private def spellingControls : List Capture :=
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutU-without-Idx.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/CSpellOutU-without-Two.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/request-CSpellOutU-without-Two.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutU-without-Two.json" } ]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutU-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/CSpellOutM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/request-CSpellOutM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/CSpellOutM-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/request-CSpellOutM-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutM-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/CSpellOutM-without-NeedR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/request-CSpellOutM-without-NeedR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutM-without-NeedR.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/CSpellOutM-without-KFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/request-CSpellOutM-without-KFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/artifact-CSpellOutM-without-KFill.json" } ]
 
 /-- Every base model rejects each row, and each single removal of a rule or of the index declaration accepts
 one, so every rule and the spelled index are necessary. Codes and acceptance agree. -/
@@ -105,7 +119,11 @@ example : spellingControls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l)
       [("empty", [], true), ("nV", ["mandatoryField"], true), ("nK", ["KFill"], true), ("nKV", ["KFill"], true)],
       [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoV", ["mandatoryField", "mandatoryField"], true), ("twoVParent", ["mandatoryField", "mandatoryField"], true)],
       [("empty", ["Two"], true), ("oneA", ["Two"], true), ("twoA", [], true), ("twoV", [], true), ("twoVParent", [], true)],
-      [("empty", [], true), ("oneA", [], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoV", ["mandatoryField", "mandatoryField"], true), ("twoVParent", ["mandatoryField", "mandatoryField"], true)]] := by
+      [("empty", [], true), ("oneA", [], true), ("twoA", ["uniqueIndex", "uniqueIndex"], true), ("twoV", ["mandatoryField", "mandatoryField"], true), ("twoVParent", ["mandatoryField", "mandatoryField"], true)],
+      [("empty", ["NeedR"], true), ("rowV", ["mandatoryField"], true), ("rowVParent", ["mandatoryField"], true), ("rowK", ["KFill"], true)],
+      [("empty", ["NeedR"], true), ("rowV", [], true), ("rowVParent", [], true), ("rowK", ["KFill"], true)],
+      [("empty", [], true), ("rowV", ["mandatoryField"], true), ("rowVParent", ["mandatoryField"], true), ("rowK", ["KFill"], true)],
+      [("empty", ["NeedR"], true), ("rowV", ["mandatoryField"], true), ("rowVParent", ["mandatoryField"], true), ("rowK", [], true)]] := by
   native_decide
 
 example : spellingControls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by

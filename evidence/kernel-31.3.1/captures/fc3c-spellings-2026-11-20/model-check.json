@@ -61,6 +61,26 @@
    "codes": []
   },
   {
+   "model": "CSpellOutM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellOutM-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellOutM-without-NeedR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSpellOutM-without-KFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
    "model": "PPathN.json",
    "valid": true,
    "codes": []
