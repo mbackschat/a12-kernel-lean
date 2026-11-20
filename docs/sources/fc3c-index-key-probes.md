@@ -169,3 +169,17 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexKindLocks`](../../A12Kernel/Reference/Dm/IndexKindLocks.lean) agrees with every row's codes and acceptance after Lean's custom-rejection branch, which kept a rejected key in the uniqueness check, was removed.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-kinds-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-kinds-2026-11-20/MANIFEST.sha256) SHA-256 `eebec64e3c422a136275ebbd9f321888742455ed4db1eca1111b62974fe04f2f`.
 - `limits`: validation only; one text per value in each non-Number kind, so whether two texts of one value collide there is unmeasured; one rejection code.
+
+<a id="src-fc3c-kind-controls"></a>
+#### On kernel 31.3.1 an index of each excluded kind alone rejects every document a pinning rule and a row count allow, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; thirty-four `:adapter:kernelProbe` requests of 99 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all thirty-four models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: a non-repeatable root `P` holding a String `Z` and a repeatable `R` nominating its `K` beside a String `V`.
+  - Each control's root rule asks `R`'s rows and forbids `Z`: `Two`, `NumberOfFilledGroups(/P/R*) < 2 Or FieldFilled(Z)`, over two slots, and `Three`, its `< 3` twin, over `CKBool`'s three.
+  - A rule `Pin` in `R`, reporting on `K`, holds the key at one value through component extractors: `CKDate` at `2020-01-02`, `CKTime` at `10:00:00`, `CKDateTime` at both through `DateFromDateTime` and `TimeFromDateTime`, `CKRange` with both ends on that day, `CKFrag` at `2020-01`, and `CKLz`, a Number allowing leading zeros at scale `0`, by `[K] != 7`.
+  - `CKBool` and `CKConfirm` carry no `Pin`; `CKCustom`'s custom type `Code` is registered with the pattern `A`.
+  - `CKBoolS` is `CKBool` over two slots under `Two`; each other model comes with one model per removal of its rules or its index.
+- `runtime`: each control rejects every row, by `Two` or `Three` without rows, by `Pin` or the validator at another value, and by `uniqueIndex` at equal keys; `CKLz`'s `007` beside `7` satisfies `Pin` and draws `uniqueIndex`. Each removal accepts a row: `empty` without the row count, `same` or `three` without the index and `other` without `Pin`. `CKBoolS` accepts `true` beside `false`.
+- `local`: [`IndexKindLocks`](../../A12Kernel/Reference/Dm/IndexKindLocks.lean) agrees with every row's codes and acceptance.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/MANIFEST.sha256) SHA-256 `f92114df5616690ef072f9d9e1113d421d5677e8c9647be4112d74f27f85acb9`.
+- `limits`: validation only; one format per temporal kind.

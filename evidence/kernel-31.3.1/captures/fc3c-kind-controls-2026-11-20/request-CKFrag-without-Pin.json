@@ -1,0 +1,44 @@
+{
+ "model": "CKFrag-without-Pin.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "2020-01"
+      },
+      {
+       "K": "2020-01"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "2020-01"
+      },
+      {
+       "K": "2020-02"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

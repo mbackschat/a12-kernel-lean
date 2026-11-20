@@ -1,0 +1,44 @@
+{
+ "model": "CKDateTime-without-Two.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "2020-01-02T10:00:00"
+      },
+      {
+       "K": "2020-01-02T10:00:00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "2020-01-02T10:00:00"
+      },
+      {
+       "K": "2020-01-02T10:00:01"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

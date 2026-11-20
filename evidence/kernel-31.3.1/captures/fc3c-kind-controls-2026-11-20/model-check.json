@@ -1,0 +1,184 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CKBool-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKBool-without-Three.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKBool.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKBoolS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKConfirm-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKConfirm-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKConfirm.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKCustom-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKCustom-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKCustom.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDate-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDate-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDate-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDateTime-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDateTime-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDateTime-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKDateTime.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKFrag-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKFrag-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKFrag-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKFrag.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKLz-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKLz-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKLz-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKLz.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKRange-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKRange-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKRange-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKRange.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKTime-without-Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKTime-without-Pin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKTime-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CKTime.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

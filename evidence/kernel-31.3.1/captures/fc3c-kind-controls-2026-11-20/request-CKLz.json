@@ -1,0 +1,59 @@
+{
+ "model": "CKLz.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7"
+      },
+      {
+       "K": "7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lzPair",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "007"
+      },
+      {
+       "K": "7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "7"
+      },
+      {
+       "K": "8"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

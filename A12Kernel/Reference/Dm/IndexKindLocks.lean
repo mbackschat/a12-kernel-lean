@@ -87,4 +87,156 @@ example : kinds.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, 
 example : kinds.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-- The [control capture](../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/MANIFEST.sha256) gives each kind a contradiction control: `R`'s
+index beside `Two` or, for the Boolean's three slots, `Three`, asking that many rows of `R`, and for a
+temporal, leading-zero Number or custom key a rule `Pin` in `R` holding the key at one value (`2020-01-02`,
+`10:00:00`, both at once, a range of that day, `2020-01`, `7`, or the validator's only accepted `A`). Each
+control rejects every row and each single removal accepts one; `CKLz`'s `007` satisfies `Pin` and collides
+with `7`. `CKBoolS` accepts two Boolean rows keyed apart. Codes and acceptance agree. -/
+private def controls : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKBool-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKBool-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKBool-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKBool-without-Three.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKBool-without-Three.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKBool-without-Three.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKBool.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKBool.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKBool.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKBoolS.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKBoolS.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKBoolS.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKConfirm-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKConfirm-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKConfirm-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKConfirm-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKConfirm-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKConfirm-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKConfirm.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKConfirm.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKConfirm.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKCustom-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKCustom-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKCustom-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKCustom-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKCustom-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKCustom-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKCustom.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKCustom.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKCustom.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDate-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDate-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDate-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDate-without-Pin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDate-without-Pin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDate-without-Pin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDate-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDate-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDate-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDate.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDate.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDate.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDateTime-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDateTime-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDateTime-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDateTime-without-Pin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDateTime-without-Pin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDateTime-without-Pin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDateTime-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDateTime-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDateTime-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKDateTime.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKDateTime.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKDateTime.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKFrag-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKFrag-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKFrag-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKFrag-without-Pin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKFrag-without-Pin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKFrag-without-Pin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKFrag-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKFrag-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKFrag-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKFrag.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKFrag.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKFrag.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKLz-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKLz-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKLz-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKLz-without-Pin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKLz-without-Pin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKLz-without-Pin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKLz-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKLz-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKLz-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKLz.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKLz.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKLz.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKRange-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKRange-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKRange-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKRange-without-Pin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKRange-without-Pin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKRange-without-Pin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKRange-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKRange-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKRange-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKRange.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKRange.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKRange.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKTime-without-Idx.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKTime-without-Idx.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKTime-without-Idx.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKTime-without-Pin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKTime-without-Pin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKTime-without-Pin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKTime-without-Two.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKTime-without-Two.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKTime-without-Two.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/CKTime.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/request-CKTime.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/artifact-CKTime.json" } ]
+
+example : controls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("empty", ["Three"], true), ("three", [], true)],
+      [("empty", [], true), ("three", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Three"], true), ("three", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("two", [], true)],
+      [("empty", ["Two"], true), ("same", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("other", ["customFieldType.pattern"], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["customFieldType.pattern"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["customFieldType.pattern"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("lzPair", [], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("lzPair", ["uniqueIndex", "uniqueIndex"], true), ("other", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("lzPair", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("lzPair", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", [], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", [], true)],
+      [("empty", [], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)],
+      [("empty", ["Two"], true), ("same", ["uniqueIndex", "uniqueIndex"], true), ("other", ["Pin"], true)]] := by
+  native_decide
+
+example : controls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexKindLocks
