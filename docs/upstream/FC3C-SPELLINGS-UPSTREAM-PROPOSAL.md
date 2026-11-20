@@ -1,6 +1,6 @@
 # FC3c spellings: path-spelled index nominations in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `spellings` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted. The wording fixes after the second, blocker-free dry run, to the unmeasured spelling shapes, the `modelCheck` route, `wire`, the refusal owners and the `U` controls' reasoning, are unreviewed until the handback.
+> **Status:** temporary upstream proposal, the `spellings` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T011848Z-fc3c-spellings` at `4f29657bfaff78223222f779ec6e7d411747e969`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted. The wording fixes after the second, blocker-free dry run, to the unmeasured spelling shapes, the `modelCheck` route, `wire`, the refusal owners and the `U` controls' reasoning, are unreviewed until the handback.
 
 ## Request
 
