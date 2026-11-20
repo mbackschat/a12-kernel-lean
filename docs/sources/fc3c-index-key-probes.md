@@ -91,3 +91,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexSpellingLocks`](../../A12Kernel/Reference/Dm/IndexSpellingLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/MANIFEST.sha256) SHA-256 `7dc6e1dedcf22f47271eaf6743f1263b239fa654ca52120e23cf4d1c0fe3cb96`.
 - `limits`: validation only; String and Enumeration keys; each model nominates once; the spellings measured are `./K`, `../K`, `../N/K`, `../R/K` and `R/K`.
+
+<a id="src-fc3c-second"></a>
+#### On kernel 31.3.1 each of two index nominations keeps its own scope, and two keyed siblings join on a shared key name, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; four `:adapter:kernelProbe` requests of eight rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all seven models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`:
+  - `CTwoNestS` asks, by `NeedTwo`, two filled keys of a fixed `N` nominating a one-value Enumeration inside a repeatable `R` of two slots nominating a String; `CTwoSibS` asks the same of a fixed `N1` inside an unindexed repeatable `U`, beside a fixed `N2` nominating too; `CTwoRS` asks, by `NeedBoth`, a filled key in each of two repeatable siblings `R1` and `R2`, each nominating a one-value Enumeration `K`.
+  - `PJoin0` declares in a repeatable `R1` nominating a String `K` the rule `J`, `FieldFilled(V) And FieldFilled(/P/R2/V)`, reporting on `V`, beside a repeatable `R2` nominating a String `K`.
+  - `CTwoU-without-R1Idx`, `CTwoNestM-without-RIdx` and `CTwoSibM-without-N1Idx` remove from [the placement controls](#src-fc3c-placement-controls) the index declaration their explanations do not need, checked only.
+- `runtime`: each control accepts its document holding the same key in two rows of the outer group or in both siblings, so neither a fixed nomination's uniqueness check nor two siblings' checks reach across those scopes; `J` fires where the two rows' keys match and not where they differ.
+- `local`: [`IndexSecondLocks`](../../A12Kernel/Reference/Dm/IndexSecondLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-second-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-second-2026-11-20/MANIFEST.sha256) SHA-256 `8343b8b0c791daac56a15e0b1d3624519d8abb0c93adbb521439885b34feff46`.
+- `limits`: validation only; String and Enumeration keys; the join is measured on one rule shape only.

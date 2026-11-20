@@ -29,6 +29,21 @@
    "model": "PJoin0.json",
    "valid": true,
    "codes": []
+  },
+  {
+   "model": "CTwoU-without-R1Idx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoNestM-without-RIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CTwoSibM-without-N1Idx.json",
+   "valid": true,
+   "codes": []
   }
  ]
 }
