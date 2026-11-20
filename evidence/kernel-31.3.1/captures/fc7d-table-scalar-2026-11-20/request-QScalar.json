@@ -1,0 +1,173 @@
+{
+ "model": "QScalar.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "a3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "a5",
+   "documentInline": {
+    "Probe": {
+     "A": 5
+    }
+   }
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "x22",
+   "documentInline": {
+    "Probe": {
+     "X": 2.2
+    }
+   }
+  },
+  {
+   "name": "x25",
+   "documentInline": {
+    "Probe": {
+     "X": 2.5
+    }
+   }
+  },
+  {
+   "name": "x15",
+   "documentInline": {
+    "Probe": {
+     "X": 1.5
+    }
+   }
+  },
+  {
+   "name": "x9",
+   "documentInline": {
+    "Probe": {
+     "X": 9
+    }
+   }
+  },
+  {
+   "name": "g25",
+   "documentInline": {
+    "Probe": {
+     "G": -2.5
+    }
+   }
+  },
+  {
+   "name": "g22",
+   "documentInline": {
+    "Probe": {
+     "G": -2.2
+    }
+   }
+  },
+  {
+   "name": "g9",
+   "documentInline": {
+    "Probe": {
+     "G": -9
+    }
+   }
+  },
+  {
+   "name": "y255",
+   "documentInline": {
+    "Probe": {
+     "Y": 2.55
+    }
+   }
+  },
+  {
+   "name": "y26",
+   "documentInline": {
+    "Probe": {
+     "Y": 2.6
+    }
+   }
+  },
+  {
+   "name": "ne1",
+   "documentInline": {
+    "Probe": {
+     "NE": "1"
+    }
+   }
+  },
+  {
+   "name": "ne12",
+   "documentInline": {
+    "Probe": {
+     "NE": "12"
+    }
+   }
+  },
+  {
+   "name": "ne30",
+   "documentInline": {
+    "Probe": {
+     "NE": "30"
+    }
+   }
+  },
+  {
+   "name": "nca",
+   "documentInline": {
+    "Probe": {
+     "NC": "a"
+    }
+   }
+  },
+  {
+   "name": "s12",
+   "documentInline": {
+    "Probe": {
+     "S": "12"
+    }
+   }
+  },
+  {
+   "name": "sx",
+   "documentInline": {
+    "Probe": {
+     "S": "x"
+    }
+   }
+  },
+  {
+   "name": "ncb",
+   "documentInline": {
+    "Probe": {
+     "NC": "b"
+    }
+   }
+  }
+ ]
+}

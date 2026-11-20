@@ -133,7 +133,7 @@ These links open the detailed source owners directly. Search their `src-` anchor
 - [Repeatable temporal computations](sources/repeatable-temporal-computation-probes.md)
 - [Having filters](sources/having-filter-probes.md), including [captured predicate compositions](sources/having-filter-probes.md#src-captured-filter-compositions)
 - [Kernel 31.1.1 calibration](sources/kernel-31-calibration-probes.md), this repository's own measurements on the migration target
-- [FC1b computation tables](sources/fc1b-computation-table-probes.md), this repository's kernel 31.3.1 controls for FC1b's computation-table requests
+- [FC1b computation tables](sources/fc1b-computation-table-probes.md), this repository's kernel 31.3.1 controls for FC1b's and FC7d's computation-table requests
 - [FC3b index defaults](sources/fc3b-index-default-probes.md), this repository's kernel 31.3.1 controls for FC3b's index-default request
 - [FC3c index keys](sources/fc3c-index-key-probes.md), this repository's kernel 31.3.1 controls for FC3c's index-composition requests
 - [Groups and iteration](sources/group-and-iteration-probes.md), including [sparse filter traversal](sources/group-and-iteration-probes.md#src-sparse-filter-traversal) and [Number parallel tokens](sources/key-join-and-parallel-probes.md#src-parallel-number-index-tokens)
