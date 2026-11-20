@@ -1,6 +1,6 @@
 # FC3c joins, wider: comparison leaves and Number, Boolean and temporal join keys in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the second `joins` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the second `joins` request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261120T070547Z-fc3c-joins-wide` at `c96862c2758a8f655f4cc01881e750212eb5b84c`. The wording fixes after the fifth, blocker-free dry run, the closed `measured` statement's reach to captured models at other values, the scale gate on Number `==` and `!=`, fraction-digit minima, the other refused shapes, leaves in a rule across a pair and the index removals' outcomes, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
