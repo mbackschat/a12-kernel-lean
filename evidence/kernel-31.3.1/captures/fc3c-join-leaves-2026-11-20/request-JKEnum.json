@@ -1,0 +1,48 @@
+{
+ "model": "JKEnum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "A",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "A",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "B",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "C",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

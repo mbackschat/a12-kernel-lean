@@ -1,0 +1,132 @@
+{
+ "model": "JWLeaf.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "matchEq",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "3"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matchNe",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "y",
+       "N": "7"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "errorOnly",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "b",
+       "V": "x",
+       "N": "-2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "errorEmpty",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "3"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "partnerEmpty",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "partnerNeg",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x",
+       "N": "-4"
+      }
+     ],
+     "R2": [
+      {
+       "K": "b",
+       "V": "y",
+       "N": "-2"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

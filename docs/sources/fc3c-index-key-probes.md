@@ -183,3 +183,30 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexKindLocks`](../../A12Kernel/Reference/Dm/IndexKindLocks.lean) agrees with every row's codes and acceptance.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-kind-controls-2026-11-20/MANIFEST.sha256) SHA-256 `f92114df5616690ef072f9d9e1113d421d5677e8c9647be4112d74f27f85acb9`.
 - `limits`: validation only; one format per temporal kind.
+
+<a id="src-fc3c-join-leaves"></a>
+#### On kernel 31.3.1 a joined row's unmatched side reads empty to every comparison, and join keys pair by their declared kind's identity, measured 2026-11-20
+
+- `producer`: as [the placement capture](#src-fc3c-placements)'s; six `:adapter:kernelProbe` requests of 16 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all six models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: indexed repeatable siblings `R1` and `R2` of three slots below a non-repeatable root `P`, each holding a key `K`, a String `V` and a Number `N` at two places, the rules declared in `R1`.
+  - `JWLeaf` keys by String and holds `JEq`, `[V] == [/P/R2/V]`, and `JNe`, its `!=` twin, reporting on `V`, and `JGt`, `[N] > [/P/R2/N]`, and `JLt`, its `<` twin, reporting on `N`.
+  - `JKNum`, `JKDate`, `JKDateFmt`, `JKBool` and `JKEnum` hold `J`, `FieldFilled(V) And FieldFilled(/P/R2/V)`, under Number keys, Date keys at `yyyy-MM-dd`, Date keys at `yyyy-MM-dd` in `R1` and `dd.MM.yyyy` in `R2`, Boolean keys and Enumeration keys over `A`, `B` and `A`, `C`.
+- `runtime`: an unmatched side and an empty matched field read empty: a Number operand reads the fillable `0`, so `5 > empty` fires on the error side and `empty > -2` at the unmatched error side's `-5` address, while `==` and `!=` never fire against an empty String. Number keys `5` and `5.00` pair, as do equal Date, Boolean and Enumeration keys; one day written `2020-01-02` and `02.01.2020` does not pair.
+- `local`: [`IndexJoinWideLocks`](../../A12Kernel/Reference/Dm/IndexJoinWideLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-leaves-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-leaves-2026-11-20/MANIFEST.sha256) SHA-256 `8ba78e88542b1c16ae60c1ca371bd6cf73a74b439e7ccbd31916d495ca48c015`.
+- `limits`: validation only; comparisons between fields, not with literals; Date as the only temporal key.
+
+<a id="src-fc3c-join-controls"></a>
+#### On kernel 31.3.1 comparison leaves and Number, Date, Boolean and Enumeration keys alone reject every document a few rules allow, measured 2026-11-20
+
+- `producer`: as [the join-leaf capture](#src-fc3c-join-leaves)'s; thirty-six requests of 193 rows, both engines agreeing on every row, `source.state: CLEAN`; all thirty-six models pass `dmtool model check`.
+- `models`: the join-leaf capture's siblings, `P` holding a String `Z` its rules report on, each rule in `P` ending `Or FieldFilled(Z)`.
+  - `JCmpOuterU`: `J`, `[N] > [/P/R2/N]`, and `Pos`, `FieldFilled(N) And [N] <= 0`, in `R1`, with `NeedN`, `NumberOfFilledFields(/P/R1*/N) < 1`, and `NoR2`, `NumberOfFilledGroups(/P/R2*) > 0`.
+  - `JCmpPartnerU`: `J` in `R1` and `Neg`, `FieldFilled(N) And [N] >= 0`, in `R2`, with `NeedN` over `R2` and `NoR1`.
+  - `JStrS`: `J`, `[V] != [/P/R2/V]`, with `NeedV` over `R1` and `NoR2`.
+  - `JKNumU`, `JKDateU`, `JKEnumU` and `JKBoolU`: the presence `J` with `Pin1` and `Pin2` holding each side's key at one value (`5`, `2020-01-02`, `A`, `true`), a Number or Date pin guarded by `FieldFilled(K)`, and `NeedV1` and `NeedV2` asking a filled `V` on each side; `JKNumU`'s `R2` key has two fraction digits at least and at most. `JKDateFmtS` is `JKDateU` with `R2` at `dd.MM.yyyy`, with no removals.
+  - each contradiction control comes with one model per removal of a rule.
+- `runtime`: each contradiction control rejects every row and each removal accepts one; `JKNumU`'s `5` beside `5.00` fires `J` twice, once per rendered token. `JStrS` accepts an `R1` row with no partner, and `JKDateFmtS` the same day in both formats.
+- `local`: [`IndexJoinWideLocks`](../../A12Kernel/Reference/Dm/IndexJoinWideLocks.lean) agrees with every row's codes and acceptance.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/MANIFEST.sha256) SHA-256 `f2fe0d77827813a468b8890b20aa885e12cd6c6aaa19769341d043486ea07a81`.
+- `limits`: validation only.

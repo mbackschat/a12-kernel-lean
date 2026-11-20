@@ -1,0 +1,48 @@
+{
+ "model": "JKNum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "scale",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "5",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "5.00",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "5",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "6",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

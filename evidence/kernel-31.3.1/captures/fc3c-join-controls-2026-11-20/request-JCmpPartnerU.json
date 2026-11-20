@@ -1,0 +1,61 @@
+{
+ "model": "JCmpPartnerU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "partner",
+   "documentInline": {
+    "P": {
+     "R2": [
+      {
+       "K": "a",
+       "N": "-2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matchSmall",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "N": "-5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "N": "-2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pos",
+   "documentInline": {
+    "P": {
+     "R2": [
+      {
+       "K": "a",
+       "N": "2"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "model": "JKBoolU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "same",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": true,
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": true,
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": true,
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": false,
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "otherR1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": false,
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": true,
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noV1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": true
+      }
+     ],
+     "R2": [
+      {
+       "K": true,
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noV2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": true,
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": true
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

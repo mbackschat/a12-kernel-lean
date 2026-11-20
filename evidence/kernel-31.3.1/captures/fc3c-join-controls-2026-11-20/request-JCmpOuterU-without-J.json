@@ -1,0 +1,61 @@
+{
+ "model": "JCmpOuterU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "outer",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "N": "5"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matchBig",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "N": "5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "N": "9"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "neg",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "N": "-1"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

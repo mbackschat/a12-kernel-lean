@@ -1,0 +1,109 @@
+{
+ "model": "JKNumU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "scale",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "5",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "5.00",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "5",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "6.00",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "otherR1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "6",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "5.00",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noV1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "5"
+      }
+     ],
+     "R2": [
+      {
+       "K": "5.00",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noV2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "5",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "5.00"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-20-02"></a>
+### SPEC-2026-11-20-02 — A temporal join key pairs by its stored text, so one day in two formats never pairs, measured
+
+- `status`: pending
+- `canonical`: [spec/07 §3.6](../spec/07-repetition-and-iteration.md#36-value-identity)'s parallel-join temporal cell.
+- `delta`: Adds that a temporal join key's declared-kind projection is its stored text, so two Date keys of one day stored at `yyyy-MM-dd` and `dd.MM.yyyy` never pair; keys of different kinds stay unmeasured.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [join leaves](sources/fc3c-index-key-probes.md#src-fc3c-join-leaves) and [join controls](sources/fc3c-index-key-probes.md#src-fc3c-join-controls).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows under the FC3c request that admits these joins.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-20-01"></a>
 ### SPEC-2026-11-20-01 — A rejected index key meets no uniqueness check, and every key kind's identity is its stored text but Number's value, measured
 
