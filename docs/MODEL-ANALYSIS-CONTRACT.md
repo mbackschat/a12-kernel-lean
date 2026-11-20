@@ -419,13 +419,13 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
   - `repeatable siblings`: two repeatable groups directly below the same root group.
 
   A model holding a pair and any further nomination, wherever it lies, is no pair.
-- `checks`: each nomination arms its own group kind's generated checks within its own group, as a sole nomination at FC3's placement does: a fixed nomination's key is checked for presence only, never for uniqueness across its parent's rows, and two repeatable siblings' keys are checked for uniqueness each within its own group, whether or not the key fields share a name ([placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [second nominations](sources/fc3c-index-key-probes.md#src-fc3c-second)).
+- `checks`: each nomination arms its own group kind's generated checks within its own group, as a sole nomination at FC3's placement does: a fixed nomination's key is checked for presence only, never for uniqueness across its parent's rows, and two repeatable siblings' keys are checked for uniqueness each within its own group although the key fields share a name, as measured; siblings whose key fields are named apart are assumed alike from [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s per-group checks, **unverified** ([placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [second nominations](sources/fc3c-index-key-probes.md#src-fc3c-second)).
 - `refused`: in a model holding such a pair, these keep or draw the `indexRoles` refusal:
   - a keyed read of either nomination;
   - a non-empty `sValue` on either nomination;
   - a computation;
-  - a rule touching two repeatable groups neither of which lies inside the other, a conservative superset of the rules iterating both: one whose declaring group, error target and unstarred reads together lie at or below two such groups, a read of such a group itself included, such as the join `PJoin0` measures, which FC3c's `joins` owns. The unstarred reads are [spec/07 §1.1](../spec/07-repetition-and-iteration.md#11-iteration-scope)'s ordinary references, `$` reads included and a filter's candidate-local reads excluded; a starred read touches no group;
-  - in Q3, the model itself, which narrows FC1b `index`'s admission of what `indexRoles` admits, as FC3b's `Q3` did, and which FC1b's `joins` owns.
+  - a rule touching two repeatable groups neither of which lies inside the other, a conservative superset of the rules iterating both: one whose declaring group, error target and unstarred reads together lie at or below two such groups, a read of such a group itself included, such as the join `PJoin0` measures, which FC3c's `joins` owns over a `repeatable siblings` pair's two groups, any other touching rule having no owner yet. The unstarred reads are [spec/07 §1.1](../spec/07-repetition-and-iteration.md#11-iteration-scope)'s ordinary references, `$` reads and a `SumOfTerms` term's unstarred reads included, a filter's candidate-local reads excluded; a starred read touches no group;
+  - in Q3, the model itself, which narrows FC1b `index`'s admission of what `indexRoles` admits, as FC3b's `Q3` did, and which FC1b's `joins` owns for a `repeatable siblings` pair, the other pairs having no owner yet.
 
   These stay refused as `test-data-v16` refuses them: two or more nominations on or below a repeatable group other than exactly a listed pair, a pair beside any further nomination included, a spelled nomination beside another, and a pair beside a `test-data-v15` placement, each FC3c `depth`'s; and every other shape `test-data-v16` refuses. A model `test-data-v16` admits keeps its answer.
 - `wire`: a refused model keeps or draws the refusal `test-data-v16` writes for a refused nomination, the feature `indexRoles` with its detail, none at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`, decided at the declaration stage, so its place in the refusal order is unchanged.
@@ -523,8 +523,10 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
 | `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, a spelling outside its admitted form, and Q3 over one | refused | none yet |
 | `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `second` pair | refused | none yet |
-| `indexRoles`: a rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | FC3c `joins` |
-| `indexRoles`: Q3 over an FC3c `second` pair | refused | FC1b `joins` |
+| `indexRoles`: a rule touching both groups of an FC3c `second` `repeatable siblings` pair | refused | FC3c `joins` |
+| `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | none yet |
+| `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
+| `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | none yet |
 | `indexRoles`: a second nomination beside a spelled one, a spelled nomination at a placement FC3 does not admit, a third nomination, and any pair FC3c `second` does not list | refused | FC3c `depth` |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | `nestedRepetition`: the compositions FC4b lists | refused | FC4b |

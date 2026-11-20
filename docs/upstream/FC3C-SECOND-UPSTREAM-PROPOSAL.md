@@ -74,10 +74,11 @@ In short, the contract deciding where this is shorter:
    - Encoding: two repeatable siblings' uniqueness checks merged when their key fields share a name: killed by `CTwoRS`.
    - Explanation's constraint classification: a pair's second index declaration classified as fixed or left out of the removable constraints: killed by the explanations of `CTwoU`, `CTwoNestM` and `CTwoSibM`, each of which names it as a member and lists no constraint fixed by admission; the first declaration so treated: killed likewise by `CTwoU1`, `CTwoNestU` and `CTwoSibM1`.
    - Admission: a rule touching two unnested repeatable groups admitted beside a pair: killed by `PJoin0`.
+   - Admission: a starred read counted as touching its group: killed by `CTwoRS`, whose `NeedBoth` reads both siblings starred.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - The refusals beside a pair, of a keyed read, a default and a computation, Q3's refusal, and the kept refusals of a third nomination, any other pair, a spelled nomination beside another and a pair beside a `test-data-v15` placement: the handback names each admission test with a refused and an admitted input.
-   - The touching refusal's arms by declaring group, by error target and by a read of a group itself, which `PJoin0`'s unstarred field read does not separate: the handback names an admission test of each.
+   - The touching refusal's arms by declaring group, by error target, by a read of a group itself, by a `$` read and by a `SumOfTerms` term's unstarred read, and its exclusion of a filter's candidate-local reads, which `PJoin0`'s unstarred field read does not separate: the handback names an admission test of each.
    - Q1's reading of a pair, which no gate here answers.
 
 ## Handback
@@ -93,4 +94,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-A third nomination, any pair `pairs` does not list, a spelled nomination beside another and a pair beside a `test-data-v15` placement (FC3c `depth`), a rule touching two unnested repeatable groups beside a pair (FC3c `joins`), a keyed read, default or computation beside a pair, Q3 over one (FC1b `joins`), a nomination under a partial call (FC10b), FC3c's `root`, `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
+A third nomination, any pair `pairs` does not list, a spelled nomination beside another and a pair beside a `test-data-v15` placement (FC3c `depth`), a rule touching both groups of a `repeatable siblings` pair (FC3c `joins`), Q3 over a `repeatable siblings` pair (FC1b `joins`), any other touching rule beside a pair, a keyed read, default or computation beside a pair and Q3 over another pair (no owner yet), a nomination under a partial call (FC10b), FC3c's `root`, `kinds` and `pointers`, a gated Q1 answer on an admitted model, the retained corpus's closure (FC12) and certified UNSAT.
