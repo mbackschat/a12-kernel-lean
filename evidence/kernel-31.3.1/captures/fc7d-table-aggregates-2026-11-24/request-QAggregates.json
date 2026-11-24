@@ -184,6 +184,35 @@
      ]
     }
    }
+  },
+  {
+   "name": "uv15",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "U": 1.5,
+       "V": 1.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "stop",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "U": 1
+      },
+      {
+       "W": 4,
+       "U": 1
+      }
+     ]
+    }
+   }
   }
  ]
 }
