@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-24-02"></a>
+### SPEC-2026-11-24-02 — A range operator's slot reads only an entity, a reversed construction compares in a condition, and an omitted year computes no `ValueAsDate`, measured
+
+- `status`: pending
+- `canonical`: [spec/05 §8.4](../spec/05-dates-and-time.md#84-construction-and-equality)'s reference-gate classes and runtime construction, and [§6.3](../spec/05-dates-and-time.md#63-valueasdate)'s computation operation.
+- `delta`: Adds that a constructed range `DateRange(S, E)` draws `MVK_UNEXPECTED_TOKEN` as a `DateRangesOverlap` operand, as `StartOfDateRange`'s and `EndOfDateRange`'s operand and as a constructor endpoint, and so do a bracketed read in each of those slots and a braced operation, a shift and `Today` as an endpoint, while a digit-only number as `StartOfDateRange`'s operand draws `MVK_INVALID_ENTITY`; that `DateRange(S, E) != [R]` fires for `S` after `E`, a table's precondition reading it met without aborting; that the constructor operation computes nothing when `E` is empty; and that `ValueAsDate` as an operation computes `2024-01-01` and `2024-12-31` from `2024-00-00` and nothing from a year-optional source with its year omitted.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC7d temporal tables](sources/fc1b-computation-table-probes.md#src-fc7d-table-temporal).
+- `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 23 one-computation models, and its interpreter agrees with `QTemporal`'s rows, under FC7d's `temporal` request.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-24-01"></a>
 ### SPEC-2026-11-24-01 — A keyed value read guards no selected row, and compared with zero none of the rule's rows, measured
 

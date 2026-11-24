@@ -1,0 +1,176 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QTemporal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TfDrFmt.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_COMPARE_TO_DATE_RANGE"
+   ]
+  },
+  {
+   "model": "TfDrParent.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "TfDrRow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TfDrStar.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARDS_ALLOWED"
+   ]
+  },
+  {
+   "model": "TfEnd.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfEpBr.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfEpBrace.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfEpCtor.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfEpShift.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfEpToday.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfOvl.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfOvlBr.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfOvlStr.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfStart.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfStartBr.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfStartNum.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_ENTITY"
+   ]
+  },
+  {
+   "model": "TfStartStr.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  },
+  {
+   "model": "TfVadFull.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_DATE_TYPE_FOR_OP"
+   ]
+  },
+  {
+   "model": "TfVadParent.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "TfVadRow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "TfVadStar.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARDS_ALLOWED"
+   ]
+  },
+  {
+   "model": "TfVadTgt.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_DATE_TYPE"
+   ]
+  },
+  {
+   "model": "TfVadYear.json",
+   "valid": false,
+   "codes": [
+    "MVK_UNEXPECTED_TOKEN"
+   ]
+  }
+ ]
+}

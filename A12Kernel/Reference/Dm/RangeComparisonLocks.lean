@@ -187,11 +187,12 @@ example : mixed.all (fun condition =>
 example : model.validate.isOk = true ∧
     [false, true].all (fun yearless => predicates.all (fun condition =>
       admission condition (model yearless) == some (true, true))) = true ∧
-    -- A bare name as a comparison side is a parse defect (spec/12 §3.2), refused before lowering.
-    ["DateRange(Start,Finish) == Range", "Range == DateRange(Start,Finish)"].all
+    -- A bare name as a comparison side is a parse defect (spec/12 §3.2), and so is a bracketed
+    -- endpoint (spec/05 §8.4), each refused before lowering.
+    ["DateRange(Start,Finish) == Range", "Range == DateRange(Start,Finish)",
+     "DateRange([Start],Finish) == [Range]", "DateRange(Start,[Finish]) == [Range]"].all
       (fun condition => admission condition == none) = true ∧
-    ["DateRange([Start],Finish) == [Range]", "DateRange(Start,[Finish]) == [Range]",
-     "DateRange(Start,Finish) < [Range]", "[Range] > DateRange(Start,Finish)",
+    ["DateRange(Start,Finish) < [Range]", "[Range] > DateRange(Start,Finish)",
      "DateRange(Start,Finish) <= DateRange(Start,Finish)", "[Range] >= [Range]",
      "DateRange(Out,Finish) == [Range]", "DateRange(Start,Finish) == [Out]",
      "DateRange(Start,Finish) == DateRange(Start,Out)"].all

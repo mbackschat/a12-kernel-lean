@@ -92,8 +92,8 @@ follows. -/
 private def valueListOperators : List String :=
   ["FieldValueIncludedInValueList", "FieldValueNotIncludedInValueList"]
 
-/-- The DateRange operators, whose operand slots read a field or the reference year, never a String
-literal. -/
+/-- The DateRange operators, whose operand slots read a field, the rule-context group or the reference
+year, never a literal, a bracketed read or another construct. -/
 private def dateRangeOperators : List String :=
   ["DateRange", "StartOfDateRange", "EndOfDateRange", "DateRangesOverlap", "AtLeastOneDateRangeOverlaps"]
 
@@ -368,9 +368,11 @@ private partial def callBody (id : String) : P Expr := do
   if (← peek) == some (.symbol ")") && id != "Time" then failHere .unexpectedToken
   if ← acceptSymbol ")" then return .call id [] none none
   let arguments ← argumentList id
-  -- datumParam uses entitySpec; digit-only names are identifiers here (KF532; grammar idName).
-  -- Keep invalid shapes for the ordered admission walk, where earlier entity failures still win.
-  let arguments := if id == "Date" || id == "Time" then arguments.map (fun
+  -- datumParam uses entitySpec; digit-only names are identifiers here (KF532; grammar idName), and
+  -- so in a DateRange slot, where `StartOfDateRange(5)` draws the entity class
+  -- (fc7d-table-temporal-2026-11-24, `TfStartNum`). Keep invalid shapes for the ordered admission
+  -- walk, where earlier entity failures still win.
+  let arguments := if id == "Date" || id == "Time" || dateRangeOperators.contains id then arguments.map (fun
       | .mk (.number digits) none =>
           if !digits.isEmpty && digits.toList.all Char.isDigit then
             .mk (.entity { path := { segments := [{ name := digits, star := false }] } }) none
@@ -419,10 +421,17 @@ private partial def argument (id : String) (index : Nat) : P Argument := do
     match ← peek with
     | some (.string _) | some (.number _) | some (.symbol "-") | some (.symbol "[") => pure ()
     | _ => failHere .incompleteInput
-  -- A DateRange slot reads an entity or the reference year, so a String literal there is a token
-  -- defect at its start (grammar `datumBereichKonstrukt`, `datumBereichAngabe`, `entityListe`;
-  -- k22-static-s2-2026-10-24, `tp5`–`tp21`).
-  if dateRangeOperators.contains id && (← peek) matches some (.string _) then failHere .unexpectedToken
+  -- A DateRange slot reads an entity, the rule-context group or the reference year, so a String
+  -- literal, a bracketed read, a braced operation or any other keyword there, a call such as a
+  -- constructed range or a shift and a constant such as `Today` alike, is a token defect at its start
+  -- (grammar `datumBereichKonstrukt`, `datumBereichAngabe`, `entityListe`; k22-static-s2-2026-10-24,
+  -- `tp5`–`tp21`; fc7d-table-temporal-2026-11-24, `TfOvl`, `TfStart`, `TfEnd`, `TfEp…`, `TfOvlBr`).
+  if dateRangeOperators.contains id then
+    match ← peek with
+    | some (.string _) | some (.symbol "[") | some (.symbol "{") => failHere .unexpectedToken
+    | some (.keyword keyword) =>
+        if keyword != "RuleGroup" && keyword != "BaseYear" then failHere .unexpectedToken
+    | _ => pure ()
   let expr ← condition false
   let rangeEnd ← if ← acceptKeyword "To" then pure (some (← condition false)) else pure none
   return .mk expr rangeEnd

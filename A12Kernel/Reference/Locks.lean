@@ -253,6 +253,7 @@ import A12Kernel.Reference.Dm.ComputationTableContainingLocks
 import A12Kernel.Reference.Dm.ComputationTableSelfGroupLocks
 import A12Kernel.Reference.Dm.ComputationTableScalarLocks
 import A12Kernel.Reference.Dm.ComputationTableAggregateLocks
+import A12Kernel.Reference.Dm.ComputationTableDateRangeLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks

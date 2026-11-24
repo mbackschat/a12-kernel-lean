@@ -1,0 +1,161 @@
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.ComputationTableControlLocks
+public meta import A12Kernel.Reference.Dm.ComputationTableControlLocks
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
+public import A12Kernel.Reference.Dm.ComputationCheck
+public meta import A12Kernel.Reference.Dm.ComputationCheck
+public import A12Kernel.Reference.Dm.Validate
+public meta import A12Kernel.Reference.Dm.Validate
+
+@[expose] public section
+
+/-! # The computation-table controls of `ValueAsDate` and the `DateRange` constructor
+
+The [temporal capture](../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/MANIFEST.sha256)
+runs the controls that let FC7d's `temporal` request admit `ValueAsDate` and the `DateRange` constructor in a
+table's preconditions and operations. `QTemporal`'s root holds a Number `A` bounded 0 to 9, a month-optional
+Date `PD`, a year-optional Date `PY`, Dates `Ref`, `S` and `E`, a range `Rg`, and computed fields: `CN`, above
+`A` 0 the value of `A` plus a division by `[A] - 3`, so poison at `A` 3 and no value where `A` is unfilled;
+`CS`, `S` shifted by `CN` days; `Vf`, `Vl` and `Vy`, `ValueAsDate` of `PD` at its first and last day and of
+`PY` at its first; and the ranges `Dr`, constructed from `S` and `E`, and `DrC`, from `CS` and `E`. A two-slot
+repeatable `R` holds a month-optional `PDr`. Each table's first alternative is the read under test, its second
+`[A] >= 0`; each follows the [control capture](../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13)'s
+probe layout, the row table's probes declared in `R`. A question asks whether some document has its property, so
+a table separates an account only where its first alternative holds on no document under that account:
+
+| Tables | First alternative | Its answer separates |
+|---|---|---|
+| `VfLt`, `VfGe`, `VfEq` | `ValueAsDate(PD, FirstDay)` against `Ref` | a month-only value resolves to its month's first day, a full one to itself |
+| `VlLeap`, `VlDec` | `ValueAsDate(PD, LastDay)` on February 29 or December 31 | the last day follows the leap year, a year-only value resolves to December 31 |
+| `VfYear`, `VFull` | both days of one year-only, then one full value | a year-only value spans its whole year, a full one resolves to itself either way |
+| `VyLt` | `ValueAsDate(PY, FirstDay) < [Ref]` | a year-only value's first day, not its year's end |
+| `VfAdd` | `AddDays` of the first day, equal to `Ref` | the resolved day is a Date operand of a shift |
+| `VfEmpty` | `ValueAsDate` of an unfilled `PD` either below or not below `Ref` | none alone: it never holds, an unfilled source comparing neither way |
+| `VfDiff`, `VfDiffE` | `DifferenceInDays` of the first day and `Ref` equal to 0, then only with `PD` unfilled | an unfilled source's difference reads 0, not UNKNOWN |
+| `DrEq`, `DrNe` | `DateRange(S, E)` equal to, then unequal to, `Rg` | the constructor compares as a range; a reversed one compares and does not abort |
+| `DrNeEmpty` | the constructed range unequal to `Rg` with `E` unfilled | none alone: it never holds, a range missing an endpoint comparing neither way |
+| `DrCs` | the range from `CS` equal to `Rg` | an unfilled shift amount moves nothing; a poisoned endpoint aborts the scan |
+| `RdVf`, `RdVl`, `RdVfE`, `RdVyE` | the targets of `Vf`, `Vl`, `Vy` read, filled or not | an operation computes the resolved day, and nothing from an unfilled source or an omitted year |
+| `RdDr`, `RdDrNoE`, `RdDrNoS` | `Dr` read, filled or with either endpoint unfilled | an operation computes the range, nothing without an endpoint, and a reversed range is a rejected attempt whose readers abort |
+| `RdDrC` | `DrC` read | a poisoned endpoint poisons the constructed target |
+| `RowVf` | from `R`'s second row, its own `PDr`'s first day equal to `Ref` | the source is read in the evaluating row |
+
+Full validation draws no finding on any row, so Q3 searches every document. Every row agrees with the Kernel's
+computed outcomes and formal-error channel on both strategies; each answer is then judged by Lean alone over the
+same run of the model, the row table's at `R` and at `R[2]`, Q3's answer for it being either row's.
+
+The capture's one-computation models bound the shapes beside them. Both operators are admitted from a row over
+the row's own field (`TfDrRow`, `TfVadRow`); a starred source draws `MVK_NO_WILDCARDS_ALLOWED` and a row's field
+named from the root `MVK_NO_WILDCARD` (`TfDrStar`, `TfVadStar`, `TfDrParent`, `TfVadParent`). A constructed
+range into a target of another format draws `MVK_INVALID_COMPARE_TO_DATE_RANGE` (`TfDrFmt`); `ValueAsDate` over
+a full Date `MVK_INVALID_DATE_TYPE_FOR_OP` (`TfVadFull`) and into a partial target `MVK_INVALID_DATE_TYPE`
+(`TfVadTgt`). Every range operator's slot reads a field, so a String literal, a bracketed read, a braced
+operation, a constructed range, a shifted Date or `Today` there, and `ValueAsDate` as an extractor's operand, draw
+`MVK_UNEXPECTED_TOKEN` (`TfOvlStr`, `TfStartStr`, `TfOvlBr`, `TfEpBr`, `TfStartBr`, `TfEpBrace`, `TfOvl`, `TfStart`,
+`TfEnd`, `TfEpCtor`, `TfEpShift`, `TfEpToday`, `TfVadYear`), while a digit-only number there is read as a field's name and draws
+`MVK_INVALID_ENTITY` (`TfStartNum`). Lean's static class of each model's computation agrees with the 31.3.1
+model check. -/
+
+namespace A12Kernel.Dm.ComputationTableDateRangeLocks
+
+open Lean ComputeCapture ComputationTableControlLocks CaptureCodes
+
+private def staticModels : List (String × String) := [
+  ("TfDrFmt", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfDrFmt.json"),
+  ("TfDrParent", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfDrParent.json"),
+  ("TfDrRow", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfDrRow.json"),
+  ("TfDrStar", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfDrStar.json"),
+  ("TfEnd", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfEnd.json"),
+  ("TfEpBr", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfEpBr.json"),
+  ("TfEpBrace", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfEpBrace.json"),
+  ("TfEpCtor", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfEpCtor.json"),
+  ("TfEpShift", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfEpShift.json"),
+  ("TfEpToday", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfEpToday.json"),
+  ("TfOvl", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfOvl.json"),
+  ("TfOvlBr", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfOvlBr.json"),
+  ("TfOvlStr", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfOvlStr.json"),
+  ("TfStart", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfStart.json"),
+  ("TfStartBr", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfStartBr.json"),
+  ("TfStartNum", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfStartNum.json"),
+  ("TfStartStr", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfStartStr.json"),
+  ("TfVadFull", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadFull.json"),
+  ("TfVadParent", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadParent.json"),
+  ("TfVadRow", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadRow.json"),
+  ("TfVadStar", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadStar.json"),
+  ("TfVadTgt", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadTgt.json"),
+  ("TfVadYear", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadYear.json")]
+
+/-- The 31.3.1 model check's codes per static model, `QTemporal`'s own check left out. -/
+private def kernelClasses : Option (List (String × List String)) := do
+  let checks ← ((Json.parse (include_str
+    "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/model-check.json")).toOption >>=
+    (·.getObjValAs? (Array Json) "checks" |>.toOption))
+  let all ← checks.toList.mapM fun check => do
+    let model ← (check.getObjValAs? String "model").toOption
+    let codes ← (check.getObjValAs? (Array String) "codes").toOption
+    pure ((model.dropEnd 5).toString, codes.toList)
+  pure (all.filter (·.1 != "QTemporal"))
+
+/-- Lean's static classes of each model's one computation, `[]` when admitted; a refusal the Kernel has no class
+for keeps its detail, so it never reads as an admission. -/
+private def leanClasses : Option (List (String × List String)) :=
+  staticModels.mapM fun (name, text) => do
+    let dm ← ((parseModelJson text).bind (readModel ·)).toOption
+    let language ← Language.ofCode? dm.conditionLanguage
+    let computation ← dm.computations.head?
+    pure (name, match checkComputation dm language computation with
+      | .ok _ => []
+      | .error refusal => if refusal.kernelClasses.isEmpty then [refusal.detail] else refusal.kernelClasses)
+
+/-- Every static model has the model check's classes. -/
+example : (do
+    let kernel ← kernelClasses
+    let lean ← leanClasses
+    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
+    some (23, true) := by
+  native_decide
+
+private def rootTables : List String :=
+  ["VfLt", "VfGe", "VfEmpty", "VfEq", "VlLeap", "VlDec", "VfYear", "VFull", "VyLt", "VfDiff", "VfDiffE", "VfAdd",
+    "DrEq", "DrNe", "DrNeEmpty", "DrCs", "RdVf", "RdVl", "RdVfE", "RdVyE", "RdDr", "RdDrNoE", "RdDrNoS", "RdDrC"]
+
+/-- The root tables' answers, then the row table's at `R` and at `R[2]`, and whether every target follows its
+scan, from one agreeing run. -/
+private def temporal : Option (List Answers × Bool) := do
+  let all ← agreedOutcomes
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/QTemporal.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/request-QTemporal.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/artifact-QTemporal.json")
+  let root ← rootTables.mapM (answersOver all ·)
+  let perRow ← ["R", "R[2]"].mapM fun row => answersOver (rowOutcomes all row "RowVfGuardS") "RowVf"
+  let follows ← (rootTables.map (followsScanOver all ·) ++
+    (["R", "R[2]"].map fun row => followsScanOver (rowOutcomes all row "RowVfGuardS") "RowVf")).mapM id
+  pure (root ++ perRow, follows.all id)
+
+/-- `QTemporal.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
+documents: `VfEmpty`'s and `DrNeEmpty`'s first alternatives never hold, each requiring an unfilled source to
+compare; only `CS`'s poison at `A` 3, through `DrCs` and `RdDrC`, and the reversed range rejected at `Dr`, through
+its readers `RdDr`, `RdDrNoE`, `RdDrNoS` and the poisoned `DrC`'s `RdDrC`, abort; and `RowVf` holds only at
+`R[2]`, by its `CurrentRepetition` conjunct. -/
+example : temporal == some ([
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [false, true] false false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [false, true] false false false, answer true [true, true] true false true,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false true, answer true [true, true] true false true,
+    answer true [true, true] true false true, answer true [true, true] true false true,
+    answer true [false, true] false false false, answer true [true, true] true false false],
+    true) := by
+  native_decide
+
+end A12Kernel.Dm.ComputationTableDateRangeLocks

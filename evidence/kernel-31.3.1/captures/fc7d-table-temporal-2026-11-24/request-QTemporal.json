@@ -1,0 +1,208 @@
+{
+ "model": "QTemporal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "pdFirst",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-02-00",
+     "Ref": "2024-02-01"
+    }
+   }
+  },
+  {
+   "name": "pdLeap",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-02-00",
+     "Ref": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "pdDec",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-00-00",
+     "Ref": "2024-12-31"
+    }
+   }
+  },
+  {
+   "name": "pdJan",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-00-00",
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "pdFull",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-03-15",
+     "Ref": "2024-03-15"
+    }
+   }
+  },
+  {
+   "name": "pdEmpty",
+   "documentInline": {
+    "Probe": {
+     "Ref": "2024-02-01"
+    }
+   }
+  },
+  {
+   "name": "pdPrev",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-02-00",
+     "Ref": "2024-02-02"
+    }
+   }
+  },
+  {
+   "name": "pyNone",
+   "documentInline": {
+    "Probe": {
+     "PY": "0000-00-00",
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "pyYear",
+   "documentInline": {
+    "Probe": {
+     "PY": "2024-00-00",
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "pyLt",
+   "documentInline": {
+    "Probe": {
+     "PY": "2023-00-00",
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "drEq",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-01-01",
+     "E": "2024-01-31",
+     "Rg": "2024-01-01/2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "drNe",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-01-01",
+     "E": "2024-01-30",
+     "Rg": "2024-01-01/2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "drNoS",
+   "documentInline": {
+    "Probe": {
+     "E": "2024-01-31",
+     "Rg": "2024-01-01/2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "drNoE",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-01-01",
+     "Rg": "2024-01-01/2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "drRev",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-02-01",
+     "E": "2024-01-01",
+     "Rg": "2024-01-01/2024-02-01"
+    }
+   }
+  },
+  {
+   "name": "csOk",
+   "documentInline": {
+    "Probe": {
+     "A": 1,
+     "S": "2024-01-01",
+     "E": "2024-01-31",
+     "Rg": "2024-01-02/2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "csPoi",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "2024-01-01",
+     "E": "2024-01-31",
+     "Rg": "2024-01-01/2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "row2",
+   "documentInline": {
+    "Probe": {
+     "Ref": "2024-02-01",
+     "R": [
+      {},
+      {
+       "PDr": "2024-02-00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "row1",
+   "documentInline": {
+    "Probe": {
+     "Ref": "2024-02-01",
+     "R": [
+      {
+       "PDr": "2024-02-00"
+      },
+      {}
+     ]
+    }
+   }
+  }
+ ]
+}
