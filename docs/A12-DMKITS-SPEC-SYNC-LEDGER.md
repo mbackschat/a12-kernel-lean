@@ -172,14 +172,14 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-17-02"></a>
 ### SPEC-2026-11-17-02 — Computed fields run in the least topological order by full name, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/09 §1.1](../spec/09-computations.md#11-group-derived-scheduling-dependencies)'s run-order paragraph.
 - `delta`: Adds that, among computed fields whose required producers have run, the Kernel runs the one with the least full name in Java's `String` order, not the next in model order, and a field waiting on a producer holds back no other; a pair the conditional rule leaves unordered observes it.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [self-group checkpoint](sources/fc1b-computation-table-probes.md#src-fc1b-table-self-group): `QSelfCY` against `QSelfBCY`, which differ only in the producer's name; `QSelfDeep`, `QSelfDeepRule` and `QSelfFlat`, which only the full name orders alike; `QOrderKahn` and `QOrderPass`, which a depth-first sort by name and a sweep in name order running each field as soon as its producers have run would order otherwise, respectively.
 - `acceptance`: a12-dmkits' interpreter agrees with the Kernel's computed outcomes on every row of the self-group capture's run-order models: the six `QSelf` models, `QSelfDeep`, `QSelfDeepRule`, `QSelfFlat`, `QOrderKahn` and `QOrderPass`.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `dd4028afc9f612544a44e4fa64d9c7e728b2d6d2`, its evidence at `5fabfd5036070af39618efb33e9e00e14b416f45`.
+- `disposition`: the interpreter at `8e7834f1d1e2f617ab60ca81f9dc0b90209db6b7` agrees with the Kernel's computed outcomes, operand errors and validation codes on every row of the self-group capture, its run-order models included ([FC1b `containing` and `self-group` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-24)).
 
 <a id="spec-2026-11-17-01"></a>
 ### SPEC-2026-11-17-01 — An operand list is scanned in authored order, one star after the other, measured
