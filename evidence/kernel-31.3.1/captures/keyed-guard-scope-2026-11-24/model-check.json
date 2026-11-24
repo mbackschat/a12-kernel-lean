@@ -1,0 +1,85 @@
+{
+  "producer": {
+    "command": "dmtool model check",
+    "source": {
+      "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state": "CLEAN"
+    },
+    "dmtool": "0.15.0",
+    "kernelBuilt": "31.3.1",
+    "kernelRuntime": "31.3.1"
+  },
+  "checks": [
+    {
+      "model": "KZOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "KZOrRev.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "KLitZOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "KNFOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "KPosOr.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "KZAnd.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "KSLenZOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "KSLenPosOr.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "KAbsZOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "BKZOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "BKPosOr.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    }
+  ]
+}

@@ -147,9 +147,17 @@ private def entityListProfile (references : List (List RepeatableLevel))
 
 private def atomProfile : OrderedNumericValidationAtom model → ComparisonOperandProfile
   | .ordinary source => ordinaryAtomProfile model source
-  -- A selected read and a temporal operation are value operations whose per-reference scopes this
-  -- carrier does not keep, so a check that needs them stays unjudged.
-  | .indexed _ | .indexedString _ | .temporalExpression _ => { references := none, equalsZero := true }
+  -- A selected read references its parent's, its key's and the rule's lower rows, never the row it
+  -- selects, as a selected presence does: from `Slots`, `FieldFilled(Note) Or [Qty For "b"] > 0` is
+  -- refused at the selected `Bins`, and compared with zero it guards none of them
+  -- ([checkpoint](../../../docs/sources/fc4b-nested-probes.md#src-keyed-guard-scope)).
+  | .indexed source =>
+      { references := some [selectedEntityGuardScope (.inl source.toCheckedSemanticIndexSource)], equalsZero := true }
+  | .indexedString source =>
+      { references := some [selectedEntityGuardScope (.inl source.selection)], equalsZero := true }
+  -- A temporal operation is a value operation whose per-reference scopes this carrier does not keep,
+  -- so a check that needs them stays unjudged.
+  | .temporalExpression _ => { references := none, equalsZero := true }
   | .firstFilled source => entityListProfile (numberEntityReferenceScopes source) false true true
   | .valueCount _ source => entityListProfile (numberEntityReferenceScopes source) true true true
   | .tokenValueCount source => entityListProfile (tokenEntityReferenceScopes source.source) true true true

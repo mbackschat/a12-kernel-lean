@@ -473,12 +473,15 @@ private def implicitParentDocument : Option (CheckedDocument model) := do
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler model).toOption
   (checkDocument prepared "en_US" raw.data).toOption
 
+private def implicitParentRule (condition : String) :=
+  let dm : DmModel := { flat := model, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+  checkRule dm .english {
+    name := "ImplicitKey", group := ["Form", "Parents"], errorEntityRelPath := "../Anchor",
+    errorCode := "PROBE", condition, severity := "ERROR" } world
+
 private def implicitParentVerdicts (condition : String) : Option (List Verdict) := do
   let document ← implicitParentDocument
-  let dm : DmModel := { flat := model, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
-  let rule ← (checkRule dm .english {
-    name := "ImplicitKey", group := ["Form", "Parents"], errorEntityRelPath := "../Anchor",
-    errorCode := "PROBE", condition, severity := "ERROR" } world).toOption
+  let rule ← (implicitParentRule condition).toOption
   let outcomes ← (rule.evalOrdinaryRepeatableFull document (some world)).toOption
   pure (outcomes.map fun (_, outcome) => outcome.verdict)
 
@@ -492,10 +495,17 @@ example : ["N", "Text", "Flag", "Stamp"].all (fun field =>
     implicitParentVerdicts ("FieldFilled(Anchor) And FieldFilled(Rows/" ++ field ++ " For Key)") ==
       some [.fired .value, .notFired]) = true := by native_decide
 
-example : implicitParentVerdicts "FieldFilled(Anchor) Or [Rows/N For Key] == 0" =
-      some [.fired .value, .fired .omission] ∧
-    implicitParentVerdicts "[Rows/N For Key] == 0 Or FieldFilled(Anchor)" =
-      some [.fired .value, .fired .omission] := by native_decide
+-- A keyed comparison with zero guards none of the rule's rows, so beside a disjunct it lets the rule
+-- fire on an unfilled `Parents` row and is refused in either order, as on kernel 31.3.1 in this
+-- topology with a field or literal key, while its `> 0` and conjunctive twins are admitted
+-- ([checkpoint](../../../docs/sources/fc4b-nested-probes.md#src-keyed-guard-scope)).
+example : ["FieldFilled(Anchor) Or [Rows/N For Key] == 0", "[Rows/N For Key] == 0 Or FieldFilled(Anchor)",
+      "FieldFilled(Anchor) Or [Rows/N For \"a\"] == 0", "FieldFilled(Anchor) Or FieldNotFilled(Rows/N For Key)"].map
+      (fun condition => match implicitParentRule condition with
+        | .error refusal => refusal.kernelClasses
+        | .ok _ => []) ==
+      List.replicate 4 ["MVK_NEG_CONDITION_IN_ITERATION"] ∧
+    (implicitParentRule "FieldFilled(Anchor) And [Rows/N For Key] == 0").isOk := by native_decide
 
 private def implicitParentIndexedSource (field : String := "N") : Option (CheckedSemanticIndexSource model) := do
   let parsed ← (parseText .english ("FieldFilled(Rows/" ++ field ++ " For Key)")).toOption

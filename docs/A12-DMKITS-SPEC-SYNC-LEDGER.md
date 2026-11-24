@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-24-01"></a>
+### SPEC-2026-11-24-01 — A keyed value read guards no selected row, and compared with zero none of the rule's rows, measured
+
+- `status`: pending
+- `canonical`: [spec/07 §1.8](../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard)'s semantic-index clause.
+- `delta`: A keyed value comparison leaves its selected row unreferenced as a selected presence does, so from `Slots` below an indexed `Bins`, `FieldFilled(Note) Or [Qty For "b"] > 0` reporting on `Note` draws `MVK_NEG_CONDITION_IN_ITERATION` at `Bins`; and a keyed Number value, String length or `Abs` compared with zero guards none of the rule's rows, so from a repeatable `Par` over an indexed `Rows`, `FieldFilled(Anchor) Or [Rows/N For Key] == 0` draws `MVK_NEG_CONDITION_IN_ITERATION` at `Par` where Lean had admitted it.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [keyed guard scope](sources/fc4b-nested-probes.md#src-keyed-guard-scope).
+- `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 11 models.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-20-05"></a>
 ### SPEC-2026-11-20-05 — A coinciding `MMdd` and `ddMM` key selects by text in both directions, measured
 
