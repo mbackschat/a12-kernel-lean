@@ -713,6 +713,22 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `refused`: a filtered, keyed or semantic-index operand, an operand in a nested model and every pair the model check refuses keep their refusals; every other construct keeps Q3's refusal as the requests before this one leave it.
 - `controls`: `QAggregates` and the one-computation models of the [aggregate capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-aggregates), locked by [`ComputationTableAggregateLocks`](../A12Kernel/Reference/Dm/ComputationTableAggregateLocks.lean).
 
+<a id="fc7d-temporal"></a>
+### `temporal`
+
+- `operators`: in a table's preconditions and operations, and in a computed operand's table, transitively, Q3 admits `ValueAsDate(F, FirstDay)` and `ValueAsDate(F, LastDay)` over a partially known Date field `F`, and the constructor `DateRange(S, E)` over two Date fields, each operand a plain read of a field by absolute or relative path with no star, key, `$` mark or category read, that the table may read at that place under Q3, wherever the Kernel model check admits the call: `ValueAsDate` as a comparison side, as `AddDays`' or `DifferenceInDays`' Date operand and as an operation into a Date target, the constructor as a side of `==` or `!=` beside a stored range and as an operation into a DateRange target; a shape the model check refuses keeps that refusal.
+- `level`: each reads as spec/05 states, and in a row's table `ValueAsDate` reads that row's field:
+  - `ValueAsDate`, as [§6.3](../spec/05-dates-and-time.md#63-valueasdate) states: a month-only value resolves to its month's first day or its leap-aware last day, a year-only value to January 1 or December 31, and a full value to itself under either; an empty source and an omitted year give no Date, so a comparison over it is UNKNOWN, `DifferenceInDays` reads its fillable zero and an operation computes nothing.
+  - the constructor in a condition, as [§8.4](../spec/05-dates-and-time.md#84-construction-and-equality) states: the ordered pair of its endpoints, compared with a stored range's, a reversed pair compared as written and never aborting; an empty endpoint leaves the comparison UNKNOWN and a poisoned one aborts it.
+  - the constructor as an operation: `S/E`, fitted to the target as [spec/09 §4](../spec/09-computations.md#4-the-stored-form--a-computed-value-lands-as-a-string-in-the-targets-shape) states, nothing when either endpoint is empty, a reversed pair a rejected attempt whose readers abort, and a poisoned endpoint poisoning the target.
+- `measured`: the [temporal capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-temporal)'s cells; beyond them each reading is assumed alike, **unverified**:
+  - formats: `yyyy-MM-dd` Dates, a month-optional and a year-optional source, and one `yyyy-MM-dd` range at `/`; a day-optional source, other spellings, date fragments, interpreted ranges and a Base Year unmeasured;
+  - reads: `ValueAsDate` under `<`, `>=` and `==`, under `AddDays` and `DifferenceInDays`, and into Date targets; `LastDay` of a year-optional source and an omitted year inside a comparison unmeasured here;
+  - the constructor over stored endpoints and over one computed endpoint, shifted or poisoned, under `==` and `!=` and into range targets;
+  - placement: tables and operations at a non-repeatable root, and one precondition reading `ValueAsDate` in a two-slot `R`'s rows; the constructor in a row's table unmeasured at runtime, the model check admitting it.
+- `refused`: a starred, filtered, keyed or semantic-index operand, an operand in a nested model and every shape the model check refuses keep their refusals, among them `ValueAsDate` over a full Date, a constructed range inside an overlap operator, a range bound or another constructor, and `ValueAsDate` under an extractor; every other construct keeps Q3's refusal as the requests before this one leave it.
+- `controls`: `QTemporal` and the one-computation models of the [temporal capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-temporal), locked by [`ComputationTableDateRangeLocks`](../A12Kernel/Reference/Dm/ComputationTableDateRangeLocks.lean).
+
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
 
