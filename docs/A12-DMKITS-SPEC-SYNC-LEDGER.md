@@ -49,6 +49,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.
 
+<a id="spec-2026-11-20-06"></a>
+### SPEC-2026-11-20-06 — An unmarked `CurrentRepetition(G)` references `G`'s subtree for the error-field gate, measured
+
+- `status`: pending
+- `canonical`: [spec/07 §1.4](../spec/07-repetition-and-iteration.md#14-the-reference-set)'s reference set.
+- `delta`: Adds a row: an unmarked `CurrentRepetition(G)` outside every filter body references every field and group in `G`'s subtree, as a non-root group operand naming `G` does, while still giving a message no `referenced` pointer; so `FieldFilled(X) And CurrentRepetition(/P/O) > 1` reporting on a field of `O`, of a fixed group below it, on that group or on a repeatable child group is admitted, a group target firing once at the firing `O` row's group pointer, where the control without `CurrentRepetition` draws `MVK_ERROR_FIELD_NOT_REFERENCED`. A root or non-repeatable `G` references its subtree too: `FieldFilled(Z) And CurrentRepetition(/P) == 1` from the root `P` reporting on a fixed `Box`'s field is admitted. Beside `[Qty For "b"] > 0` from `Slots` below an indexed `Bins`, `CurrentRepetition(/Depot/Bins) > 1` reporting on `Qty` draws `MVK_NEG_CONDITION_IN_ITERATION`, the keyed read not guarding the `Bins` row it selects ([SPEC-2026-11-24-01](#spec-2026-11-24-01)).
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [CurrentRepetition reference](sources/fc4b-nested-probes.md#src-current-repetition-reference).
+- `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 42 models, `RootBox` included, and its interpreter the nine runtime models' rows at their pointers, the group targets' bare `O[2]/I` included.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-20-05"></a>
 ### SPEC-2026-11-20-05 — A coinciding `MMdd` and `ddMM` key selects by text in both directions, measured
 

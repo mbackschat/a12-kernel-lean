@@ -1,0 +1,169 @@
+{
+ "header": {
+  "id": "BKPlain_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BKPlain_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Depot",
+     "name": "Depot",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Depot/Ref",
+        "name": "Ref",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Depot/Bins",
+        "name": "Bins",
+        "Group": {
+         "repeatability": 4,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Depot/Bins/BinCode",
+           "name": "BinCode",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Depot/Bins/BinNote",
+           "name": "BinNote",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Depot/Bins/Slots",
+           "name": "Slots",
+           "Group": {
+            "repeatability": 3,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Depot/Bins/Slots/Qty",
+              "name": "Qty",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0
+                }
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Depot/Bins/Slots/Note",
+              "name": "Note",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Group",
+              "id": "/Depot/Bins/Slots/Cells",
+              "name": "Cells",
+              "Group": {
+               "repeatability": 3,
+               "elements": [
+                {
+                 "type": "Field",
+                 "id": "/Depot/Bins/Slots/Cells/Q",
+                 "name": "Q",
+                 "Field": {
+                  "fieldType": {
+                   "type": "NumberType",
+                   "NumberType": {
+                    "maxFractionalDigits": 0
+                   }
+                  }
+                 }
+                },
+                {
+                 "type": "Field",
+                 "id": "/Depot/Bins/Slots/Cells/CNote",
+                 "name": "CNote",
+                 "Field": {
+                  "fieldType": {
+                   "type": "StringType"
+                  }
+                 }
+                }
+               ]
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/Depot/Bins/Slots/P",
+              "name": "P",
+              "Rule": {
+               "errorEntityRelPath": "../Qty",
+               "errorCode": "P",
+               "errorCondition": "[Qty For \"b\"] > 0",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "P"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "BinCode"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -108,11 +108,15 @@ private def ValidationConditionLeaf.supportsGroupTarget : ValidationConditionLea
       match source.target with
       | .group path => (model.repeatableScopeForGroupPath path).isEmpty
       | .starredGroup _ | .star _ => false
+  -- A `CurrentRepetition` coordinate is measured reporting on a group in its subtree, a fixed
+  -- group and a repeatable child, beside a guard
+  -- ([checkpoint](../../docs/sources/fc4b-nested-probes.md#src-current-repetition-reference), `GFixed`, `GRep`).
   | .numeric _ comparison =>
       let groupCount : NumericValidationAtom → Bool
-        | .filledGroupCount _ => true
+        | .filledGroupCount _ | .fixedCurrentRepetition _ | .boundCurrentRepetition _ => true
         | _ => false
       comparison.left.allAtoms groupCount && comparison.right.allAtoms groupCount
+  | .guardedRootCurrentRepetition _ _ _ | .guardedRepeatableCurrentRepetition _ _ _ => true
   | _ => false
 
 /-- The levels a rule does not iterate because the error field's key selection fixes them

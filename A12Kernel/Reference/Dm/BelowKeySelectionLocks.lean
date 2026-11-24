@@ -335,10 +335,10 @@ private def qtyRuleAdmitted (condition : String) : Option Bool := do
     { group := ["Depot", "Bins", "Slots"], name := "P", severity := "ERROR", errorCode := "P",
       errorEntityRelPath := "../Qty", condition }).isOk
 
-/- A leaf without a selection that iterates `Bins`, here a current-repetition coordinate that reads
-no field, keeps `Bins` iterated, so the keyed read leaves the error field unbound there. This is
-Lean's conservative account; the Kernel's answer is unmeasured
-([below-key error scope](../../../docs/sources/model-structure-and-declaration-probes.md#src-below-key-error-scope) `limit`). -/
+/- A current-repetition coordinate keeps `Bins` iterated, and the keyed read beside it, which does not
+reference the row it selects, does not guard it there, so the rule draws the negative-condition class
+at `Bins`, as kernel 31.3.1's model check does
+([checkpoint](../../../docs/sources/fc4b-nested-probes.md#src-current-repetition-reference), `BKCurRep`). -/
 example : qtyRuleAdmitted "[Qty For \"b\"] > 0 And CurrentRepetition(/Depot/Bins) > 1" = some false ∧
     qtyRuleAdmitted "[Qty For \"b\"] > 0" = some true := by native_decide
 

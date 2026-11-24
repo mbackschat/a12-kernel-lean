@@ -601,12 +601,20 @@ def referencesErrorField : ValidationConditionLeaf model → FieldId → Bool
       comparison.referencesWith field (fun condition => CorrelatedHaving.referencesMarkedEntityField model condition field)
   | .constructedDateValidity _ components, field =>
       components.scalarCore.referencesWith field (fun condition => CorrelatedHaving.referencesMarkedEntityField model condition field)
-  | leaf@(.flat _), field | leaf@(.numeric _ _), field | leaf@(.groupPresence _ _), field
+  -- A `CurrentRepetition` operand reaches its group's subtree here although it reads no field
+  -- (`NumericValidationAtom.currentRepetitionReaches`).
+  | leaf@(.numeric _ comparison), field =>
+      leaf.referencesField field || comparison.left.anyAtom (·.currentRepetitionReaches model field) ||
+        comparison.right.anyAtom (·.currentRepetitionReaches model field)
+  | .guardedRootCurrentRepetition guard group _, field =>
+      guard.id == field || ({ path := group, origin := .path } : ResolvedGroupReference).referencesField model field
+  | .guardedRepeatableCurrentRepetition guard source _, field =>
+      guard.id == field || ({ path := source.path, origin := .path } : ResolvedGroupReference).referencesField model field
+  | leaf@(.flat _), field | leaf@(.groupPresence _ _), field
   | leaf@(.keyedGroupPresence _ _), field
   | leaf@(.indexedFieldPresence _ _), field
   | leaf@(.groupList _ _), field | leaf@(.repeatableFieldPresence _ _), field
-  | leaf@(.repetitionNotUnique _), field | leaf@(.guardedRootCurrentRepetition _ _ _), field
-  | leaf@(.guardedRepeatableCurrentRepetition _ _ _), field
+  | leaf@(.repetitionNotUnique _), field
   | leaf@(.customFieldValidity _), field | leaf@(.indexedCustomFieldValidity _), field
   | leaf@(.stringPattern _), field | leaf@(.indexedStringPattern _), field | leaf@(.stringExpression _), field =>
       leaf.referencesField field

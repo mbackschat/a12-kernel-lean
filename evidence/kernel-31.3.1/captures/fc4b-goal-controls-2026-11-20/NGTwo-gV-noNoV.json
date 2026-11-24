@@ -1,0 +1,173 @@
+{
+ "header": {
+  "id": "NGTwo-gV-noNoV_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NGTwo-gV-noNoV_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/E",
+              "name": "E",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/ENeedT",
+              "name": "ENeedT",
+              "Rule": {
+               "errorEntityRelPath": "../E",
+               "errorCode": "ENeedT",
+               "errorCondition": "FieldFilled(E) And FieldNotFilled(/P/O/T)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "ENeedT"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/TSecond",
+           "name": "TSecond",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "TSecond",
+            "errorCondition": "FieldFilled(T) And CurrentRepetition(/P/O) < 2",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "TSecond"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/ISecond",
+           "name": "ISecond",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "ISecond",
+            "errorCondition": "CurrentRepetition(/P/O) < 2 And NumberOfFilledGroups(/P/O/I*) > 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "ISecond"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/GoalV",
+        "name": "GoalV",
+        "Rule": {
+         "errorEntityRelPath": "../O/I/V",
+         "errorCode": "GoalV",
+         "errorCondition": "NumberOfFilledFields(/P/O*/I*/V) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GoalV"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

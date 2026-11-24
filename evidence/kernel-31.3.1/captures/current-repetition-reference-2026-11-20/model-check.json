@@ -1,0 +1,274 @@
+{
+  "producer": {
+    "command": "dmtool model check",
+    "source": {
+      "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state": "CLEAN"
+    },
+    "dmtool": "0.15.0",
+    "kernelBuilt": "31.3.1",
+    "kernelRuntime": "31.3.1"
+  },
+  "checks": [
+    {
+      "model": "RoSelf.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "RiSelf.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "RfixedSub.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "Eboth.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "BKPlain.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "BKCurRepOnly.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "GFixed.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "GFixedLt.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "GRep.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "BKCurRep.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "Econtrol.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "EcurRep.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "EcurRepRel.json",
+      "valid": false,
+      "codes": [
+        "MVK_INVALID_ENTITY"
+      ]
+    },
+    {
+      "model": "EfieldE.json",
+      "valid": false,
+      "codes": [
+        "MVK_NO_WILDCARD"
+      ]
+    },
+    {
+      "model": "Egroups.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "EgroupsAnd.json",
+      "valid": false,
+      "codes": [
+        "MVK_NO_WILDCARD"
+      ]
+    },
+    {
+      "model": "Flatboth.json",
+      "valid": false,
+      "codes": [
+        "MVK_PARAMSIZE_INVALIDGN"
+      ]
+    },
+    {
+      "model": "Flatcontrol.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "FlatcurRep.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "FlatcurRepRel.json",
+      "valid": false,
+      "codes": [
+        "MVK_INVALID_ENTITY"
+      ]
+    },
+    {
+      "model": "FlatfieldE.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "Flatgroups.json",
+      "valid": false,
+      "codes": [
+        "MVK_PARAMSIZE_INVALIDGN"
+      ]
+    },
+    {
+      "model": "FlatgroupsAnd.json",
+      "valid": false,
+      "codes": [
+        "MVK_PARAMSIZE_INVALIDGN"
+      ]
+    },
+    {
+      "model": "GFixedAlone.json",
+      "valid": false,
+      "codes": [
+        "MVK_NEG_CONDITION_IN_ITERATION"
+      ]
+    },
+    {
+      "model": "GRepCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "RfixedSubCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "RfixedSubGroup.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "RfixedSubGroupCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "RiOuter.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_AND_ITERATION_INVALID"
+      ]
+    },
+    {
+      "model": "RiOuterCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "RiUpT.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_IN_RULEGROUP"
+      ]
+    },
+    {
+      "model": "RiUpTCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_IN_RULEGROUP"
+      ]
+    },
+    {
+      "model": "RiUpTOuter.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_IN_RULEGROUP"
+      ]
+    },
+    {
+      "model": "RoSelfCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "RootF.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "RootFCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "RootBox.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "RootBoxCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "FixBoxF.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "FixNW.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "FixNWCtl.json",
+      "valid": false,
+      "codes": [
+        "MVK_ERROR_FIELD_NOT_REFERENCED"
+      ]
+    },
+    {
+      "model": "FixN.json",
+      "valid": true,
+      "codes": []
+    }
+  ]
+}

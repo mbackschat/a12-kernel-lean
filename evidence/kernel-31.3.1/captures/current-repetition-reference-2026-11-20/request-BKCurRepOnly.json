@@ -1,0 +1,80 @@
+{
+ "model": "BKCurRepOnly.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "aThenB",
+   "documentInline": {
+    "Depot": {
+     "Bins": [
+      {
+       "BinCode": "a",
+       "Slots": [
+        {
+         "Qty": 1
+        }
+       ]
+      },
+      {
+       "BinCode": "b",
+       "Slots": [
+        {
+         "Qty": 3
+        },
+        {
+         "Qty": 4
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bOnly",
+   "documentInline": {
+    "Depot": {
+     "Bins": [
+      {
+       "BinCode": "b",
+       "Slots": [
+        {
+         "Qty": 3
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bZero",
+   "documentInline": {
+    "Depot": {
+     "Bins": [
+      {
+       "BinCode": "a",
+       "Slots": [
+        {
+         "Qty": 1
+        }
+       ]
+      },
+      {
+       "BinCode": "b",
+       "Slots": [
+        {
+         "Qty": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

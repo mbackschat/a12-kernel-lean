@@ -1,0 +1,95 @@
+{
+ "model": "NGTwo-gE.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "eSecond",
+   "documentInline": {
+    "P": {
+     "O": [
+      {},
+      {
+       "T": "t",
+       "I": [
+        {
+         "E": "e"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "eSecondOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "E": "e"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "tFirst",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "iFirst",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "vSecond",
+   "documentInline": {
+    "P": {
+     "O": [
+      {},
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

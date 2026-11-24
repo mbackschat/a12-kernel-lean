@@ -223,8 +223,28 @@ private def fillReferenceAt? (field : FieldId) (query : ReferenceQuery)
     | .indexed source => some (selectedReferenceAt field query (.inl source))
     | .keyed source => some (selectedReferenceAt field query (.inr source)))
 
+/-- Whether a query asks the error-field gate (`authoredErrorReference?`, `errorReferenceAt?`) rather
+than a message parameter: a parameter query either restricts the path (`within`) or asks a kind only
+parameters use. -/
+private def ReferenceQuery.asksErrorField (query : ReferenceQuery) : Bool :=
+  query.within.isNone && match query.kind with
+    | .membership | .nonFormMembership | .iteration _ => true
+    | _ => false
+
+/-- A `CurrentRepetition(G)` operand references `field` for the error-field gate as a group operand
+naming `G` does (`NumericValidationAtom.currentRepetitionReaches`). Every message-parameter query
+keeps excluding it, since no capture measures that use. -/
+private def currentRepetitionReferenceAt (model : FlatModel) (field : FieldId) (query : ReferenceQuery)
+    (path : GroupPath) : Bool :=
+  query.asksErrorField && ({ path, origin := .path } : ResolvedGroupReference).referencesField model field &&
+    query.atPath path (model.repeatableScopeForGroupPath path) (path.length == 1)
+
 private def ordinaryNumericAtomReferenceAt? (model : FlatModel) (field : FieldId)
     (query : ReferenceQuery) (atom : NumericValidationAtom) : Option Bool :=
+  match atom with
+  | .fixedCurrentRepetition reference => some (currentRepetitionReferenceAt model field query reference.path)
+  | .boundCurrentRepetition source => some (currentRepetitionReferenceAt model field query source.path)
+  | _ =>
   if !atom.referencesField model field then some false else
   match atom with
   | .filledGroupCount groups => some (groups.any fun reference =>
@@ -366,8 +386,11 @@ private def leafErrorReferenceAt? (field : FieldId) (query : ReferenceQuery)
   | .indexedFieldPresence _ source => some (selectedReferenceAt field query (.inl source))
   | .keyedGroupPresence _ source => some (selectedReferenceAt field query (.inr source))
   | .repeatableFieldPresence _ declaration => some (query.binds declaration.repeatableScope)
-  | .guardedRootCurrentRepetition _ _ _ => some (query.binds [])
-  | .guardedRepeatableCurrentRepetition declaration _ _ => some (query.binds declaration.repeatableScope)
+  | .guardedRootCurrentRepetition guard group _ =>
+      some ((guard.id == field && query.binds []) || currentRepetitionReferenceAt model field query group)
+  | .guardedRepeatableCurrentRepetition guard source _ =>
+      some ((guard.id == field && query.binds guard.repeatableScope) ||
+        currentRepetitionReferenceAt model field query source.path)
   | .groupPresence _ reference => some (query.atPath reference.path (model.repeatableScopeForGroupPath reference.path) reference.isRoot)
   | .groupList _ operands => anyReference (operands.map fun operand =>
       if !operand.referencesField field then some false else
@@ -523,18 +546,27 @@ private def groupCountTargetReference (model : FlatModel) :
   | .fixed reference => fixedGroupTargetReference model reference
   | operand => { path := operand.groupPath, binds := operand.bindingScope, starred := true }
 
+/-- A `CurrentRepetition(G)` coordinate references a group target in `G`'s subtree as a group operand
+naming `G` does (`NumericValidationAtom.currentRepetitionReaches`). -/
+private def currentRepetitionTargetReference? (model : FlatModel) :
+    NumericValidationAtom → Option GroupTargetReference
+  | .fixedCurrentRepetition reference => some (fixedGroupTargetReference model reference)
+  | .boundCurrentRepetition source => some (fixedGroupTargetReference model { path := source.path, origin := .path })
+  | _ => none
+
 private def orderedGroupCountReferences (model : FlatModel) :
     OrderedNumericValidationAtom model → List GroupTargetReference
   | .ordinary (.filledGroupCount groups) => groups.map (fixedGroupTargetReference model)
+  | .ordinary atom => (currentRepetitionTargetReference? model atom).toList
   | .filledGroupCountMixed operands => operands.map (groupCountTargetReference model)
   | _ => []
 
 /-- The group operands that reference a group error target: a group presence, a group-list
-quantifier's group operand or a filled-group count's operand, fixed or starred, naming the target or
-a group containing it. A field inside the group does not reference it, nor does a group inside it, nor
-any other read ([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join),
+quantifier's group operand, a filled-group count's operand, fixed or starred, or a `CurrentRepetition`
+coordinate, naming the target or a group containing it. A field inside the group does not reference it,
+nor does a group inside it, nor any other read ([checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join),
 `group-level` rows `t3`–`t6`; [FC11 targets](../../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities),
-`targets`). -/
+`targets`; [CurrentRepetition reference](../../../docs/sources/fc4b-nested-probes.md#src-current-repetition-reference), `groups`). -/
 private def groupTargetReferences : ValidationCondition model → GroupPath → List GroupTargetReference
   | .leaf leaf, target =>
       let operands := match leaf with
@@ -545,9 +577,12 @@ private def groupTargetReferences : ValidationCondition model → GroupPath → 
             (comparison.left.atoms ++ comparison.right.atoms).flatMap fun (atom : NumericValidationAtom) =>
               match atom with
               | .filledGroupCount groups => groups.map (fixedGroupTargetReference model)
-              | _ => []
+              | atom => (currentRepetitionTargetReference? model atom).toList
         | .orderedNumeric _ comparison =>
             (comparison.left.atoms ++ comparison.right.atoms).flatMap (orderedGroupCountReferences model)
+        | .guardedRootCurrentRepetition _ group _ => [fixedGroupTargetReference model { path := group, origin := .path }]
+        | .guardedRepeatableCurrentRepetition _ source _ =>
+            [fixedGroupTargetReference model { path := source.path, origin := .path }]
         | _ => []
       operands.filter (·.path.isPrefixOf target)
   | .and left right, target | .or left right, target =>

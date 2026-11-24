@@ -1,0 +1,67 @@
+{
+ "model": "GFixed.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "xFirst",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "X": "x"
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "xSecond",
+   "documentInline": {
+    "P": {
+     "O": [
+      {},
+      {
+       "X": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xSecondN",
+   "documentInline": {
+    "P": {
+     "O": [
+      {},
+      {
+       "X": "x",
+       "N": {
+        "W": "w"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t"
+      },
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

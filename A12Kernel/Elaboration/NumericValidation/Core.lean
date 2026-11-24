@@ -522,6 +522,19 @@ def NumericValidationAtom.referencesField (model : FlatModel) :
   | .filledGroupCount groups, field =>
       groups.any fun group => group.referencesField model field
 
+/-- Whether a `CurrentRepetition(G)` atom names a group `G` whose subtree holds `field`. It reads no
+field, so `referencesField` and the message pointers omit it, but the Kernel's error-field reference
+set counts it as a group operand naming `G`: reporting on a field in `G`'s subtree,
+`FieldFilled(X) And CurrentRepetition(G) > 1` is admitted where `FieldFilled(X)` alone draws
+`MVK_ERROR_FIELD_NOT_REFERENCED`
+([checkpoint](../../../docs/sources/fc4b-nested-probes.md#src-current-repetition-reference)). -/
+def NumericValidationAtom.currentRepetitionReaches (model : FlatModel) :
+    NumericValidationAtom → FieldId → Bool
+  | .fixedCurrentRepetition reference, field => reference.referencesField model field
+  | .boundCurrentRepetition source, field =>
+      ({ path := source.path, origin := .path } : ResolvedGroupReference).referencesField model field
+  | _, _ => false
+
 /-- Whether every field read by one resolved validation atom is relevant. -/
 def NumericValidationAtom.allRelevant (atom : NumericValidationAtom)
     (isRelevant : FlatRelevance) : Bool :=

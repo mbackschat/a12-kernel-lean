@@ -246,7 +246,8 @@ def referencesErrorField (atom : OrderedNumericValidationAtom model)
   | .filledFieldCount source => source.referencesField field (CorrelatedHaving.referencesMarkedEntityField model)
   | .temporalExpression source => source.referencesWith field (fun condition => CorrelatedHaving.referencesMarkedEntityField model condition field)
   | .sumOfTerms source => source.referencesErrorField field
-  | .indexed _ | .indexedString _ | .ordinary _ | .sumOfProducts _ | .filledGroupCountMixed _ =>
+  | .ordinary source => atom.referencesField field || source.currentRepetitionReaches model field
+  | .indexed _ | .indexedString _ | .sumOfProducts _ | .filledGroupCountMixed _ =>
       atom.referencesField field
 
 /-- Whether this exact checked atom retains any filtered entity-list slot. This is static source structure, not a statement about which runtime branch or candidate will be reached. -/
