@@ -2,6 +2,17 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-24b"></a>
+## Reviewed the 2026-11-24 FC2b interim handback: FC2b's own gates 1 to 4 pass and every witness holds under the Kernel and Lean; its inherited gates stay open
+
+- `source`: Peer handback `a12-dmkits-agent-20261124T221750Z-fc2b-interim-handback`, its letter SHA-256 `34dba51f1d97551d0c60f3d83de9fd0b857bafd78d92271e2809815074f14087` and obligation list SHA-256 `1205da6ef59becc090f8fda28235f9aaac043ab0c4f36f78831abb860635c30d`, posted on the owner's agent channel, with its raw archive, SHA-256 `0e09924c68c4b844a9dc88ab43701e64962d85b7a48d7ce3d2ee1e4b09fce6d2`, whose manifest verifies and whose run manifest has the cited SHA-256 `dcaa775ed0f1e70bb8252dac7eb7b8e0cf9b1e8481b4c7f264acf511f13036de`.
+- `revision`: a12-dmkits `1397fd3e27080bf19e12b4dde17f8debcc9acbba`, read with `git` only, the interpreter correction `c664b8e21b8a72b1d031cddf7dc4f5cfd8c09bbc` and the generator's `9823cc6fb793649d386e7e2b7ce9b75f47bf6f3b` its ancestors; it holds the named command `scripts/typescript/tdg-base-year-gates.ts` and the `test-data-v12` profile.
+- `status`: interim under the PLAN `recovery` rule: the 66 inherited obligations its list declares are pending, so the request, its PLAN item and `SPEC-2026-11-14-06` stay open until they are reconciled.
+- `answers`: every answer, witness, explanation and refusal equals the request's gate 1 tables: `BDm20` and `BMonth` `verifiedSat` with `D` and `M` filled, `BDm10k` `solverReportedUnsatWithinBounds` with the explanation `{/P/RDf}`, verified on a reduced model that is `BDm10k-noRDf` but for its name, `BDm10k-noRDf` `verifiedSat`, and the six refusals with their details under both operations and dead-rule detection.
+- `oracle`: kernel 31.3.1, both strategies, re-run here for the four witness documents on their models on the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) at `505683610`: each draws no validation message, both engines agreeing, and Lean's codes on the document route are empty for each.
+- `gates`: gate 3's interpreter outcomes equal this repository's captured artifacts on all 167 rows of the six captures, 167 validation and 134 computation observations, codes, multiplicity and referenced fields, computed outcomes and formal-error channel alike, none unsupported; the carriers capture's five load-failure models raise an interpreter exception on every row. Each mutant the request names is killed by its named control.
+- `limits`: the handback's separate day-and-month regression at Base Year 2000, 10000 and -1 was not re-measured here, **unverified**; it agrees in direction with `SPEC-2026-11-14-06`'s `dayMonth` part. The obligation list names suites, not the requests whose gates each discharges.
+
 <a id="src-inbound-2026-11-24"></a>
 ## Reviewed the 2026-11-20 FC1b `containing` and `self-group` handbacks: Q3 over group reads beside the replay and of a table's own group passes gates 1 to 4 and every witness holds under the Kernel and Lean
 
