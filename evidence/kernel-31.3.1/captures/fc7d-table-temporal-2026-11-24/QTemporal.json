@@ -2075,7 +2075,7 @@
          "computedFieldRelPath": "../VFullT",
          "computationAlternatives": [
           {
-           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == [/Probe/Ref]",
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == [/Probe/Ref] And DayFromDate(/Probe/Ref) == 15",
            "operation": "1"
           },
           {
@@ -2137,7 +2137,7 @@
          "computedFieldRelPath": "../VFullAlt1",
          "computationAlternatives": [
           {
-           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == [/Probe/Ref]",
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == [/Probe/Ref] And DayFromDate(/Probe/Ref) == 15",
            "operation": "1"
           }
          ],
@@ -2203,6 +2203,237 @@
           {
            "locale": "en_US",
            "text": "VFullAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanT",
+        "name": "VSpanT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanGuard",
+        "name": "VSpanGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanGuardS",
+        "name": "VSpanGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanAlt1",
+        "name": "VSpanAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanAlt1S",
+        "name": "VSpanAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanAlt2",
+        "name": "VSpanAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/VSpanAlt2S",
+        "name": "VSpanAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanComp",
+        "name": "VSpanComp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanT",
+         "computationAlternatives": [
+          {
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 28)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanGuardComp",
+        "name": "VSpanGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanGuardSComp",
+        "name": "VSpanGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[VSpanGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanAlt1Comp",
+        "name": "VSpanAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 28)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanAlt1SComp",
+        "name": "VSpanAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[VSpanAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanAlt2Comp",
+        "name": "VSpanAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/VSpanAlt2SComp",
+        "name": "VSpanAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../VSpanAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[VSpanAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "VSpanAlt2SComp"
           }
          ]
         }
@@ -3595,6 +3826,468 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/DrRevT",
+        "name": "DrRevT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevGuard",
+        "name": "DrRevGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevGuardS",
+        "name": "DrRevGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevAlt1",
+        "name": "DrRevAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevAlt1S",
+        "name": "DrRevAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevAlt2",
+        "name": "DrRevAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevAlt2S",
+        "name": "DrRevAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevComp",
+        "name": "DrRevComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevT",
+         "computationAlternatives": [
+          {
+           "precondition": "DateRange(/Probe/S, /Probe/E) != [/Probe/Rg] And [/Probe/S] > [/Probe/E]",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevGuardComp",
+        "name": "DrRevGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevGuardSComp",
+        "name": "DrRevGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[DrRevGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevAlt1Comp",
+        "name": "DrRevAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "DateRange(/Probe/S, /Probe/E) != [/Probe/Rg] And [/Probe/S] > [/Probe/E]",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevAlt1SComp",
+        "name": "DrRevAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[DrRevAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevAlt2Comp",
+        "name": "DrRevAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevAlt2SComp",
+        "name": "DrRevAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[DrRevAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqT",
+        "name": "DrRevEqT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqGuard",
+        "name": "DrRevEqGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqGuardS",
+        "name": "DrRevEqGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqAlt1",
+        "name": "DrRevEqAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqAlt1S",
+        "name": "DrRevEqAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqAlt2",
+        "name": "DrRevEqAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrRevEqAlt2S",
+        "name": "DrRevEqAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqComp",
+        "name": "DrRevEqComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqT",
+         "computationAlternatives": [
+          {
+           "precondition": "DateRange(/Probe/S, /Probe/E) == [/Probe/Rg] And [/Probe/S] > [/Probe/E]",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqGuardComp",
+        "name": "DrRevEqGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqGuardSComp",
+        "name": "DrRevEqGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[DrRevEqGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqAlt1Comp",
+        "name": "DrRevEqAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "DateRange(/Probe/S, /Probe/E) == [/Probe/Rg] And [/Probe/S] > [/Probe/E]",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqAlt1SComp",
+        "name": "DrRevEqAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[DrRevEqAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqAlt2Comp",
+        "name": "DrRevEqAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrRevEqAlt2SComp",
+        "name": "DrRevEqAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrRevEqAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[DrRevEqAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrRevEqAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/DrNeEmptyT",
         "name": "DrNeEmptyT",
         "Field": {
@@ -4513,6 +5206,468 @@
           {
            "locale": "en_US",
            "text": "RdVlAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanT",
+        "name": "RdSpanT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanGuard",
+        "name": "RdSpanGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanGuardS",
+        "name": "RdSpanGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanAlt1",
+        "name": "RdSpanAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanAlt1S",
+        "name": "RdSpanAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanAlt2",
+        "name": "RdSpanAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdSpanAlt2S",
+        "name": "RdSpanAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanComp",
+        "name": "RdSpanComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 28)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanGuardComp",
+        "name": "RdSpanGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanGuardSComp",
+        "name": "RdSpanGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[RdSpanGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanAlt1Comp",
+        "name": "RdSpanAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 28)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanAlt1SComp",
+        "name": "RdSpanAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdSpanAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanAlt2Comp",
+        "name": "RdSpanAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdSpanAlt2SComp",
+        "name": "RdSpanAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdSpanAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdSpanAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdSpanAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearT",
+        "name": "RdYearT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearGuard",
+        "name": "RdYearGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearGuardS",
+        "name": "RdYearGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearAlt1",
+        "name": "RdYearAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearAlt1S",
+        "name": "RdYearAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearAlt2",
+        "name": "RdYearAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdYearAlt2S",
+        "name": "RdYearAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearComp",
+        "name": "RdYearComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 365)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearGuardComp",
+        "name": "RdYearGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearGuardSComp",
+        "name": "RdYearGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[RdYearGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearAlt1Comp",
+        "name": "RdYearAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 365)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearAlt1SComp",
+        "name": "RdYearAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdYearAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearAlt2Comp",
+        "name": "RdYearAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdYearAlt2SComp",
+        "name": "RdYearAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdYearAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdYearAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdYearAlt2SComp"
           }
          ]
         }
@@ -5771,7 +6926,7 @@
          "computedFieldRelPath": "../RdDrCT",
          "computationAlternatives": [
           {
-           "precondition": "FieldFilled(/Probe/DrC) And [/Probe/DrC] == [/Probe/Rg]",
+           "precondition": "DifferenceInDays(/Probe/S, /Probe/E) > 9 And FieldFilled(/Probe/DrC) And [/Probe/DrC] == [/Probe/Rg]",
            "operation": "1"
           },
           {
@@ -5833,7 +6988,7 @@
          "computedFieldRelPath": "../RdDrCAlt1",
          "computationAlternatives": [
           {
-           "precondition": "FieldFilled(/Probe/DrC) And [/Probe/DrC] == [/Probe/Rg]",
+           "precondition": "DifferenceInDays(/Probe/S, /Probe/E) > 9 And FieldFilled(/Probe/DrC) And [/Probe/DrC] == [/Probe/Rg]",
            "operation": "1"
           }
          ],
