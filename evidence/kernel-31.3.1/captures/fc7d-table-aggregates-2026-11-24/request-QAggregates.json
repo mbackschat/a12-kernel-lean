@@ -1,0 +1,189 @@
+{
+ "model": "QAggregates.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "emptyrow",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "w1u15",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 1,
+       "U": 1.5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nine",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 2,
+       "U": 1.5
+      },
+      {
+       "W": 3,
+       "U": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pair",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 1
+      },
+      {
+       "U": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "half",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "uonly",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "U": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "big",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 9,
+       "U": 9
+      },
+      {
+       "W": 9,
+       "U": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "poi",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 3,
+       "U": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "poiE",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "poi2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 1,
+       "U": 1
+      },
+      {
+       "W": 3,
+       "U": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "w4u2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 4,
+       "U": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "five",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "W": 1,
+       "U": 2
+      },
+      {
+       "W": 1,
+       "U": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

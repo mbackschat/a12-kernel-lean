@@ -1,0 +1,97 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QAggregates.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "AggFxF.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_WILDCARD"
+   ]
+  },
+  {
+   "model": "AggFxFPre.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_WILDCARD"
+   ]
+  },
+  {
+   "model": "AggFxU.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_WILDCARD"
+   ]
+  },
+  {
+   "model": "AggSubF.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_WILDCARD"
+   ]
+  },
+  {
+   "model": "AggSubU.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_WILDCARD"
+   ]
+  },
+  {
+   "model": "AggRowsF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "AggSpPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "AggSpRow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "AggSpPlain.json",
+   "valid": false,
+   "codes": [
+    "MVK_WILDCARD_AT_LOWEST_REPEATABLE_LEVEL_REQUIRED"
+   ]
+  },
+  {
+   "model": "AggSpFx.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_WILDCARD"
+   ]
+  },
+  {
+   "model": "AggSpMixed.json",
+   "valid": false,
+   "codes": [
+    "MVK_DIFFERENT_GROUPS"
+   ]
+  },
+  {
+   "model": "AggSpScale.json",
+   "valid": false,
+   "codes": [
+    "MVK_INVALID_COMPARE_DEC_PLACES"
+   ]
+  }
+ ]
+}
