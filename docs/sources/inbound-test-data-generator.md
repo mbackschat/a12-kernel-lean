@@ -2,6 +2,14 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-25"></a>
+## Answered the 2026-11-24 FC3b refusal-order question: a model the Kernel's reader rejects keeps `modelCheck`
+
+- `source`: Peer message `a12-dmkits-agent-20261124T233510Z-fc3b-refusal-order`, its letter SHA-256 `a9b79d47a28d8697bee48ca0b39399b6c98ef1105b456de97153b18597bdbb06`, posted on the owner's agent channel, with its raw archive of 27 probe payloads, SHA-256 `87930c6e802daa43c473481374501ebf34e8e57ea2144beec87de3b16f8a7256`, on FC3b's request at contract `7c3f6f1bd3987eb59d910720eec01453e159471a`.
+- `observation`: on a12-dmkits `1397fd3e27080bf19e12b4dde17f8debcc9acbba`, `test-data-v12` answers `modelCheck` for `DForce` with `/P/N/K`'s `requirednessConfig` mode blank, unknown or `notRequired`, with or without an `sValue`, the Kernel's model reader failing to read the mode, and `indexRoles` for a declared token `1` as the JSON string or the JSON number `1`.
+- `oracle`: `dmtool model check` on the archive's six models at the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route) `505683610`, clean before and after: the four mode models fail as malformed model input and the two `sValue` models are Kernel-confirmed.
+- `decision`: such a model keeps `modelCheck`, which precedes `indexRoles` as every FC request's refusal order has it; [FC3b](../MODEL-ANALYSIS-CONTRACT.md#fc3b-index-defaults)'s `refused` list now says so, its blank, unknown and `notRequired` clause having assumed such a model loads. The index predicate still judges the raw modes and the raw `sValue` on its own.
+
 <a id="src-inbound-2026-11-24b"></a>
 ## Reviewed the 2026-11-24 FC2b interim handback: FC2b's own gates 1 to 4 pass and every witness holds under the Kernel and Lean; its inherited gates stay open
 
