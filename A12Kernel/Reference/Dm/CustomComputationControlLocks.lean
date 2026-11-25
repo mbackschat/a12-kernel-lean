@@ -18,8 +18,9 @@ Full validation runs no computation: each computation acts as its generated rule
 And [F] != operation` ([spec/09 §6](../../../spec/09-computations.md#6-the-implicit-validation-rule-precisely))
 and is one removable constraint, named by its computation element path. A Custom target or operand is judged by
 its registered type, which draws its own finding on a stored text outside the pattern, and a generated rule that
-reaches a precondition naming an unregistered type fails the call. A control's accepted rows are those with no
-message, which Lean finds from the model and request alone and the Kernel's run confirms:
+reaches a precondition naming an unregistered type aborts, reporting the computation's code once as VALUE. A
+control's accepted rows are those with no message, which Lean finds from the model and request alone and the
+Kernel's run confirms:
 
 | Control | Mechanism | Accepted |
 |---|---|---|
@@ -31,7 +32,7 @@ message, which Lean finds from the model and request alone and the Kernel's run 
 | CbValidU | CbValid beside `RL`, which rejects an `S` outside `[a-z]` | none; the one `S` it keeps, `a`, is valid, so the generated rule wants `N` 1 and `R2` wants 2 |
 | CbInvalid | `M` computed 1 when `Invalid(S, "Code")`, beside `R2` rejecting a filled `M` other than 2 | `M=2` with `S` of `ab` or `a`, where the precondition fails |
 | CbInvalidU | CbInvalid beside `RU`, which rejects an `S` outside `[A-Z]+` | none; the one `S` it keeps, `AB`, is invalid, so the generated rule wants `M` 1 and `R2` wants 2 |
-| CbUnreg | `K` computed 1 when `Valid(S, "Nope")`, a type the request does not register | none; a filled `S` beside a filled `K` fails the call and reports the generated rule's code |
+| CbUnreg | `K` computed 1 when `Valid(S, "Nope")`, a type the request does not register | none; a filled `S` beside a filled `K` aborts the generated rule, which reports its code |
 
 A removal model drops one requiredness rule, rule or computation of a `…U` control or of `CbUnreg`; each accepts a
 listed document, so every dropped member belongs to its control's explanation. -/

@@ -784,10 +784,10 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 <a id="fc9b-callbacks-in-computations"></a>
 ## FC9b callbacks in computations
 
-- `semantics`: full validation runs no computation, so each computation acts as its generated rule ([FC1 `validation`](#fc1-computations)), and that rule reads a Custom field and `Valid` and `Invalid` as [FC9](#fc9-callbacks) reads them in an authored rule: a stored text outside its registered type draws the type's finding, so no accepted document holds one, whether the field is the target or an operand; `Valid` and `Invalid` judge the String's read against the registered type, and one naming a type the registry does not declare, reached, fails the call as FC9's `unregistered` states.
+- `semantics`: full validation runs no computation, so each computation acts as its generated rule ([FC1 `validation`](#fc1-computations)), and that rule reads a Custom field and `Valid` and `Invalid` as [FC9](#fc9-callbacks) reads them in an authored rule: a stored text outside its registered type draws the type's finding, so no accepted document holds one, whether the field is the target or an operand; `Valid` and `Invalid` judge the String's read against the registered type, and one naming a type the registry does not declare, reached with a filled operand, aborts the generated rule, which reports the computation's code once as VALUE, as FC9's `unregistered` states.
 - `admitted`: Q2 admits a model whose computation reads or writes a Custom field or holds `Valid` or `Invalid` naming a type, under FC9's `registry`; the `customFieldInComputation` refusal retires, and every other refusal stands, a `CustomCondition` in a computation being one the model check refuses ([spec/09](../spec/09-computations.md)).
-- `profile`: the next profile version after the one the starting revision answers, with this admission and no other change.
-- `measured`: the [custom-computation capture](sources/kernel-31-calibration-probes.md#src-fc9b-custom-computations)'s cells; beyond them each reading is assumed alike, **unverified**: a Custom target computed from a String, a String computed from a Custom field, and `Valid` and `Invalid` over a String in a precondition, at a non-repeatable root, one alternative per computation, one registered type with a pattern and a maximum.
+- `profile`: `test-data-v27`, `test-data-v26` with this admission and no other change, renumbered by the `profile` rule above if another request takes either number first.
+- `measured`: the [custom-computation capture](sources/kernel-31-calibration-probes.md#src-fc9b-custom-computations)'s cells; beyond them each reading is assumed alike, **unverified**: a Custom target computed from a String, a String computed from a Custom field, and `Valid` and `Invalid` over a String in a precondition, at a non-repeatable root, one alternative per computation, one registered type with a pattern and a maximum, the maximum reached only through `Valid` and `Invalid`.
 - `controls`: the custom-computation capture, locked by [`CustomComputationControlLocks`](../A12Kernel/Reference/Dm/CustomComputationControlLocks.lean).
 
 <a id="fc10-partial-validation"></a>
@@ -865,7 +865,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | patterns in the fragment | admitted, `test-data-v8` | FC8 |
 | `patternOutsideFragment` | refused | FC8b |
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
-| a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, [FC9b](#fc9b-callbacks-in-computations) | FC9b |
+| a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
 | `partialOutsideFragment` | refused | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
