@@ -191,10 +191,20 @@ private def CheckedDocument.indexComponentAt (checked : CheckedDocument model)
       | some stored => pure (.present (.token (normalizeEvaluatedString stored)))
       | none => throw (.missingStoredValue address)
 
+/-- Whether `address` is in the slot of `table` it files under, a table of `slots` slots built once by
+`slotted`, so testing every candidate row costs its slot rather than the whole list. -/
+private def silentMember (table : Array (List CellAddr)) (slots : Nat) (address : CellAddr) : Bool :=
+  (table.getD (address.slotKey % slots) []).contains address
+
+/-- Over the slotted list, the slot test is the list's membership test. -/
+private theorem silentMember_slotted (xs : List CellAddr) (address : CellAddr) :
+    silentMember (slotted (xs.length + 1) CellAddr.slotKey xs) (xs.length + 1) address = xs.contains address :=
+  slotted_contains _ (Nat.succ_pos _) xs address
+
 private def CheckedDocument.indexCandidates
     (checked : CheckedDocument model) (group : RepeatableGroupDecl)
     (defaulted : PreliminaryTables)
-    (silentlyUnavailable : List CellAddr)
+    (silentlyUnavailable : CellAddr → Bool)
     (declaration : FlatFieldDecl) (relevance : ValidationRelevanceScope) :
     Except CheckedIndexPreliminaryError (List CheckedIndexCandidate) :=
   ((checked.source.rowsAtLevel group.level).filter fun row =>
@@ -202,7 +212,7 @@ private def CheckedDocument.indexCandidates
         (model.repeatableScopeForGroupPath group.path).zip row.path
       let address : CellAddr := { field := declaration.id, path := row.path }
       relevance.coversCell model declaration.path environment &&
-        !silentlyUnavailable.contains address).mapM fun row => do
+        !silentlyUnavailable address).mapM fun row => do
     let address := { field := declaration.id, path := row.path }
     let component ← checked.indexComponentAt defaulted declaration address
     pure {
@@ -310,7 +320,7 @@ private def indexFindingsForGroup
 private def CheckedDocument.indexFindings
     (checked : CheckedDocument model)
     (defaulted : PreliminaryTables)
-    (silentlyUnavailable : List CellAddr)
+    (silentlyUnavailable : CellAddr → Bool)
     (relevance : ValidationRelevanceScope) :
     List RepeatableGroupDecl →
       Except CheckedIndexPreliminaryError (List IndexPreliminaryFinding)
@@ -574,7 +584,7 @@ private def IndexPreliminaryStage.finish (stage : IndexPreliminaryStage model)
     base := stage.base
     defaulted := stage.defaulted
     -- Filed by address once: each candidate looked its default up in the list.
-    findings := (← stage.base.indexFindings (.of stage.defaulted []) [] .full groups) ++
+    findings := (← stage.base.indexFindings (.of stage.defaulted []) (fun _ => false) .full groups) ++
       stage.nonrepeatable.filter fun finding =>
         selected finding.address.field && !stage.staged.any (·.address == finding.address)
   }
@@ -613,10 +623,13 @@ def partialIndexPreliminary (checked : CheckedDocument model) (relevance : Valid
       (fun cell => observeCell .validation cell == .empty)
   let silentlyUnavailable :=
     (loneRows.map (·.address) ++ defaulted.map (·.address)).filter relevantAddress
+  -- Filed once by address: each index candidate row tested its key against the whole list.
+  let slots := silentlyUnavailable.length + 1
+  let table := slotted slots CellAddr.slotKey silentlyUnavailable
   pure (⟨silentlyUnavailable, fun _ member => (List.mem_filter.mp member).2⟩, {
     base := checked
     defaulted := []
-    findings := (← checked.indexFindings (.of [] []) silentlyUnavailable relevance model.repeatableGroups) ++
+    findings := (← checked.indexFindings (.of [] []) (silentMember table slots) relevance model.repeatableGroups) ++
       required
   })
 

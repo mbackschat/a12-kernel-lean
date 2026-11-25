@@ -171,7 +171,7 @@ private theorem indexComponentAt (agree : AgreeOn model.repeatableIndexField fir
   simp only [agree.read address shown, agree.storedAt? defaulted address shown]
 
 private theorem indexCandidates (agree : AgreeOn model.repeatableIndexField first second)
-    (group : RepeatableGroupDecl) (defaulted : PreliminaryTables) (silentlyUnavailable : List CellAddr)
+    (group : RepeatableGroupDecl) (defaulted : PreliminaryTables) (silentlyUnavailable : CellAddr → Bool)
     (declaration : FlatFieldDecl) (relevance : ValidationRelevanceScope)
     (shown : model.repeatableIndexField declaration.id = true) :
     first.indexCandidates group defaulted silentlyUnavailable declaration relevance =
@@ -184,7 +184,7 @@ private theorem indexCandidates (agree : AgreeOn model.repeatableIndexField firs
   rw [agree.indexComponentAt defaulted declaration _ shown]
 
 private theorem indexFindings (agree : AgreeOn model.repeatableIndexField first second)
-    (defaulted : PreliminaryTables) (silentlyUnavailable : List CellAddr) (relevance : ValidationRelevanceScope) :
+    (defaulted : PreliminaryTables) (silentlyUnavailable : CellAddr → Bool) (relevance : ValidationRelevanceScope) :
     ∀ groups, (∀ group ∈ groups, group ∈ model.repeatableGroups) →
       first.indexFindings defaulted silentlyUnavailable relevance groups =
         second.indexFindings defaulted silentlyUnavailable relevance groups
@@ -244,7 +244,7 @@ theorem CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary {first second 
   simp only [nonrepeatableIndexFindings_empty _ nominated]
   rw [cleaned.indexDefaults model.repeatableGroups (fun _ member => member)]
   simp only [bind, Except.bind, pure, Except.pure]
-  rw [cleaned.indexFindings _ [] .full _ owned]
+  rw [cleaned.indexFindings _ (fun _ => false) .full _ owned]
   split <;> simp_all [CheckedIndexPreliminary.ResultAgree, CheckedIndexPreliminary.AgreeOn]
 
 namespace CheckedIndexPreliminary.AgreeOn
