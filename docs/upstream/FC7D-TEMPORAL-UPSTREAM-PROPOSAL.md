@@ -32,7 +32,7 @@ The pointers decide where this summary is shorter.
 ## Responsibilities
 
 - **Admission.** A table outside the widened fragment keeps its refusal, its detail naming the target and the refused construct, as today. A construct the interpreter does not evaluate in a computation is refused as Q3 draws it today, and the handback lists each such construct.
-- **a12-dmkits** encodes the questions over these reads and replays each witness, as for Q3. Where its interpreter's account differs from the capture below, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
+- **a12-dmkits** encodes the questions over these reads and replays each witness, as for Q3. Where its interpreter's or its static gate's account differs from the capture below, that component is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
 - **This repository** owns the semantics in `spec/` and the contract in FC7d, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code. [`SPEC-2026-11-24-02`](../A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-24-02) carries the capture's new static classes and runtime readings, and this request's handback settles it.
 
 ## Versioned bytes of a result
@@ -62,7 +62,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
    The model's other computed targets (`CN`, `CS`, `Vf`, `Vl`, `Vy`, `Dr`, `DrC`, and each table's `…Guard`, `…Alt<i>` and their status probes `…S`) are admitted targets too, and a refusal of one fails this gate; their answers are not gated, and gate 3 covers their rows.
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
-3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every one of the 23 rows of the [temporal capture](../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24), read from this repository at the pinned revision, and its static gate gives the capture's model-check class on each of the capture's 23 one-computation models (`model-check.json`). Equality is required.
+3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every one of the 23 rows of the [temporal capture](../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24), read from this repository at the pinned revision, and a12-dmkits' static gate gives the capture's model-check class on each of the capture's 23 one-computation models (`model-check.json`). Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The list is closed: it is this gate's whole denominator. Every entry was checked against the expected answers by enumerating the documents whose `ValueAsDate` sources and `Ref` take every value in 2023 and 2024, a non-leap and a leap year, and whose range cells take every value in a fifteen-day window, `A` over its bounds; no kill depends on the year beyond its being a leap year or not.
    - The request's admission still refused for `ValueAsDate`: killed by every target reading it; for the constructor: by every target reading it.
    - `FirstDay` and `LastDay` swapped: killed by the `selected(1)` of `VSpanT`, `VfYearT`, `RdSpanT` and `RdYearT`; swapped in the operation only: by `RdSpanT`'s and `RdYearT`'s.
@@ -80,7 +80,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - The constructor read as UNKNOWN in a condition: killed by the `selected(1)` of `DrEqT`, `DrNeT`, `DrRevT` and `DrCsT`.
    - A reversed construction aborting in a condition: killed by the `aborts` of `DrEqT`, `DrNeT`, `DrRevT`, `DrRevEqT` and `DrNeEmptyT`; read as UNKNOWN: by `DrRevT`'s `selected(1)`; swapped into start-before-end order: by `DrRevEqT`'s.
    - An empty endpoint read as an open bound: killed by `DrNeEmptyT`'s `selected(1)`; `!=` beside an UNKNOWN side read as true: by `DrNeEmptyT`'s and `DrNeRgEmptyT`'s; beside an empty stored range only: by `DrNeRgEmptyT`'s.
-   - A poisoned endpoint read as empty in a condition: killed by `DrCsT`'s `aborts`, the poisoned `CS` beside an empty `E` included.
+   - A poisoned endpoint read as empty in a condition: killed by `DrCsT`'s `aborts`. Reading it as empty only beside an empty endpoint is killed by no control; gate 3's `csPoiNoE` row guards that order.
    - The constructor operation computing nothing: killed by the `selected(1)` of `RdDrT` and `RdDrCT` and the `aborts` of `RdDrT`, `RdDrNoET` and `RdDrNoST`.
    - A reversed construction computed as its value, as nothing or swapped into order: killed by the `aborts` of `RdDrT`, `RdDrNoET` and `RdDrNoST`.
    - An empty endpoint computing a range: killed by `RdDrNoET`'s and `RdDrNoST`'s `selected(1)`.
@@ -91,7 +91,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. A gate or test expecting a refusal this request retires moves to a position that stays refused, such as `ValueAsDate` under `AddMonths`, so a check that a refusal carries through a computed operand survives, and the handback lists each. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. A gate or test expecting a refusal this request retires moves to a position that stays refused, such as `ValueAsDate` as `DateTime`'s Date argument, which [spec/05 §6.3](../../spec/05-dates-and-time.md#63-valueasdate) states the model check admits, so a check that a refusal carries through a computed operand survives, and the handback lists each. It reports:
 - per control target, each answer and its witness;
 - the mutation kill table;
 - the list of constructs refused for want of interpreter support;
