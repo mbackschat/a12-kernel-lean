@@ -14,8 +14,8 @@ The [partial custom controls](../../../evidence/kernel-31.3.1/captures/fc10b-par
 | Control | Mechanism | Silent under the partial call |
 |---|---|---|
 | UCond | `Always`, `Never` and `WhenW`, answering whether `W` is filled, beside `FieldFilled(V)` on `V` | `W` alone, where the error field is not covered; `WhenW` answers from `W` with only `V` covered |
-| URows | `When2`, answering whether row 2's `V` is filled, on each row of a repeatable `R` | no row: each named row fires, its callback reading row 2 |
-| UType | a String type `Code` of pattern `[A-Z]+` on `S`, and `FieldFilled(V) And FieldNotFilled(S)` on `V` | the rejection outside the call's cells, and the rule wherever `S` is uncovered |
+| URows | `When2`, answering whether row 2's `V` is filled, on each row of a repeatable `R` | only the one-row document, `When2` answering false; each named row of two fires, its callback reading row 2 |
+| UType | a String type `Code` of pattern `[A-Z]+` on `S`, and `FieldFilled(V) And FieldNotFilled(S)` on `V` | the rejection outside the call's cells, and the rule where `S` is uncovered; no row covers an empty `S` |
 -/
 
 namespace A12Kernel.Dm.PartialCustomControlLocks
@@ -45,7 +45,7 @@ example : controls.map (fun (name, c) => (name, acceptedPartial c.model c.reques
   native_decide
 
 /-- Every row's rule messages agree by code, error pointer and type, and some row of `UCond` and of `URows` fires
-one; `UType`'s rule fires under full validation only, on `empty-V`. -/
+one; `UType`'s rule fires on no captured partial row, only under full validation on `empty-V`. -/
 example : controls.all (fun (_, c) => (partialMessages c.model c.request c.artifact).any
       (·.all fun (_, lean, kernel) => lean == kernel)) &&
     ["UCond", "URows"].all fun name => ((controls.lookup name).bind fun c =>

@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.CaptureCodes
-public meta import A12Kernel.Reference.Dm.CaptureCodes
+public import A12Kernel.Reference.Dm.PartialMessageCapture
+public meta import A12Kernel.Reference.Dm.PartialMessageCapture
 
 @[expose] public section
 
@@ -31,7 +31,7 @@ too. -/
 
 namespace A12Kernel.Dm.PartialSampleControlLocks
 
-open CaptureCodes
+open CaptureCodes PartialMessageCapture
 
 private def controls : List (String × Capture) := [
   ("PEmpty",
@@ -79,17 +79,9 @@ private def controls : List (String × Capture) := [
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/request-PGroupT.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-partial-controls-2026-11-15/artifact-PGroupT.json" })]
 
-/-- The rows whose partial call reports no message, or `none` when a row is undecided or Lean disagrees. -/
-private def acceptedPartial (c : Capture) : Option (List String) := do
-  let acceptance ← SampleAcceptanceCapture.agreedPartial c.model c.request c.artifact
-  let request ← (Lean.Json.parse c.request).toOption
-  let rows ← (request.getObjValAs? (Array Lean.Json) "rows").toOption
-  let names ← rows.toList.mapM fun row => (row.getObjValAs? String "name").toOption
-  pure ((names.zip acceptance).filterMap fun (name, (messageFree, _)) => if messageFree then some name else none)
-
 /-- Lean's partial acceptance agrees with the Kernel's on every observed row. A Global field joins even the
 empty set, so `PGlobal`'s `a0` fails while `PEmpty`'s empty set accepts a contradictory model. -/
-example : (controls.filter (·.1 != "PUnreg")).map (fun (name, c) => (name, acceptedPartial c)) = [
+example : (controls.filter (·.1 != "PUnreg")).map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
     ("PEmpty", ["none0", "a0"]), ("PUnk", ["aV", "awVW"]), ("PFormal", ["badV"]), ("PFilter", ["a", "a9"]),
     ("PPhantom", ["two", "none0"]), ("PGlobal", ["ag"]), ("PReq", ["noneW", "none0"]), ("PReqRow", ["rows13"]),
     ("PRow", ["row2"]), ("PGroupT", ["boxX", "boxB"])].map (fun (name, rows) => (name, some rows)) := by
@@ -188,7 +180,7 @@ covered and accepts `V` alone while it is not; `PFilterU` and `PGroupTU`, contra
 call that skips the filtered rule and the group target. `PGlobalReq`'s declared-required Global field
 reports its requirement under the empty set as under a set naming another field. Each removal model accepts a row, so every dropped
 member belongs to its control's explanation under the partial call. -/
-example : flips.map (fun (name, c) => (name, acceptedPartial c)) = [
+example : flips.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
     ("PGlobalReq", ["g0"]), ("PPhantomU", []), ("PPhantomU-noR1", ["none"]), ("PPhantomU-noR2", ["both"]),
     ("PGlobalU", []), ("PGlobalU-noReqG", ["none0", "aV"]), ("PGlobalU-noRG", ["g0", "agV"]),
     ("PUnkU", ["aV"]), ("PUnkU-noReqV", ["aV", "noneVW"]), ("PUnkU-noR", ["aV", "aVW"]), ("PUnkU-noR2", ["aV", "awVW"]),
@@ -206,7 +198,7 @@ private def absentRoot : Capture :=
     request := include_str "../../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/request-PPhantomUroot.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10-absent-root-2026-11-17/artifact-PPhantomUroot.json" }
 
-example : acceptedPartial absentRoot = some [] ∧
+example : acceptedPartial absentRoot.model absentRoot.request absentRoot.artifact = some [] ∧
     (SampleAcceptanceCapture.agreed absentRoot.model absentRoot.request absentRoot.artifact).isSome := by
   native_decide
 

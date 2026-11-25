@@ -1,7 +1,7 @@
 module
 
-public import A12Kernel.Reference.Dm.CaptureCodes
-public meta import A12Kernel.Reference.Dm.CaptureCodes
+public import A12Kernel.Reference.Dm.PartialMessageCapture
+public meta import A12Kernel.Reference.Dm.PartialMessageCapture
 
 @[expose] public section
 
@@ -30,7 +30,7 @@ Each control separates one extent predicate of
 
 namespace A12Kernel.Dm.PartialExtentControlLocks
 
-open CaptureCodes
+open CaptureCodes PartialMessageCapture
 
 private def controls : List (String × Capture) := [
   ("XSum",
@@ -94,16 +94,8 @@ private def controls : List (String × Capture) := [
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25/request-XNoGroup.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25/artifact-XNoGroup.json" })]
 
-/-- The rows whose partial call reports no message, or `none` when a row is undecided or Lean disagrees. -/
-private def acceptedPartial (c : Capture) : Option (List String) := do
-  let acceptance ← SampleAcceptanceCapture.agreedPartial c.model c.request c.artifact
-  let request ← (Lean.Json.parse c.request).toOption
-  let rows ← (request.getObjValAs? (Array Lean.Json) "rows").toOption
-  let names ← rows.toList.mapM fun row => (row.getObjValAs? String "name").toOption
-  pure ((names.zip acceptance).filterMap fun (name, (messageFree, _)) => if messageFree then some name else none)
-
 /-- Lean's partial acceptance agrees with the Kernel's on every row, and exactly these rows pass. -/
-example : controls.map (fun (name, c) => (name, acceptedPartial c)) = [
+example : controls.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
     ("XSum", ["v", "rows"]), ("XFilled", ["v", "rows"]), ("XDistinct", ["rows"]), ("XValCount", ["row1"]),
     ("XAtLeast", ["row2"]), ("XAllFilled", ["row1"]), ("XUnique", ["row1"]), ("XFirst", ["late2"]),
     ("XProd", ["qty"]), ("XAnyVal", ["miss2"]), ("XNoVal", ["row1"]), ("XGroupNot", ["x"]),

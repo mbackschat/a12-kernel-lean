@@ -38,13 +38,13 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 ## Current queue
 
 <a id="spec-2026-11-25-13"></a>
-### SPEC-2026-11-25-13 — A custom condition reads a nonrepeatable cell the partial call leaves uncovered
+### SPEC-2026-11-25-13 — A custom condition reads a cell the partial call leaves uncovered, and a generated computation rule answers a partial call
 
 - `status`: pending
-- `canonical`: [spec/11 B.3](../spec/11-messages-and-custom.md#b3-the-invocation)'s data-view bullet.
-- `delta`: the callback's view reads a nonrepeatable cell the call does not cover as full validation does, where the bullet named a repeatable cell only; measured on kernel 31.3.1 beside a repeatable row the call does not name.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial custom checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-custom).
-- `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `UCond` and `URows` rows, or records per row why its account differs.
+- `canonical`: [spec/11 B.3](../spec/11-messages-and-custom.md#b3-the-invocation)'s data-view bullet and [spec/09 §1](../spec/09-computations.md#1-the-ground-rules)'s generated-rule bullet.
+- `delta`: the callback's view reads a nonrepeatable cell the call does not cover as full validation does, where the bullet named a repeatable cell only; measured on kernel 31.3.1 beside a repeatable row the call does not name; a computation's generated rule is gated by its target and reads operands and preconditions as an authored rule under a partial call, formerly stated nowhere.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial custom checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-custom) and the [partial computation checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-computations).
+- `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the custom capture's `UCond` and `URows` rows and the computation capture's rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.
@@ -53,8 +53,8 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 ### SPEC-2026-11-25-12 — A partial call reports no rule on the root, and the root's repetition answers under it
 
 - `status`: pending
-- `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3 and §5.6's structural-coordinate paragraph, and [spec/03 B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)'s partial relevance of the generated rule.
-- `delta`: a rule reporting on a nonrepeatable root reports nothing under a partial call, formerly unmeasured; `CurrentRepetition` of a nonrepeatable root answers under a coverage naming only the error field, as at one repetition level; a parent-relative requirement below a fixed parent in a repeatable row is not activated by a filled sibling outside that parent.
+- `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3 and §5.3's structural-coordinate paragraph, and [spec/03 B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)'s partial relevance of the generated rule.
+- `delta`: a rule reporting on a nonrepeatable root reports nothing under a partial call, formerly unmeasured; `CurrentRepetition` of a nonrepeatable root answers under a coverage naming only the error field, as at one repetition level; a parent-relative requirement's partial gate is measured below the root and on a fixed parent in a repeatable row.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial structure checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-structure).
 - `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `SRootT`, `SRel` and `SCur` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.

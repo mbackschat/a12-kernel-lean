@@ -49,7 +49,7 @@ example : controls.map (fun (name, c) => (name, acceptedPartial c.model c.reques
   native_decide
 
 /-- Every row's rule messages agree by code, error pointer and type, among them the authored rule `zr` that fires
-where the call leaves `F`'s parent uncovered, so `F` stays an evaluable empty cell, and its generated findings by
+where the call covers `F` but leaves `A`'s content outside it, so `F` stays an evaluable empty cell, and its generated findings by
 code, field and rows, `SRel`'s on some row. -/
 example : controls.all (fun (_, c) =>
       (partialMessages c.model c.request c.artifact).any (·.all fun (_, lean, kernel) => lean == kernel) &&
