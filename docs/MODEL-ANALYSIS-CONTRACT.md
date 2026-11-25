@@ -759,7 +759,7 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 <a id="fc7d-starred"></a>
 ### `starred`
 
-- `operators`: Q3 admits these where the Kernel model check admits them, in a computed operand's table too, transitively, from a table at the root or in a repeatable group's rows:
+- `operators`: Q3 admits these where the Kernel model check admits them, in a computed operand's table too, transitively, from a table outside every repeatable group or inside one repeatable group's rows:
   - category: the category read `S*/F -> C` of one starred Enumeration field `F` over a repeatable group's rows, unfiltered, as the sole subject of `AtLeastOneFieldValueIncludedInValueList`, `NoFieldValueIncludedInValueList` and `NotAllFieldValuesIncludedInValueList`, each member a literal, in a precondition; and as the sole operand of `FirstFilledValue`, as a comparison side in a precondition or as the whole operation;
   - pair: `NoGroupFilled` and `AtLeastOneGroupFilled` over one starred field over a repeatable group's rows, unfiltered or with a `Having` filter Q3 admits under [FC1b `filters`](#fc1b-filters), in a precondition.
 - `level`: each reads as spec/ states:
