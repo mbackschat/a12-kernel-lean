@@ -150,7 +150,9 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
 - [x] `FC11 fillability entities`: closed 2026-11-18; accepted by the [FC11 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-18b), `test-data-v11`; contract [FC11](MODEL-ANALYSIS-CONTRACT.md#fc11-fillability-entities). The request file was then deleted, its last text being at `35bcea95a`.
 - [ ] `FC12 corpus closure`: the `finish` measurement.
 - [ ] `FC13 gaps no Q2 answer reads`: the families the triage found outside every Q2 answer, which judges only message presence and severity: message construction and its parameter grammar (SG10, SG25), mandatory information (SG14), retained correspondence (SG12) and SG16's application and result-partition bullets; each closed here by measurement and Lean, or kept as a host boundary with its reason.
-  - `triage`: also the index static diagnostic classes and orders, the dangling index-name gate, the two-keyed overlap's missing class and SG29's transport and message-cache boundaries, since the model check refuses either way or the output carries no acceptance, and SG17's and SG20's transformation and diagnostic-transport bullets.
+  - `triage`: also the index static diagnostic classes and orders, SG29's transport and message-cache boundaries, since the model check refuses either way or the output carries no acceptance, and SG17's and SG20's transformation and diagnostic-transport bullets.
+  - `open`: SG25's filtered operand, deeper repeatable group, five or more operands, gate order and generated rule; SG10's undeclared-locale parameter build failure; the rest are host, route or consumer boundaries their bullets name.
+- [ ] `FC14 three-group joins`: kernel 31.3.1 joins three keyed repeatable groups as a pair, by key and outer ([checkpoint](sources/key-join-and-parallel-probes.md#src-three-group-join)), where Lean's carrier joins a pair; the carrier joins a list of groups once a batch measures the static gates beyond a pair's ([SG9](gaps/paths-and-groups.md#gap-sg9)).
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist
