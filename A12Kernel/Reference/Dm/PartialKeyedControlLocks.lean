@@ -7,8 +7,9 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 /-! # Keyed reads and index checks under a partial call against kernel 31.3.1
 
-The [partial keyed controls](../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/MANIFEST.sha256) run `validateFull` and `validatePart` with one relevant set per
-row ([checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-fc10b-partial-keyed)):
+The [partial keyed controls](../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/MANIFEST.sha256) and the
+[touched-row controls](../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/MANIFEST.sha256)
+run `validateFull` and `validatePart` with one relevant set per row ([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-partial-keyed)):
 
 | Control | Mechanism | Accepted under the partial call |
 |---|---|---|
@@ -20,6 +21,7 @@ row ([checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-fc10
 | DRootMand | an explicitly required non-repeatable nomination | every row not covering `K` |
 | DRep, DRepGate, DRepRows, DRepNF | a repeatable nomination's S-value | where the call sees one row of `R`: its empty key is a lone row's, silently unavailable |
 | DNestRep | an index without an S-value below a repeatable parent | where no duplicate's partner is covered: each covered empty key draws its requirement |
+| DRep3, DNestS | an S-value over three rows, and below a repeatable parent | where the call touches one row of a parent, a nested group's field touching its row |
 
 A call sees the rows its patterns touch, so the lone-row default of `R` is judged over them: one key named
 alone, or beside its own row's fields, leaves the named row a lone row, its key unavailable, while a field of
@@ -82,7 +84,15 @@ private def controls : List (String × Capture) := [
   ("DRepNF",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/DRepNF.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/request-DRepNF.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/artifact-DRepNF.json" })]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/artifact-DRepNF.json" }),
+  ("DRep3",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/DRep3.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/request-DRep3.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/artifact-DRep3.json" }),
+  ("DNestS",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/DNestS.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/request-DNestS.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/artifact-DNestS.json" })]
 
 /-- The rows whose partial call reports no message, or `none` when a row is undecided or Lean disagrees. -/
 private def acceptedPartial (c : Capture) : Option (List String) := do
@@ -107,7 +117,8 @@ example : controls.map (fun (name, c) => (name, acceptedPartial c)) = [
     ("DRepRows", ["twoEmpty-k1v1", "lateV-k1v1", "oneEmpty-k1v1", "oneEmpty-k1v2", "oneEmpty-k1vw", "oneEmpty-r1vw",
       "oneEmpty-k2vw", "oneEmpty-k1r2", "oneEmpty-kwv1"]),
     ("DNestRep", ["dup-k11", "dup-k11v12", "dup-k11k21", "dup-k11w2"]), ("DRootNF", ["n", "kv"]),
-    ("DRepNF", ["two-k1", "two-k1v1"])].map (fun (name, rows) => (name, some rows)) := by
+    ("DRepNF", ["two-k1", "two-k1v1"]), ("DRep3", ["three-k1"]), ("DNestS", ["k11", "k21", "k11k21"])].map
+    (fun (name, rows) => (name, some rows)) := by
   native_decide
 
 /-- Full validation agrees with `sampleAcceptance` on every row, so each partial answer sits beside a full one the
@@ -172,14 +183,15 @@ Under a repeatable S-value one key named alone, or beside content in its own row
 other row or a wildcard draws the named key's requirement, and every key covered draws both rows'; without one,
 below a repeatable parent, one key named alone draws its own, and a duplicate draws only beside its covered
 partner; a non-repeatable S-value key draws nothing, and an explicitly required one its requirement where covered. -/
-example : ["DRoot", "DRootMand", "DRep", "DNest", "DRepGate", "DRepRows", "DNestRep", "DRootNF", "DRepNF"].all
+example : ["DRoot", "DRootMand", "DRep", "DNest", "DRepGate", "DRepRows", "DNestRep", "DRootNF", "DRepNF", "DRep3",
+    "DNestS"].all
     fun name => ((controls.lookup name).bind indexFindings).any fun rows =>
       !rows.isEmpty && rows.all fun (_, lean, kernel) => lean == kernel := by
   native_decide
 
 /-- The comparison is not vacuous: the Kernel's generated findings appear on some row of each control drawing
 any, so the agreement above holds over present findings, not only over silence. -/
-example : ["DRootMand", "DRep", "DRepGate", "DRepRows", "DNestRep", "DRepNF"].all fun name =>
+example : ["DRootMand", "DRep", "DRepGate", "DRepRows", "DNestRep", "DRepNF", "DRep3", "DNestS"].all fun name =>
     ((controls.lookup name).bind indexFindings).any (·.any fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 

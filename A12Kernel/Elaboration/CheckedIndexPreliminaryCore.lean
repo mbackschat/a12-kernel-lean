@@ -593,11 +593,10 @@ touches, `touchedRow`, is unavailable, its parent's other rows unseen, and so is
 an S-value where its requirement would fire over the call's relevant `rows` and `cells`; neither draws a
 finding. One key named alone in a group of two empty rows is thus unavailable, and draws its requirement beside
 a field of the other row (kernel 31.3.1,
-[partial keyed checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-fc10b-partial-keyed),
-`DRepGate`, `DRepRows`, `DRootNF` and `DRepNF`). Which rows count as touched follows the call's row relevance,
-an ancestor's pattern and a nested group's field included, unmeasured beyond a row's own fields and the group;
-no captured group holds three rows, so requiring every instantiated row touched would agree too, an `sValue`
-below a repeatable parent unmeasured. Every repeatable group's findings and the remaining
+[partial keyed checkpoint](../../docs/sources/fc10b-partial-probes.md#src-fc10b-partial-keyed),
+`DRepGate`, `DRepRows`, `DRootNF` and `DRepNF`; [touched-row checkpoint](../../docs/sources/fc10b-partial-probes.md#src-fc10b-partial-touched-rows),
+`DRep3` and `DNestS`): the lone row is judged per parent, a nested group's field touching its row, and two of
+three rows touched leave none lone. Every repeatable group's findings and the remaining
 non-repeatable ones follow, each unavailable address no candidate. -/
 def partialIndexPreliminary (checked : CheckedDocument model) (relevance : ValidationRelevanceScope)
     (relevantAddress : CellAddr → Bool) (touchedRow : RowAddr → Bool) (rows : List RowAddr)

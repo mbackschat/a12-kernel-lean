@@ -10,7 +10,7 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 The [partial-extent controls](../../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25/MANIFEST.sha256) run one rule per model over a root `P`, its
 error field `V` filled and covered in every row, a two-row `Rows` of `Qty`, `Price` and `Tag` and a fixed `Box` of
 `X` and `Y`, through `validateFull` and `validatePart`, each row naming its own relevant set
-([checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-fc10b-partial-extents)). Every row's
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-partial-extents)). Every row's
 document is rejected by full validation, so each accepted partial row is an answer the partial account alone gives.
 Each control separates one extent predicate of
 [spec/10 §5.4–§5.6](../../../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand):

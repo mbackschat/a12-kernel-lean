@@ -1,0 +1,289 @@
+{
+ "model": "DRep3.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "three-k1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "three-k1v2",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "three-k1v2v3",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "three-k1vw",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "three-kw",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "threeC-k1x2",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y",
+       "C": {
+        "X": "c"
+       }
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/C/X",
+     "reps": [
+      1,
+      2,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "threeC-k1c2",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y",
+       "C": {
+        "X": "c"
+       }
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/C",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "three-k1x2",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      },
+      {
+       "V": "z"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/C/X",
+     "reps": [
+      1,
+      2,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
