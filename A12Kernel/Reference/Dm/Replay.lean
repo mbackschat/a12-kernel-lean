@@ -218,7 +218,8 @@ def runRulePartial (world : World) (checked : CheckedDocument model) (relevant :
 
 /-- `runRulePartial` over a preliminary the caller derived once for the call from the same relevant set. -/
 def runRulePartialPrepared (world : World) (preliminary : CheckedPartialPreliminary model)
-    (rule : CheckedDmValidationRule model) (registry : CustomValidationRegistry model := {}) :
+    (rule : CheckedDmValidationRule model) (registry : CustomValidationRegistry model := {})
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs) := preliminary.referenceInputs) :
     Except String (List FlatRuleMessage) :=
   let failed (error : OrdinaryRepeatableRuleEvaluationError) : Except String (List FlatRuleMessage) :=
     .error (repr error).pretty
@@ -227,19 +228,19 @@ def runRulePartialPrepared (world : World) (preliminary : CheckedPartialPrelimin
   | .ordinary ordinary =>
       match ordinary.ordinaryIterationPlan with
       | .rows _ =>
-          match ordinary.evalOrdinaryRepeatablePartialPrepared preliminary (some world) registry with
+          match ordinary.evalOrdinaryRepeatablePartialPrepared preliminary (some world) registry references with
           | .ok .skipped => .ok []
           | .ok (.evaluated rows) => .ok (rows.filterMap fun
               | (_, .evaluated outcome) => outcome.message?
               | (_, .skipped) => none)
           | .error error => failed error
       | .once _ =>
-          match ordinary.evalOrdinaryOncePartialPrepared preliminary (some world) registry with
+          match ordinary.evalOrdinaryOncePartialPrepared preliminary (some world) registry references with
           | .ok .skipped => .ok []
           | .ok (.evaluated _ outcome) => .ok outcome.message?.toList
           | .error error => failed error
       | .scalar =>
-          match ordinary.evalAddressedPartialPrepared preliminary (some world) registry with
+          match ordinary.evalAddressedPartialPrepared preliminary (some world) registry references with
           | .ok .skipped => .ok []
           | .ok (.evaluated outcome) => .ok outcome.message?.toList
           | .error error => failed error
@@ -269,7 +270,9 @@ def runRulesPartial (world : World) (checked : CheckedDocument model) (relevant 
     (rules : List (CheckedDmValidationRule model)) (registry : CustomValidationRegistry model := {}) :
     List (Except String (List FlatRuleMessage)) :=
   match checked.applyPartialGeneratedPreliminary relevant with
-  | .ok preliminary => rules.map (runRulePartialPrepared world preliminary · registry)
+  | .ok preliminary =>
+      let references := preliminary.referenceInputs
+      rules.map (runRulePartialPrepared world preliminary · registry references)
   | .error _ => rules.map (runRulePartial world checked relevant · registry)
 
 /-- `runRulesPartial` is `runRulePartial` per rule. -/
@@ -294,6 +297,7 @@ not compared on this channel. -/
     List RuleVerdict :=
   let kernelAt := Filed.of attributionKey kernel
   let preliminary := checked.applyPartialGeneratedPreliminary relevant
+  let references := preliminary.toOption.map (·.referenceInputs)
   rules.map fun (rule, check) =>
     let expected := sortedMessages (kernelAt.get (rule.errorCode, errorFieldPath rule))
     match check with
@@ -301,6 +305,7 @@ not compared on this channel. -/
     | .ok checked' =>
         let run := match preliminary with
           | .ok preliminary => runRulePartialPrepared world preliminary checked' registry
+              (references.getD preliminary.referenceInputs)
           | .error _ => runRulePartial world checked relevant checked' registry
         match run with
         | .error detail => { rule, status := .runFault detail }

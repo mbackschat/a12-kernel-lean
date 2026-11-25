@@ -16,9 +16,17 @@ namespace A12Kernel
 
 namespace CheckedResolvedValidationRule
 
-private def partialMessageReferenceInputs (preliminary : CheckedPartialPreliminary model) :
+/-- A partial call's structural-reference inputs, derived on first use: a key-selected error placement reads
+them per fired row, and derived there each row cost the whole document. A caller running many rules shares
+one across them. -/
+def _root_.A12Kernel.CheckedPartialPreliminary.referenceInputs (preliminary : CheckedPartialPreliminary model) :
+    Thunk (Except CheckedMessageCacheError MessageReferenceInputs) :=
+  Thunk.mk fun _ => preliminary.messageReferenceInputs
+
+private def partialMessageReferenceInputs
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs)) :
     Except OrdinaryRepeatableRuleEvaluationError MessageReferenceInputs :=
-  preliminary.messageReferenceInputs |>.mapError .messageCache
+  references.get |>.mapError .messageCache
 
 /-- The addressed context of one partial instance, before any custom-condition callbacks. -/
 def _root_.A12Kernel.CheckedPartialPreliminary.addressedValidationContext
@@ -76,6 +84,7 @@ def _root_.A12Kernel.ValidationCondition.evalPartialAddressedResult (condition :
 private def evalOrdinaryPartialAdmittedAt
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs))
     (environment : Env)
     (errorPath : List Nat)
     (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult)
@@ -90,7 +99,7 @@ private def evalOrdinaryPartialAdmittedAt
   match result with
   | .ok verdict => do
       let outcome ← rule.reanchorSelectedError environment (rule.core.emitAt errorPath verdict)
-        (fun _ => partialMessageReferenceInputs preliminary)
+        (fun _ => partialMessageReferenceInputs references)
       pure (.next environment outcome)
   | .error (.inl error) => throw error
   | .error (.inr (.addressing error)) =>
@@ -116,14 +125,16 @@ private def addressedPartialGate (rule : CheckedResolvedValidationRule model) :
 leaf is read. -/
 private def evalAddressedPartialGated (rule : CheckedResolvedValidationRule model) (errorField : FieldId)
     (preliminary : CheckedPartialPreliminary model) (world : Option World)
-    (registry : CustomValidationRegistry model) :
+    (registry : CustomValidationRegistry model)
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs)) :
     Except OrdinaryRepeatableRuleEvaluationError PartialRuleOutcome := do
   if !preliminary.relevance.coversFieldAtBoundLevels model
       errorField rule.partialErrorBoundLevels [] then
     pure .skipped
   else
     pure (.evaluated
-      (← rule.evalOrdinaryPartialAdmittedAt preliminary [] [] none (world := world) (registry := registry)).outcome)
+      (← rule.evalOrdinaryPartialAdmittedAt preliminary references [] [] none (world := world)
+        (registry := registry)).outcome)
 
 /-- Execute one checked nonrepeatable addressed rule against an already-normalized partial preliminary view,
 which a caller running many rules derives once per call. -/
@@ -131,10 +142,11 @@ which a caller running many rules derives once per call. -/
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
     (world : Option World := none)
-    (registry : CustomValidationRegistry model := {}) :
+    (registry : CustomValidationRegistry model := {})
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs) := preliminary.referenceInputs) :
     Except OrdinaryRepeatableRuleEvaluationError PartialRuleOutcome := do
   let some errorField ← rule.addressedPartialGate | return .skipped
-  rule.evalAddressedPartialGated errorField preliminary world registry
+  rule.evalAddressedPartialGated errorField preliminary world registry references
 
 /-- Execute one checked nonrepeatable addressed rule against the normalized partial document view. The scalar iteration plan fixes the empty environment and root error path; filtering and error-field relevance still gate execution before addressed leaf reads, while unsupported shapes and addressing failures remain structural errors outside semantic UNKNOWN. -/
 @[no_expose] def evalAddressedPartial
@@ -148,7 +160,7 @@ which a caller running many rules derives once per call. -/
   let preliminary ←
     checked.applyPartialGeneratedPreliminaryForScope scope
       |>.mapError .preliminary
-  rule.evalAddressedPartialGated errorField preliminary world registry
+  rule.evalAddressedPartialGated errorField preliminary world registry preliminary.referenceInputs
 
 /-- Once the call's preliminary is derived, the scalar entry equals its prepared form. -/
 theorem evalAddressedPartial_eq_prepared (rule : CheckedResolvedValidationRule model)
@@ -169,7 +181,8 @@ theorem evalAddressedPartial_eq_prepared (rule : CheckedResolvedValidationRule m
     (preliminary : CheckedPartialPreliminary model)
     (environment : Env)
     (world : Option World := none)
-    (registry : CustomValidationRegistry model := {}) :
+    (registry : CustomValidationRegistry model := {})
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs) := preliminary.referenceInputs) :
     Except OrdinaryRepeatableRuleEvaluationError
       (Env × PartialRuleOutcome) := do
   if !rule.supportsOrdinaryRepeatablePartial then
@@ -181,7 +194,7 @@ theorem evalAddressedPartial_eq_prepared (rule : CheckedResolvedValidationRule m
     pure (environment, .skipped)
   -- Outside the selected row the rule has no instance.
   else if (← rule.selectedRowEnvironments
-      (fun _ => partialMessageReferenceInputs preliminary) [environment]).isEmpty then
+      (fun _ => partialMessageReferenceInputs references) [environment]).isEmpty then
     pure (environment, .skipped)
   else
     let repetitionNotUniqueResults ←
@@ -191,7 +204,7 @@ theorem evalAddressedPartial_eq_prepared (rule : CheckedResolvedValidationRule m
         result.row == environment
     let errorPath ← rule.errorPathAt environment
     let outcome ←
-      rule.evalOrdinaryPartialAdmittedAt preliminary
+      rule.evalOrdinaryPartialAdmittedAt preliminary references
         environment errorPath result? (world := world) (registry := registry)
     pure (environment, .evaluated outcome.outcome)
 
@@ -214,7 +227,8 @@ def evalOrdinaryRepeatablePartialAt
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
     (world : Option World := none)
-    (registry : CustomValidationRegistry model := {}) :
+    (registry : CustomValidationRegistry model := {})
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs) := preliminary.referenceInputs) :
     Except OrdinaryRepeatableRuleEvaluationError
       PartialOnceRuleOutcome := do
   if rule.skipsPartialCall then return .skipped
@@ -228,7 +242,7 @@ def evalOrdinaryRepeatablePartialAt
   else
     let errorPath ← rule.errorPathAt environment
     let outcome ←
-      rule.evalOrdinaryPartialAdmittedAt preliminary
+      rule.evalOrdinaryPartialAdmittedAt preliminary references
         environment errorPath none (world := world) (registry := registry)
     pure (.evaluated environment outcome.outcome)
 
@@ -252,7 +266,8 @@ def evalOrdinaryOncePartial
     (rule : CheckedResolvedValidationRule model)
     (preliminary : CheckedPartialPreliminary model)
     (world : Option World := none)
-    (registry : CustomValidationRegistry model := {}) :
+    (registry : CustomValidationRegistry model := {})
+    (references : Thunk (Except CheckedMessageCacheError MessageReferenceInputs) := preliminary.referenceInputs) :
     Except OrdinaryRepeatableRuleEvaluationError
       PartialRepeatableRuleOutcome := do
   if rule.skipsPartialCall then return .skipped
@@ -272,7 +287,7 @@ def evalOrdinaryOncePartial
     checked.fullValidationRowEnvironments iterationScope (ungated := true)
       |>.mapError toOrdinaryRowEnvironmentError
   let environments ← rule.selectedRowEnvironments
-    (fun _ => partialMessageReferenceInputs preliminary) environments
+    (fun _ => partialMessageReferenceInputs references) environments
   let boundLevels := rule.partialErrorBoundLevels
   let rows := environments.map fun environment =>
     (environment, preliminary.relevance.coversFieldAtBoundLevels model errorField boundLevels environment)
@@ -297,7 +312,7 @@ def evalOrdinaryOncePartial
         else
           let result? := repetitionNotUniqueResults.find? (·.row == environment)
           let errorPath ← rule.errorPathAt environment
-          match ← rule.evalOrdinaryPartialAdmittedAt preliminary environment
+          match ← rule.evalOrdinaryPartialAdmittedAt preliminary references environment
               errorPath result? failureErrorPath world registry with
           | .next row outcome => pure ((row, .evaluated outcome) :: (← evaluate remaining))
           | .abort row outcome => pure [(row, .evaluated outcome)]

@@ -118,6 +118,12 @@ structure CheckedPartialPreliminary (model : FlatModel) where
   requiredAt : Thunk (Array (List RequiredEvaluation)) :=
     Thunk.mk fun _ => slotted (required.length + 1) (·.address.slotKey) required
   requiredAt_eq : requiredAt.get = slotted (required.length + 1) (·.address.slotKey) required := by rfl
+  /-- The silently unavailable cells filed by address, built when first read: every read of a relevant cell
+  tested its address against the list, which holds a key per parent the call touches in one row. -/
+  silentAt : Thunk (Array (List CellAddr)) :=
+    Thunk.mk fun _ => slotted (silentlyUnavailable.length + 1) CellAddr.slotKey silentlyUnavailable
+  silentAt_eq : silentAt.get = slotted (silentlyUnavailable.length + 1) CellAddr.slotKey silentlyUnavailable := by
+    rfl
   /-- Group-presence tables over the view's slice, built when first read: each group read filtered the
   document's rows and rebuilt its cells. -/
   presence : Thunk {tables : GroupPresenceTables model //
@@ -178,6 +184,32 @@ def readAuthoredValidation (view : CheckedPartialPreliminary model)
   else
     let cell ← view.index.readAuthoredValidation address |>.mapError .document
     pure (.checked (view.annotateRequiredCell address cell))
+
+/-- Whether `address` is silently unavailable, tested in its slot. -/
+def isSilentlyUnavailable (view : CheckedPartialPreliminary model) (address : CellAddr) : Bool :=
+  (view.silentAt.get.getD (address.slotKey % (view.silentlyUnavailable.length + 1)) []).contains address
+
+theorem isSilentlyUnavailable_eq (view : CheckedPartialPreliminary model) (address : CellAddr) :
+    view.isSilentlyUnavailable address = view.silentlyUnavailable.contains address := by
+  unfold isSilentlyUnavailable
+  rw [view.silentAt_eq, slotted_contains _ (Nat.succ_pos _)]
+
+/-- `readAuthoredValidation` testing silent unavailability in its slot. -/
+def readAuthoredValidationFast (view : CheckedPartialPreliminary model)
+    (address : CellAddr) :
+    Except CheckedIndexPreliminaryError PartialValidationCellRead := do
+  if !view.isAddressRelevant address then
+    throw (.nonRelevantAddress address)
+  else if view.isSilentlyUnavailable address then
+    pure .silentlyUnavailable
+  else
+    let cell ← view.index.readAuthoredValidation address |>.mapError .document
+    pure (.checked (view.annotateRequiredCell address cell))
+
+@[csimp] theorem readAuthoredValidation_eq_fast : @readAuthoredValidation = @readAuthoredValidationFast := by
+  funext model view address
+  unfold readAuthoredValidation readAuthoredValidationFast
+  rw [isSilentlyUnavailable_eq]
 
 def groupPresenceInput (view : CheckedPartialPreliminary model)
     (groupPath : GroupPath) (environment : Env)

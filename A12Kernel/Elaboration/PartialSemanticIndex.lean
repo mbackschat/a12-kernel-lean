@@ -30,7 +30,7 @@ def CheckedSemanticIndexSource.selectPartial (source : CheckedSemanticIndexSourc
     view.index.base.storedTextForCell address keyCell
   let key ← source.observeCurrentKey .validation (fun _ => keyCell) stored |>.mapError .semanticIndex
   let column ← view.index.resolveIndexColumn source.group outer
-    (includeAddress := fun address => view.isAddressRelevant address && !view.silentlyUnavailable.contains address)
+    (includeAddress := fun address => view.isAddressRelevant address && !view.isSilentlyUnavailable address)
       |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
   let selected ← column.toSemanticIndexColumn view.index source.targetDeclaration.id outer
     |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)

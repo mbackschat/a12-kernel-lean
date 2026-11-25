@@ -114,10 +114,11 @@ def PreparedAcceptance.partialCall (acceptance : PreparedAcceptance dm) (doc : L
   let builtin := formal || !(RequiredEvaluation.mandatoryAddresses preliminary.required).isEmpty ||
     !preliminary.index.findings.isEmpty
   let rules ← acceptance.rules
-  -- The call's preliminary serves every rule (`runRulePartial_eq_prepared`); derived per rule it cost each
-  -- rule the whole document.
+  -- The call's preliminary and reference inputs serve every rule (`runRulePartial_eq_prepared`); derived per
+  -- rule, or per fired row, each cost the whole document.
+  let references := preliminary.referenceInputs
   let messages ← rules.flatMapM fun rule =>
-    (runRulePartialPrepared acceptance.world preliminary rule acceptance.registry).toOption
+    (runRulePartialPrepared acceptance.world preliminary rule acceptance.registry references).toOption
   pure { messageFree := !builtin && messages.isEmpty
          errorFree := !builtin && messages.all (·.severity != .error) }
 
