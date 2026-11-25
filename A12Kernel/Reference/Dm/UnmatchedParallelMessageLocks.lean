@@ -281,6 +281,13 @@ private def residualRows : List (String × String × String × Bool × Option St
   -- A row of the [three-group capture](../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/).
   ("f1td", "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0", "$#/Form/Demand$", false, none),
   ("f1ts", "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0", "$#/Form/Supply$", false, none),
+  -- Rows of the [remaining-forms capture](../../../evidence/kernel-31.3.1/captures/fc13-joined-row-remaining-2026-11-25/).
+  ("f3td", "FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0 And [Demand/Head] > 0", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("f3ts", "FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0 And [Demand/Head] > 0", "$#/Form/Supply$", false, none),
+  ("o5td", "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind, Supply/Head)", "$#/Form/Demand$", false, none),
+  ("o5ts", "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind, Supply/Head)", "$#/Form/Supply$", false, none),
+  ("o6td", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind, Supply/Head)", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("o6ts", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind, Supply/Head)", "$#/Form/Supply$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
   -- Two peer rows of the KF546 correction (Letter I §4), re-expressed on this carrier: the keyed
   -- `FieldNotFilled`, which guards nothing (`k4ka`), stands in for the peer's unkeyed conjunct so that no conjunct
   -- iterates `Demand`, and the outside operand is the root field `Plan`, outside `Demand` as the peer's is outside
@@ -314,7 +321,27 @@ example :
       tokenClass condition token inDemand != kernel).map (·.1) = [] ∧
     ruleClass "NoFieldFilled(Demand/Head, Demand/Note, Supply/Head)" = some "MVK_PARALLEL_ITERATION_INVALID" ∧
     ruleClass "Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0 And FieldFilled(Supply/Head)" =
-      some "MVK_ERROR_FIELD_NOT_REFERENCED" := by
+      some "MVK_ERROR_FIELD_NOT_REFERENCED" ∧
+    ruleClass "[Demand/Head] > 0 And FieldFilled(Supply/Head) And [Supply/Note] > 0" =
+      some "MVK_INVALID_TYPE_FOR_COMPARISON" := by
+  native_decide
+
+/-- The rule check's class for the one rule of a captured model, `none` when admitted. -/
+private def capturedRuleClass (text : String) : Option String :=
+  match Json.parse text >>= readModel with
+  | .error _ => some "no model"
+  | .ok dm => match dm.rules with
+    | [rule] => match checkValidationRule dm .english rule with
+      | .ok _ => none
+      | .error refusal => some (refusal.kernelClass?.getD "unclassed")
+    | _ => some "not one rule"
+
+/-- A repeatable `Lines` inside `Demand`: an unstarred read of it beside the join draws the missing-wildcard
+class, and a starred aggregate over it beside both joined presences is admitted
+([capture](../../../evidence/kernel-31.3.1/captures/fc13-joined-row-remaining-2026-11-25/), rows `d1`, `d2`). -/
+example :
+    capturedRuleClass (include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-row-remaining-2026-11-25/rule-d1td.json") = some "MVK_NO_WILDCARD" ∧
+    capturedRuleClass (include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-row-remaining-2026-11-25/rule-d2td.json") = none := by
   native_decide
 
 end A12Kernel.Dm.UnmatchedParallelMessageLocks

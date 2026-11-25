@@ -1,0 +1,84 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "1d71a5e4ce7f37c59696258167c064a7a378257275b851e8d1d589862d7d0a87",
+  "observations" : [ {
+    "id" : "f3td",
+    "inputHash" : "02cc96b16d259a1d8d0112a6ad4c4b9d71719665141a5acc4f35992fa6f0b110",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "INVALID_USE_OF_ITERATION_PARAM" ]
+  }, {
+    "id" : "f3ts",
+    "inputHash" : "ed3882843be3e1291c47b8efb66d0919c6d2f5b0b6a369e93031055f59e99b42",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "o5td",
+    "inputHash" : "8dcf5ec536dce1719ec3766abdadf6fd6b4472e018e7543e9e7df1d91ef8b1fe",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "o5ts",
+    "inputHash" : "4fe4f36665db38fd0ec61e621914eba4ddde4651f8fecaf04411e050acdf431d",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "o6td",
+    "inputHash" : "18fd26b48e5e6bea74fba149d99be8a776b1990cdc2fc1294e46260fd60c1020",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "INVALID_USE_OF_ITERATION_PARAM" ]
+  }, {
+    "id" : "o6ts",
+    "inputHash" : "97515deea388c41d2b1b42a963f582c021a91bf960d7f0200366242b9e4b5eea",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "INVALID_USE_OF_ITERATION_PARAM" ]
+  }, {
+    "id" : "g1td",
+    "inputHash" : "9da1067b7cb91ff2ceaed544521635ac3cd2ad5aafe208da7a1a81c3361d8a21",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_TYPE_FOR_COMPARISON" ]
+  }, {
+    "id" : "g1ts",
+    "inputHash" : "4594435ba268c1a93e55d75a6d0ceda47eba7f07711db45ba17d04c99de051df",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_TYPE_FOR_COMPARISON" ]
+  }, {
+    "id" : "d1td",
+    "inputHash" : "606520a5bfeb84466a8e210bb0ac87a391944f6500c636b9b8915d34829e900e",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARD" ]
+  }, {
+    "id" : "d1ts",
+    "inputHash" : "8cf366a051b01ecdb6ebc7f88e9dcf866fbb6926836ef5076749d7f18887e862",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARD" ]
+  }, {
+    "id" : "d2td",
+    "inputHash" : "8635178d1a63a024bad8b2fb31e08944d50defa57bee62789686ec8e00450659",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "d2ts",
+    "inputHash" : "399deff7d74a929221273b285b950369637abe9fb14d9f5f86b82c98be3e7c4b",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  } ]
+}

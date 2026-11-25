@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-10"></a>
+### SPEC-2026-11-25-10 — A joined-row proof: filtered aggregates, five operands, a nested repeatable group and the gate's order
+
+- `status`: pending
+- `canonical`: [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
+- `delta`: a filtered aggregate over a joined group proves no row; a five-operand call is judged as over two; a repeatable group inside a joined one is read starred; a rule drawing its own class reports it alone, the gate not running.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [remaining-forms checkpoint](sources/message-parameter-rendering-probes.md#src-joined-row-remaining-forms).
+- `acceptance`: a12-dmkits' rule check agrees with the capture's 12 rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-09"></a>
 ### SPEC-2026-11-25-09 — Three keyed repeatable groups join by key
 
