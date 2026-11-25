@@ -22,7 +22,7 @@ row ([checkpoint](../../../docs/sources/kernel-31-calibration-probes.md#src-fc10
 | DNestRep | an index without an S-value below a repeatable parent | where no duplicate's partner is covered: each covered empty key draws its requirement |
 
 A call sees the rows its patterns touch, so the lone-row default of `R` is judged over them: one key named
-alone, or beside its own row's fields, leaves two empty rows each a lone row's unavailable key, while a field of
+alone, or beside its own row's fields, leaves the named row a lone row, its key unavailable, while a field of
 the other row, or a field's wildcard, makes both rows seen and the named key draws its requirement.
 -/
 
@@ -110,22 +110,33 @@ example : controls.map (fun (name, c) => (name, acceptedPartial c)) = [
     ("DRepNF", ["two-k1", "two-k1v1"])].map (fun (name, rows) => (name, some rows)) := by
   native_decide
 
-/-- Full validation agrees with `sampleAcceptance` on every row, so each partial answer departs from a full one
-the Lean route already holds. -/
+/-- Full validation agrees with `sampleAcceptance` on every row, so each partial answer sits beside a full one the
+Lean route agrees on. -/
 example : controls.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
-/-- A Kernel field pointer's repeatable rows, `P/S/I[2]/K` naming rows `[1, 2]`: every segment between the root
-and the field, its index or 1. -/
-private def pointerRows (field : String) : List Nat :=
-  ((field.splitOn "/").drop 1).dropLast.map fun segment =>
-    match segment.splitOn "[" with
-    | [_, index] => (index.dropRight 1).toNat?.getD 0
-    | _ => 1
+/-- A Kernel field pointer's repeatable rows under `model`, `P/S/I[2]/K` naming `[1, 2]` where `S` and `I` repeat:
+each segment above the field whose path is a repeatable group's, its index or 1; `none` for an unreadable index. -/
+private def pointerRows (model : FlatModel) (field : String) : Option (List Nat) := do
+  let segments := field.splitOn "/"
+  let groups := (List.range (segments.length - 1)).map fun count => segments.take (count + 1)
+  groups.filterMapM fun prefixSegments => do
+    let names := prefixSegments.map fun segment => (segment.splitOn "[").headD segment
+    if model.repeatableGroups.any (·.path == names) then
+      match (prefixSegments.getLastD "").splitOn "[" with
+      | [_, index] => some <$> (index.dropRight 1).toNat?
+      | _ => pure (some 1)
+    else pure none
 
-/-- One row's index findings as code and repeatable rows, Lean's from its partial preliminary and the Kernel's
-from its partial messages; `none` when a byte set does not read. -/
-private def indexFindings (c : Capture) : Option (List (String × List (String × List Nat) × List (String × List Nat))) := do
+private def sortFindings (findings : List (String × List Nat)) : List (String × List Nat) :=
+  findings.mergeSort fun a b => compare (toString (repr a)) (toString (repr b)) != .gt
+
+/-- Per request row its name, and the generated `mandatoryField` and `uniqueIndex` findings of its partial call as
+code and repeatable rows, Lean's from its partial preliminary's index findings and requirements and the
+Kernel's from its partial messages, each row matched by name; `none` when a byte set does not read or a document
+is refused. -/
+private def indexFindings (c : Capture) :
+    Option (List (String × List (String × List Nat) × List (String × List Nat))) := do
   let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
   let request ← (Json.parse c.request).toOption
   let artifact ← (Json.parse c.artifact).toOption
@@ -133,30 +144,43 @@ private def indexFindings (c : Capture) : Option (List (String × List (String �
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let rows ← (request.getObjValAs? (List Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (List Json) "rows").toOption
-  (rows.zip observed).mapM fun (row, kernel) => do
+  rows.mapM fun row => do
     let name ← (row.getObjValAs? String "name").toOption
+    let kernel ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
     let document ← (row.getObjVal? "documentInline").toOption
     let relevant ← SampleAcceptanceCapture.relevantSet row
     let input ← (readDocument dm document).toOption
+    if !input.refusals.isEmpty then none
     let checked ← (checkDocument prepared "en_US" input.data).toOption
     let preliminary ← (checked.applyPartialGeneratedPreliminary relevant).toOption
-    let lean := preliminary.index.findings.map fun finding =>
+    let lean := (preliminary.index.findings.map (fun (finding : IndexPreliminaryFinding) =>
       (match finding.kind with | .mandatory => "mandatoryField" | .unique => "uniqueIndex",
-        finding.address.path)
+        finding.address.path)) ++
+      (RequiredEvaluation.mandatoryAddresses preliminary.required).map fun (address : CellAddr) =>
+        ("mandatoryField", address.path)).eraseDups
     let engines ← (kernel.getObjValAs? (List Json) "engines").toOption
     let messages ← (engines.head?.bind fun engine => (engine.getObjValAs? (List Json) "partialMessages").toOption)
-    let kernelFindings ← messages.mapM fun message => do
+    let generated := messages.filter fun message =>
+      ["mandatoryField", "uniqueIndex"].contains ((message.getObjValAs? String "code").toOption.getD "")
+    let kernelFindings ← generated.mapM fun message => do
       let field ← (message.getObjValAs? String "field").toOption
-      pure ((← (message.getObjValAs? String "code").toOption), pointerRows field)
-    pure (name, lean, kernelFindings)
+      pure ((← (message.getObjValAs? String "code").toOption), ← pointerRows dm.flat field)
+    pure (name, sortFindings lean, sortFindings kernelFindings)
 
-/-- On every row of the row-separating controls Lean's index findings name the Kernel's codes at the Kernel's
-rows: under an S-value one key named alone, or beside content in its own row, draws nothing, a field of the other
-row or a wildcard draws the named key's requirement, and every key covered draws both rows'; without one, below a
-repeatable parent, one key named alone draws its own, and a duplicate draws only beside its covered partner. -/
-example : ["DRepGate", "DRepRows", "DNestRep"].all fun name =>
-    ((controls.lookup name).bind indexFindings).any fun rows =>
+/-- On every row of every index control Lean's generated findings name the Kernel's codes at the Kernel's rows.
+Under a repeatable S-value one key named alone, or beside content in its own row, draws nothing, a field of the
+other row or a wildcard draws the named key's requirement, and every key covered draws both rows'; without one,
+below a repeatable parent, one key named alone draws its own, and a duplicate draws only beside its covered
+partner; a non-repeatable S-value key draws nothing, and an explicitly required one its requirement where covered. -/
+example : ["DRoot", "DRootMand", "DRep", "DNest", "DRepGate", "DRepRows", "DNestRep", "DRootNF", "DRepNF"].all
+    fun name => ((controls.lookup name).bind indexFindings).any fun rows =>
       !rows.isEmpty && rows.all fun (_, lean, kernel) => lean == kernel := by
+  native_decide
+
+/-- The comparison is not vacuous: the Kernel's generated findings appear on some row of each control drawing
+any, so the agreement above holds over present findings, not only over silence. -/
+example : ["DRootMand", "DRep", "DRepGate", "DRepRows", "DNestRep", "DRepNF"].all fun name =>
+    ((controls.lookup name).bind indexFindings).any (·.any fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 
 end A12Kernel.Dm.PartialKeyedControlLocks

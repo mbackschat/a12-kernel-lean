@@ -588,32 +588,37 @@ private def applyIndexPreliminaryForGroups
   stage.finish selected (model.repeatableGroups.filter fun group => group.indexField.any selected)
 
 /-- A partial call's index preliminary over `relevance`, with the keys it leaves silently unavailable among
-`relevantAddress`. It stages no value. A repeatable nomination's empty key in a lone row among the call's
-relevant `rows` is unavailable, its parent's other rows unseen, and so is a non-repeatable nomination's under
+`relevantAddress`. It stages no value. A repeatable nomination's empty key in a lone row among the rows the call
+touches, `touchedRow`, is unavailable, its parent's other rows unseen, and so is a non-repeatable nomination's under
 an S-value where its requirement would fire over the call's relevant `rows` and `cells`; neither draws a
 finding. One key named alone in a group of two empty rows is thus unavailable, and draws its requirement beside
 a field of the other row (kernel 31.3.1,
 [partial keyed checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-fc10b-partial-keyed),
-`DRepGate`, `DRepRows`, `DRootNF` and `DRepNF`). Every repeatable group's findings and the remaining
+`DRepGate`, `DRepRows`, `DRootNF` and `DRepNF`). Which rows count as touched follows the call's row relevance,
+an ancestor's pattern and a nested group's field included, unmeasured beyond a row's own fields and the group;
+no captured group holds three rows, so requiring every instantiated row touched would agree too, an `sValue`
+below a repeatable parent unmeasured. Every repeatable group's findings and the remaining
 non-repeatable ones follow, each unavailable address no candidate. -/
 def partialIndexPreliminary (checked : CheckedDocument model) (relevance : ValidationRelevanceScope)
-    (relevantAddress : CellAddr → Bool) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
+    (relevantAddress : CellAddr → Bool) (touchedRow : RowAddr → Bool) (rows : List RowAddr)
+    (cells : List CheckedCellPlacement) :
     Except CheckedIndexPreliminaryError
       ({ unavailable : List CellAddr // ∀ address ∈ unavailable, relevantAddress address = true } ×
         CheckedIndexPreliminary model) := do
-  let nonrepeatable ← checked.nonrepeatableIndexFindings relevance rows cells
-  let defaulted := fun (finding : IndexPreliminaryFinding) =>
+  let (defaulted, required) := (← checked.nonrepeatableIndexFindings relevance rows cells).partition fun finding =>
     ((model.lookupUniqueId finding.address.field).toOption.bind (·.indexDefaultStored?)).isSome
-  let loneRows := model.repeatableGroups.flatMap fun group =>
-    checked.indexDefaultsAmong group (rows.filter (·.group == group.level))
+  -- Each indexed level's rows read from the row table: filtering the touched rows per group grew with the
+  -- groups times the rows (FC10b cold review, 2026-11-25).
+  let loneRows := (model.repeatableGroups.filter (·.indexField.isSome)).flatMap fun group =>
+    checked.indexDefaultsAmong group ((checked.source.rowsAtLevel group.level).filter touchedRow)
       (fun cell => observeCell .validation cell == .empty)
   let silentlyUnavailable :=
-    (loneRows.map (·.address) ++ (nonrepeatable.filter defaulted).map (·.address)).filter relevantAddress
+    (loneRows.map (·.address) ++ defaulted.map (·.address)).filter relevantAddress
   pure (⟨silentlyUnavailable, fun _ member => (List.mem_filter.mp member).2⟩, {
     base := checked
     defaulted := []
     findings := (← checked.indexFindings (.of [] []) silentlyUnavailable relevance model.repeatableGroups) ++
-      nonrepeatable.filter (!defaulted ·)
+      required
   })
 
 /-- Run every model-declared index mandatory/uniqueness preliminary rule over the immutable base checked document without mutating it. -/

@@ -17,7 +17,7 @@ Each control separates one extent predicate of
 
 | Control | Predicate | Accepted under the partial call |
 |---|---|---|
-| XSum, XFilled, XDistinct | all-rows | `V` alone, and both rows named concretely: only a wildcard decides |
+| XSum, XFilled, XDistinct | all-rows | both rows named concretely, and `V` alone for XSum and XFilled: only a wildcard decides |
 | XValCount | declared slots | one row named: both rows named decide |
 | XAtLeast, XAllFilled | per slot | the uncovered filled row, and for the universal one row named |
 | XUnique | none | one row named: the duplicate's partner outside the coverage is skipped |

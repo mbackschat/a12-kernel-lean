@@ -216,7 +216,8 @@ private def applyPartialGeneratedPreliminaryNormalized
     (relevanceCoversRow relevance model)
   let cells := checked.checkedCells.filter (partialAddressRelevant model relevance ·.address)
   let (unavailable, index) ←
-    checked.partialIndexPreliminary relevance (partialAddressRelevant model relevance) rows cells
+    checked.partialIndexPreliminary relevance (partialAddressRelevant model relevance)
+      (relevanceCoversRow relevance model) rows cells
   pure {
     relevance
     index
