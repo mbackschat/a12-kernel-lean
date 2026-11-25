@@ -217,10 +217,10 @@ Q3's analysis admits, per target, what FC1's `tables` request refuses for these 
   - `values`: `FieldValuesNotUnique`, `NumberOfValueInFields` and `NumberOfDifferentValues` over any field but a Number, and a value-list quantifier over a starred field of another kind or over a starred Custom field, which the Kernel admits as a String; Q3 refuses the whole model declaring one under `customValidators`, which FC9 leaves in Q3;
   - `filtered`: any operator over a filtered star that neither [`filters`](#fc1b-filters), as [`seams`](#fc1b-seams) restricts it, nor this item admits, and a computed filter leaf under the three filtered declared-range scans, whose reach past the deciding slot no control settles;
   - `lists`: a field list holding a star over a repeatable group's rows beside any other operand, another such star included, under any operator, which follows [`lists`](#fc1b-lists);
-  - `value lists`: a star as a value list's member, a starred category as its subject and a category read as its member;
+  - `value lists`: a star as a value list's member, a starred category as its subject, which [FC7d `starred`](#fc7d-starred) admits, and a category read as its member;
   - `groups`: a starred group operand under any other operator, filtered or in a field list beside another operand;
   - `profile`: the shapes the profile refuses, which follow FC7 and FC7d.
-- `presence`: `NoGroupFilled` and `AtLeastOneGroupFilled` over a starred field are group-presence operators and stay refused without a control; no planned request lifts them, and [`containing`](#fc1b-containing) decides only presence and counts over groups.
+- `presence`: `NoGroupFilled` and `AtLeastOneGroupFilled` over a starred field are group-presence operators and stay refused here; [FC7d `starred`](#fc7d-starred) admits them as the field-fill quantifier, and [`containing`](#fc1b-containing) decides only presence and counts over groups.
 - `controls`: the [star-operator capture](sources/fc1b-computation-table-probes.md#src-fc1b-table-star-operators), locked by [`ComputationTableStarOperatorLocks`](../A12Kernel/Reference/Dm/ComputationTableStarOperatorLocks.lean).
 
 <a id="fc1b-lists"></a>
@@ -755,6 +755,22 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
   - placement: tables and operations at a non-repeatable root, one `Having` filter there over a two-slot `R`'s rows, and one precondition in `R`'s rows; a joined precondition and a computed operand read from a row unmeasured.
 - `refused`: a declared String pattern outside FC8's `fragment` refuses the model for every target under `patternOutsideFragment`, its detail the first such field's path, and a pattern condition outside it, at a place this item admits one, refuses its table with the detail `<target>: patternOutsideFragment`; an authored rule's pattern refuses nothing, since a rule constrains no table; a starred, filtered, keyed or semantic-index operand of a condition, an operand in a model with one repeatable group below another and every shape the model check refuses keep their refusals; every other construct keeps Q3's refusal as the requests before this one leave it.
 - `controls`: `QPatterns` of the [pattern capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-patterns), locked by [`ComputationTablePatternLocks`](../A12Kernel/Reference/Dm/ComputationTablePatternLocks.lean).
+
+<a id="fc7d-starred"></a>
+### `starred`
+
+- `operators`: Q3 admits these where the Kernel model check admits them, in a computed operand's table too, transitively, from a table at the root or in a repeatable group's rows:
+  - category: the category read `S*/F -> C` of one starred Enumeration field `F` over a repeatable group's rows, unfiltered, as the sole subject of `AtLeastOneFieldValueIncludedInValueList`, `NoFieldValueIncludedInValueList` and `NotAllFieldValuesIncludedInValueList`, each member a literal, in a precondition; and as the sole operand of `FirstFilledValue`, as a comparison side in a precondition or as the whole operation;
+  - pair: `NoGroupFilled` and `AtLeastOneGroupFilled` over one starred field over a repeatable group's rows, unfiltered or with a `Having` filter Q3 admits under [FC1b `filters`](#fc1b-filters), in a precondition.
+- `level`: each reads as spec/ states:
+  - category: each filled row reads its value's category ([spec/08 §3.4](../spec/08-paths-and-references.md#34-category-reads-and-category-operands)), an unfilled row not evaluated; the quantifiers scan as [spec/06](../spec/06-strings-and-enumerations.md) states them, so `No` holds over no filled row and `NotAll` skips an unfilled one; `FirstFilledValue` reads the category of the first row in row order whose field is filled and has no value when none is, and as the operation computes no value then.
+  - pair: the field-fill quantifier over the same operand, as [spec/02 A.4.9](../spec/02-logic-and-formal-errors.md#a49-static-admission-of-group-and-field-slot-operands) states, a row the filter rejects or reads unknown counting as unfilled, so `NoGroupFilled` holds over a filter that selects no row.
+- `measured`: the [starred capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-starred)'s cells; beyond them each reading is assumed alike, **unverified**:
+  - operands: one stored Enumeration of three values whose category maps two of them to one value and the third to another, each row filled or not; the pair over a stored Number, its filter one comparison over a stored Number;
+  - comparisons: `FirstFilledValue` of the category under `==` with a literal;
+  - placement: tables at a non-repeatable root, an operation computing the category's `FirstFilledValue` into a String, a computed operand whose precondition is the filtered pair, and one table of each shape in a two-slot `R`'s rows; `FirstFilledValue` of the category in a row's table unmeasured.
+- `refused`: the category of a filtered star, of a starred group, of a computed field or beside another field-list operand, a category as a value list's member or inside a `Having` filter, and a starred category under any other operator; the pair over a starred group or over a field list beside another operand; `Length`, `FieldValueAsString` and the bracketed category read over a star, which the model check refuses; every other construct keeps Q3's refusal as the requests before this one leave it.
+- `controls`: `QStarred` of the [starred capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-starred), locked by [`ComputationTableStarredLocks`](../A12Kernel/Reference/Dm/ComputationTableStarredLocks.lean).
 
 <a id="fc9-callbacks"></a>
 ## FC9 custom conditions and validators: `test-data-v9`
