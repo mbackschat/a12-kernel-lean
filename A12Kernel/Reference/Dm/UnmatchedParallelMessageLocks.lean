@@ -344,4 +344,30 @@ example :
     capturedRuleClass (include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-row-remaining-2026-11-25/rule-d2td.json") = none := by
   native_decide
 
+/-- The message class of a captured model's one computation, judged on the rule it generates: `none` when
+admitted, `"rule refused"` when that rule is. -/
+private def computationTokenClass (text : String) : Option String :=
+  match Json.parse text >>= readModel with
+  | .error _ => some "no model"
+  | .ok dm => match dm.computations with
+    | [computation] => match computation.generatedRule? .english with
+      | none => some "no generated rule"
+      | some rule => match checkValidationRule dm .english rule with
+        | .error _ => some "rule refused"
+        | .ok checked =>
+            let condition : ValidationMessageCondition dm.flat := match checked with
+              | .ordinary checked => .rule checked
+              | .parallel checked => .parallel checked rule.group
+            match elaborateValidationMessageTemplate dm.flat .english condition (computation.messages.headD ("", "")).2 with
+            | .ok _ => none
+            | .error error => some ((error.namedRuleDiagnostic?.map (·.kernelCode)).getD "unclassed")
+    | _ => some "not one computation"
+
+/-- A computation of `Demand/Head` from `[Supply/Head]` in `/Form` joins the two groups through its generated
+rule, whose presence of the computed field proves the `Demand` row while the compared `Supply` proves nothing;
+a precondition `FieldFilled(Supply/Head)` proves that row too ([capture](../../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/), kernel 31.3.1). -/
+example : [include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/CjD.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/CjS.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/CpD.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/CpS.json"].map computationTokenClass =
+    [none, some "INVALID_USE_OF_ITERATION_PARAM", none, none] := by
+  native_decide
+
 end A12Kernel.Dm.UnmatchedParallelMessageLocks

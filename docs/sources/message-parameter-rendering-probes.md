@@ -76,6 +76,16 @@
 - `limits`: one join over String keys, `FieldsNotCollectivelyFilled`, full validation and `en_US`. A category on an unmatched index field, an index field of another kind, a deeper group below an unmatched side, a duplicated or unavailable key on one side and other conditions' row-index gate are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.1.1/captures/unmatched-parallel-message-2026-11-05/); [manifest](../../evidence/kernel-31.1.1/captures/unmatched-parallel-message-2026-11-05/MANIFEST.sha256) SHA-256 `6e00c7b66cb4accf718cbe5e06a42bc5e7e38bd7da9d14edd15738140d0d4963`. The rendered texts are this project's authored templates; the two refused twins keep their codes and named parameters only.
 - `sync`: the value rows are peer KF672's, inbound at a12-dmkits `da388eeac` ([inbound 2026-11-05](inbound-handbacks.md#src-inbound-2026-11-05)); the Enumeration, name, index-field and row-index rows are locally originated and outbound as [SPEC-2026-11-05-03](https://github.com/mbackschat/a12-kernel-lean/blob/1acebbaf8dc9cccc8c19f1d061292a3f9bc43e97/docs/A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-05-03), accepted.
+<a id="src-joined-computation-message"></a>
+#### On kernel 31.3.1 a computation's joined-row tokens are gated by its generated rule, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `dmtool model check` of four models, dmtool `0.15.0`, Kernel `31.3.1` built and runtime, every envelope `KERNEL_CONFIRMED`.
+- `model`: the [unmeasured-forms carrier](#src-joined-row-unmeasured-forms) without rules and with one computation in `/Form` of `Demand/Head`, from `[Supply/Head]` (`Cj`) or from it under the precondition `FieldFilled(Supply/Head)` (`Cp`), its message `Check $#/Form/Demand$.` (`D`) or `Check $#/Form/Supply$.` (`S`).
+- `rows`: `CjS` draws `INVALID_USE_OF_ITERATION_PARAM`; `CjD`, `CpD` and `CpS` draw no class. Every model also carries the instrument's model-version note `RK_MODEL_VERSION_SKEW`.
+- `local`: [`UnmatchedParallelMessageLocks`](../../A12Kernel/Reference/Dm/UnmatchedParallelMessageLocks.lean) judges each computation's message on the rule it generates and agrees with every row, with no evaluator change; flipping `CjS` or `CpS` fails.
+- `limits`: one computation shape and one carrier.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/), codes only, [manifest](../../evidence/kernel-31.3.1/captures/fc13-joined-computation-message-2026-11-25/MANIFEST.sha256) SHA-256 `9ba0137a8d0e2c7d572cffbf567e5e891b42b263f0b88b84831114177ff6f2e8`.
+
 <a id="src-joined-row-remaining-forms"></a>
 #### On kernel 31.3.1 a filtered aggregate proves no joined row, five operands count as two, and a rule's own class withholds the gate, measured 2026-11-25
 

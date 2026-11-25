@@ -42,9 +42,9 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 - `status`: pending
 - `canonical`: [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
-- `delta`: a filtered aggregate over a joined group proves no row; a five-operand call is judged as over two; a repeatable group inside a joined one is read starred; a rule drawing its own class reports it alone, the gate not running.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [remaining-forms checkpoint](sources/message-parameter-rendering-probes.md#src-joined-row-remaining-forms).
-- `acceptance`: a12-dmkits' rule check agrees with the capture's 12 rows, or records per row why its account differs.
+- `delta`: a filtered aggregate over a joined group proves no row; a five-operand call is judged as over two; a repeatable group inside a joined one is read starred; a rule drawing its own class reports it alone, the gate not running; a computation's tokens are gated by its generated rule.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [remaining-forms checkpoint](sources/message-parameter-rendering-probes.md#src-joined-row-remaining-forms) and the [computation checkpoint](sources/message-parameter-rendering-probes.md#src-joined-computation-message).
+- `acceptance`: a12-dmkits' rule check agrees with the remaining-forms capture's 12 rows and its model check with the computation capture's four models, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.
