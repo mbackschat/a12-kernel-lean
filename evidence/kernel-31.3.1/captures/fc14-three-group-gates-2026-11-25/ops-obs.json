@@ -1,0 +1,144 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "229c76a619d0143f5fa5b04f1a26714eb21979cfc49814aa66ced709b9eb088c",
+  "observations" : [ {
+    "id" : "n0",
+    "inputHash" : "19db3bf7ed2575fc62a75a22a4e2bdc7583a2691dfa284677ac53d8d12e3a9f2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_INVALID_INDEX" ]
+  }, {
+    "id" : "n1",
+    "inputHash" : "0699741d498b12e62caf8d1fa7499b83df2e434df82384f585e90c872187faf2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_INVALID_INDEX" ]
+  }, {
+    "id" : "t1",
+    "inputHash" : "05d3e64a2fab2be162e1f480898290e752275d1780e6061c5bc3438686494905",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_INVALID_INDEX_TYPE" ]
+  }, {
+    "id" : "o1",
+    "inputHash" : "42056e89ee38fa2a98b899d27a1af76a5fbe54d4a250448c3c1b27284ce89dd4",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_INVALID_INDEX_TYPE" ]
+  }, {
+    "id" : "o2",
+    "inputHash" : "3de55d146b2d131b5165902a06eb3f235ef410aee1e190051d77adfea154e8b1",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_INVALID_INDEX" ]
+  }, {
+    "id" : "w1",
+    "inputHash" : "0ede41c2061bdbf057fc36d6ec6dd5d1a1e6b988fbb05b9b6d8b56682fba5b5a",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARD" ]
+  }, {
+    "id" : "f0",
+    "inputHash" : "4fc2b1fb6b19403a178726d3213120e1768cf4b7a90841dd7da1c13c0f226d98",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARD" ]
+  }, {
+    "id" : "f1",
+    "inputHash" : "30be3529827b5fa72a11b3ff95918149d9845a9c3d34c85d523d9a2f5761150c",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_NO_WILDCARD" ]
+  }, {
+    "id" : "m1",
+    "inputHash" : "10e07fc443580a8d6fce5ccf7a3e062e343c23f509c092c79edb18ba2c4b2600",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "g4",
+    "inputHash" : "c1b9acdf3a794819bf167e90b04bb4b14b7c7880a97322000e972362a0868071",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "g4f",
+    "inputHash" : "4afccf12094021e01ad94fb554009687ee8b65b5298c3c08e740fc866c27dfd4",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "r0",
+    "inputHash" : "2f2a2634c2e838bc63c514b051bb4879998b282d69c911e545ecb38195514286",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_DUPLICATE_PARAM2" ]
+  }, {
+    "id" : "r1",
+    "inputHash" : "640a38c5673a32d2210f6f5ad4b5fa0357edff210dc892852f5fc7101bc4bb59",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_DUPLICATE_PARAM2" ]
+  }, {
+    "id" : "s1",
+    "inputHash" : "e5e7b34bd13ac343f013ae223d16fe9b6a15911f8ac02116e9771b42159b31cc",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "p1",
+    "inputHash" : "46e6958f3c016d7de3f0428fe33a4f32480ac16ea7e33c7067ddabcf571c8a31",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "p2",
+    "inputHash" : "5fa908de5df782454065f6c8b5a5f1d3d6a8e610edc460775047efcae81b0128",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "p3",
+    "inputHash" : "80a87e3f4f47d56c46210c0b47d5ca8b57d6a7cf1dc979c0247985dd46690f42",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_PARALLEL_ITERATION_INVALID" ]
+  }, {
+    "id" : "p4",
+    "inputHash" : "2ae3050daacf16620419efd6f64743c7e62893f129b446fe726c969cea35b048",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "e1",
+    "inputHash" : "b31394d843547fa03731e78a05dbcdeea855419c91114a846aea302f0c6559b1",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_NOT_REFERENCED" ]
+  }, {
+    "id" : "e2",
+    "inputHash" : "2e08eb9cde31b68deb56a03f9a6409d6397afb32418f61936f26ca3d803d2e41",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "e3",
+    "inputHash" : "23cc37e0bc80733027b021b37d68031d598658c1b3dd48ddb435cb85476cd649",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "v1",
+    "inputHash" : "5a91f56047399747de0c7d6a3de32eec4e34ae619909514a85a857e94fb06b09",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ "RK_UNGUARDED_NUMBER_COMPARISON", "RK_UNGUARDED_NUMBER_COMPARISON" ]
+  } ]
+}

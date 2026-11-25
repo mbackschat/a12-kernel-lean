@@ -1,0 +1,595 @@
+{
+ "header": {
+  "id": "F14_DM",
+  "modelType": "document",
+  "modelVersion": "29.4.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ]
+ },
+ "content": {
+  "modelInfo": {
+   "name": "F14_DM"
+  },
+  "modelConfig": {
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Form",
+     "name": "Form",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Form/Plan",
+        "name": "Plan",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Demand",
+        "name": "Demand",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Rate",
+           "name": "Rate",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2,
+              "minFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Kind",
+           "name": "Kind",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Band",
+                "values": [
+                 "Hi",
+                 "Lo"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Form/Demand/Detail",
+           "name": "Detail",
+           "Group": {
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Form/Demand/Detail/Memo",
+              "name": "Memo",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {}
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Form/Demand/Pack",
+           "name": "Pack",
+           "Group": {
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Form/Demand/Pack/Label",
+              "name": "Label",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {}
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Supply",
+        "name": "Supply",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Rate",
+           "name": "Rate",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2,
+              "minFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Kind",
+           "name": "Kind",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Band",
+                "values": [
+                 "Hi",
+                 "Lo"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Extra",
+        "name": "Extra",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Rate",
+           "name": "Rate",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2,
+              "minFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Kind",
+           "name": "Kind",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Band",
+                "values": [
+                 "Hi",
+                 "Lo"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Misc",
+        "name": "Misc",
+        "Group": {
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Misc/Memo",
+           "name": "Memo",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Form/Misc/Deep",
+           "name": "Deep",
+           "Group": {
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Form/Misc/Deep/Dept",
+              "name": "Dept",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {}
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Form/Misc/Deep/Head",
+              "name": "Head",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ],
+            "repeatability": 3,
+            "indexFieldName": "Dept"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Coded",
+        "name": "Coded",
+        "Group": {
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Coded/Code",
+           "name": "Code",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Coded/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "repeatability": 3,
+         "indexFieldName": "Code"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/NumKey",
+        "name": "NumKey",
+        "Group": {
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/NumKey/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/NumKey/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "repeatability": 3,
+         "indexFieldName": "Dept"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Bare",
+        "name": "Bare",
+        "Group": {
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Bare/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "repeatability": 3
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Frame",
+        "name": "Frame",
+        "Group": {
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/Form/Frame/Inner",
+           "name": "Inner",
+           "Group": {
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Form/Frame/Inner/Dept",
+              "name": "Dept",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {}
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Form/Frame/Inner/Head",
+              "name": "Head",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minFractionalDigits": 0
+                }
+               }
+              }
+             }
+            ],
+            "repeatability": 3,
+            "indexFieldName": "Dept"
+           }
+          }
+         ],
+         "repeatability": 2
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Fourth",
+        "name": "Fourth",
+        "Group": {
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Fourth/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Fourth/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "repeatability": 3,
+         "indexFieldName": "Dept"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

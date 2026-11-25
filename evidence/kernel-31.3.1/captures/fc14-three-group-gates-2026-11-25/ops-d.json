@@ -1,0 +1,36 @@
+[
+ {
+  "id": "d0",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "d0",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply, Extra)",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "d1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "d1",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Dang/Head)",
+   "--message",
+   "en_US=Check."
+  ]
+ }
+]

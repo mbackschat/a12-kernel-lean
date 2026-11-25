@@ -1,0 +1,30 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "229c76a619d0143f5fa5b04f1a26714eb21979cfc49814aa66ced709b9eb088c",
+  "observations" : [ {
+    "id" : "q0",
+    "inputHash" : "e6c8948f62c575a0ba83d24503136d3dc9bb0b363abc0e053900b725fe0280dc",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "q1",
+    "inputHash" : "9deaed1d488005f1621e473e417c50ac9337a56a2872acc3ab9acc068e89f8ad",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "q2",
+    "inputHash" : "d457df9b4129750f2987f6a1efdaa78c1ad89a39ca339d3a34aeaa3591ffe073",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  } ]
+}

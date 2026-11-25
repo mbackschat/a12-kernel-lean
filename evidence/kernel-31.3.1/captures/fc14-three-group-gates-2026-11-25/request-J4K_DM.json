@@ -1,0 +1,96 @@
+{
+ "model": "J4K_DM.json",
+ "clock": "2026-11-25T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "four",
+   "documentInline": {
+    "Form": {
+     "Plan": "Q",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "D",
+       "Head": "4"
+      },
+      {
+       "Dept": "A",
+       "Head": "1"
+      }
+     ],
+     "Extra": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "D",
+       "Head": "4"
+      }
+     ],
+     "Fourth": [
+      {
+       "Dept": "D",
+       "Head": "4"
+      },
+      {
+       "Dept": "A",
+       "Head": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noFourth",
+   "documentInline": {
+    "Form": {
+     "Plan": "Q",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "D",
+       "Head": "4"
+      },
+      {
+       "Dept": "A",
+       "Head": "1"
+      }
+     ],
+     "Extra": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "D",
+       "Head": "4"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

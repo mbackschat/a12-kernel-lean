@@ -1,0 +1,70 @@
+[
+ {
+  "id": "r0b",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "r0b",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And RepetitionNotUnique(Demand/Note)",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "r1b",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "r1b",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head) And RepetitionNotUnique(Demand/Note)",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "e0b",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "e0b",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "Sum(Demand*/Head) > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "e1b",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "e1b",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "Sum(Demand*/Head) > 0 And FieldFilled(Supply/Head) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=Check."
+  ]
+ }
+]

@@ -320,6 +320,14 @@ the observed root. -/
 def nativeCaptures : List (String × String × String) := [
   ("captures/fc13-overlap-operand-list-2026-11-25/ops-obs.json", "captures/fc13-overlap-operand-list-2026-11-25/Probe_SI.json",
     "captures/fc13-overlap-operand-list-2026-11-25/ops.json"),
+  ("captures/fc14-three-group-gates-2026-11-25/ops-obs.json", "captures/fc14-three-group-gates-2026-11-25/F14_DM.json",
+    "captures/fc14-three-group-gates-2026-11-25/ops.json"),
+  ("captures/fc14-three-group-gates-2026-11-25/ops2-obs.json", "captures/fc14-three-group-gates-2026-11-25/F14_DM.json",
+    "captures/fc14-three-group-gates-2026-11-25/ops2.json"),
+  ("captures/fc14-three-group-gates-2026-11-25/ops3-obs.json", "captures/fc14-three-group-gates-2026-11-25/F14_DM.json",
+    "captures/fc14-three-group-gates-2026-11-25/ops3.json"),
+  ("captures/fc14-three-group-gates-2026-11-25/ops-d-obs.json", "captures/fc14-three-group-gates-2026-11-25/D14_DM.json",
+    "captures/fc14-three-group-gates-2026-11-25/ops-d.json"),
   ("captures/derived-rows-2026-11-04/obs-rules.json", "captures/derived-rows-2026-11-04/S31_DM.json",
     "captures/derived-rows-2026-11-04/ops-rules.json"),
   ("captures/direct-aggregate-fixed-groups-2026-11-05/obs.json",
@@ -360,7 +368,13 @@ def deferred : List (String × String) :=
     "temporal-target-gate-reads-format-not-kind/results-sg21c.json#510|clockcol|worldtime-clock|T-clockfmt",
     "temporal-target-gate-reads-format-not-kind/results-sg21c.json#511|clockcol|worldtime-clock|D-datefmt",
     "temporal-target-gate-reads-format-not-kind/results-sg21c.json#512|clockcol|worldtime-clock|T-datefmt"].map
-      (·, "temporal computation classes, SG6"))
+      (·, "temporal computation classes, SG6")) ++
+  -- Each of these rows joins three or four keyed groups, which the pair carrier cannot hold.
+  ((["m1", "g4", "g4f", "s1", "p1", "p2", "p3", "p4", "e1", "e2", "e3", "v1"].map
+      ("fc14-three-group-gates-2026-11-25/ops-obs.json#" ++ ·)) ++
+    ["fc14-three-group-gates-2026-11-25/ops2-obs.json#e1b", "fc14-three-group-gates-2026-11-25/ops3-obs.json#q1",
+      "fc14-three-group-gates-2026-11-25/ops3-obs.json#q2", "fc14-three-group-gates-2026-11-25/ops-d-obs.json#d0"]).map
+    (·, "list-of-groups join carrier, SG9")
 
 private def readJson (path : System.FilePath) : IO Json := do
   match Json.parse (← IO.FS.readFile path) with

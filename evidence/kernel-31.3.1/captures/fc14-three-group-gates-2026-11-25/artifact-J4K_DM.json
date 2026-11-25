@@ -1,0 +1,327 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "J4K_DM.json",
+  "locale": "en_US",
+  "clock": "2026-11-25T12:00:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "four",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Four",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head",
+        "Form/Fourth[2]/Dept",
+        "Form/Fourth[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Miss",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head"
+       ]
+      },
+      {
+       "code": "Miss4",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Fourth/Dept",
+        "Form/Fourth/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head"
+       ]
+      },
+      {
+       "code": "Pair",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Three",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Four",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head",
+        "Form/Fourth[2]/Dept",
+        "Form/Fourth[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Miss",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head"
+       ]
+      },
+      {
+       "code": "Miss4",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Fourth/Dept",
+        "Form/Fourth/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head"
+       ]
+      },
+      {
+       "code": "Pair",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Three",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "noFourth",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Miss",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head"
+       ]
+      },
+      {
+       "code": "Pair",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Three",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Miss",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head"
+       ]
+      },
+      {
+       "code": "Pair",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Three",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

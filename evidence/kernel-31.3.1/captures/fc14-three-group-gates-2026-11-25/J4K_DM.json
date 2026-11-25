@@ -1,0 +1,499 @@
+{
+ "header": {
+  "id": "J4K_DM",
+  "modelType": "document",
+  "modelVersion": "29.4.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ]
+ },
+ "content": {
+  "modelInfo": {
+   "name": "J4K_DM"
+  },
+  "modelConfig": {
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Form",
+     "name": "Form",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Form/Plan",
+        "name": "Plan",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {}
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Demand",
+        "name": "Demand",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Rate",
+           "name": "Rate",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2,
+              "minFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Kind",
+           "name": "Kind",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Band",
+                "values": [
+                 "Hi",
+                 "Lo"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Form/Demand/Detail",
+           "name": "Detail",
+           "Group": {
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Form/Demand/Detail/Memo",
+              "name": "Memo",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {}
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Form/Demand/Pack",
+           "name": "Pack",
+           "Group": {
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Form/Demand/Pack/Label",
+              "name": "Label",
+              "Field": {
+               "fieldType": {
+                "type": "StringType",
+                "StringType": {}
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Supply",
+        "name": "Supply",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Rate",
+           "name": "Rate",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2,
+              "minFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Kind",
+           "name": "Kind",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Band",
+                "values": [
+                 "Hi",
+                 "Lo"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Extra",
+        "name": "Extra",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Rate",
+           "name": "Rate",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2,
+              "minFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Extra/Kind",
+           "name": "Kind",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Band",
+                "values": [
+                 "Hi",
+                 "Lo"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Misc",
+        "name": "Misc",
+        "Group": {
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Misc/Memo",
+           "name": "Memo",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Fourth",
+        "name": "Fourth",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Fourth/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType",
+             "StringType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Fourth/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Form/Three",
+        "name": "Three",
+        "Rule": {
+         "errorEntityRelPath": "../Demand/Head",
+         "errorCode": "Three",
+         "errorCondition": "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Check."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Form/Miss",
+        "name": "Miss",
+        "Rule": {
+         "errorEntityRelPath": "../Demand/Head",
+         "errorCode": "Miss",
+         "errorCondition": "FieldNotFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Check."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Form/Miss4",
+        "name": "Miss4",
+        "Rule": {
+         "errorEntityRelPath": "../Demand/Head",
+         "errorCode": "Miss4",
+         "errorCondition": "FieldNotFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head) And FieldFilled(Fourth/Head)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Check."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Form/Four",
+        "name": "Four",
+        "Rule": {
+         "errorEntityRelPath": "../Demand/Head",
+         "errorCode": "Four",
+         "errorCondition": "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head) And FieldFilled(Fourth/Head)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Check."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Form/Pair",
+        "name": "Pair",
+        "Rule": {
+         "errorEntityRelPath": "../Demand/Head",
+         "errorCode": "Pair",
+         "errorCondition": "FieldFilled(Demand/Head) And FieldFilled(Supply/Head)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Check."
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

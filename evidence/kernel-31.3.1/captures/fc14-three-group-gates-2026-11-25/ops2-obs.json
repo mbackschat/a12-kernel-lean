@@ -1,0 +1,36 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "229c76a619d0143f5fa5b04f1a26714eb21979cfc49814aa66ced709b9eb088c",
+  "observations" : [ {
+    "id" : "r0b",
+    "inputHash" : "a956184c91c096bcaf225dbc2102e746c5b954a6445e6e21dee927925fd15355",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_PARALLEL_ITERATION_NOT_ALLOWED" ]
+  }, {
+    "id" : "r1b",
+    "inputHash" : "db17aeef7a5db08a91762c838010b1fe95b7c981a9039b0149fc17e5acb86180",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_PARALLEL_ITERATION_NOT_ALLOWED" ]
+  }, {
+    "id" : "e0b",
+    "inputHash" : "1070d0e4d97a61eb42f688f5671d4db7f1f97c31e7fc7a25650233f7c2506c91",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_AND_ITERATION_INVALID" ]
+  }, {
+    "id" : "e1b",
+    "inputHash" : "c50dea5d3d36602bd05b5614dcaae37a72164cf8e4be3ec2cc969c64b29c53f8",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_AND_ITERATION_INVALID" ]
+  } ]
+}
