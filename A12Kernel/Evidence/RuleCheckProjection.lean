@@ -324,6 +324,8 @@ def nativeCaptures : List (String × String × String) := [
     "captures/fc13-three-group-join-2026-11-25/ops.json"),
   ("captures/fc13-three-group-join-2026-11-25/ops2-obs.json", "captures/fc13-three-group-join-2026-11-25/P31X_DM.json",
     "captures/fc13-three-group-join-2026-11-25/ops2.json"),
+  ("captures/fc14-partner-controls-2026-11-25/ops-obs.json", "captures/fc14-three-group-gates-2026-11-25/F14_DM.json",
+    "captures/fc14-partner-controls-2026-11-25/ops.json"),
   ("captures/fc14-three-group-gates-2026-11-25/ops-obs.json", "captures/fc14-three-group-gates-2026-11-25/F14_DM.json",
     "captures/fc14-three-group-gates-2026-11-25/ops.json"),
   ("captures/fc14-three-group-gates-2026-11-25/ops2-obs.json", "captures/fc14-three-group-gates-2026-11-25/F14_DM.json",

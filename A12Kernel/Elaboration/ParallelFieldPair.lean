@@ -40,7 +40,7 @@ inductive ParallelPresenceRuleEvaluationError where
   | unsupportedCondition
   deriving Repr, DecidableEq
 
-/-- One key-preserving whole-rule result. The complete outer evaluation environment distinguishes equal join keys in different frame rows; silent outcomes still require no physical error address. The resolved row stays beside its outcome because a message's reference channels point both joined sides, not only the error side. -/
+/-- One key-preserving whole-rule result. The complete outer evaluation environment distinguishes equal join keys in different frame rows; silent outcomes still require no physical error address. The resolved row stays beside its outcome because a message's reference channels point every joined side, not only the error side. -/
 structure ParallelRuleRowOutcome where
   outerEnvironment : Env
   iterationToken : String

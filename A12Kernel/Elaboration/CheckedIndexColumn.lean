@@ -29,8 +29,7 @@ inductive CheckedIndexColumnError where
   | incoherentIndexValue (address : CellAddr)
   | missingStoredValue (address : CellAddr)
   | fieldOutsideGroup (field : FieldId) (group : GroupPath)
-  | fieldOutsideParallelGroups (field : FieldId)
-      (left right : GroupPath)
+  | fieldOutsideParallelGroups (field : FieldId) (groups : List GroupPath)
   | unresolvedDuplicatePointer (field : FieldId) (group : GroupPath)
   | incompatibleGroups (left right : GroupPath)
   | incompatibleIndexFields (left right : List String)
@@ -429,7 +428,11 @@ def checkParallelIndexGroups (model : FlatModel) [FlatModel.Validity model]
                             partnersJoin := hPartners
                           }
                         else
-                          throw (.incompatibleGroups left.path ((partners.getLast?.map (·.1.path)).getD right.path))
+                          -- Name the first partner that fails alone, or the last when only their combination fails.
+                          let failing := (partners.find? fun partner =>
+                            !parallelPartnersJoin model left leftIndex right outerScopePlan [partner]) <|>
+                            partners.getLast?
+                          throw (.incompatibleGroups left.path ((failing.map (·.1.path)).getD right.path))
                       else
                         throw (.incompatibleIndexFields
                           leftIndex.path rightIndex.path)
@@ -690,7 +693,7 @@ def readValidation (row : ResolvedParallelIndexRow)
   let declaration ← model.lookupUniqueId field |>.mapError .model
   match row.sideFor? declaration.groupPath with
   | some side => side.readValidation preliminary field
-  | none => throw (.fieldOutsideParallelGroups field row.left.group.path row.right.group.path)
+  | none => throw (.fieldOutsideParallelGroups field (row.sides.map (·.group.path)))
 
 end ResolvedParallelIndexRow
 

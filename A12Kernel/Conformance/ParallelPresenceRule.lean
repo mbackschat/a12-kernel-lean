@@ -205,7 +205,7 @@ example : (preliminaryFor data).bind (fun preliminary =>
         match first.readValidation preliminary 5 with
         | .error error => some error
         | .ok _ => none) =
-    some (.fieldOutsideParallelGroups 5 demand.path supply.path) := by
+    some (.fieldOutsideParallelGroups 5 [demand.path, supply.path]) := by
   native_decide
 
 private def wrappedIndexDecl (id : FieldId) (groupPath : GroupPath)

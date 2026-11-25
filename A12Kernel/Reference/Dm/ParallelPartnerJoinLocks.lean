@@ -1,128 +1,218 @@
 module
 
+public import Lean.Data.Json
+public meta import Lean.Data.Json
 public import A12Kernel.Reference.Dm.ParallelValidation
 public meta import A12Kernel.Reference.Dm.ParallelValidation
 public import A12Kernel.Reference.Dm.Document
 public meta import A12Kernel.Reference.Dm.Document
+public import A12Kernel.Elaboration.ValidationMessageRendering
+public meta import A12Kernel.Elaboration.ValidationMessageRendering
 
 @[expose] public section
 
 /-! # Joins of three and four keyed groups
 
-Reader-to-evaluator locks for rules joining more than two keyed repeatable groups below one parent.
-The model reduces `J3R_DM`, `J3O_DM` and `J4K_DM` to each group's key and one Number; every
-expectation is the error pointer, message type and reference channels both Kernel 31.3.1 engines
-report on the same documents
-([three-group checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-join),
-[gates checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates),
-`runtime`). The documents separate a key every group carries, a key one partner lacks, and a key
-only the partners carry, which binds the error side's unmatched sentinel.
+Reader-to-evaluator replays of every rule of four captured models joining more than two keyed repeatable groups
+below one parent: `J3R_DM` and `J3O_DM` of the
+[three-group capture](../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/MANIFEST.sha256),
+`J4K_DM` of the [gates capture](../../../evidence/kernel-31.3.1/captures/fc14-three-group-gates-2026-11-25/MANIFEST.sha256)
+and `J3P_DM` of the
+[partner-control capture](../../../evidence/kernel-31.3.1/captures/fc14-partner-controls-2026-11-25/MANIFEST.sha256).
+Each request row's messages are compared with both Kernel 31.3.1 engines' by code, error pointer, message type
+and the referenced and fill-to-fix channels. The documents separate a key every group carries, a key one partner
+lacks, a key only the partners carry, which binds the error side's sentinel, and a key only the last partner
+carries, which binds the sentinel on both sides of the pair
+([gates checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates),
+[partner-control checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-partner-controls)).
+The last section renders `J3P_DM`'s partner tokens, whose texts the partner-control capture keeps.
 -/
 
 namespace A12Kernel.Dm.ParallelPartnerJoinLocks
 open Lean
 
-private def keyed (level first : Nat) (name : String) : List FlatFieldDecl := [
-  { id := first, name := "Dept", groupPath := ["Form", name], repeatableScope := [level], policy := { kind := .string } },
-  { id := first + 1, name := "Head", groupPath := ["Form", name], repeatableScope := [level],
-    policy := { kind := .number { scale := 0, signed := true } } }]
+/-- One captured model, request and artifact, as their retained bytes. -/
+private structure Capture where
+  model : String
+  request : String
+  artifact : String
 
-private def groups : List (String × Nat × Nat) :=
-  [("Demand", 10, 1), ("Supply", 20, 3), ("Extra", 30, 5), ("Fourth", 40, 7)]
+private def j3r : Capture := {
+  model := include_str "../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/J3R_DM.json"
+  request := include_str "../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/request-J3R_DM.json"
+  artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/artifact-J3R_DM.json" }
 
-private def model : FlatModel := {
-  fields := groups.flatMap fun (name, level, first) => keyed level first name
-  repeatableGroups := groups.map fun (name, level, first) =>
-    { level, path := ["Form", name], repeatability := some 3, indexField := some first } }
+private def j3o : Capture := {
+  model := include_str "../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/J3O_DM.json"
+  request := include_str "../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/request-J3O_DM.json"
+  artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/artifact-J3O_DM.json" }
 
-private def dm : DmModel := {
-  flat := model, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+private def j4k : Capture := {
+  model := include_str "../../../evidence/kernel-31.3.1/captures/fc14-three-group-gates-2026-11-25/J4K_DM.json"
+  request := include_str "../../../evidence/kernel-31.3.1/captures/fc14-three-group-gates-2026-11-25/request-J4K_DM.json"
+  artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc14-three-group-gates-2026-11-25/artifact-J4K_DM.json" }
 
-private def rule (condition : String) : DmRule := {
-  group := ["Form"], name := "Join", errorCode := "JOIN", severity := "ERROR",
-  errorEntityRelPath := "../Demand/Head", condition }
+private def j3p : Capture := {
+  model := include_str "../../../evidence/kernel-31.3.1/captures/fc14-partner-controls-2026-11-25/J3P_DM.json"
+  request := include_str "../../../evidence/kernel-31.3.1/captures/fc14-partner-controls-2026-11-25/request-J3P_DM.json"
+  artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc14-partner-controls-2026-11-25/artifact-J3P_DM.json" }
 
-private def document (rows : List (String × List (String × String))) : Json :=
-  .mkObj [("Form", .mkObj (rows.map fun (name, keyed) =>
-    (name, .arr (keyed.map fun (key, head) => Json.mkObj [("Dept", .str key), ("Head", .str head)]).toArray)))]
+/-- One message: code, error pointer, type and its sorted referenced and fill-to-fix channels. -/
+private abbrev Finding := String × String × String × List String × List String
+
+private def sortStrings (texts : List String) : List String := texts.mergeSort (compare · · != .gt)
+
+private def sortFindings (findings : List Finding) : List Finding :=
+  findings.mergeSort fun a b => compare (a.1 ++ "@" ++ a.2.1) (b.1 ++ "@" ++ b.2.1) != .gt
 
 private def world : World := { now := { epochMillis := 0 } }
 
-/-- One message: its error pointer, its type and its sorted reference channels. -/
-private structure Finding where
-  pointer : String
-  messageType : String
-  references : ParallelReferenceError ⊕ (List String × List String)
-  deriving DecidableEq
-
-private abbrev Fired := Option (List Finding)
-
-/-- Each message's error pointer, type and sorted reference channels, or none when the rule is not a
-checked join. -/
-private def fired (condition : String) (rows : List (String × List (String × String))) : Fired := do
-  let input ← (readDocument dm (document rows)).toOption
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler model).toOption
+/-- Every authored rule's messages on one document, each rule a checked join; `none` when the document or a
+rule is refused or a rule is not a join. -/
+private def leanFindings (dm : DmModel) (document : Json) : Option (List Finding) := do
+  let input ← (readDocument dm document).toOption
+  if !input.refusals.isEmpty then none
+  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let checked ← (checkDocument prepared "en_US" input.data).toOption
-  let .parallel plan ← (checkValidationRule dm .english (rule condition)).toOption | none
-  let messages ← (runParallelRuleReferences checked plan).toOption
-  let sorted := fun (pointers : List MessagePointer) =>
-    (pointers.map (renderFieldPointer model)).eraseDups.mergeSort (compare · · != .gt)
-  pure (messages.map fun (message, references) =>
-    let observed := observe model message
-    ⟨observed.pointer, observed.messageType, match references with
-      | .ok r => .inr (sorted r.referenced, sorted r.fillToFix)
-      | .error error => .inl error⟩)
+  let perRule ← dm.rules.mapM fun rule => do
+    let .parallel plan ← (checkValidationRule dm .english rule).toOption | none
+    let fired ← (runParallelRuleReferences checked plan).toOption
+    fired.mapM fun (message, references) => do
+      let references ← references.toOption
+      let observed := observe dm.flat message
+      let render := fun pointers => sortStrings (pointers.map (renderFieldPointer dm.flat)).eraseDups
+      pure (observed.code, observed.pointer, observed.messageType, render references.referenced,
+        render references.fillToFix)
+  pure (sortFindings perRule.flatten)
 
-private def filled (names : List String) : String :=
-  " And ".intercalate (names.map fun name => s!"FieldFilled({name}/Head)")
+/-- One artifact row's first-engine messages, `none` unless both engines agree. -/
+private def kernelFindings (row : Json) : Option (List Finding) := do
+  if (row.getObjValAs? Bool "enginesAgree").toOption != some true then none
+  let engines ← (row.getObjValAs? (Array Json) "engines").toOption
+  let engine ← engines[0]?
+  let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
+  let found ← messages.toList.mapM fun message => do
+    let text := fun key => (message.getObjValAs? String key).toOption
+    let texts := fun key => (message.getObjValAs? (List String) key).toOption.map sortStrings
+    pure (← text "code", ← text "field", ← text "type", ← texts "referenced", ← texts "fillToFix")
+  pure (sortFindings found)
 
--- `J3R_DM` and `J3O_DM`: `Demand` keyed A, B, C, `Supply` keyed B, A and `Extra` keyed C, A.
-private def three : List (String × List (String × String)) :=
-  [("Demand", [("A", "1"), ("B", "2"), ("C", "3")]), ("Supply", [("B", "2"), ("A", "1")]),
-    ("Extra", [("C", "3"), ("A", "1")])]
+/-- Per request row: its name and whether Lean's findings equal the Kernel's; `none` when a byte set does not read. -/
+private def agreement (capture : Capture) : Option (List (String × Bool)) := do
+  let dm ← (Json.parse capture.model >>= readModel).toOption
+  let request ← (Json.parse capture.request).toOption
+  let artifact ← (Json.parse capture.artifact).toOption
+  let rows ← (request.getObjValAs? (List Json) "rows").toOption
+  let kernelRows ← (artifact.getObjValAs? (List Json) "rows").toOption
+  (rows.zip kernelRows).mapM fun (row, kernel) => do
+    let name ← (row.getObjValAs? String "name").toOption
+    let document ← (row.getObjVal? "documentInline").toOption
+    pure (name, leanFindings dm document == kernelFindings kernel)
 
-private def matchedA : List String :=
-  ["Form/Demand/Dept", "Form/Demand/Head", "Form/Extra[2]/Dept", "Form/Extra[2]/Head",
-    "Form/Supply[2]/Dept", "Form/Supply[2]/Head"]
+/-- Every row of all four captures agrees: three presences, the three-group list and a pair fire at the keys
+their groups carry; an `Or` of two pairs fires for a key one partner lacks, that partner bound at its sentinel;
+a key only the partners carry, or only the last partner, fires a negative presence of every side lacking it as an
+omission at its sentinel; and a nonrepeatable group's presence beside the join holds where it is filled. -/
+example : [j3r, j3o, j4k, j3p].map agreement =
+    [some [("keys", true)], some [("keys", true)], some [("four", true), ("noFourth", true)],
+      some [("misc", true), ("noMisc", true)]] := by
+  native_decide
 
--- Three presences and the three-group list fire once, at the key every group carries.
-example : fired (filled ["Demand", "Supply", "Extra"]) three =
-    some [⟨"Form/Demand/Head", "VALUE_ERROR", .inr (matchedA, [])⟩] ∧
-  fired "AllGroupsFilled(Demand, Supply, Extra)" three =
-    some [⟨"Form/Demand/Head", "VALUE_ERROR", .inr (matchedA, [])⟩] := by native_decide
+/-- The replay is not vacuous: each capture's first row has messages on both sides of the comparison. -/
+example : [j3r, j3o, j4k, j3p].all fun capture => Id.run do
+    let some dm := (Json.parse capture.model >>= readModel).toOption | return false
+    let some request := (Json.parse capture.request).toOption | return false
+    let some row := (request.getObjValAs? (List Json) "rows").toOption.bind (·.head?) | return false
+    let some document := (row.getObjVal? "documentInline").toOption | return false
+    return (leanFindings dm document).any (!·.isEmpty) := by
+  native_decide
 
--- An `Or` of two pairs fires for a key one partner lacks, that partner bound at its sentinel.
-example : fired s!"({filled ["Demand", "Supply"]}) Or ({filled ["Demand", "Extra"]})" three = some [
-    ⟨"Form/Demand/Head", "VALUE_ERROR", .inr (matchedA, [])⟩,
-    ⟨"Form/Demand[2]/Head", "VALUE_ERROR", .inr (["/Form[1]/Extra[-5]/Dept", "/Form[1]/Extra[-5]/Head",
-      "Form/Demand[2]/Dept", "Form/Demand[2]/Head", "Form/Supply/Dept", "Form/Supply/Head"], [])⟩,
-    ⟨"Form/Demand[3]/Head", "VALUE_ERROR", .inr (["/Form[1]/Supply[-5]/Dept", "/Form[1]/Supply[-5]/Head",
-      "Form/Demand[3]/Dept", "Form/Demand[3]/Head", "Form/Extra/Dept", "Form/Extra/Head"], [])⟩] := by native_decide
+private def renderInputs (dm : DmModel) (document : Document) : ValidationMessageInputs := {
+  fieldName := fun field => {
+    providerResult := none, modelLabel := none
+    debugDisplay := ((dm.flat.fields.find? (·.id == field)).map (·.name)).getD "" }
+  fieldValue := fun cell => {
+    displayValue := document.rawCells cell
+    defaultDisplay := match (dm.flat.fields.find? (·.id == cell.field)).map (·.policy.kind) with
+      | some (FieldKind.number _) => "0"
+      | _ => "" }
+  fieldStoredToken := document.rawCells
+  formPointer := fun _ => "" }
 
--- `J4K_DM`: `Demand` keyed A, B, `Supply` keyed D, A, `Extra` keyed A, D and `Fourth` keyed D, A.
-private def four (withFourth : Bool) : List (String × List (String × String)) :=
-  [("Demand", [("A", "1"), ("B", "2")]), ("Supply", [("D", "4"), ("A", "1")]), ("Extra", [("A", "1"), ("D", "4")])] ++
-    if withFourth then [("Fourth", [("D", "4"), ("A", "1")])] else []
+/-- Every firing's rendered text for the rule `name` of `J3P_DM` on its first request row, in key order. -/
+private def rendered (name : String) : Option (List String) := do
+  let dm ← (Json.parse j3p.model >>= readModel).toOption
+  let request ← (Json.parse j3p.request).toOption
+  let row ← (request.getObjValAs? (List Json) "rows").toOption.bind (·.head?)
+  let documentJson ← (row.getObjVal? "documentInline").toOption
+  let definition ← dm.rules.find? (·.name == name)
+  let (_, template) ← definition.messages.head?
+  let input ← (readDocument dm documentJson).toOption
+  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
+  let checked ← (checkDocument prepared "en_US" input.data).toOption
+  let preliminary ← checked.applyFullIndexPreliminary.toOption
+  let references ← preliminary.messageReferenceInputs.toOption
+  let document := input.data.toDocument
+  let .parallel parallelRule ← (checkValidationRule dm .english definition).toOption | none
+  let checkedTemplate ← (elaborateValidationMessageTemplate dm.flat .english
+    (.parallel parallelRule definition.group) template).toOption
+  let rows ← (parallelRule.evalDocument preliminary preliminary.messageCacheContext.toOption).toOption
+  ((rows.filter fun (fired : ParallelRuleRowOutcome) => fired.outcome.message?.isSome).mapM fun fired =>
+    (checkedTemplate.toRenderPlanAt (fired.row.messageContext document prepared "en_US" (some references))
+      (renderInputs dm document)).map (·.render.text)).toOption
 
-private def missing (fourth : List String) : Finding :=
-  ⟨"/Form[1]/Demand[-5]/Head", "OMISSION_ERROR", .inr (["/Form[1]/Demand[-5]/Dept", "/Form[1]/Demand[-5]/Head",
-    "Form/Extra[2]/Dept", "Form/Extra[2]/Head"] ++ fourth ++ ["Form/Supply/Dept", "Form/Supply/Head"],
-    ["/Form[1]/Demand[-5]/Dept", "/Form[1]/Demand[-5]/Head"])⟩
+/-- A partner's row token renders the partner row the join pairs, `Extra`'s second for key A, and its value the
+cell there; an unmatched partner's Number value renders its format's default, as an unmatched pair side's does. -/
+example : rendered "Tok" = some ["T 2 3."] ∧ rendered "OrVal" = some ["V 3.", "V 0."] := by
+  native_decide
 
--- Four presences fire at the key all four carry; the key only the partners carry binds `Demand`'s
--- sentinel, so its absence fires there as an omission naming the partners' rows.
-example : fired (filled ["Demand", "Supply", "Extra", "Fourth"]) (four true) =
-    some [⟨"Form/Demand/Head", "VALUE_ERROR", .inr (["Form/Demand/Dept", "Form/Demand/Head",
-      "Form/Extra/Dept", "Form/Extra/Head", "Form/Fourth[2]/Dept", "Form/Fourth[2]/Head",
-      "Form/Supply[2]/Dept", "Form/Supply[2]/Head"], [])⟩] ∧
-  fired s!"FieldNotFilled(Demand/Head) And {filled ["Supply", "Extra"]}" (four true) = some [missing []] ∧
-  fired s!"FieldNotFilled(Demand/Head) And {filled ["Supply", "Extra", "Fourth"]}" (four true) =
-    some [missing ["Form/Fourth/Dept", "Form/Fourth/Head"]] := by native_decide
+/-- `F14_DM` of the gates capture: `Demand`, `Supply`, `Extra` and `Fourth` keyed by a String `Dept`, `Coded` by
+a String `Code`, `NumKey` by a Number `Dept`, the unkeyed `Bare`, `Inner` keyed by `Dept` below the unkeyed
+repeatable `Frame`, and `Misc/Deep` keyed by `Dept` below the nonrepeatable `Misc`. -/
+private def f14 : Option DmModel :=
+  (Json.parse (include_str "../../../evidence/kernel-31.3.1/captures/fc14-three-group-gates-2026-11-25/F14_DM.json")
+    >>= readModel).toOption
 
--- Without `Fourth` rows its presence holds of no key, so the rules reading it are silent.
-example : fired (filled ["Demand", "Supply", "Extra", "Fourth"]) (four false) = some [] ∧
-  fired s!"FieldNotFilled(Demand/Head) And {filled ["Supply", "Extra", "Fourth"]}" (four false) = some [] ∧
-  fired s!"FieldNotFilled(Demand/Head) And {filled ["Supply", "Extra"]}" (four false) = some [missing []] := by
+/-- The certificate's answer for `left` and `right` joined beside `partners`: `none` when admitted, else its
+refusal. -/
+private def certificate (left right : List String) (partners : List (List String)) :
+    Option (Option CheckedIndexColumnError) := do
+  let dm ← f14
+  let group := fun (path : List String) => dm.flat.repeatableGroups.find? (·.path == "Form" :: path)
+  let left ← group left
+  let right ← group right
+  let partners ← partners.mapM group
+  pure (match checkParallelIndexGroups dm.flat left right partners with
+    | .ok _ => none
+    | .error error => some error)
+
+/-- The certificate admits keyed partners of the pair's common outer scope, one below a nonrepeatable sibling
+included, and refuses, naming the partner, one keyed under another name or kind, one repeating a joined group,
+one below a repeatable frame, and any partner beside a framed pair; an unkeyed partner has no index. -/
+example :
+    [certificate ["Demand"] ["Supply"] [["Extra"]], certificate ["Demand"] ["Supply"] [["Extra"], ["Fourth"]],
+      certificate ["Demand"] ["Supply"] [["Misc", "Deep"]]] = [some none, some none, some none] ∧
+    [certificate ["Demand"] ["Supply"] [["Coded"], ["Extra"]], certificate ["Demand"] ["Supply"] [["NumKey"]],
+      certificate ["Demand"] ["Supply"] [["Supply"]], certificate ["Demand"] ["Supply"] [["Frame", "Inner"]],
+      certificate ["Demand"] ["Frame", "Inner"] [["Extra"]]] =
+      [some (some (.incompatibleGroups ["Form", "Demand"] ["Form", "Coded"])),
+       some (some (.incompatibleGroups ["Form", "Demand"] ["Form", "NumKey"])),
+       some (some (.incompatibleGroups ["Form", "Demand"] ["Form", "Supply"])),
+       some (some (.incompatibleGroups ["Form", "Demand"] ["Form", "Frame", "Inner"])),
+       some (some (.incompatibleGroups ["Form", "Demand"] ["Form", "Extra"]))] ∧
+    certificate ["Demand"] ["Supply"] [["Bare"]] = some (some (.missingIndexField ["Form", "Bare"])) := by
+  native_decide
+
+/-- `D14_DM` adds `Dang`, nominating an index field it does not declare. The Kernel reports the model's own
+declaration class beside `AllGroupsFilled(Demand, Supply, Extra)` and nothing for the rule, which Lean admits
+(gates capture, row `d0`, which the rule-check projection defers since it checks the rule alone). -/
+private def d0 : DmRule := {
+  group := ["Form"], name := "d0", errorCode := "d0", severity := "ERROR", errorEntityRelPath := "../Demand/Head"
+  condition := "AllGroupsFilled(Demand, Supply, Extra)" }
+
+example :
+    ((Json.parse (include_str "../../../evidence/kernel-31.3.1/captures/fc14-three-group-gates-2026-11-25/D14_DM.json")
+      >>= readModel).toOption.map fun dm => (checkValidationRule dm .english d0).isOk) = some true := by
   native_decide
 
 end A12Kernel.Dm.ParallelPartnerJoinLocks

@@ -1,0 +1,48 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "229c76a619d0143f5fa5b04f1a26714eb21979cfc49814aa66ced709b9eb088c",
+  "observations" : [ {
+    "id" : "r2",
+    "inputHash" : "6a6f4fd835c1e5213e44c83221ffe3015961087bc12140b8c6908fe1937c8efd",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_PARALLEL_ITERATION_NOT_ALLOWED" ]
+  }, {
+    "id" : "f3",
+    "inputHash" : "12da00927c29054ca058f582a419f4ff8ecfcbe73f57f69891b571caa56dea7a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "z1",
+    "inputHash" : "e59870848e20f5a4ae7d6dab6e32df2bfa8c88cf347920bedf89a053ff000c26",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tk1",
+    "inputHash" : "ed997b2137efe1d2eed0e19845d5d60a163e6b8588306bc30a13178daec1810c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tk2",
+    "inputHash" : "36064e697216c30436170a6d22cdeb23871dce40dfef4471af33691651dd482c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "tk3",
+    "inputHash" : "b306d8633b63af58f060173e39e92be07bb36e6a8966382ffbe3d444d220499b",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "INVALID_USE_OF_ITERATION_PARAM" ]
+  } ]
+}

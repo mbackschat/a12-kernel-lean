@@ -1,0 +1,421 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "J3P_DM.json",
+  "locale": "en_US",
+  "clock": "2026-11-25T12:00:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "misc",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "GroupsMisc",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Detail/Memo",
+        "Form/Demand/Head",
+        "Form/Demand/Kind",
+        "Form/Demand/Note",
+        "Form/Demand/Pack/Label",
+        "Form/Demand/Rate",
+        "Form/Misc/Memo",
+        "Form/Supply/Dept",
+        "Form/Supply/Head",
+        "Form/Supply/Kind",
+        "Form/Supply/Note",
+        "Form/Supply/Rate"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "GroupsMisc",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Detail/Memo",
+        "Form/Demand[2]/Head",
+        "Form/Demand[2]/Kind",
+        "Form/Demand[2]/Note",
+        "Form/Demand[2]/Pack/Label",
+        "Form/Demand[2]/Rate",
+        "Form/Misc/Memo",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head",
+        "Form/Supply[2]/Kind",
+        "Form/Supply[2]/Note",
+        "Form/Supply[2]/Rate"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Only3",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head"
+       ]
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 0.",
+       "referenced": [
+        "/Form[1]/Extra[-5]/Dept",
+        "/Form[1]/Extra[-5]/Head",
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Tok",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "T 2 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "GroupsMisc",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Detail/Memo",
+        "Form/Demand/Head",
+        "Form/Demand/Kind",
+        "Form/Demand/Note",
+        "Form/Demand/Pack/Label",
+        "Form/Demand/Rate",
+        "Form/Misc/Memo",
+        "Form/Supply/Dept",
+        "Form/Supply/Head",
+        "Form/Supply/Kind",
+        "Form/Supply/Note",
+        "Form/Supply/Rate"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "GroupsMisc",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Detail/Memo",
+        "Form/Demand[2]/Head",
+        "Form/Demand[2]/Kind",
+        "Form/Demand[2]/Note",
+        "Form/Demand[2]/Pack/Label",
+        "Form/Demand[2]/Rate",
+        "Form/Misc/Memo",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head",
+        "Form/Supply[2]/Kind",
+        "Form/Supply[2]/Note",
+        "Form/Supply[2]/Rate"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Only3",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head"
+       ]
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 0.",
+       "referenced": [
+        "/Form[1]/Extra[-5]/Dept",
+        "/Form[1]/Extra[-5]/Head",
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Tok",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "T 2 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "noMisc",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Only3",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head"
+       ]
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 0.",
+       "referenced": [
+        "/Form[1]/Extra[-5]/Dept",
+        "/Form[1]/Extra[-5]/Head",
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Tok",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "T 2 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Only3",
+       "field": "/Form[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "Check.",
+       "referenced": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head"
+       ],
+       "fillToFix": [
+        "/Form[1]/Demand[-5]/Dept",
+        "/Form[1]/Demand[-5]/Head",
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head"
+       ]
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrVal",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "V 0.",
+       "referenced": [
+        "/Form[1]/Extra[-5]/Dept",
+        "/Form[1]/Extra[-5]/Head",
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Tok",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "T 2 3.",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

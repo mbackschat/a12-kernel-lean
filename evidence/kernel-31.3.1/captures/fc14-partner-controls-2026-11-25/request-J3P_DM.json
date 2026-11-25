@@ -1,0 +1,89 @@
+{
+ "model": "J3P_DM.json",
+ "clock": "2026-11-25T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "misc",
+   "documentInline": {
+    "Form": {
+     "Plan": "Q",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      }
+     ],
+     "Extra": [
+      {
+       "Dept": "E",
+       "Head": "5"
+      },
+      {
+       "Dept": "A",
+       "Head": "3"
+      }
+     ],
+     "Misc": {
+      "Memo": "m"
+     }
+    }
+   }
+  },
+  {
+   "name": "noMisc",
+   "documentInline": {
+    "Form": {
+     "Plan": "Q",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      }
+     ],
+     "Extra": [
+      {
+       "Dept": "E",
+       "Head": "5"
+      },
+      {
+       "Dept": "A",
+       "Head": "3"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

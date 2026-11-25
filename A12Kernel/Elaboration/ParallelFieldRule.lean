@@ -330,9 +330,11 @@ def admitted (pair : CheckedParallelFieldPair model) (suppress : Bool)
       let scope := model.repeatableScopeForGroupPath reference.path
       model.hasGroupPath reference.path && reference.boundRepeatableScope == scope &&
         (pair.anchoredSides.any (fun side => side.1.path.isPrefixOf reference.path && pair.sideBinds side scope) ||
-         -- A group outside every joined one whose levels the common outer row binds, an ancestor or a
-         -- nonrepeatable sibling, reads at that row as its fields do: `AllGroupsFilled(Demand, Supply, Misc)`
-         -- is admitted ([three-group checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-three-group-join), `x2`).
+         -- A group outside every joined one whose repeatable levels the common outer row binds reads at that
+         -- row as its fields do: `AllGroupsFilled(Demand, Supply, Misc)` is admitted and holds at each joined
+         -- row where the nonrepeatable `Misc` is filled
+         -- ([partner-control checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-partner-controls),
+         -- `GroupsMisc`); a group in another branch is unmeasured.
          (!pair.inJoined reference.path && scope.isPrefixOf (match pair.groups.outerScopePlan with
            | .common common | .framed _ common _ => common)) ||
          -- An error group's own presence reads each of its rows inside the joined row (`t8`).
@@ -722,7 +724,7 @@ def checkParallelFieldRule (model : FlatModel) [FlatModel.Validity model]
   if hTarget : condition.errorTargetRefusal pair = none then
     if h : condition.admitted pair suppressExactScaleWarning = true then
       pure { pair, condition, suppressExactScaleWarning, errorTargetAllowed := hTarget, admitted := h }
-    -- A tree whose leaves are admitted and reach both sides but whose iteration is unguarded draws the
+    -- A tree whose leaves are admitted and reach every joined side but whose iteration is unguarded draws the
     -- Kernel's parallel-iteration class (`FieldNotFilled(L) And FieldNotFilled(M)`, a pair `Or` a custom
     -- leaf; `IterationNotValidVisitor`). Other incoherence keeps no class.
     else if condition.allLeaves (ParallelFieldLeaf.admitted pair suppressExactScaleWarning) &&

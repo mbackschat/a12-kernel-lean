@@ -402,9 +402,11 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   if 1 < errorGroups.length then
     if candidates.isEmpty then refuse "ParallelRule" "one indexed error ancestor required"
     refuse "ParallelRule" KernelStaticDiagnostic.multipleIndexFields.kernelCode
-  -- Further keyed groups join beside the pair, in read order
-  -- ([gates checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates)); two on
-  -- one chain are an operand keyed twice, which no join holds.
+  -- Further keyed groups join beside the pair as partners
+  -- ([gates checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates)), ordered as
+  -- `reached` lists them, the field reads' groups before the group operands'; the order picks which group is the
+  -- pair's partner side and gates nothing, the walk above raising every class. Two on one chain are an operand
+  -- keyed twice, which no join holds.
   let candidate :: partners := candidates
     | refuse "ParallelRule" "one opposite indexed group required"
   if candidates.any fun outer => candidates.any fun inner => inner.path != outer.path && outer.path.isPrefixOf inner.path then

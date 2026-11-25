@@ -1,0 +1,104 @@
+[
+ {
+  "id": "r2",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "r2",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head) And RepetitionNotUnique(Extra/Note)",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "f3",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "f3",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Extra*/Rate) > 0",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "z1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "z1",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldNotFilled(Demand/Head) And FieldNotFilled(Supply/Head) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=Check."
+  ]
+ },
+ {
+  "id": "tk1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "tk1",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=T $#/Form/Extra$ $/Form/Extra/Head.value$."
+  ]
+ },
+ {
+  "id": "tk2",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "tk2",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "(FieldFilled(Demand/Head) And FieldFilled(Supply/Head)) Or (FieldFilled(Demand/Head) And FieldFilled(Extra/Head))",
+   "--message",
+   "en_US=V $/Form/Extra/Head.value$."
+  ]
+ },
+ {
+  "id": "tk3",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "tk3",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "(FieldFilled(Demand/Head) And FieldFilled(Supply/Head)) Or (FieldFilled(Demand/Head) And FieldFilled(Extra/Head))",
+   "--message",
+   "en_US=R $#/Form/Extra$."
+  ]
+ }
+]

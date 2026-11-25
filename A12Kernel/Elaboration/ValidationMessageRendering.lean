@@ -132,14 +132,15 @@ rule `LM1`); its suffixed forms are refused at authoring. -/
 
 end ValidationMessageRowContext
 
-/-- The environment a parallel firing renders its message at: both joined rows' bindings, so a read
-of the partner group renders the joined row rather than the firing row's coordinate
+/-- The environment a parallel firing renders its message at: every joined row's bindings, so a read
+of a partner group renders the joined row rather than the firing row's coordinate
 ([checkpoint](../../docs/sources/message-parameter-rendering-probes.md#src-message-parameter-rows-k15), rule
-`RPar`). The two sides share their outer frame, whose binding is kept once. A side the join leaves
+`RPar`; [partner-control checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-partner-controls),
+`Tok`). The sides share their outer frame, whose binding is kept once. A side the join leaves
 missing binds nothing; `absentLevels` names its level so that a read of it renders an absent cell rather
 than that level's first row. -/
 def ResolvedParallelIndexRow.messageEnvironment (row : ResolvedParallelIndexRow) : Env :=
-  (row.left.environment.toList ++ row.right.environment.toList).foldl
+  (row.sides.flatMap (·.environment.toList)).foldl
     (fun bound side => bound ++ side.filter fun (level, _) => !bound.any (·.1 == level)) []
 
 /-- The level of each side for which no row carries the joined key. On kernel 31.1.1 a value read there renders
@@ -149,7 +150,7 @@ and category render empty, under both strategies
 whose key is duplicated or unavailable also binds no row but is not absent: neither is measured, and it keeps
 the unbound level's first-row reading. -/
 def ResolvedParallelIndexRow.absentLevels (row : ResolvedParallelIndexRow) : List RepeatableLevel :=
-  [row.left, row.right].filterMap fun side =>
+  row.sides.filterMap fun side =>
     if side.environment.isNone && !side.duplicatePointer && side.unavailableKey.isNone then some side.group.level
     else none
 

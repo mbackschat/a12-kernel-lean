@@ -7,7 +7,7 @@ public import A12Kernel.Elaboration.ValidationCondition.Omission
 
 /-! # Message references of a fired parallel field-pair row
 
-A fired row's reference channels are the condition's structural inventory, independent of cell values (spec/01, spec/07), plus the index field of every joined side the inventory reads. Each joined side's fields point at that side's matched row, the unknown joined level when the side is unmatched, or the cache row of a duplicate key; fields outside both joined groups point through the outer environment.
+A fired row's reference channels are the condition's structural inventory, independent of cell values (spec/01, spec/07), plus the index field of every joined side the inventory reads. Each joined side's fields point at that side's matched row, the unknown joined level when the side is unmatched, or the cache row of a duplicate key; fields outside every joined group point through the outer environment.
 
 A group operand expands by the ordinary depth rule: a group above the joined groups wildcards every joined level through the outer environment, and a group at or below one keeps the joined row and wildcards each repeatable level inside it (`parallel-group-references-2026-10-13`).
 -/
