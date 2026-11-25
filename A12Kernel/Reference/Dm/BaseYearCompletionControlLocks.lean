@@ -8,7 +8,8 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 /-! # Separating controls for Base Year reads outside 1 to 9999 (FC2c)
 
 The [controls capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/MANIFEST.sha256)
-holds six models under UTC, each turning on one Base Year reader the
+and the [separators capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/MANIFEST.sha256)
+hold nine models under UTC, each turning on one Base Year reader the
 [completion](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/MANIFEST.sha256),
 [bound routes](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/MANIFEST.sha256)
 and [date readers](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/MANIFEST.sha256)
@@ -22,6 +23,9 @@ captures measure, run at the request clock `2026-11-18T12:00:00.700Z` with `Full
 | CdMo | -1 | `Full` required, `FieldFilled(Full) And DifferenceInMonths(StartOfDateRange(BaseYear), Full) < 0` | none: the bound faults when the difference reads it, where its date would make the difference positive |
 | CdSh | -1 | `Full` required, `FieldFilled(Full) And AddDays(Full, DayFromDate(StartOfDateRange(BaseYear))) < [Full]` | none: the shift amount's bound faults, where its day 1 would leave the comparison false |
 | CdNc | -1 | `N` required, `N` computed as `DifferenceInMonths(StartOfDateRange(BaseYear), Full)` | none: the generated rule faults wherever `N` is filled, `Full` empty too |
+| CdYd | -1 | `Full` and `N` required, `Full` fixed to `15.06.2000`, `N` computed as `DifferenceInYears(BaseYear, Full)` | `Full=2000-06-15,N=2001`: the date-typed `BaseYear` is the signed year -1, not its year of era 2 |
+| CdPre | -1 | `N` required, `N` computed as 1 under `[Full] > EndOfDateRange(BaseYear)` | none: the precondition's bound faults wherever `N` is filled, `Full` empty too |
+| CdDm0 | 0 | `Full` required, `FieldFilled(Full) And Date("15", "6") < [Full]` | every filled `Full`: under Base Year 0 the two-argument Date is no date, as a constructed year 0 is |
 
 A removal model drops one member of a contradictory control; each accepts a listed document, so every
 member belongs to its control's explanation. -/
@@ -86,7 +90,35 @@ private def controls : List (String × Capture) := [
   ("CdNc-noCN",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/CdNc-noCN.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/request-CdNc-noCN.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/artifact-CdNc-noCN.json" })]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/artifact-CdNc-noCN.json" }),
+  ("CdYd",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdYd.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdYd.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdYd.json" }),
+  ("CdPre",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdPre.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdPre.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdPre.json" }),
+  ("CdPre-noReqN",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdPre-noReqN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdPre-noReqN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdPre-noReqN.json" }),
+  ("CdPre-noCN",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdPre-noCN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdPre-noCN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdPre-noCN.json" }),
+  ("CdDm0",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdDm0.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdDm0.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdDm0.json" }),
+  ("CdDm0-noReqFull",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdDm0-noReqFull.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdDm0-noReqFull.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdDm0-noReqFull.json" }),
+  ("CdDm0-noR",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdDm0-noR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdDm0-noR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdDm0-noR.json" })]
 
 /-- Per control, the rows whose Kernel run reports no message, `none` where Lean's codes differ from the
 Kernel's on any row. -/
@@ -112,7 +144,15 @@ example : controls.map (fun (name, c) => (name, accepted c)) = [
     ("CdSh-noR", ["Full=2000-06-15"]),
     ("CdNc", []),
     ("CdNc-noReqN", ["empty", "Full=2000-06-15"]),
-    ("CdNc-noCN", ["N=0", "N=24017", "Full=2000-06-15,N=0", "Full=2000-06-15,N=24017"])].map
+    ("CdNc-noCN", ["N=0", "N=24017", "Full=2000-06-15,N=0", "Full=2000-06-15,N=24017"]),
+    ("CdYd", ["Full=2000-06-15,N=2001"]),
+    ("CdPre", []),
+    ("CdPre-noReqN", ["empty", "Full=2000-06-15", "Full=2000-06-16"]),
+    ("CdPre-noCN", ["N=1", "N=1998", "N=2001", "Full=2000-06-15,N=1", "Full=2000-06-15,N=1998",
+      "Full=2000-06-15,N=2001", "Full=2000-06-16,N=1", "Full=2000-06-16,N=1998", "Full=2000-06-16,N=2001"]),
+    ("CdDm0", ["Full=2000-06-15", "Full=2000-06-16"]),
+    ("CdDm0-noReqFull", ["empty", "Full=2000-06-15", "Full=2000-06-16"]),
+    ("CdDm0-noR", ["Full=2000-06-15", "Full=2000-06-16"])].map
       fun (name, rows) => (name, some rows) := by
   native_decide
 

@@ -1,0 +1,49 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CdYd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdPre-noReqN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdPre-noCN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdDm0.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdDm0-noReqFull.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdDm0-noR.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

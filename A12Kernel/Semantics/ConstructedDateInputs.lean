@@ -266,12 +266,13 @@ def ResolvedConstructedDateComponents.sources (source : ResolvedConstructedDateC
     | .centuryAndShortYear century shortYear => [century, shortYear]
 
 /-- The calendar reality of a label: an authored year needs the positive era, while a completed Base Year
-within the runtime calendar is a proleptic year of any sign, below year 1 too, whose Gregorian leap
-pattern repeats every 400 years
-([completion](../../docs/sources/kernel-31-calibration-probes.md#src-fc2c-base-year-completion)). -/
+within the runtime calendar is a proleptic year of either sign, below year 1 too, whose Gregorian leap
+pattern repeats every 400 years. Year 0 stays unreal, as a constructed year 0 is: under Base Year 0 the
+two-argument Date is no date where under -1 it completes
+([separators](../../docs/sources/kernel-31-calibration-probes.md#src-fc2c-base-year-separators)). -/
 def ResolvedConstructedDateYear.isReal : ResolvedConstructedDateYear Source → DateParts → Bool
   | .baseYear year, parts =>
-      if baseYearIsDate year then DateParts.isReal { parts with year := parts.year % 400 + 400 }
+      if baseYearIsDate year && year != 0 then DateParts.isReal { parts with year := parts.year % 400 + 400 }
       else DateParts.isReal parts
   | _, parts => DateParts.isReal parts
 
