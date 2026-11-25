@@ -79,7 +79,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - a computed operand's value read as empty, as UNKNOWN or as poison in the second operand position only, and its clean no value read as poison or as UNKNOWN in the second position only;
    - from a row's table, one operand read at that row only and the other over every row, or that row's product added twice.
 
-   Beyond the list, each assumed alike, **unverified**, as the contract's `measured` states: a stored zero or negative factor, a present-empty cell, read as 0 by spec/07 §3.8, on which `SpNoneT`'s `selected(2)`, every "no" `aborts` answer and the present-empty kill above rest, `R` beyond two slots, the same field as both operands, a computed operand holding a value in some rows and none in others, a result past a lower bound, a target of a larger scale than the product's, and every placement but the root's tables and operations and the preconditions and one operation in `R`'s rows.
+   Beyond the list, each assumed alike, **unverified**, as the contract's `measured` states: a stored zero or negative factor, a present-empty cell, read as 0 by spec/07 §3.8, on which `SpNoneT`'s `selected(2)`, every "no" `aborts` answer and the present-empty kill above rest, `R` beyond two slots, the same field as both operands, a computed operand holding a value in some rows and none in others, a result past a lower bound, a target of a larger scale than the product's, every arithmetic position but `-` in a comparison side in `R`'s rows, and every placement but the root's tables and operations and the preconditions and one operation in `R`'s rows.
 
 ## Handback
 
