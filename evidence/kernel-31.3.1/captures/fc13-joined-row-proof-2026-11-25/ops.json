@@ -1,0 +1,376 @@
+[
+ {
+  "id": "u1td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u1td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Note For \"a\") And [Demand/Head] > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u1ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u1ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Note For \"a\") And [Demand/Head] > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u2td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u2td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "GroupFilled(Demand/Detail) And [Demand/Head] > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u2ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u2ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "GroupFilled(Demand/Detail) And [Demand/Head] > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u3td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u3td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u3ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u3ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u4td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u4td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u4ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u4ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u5td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u5td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u5ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u5ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u6td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u6td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u6ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u6ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u7td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u7td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u7ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u7ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u8td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u8td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u8ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u8ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "u9td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u9td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "u9ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "u9ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "c12td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "c12td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "c12ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "c12ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "c11td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "c11td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldsNotCollectivelyFilled(Demand/Head, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "c11ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "c11ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldsNotCollectivelyFilled(Demand/Head, Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ }
+]

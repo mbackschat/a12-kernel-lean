@@ -259,6 +259,25 @@ private def residualRows : List (String × String × String × Bool × Option St
   -- Peer row R12, measured on its shop carrier ([Letter I](../../../docs/sources/inbound-handbacks.md#src-inbound-2026-11-05d)).
   ("r12td", r12, "$#/Form/Demand$", false, none),
   ("r12ts", r12, "$#/Form/Supply$", false, none),
+  -- Kernel 31.3.1 rows of the [unmeasured-forms capture](../../../evidence/kernel-31.3.1/captures/fc13-joined-row-proof-2026-11-25/).
+  ("u1td", "FieldFilled(Demand/Note For \"a\") And [Demand/Head] > 0 And FieldFilled(Supply/Head)", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("u1ts", "FieldFilled(Demand/Note For \"a\") And [Demand/Head] > 0 And FieldFilled(Supply/Head)", "$#/Form/Supply$", false, none),
+  ("u2td", "GroupFilled(Demand/Detail) And [Demand/Head] > 0 And FieldFilled(Supply/Head)", "$#/Form/Demand$", false, none),
+  ("u2ts", "GroupFilled(Demand/Detail) And [Demand/Head] > 0 And FieldFilled(Supply/Head)", "$#/Form/Supply$", false, none),
+  ("u3td", "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Demand$", false, none),
+  ("u3ts", "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Supply$", false, none),
+  ("u4td", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind) And FieldFilled(Supply/Head)", "$#/Form/Demand$", false, none),
+  ("u4ts", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Demand/Kind) And FieldFilled(Supply/Head)", "$#/Form/Supply$", false, none),
+  ("u5td", "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)", "$#/Form/Demand$", false, none),
+  ("u5ts", "AllFieldsFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)", "$#/Form/Supply$", false, none),
+  ("u6td", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Supply/Head)", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("u6ts", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Supply/Head)", "$#/Form/Supply$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("u7td", "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)", "$#/Form/Demand$", false, none),
+  ("u7ts", "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate) And FieldFilled(Supply/Head)", "$#/Form/Supply$", false, none),
+  ("u8td", "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("u8ts", "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Supply$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("u9td", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  ("u9ts", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Supply$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
   -- Two peer rows of the KF546 correction (Letter I §4), re-expressed on this carrier: the keyed
   -- `FieldNotFilled`, which guards nothing (`k4ka`), stands in for the peer's unkeyed conjunct so that no conjunct
   -- iterates `Demand`, and the outside operand is the root field `Plan`, outside `Demand` as the peer's is outside
@@ -276,8 +295,9 @@ private def ruleClass (condition : String) : Option String :=
       | .error refusal => some (refusal.kernelClass?.getD "unclassed")
     | _ => some "not one rule"
 
-/-- Every residual row agrees with the Kernel: three-operand calls across both sides or inside one prove as
-two-operand ones do, a deeper presence proves, a literal comparison, a mixed `MoreThanOneFieldFilled`,
+/-- Every residual row agrees with the Kernel: three- and four-operand calls across both sides or inside one
+prove as two-operand ones do, a keyed operand inside a joined group proves nothing, a `GroupFilled` of a
+nonrepeatable group below it proves, a deeper presence proves, a literal comparison, a mixed `MoreThanOneFieldFilled`,
 `GroupNotFilled` and a starred operand do not, an `Or` whose every arm proves admits, the relative and
 `$#RuleGroup$` spellings are gated alike, `AllGroupsFilled` and `AtLeastOneGroupFilled` over the joined groups
 are admitted as the conjunction and disjunction of their presences, as are the peer's `AtLeastOneGroupFilled` over

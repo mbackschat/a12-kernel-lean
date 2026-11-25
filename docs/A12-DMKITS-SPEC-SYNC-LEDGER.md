@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-04"></a>
+### SPEC-2026-11-25-04 — A joined-row proof: a keyed operand proves nothing, a nested nonrepeatable presence proves, and four operands count as two
+
+- `status`: pending
+- `canonical`: [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
+- `delta`: a keyed operand inside a joined group proves no row; a `GroupFilled` of a nonrepeatable group below it proves; calls of three or four operands are judged as over two in every measured form, an `AtLeastOneFieldFilled` or `MoreThanOneFieldFilled` across both groups proving neither row.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [unmeasured-forms checkpoint](sources/message-parameter-rendering-probes.md#src-joined-row-unmeasured-forms).
+- `acceptance`: a12-dmkits' rule check agrees with the capture's 22 rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-03"></a>
 ### SPEC-2026-11-25-03 — Hint lists and Enumeration labels match locales by parsed identity, and an undeclared locale's parameter needs one declared spelling
 
