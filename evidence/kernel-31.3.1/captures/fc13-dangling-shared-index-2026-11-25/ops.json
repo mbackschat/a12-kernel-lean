@@ -1,0 +1,62 @@
+[
+ {
+  "id": "j1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "J1",
+   "--field",
+   "/Et/Rows/Note",
+   "--group",
+   "/Et/Rows",
+   "--condition",
+   "FieldFilled(/Et/Rows/Note) And FieldFilled(/Et/Side/Val)"
+  ]
+ },
+ {
+  "id": "j2",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "J2",
+   "--field",
+   "/Et/Rows/Note",
+   "--group",
+   "/Et/Rows",
+   "--condition",
+   "FieldFilled(/Et/Rows/Note) And [/Et/Side/Key] > 0"
+  ]
+ },
+ {
+  "id": "j3",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "J3",
+   "--field",
+   "/Et/Side/Val",
+   "--group",
+   "/Et/Side",
+   "--condition",
+   "FieldFilled(/Et/Side/Val) And FieldFilled(/Et/Rows/Note)"
+  ]
+ },
+ {
+  "id": "j4",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "J4",
+   "--field",
+   "/Et/Rows/Note",
+   "--group",
+   "/Et/Rows",
+   "--condition",
+   "FieldFilled(/Et/Rows/Note)"
+  ]
+ }
+]

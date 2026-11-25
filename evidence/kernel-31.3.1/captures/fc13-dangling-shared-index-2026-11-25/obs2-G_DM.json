@@ -1,0 +1,30 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "8cafe59a283a6eb84f509f5202781533d1ac549fdb5612116cf4963df319272c",
+  "observations" : [ {
+    "id" : "e1",
+    "inputHash" : "6134828069b1622abca0b0788414756f740858e51764482cce94fc03c1310f45",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_INDEX_FIELD", "MVK_MULTIPLE_INDEX_FIELDS" ]
+  }, {
+    "id" : "g1",
+    "inputHash" : "c63bb4602e04542e35a5d4305b5151b7fecf4e8992307e6c3bb20515eb09bec6",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_INDEX_FIELD", "MVK_MULTIPLE_INDEX_FIELDS" ]
+  }, {
+    "id" : "g2",
+    "inputHash" : "fde68d84fbbe8a778a18f08d18148f31f56202c0795f79548244f1f64bce1155",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_INVALID_INDEX_FIELD" ]
+  } ]
+}

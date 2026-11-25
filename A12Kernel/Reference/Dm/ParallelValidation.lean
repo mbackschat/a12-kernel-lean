@@ -374,7 +374,10 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
     (errorGroupTarget : Option GroupPath) (condition : ConditionTree PairSyntaxLeaf) :
     Lowering (FieldId × FieldId) := do
   let errorDeclaration ← elaborated "ParallelRule" (model.lookupUniqueId errorField)
-  let errorGroups := model.indexedAncestorGroups errorDeclaration
+  -- The walk counts a nomination naming no child as an index group, so the error side's groups are its
+  -- declaring ancestors: a dangling one beside a resolved one, inner or outer, draws the two-groups class as
+  -- its resolved twin does (fc13-dangling-shared-index-2026-11-25, `D_DM` `j1`–`j3`, `E_DM` `e1`, `G_DM` `g1`).
+  let errorGroups := (model.groupsAbove errorDeclaration.groupPath).filter model.declaresIndex
   let some errorGroup := errorGroups.getLast? | refuse "ParallelRule" "one indexed error ancestor required"
   let fields := (pairReferences condition).eraseDups
   let declarations ← fields.mapM fun field => elaborated "ParallelRule" (model.lookupUniqueId field)

@@ -1,0 +1,115 @@
+{
+ "header": {
+  "id": "N_DM",
+  "modelType": "document",
+  "modelVersion": "29.4.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ]
+ },
+ "content": {
+  "modelInfo": {
+   "name": "N_DM"
+  },
+  "modelConfig": {
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Et",
+     "name": "Et",
+     "Group": {
+      "repeatability": 5,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Et/Id",
+        "name": "Id",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Et/Rows",
+        "name": "Rows",
+        "Group": {
+         "repeatability": 5,
+         "indexFieldName": "Key",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Et/Rows/Key",
+           "name": "Key",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Et/Rows/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Et/Side",
+        "name": "Side",
+        "Group": {
+         "repeatability": 5,
+         "indexFieldName": "Key",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Et/Side/Key",
+           "name": "Key",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Et/Side/Val",
+           "name": "Val",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

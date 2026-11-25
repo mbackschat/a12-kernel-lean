@@ -1,0 +1,36 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "c75b8a66379556244fb9cd08940613a5983f304fa2f7b3f4f868321440519ea7",
+  "observations" : [ {
+    "id" : "j1",
+    "inputHash" : "74cab027a9bd7c9d4aa9f0d6ff04c20c616ee4c5a022a18b9a05ba604fd52a9c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "j2",
+    "inputHash" : "a17f209fe16ec215a290ac675967ee59c4a5f39e3e7c8b9b1ec5e72998a24bd6",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "j3",
+    "inputHash" : "850a6c2703b5733f216d8fc90d81bce674a9c288e19543246e55647aecd80508",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "j4",
+    "inputHash" : "df3cd24acb016b5730039495ce40234482c1b0ef995bfb5aeb0e420b74c2b5ec",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ "RK_INVERTED_REQUIREDNESS" ]
+  } ]
+}

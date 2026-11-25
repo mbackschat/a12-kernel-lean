@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-06"></a>
+### SPEC-2026-11-25-06 — A dangling index nomination counts as a second index group on a join's error side
+
+- `status`: pending
+- `canonical`: [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s unresolved-nomination paragraph.
+- `delta`: a nomination naming no child, beside a keyed group on the error side's chain, above or below it, makes a join draw `MVK_MULTIPLE_INDEX_FIELDS`, for a field and a group target alike.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [dangling shared-index checkpoint](sources/model-structure-and-declaration-probes.md#src-dangling-shared-index).
+- `acceptance`: a12-dmkits' rule check agrees with the capture's rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-05"></a>
 ### SPEC-2026-11-25-05 — `AtLeastOneDateRangeOverlaps` takes one operand and an `In` list
 

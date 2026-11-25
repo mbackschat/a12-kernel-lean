@@ -68,4 +68,47 @@ example :
     ruleClass "Key" ["Et"] "../Rows/Note" "RepetitionNotUnique(Rows/Key, Side/Key)" = some "MVK_NOT_IN_SAME_PATH" := by
   native_decide
 
+/-- The admission of a rule over one of the [shared-index capture](../../../evidence/kernel-31.3.1/captures/fc13-dangling-shared-index-2026-11-25/)'s
+models, `none` when admitted, else its class or `"unclassed"`. -/
+private def sharedClass (json : String) (group : List String) (errorPath condition : String) : Option String :=
+  match Json.parse json >>= readModel with
+  | .error _ => some "no model"
+  | .ok dm =>
+      let rule : DmRule := { group, name := "R", severity := "ERROR", errorCode := "R", condition
+                             errorEntityRelPath := errorPath }
+      match checkValidationRule dm .english rule with
+      | .ok _ => none
+      | .error refusal => some (refusal.kernelClass?.getD "unclassed")
+
+/-- A repeatable `Et` above the keyed `Rows` and `Side` nominating `Nokey`, which names none of its children
+(`D_DM`), counts as a second index group above either joined side as its resolved twin nominating `Id`
+(`R_DM`) does, so the join draws the two-groups class on kernel 31.3.1; with no nomination (`N_DM`) it is
+admitted, and a rule reading `Rows` alone joins nothing. -/
+example :
+    let d := include_str "../../../evidence/kernel-31.3.1/captures/fc13-dangling-shared-index-2026-11-25/D_DM.json"
+    let r := include_str "../../../evidence/kernel-31.3.1/captures/fc13-dangling-shared-index-2026-11-25/R_DM.json"
+    let n := include_str "../../../evidence/kernel-31.3.1/captures/fc13-dangling-shared-index-2026-11-25/N_DM.json"
+    let join := "FieldFilled(/Et/Rows/Note) And FieldFilled(/Et/Side/Val)"
+    [d, r, n].map (fun m =>
+      [sharedClass m ["Et", "Rows"] "../Note" join,
+       sharedClass m ["Et", "Rows"] "../Note" "FieldFilled(/Et/Rows/Note) And [/Et/Side/Key] > 0",
+       sharedClass m ["Et", "Side"] "../Val" "FieldFilled(/Et/Side/Val) And FieldFilled(/Et/Rows/Note)",
+       sharedClass m ["Et", "Rows"] "../Note" "FieldFilled(/Et/Rows/Note)"]) =
+      [List.replicate 3 (some "MVK_MULTIPLE_INDEX_FIELDS") ++ [none],
+       List.replicate 3 (some "MVK_MULTIPLE_INDEX_FIELDS") ++ [none],
+       List.replicate 4 none] := by
+  native_decide
+
+/-- A dangling `Rows` below an `Et` resolved on `Id` (`E_DM`) draws the class too, and so does a group target
+`Rows/Sub` below the dangling `Et` of `D_DM` (`G_DM`), whose presence alone joins nothing; the resolved group
+target's twin is outside `rule check`, which takes a field only. -/
+example :
+    let e := include_str "../../../evidence/kernel-31.3.1/captures/fc13-dangling-shared-index-2026-11-25/E_DM.json"
+    let g := include_str "../../../evidence/kernel-31.3.1/captures/fc13-dangling-shared-index-2026-11-25/G_DM.json"
+    [sharedClass e ["Et", "Rows"] "../Note" "FieldFilled(/Et/Rows/Note) And FieldFilled(/Et/Side/Val)",
+     sharedClass g ["Et", "Rows"] "../Sub" "GroupFilled(/Et/Rows/Sub) And FieldFilled(/Et/Side/Val)",
+     sharedClass g ["Et", "Rows"] "../Sub" "GroupFilled(/Et/Rows/Sub)"] =
+      [some "MVK_MULTIPLE_INDEX_FIELDS", some "MVK_MULTIPLE_INDEX_FIELDS", none] := by
+  native_decide
+
 end A12Kernel.Dm.UnresolvedParallelIndexLocks

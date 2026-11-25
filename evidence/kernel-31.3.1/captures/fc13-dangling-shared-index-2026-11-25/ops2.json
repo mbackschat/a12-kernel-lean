@@ -1,0 +1,47 @@
+[
+ {
+  "id": "e1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "E1",
+   "--field",
+   "/Et/Rows/Note",
+   "--group",
+   "/Et/Rows",
+   "--condition",
+   "FieldFilled(/Et/Rows/Note) And FieldFilled(/Et/Side/Val)"
+  ]
+ },
+ {
+  "id": "g1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "G1",
+   "--field",
+   "/Et/Rows/Sub",
+   "--group",
+   "/Et/Rows",
+   "--condition",
+   "GroupFilled(/Et/Rows/Sub) And FieldFilled(/Et/Side/Val)"
+  ]
+ },
+ {
+  "id": "g2",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "G2",
+   "--field",
+   "/Et/Rows/Sub",
+   "--group",
+   "/Et/Rows",
+   "--condition",
+   "GroupFilled(/Et/Rows/Sub)"
+  ]
+ }
+]
