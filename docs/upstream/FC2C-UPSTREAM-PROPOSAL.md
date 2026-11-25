@@ -1,6 +1,6 @@
 # FC2c: Base Year reads outside 1 to 9999 in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, item FC2c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The first dry run's blockers, FC2b's superseded gates, unguarded seams and Base Year 0's two-argument Date, are fixed, the last by measurement; the second's, more unguarded seams, made gate 4's unguarded set a class rather than a list, and the request is dry-run again. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, item FC2c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The first dry run's blockers, FC2b's superseded gates, unguarded seams and Base Year 0's two-argument Date, are fixed, the last by measurement; the second's, more unguarded seams, made gate 4's unguarded set a class rather than a list; the third's, a class short of the list's complement, is fixed in wording, unreviewed. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -36,7 +36,7 @@ The pointers decide where this summary is shorter.
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - the token table of a12-dmkits' model-analysis specification, which drops the `baseYear.unreachedCompletion` and `baseYear.baseYearRead` details;
+    - the temporal analysis detail table of a12-dmkits' model-analysis specification, which drops the `baseYear.unreachedCompletion` and `baseYear.baseYearRead` details;
     - every Q1 and Q2 result that `test-data-v27` answers with the detail `baseYear.unreachedCompletion` or `baseYear.baseYearRead`, now an answer or the first refusal later in the order.
 
     Q3's results, and Q1's other than those the last bullet changes, change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
@@ -88,12 +88,12 @@ The pointers decide where this summary is shorter.
    - The numeric `BaseYear` read as anything but the declared integer: killed by `BEra` and `BFar`.
    - The two-argument Date left unreal below year 1: killed by `CdDm`; read as a date under Base Year 0: by `CdDm0`.
 
-   The list is one seam per admitted reader at the one Base Year its control fixes, every fault control at -1. Every other mutant of an admitted read is outside the denominator, since no gate-1 answer need separate it: a reader at another Base Year class or in another position is assumed encoded as the contract states, **unverified**. The handback states, for each reader `admitted` names (an omitted-year constant, each range bound, the date-typed and the numeric `BaseYear`, the two-argument Date) and each Base Year class (negative within ±999999999, 0, from 10000 within the millisecond range, past the millisecond range, beyond ±999999999), how the encoding resolves it and which gate-3 rows read it. Beyond the captures' cells, other zones and Base Years between those named are assumed alike, **unverified**, as the contract's `measured` states.
+   The list holds one or more seams per admitted reader, each at the Base Year its control fixes, every fault control at -1. Every mutant it does not list, in the admission or the encoding, at any reader, Base Year class or position, a listed control's own cell included, is outside the denominator and assumed absent, **unverified**: no gate-1 answer need separate it. The handback states, for each reader `admitted` names (an omitted-year constant, each range bound, the date-typed and the numeric `BaseYear`, the two-argument Date) and each Base Year class (negative within ±999999999, 0, from 10000, 292278994 included, the years FC2b's `unrunnable` refuses, beyond ±999999999), whether it is admitted, how the encoding resolves it and which gate-3 rows read it. Beyond the captures' cells, other zones and Base Years between those named are assumed alike, **unverified**, as the contract's `measured` states.
 
 ## Handback
 
 The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, each re-pinned only where this request's `changed` reaches it, FC2b's apart from the items `superseded gates` retires. It reports:
-- per control, each answer and its witness or explanation;
+- per control, each answer and its witness or explanation, or its refusal;
 - the mutation kill table, and gate 4's reader-by-Base-Year resolution;
 - the list of constructs refused under `interpreterSupport`;
 - the inputs an interpreter correction changed from their `test-data-v27` answer;
