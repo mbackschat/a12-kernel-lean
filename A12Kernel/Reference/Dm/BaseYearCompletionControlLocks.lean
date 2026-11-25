@@ -8,8 +8,9 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 /-! # Separating controls for Base Year reads outside 1 to 9999 (FC2c)
 
 The [controls capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/MANIFEST.sha256)
-and the [separators capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/MANIFEST.sha256)
-hold nine models under UTC, each turning on one Base Year reader the
+the [separators capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/MANIFEST.sha256)
+and the [day-month year capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-daymonth-year-2026-11-25/MANIFEST.sha256)
+hold ten models under UTC, each turning on one Base Year reader the
 [completion](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/MANIFEST.sha256),
 [bound routes](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-bound-routes-2026-11-18/MANIFEST.sha256)
 and [date readers](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/MANIFEST.sha256)
@@ -26,6 +27,7 @@ captures measure, run at the request clock `2026-11-18T12:00:00.700Z` with `Full
 | CdYd | -1 | `Full` and `N` required, `Full` fixed to `15.06.2000`, `N` computed as `DifferenceInYears(BaseYear, Full)` | `Full=2000-06-15,N=2001`: the date-typed `BaseYear` is the signed year -1, not its year of era 2 |
 | CdPre | -1 | `N` required, `N` computed as 1 under `[Full] > EndOfDateRange(BaseYear)` | none: the precondition's bound faults wherever `N` is filled, `Full` empty too |
 | CdDm0 | 0 | `Full` required, `FieldFilled(Full) And Date("15", "6") < [Full]` | every filled `Full`: under Base Year 0 the two-argument Date is no date, as a constructed year 0 is |
+| CdDmY | -1 | `Full` and `N` required, `Full` fixed to `15.06.2000`, `N` computed as `DifferenceInYears(Date("15", "6"), Full)` | `Full=2000-06-15,N=2001`: the two-argument Date is year -1's 15 June, not year 2's |
 
 A removal model drops one member of a contradictory control; each accepts a listed document, so every
 member belongs to its control's explanation. -/
@@ -118,7 +120,11 @@ private def controls : List (String × Capture) := [
   ("CdDm0-noR",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/CdDm0-noR.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/request-CdDm0-noR.json"
-      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdDm0-noR.json" })]
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-separators-2026-11-25/artifact-CdDm0-noR.json" }),
+  ("CdDmY",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-daymonth-year-2026-11-25/CdDmY.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-daymonth-year-2026-11-25/request-CdDmY.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-daymonth-year-2026-11-25/artifact-CdDmY.json" })]
 
 /-- Per control, the rows whose Kernel run reports no message, `none` where Lean's codes differ from the
 Kernel's on any row. -/
@@ -152,7 +158,8 @@ example : controls.map (fun (name, c) => (name, accepted c)) = [
       "Full=2000-06-15,N=2001", "Full=2000-06-16,N=1", "Full=2000-06-16,N=1998", "Full=2000-06-16,N=2001"]),
     ("CdDm0", ["Full=2000-06-15", "Full=2000-06-16"]),
     ("CdDm0-noReqFull", ["empty", "Full=2000-06-15", "Full=2000-06-16"]),
-    ("CdDm0-noR", ["Full=2000-06-15", "Full=2000-06-16"])].map
+    ("CdDm0-noR", ["Full=2000-06-15", "Full=2000-06-16"]),
+    ("CdDmY", ["Full=2000-06-15,N=2001"])].map
       fun (name, rows) => (name, some rows) := by
   native_decide
 
