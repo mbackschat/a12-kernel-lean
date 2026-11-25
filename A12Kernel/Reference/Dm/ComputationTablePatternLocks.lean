@@ -24,7 +24,7 @@ only where its first alternative holds on no document under that account:
 | `PmT`, `PvT` | `T` matching, then violating, `[a-c]+` | either condition holds on a filled value |
 | `PmAnch` | `T` violating `[a-c]` and matching `[a-c]+` | a pattern matches the whole value, not a part of it, and the two conditions are not swapped |
 | `PmEmpty` | either condition over an unfilled `T` | none alone: it never holds, a nonempty pattern not evaluated on an unfilled operand |
-| `PmEp`, `PvEp` | the empty pattern over `T`, then only where `T` is unfilled | an empty authored pattern aborts the scan when reached, before its operand is read |
+| `PmEp`, `PvEp` | the empty pattern over `T`, then only where `T` is unfilled | an empty authored pattern aborts the scan when reached, whatever its operand holds |
 | `PmS`, `PvS` | `S` matching `1[0-9]*`, then violating its own `[0-9]+` | a condition reads a patterned field; the declared pattern bounds the searched values, so the second never holds |
 | `PmCP`, `PmCE`, `PmCEv` | `CP` matching `ab`; either condition over `CE` without a value; `CE` matching `ab` | a computed operand's poison aborts, its clean no value is not evaluated, its value is read |
 | `RdCT`, `RdCTNo` | `CT` filled, then unfilled beside a filled `T` | a computed value violating its target's pattern is a rejected attempt whose readers abort |

@@ -4,11 +4,11 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the pattern constructs FC8 admitted into the generator's rules while Q3 kept refusing them, as [FC7d `patterns`](../MODEL-ANALYSIS-CONTRACT.md#fc7d-patterns) bounds them: `PatternMatched` and `PatternViolated` in a table's preconditions and in a `Having` filter Q3 admits, and in a computed operand's table, transitively; a model declaring a String pattern on a stored or computed field; and `FieldValueAsNumber` over a String field. Q3 now refuses a model declaring a String pattern for every target with the feature `patterns`, and a table holding a pattern condition with the feature `computationConstruct` and the detail `<target>: patterns`; both retire for patterns in FC8's `fragment`.
+The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to the pattern constructs FC8 admitted into the generator's rules while Q3 kept refusing them, as [FC7d `patterns`](../MODEL-ANALYSIS-CONTRACT.md#fc7d-patterns) bounds them: `PatternMatched` and `PatternViolated` in a table's preconditions, directly or in the `Having` filter of a starred read Q3 admits there, and in a computed operand's table, transitively; a model declaring a String pattern on a stored or computed field; and `FieldValueAsNumber` over a String field. Q3 now refuses a model declaring a String pattern for every target with the feature `patterns` and no detail, a table holding a pattern condition with the feature `computationConstruct` and the detail `<target>: patterns`, and a table reading `FieldValueAsNumber` over a String with the detail `<target>: fieldValueAsNumber`, which `scalar` leaves for this request; all three retire for patterns in FC8's `fragment`.
 
-A model holding a pattern outside FC8's `fragment` is refused for every target under `patternOutsideFragment`, its detail as [FC8](../MODEL-ANALYSIS-CONTRACT.md#fc8-patterns)'s `carriers` names it. A shape the Kernel model check refuses keeps that refusal. A starred, filtered, keyed or semantic-index operand of a condition, and an operand in a model with one repeatable group below another, keep their refusals. Every other refusal stays as Q3 draws it after the requests the starting revision lands.
+A declared String pattern outside FC8's `fragment` refuses the model for every target under `patternOutsideFragment`, its detail the first such field's path; a pattern condition outside it refuses its table with the detail `<target>: patternOutsideFragment`, carried through a computed operand like any refusal; an authored rule's pattern, which constrains no table, refuses nothing. A shape the Kernel model check refuses keeps that refusal. A starred, filtered, keyed or semantic-index operand of a condition, and an operand in a model with one repeatable group below another, keep their refusals. Every other refusal stays as Q3 draws it after the requests the starting revision lands.
 
-The work starts from a12-dmkits' head when the owner carries it; if other FC7d requests are carried first, from the revision that lands the last of them. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
+The work starts from the revision that lands FC7d's `scalar` request, whose places for `FieldValueAsNumber` it reuses, or from a later revision that lands another FC7d request. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -23,7 +23,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short:
 - A pattern condition matches the whole normalized value. Over an unfilled operand, or a computed one without a value, a nonempty pattern is not evaluated, so the condition is UNKNOWN and the scan falls through.
-- The empty pattern aborts the scan wherever it is reached, before its operand is read; a poisoned operand aborts it too.
+- The empty pattern aborts the scan wherever it is reached, whatever its operand holds; a poisoned operand aborts it too.
 - A stored value violating its declared pattern is formally invalid, so no searched document holds one. A computed value violating its target's pattern is a rejected attempt whose readers abort.
 - `FieldValueAsNumber` over a String reads the integer its digits spell, an unfilled source reading 0; as an operation an unfilled source computes a filled 0.
 
@@ -67,17 +67,19 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every one of the 14 rows of the [pattern capture](../../evidence/kernel-31.3.1/captures/fc7d-table-patterns-2026-11-25), read from this repository at the pinned revision. Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The list is closed: it is this gate's whole denominator. Every entry was checked against the expected answers by enumerating the documents whose `T` takes every value of at most three characters over `a`, `b`, `x` and `1`, whose `S` takes every digit string of at most three characters over `0`, `1`, `2` and `7`, every String when the declared pattern is ignored, whose `A` is unfilled or takes every value in its bounds, and whose `R` holds up to two rows with `RT` unfilled, `a` or `b` and `RN` unfilled, 2 or 3; the patterns' classes decide every condition, so these values stand for every String.
    - The request's admission still refused: killed by every gate 1 target.
-   - A pattern matched against a part of the value: killed by `PmAnchT`'s `selected(1)`.
+   - A pattern matched against a part of the value, in the one matcher the conditions and the declared patterns share: killed by `PmAnchT`'s `selected(1)`.
    - `PatternMatched` and `PatternViolated` swapped: killed by the `selected(1)` of `PmAnchT`, `PvST`, `PmCPT` and `PmCEvT`.
    - An unfilled operand, stored or computed, read as the empty String, or read as violating every pattern: killed by the `selected(1)` of `PmEmptyT`, `PmCET` and `PvST`.
-   - The empty pattern read as an ordinary pattern: killed by `PmEpT`'s `selected(2)` and `aborts` and `PvEpT`'s `aborts`; aborting only over a filled operand: by `PmEpT`'s `selected(2)` and `PvEpT`'s `aborts`.
+   - The empty pattern read as an ordinary pattern: killed by `PmEpT`'s `selected(2)` and `aborts` and `PvEpT`'s `aborts`; aborting only over a filled operand: by `PvEpT`'s `aborts`, and by `PmEpT`'s `selected(1)` or `selected(2)`.
    - The declared pattern left out of the searched values: killed by `PvST`'s `selected(1)`.
    - A computed operand's poison read as no value: killed by `PmCPT`'s `selected(2)` and `aborts`; its value read as UNKNOWN: by `PmCEvT`'s `selected(1)`.
    - A computed value violating its target's pattern stored as nothing: killed by `RdCTT`'s `aborts` and `RdCTNoT`'s `selected(1)`; stored as computed: by `RdCTT`'s and `RdCTNoT`'s `aborts`.
    - `FieldValueAsNumber` over an unfilled String read as UNKNOWN: killed by `FvnET`'s `selected(1)`; over a digit string with a leading zero read as UNKNOWN: by `FvnZT`'s.
    - The operation over an unfilled String computing nothing: killed by `RdFvET`'s `selected(1)`.
    - A `Having` filter's pattern condition ignored: killed by `PmHavT`'s `selected(1)`.
-   - From a row's table, the condition reading the first row: killed by `RowPmT`'s `selected(1)`.
+   - From a row's table, the pattern condition's operand alone reading the first row: killed by `RowPmT`'s `selected(1)`.
+
+   These survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its admission test or leaves it to gate 3: a partial match at a computed target's declared pattern alone, every unmarked read in a row's table reading the first row, and a pattern matched ignoring case, which no searched value of these alphabets separates.
 
    Beyond the list, each assumed alike, **unverified**, as the contract's `measured` states: every pattern form but classes, literals, `+` and `*` over ASCII letters and digits and the empty pattern; `FieldValueAsNumber` under other comparisons and inside arithmetic; and every placement but the root's tables and operations, one `Having` filter there over `R`'s rows and one precondition in `R`'s rows.
 
