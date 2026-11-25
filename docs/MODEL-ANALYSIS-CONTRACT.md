@@ -781,6 +781,15 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `text`: a validator reads the unnormalized text with whole-value matching ([text capture](sources/kernel-31-calibration-probes.md#src-fc9-callback-text)), and `Valid` and `Invalid` hand over a String's normalized read ([gate capture](sources/kernel-31-calibration-probes.md#src-fc9-callback-gates), [spec/05 §3.7](../spec/05-dates-and-time.md)).
 - `controls`: the [callback-control capture](sources/kernel-31-calibration-probes.md#src-fc9-callback-controls), locked by [`CallbackControlLocks`](../A12Kernel/Reference/Dm/CallbackControlLocks.lean) through the shared [`DeclaredCallbacks`](../A12Kernel/Reference/Dm/DeclaredCallbacks.lean) reader; spec/10 §2's failed-call paragraph states the acceptance consequence. `customValidators` narrows to `customFieldInComputation` (FC9b).
 
+<a id="fc9b-callbacks-in-computations"></a>
+## FC9b callbacks in computations
+
+- `semantics`: full validation runs no computation, so each computation acts as its generated rule ([FC1 `validation`](#fc1-computations)), and that rule reads a Custom field and `Valid` and `Invalid` as [FC9](#fc9-callbacks) reads them in an authored rule: a stored text outside its registered type draws the type's finding, so no accepted document holds one, whether the field is the target or an operand; `Valid` and `Invalid` judge the String's read against the registered type, and one naming a type the registry does not declare, reached, fails the call as FC9's `unregistered` states.
+- `admitted`: Q2 admits a model whose computation reads or writes a Custom field or holds `Valid` or `Invalid` naming a type, under FC9's `registry`; the `customFieldInComputation` refusal retires, and every other refusal stands, a `CustomCondition` in a computation being one the model check refuses ([spec/09](../spec/09-computations.md)).
+- `profile`: the next profile version after the one the starting revision answers, with this admission and no other change.
+- `measured`: the [custom-computation capture](sources/kernel-31-calibration-probes.md#src-fc9b-custom-computations)'s cells; beyond them each reading is assumed alike, **unverified**: a Custom target computed from a String, a String computed from a Custom field, and `Valid` and `Invalid` over a String in a precondition, at a non-repeatable root, one alternative per computation, one registered type with a pattern and a maximum.
+- `controls`: the custom-computation capture, locked by [`CustomComputationControlLocks`](../A12Kernel/Reference/Dm/CustomComputationControlLocks.lean).
+
 <a id="fc10-partial-validation"></a>
 ## FC10 partial validation: `test-data-v10`
 
@@ -850,11 +859,13 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `nestedPowerBase` | refused | FC7c |
 | the field forms and `FieldValueAsNumber` over an Enumeration, over a plain read outside filters and terms, in Q3 | admitted, FC7d [`scalar`](#fc7d-scalar) | FC7d |
 | `SumOfProducts` over one repeatable group's rows, from the root or those rows, in Q3 | admitted, FC7d [`aggregates`](#fc7d-aggregates) | FC7d |
-| FC7's other shapes and FC8's pattern conditions in Q3 | refused | FC7d |
+| `DateRange(…)` and `ValueAsDate(…)` in Q3 | admitted, FC7d [`temporal`](#fc7d-temporal) | FC7d |
+| pattern conditions, patterned declarations and `FieldValueAsNumber` over a String, in Q3 | admitted, FC7d [`patterns`](#fc7d-patterns) | FC7d |
+| the starred category and the group-list pair over a starred field, in Q3 | admitted, FC7d [`starred`](#fc7d-starred) | FC7d |
 | patterns in the fragment | admitted, `test-data-v8` | FC8 |
 | `patternOutsideFragment` | refused | FC8b |
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
-| `customFieldInComputation` | refused | FC9b |
+| a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, [FC9b](#fc9b-callbacks-in-computations) | FC9b |
 | partial validation | admitted, `test-data-v10` | FC10 |
 | `partialOutsideFragment` | refused | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
