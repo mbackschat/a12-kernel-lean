@@ -244,6 +244,13 @@ def applyPartialGeneratedPreliminary (checked : CheckedDocument model)
     Except CheckedIndexPreliminaryError (CheckedPartialPreliminary model) :=
   checked.applyPartialGeneratedPreliminaryForScope (.partialSet relevantEntities)
 
+/-- A partial call over a relevant set is the partial scope over that set. -/
+theorem applyPartialGeneratedPreliminary_eq (checked : CheckedDocument model)
+    (relevantEntities : List RelevantEntityPattern) :
+    checked.applyPartialGeneratedPreliminary relevantEntities =
+      checked.applyPartialGeneratedPreliminaryForScope (.partialSet relevantEntities) := by
+  unfold applyPartialGeneratedPreliminary; rfl
+
 end CheckedDocument
 
 /-- A document's full-relevance partial view, derived when first read. A parallel rule reads a key-only

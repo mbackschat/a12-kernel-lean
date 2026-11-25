@@ -216,6 +216,74 @@ def runRulePartial (world : World) (checked : CheckedDocument model) (relevant :
           | .ok (.evaluated outcome) => .ok outcome.message?.toList
           | .error error => failed error
 
+/-- `runRulePartial` over a preliminary the caller derived once for the call from the same relevant set. -/
+def runRulePartialPrepared (world : World) (preliminary : CheckedPartialPreliminary model)
+    (rule : CheckedDmValidationRule model) (registry : CustomValidationRegistry model := {}) :
+    Except String (List FlatRuleMessage) :=
+  let failed (error : OrdinaryRepeatableRuleEvaluationError) : Except String (List FlatRuleMessage) :=
+    .error (repr error).pretty
+  match rule with
+  | .parallel parallel => runPartialParallelRulePrepared preliminary parallel none (some world) registry
+  | .ordinary ordinary =>
+      match ordinary.ordinaryIterationPlan with
+      | .rows _ =>
+          match ordinary.evalOrdinaryRepeatablePartialPrepared preliminary (some world) registry with
+          | .ok .skipped => .ok []
+          | .ok (.evaluated rows) => .ok (rows.filterMap fun
+              | (_, .evaluated outcome) => outcome.message?
+              | (_, .skipped) => none)
+          | .error error => failed error
+      | .once _ =>
+          match ordinary.evalOrdinaryOncePartialPrepared preliminary (some world) registry with
+          | .ok .skipped => .ok []
+          | .ok (.evaluated _ outcome) => .ok outcome.message?.toList
+          | .error error => failed error
+      | .scalar =>
+          match ordinary.evalAddressedPartialPrepared preliminary (some world) registry with
+          | .ok .skipped => .ok []
+          | .ok (.evaluated outcome) => .ok outcome.message?.toList
+          | .error error => failed error
+
+/-- Once the call's preliminary is derived, each rule's partial run equals its prepared run. -/
+theorem runRulePartial_eq_prepared (world : World) (checked : CheckedDocument model)
+    (relevant : List RelevantEntityPattern) (preliminary : CheckedPartialPreliminary model)
+    (derived : checked.applyPartialGeneratedPreliminary relevant = .ok preliminary)
+    (rule : CheckedDmValidationRule model) (registry : CustomValidationRegistry model) :
+    runRulePartial world checked relevant rule registry = runRulePartialPrepared world preliminary rule registry := by
+  have forScope : checked.applyPartialGeneratedPreliminaryForScope (.partialSet relevant) = .ok preliminary := by
+    rw [← CheckedDocument.applyPartialGeneratedPreliminary_eq]; exact derived
+  cases rule with
+  | parallel parallel =>
+      simp [runRulePartial, runRulePartialPrepared, runPartialParallelRule, derived, bind, Except.bind,
+        Except.mapError]
+  | ordinary ordinary =>
+      simp only [runRulePartial, runRulePartialPrepared]
+      cases ordinary.ordinaryIterationPlan <;>
+        simp [CheckedResolvedValidationRule.evalOrdinaryRepeatablePartial_eq_prepared _ _ _ _ forScope,
+          CheckedResolvedValidationRule.evalOrdinaryOncePartial_eq_prepared _ _ _ _ forScope,
+          CheckedResolvedValidationRule.evalAddressedPartial_eq_prepared _ _ _ _ forScope]
+
+/-- Every rule of one partial call over `relevant`, its preliminary derived once for the call rather than once
+per rule; where it cannot be derived each rule takes its own route, reporting as `runRulePartial` does. -/
+def runRulesPartial (world : World) (checked : CheckedDocument model) (relevant : List RelevantEntityPattern)
+    (rules : List (CheckedDmValidationRule model)) (registry : CustomValidationRegistry model := {}) :
+    List (Except String (List FlatRuleMessage)) :=
+  match checked.applyPartialGeneratedPreliminary relevant with
+  | .ok preliminary => rules.map (runRulePartialPrepared world preliminary · registry)
+  | .error _ => rules.map (runRulePartial world checked relevant · registry)
+
+/-- `runRulesPartial` is `runRulePartial` per rule. -/
+theorem runRulesPartial_eq (world : World) (checked : CheckedDocument model)
+    (relevant : List RelevantEntityPattern) (rules : List (CheckedDmValidationRule model))
+    (registry : CustomValidationRegistry model) :
+    runRulesPartial world checked relevant rules registry =
+      rules.map (runRulePartial world checked relevant · registry) := by
+  unfold runRulesPartial
+  split
+  · next preliminary derived =>
+      exact List.map_congr_left fun rule _ => (runRulePartial_eq_prepared world checked relevant preliminary derived rule registry).symm
+  · rfl
+
 /-- The partial-validation counterpart of `replayCheckedRules` for one caller-supplied relevant set,
 attributing the Kernel's partial messages the same way. Message rendering and the reference channels are
 not compared on this channel. -/
@@ -225,12 +293,16 @@ not compared on this channel. -/
     (kernel : List ObservedMessage) (registry : CustomValidationRegistry model.flat := {}) :
     List RuleVerdict :=
   let kernelAt := Filed.of attributionKey kernel
+  let preliminary := checked.applyPartialGeneratedPreliminary relevant
   rules.map fun (rule, check) =>
     let expected := sortedMessages (kernelAt.get (rule.errorCode, errorFieldPath rule))
     match check with
     | .error refusal => { rule, status := .refused refusal }
     | .ok checked' =>
-        match runRulePartial world checked relevant checked' registry with
+        let run := match preliminary with
+          | .ok preliminary => runRulePartialPrepared world preliminary checked' registry
+          | .error _ => runRulePartial world checked relevant checked' registry
+        match run with
         | .error detail => { rule, status := .runFault detail }
         | .ok messages =>
             let actual := sortedMessages (messages.map (observe model.flat))

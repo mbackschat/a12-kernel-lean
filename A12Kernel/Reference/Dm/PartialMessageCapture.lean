@@ -53,7 +53,7 @@ def partialMessages (modelText requestText artifactText : String) :
     let input ← (readDocument dm document).toOption
     if !input.refusals.isEmpty then none
     let checked ← (checkDocument acceptance.prepared locale input.data).toOption
-    let fired ← rules.flatMapM fun rule => (runRulePartial world checked relevant rule registry).toOption
+    let fired ← (runRulesPartial world checked relevant rules registry).flatMapM (·.toOption)
     let lean := fired.map fun message =>
       let o := observe dm.flat message
       (o.code, o.pointer, o.messageType)

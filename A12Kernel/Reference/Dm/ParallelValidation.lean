@@ -641,13 +641,14 @@ def runParallelRuleReferencesWith (input : FullValidationInput model) (rule : Ch
   pure (rows.filterMap fun row => row.outcome.message?.map fun message =>
     (message, rule.condition.messageReferences rule.pair preliminary.base row.row row.outerEnvironment cache message inputs))
 
-/-- Execute a checked parallel rule for one normalized partial call. Duplicate message coordinates share the partial cache producer while value reads retain partial unavailability. -/
-def runPartialParallelRule (document : CheckedDocument model)
-    (rule : CheckedParallelFieldRule model) (relevant : List RelevantEntityPattern)
+/-- Execute a checked parallel rule over one partial call's normalized preliminary view, which a caller running
+many rules derives once per call. Duplicate message coordinates share the partial cache producer while value
+reads retain partial unavailability. -/
+def runPartialParallelRulePrepared (view : CheckedPartialPreliminary model)
+    (rule : CheckedParallelFieldRule model)
     (messageCache : Option MessageIndexCache := none) (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
     Except String (List FlatRuleMessage) := do
-  let view ← document.applyPartialGeneratedPreliminary relevant |>.mapError (fun error => (repr error).pretty)
   let initial := rule.evalPartialDocument view (messageCache.map MessageIndexContext.known) registry world
   let evaluated := match messageCache, initial with
     | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
@@ -657,5 +658,14 @@ def runPartialParallelRule (document : CheckedDocument model)
     | _, _ => initial
   let rows ← evaluated.mapError (fun error => (repr error).pretty)
   pure (rows.filterMap (·.outcome.message?))
+
+/-- Execute a checked parallel rule for one normalized partial call, deriving its view. -/
+def runPartialParallelRule (document : CheckedDocument model)
+    (rule : CheckedParallelFieldRule model) (relevant : List RelevantEntityPattern)
+    (messageCache : Option MessageIndexCache := none) (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except String (List FlatRuleMessage) := do
+  let view ← document.applyPartialGeneratedPreliminary relevant |>.mapError (fun error => (repr error).pretty)
+  runPartialParallelRulePrepared view rule messageCache world registry
 
 end A12Kernel.Dm

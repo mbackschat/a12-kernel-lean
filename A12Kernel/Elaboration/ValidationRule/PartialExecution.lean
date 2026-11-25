@@ -99,6 +99,43 @@ private def evalOrdinaryPartialAdmittedAt
       else throw (.conditionAddressing error)
   | .error (.inr _) => pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
 
+/-- The checks a scalar rule passes before a partial call reads anything: its error field, or `none` where a
+filtered rule or a group target skips. A once or row plan and an unsupported leaf are structural errors. -/
+private def addressedPartialGate (rule : CheckedResolvedValidationRule model) :
+    Except OrdinaryRepeatableRuleEvaluationError (Option FieldId) := do
+  if rule.skipsPartialCall then return none
+  let some errorField := rule.errorField? | return none
+  match rule.ordinaryIterationPlan with
+  | .once _ | .rows _ => throw .unsupportedCondition
+  | .scalar =>
+      if !rule.supportsOrdinaryRepeatablePartial then
+        throw .unsupportedCondition
+      pure (some errorField)
+
+/-- A gated scalar rule over a normalized call-local preliminary: the error field's relevance skips it before any
+leaf is read. -/
+private def evalAddressedPartialGated (rule : CheckedResolvedValidationRule model) (errorField : FieldId)
+    (preliminary : CheckedPartialPreliminary model) (world : Option World)
+    (registry : CustomValidationRegistry model) :
+    Except OrdinaryRepeatableRuleEvaluationError PartialRuleOutcome := do
+  if !preliminary.relevance.coversFieldAtBoundLevels model
+      errorField rule.partialErrorBoundLevels [] then
+    pure .skipped
+  else
+    pure (.evaluated
+      (← rule.evalOrdinaryPartialAdmittedAt preliminary [] [] none (world := world) (registry := registry)).outcome)
+
+/-- Execute one checked nonrepeatable addressed rule against an already-normalized partial preliminary view,
+which a caller running many rules derives once per call. -/
+@[no_expose] def evalAddressedPartialPrepared
+    (rule : CheckedResolvedValidationRule model)
+    (preliminary : CheckedPartialPreliminary model)
+    (world : Option World := none)
+    (registry : CustomValidationRegistry model := {}) :
+    Except OrdinaryRepeatableRuleEvaluationError PartialRuleOutcome := do
+  let some errorField ← rule.addressedPartialGate | return .skipped
+  rule.evalAddressedPartialGated errorField preliminary world registry
+
 /-- Execute one checked nonrepeatable addressed rule against the normalized partial document view. The scalar iteration plan fixes the empty environment and root error path; filtering and error-field relevance still gate execution before addressed leaf reads, while unsupported shapes and addressing failures remain structural errors outside semantic UNKNOWN. -/
 @[no_expose] def evalAddressedPartial
     (rule : CheckedResolvedValidationRule model)
@@ -107,22 +144,24 @@ private def evalOrdinaryPartialAdmittedAt
     (world : Option World := none)
     (registry : CustomValidationRegistry model := {}) :
     Except OrdinaryRepeatableRuleEvaluationError PartialRuleOutcome := do
-  if rule.skipsPartialCall then return .skipped
-  let some errorField := rule.errorField? | return .skipped
-  match rule.ordinaryIterationPlan with
-  | .once _ | .rows _ => throw .unsupportedCondition
-  | .scalar =>
-      if !rule.supportsOrdinaryRepeatablePartial then
-        throw .unsupportedCondition
-      let preliminary ←
-        checked.applyPartialGeneratedPreliminaryForScope scope
-          |>.mapError .preliminary
-      if !preliminary.relevance.coversFieldAtBoundLevels model
-          errorField rule.partialErrorBoundLevels [] then
-        pure .skipped
-      else
-        pure (.evaluated
-          (← rule.evalOrdinaryPartialAdmittedAt preliminary [] [] none (world := world) (registry := registry)).outcome)
+  let some errorField ← rule.addressedPartialGate | return .skipped
+  let preliminary ←
+    checked.applyPartialGeneratedPreliminaryForScope scope
+      |>.mapError .preliminary
+  rule.evalAddressedPartialGated errorField preliminary world registry
+
+/-- Once the call's preliminary is derived, the scalar entry equals its prepared form. -/
+theorem evalAddressedPartial_eq_prepared (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model) (scope : ValidationRelevanceScope)
+    (preliminary : CheckedPartialPreliminary model)
+    (derived : checked.applyPartialGeneratedPreliminaryForScope scope = .ok preliminary)
+    (world : Option World) (registry : CustomValidationRegistry model) :
+    rule.evalAddressedPartial checked scope world registry =
+      rule.evalAddressedPartialPrepared preliminary world registry := by
+  unfold evalAddressedPartial evalAddressedPartialPrepared
+  cases rule.addressedPartialGate with
+  | error => rfl
+  | ok gate => cases gate <;> simp [derived, bind, Except.bind, Except.mapError]
 
 /-- Evaluate one validation-produced ordinary environment against an already-normalized partial preliminary view. An error path not relevant at the plan's bound levels skips before addressed reads; an admitted row maps only nonrelevant supported leaves to semantic UNKNOWN. -/
 @[no_expose] def evalOrdinaryRepeatablePartialAtPrepared
@@ -278,6 +317,30 @@ def evalOrdinaryRepeatablePartial
     checked.applyPartialGeneratedPreliminaryForScope scope
       |>.mapError .preliminary
   rule.evalOrdinaryRepeatablePartialPrepared preliminary world registry
+
+/-- Once the call's preliminary is derived, the once entry equals its prepared form. -/
+theorem evalOrdinaryOncePartial_eq_prepared (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model) (scope : ValidationRelevanceScope)
+    (preliminary : CheckedPartialPreliminary model)
+    (derived : checked.applyPartialGeneratedPreliminaryForScope scope = .ok preliminary)
+    (world : Option World) (registry : CustomValidationRegistry model) :
+    rule.evalOrdinaryOncePartial checked scope world registry =
+      rule.evalOrdinaryOncePartialPrepared preliminary world registry := by
+  unfold evalOrdinaryOncePartial
+  cases h : rule.skipsPartialCall <;>
+    simp [derived, bind, Except.bind, Except.mapError, evalOrdinaryOncePartialPrepared, h]
+
+/-- Once the call's preliminary is derived, the row entry equals its prepared form. -/
+theorem evalOrdinaryRepeatablePartial_eq_prepared (rule : CheckedResolvedValidationRule model)
+    (checked : CheckedDocument model) (scope : ValidationRelevanceScope)
+    (preliminary : CheckedPartialPreliminary model)
+    (derived : checked.applyPartialGeneratedPreliminaryForScope scope = .ok preliminary)
+    (world : Option World) (registry : CustomValidationRegistry model) :
+    rule.evalOrdinaryRepeatablePartial checked scope world registry =
+      rule.evalOrdinaryRepeatablePartialPrepared preliminary world registry := by
+  unfold evalOrdinaryRepeatablePartial
+  cases h : rule.skipsPartialCall <;>
+    simp [derived, bind, Except.bind, Except.mapError, evalOrdinaryRepeatablePartialPrepared, h]
 
 end CheckedResolvedValidationRule
 
