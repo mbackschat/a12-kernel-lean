@@ -1,0 +1,142 @@
+{
+ "header": {
+  "id": "CbInvalidU-noReqS_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CbInvalidU-noReqS_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/S",
+        "name": "S",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/M",
+        "name": "M",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqM",
+        "name": "ReqM",
+        "Rule": {
+         "errorEntityRelPath": "../M",
+         "errorCode": "ReqM",
+         "errorCondition": "FieldNotFilled(M)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/R2",
+        "name": "R2",
+        "Rule": {
+         "errorEntityRelPath": "../M",
+         "errorCode": "R2",
+         "errorCondition": "FieldFilled(M) And [M] != 2",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "R2"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/Mi",
+        "name": "Mi",
+        "Computation": {
+         "computedFieldRelPath": "../M",
+         "computationAlternatives": [
+          {
+           "precondition": "Invalid(S, \"Code\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Mi"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RU",
+        "name": "RU",
+        "Rule": {
+         "errorEntityRelPath": "../S",
+         "errorCode": "RU",
+         "errorCondition": "FieldFilled(S) And [S] PatternViolated \"[A-Z]+\"",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RU"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

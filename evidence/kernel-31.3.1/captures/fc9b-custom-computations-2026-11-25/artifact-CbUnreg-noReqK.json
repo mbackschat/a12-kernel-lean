@@ -1,0 +1,1195 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "CbUnreg-noReqK.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "empty",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ReqS",
+       "field": "P/S",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/S"
+       ],
+       "fillToFix": [
+        "P/S"
+       ]
+      }
+     ],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": []
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ReqS",
+       "field": "P/S",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/S"
+       ],
+       "fillToFix": [
+        "P/S"
+       ]
+      }
+     ],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "K=1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ReqS",
+       "field": "P/S",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/S"
+       ],
+       "fillToFix": [
+        "P/S"
+       ]
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": []
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ReqS",
+       "field": "P/S",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/S"
+       ],
+       "fillToFix": [
+        "P/S"
+       ]
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "K=2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ReqS",
+       "field": "P/S",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/S"
+       ],
+       "fillToFix": [
+        "P/S"
+       ]
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": []
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ReqS",
+       "field": "P/S",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/S"
+       ],
+       "fillToFix": [
+        "P/S"
+       ]
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "S=ab",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "S=ab,K=1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=ab,K=2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=AB",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "S=AB,K=1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=AB,K=2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=abcd",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "S=abcd,K=1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=abcd,K=2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=a",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [],
+     "computations": {
+      "outcomes": [],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "S=a,K=1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S=a,K=2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "Ku",
+       "field": "P/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "computations": {
+      "outcomes": [
+       {
+        "field": "P/K",
+        "cleared": true,
+        "errored": false
+       }
+      ],
+      "formalErrorsInOperands": [
+       {
+        "code": "berechnungsWertFehler",
+        "field": "P/K",
+        "severity": "ERROR",
+        "type": "VALUE_ERROR",
+        "message": "[redacted: Kernel message text, EUPL localisation resource]",
+        "referenced": [
+         "P/K"
+        ],
+        "fillToFix": []
+       }
+      ]
+     },
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "com.mgmtp.a12.kernel.core.rt.a12internal.ValidatorException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

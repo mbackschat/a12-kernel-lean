@@ -1,0 +1,143 @@
+{
+ "model": "CbValidU-noNv.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "maxLength": 3,
+   "pattern": "[a-z]+"
+  }
+ },
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "N=1",
+   "documentInline": {
+    "P": {
+     "N": 1
+    }
+   }
+  },
+  {
+   "name": "N=2",
+   "documentInline": {
+    "P": {
+     "N": 2
+    }
+   }
+  },
+  {
+   "name": "S=ab",
+   "documentInline": {
+    "P": {
+     "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "S=ab,N=1",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "N": 1
+    }
+   }
+  },
+  {
+   "name": "S=ab,N=2",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "N": 2
+    }
+   }
+  },
+  {
+   "name": "S=AB",
+   "documentInline": {
+    "P": {
+     "S": "AB"
+    }
+   }
+  },
+  {
+   "name": "S=AB,N=1",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "N": 1
+    }
+   }
+  },
+  {
+   "name": "S=AB,N=2",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "N": 2
+    }
+   }
+  },
+  {
+   "name": "S=abcd",
+   "documentInline": {
+    "P": {
+     "S": "abcd"
+    }
+   }
+  },
+  {
+   "name": "S=abcd,N=1",
+   "documentInline": {
+    "P": {
+     "S": "abcd",
+     "N": 1
+    }
+   }
+  },
+  {
+   "name": "S=abcd,N=2",
+   "documentInline": {
+    "P": {
+     "S": "abcd",
+     "N": 2
+    }
+   }
+  },
+  {
+   "name": "S=a",
+   "documentInline": {
+    "P": {
+     "S": "a"
+    }
+   }
+  },
+  {
+   "name": "S=a,N=1",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "N": 1
+    }
+   }
+  },
+  {
+   "name": "S=a,N=2",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "N": 2
+    }
+   }
+  }
+ ]
+}

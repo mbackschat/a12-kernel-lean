@@ -277,6 +277,7 @@ import A12Kernel.Reference.Dm.OperatorControlLocks
 import A12Kernel.Reference.Dm.GroupListPairLocks
 import A12Kernel.Reference.Dm.PatternControlLocks
 import A12Kernel.Reference.Dm.CallbackControlLocks
+import A12Kernel.Reference.Dm.CustomComputationControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
 
 /-! # The lock modules

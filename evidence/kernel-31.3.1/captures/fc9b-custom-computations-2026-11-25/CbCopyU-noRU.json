@@ -1,0 +1,124 @@
+{
+ "header": {
+  "id": "CbCopyU-noRU_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CbCopyU-noRU_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/S",
+        "name": "S",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/CT",
+        "name": "CT",
+        "Field": {
+         "fieldType": {
+          "type": "CustomFieldType",
+          "CustomFieldType": {
+           "name": "Code"
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqS",
+        "name": "ReqS",
+        "Rule": {
+         "errorEntityRelPath": "../S",
+         "errorCode": "ReqS",
+         "errorCondition": "FieldNotFilled(S)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqS"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqCT",
+        "name": "ReqCT",
+        "Rule": {
+         "errorEntityRelPath": "../CT",
+         "errorCode": "ReqCT",
+         "errorCondition": "FieldNotFilled(CT)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqCT"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CTc",
+        "name": "CTc",
+        "Computation": {
+         "computedFieldRelPath": "../CT",
+         "computationAlternatives": [
+          {
+           "operation": "[S]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CTc"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

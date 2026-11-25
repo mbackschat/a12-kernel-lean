@@ -1,0 +1,187 @@
+{
+ "model": "CbCopyU-noCTc.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "maxLength": 3,
+   "pattern": "[a-z]+"
+  }
+ },
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "CT=ab",
+   "documentInline": {
+    "P": {
+     "CT": "ab"
+    }
+   }
+  },
+  {
+   "name": "CT=cd",
+   "documentInline": {
+    "P": {
+     "CT": "cd"
+    }
+   }
+  },
+  {
+   "name": "CT=AB",
+   "documentInline": {
+    "P": {
+     "CT": "AB"
+    }
+   }
+  },
+  {
+   "name": "S=ab",
+   "documentInline": {
+    "P": {
+     "S": "ab"
+    }
+   }
+  },
+  {
+   "name": "S=ab,CT=ab",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "ab"
+    }
+   }
+  },
+  {
+   "name": "S=ab,CT=cd",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "cd"
+    }
+   }
+  },
+  {
+   "name": "S=ab,CT=AB",
+   "documentInline": {
+    "P": {
+     "S": "ab",
+     "CT": "AB"
+    }
+   }
+  },
+  {
+   "name": "S=AB",
+   "documentInline": {
+    "P": {
+     "S": "AB"
+    }
+   }
+  },
+  {
+   "name": "S=AB,CT=ab",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "ab"
+    }
+   }
+  },
+  {
+   "name": "S=AB,CT=cd",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "cd"
+    }
+   }
+  },
+  {
+   "name": "S=AB,CT=AB",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "CT": "AB"
+    }
+   }
+  },
+  {
+   "name": "S=abcd",
+   "documentInline": {
+    "P": {
+     "S": "abcd"
+    }
+   }
+  },
+  {
+   "name": "S=abcd,CT=ab",
+   "documentInline": {
+    "P": {
+     "S": "abcd",
+     "CT": "ab"
+    }
+   }
+  },
+  {
+   "name": "S=abcd,CT=cd",
+   "documentInline": {
+    "P": {
+     "S": "abcd",
+     "CT": "cd"
+    }
+   }
+  },
+  {
+   "name": "S=abcd,CT=AB",
+   "documentInline": {
+    "P": {
+     "S": "abcd",
+     "CT": "AB"
+    }
+   }
+  },
+  {
+   "name": "S=a",
+   "documentInline": {
+    "P": {
+     "S": "a"
+    }
+   }
+  },
+  {
+   "name": "S=a,CT=ab",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "CT": "ab"
+    }
+   }
+  },
+  {
+   "name": "S=a,CT=cd",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "CT": "cd"
+    }
+   }
+  },
+  {
+   "name": "S=a,CT=AB",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "CT": "AB"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CbCopy.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbCopyU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbReadU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValid.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValidU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalid.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalidU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbUnreg.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbCopyU-noReqS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbCopyU-noReqCT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbCopyU-noCTc.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbCopyU-noRU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbReadU-noReqC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbReadU-noReqST.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbReadU-noSTc.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbReadU-noRU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValidU-noReqS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValidU-noReqN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValidU-noR2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValidU-noNv.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbValidU-noRL.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalidU-noReqS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalidU-noReqM.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalidU-noR2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalidU-noMi.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbInvalidU-noRU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbUnreg-noReqS.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbUnreg-noReqK.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CbUnreg-noKu.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

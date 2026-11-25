@@ -1,0 +1,117 @@
+{
+ "model": "CbRead.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "maxLength": 3,
+   "pattern": "[a-z]+"
+  }
+ },
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "ST=ab",
+   "documentInline": {
+    "P": {
+     "ST": "ab"
+    }
+   }
+  },
+  {
+   "name": "ST=AB",
+   "documentInline": {
+    "P": {
+     "ST": "AB"
+    }
+   }
+  },
+  {
+   "name": "C=ab",
+   "documentInline": {
+    "P": {
+     "C": "ab"
+    }
+   }
+  },
+  {
+   "name": "C=ab,ST=ab",
+   "documentInline": {
+    "P": {
+     "C": "ab",
+     "ST": "ab"
+    }
+   }
+  },
+  {
+   "name": "C=ab,ST=AB",
+   "documentInline": {
+    "P": {
+     "C": "ab",
+     "ST": "AB"
+    }
+   }
+  },
+  {
+   "name": "C=cd",
+   "documentInline": {
+    "P": {
+     "C": "cd"
+    }
+   }
+  },
+  {
+   "name": "C=cd,ST=ab",
+   "documentInline": {
+    "P": {
+     "C": "cd",
+     "ST": "ab"
+    }
+   }
+  },
+  {
+   "name": "C=cd,ST=AB",
+   "documentInline": {
+    "P": {
+     "C": "cd",
+     "ST": "AB"
+    }
+   }
+  },
+  {
+   "name": "C=AB",
+   "documentInline": {
+    "P": {
+     "C": "AB"
+    }
+   }
+  },
+  {
+   "name": "C=AB,ST=ab",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "ab"
+    }
+   }
+  },
+  {
+   "name": "C=AB,ST=AB",
+   "documentInline": {
+    "P": {
+     "C": "AB",
+     "ST": "AB"
+    }
+   }
+  }
+ ]
+}

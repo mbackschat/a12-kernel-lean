@@ -1,0 +1,124 @@
+{
+ "header": {
+  "id": "CbReadU-noReqC_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CbReadU-noReqC_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/C",
+        "name": "C",
+        "Field": {
+         "fieldType": {
+          "type": "CustomFieldType",
+          "CustomFieldType": {
+           "name": "Code"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/ST",
+        "name": "ST",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 5
+          }
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqST",
+        "name": "ReqST",
+        "Rule": {
+         "errorEntityRelPath": "../ST",
+         "errorCode": "ReqST",
+         "errorCondition": "FieldNotFilled(ST)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqST"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/STc",
+        "name": "STc",
+        "Computation": {
+         "computedFieldRelPath": "../ST",
+         "computationAlternatives": [
+          {
+           "operation": "[C]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "STc"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RU",
+        "name": "RU",
+        "Rule": {
+         "errorEntityRelPath": "../ST",
+         "errorCode": "RU",
+         "errorCondition": "FieldFilled(ST) And [ST] PatternViolated \"[A-Z]+\"",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RU"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
