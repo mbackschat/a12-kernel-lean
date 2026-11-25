@@ -1,0 +1,44 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CScalar.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CRow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CSum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CAlt.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CRowRoot.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "model": "CSum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "T": 9,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "T",
+   "documentInline": {
+    "P": {
+     "T": 9,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "rows",
+   "documentInline": {
+    "P": {
+     "T": 9,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "group",
+   "documentInline": {
+    "P": {
+     "T": 9,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  }
+ ]
+}

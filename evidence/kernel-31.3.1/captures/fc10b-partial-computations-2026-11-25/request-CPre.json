@@ -1,0 +1,50 @@
+{
+ "model": "CPre.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "noB",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  }
+ ]
+}

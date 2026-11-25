@@ -1,0 +1,132 @@
+{
+ "model": "CScalar.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "group",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "T",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "TA",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/A"
+    }
+   ]
+  },
+  {
+   "name": "AB",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2,
+     "T": 9
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    }
+   ]
+  },
+  {
+   "name": "emptyT",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "emptyT-all",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "B": 2
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/B"
+    },
+    {
+     "path": "/P/T"
+    }
+   ]
+  }
+ ]
+}

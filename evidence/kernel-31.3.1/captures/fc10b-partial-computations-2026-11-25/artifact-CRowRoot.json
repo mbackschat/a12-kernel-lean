@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "CRowRoot.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "noA",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "row2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "root",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cW",
+       "field": "P/R/Z",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cW",
+       "referenced": [
+        "P/A",
+        "P/R/X",
+        "P/R/Z"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

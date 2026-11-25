@@ -1,0 +1,128 @@
+{
+ "model": "CRowRoot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "R": [
+      {
+       "X": 1,
+       "Z": 5
+      },
+      {
+       "X": 2,
+       "Z": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/R/X"
+    },
+    {
+     "path": "/P/R/Z"
+    }
+   ]
+  },
+  {
+   "name": "noA",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "R": [
+      {
+       "X": 1,
+       "Z": 5
+      },
+      {
+       "X": 2,
+       "Z": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/X"
+    },
+    {
+     "path": "/P/R/Z"
+    }
+   ]
+  },
+  {
+   "name": "row2",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "R": [
+      {
+       "X": 1,
+       "Z": 5
+      },
+      {
+       "X": 2,
+       "Z": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/A"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/Z",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "root",
+   "documentInline": {
+    "P": {
+     "A": 1,
+     "R": [
+      {
+       "X": 1,
+       "Z": 5
+      },
+      {
+       "X": 2,
+       "Z": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

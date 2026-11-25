@@ -1,0 +1,277 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "CSum.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "T",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "rows",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "group",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "cS",
+       "field": "P/T",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "cS",
+       "referenced": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ],
+       "fillToFix": [
+        "/P[1]/R[0]/X",
+        "P/T"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
