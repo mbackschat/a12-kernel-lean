@@ -1,0 +1,59 @@
+{
+ "model": "CdNc-noReqN.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "N=0",
+   "documentInline": {
+    "P": {
+     "N": 0
+    }
+   }
+  },
+  {
+   "name": "N=24017",
+   "documentInline": {
+    "P": {
+     "N": 24017
+    }
+   }
+  },
+  {
+   "name": "Full=2000-06-15",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15"
+    }
+   }
+  },
+  {
+   "name": "Full=2000-06-15,N=0",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15",
+     "N": 0
+    }
+   }
+  },
+  {
+   "name": "Full=2000-06-15,N=24017",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15",
+     "N": 24017
+    }
+   }
+  }
+ ]
+}

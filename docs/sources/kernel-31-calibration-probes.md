@@ -356,6 +356,16 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one zone; `DifferenceInDays` over a two-argument Date, a two-argument Date's own components and the date-typed `BaseYear` in a filter's value position are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/MANIFEST.sha256) SHA-256 `3fa4648e223fc164ce017a6c850c987c49dade73b164ce39fd45c0f48aca7178`.
 
+<a id="src-fc2c-base-year-controls"></a>
+#### On kernel 31.3.1 each FC2c reader decides one control's accepted documents outside 1 to 9999, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 14 `:adapter:kernelProbe` requests of 40 rows observing `validateFull` and `compute` at the clock `2026-11-18T12:00:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`. `dmtool model check` admits all 14 models.
+- `models`: authored for FC2c under UTC over a root `P` with a Date `Full` and a Number `N`, each request the cross product of `Full` absent or `2000-06-15` and, where present, `N` absent, 0 or 24017: `CdDate` at -1 requires `Full` beside `FieldFilled(Full) And AddDays(BaseYear, 1) > [Full]`, `CdFar` at 1000000000 beside `FieldFilled(Full) And [Full] < BaseYear`, `CdDm`, `CdMo` and `CdSh` at -1 beside `Date("15", "6") < [Full]`, `DifferenceInMonths(StartOfDateRange(BaseYear), Full) < 0` and `AddDays(Full, DayFromDate(StartOfDateRange(BaseYear))) < [Full]`, each conjoined with `FieldFilled(Full)`, and `CdNc` at -1 requires `N`, computed as `DifferenceInMonths(StartOfDateRange(BaseYear), Full)`; single-removal models drop each member of the four contradictory controls.
+- `runtime`: `CdDate` and `CdFar` accept `Full` at `2000-06-15`; `CdDm`, `CdMo`, `CdSh` and `CdNc` accept no row, and each removal model accepts one, so every dropped member belongs to its control's explanation.
+- `local`: [`BaseYearCompletionControlLocks`](../../A12Kernel/Reference/Dm/BaseYearCompletionControlLocks.lean) agrees with every row's codes, computed outcomes and formal-error channel, and locks each control's accepted rows.
+- `limits`: one zone and the two Base Years named; FC2b's [controls](#src-fc2b-base-year-controls) `BConst`, `BBound`, `BEra` and `BFar` cover the omitted-year constant, the bound in a comparison and the numeric and date-typed `BaseYear`.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2c-base-year-controls-2026-11-25/MANIFEST.sha256) SHA-256 `42bf0f3fc9bbdf949fdf05d68406d34071b2b6e7e10dfc9ca77da1bf2c7c631b`.
+
 <a id="src-fc2b-base-year-date-readers"></a>
 #### On kernel 31.3.1 the date-typed `BaseYear` is year -1's 1 January to its readers under -1 but renders by year of era, and reads as empty beyond ±999999999, measured 2026-11-18
 

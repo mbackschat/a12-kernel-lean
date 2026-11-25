@@ -1,0 +1,25 @@
+{
+ "model": "CdSh.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "Full=2000-06-15",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15"
+    }
+   }
+  }
+ ]
+}

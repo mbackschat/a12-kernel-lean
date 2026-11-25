@@ -262,6 +262,7 @@ import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks
 import A12Kernel.Reference.Dm.TemporalDomainLocks
 import A12Kernel.Reference.Dm.TemporalSampleControlLocks
 import A12Kernel.Reference.Dm.BaseYearSampleControlLocks
+import A12Kernel.Reference.Dm.BaseYearCompletionControlLocks
 import A12Kernel.Reference.Dm.NestedSampleControlLocks
 import A12Kernel.Reference.Dm.TopologySampleControlLocks
 import A12Kernel.Reference.Dm.KeyedNestedSampleControlLocks

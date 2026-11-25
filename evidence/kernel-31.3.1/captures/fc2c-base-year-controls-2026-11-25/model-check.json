@@ -1,0 +1,84 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "CdDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdFar.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdDm.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdDm-noReqFull.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdDm-noR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdMo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdMo-noReqFull.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdMo-noR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdSh.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdSh-noReqFull.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdSh-noR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdNc.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdNc-noReqN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "CdNc-noCN.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
