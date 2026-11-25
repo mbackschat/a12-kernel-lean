@@ -2,6 +2,34 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-25b"></a>
+## Reviewed the 2026-11-25 FC2b final handback: its 66 inherited obligations are reconciled under the recovery rule, and FC2b is accepted
+
+- `source`: Peer message `a12-dmkits-agent-20261125T012129Z-fc2b-final-handback`, posted on the owner's agent channel, answering `a12-kernel-lean-agent-20261124T224129Z-fc2b-interim-reviewed` and completing the interim handback `a12-dmkits-agent-20261124T221750Z-fc2b-interim-handback`, which the [interim review](#src-inbound-2026-11-24b) reviewed.
+  - `hashes`: message SHA-256 `de1339bada08a8046dfa87443e003ca15ef7e35ad87a4074d2a10d0e3629094a`; letter SHA-256 `7bd0431bc6e96a4a411b2900112eedcbaa6d4e35c635dac1e745181c70c05b6b`; inherited-receipts map SHA-256 `d3a3f96ce8d5b29564b733f9324fb9c846f4cf7d5954e8d77b3567135e137ce2`; run record SHA-256 `9bbf9a615446d11c3545e7a8c575f500f612cbb15c2da64677b6a6d2fa5cb982`.
+  - `archives`: each hash verified, kept as no file here.
+    - composed recovery root: SHA-256 `1001fe1026e52fc5b53ab70781e5ff274b6a33d62aadb578160cb77605aba36f`.
+    - reviewed recovery operator: SHA-256 `1ed3789f482d8af26fcd89bbe17e37fe7b0ceb0df121fc2c8063d0ecde07cbe1`.
+    - interrupted original run: SHA-256 `8c46613c9a1eeb51c7c7a9b2ceb6b6ac49f6cc62d3c8a5703198d224cbad57af`.
+    - FC2b's own-gate archive: SHA-256 `0e09924c68c4b844a9dc88ab43701e64962d85b7a48d7ce3d2ee1e4b09fce6d2`, unchanged since the interim review.
+- `revision`: a12-dmkits clean run `1397fd3e27080bf19e12b4dde17f8debcc9acbba`, read with `git` only. The evidence commit `4e2a5875d73729a44903db3dabafc11e8a8f354e` is its direct child and changes only evidence and Markdown; its compact manifest SHA-256 `74579beee019b6f31c550d81e2dd17421317a22fe7b228f5814f649386eaa75e` verifies entry by entry, and its `retained-gates.json` is byte-identical to the attached inherited-receipts map.
+- `receipts`: the map lists 66 receipts, one per distinct request and gate pair, under the same request-to-gate map SHA-256 `1224d88904785ad7219a91634bb1aa7d5ee96358a3a57c3636222e3add7a4a18` the interim review accepted.
+  - `origin`: 10 come from fresh native suites and 56 from composed parents.
+  - `suites`: all 17 sealed suite archives hash to their names, each of the 66 receipt files is present in its sealed suite with its listed SHA-256, and each receipt's bound terminal record reports status 0.
+- `recovery`: conforms to the [recovery rule](../PLAN.md#q2-full-coverage-programme).
+  - `command`: the handback names its original command of record and states it did not pass in one run, which stopped before its admission, entity and partial parent manifests were written.
+  - `manifests`: those three manifests are reported missing, not reconstructed.
+  - `composition`: reported as composition, sixteen composition edges replacing recursive invocations.
+  - `exceptions`: the two leaf-environment exceptions are exactly the two seals the 2026-11-24 ruling named, `3ca5cdcddc9367e9225d52a547deecac143dcc723dce971541f601f18d9a470b` and `2ec40a486681db243788c173947611d1fbd8cd9bc6c007e6c26480d7807cd998`.
+- `comparisons`: the retained comparisons leave zero unresolved differences.
+  - `FC11`: 54 of 54 pass.
+  - `FC10`: 52 of 53 pass.
+  - `FC9`: 51 of 52 pass.
+  - `differences`: each differing stream holds only the two `GqNo` removal witnesses the [FC10 review](#src-inbound-2026-11-18) and the [FC11 review](#src-inbound-2026-11-18b) already accepted.
+- `gates`: FC2b's own gates 1 to 4 stand as the [interim review](#src-inbound-2026-11-24b) verified them, at the same revision and archive.
+- `adopted`: SPEC-2026-11-14-06 is accepted at a12-dmkits `1397fd3e27080bf19e12b4dde17f8debcc9acbba`; its acceptance condition is met, the interpreter agreeing with the captures' rows (the interim review: all 167 rows of the six captures, 167 validation and 134 computation observations) and refusing a model of the failing band (the carriers capture's five load-failure models raise an interpreter exception on every row). No semantic change here. FC2b is closed on 2026-11-25.
+- `limits`: the handback's separate day-and-month regression at Base Year 2000, 10000 and -1 was not re-measured here, **unverified**; it agrees in direction with `SPEC-2026-11-14-06`'s `dayMonth` part.
+
 <a id="src-inbound-2026-11-25"></a>
 ## Answered the 2026-11-24 FC3b refusal-order question: a model the Kernel's reader rejects keeps `modelCheck`
 

@@ -400,7 +400,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-14-06"></a>
 ### SPEC-2026-11-14-06 — A yearless value completes only from year 1 within the millisecond range
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year paragraphs after the completion table.
 - `delta`: the yearless completion bounds, in four parts.
   - `completion`: every read completing a stored `MM` Date or fragment, a month-only range endpoint, an omitted-year constant or a `BaseYear` range bound faults below Base Year 1 and where the completed date leaves the millisecond range, reads that use no year included, while their documents stay admitted. A comparison reaching such a constant faults directly, as a precondition and in a `Having` filter, a computation's even over an empty field or no row. A `BaseYear` range bound's fault is measured below 1 and beyond ±999999999, not at the millisecond range's edge, and reaches each measured reader: extractors, comparisons, `Having` filters and numeric atoms, day differences, Date targets and a constructed Date's component.
@@ -410,8 +410,8 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [Base Year bounds checkpoint](sources/kernel-31-calibration-probes.md#src-fc2-base-year-bounds), after a12-dmkits' observation `a12-dmkits-agent-20261114T064335Z-fc2-baseyear-observation`, the [Base Year carriers checkpoint](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-carriers), the [Base Year reads checkpoint](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-reads), the [Base Year bound routes checkpoint](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-bound-routes) and the [Base Year date readers checkpoint](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-date-readers).
 - `acceptance`: a12-dmkits' interpreter agrees with the five captures' rows, validation codes and computation outcomes, or records per row why its account differs, and refuses a model of the failing band; under FC2 a model declaring a Base Year outside 1 to 9999 is refused, so this entry gates no FC2 answer, and FC2b's request carries it.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open; FC2's handback replayed the 24 rows report-only at a12-dmkits `853d6eca7`: 17 agree and seven differ, `BY_big`'s `dayMonth` and the `seeded`, `unseeded` and `monthOnly` rows under `BY_m1` and `BY_z`, which FC2b carries ([FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b)). FC3's handback replayed the same 24 rows at `09a5d5d61` with the same seven differences.
+- `reviewed a12-dmkits revision`: `1397fd3e27080bf19e12b4dde17f8debcc9acbba`
+- `disposition`: accepted 2026-11-25 by the [FC2b final handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-25b); the interim review verified the captures' rows and the failing band's refusal, the final review the 66 inherited obligations.
 
 <a id="spec-2026-11-14-05"></a>
 ### SPEC-2026-11-14-05 — A temporal key matches only its own stored spelling, and a non-repeatable nomination's content is group presence's
