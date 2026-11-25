@@ -102,9 +102,7 @@ private def unmatchedGroupRelevance (view : CheckedPartialPreliminary model)
 private def parallelGroupState (view : CheckedPartialPreliminary model)
     (row : ResolvedParallelIndexRow) (outer : Env) (reference : ResolvedGroupReference) :
     Except ParallelPresenceRuleEvaluationError GroupPresenceState := do
-  let side := if row.left.group.path.isPrefixOf reference.path then some row.left
-    else if row.right.group.path.isPrefixOf reference.path then some row.right else none
-  match side with
+  match row.sideFor? reference.path with
   | none => pure (← view.groupPresenceInput reference.path outer false |>.mapError .group).derive
   | some selected =>
       match selected.environment with
@@ -140,10 +138,8 @@ end CheckedPartialPreliminary
         rule.condition.evalReached (fun leaf => ParallelFieldLeaf.evalWith rule.pair
           (fun field => do
             let declaration := rule.pair.declaration field
-            if row.left.group.path.isPrefixOf declaration.groupPath then
-              view.readParallelField row.left rowOuter declaration
-            else if row.right.group.path.isPrefixOf declaration.groupPath then
-              view.readParallelField row.right rowOuter declaration
+            if let some side := row.sideFor? declaration.groupPath then
+              view.readParallelField side rowOuter declaration
             else
               let path ← rowOuter.pathForScope declaration.repeatableScope
                 |>.mapError (fun error => .join (.environment error))

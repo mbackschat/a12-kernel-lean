@@ -14,13 +14,13 @@ inductive MessageAuthoringCore (model : FlatModel) where
   | parallel (rule : CheckedParallelFieldRule model)
 
 /-- Whether a parallel rule reads `field` other than through an ordinary leaf beside the join: the join
-reads both sides' index fields, a pair leaf its operands, and a group leaf every field below its group.
+reads every joined side's index field, a pair leaf its operands, and a group leaf every field below its group.
 Kernel 31.1.1 admits an index-field value parameter the condition text never names and lists both index
 fields among each firing's references
 ([checkpoint](../../docs/sources/message-parameter-rendering-probes.md#src-unmatched-parallel-side)). -/
 def CheckedParallelFieldRule.pairReferencesField (rule : CheckedParallelFieldRule model)
     (field : FieldId) : Bool :=
-  rule.pair.groups.leftIndexDeclaration.id == field || rule.pair.groups.rightIndexDeclaration.id == field ||
+  rule.pair.groups.indexedSides.any (·.2.id == field) ||
   rule.condition.anyLeaf fun
     | .groupPresence _ reference => reference.referencesField model field
     | .ordinary _ => false
@@ -191,7 +191,7 @@ def ParallelFieldLeaf.provesJoinedRow (pair : CheckedParallelFieldPair model) (g
   | .fill .atLeastOneFieldFilled operands | .fill .moreThanOneFieldFilled operands => operands.all inside
   | _ => false
 
-/-- Whether an unkeyed row token naming `group` passes the join's proof gate. A token for either joined level
+/-- Whether an unkeyed row token naming `group` passes the join's proof gate. A token for any joined level
 needs the condition to prove that level's row, one AND arm or every OR arm carrying the proof, on the guard
 algebra the keyed token shares; a rule declared in a joined group is gated alike. Another group, and a condition
 joining nothing, is not gated here (Kernel 31.1.1, a12-dmkits `CheckerParallelJoinMessageAgreementTest` at
@@ -200,7 +200,7 @@ def joinedRowProved (condition : ValidationMessageCondition model) (group : Grou
   match condition with
   | .parallel parallelRule _ =>
       let groups := parallelRule.pair.groups
-      if group == groups.leftGroup.path || group == groups.rightGroup.path then
+      if groups.joinedGroups.any (·.path == group) then
         parallelRule.condition.iterationGuarded (ParallelFieldLeaf.provesJoinedRow parallelRule.pair group)
       else true
   | .flat _ | .rule _ => true

@@ -68,7 +68,18 @@ structure ResolvedParallelIndexRow where
   key : SemanticIndexKey
   left : ResolvedParallelIndexSide
   right : ResolvedParallelIndexSide
+  /-- The sides of the groups joined beside the pair, in their certificate's order. -/
+  partners : List ResolvedParallelIndexSide := []
   deriving Repr, DecidableEq
+
+/-- Every joined side, the pair's first. -/
+def ResolvedParallelIndexRow.sides (row : ResolvedParallelIndexRow) : List ResolvedParallelIndexSide :=
+  row.left :: row.right :: row.partners
+
+/-- The joined side whose group contains `path`, none for a path outside every joined group. -/
+def ResolvedParallelIndexRow.sideFor? (row : ResolvedParallelIndexRow) (path : GroupPath) :
+    Option ResolvedParallelIndexSide :=
+  row.sides.find? (·.group.path.isPrefixOf path)
 
 structure ResolvedParallelIndexJoin where
   leftGroup : RepeatableGroupDecl
@@ -139,7 +150,26 @@ def FieldKind.joinsAsIndex : FieldKind → FieldKind → Bool
   | .temporal _ _, .temporal _ _ => true
   | left, right => left == right
 
-/-- A model-certified pair of index groups with either one common outer repeatable scope or one non-indexed frame on exactly one side. -/
+/-- Whether `partners`, each a keyed group with its index declaration, join beside a certified pair. Kernel
+31.3.1 joins three and four keyed groups below one parent as it joins a pair, each partner meeting the pair's
+index gates and its keys entering the one union
+([gates checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates)). Name and kind are
+checked against the left side's index, which stands for every side since both relations are equivalences. Only a
+common outer scope admits partners: a framed partner is unmeasured. -/
+def parallelPartnersJoin (model : FlatModel) (left : RepeatableGroupDecl) (leftIndex : FlatFieldDecl)
+    (right : RepeatableGroupDecl) (plan : ParallelOuterScopePlan)
+    (partners : List (RepeatableGroupDecl × FlatFieldDecl)) : Bool :=
+  let paths := left.path :: right.path :: partners.map (·.1.path)
+  partners.isEmpty || match plan with
+    | .framed .. => false
+    | .common scope => paths.eraseDups.length == paths.length && partners.all fun (group, index) =>
+        model.repeatableGroups.contains group && group.indexField == some index.id &&
+          (model.lookupUniqueId index.id).toOption == some index &&
+          !(parallelCommonParent left.path group.path).isEmpty &&
+          (model.repeatableScopeForGroupPath group.path).dropLast == scope &&
+          index.name == leftIndex.name && leftIndex.policy.kind.joinsAsIndex index.policy.kind
+
+/-- A model-certified pair of index groups with either one common outer repeatable scope or one non-indexed frame on exactly one side, and the keyed groups joined beside a pair of one common scope. -/
 structure CheckedParallelIndexGroups (model : FlatModel) where
   private mk ::
   leftGroup : RepeatableGroupDecl
@@ -168,6 +198,20 @@ structure CheckedParallelIndexGroups (model : FlatModel) where
     (leftIndexDeclaration.name == rightIndexDeclaration.name) = true
   commonIndexKind :
     leftIndexDeclaration.policy.kind.joinsAsIndex rightIndexDeclaration.policy.kind = true
+  partners : List (RepeatableGroupDecl × FlatFieldDecl)
+  partnersJoin :
+    parallelPartnersJoin model leftGroup leftIndexDeclaration rightGroup outerScopePlan partners = true
+
+/-- Every joined group with its index declaration, the pair's first. -/
+def CheckedParallelIndexGroups.indexedSides (groups : CheckedParallelIndexGroups model) :
+    List (RepeatableGroupDecl × FlatFieldDecl) :=
+  (groups.leftGroup, groups.leftIndexDeclaration) :: (groups.rightGroup, groups.rightIndexDeclaration) ::
+    groups.partners
+
+/-- Every joined group, the pair's first. -/
+def CheckedParallelIndexGroups.joinedGroups (groups : CheckedParallelIndexGroups model) :
+    List RepeatableGroupDecl :=
+  groups.indexedSides.map (·.1)
 
 namespace ResolvedCheckedIndexColumn
 
@@ -223,7 +267,9 @@ def WellFormed (groups : CheckedParallelIndexGroups model) : Prop :=
         some groups.outerScopePlan ∧
     (groups.leftIndexDeclaration.name ==
       groups.rightIndexDeclaration.name) = true ∧
-    groups.leftIndexDeclaration.policy.kind.joinsAsIndex groups.rightIndexDeclaration.policy.kind = true
+    groups.leftIndexDeclaration.policy.kind.joinsAsIndex groups.rightIndexDeclaration.policy.kind = true ∧
+    parallelPartnersJoin model groups.leftGroup groups.leftIndexDeclaration groups.rightGroup
+      groups.outerScopePlan groups.partners = true
 
 end CheckedParallelIndexGroups
 
@@ -316,7 +362,7 @@ private def CheckedIndexPreliminary.scanIndexRows
 
 /-- Check the document-independent parallel group profile once. The indexed groups may share their complete outer repeatable scope or one may add a non-indexed frame suffix; divergent frames are incompatible. Differing nonrepeatable path segments remain transparent. -/
 def checkParallelIndexGroups (model : FlatModel) [FlatModel.Validity model]
-    (left right : RepeatableGroupDecl) :
+    (left right : RepeatableGroupDecl) (partners : List RepeatableGroupDecl := []) :
     Except CheckedIndexColumnError
       (CheckedParallelIndexGroups model) :=
   match hModel : model.validated with
@@ -354,27 +400,36 @@ def checkParallelIndexGroups (model : FlatModel) [FlatModel.Validity model]
                         (leftIndex.name == rightIndex.name) = true then
                       if hKind :
                           leftIndex.policy.kind.joinsAsIndex rightIndex.policy.kind = true then
-                        pure {
-                          leftGroup := left
-                          rightGroup := right
-                          leftIndexDeclaration := leftIndex
-                          rightIndexDeclaration := rightIndex
-                          modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
-                          leftGroupOwned := hLeft
-                          rightGroupOwned := hRight
-                          leftIndexDeclared := hLeftDeclared
-                          rightIndexDeclared := hRightDeclared
-                          groupsDistinct := hDistinct
-                          commonParent
-                          commonParentOwned := rfl
-                          commonParentNonempty := hCommon
-                          outerScopePlan
-                          outerScopePlanOwned := by
-                            simpa [leftOuterScope, rightOuterScope]
-                              using hOuterScope
-                          commonIndexName := hName
-                          commonIndexKind := hKind
-                        }
+                        let partners ← partners.mapM fun group => do
+                          let some indexId := group.indexField | throw (.missingIndexField group.path)
+                          pure (group, ← model.lookupUniqueId indexId |>.mapError .model)
+                        if hPartners : parallelPartnersJoin model left leftIndex right outerScopePlan
+                            partners = true then
+                          pure {
+                            leftGroup := left
+                            rightGroup := right
+                            leftIndexDeclaration := leftIndex
+                            rightIndexDeclaration := rightIndex
+                            modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl
+                            leftGroupOwned := hLeft
+                            rightGroupOwned := hRight
+                            leftIndexDeclared := hLeftDeclared
+                            rightIndexDeclared := hRightDeclared
+                            groupsDistinct := hDistinct
+                            commonParent
+                            commonParentOwned := rfl
+                            commonParentNonempty := hCommon
+                            outerScopePlan
+                            outerScopePlanOwned := by
+                              simpa [leftOuterScope, rightOuterScope]
+                                using hOuterScope
+                            commonIndexName := hName
+                            commonIndexKind := hKind
+                            partners
+                            partnersJoin := hPartners
+                          }
+                        else
+                          throw (.incompatibleGroups left.path ((partners.getLast?.map (·.1.path)).getD right.path))
                       else
                         throw (.incompatibleIndexFields
                           leftIndex.path rightIndex.path)
@@ -518,9 +573,11 @@ private def resolveCheckedParallelIndexJoinAt
     preliminary.resolveIndexColumn groups.leftGroup leftOuter includeAddress
   let rightColumn ←
     preliminary.resolveIndexColumn groups.rightGroup rightOuter includeAddress
-  let leftKeys ← preliminary.parallelKeys leftColumn
-  let rightKeys ← preliminary.parallelKeys rightColumn
-  let keys := (leftKeys ++ rightKeys).eraseDups.mergeSort fun first second =>
+  -- Partners share the pair's common scope, so either side's outer environment binds them.
+  let partnerColumns ← groups.partners.mapM fun (group, _) =>
+    (group, ·) <$> preliminary.resolveIndexColumn group leftOuter includeAddress
+  let keyLists ← ([leftColumn, rightColumn] ++ partnerColumns.map (·.2)).mapM preliminary.parallelKeys
+  let keys := keyLists.flatten.eraseDups.mergeSort fun first second =>
     compare first.1 second.1 != .gt
   pure {
     leftGroup := groups.leftGroup
@@ -530,6 +587,7 @@ private def resolveCheckedParallelIndexJoinAt
       key
       left := parallelSide groups.leftGroup leftColumn key
       right := parallelSide groups.rightGroup rightColumn key
+      partners := partnerColumns.map fun (group, column) => parallelSide group column key
     }
   }
 
@@ -630,13 +688,9 @@ def readValidation (row : ResolvedParallelIndexRow)
     (preliminary : CheckedIndexPreliminary model) (field : FieldId) :
     Except CheckedIndexColumnError CellObservation := do
   let declaration ← model.lookupUniqueId field |>.mapError .model
-  if row.left.group.path.isPrefixOf declaration.groupPath then
-    row.left.readValidation preliminary field
-  else if row.right.group.path.isPrefixOf declaration.groupPath then
-    row.right.readValidation preliminary field
-  else
-    throw (.fieldOutsideParallelGroups field
-      row.left.group.path row.right.group.path)
+  match row.sideFor? declaration.groupPath with
+  | some side => side.readValidation preliminary field
+  | none => throw (.fieldOutsideParallelGroups field row.left.group.path row.right.group.path)
 
 end ResolvedParallelIndexRow
 

@@ -42,6 +42,7 @@ import A12Kernel.Reference.Dm.ScalarMembershipLocks
 import A12Kernel.Reference.Dm.BoundScalarMembershipLocks
 import A12Kernel.Reference.Dm.BoundTextComparisonLocks
 import A12Kernel.Reference.Dm.ParallelFieldRuleLocks
+import A12Kernel.Reference.Dm.ParallelPartnerJoinLocks
 import A12Kernel.Reference.Dm.ParallelGroupRuleLocks
 import A12Kernel.Reference.Dm.PartialParallelRuleLocks
 import A12Kernel.Reference.Dm.ParallelCustomConditionLocks

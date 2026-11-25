@@ -141,12 +141,13 @@ its legal set is the host's, so this theory never judges it, and a caller that d
   | .ok checked =>
       let candidates ← (possibleCauseCandidates model.flat language rule).mapError
         fun error => s!"rule {rule.name} does not parse: {repr error}"
-      -- A join adds both sides' index fields, which the condition need not read; a rule joining nothing
-      -- does not offer its group's index field (fc13-possible-cause-join-index-2026-11-25).
+      -- A join adds every side's index field, which the condition need not read; a rule joining nothing
+      -- does not offer its group's index field (fc13-possible-cause-join-index-2026-11-25, measured on a
+      -- pair; a partner's is offered alike, unmeasured).
       let joined := match checked with
         | .parallel parallel =>
-            [parallel.pair.groups.leftIndexDeclaration, parallel.pair.groups.rightIndexDeclaration].map
-              fun field => possibleCauseRelPath rule.group (field.groupPath ++ [field.name])
+            parallel.pair.groups.indexedSides.map fun (_, field) =>
+              possibleCauseRelPath rule.group (field.groupPath ++ [field.name])
         | .ordinary _ => []
       pure (customErrorEntityRefusals false true (candidates ++ joined).eraseDups filter)
 

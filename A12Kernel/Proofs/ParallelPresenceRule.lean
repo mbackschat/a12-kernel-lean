@@ -58,13 +58,13 @@ remains the only possible reason to lift the gate (spec/03 A.4). -/
     simp [notLeft] at operand
     exact operand.symm
 
-/-- The executable parallel certificate retains both joined sides, typed leaves and a structurally valid guard, at the join, its frames and the error field's levels below the join. -/
+/-- The executable parallel certificate retains every joined side, typed leaves and a structurally valid guard, at the join, its frames and the error field's levels below the join. -/
 theorem checkedParallelFieldRule_wellFormed (rule : CheckedParallelFieldRule model) :
     rule.pair.groups.WellFormed ∧ model.validate.isOk = true ∧
     rule.condition.errorTargetRefusal rule.pair = none ∧
     rule.condition.allLeaves (ParallelFieldLeaf.admitted rule.pair rule.suppressExactScaleWarning) = true ∧
-    rule.condition.anyLeaf (ParallelFieldLeaf.uses rule.pair .left) = true ∧
-    rule.condition.anyLeaf (ParallelFieldLeaf.uses rule.pair .right) = true ∧
+    rule.pair.groups.joinedGroups.all
+      (fun group => rule.condition.anyLeaf (ParallelFieldLeaf.uses rule.pair group)) = true ∧
     rule.condition.guarded rule.pair = true ∧
     ParallelFieldCondition.framesGuarded rule.pair rule.condition = true ∧
     ParallelFieldCondition.innerGuarded rule.pair rule.condition = true ∧

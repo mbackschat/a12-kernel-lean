@@ -203,15 +203,17 @@ private def pairReferences : ConditionTree PairSyntaxLeaf → List FieldId
   | .leaf (.pair (.flat _ reads)) | .leaf (.ordinary _ reads _) => reads
   | .and left right | .or left right => pairReferences left ++ pairReferences right
 
-/-- The repeatable groups the two anchors index, which one joined instance binds. -/
-private def pairGroupPaths (model : FlatModel) (left right : FieldId) : List GroupPath :=
-  [left, right].filterMap fun anchor => (model.lookupUniqueId anchor).toOption.bind fun declaration =>
-    (model.indexedAncestorGroups declaration).getLast?.map (·.path)
+/-- The repeatable groups the two anchors index and the partners joined beside them, which one joined
+instance binds. -/
+private def pairGroupPaths (model : FlatModel) (left right : FieldId) (partners : List GroupPath) : List GroupPath :=
+  [left, right].filterMap (fun anchor => (model.lookupUniqueId anchor).toOption.bind fun declaration =>
+    (model.indexedAncestorGroups declaration).getLast?.map (·.path)) ++ partners
 
 /-- The groups one joined instance binds a row of: each anchor's joined group and the groups below it
 that contain the anchor, whose rows a nested anchor iterates within its joined row (spec/07 §2). -/
-private def pairInstanceGroupPaths (model : FlatModel) (left right : FieldId) : List GroupPath :=
-  [left, right].flatMap fun anchor => match model.lookupUniqueId anchor with
+private def pairInstanceGroupPaths (model : FlatModel) (left right : FieldId) (partners : List GroupPath) :
+    List GroupPath :=
+  partners ++ [left, right].flatMap fun anchor => match model.lookupUniqueId anchor with
     | .ok declaration => match (model.indexedAncestorGroups declaration).getLast? with
       | some joined => ((model.groupsAbove declaration.groupPath).filter fun group =>
           joined.path.isPrefixOf group.path).map (·.path)
@@ -254,14 +256,14 @@ private abbrev CheckedView := (view : FlatModel) × FlatModel.Validity view
 /-- The pair's instance view, built and checked only when a leaf first lowers against it: building the
 view copies the model, so a rule's ordinary leaves each built and checked it, which made checking a model
 with such a rule per block grow with its size squared (scaling guard, 2026-11-16). -/
-private def pairView (model : FlatModel) (left right : FieldId) : Thunk CheckedView :=
+private def pairView (model : FlatModel) (left right : FieldId) (partners : List GroupPath) : Thunk CheckedView :=
   Thunk.mk fun _ =>
-    let view := model.parallelInstanceView (pairInstanceGroupPaths model left right)
+    let view := model.parallelInstanceView (pairInstanceGroupPaths model left right partners)
     let validity := view.checkValidity
     ⟨view, ⟨validity, rfl⟩⟩
 
 private def bindPairLeaf (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
-    (left right : FieldId) (checkedView : Thunk CheckedView) :
+    (left right : FieldId) (partners : List GroupPath) (checkedView : Thunk CheckedView) :
     PairSyntaxLeaf → Lowering (ParallelFieldLeaf model)
   | .pair leaf => bindPair leaf
   | .ordinary expression _ mixed => do
@@ -309,7 +311,7 @@ where
   ordinaryLeaf (expression : Expr) : Lowering (ValidationConditionLeaf model) :=
     match lowerCondition model group suppress expression with
     | .ok checked => single checked
-    | .error refusal => sideBound expression refusal (pairGroupPaths model left right)
+    | .error refusal => sideBound expression refusal (pairGroupPaths model left right partners)
   -- Each joined side's group in turn, the error side's first.
   sideBound (expression : Expr) (refusal : Refusal) : List GroupPath → Lowering (ValidationConditionLeaf model)
     | [] => .error refusal
@@ -355,24 +357,25 @@ private def pairGroupReferences (group : GroupPath) : ConditionTree PairSyntaxLe
   | .and left right | .or left right => pairGroupReferences group left ++ pairGroupReferences group right
 
 private def bindPairConditionWith (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
-    (suppress : Bool) (left right : FieldId) (checkedView : Thunk CheckedView) :
+    (suppress : Bool) (left right : FieldId) (partners : List GroupPath) (checkedView : Thunk CheckedView) :
     ConditionTree PairSyntaxLeaf → Lowering (ParallelFieldCondition model)
-  | .leaf leaf => (.leaf ·) <$> bindPairLeaf model group suppress left right checkedView leaf
+  | .leaf leaf => (.leaf ·) <$> bindPairLeaf model group suppress left right partners checkedView leaf
   | .and a b => do
-      let a ← bindPairConditionWith model group suppress left right checkedView a
-      pure (.and a (← bindPairConditionWith model group suppress left right checkedView b))
+      let a ← bindPairConditionWith model group suppress left right partners checkedView a
+      pure (.and a (← bindPairConditionWith model group suppress left right partners checkedView b))
   | .or a b => do
-      let a ← bindPairConditionWith model group suppress left right checkedView a
-      pure (.or a (← bindPairConditionWith model group suppress left right checkedView b))
+      let a ← bindPairConditionWith model group suppress left right partners checkedView a
+      pure (.or a (← bindPairConditionWith model group suppress left right partners checkedView b))
 
 private def bindPairCondition (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
-    (left right : FieldId) (condition : ConditionTree PairSyntaxLeaf) : Lowering (ParallelFieldCondition model) :=
-  bindPairConditionWith model group suppress left right (pairView model left right) condition
+    (left right : FieldId) (partners : List GroupPath) (condition : ConditionTree PairSyntaxLeaf) :
+    Lowering (ParallelFieldCondition model) :=
+  bindPairConditionWith model group suppress left right partners (pairView model left right partners) condition
 
 /-- Resolve topology without inserting the anchors into the condition's authored references. -/
 private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (errorField : FieldId)
     (errorGroupTarget : Option GroupPath) (condition : ConditionTree PairSyntaxLeaf) :
-    Lowering (FieldId × FieldId) := do
+    Lowering (FieldId × FieldId × List RepeatableGroupDecl) := do
   let errorDeclaration ← elaborated "ParallelRule" (model.lookupUniqueId errorField)
   -- The walk counts a nomination naming no child as an index group, so the error side's groups are its
   -- declaring ancestors: a dangling one beside a resolved one, inner or outer, draws the two-groups class as
@@ -399,10 +402,15 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   if 1 < errorGroups.length then
     if candidates.isEmpty then refuse "ParallelRule" "one indexed error ancestor required"
     refuse "ParallelRule" KernelStaticDiagnostic.multipleIndexFields.kernelCode
-  let [candidate] := candidates
+  -- Further keyed groups join beside the pair, in read order
+  -- ([gates checkpoint](../../../docs/sources/key-join-and-parallel-probes.md#src-three-group-gates)); two on
+  -- one chain are an operand keyed twice, which no join holds.
+  let candidate :: partners := candidates
     | refuse "ParallelRule" "one opposite indexed group required"
+  if candidates.any fun outer => candidates.any fun inner => inner.path != outer.path && outer.path.isPrefixOf inner.path then
+    refuse "ParallelRule" "one opposite indexed group required"
   let some right := candidate.indexField | refuse "ParallelRule" "missing group index"
-  pure (errorField, right)
+  pure (errorField, right, partners)
 
 /-- Lower field/group conditions onto the checked parallel carrier. The declaring group resolves paths; the condition and error target determine the joined groups and outer dispatch. -/
 @[no_expose] def checkParallelRule (model : DmModel) [FlatModel.Validity model.flat] (language : Language) (rule : DmRule) :
@@ -450,7 +458,7 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   let anchors := ancestry.bind fun (errorField, target) =>
     pairAnchors model.flat rule.group errorField target parsedCondition
   let joinedLevels := (anchors.toOption.map
-    fun (left, right) => (pairGroupPaths model.flat left right).filterMap fun path =>
+    fun (left, right, partners) => (pairGroupPaths model.flat left right (partners.map (·.path))).filterMap fun path =>
       (model.flat.repeatableScopeForGroupPath path).getLast?).getD []
   -- A group target is walked as its field twin, in read order, with its own level unindexed: a
   -- keyed `Wraps/Bows` draws the missing-index class where its field draws the invalid-index one,
@@ -476,13 +484,13 @@ private def pairAnchors (model : FlatModel) [FlatModel.Validity model] (group : 
   -- either joined group (parallel-child capture, `x1`, `x2`, `q05`, `q10`, `y1`; joined-carrier-limits
   -- `d06`; 2026-10-14). A filter in an unjoined group is admitted (`q11`).
   if let some diagnostic := facts.refusal? then refuse "ParallelAdmission" diagnostic.kernelCode
-  let (left, right) ← anchors
+  let (left, right, partners) ← anchors
   let some severity := severity? rule.severity | refuse "Severity" rule.severity
   let condition ← bindPairCondition model.flat rule.group
-    (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") left right parsedCondition
+    (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") left right (partners.map (·.path)) parsedCondition
   match checkParallelFieldRule model.flat left right errorField
       condition rule.errorCode severity { parts := [] }
-      (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") errorGroup with
+      (text.suppressed.contains "MVK_INVALID_COMPARE_DEC_PLACES") errorGroup partners with
   | .ok checked => pure checked
   | .error (.static diagnostic) => refuse "ParallelErrorTarget" diagnostic.kernelCode
   | .error error => elaborated "ParallelRule" (.error error : Except _ (CheckedParallelFieldRule model.flat))

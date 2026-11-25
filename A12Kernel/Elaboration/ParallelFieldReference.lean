@@ -51,7 +51,7 @@ rule's error group's level, the error group or a fixed group inside it: its fiel
 the pair pins (`group-level`, `t8`). -/
 private def groupReads (pair : CheckedParallelFieldPair model) (outer : Env)
     (reference : ResolvedGroupReference) : Except ParallelReferenceError (List ParallelRead) :=
-  match [pair.groups.leftGroup, pair.groups.rightGroup].find? (·.path.isPrefixOf reference.path) with
+  match pair.groups.joinedGroups.find? (·.path.isPrefixOf reference.path) with
   | none => (·.map .expanded) <$> (fixedGroupPointers model reference outer).mapError .outer
   | some joined =>
       if let (true, some level) := (pair.errorGroup == some reference.path, pair.placeholderLevel?) then
@@ -122,16 +122,16 @@ where
     let environment := ((ordinaryEnvironment? pair document row outer leaf).map (·.1)).getD outer
     let classify := fun (pointer : MessagePointer) =>
       match pair.ordinaryBinding? leaf, model.lookupUniqueId pointer.field with
-      | some (.side side), .ok declaration =>
-          let (joined, index) := match side with
-            | .left => (row.left, pair.groups.leftIndexDeclaration)
-            | .right => (row.right, pair.groups.rightIndexDeclaration)
-          let depth := index.repeatableScope.length
-          if joined.group.path.isPrefixOf declaration.groupPath &&
-              ((concreteFieldPointer index environment).toOption.map (·.coordinates)) ==
-                some (pointer.coordinates.take depth) &&
-              (pointer.coordinates.drop depth).all (· == .wildcard) then .joined declaration
-          else .expanded pointer
+      | some (.side group), .ok declaration =>
+          match pair.groups.indexedSides.find? (·.1.path == group) with
+          | none => .expanded pointer
+          | some (_, index) =>
+            let depth := index.repeatableScope.length
+            if group.isPrefixOf declaration.groupPath &&
+                ((concreteFieldPointer index environment).toOption.map (·.coordinates)) ==
+                  some (pointer.coordinates.take depth) &&
+                (pointer.coordinates.drop depth).all (· == .wildcard) then .joined declaration
+            else .expanded pointer
       | _, _ => .expanded pointer
     pure ⟨(← condition.referencePointers environment inputs |>.mapError .outer).map classify,
       (·.map classify) <$> (condition.omissionPointers environment inputs).mapError .outer⟩
@@ -151,10 +151,8 @@ private def leafReads (pair : CheckedParallelFieldPair model) (document : Checke
 /-- Each joined side that contributes a field also contributes its index field (KF539). -/
 private def withIndexFields (pair : CheckedParallelFieldPair model)
     (fields : List FlatFieldDecl) : List FlatFieldDecl :=
-  let side := fun (group : RepeatableGroupDecl) (index : FlatFieldDecl) =>
-    if fields.any (group.path.isPrefixOf ·.groupPath) then [index] else []
-  fields ++ side pair.groups.leftGroup pair.groups.leftIndexDeclaration ++
-    side pair.groups.rightGroup pair.groups.rightIndexDeclaration
+  fields ++ pair.groups.indexedSides.filterMap fun (group, index) =>
+    if fields.any (group.path.isPrefixOf ·.groupPath) then some index else none
 
 /-- A joined side's field takes that side's row coordinates, which its index field carries, and a
 repeatable level inside the joined row is wildcarded unless the row binds it, as an error field's
@@ -168,7 +166,7 @@ private def fieldPointer (pair : CheckedParallelFieldPair model) (row : Resolved
     (outer : Env) (cache : Option MessageIndexContext) (declaration : FlatFieldDecl)
     (depth : Option Nat := none) :
     Except ParallelReferenceError MessagePointer :=
-  match [(row.left, pair.groups.leftIndexDeclaration), (row.right, pair.groups.rightIndexDeclaration)].find?
+  match (row.sides.zip (pair.groups.indexedSides.map (·.2))).find?
       (·.1.group.path.isPrefixOf declaration.groupPath) with
   | some (side, index) => do
       let joined ← side.messagePointer model outer index.id (cache.map (·, row.key)) |>.mapError .join

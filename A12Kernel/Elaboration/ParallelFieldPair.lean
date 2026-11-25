@@ -315,11 +315,12 @@ private def indexedOperandGroup (model : FlatModel)
       .error (.multipleIndexedOperandGroups declaration.id
         (groups.map (·.path)))
 
-/-- Check the narrow parallel rule plan without passing caller-selected groups or iteration rows. Each operand declaration determines its sole keyed repeatable ancestor; the partner's complete repeatable scope must end at that group, and the error anchor's may continue below it. -/
+/-- Check the narrow parallel rule plan without passing caller-selected groups or iteration rows. Each operand declaration determines its sole keyed repeatable ancestor; the partner's complete repeatable scope must end at that group, and the error anchor's may continue below it. `partners` are further keyed groups joined beside the pair, which the checked groups certify. -/
 def checkParallelFieldPair (model : FlatModel) [FlatModel.Validity model]
     (leftField rightField errorField : FieldId)
     (errorCode : String) (severity : ValidationSeverity)
-    (messagePlan : MessageRenderPlan) (errorGroup : Option GroupPath := none) :
+    (messagePlan : MessageRenderPlan) (errorGroup : Option GroupPath := none)
+    (partners : List RepeatableGroupDecl := []) :
     Except ParallelPresenceRuleAssemblyError
       (CheckedParallelFieldPair model) := do
   let leftDeclaration ←
@@ -329,7 +330,7 @@ def checkParallelFieldPair (model : FlatModel) [FlatModel.Validity model]
   let leftGroup ← indexedOperandGroup model leftDeclaration
   let rightGroup ← indexedOperandGroup model rightDeclaration
   let groups ←
-    checkParallelIndexGroups model leftGroup rightGroup
+    checkParallelIndexGroups model leftGroup rightGroup partners
       |>.mapError .join
   if hLeftGroup :
       groups.leftGroup.path.isPrefixOf leftDeclaration.groupPath = true then

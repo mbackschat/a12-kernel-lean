@@ -13,17 +13,12 @@ public import A12Kernel.Elaboration.TemporalNumericInput
 
 public section
 
-/-! # Parallel validation over one checked field/group pair
+/-! # Parallel validation over one checked field/group pair and its partners
 
 The pair owns key identity, optional physical rows and error projection. Field leaves retain the existing scalar consumers; group leaves reuse resolved group content after index availability. A custom-condition leaf reads no field and guards no iteration; its callback receives the same invocation channels as the ordinary carrier, with the error pointer taken at the joined row. Topology anchors never count as authored references. See spec/07 §2 and the parallel-group-outer source checkpoint.
 -/
 
 namespace A12Kernel
-
-inductive ParallelFieldSide where
-  | left
-  | right
-  deriving Repr, BEq, DecidableEq
 
 /-- Anchors preserve the small pair API; explicit declarations retain every authored payload and
 bound scalar read independently of the topology anchors (spec/07 parallel iteration). -/
@@ -107,30 +102,35 @@ def CheckedParallelFieldPair.declaration (pair : CheckedParallelFieldPair model)
   | .right => pair.rightDeclaration
   | .field declaration => declaration
 
+/-- Every joined side's group with its anchor: the pair's operands, then each partner's index field, so a
+partner is read at its joined level only, as the pair's partner side is. -/
+def CheckedParallelFieldPair.anchoredSides (pair : CheckedParallelFieldPair model) :
+    List (RepeatableGroupDecl × FlatFieldDecl) :=
+  (pair.groups.leftGroup, pair.leftDeclaration) :: (pair.groups.rightGroup, pair.rightDeclaration) ::
+    pair.groups.partners
+
+/-- Whether `path` lies in a joined group. -/
+def CheckedParallelFieldPair.inJoined (pair : CheckedParallelFieldPair model) (path : GroupPath) : Bool :=
+  pair.groups.joinedGroups.any (·.path.isPrefixOf path)
+
 /-- Where an ordinary leaf beside the join is evaluated. The common outer binding is preferred; a
-leaf whose iterating reads it does not fix, a key field on one side's row for instance, reads that
-side's joined row, the error side's first. -/
+leaf whose iterating reads it does not fix, a key field on one side's row for instance, reads the
+joined row of the side `group` names, the error side's first. -/
 inductive ParallelOrdinaryBinding where
   | common
-  | side (side : ParallelFieldSide)
+  | side (group : GroupPath)
   deriving Repr, DecidableEq
 
 /-- The binding that fixes every iterating read of `leaf`, a key field's included, or none. -/
 def CheckedParallelFieldPair.ordinaryBinding? (pair : CheckedParallelFieldPair model)
     (leaf : ValidationConditionLeaf model) : Option ParallelOrdinaryBinding :=
   let common := match pair.groups.outerScopePlan with | .common shared | .framed _ shared _ => shared
-  let (first, second) : ParallelFieldSide × ParallelFieldSide :=
-    if pair.errorField == pair.leftDeclaration.id then (.left, .right) else (.right, .left)
-  let scopeOf : ParallelFieldSide → List RepeatableLevel
-    | .left => pair.leftDeclaration.repeatableScope
-    | .right => pair.rightDeclaration.repeatableScope
+  let (errorSide, others) := pair.anchoredSides.partition (·.2.id == pair.errorField)
   match ValidationCondition.ordinaryIterationScope (.leaf leaf) with
   | .ok none => some .common
   | .ok (some scope) =>
       if scope.isPrefixOf common then some .common
-      else if scope.isPrefixOf (scopeOf first) then some (.side first)
-      else if scope.isPrefixOf (scopeOf second) then some (.side second)
-      else none
+      else ((errorSide ++ others).find? (scope.isPrefixOf ·.2.repeatableScope)).map (.side ·.1.path)
   | .error _ => none
 
 /-- Whether a binding fixes every iterating read of an ordinary leaf. A read below a joined group,
@@ -145,7 +145,7 @@ without a class; `RepetitionNotUnique` beside a join takes its class from the re
 gate first (`d06`). -/
 def CheckedParallelFieldPair.ordinaryAdmitted (pair : CheckedParallelFieldPair model)
     (leaf : ValidationConditionLeaf model) : Bool :=
-  let joined := [pair.groups.leftGroup.path, pair.groups.rightGroup.path]
+  let joined := pair.groups.joinedGroups.map (·.path)
   let placed := model.fields.all fun declaration =>
     !leaf.referencesField declaration.id || joined.all fun path =>
       path.isPrefixOf declaration.groupPath ||
@@ -160,11 +160,9 @@ def CheckedParallelFieldPair.ordinaryAdmitted (pair : CheckedParallelFieldPair m
 /-- Whether a scope read inside a joined group is one the joined row binds: from the group's own
 level down to its anchor's, so the error side's levels below the join and none of the partner's, and
 an error group's own level, which the row binds at its first row. -/
-def CheckedParallelFieldPair.sideBinds (pair : CheckedParallelFieldPair model) (side : ParallelFieldSide)
-    (scope : List RepeatableLevel) : Bool :=
-  let (group, anchor) := match side with
-    | .left => (pair.groups.leftGroup, pair.leftDeclaration)
-    | .right => (pair.groups.rightGroup, pair.rightDeclaration)
+def CheckedParallelFieldPair.sideBinds (pair : CheckedParallelFieldPair model)
+    (side : RepeatableGroupDecl × FlatFieldDecl) (scope : List RepeatableLevel) : Bool :=
+  let (group, anchor) := side
   let pinned := if anchor.id == pair.errorField then pair.pinnedLevel?.toList else []
   (model.repeatableScopeForGroupPath group.path).isPrefixOf scope &&
     scope.isPrefixOf (anchor.repeatableScope ++ pinned)
@@ -176,10 +174,8 @@ def CheckedParallelFieldPair.admitsOperand (pair : CheckedParallelFieldPair mode
     | .common common => common
     | .framed _ common frame => common ++ frame
   (model.lookupUniqueId declaration.id).toOption == some declaration &&
-    ((pair.groups.leftGroup.path.isPrefixOf declaration.groupPath &&
-        pair.sideBinds .left declaration.repeatableScope) ||
-     (pair.groups.rightGroup.path.isPrefixOf declaration.groupPath &&
-        pair.sideBinds .right declaration.repeatableScope) ||
+    (pair.anchoredSides.any (fun side => side.1.path.isPrefixOf declaration.groupPath &&
+        pair.sideBinds side declaration.repeatableScope) ||
      declaration.repeatableScope.isPrefixOf scope)
 
 namespace ParallelNumericAtomOf
@@ -298,15 +294,14 @@ def fields : ParallelFieldLeaf model → List ParallelFieldOperand
   | .flat _ reads => reads
   | .ordinary _ => []
 
-def uses (pair : CheckedParallelFieldPair model) (side : ParallelFieldSide)
+def uses (pair : CheckedParallelFieldPair model) (group : RepeatableGroupDecl)
     (leaf : ParallelFieldLeaf model) : Bool :=
-  let group := match side with | .left => pair.groups.leftGroup | .right => pair.groups.rightGroup
   match leaf with
   | .groupPresence _ reference => group.path.isPrefixOf reference.path
-  -- A side-bound ordinary leaf reads that side's joined row; a common-bound one reads neither.
-  | .ordinary condition => pair.ordinaryBinding? condition == some (.side side)
+  -- A side-bound ordinary leaf reads that side's joined row; a common-bound one reads none.
+  | .ordinary condition => pair.ordinaryBinding? condition == some (.side group.path)
   | _ => leaf.fields.any (fun field => group.path.isPrefixOf (pair.declaration field).groupPath) ||
-      leaf.atomLeaves.any (pair.ordinaryBinding? · == some (.side side))
+      leaf.atomLeaves.any (pair.ordinaryBinding? · == some (.side group.path))
 
 /-- The leaves a rule reporting on a group admits beside a join: every leaf but a custom condition.
 The [nested-join checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-group-target-nested-join)
@@ -334,9 +329,12 @@ def admitted (pair : CheckedParallelFieldPair model) (suppress : Bool)
   | .groupPresence _ reference =>
       let scope := model.repeatableScopeForGroupPath reference.path
       model.hasGroupPath reference.path && reference.boundRepeatableScope == scope &&
-        ((pair.groups.leftGroup.path.isPrefixOf reference.path && pair.sideBinds .left scope) ||
-         (pair.groups.rightGroup.path.isPrefixOf reference.path && pair.sideBinds .right scope) ||
-         reference.path.isPrefixOf pair.groups.commonParent ||
+        (pair.anchoredSides.any (fun side => side.1.path.isPrefixOf reference.path && pair.sideBinds side scope) ||
+         -- A group outside every joined one whose levels the common outer row binds, an ancestor or a
+         -- nonrepeatable sibling, reads at that row as its fields do: `AllGroupsFilled(Demand, Supply, Misc)`
+         -- is admitted ([three-group checkpoint](../../docs/sources/key-join-and-parallel-probes.md#src-three-group-join), `x2`).
+         (!pair.inJoined reference.path && scope.isPrefixOf (match pair.groups.outerScopePlan with
+           | .common common | .framed _ common _ => common)) ||
          -- An error group's own presence reads each of its rows inside the joined row (`t8`).
          pair.errorGroup == some reference.path)
   | .presence _ _ => true
@@ -404,22 +402,18 @@ private def fillGuard (participates : ParallelFieldOperand → Bool)
 
 /-- For direct fields on the joined pair, the parallel guard follows the source operator's iteration test, not its runtime empty verdict (Kernel `IterationNotValidVisitor`). -/
 def guards (pair : CheckedParallelFieldPair model) : ParallelFieldLeaf model → Bool
-  | leaf@(.groupPresence .filled _) => leaf.uses pair .left || leaf.uses pair .right
+  | leaf@(.groupPresence .filled _) | leaf@(.presence _ .filled) | leaf@(.numeric _ _ _) =>
+      pair.groups.joinedGroups.any (leaf.uses pair ·)
   | .groupPresence .notFilled _ => false
-  | leaf@(.presence _ .filled) | leaf@(.numeric _ _ _) =>
-      leaf.uses pair .left || leaf.uses pair .right
   | .comparison value => decide (numericGuard (fun field =>
-      pair.groups.leftGroup.path.isPrefixOf (pair.declaration field).groupPath ||
-      pair.groups.rightGroup.path.isPrefixOf (pair.declaration field).groupPath) value = .guarded)
+      pair.inJoined (pair.declaration field).groupPath) value = .guarded)
   | .presence _ .notFilled => false
   | .fill op operands => decide (fillGuard (fun field =>
-      pair.groups.leftGroup.path.isPrefixOf (pair.declaration field).groupPath ||
-      pair.groups.rightGroup.path.isPrefixOf (pair.declaration field).groupPath) op operands = .guarded)
+      pair.inJoined (pair.declaration field).groupPath) op operands = .guarded)
   | .customCondition _ | .ordinary _ | .valuesNotUnique _ => false
   | .flat condition reads => decide (condition.iterationGuard (fun field =>
       reads.any fun operand => (pair.declaration operand).id == field &&
-        (pair.groups.leftGroup.path.isPrefixOf (pair.declaration operand).groupPath ||
-          pair.groups.rightGroup.path.isPrefixOf (pair.declaration operand).groupPath)) = .guarded)
+        pair.inJoined (pair.declaration operand).groupPath) = .guarded)
 
 /-- A one-sided frame has ordinary iteration levels in addition to the parallel key level. Direct pair leaves specialize the existing iteration guard table at each such level. -/
 def guardAt (pair : CheckedParallelFieldPair model) (level : RepeatableLevel)
@@ -449,11 +443,10 @@ def guardAt (pair : CheckedParallelFieldPair model) (level : RepeatableLevel)
 private def groupState (pair : CheckedParallelFieldPair model) (row : ResolvedParallelIndexRow)
     (preliminary : CheckedIndexPreliminary model) (reference : ResolvedGroupReference) :
     Except ParallelPresenceRuleEvaluationError GroupPresenceState := do
-  let side := if row.left.group.path.isPrefixOf reference.path then some row.left
-    else if row.right.group.path.isPrefixOf reference.path then some row.right else none
+  let side := row.sideFor? reference.path
   let environment := match side with
     | some selected => selected.environment
-    | none => row.left.environment.orElse fun _ => row.right.environment
+    | none => row.sides.findSome? ResolvedParallelIndexSide.environment
   match environment with
   | some environment =>
       -- A keyed error group's own level holds the Kernel's placeholder, which no row's content fills.
@@ -467,7 +460,7 @@ private def groupState (pair : CheckedParallelFieldPair model) (row : ResolvedPa
       pure {
         content := false
         erroneous := false
-        relevance := if side.any (·.unavailableKey.isSome) then .noneRelevant else .fullyRelevant }
+        relevance := if side.any fun (selected : ResolvedParallelIndexSide) => selected.unavailableKey.isSome then .noneRelevant else .fullyRelevant }
 
 /-- The checked cell whose validation observation is exactly `observation`, for a flat leaf that
 reads cells. An empty observation has no placement, since a joined read cannot tell absent from
@@ -539,11 +532,12 @@ def ordinaryEnvironment? (pair : CheckedParallelFieldPair model) (document : Che
     Option (Env × Bool) :=
   match pair.ordinaryBinding? leaf with
   | some .common | none => some (outer, false)
-  | some (.side side) =>
-      let joined := match side with | .left => row.left | .right => row.right
-      match joined.environment with
-      | some environment => some (environment, false)
-      | none => (document.keyOnlyEnvironment? outer joined.group).map (·, true)
+  | some (.side group) =>
+      match row.sideFor? group with
+      | none => some (outer, false)
+      | some joined => match joined.environment with
+        | some environment => some (environment, false)
+        | none => (document.keyOnlyEnvironment? outer joined.group).map (·, true)
 
 /-- Evaluate one ordinary leaf in a partial view. A reached temporal fault has no parallel
 runtime-failure route; it fails the call, as in full validation. -/
@@ -566,8 +560,7 @@ def eval (pair : CheckedParallelFieldPair model) (row : ResolvedParallelIndexRow
   fun leaf => evalWith pair
     (fun field => do
       let declaration := pair.declaration field
-      if row.left.group.path.isPrefixOf declaration.groupPath ||
-          row.right.group.path.isPrefixOf declaration.groupPath then
+      if (row.sideFor? declaration.groupPath).isSome then
         (row.readValidation preliminary declaration.id).map some |>.mapError .join
       else
         let path ← outer.pathForScope declaration.repeatableScope
@@ -643,8 +636,8 @@ def pinnedGuarded (pair : CheckedParallelFieldPair model) (condition : ParallelF
 def admitted (pair : CheckedParallelFieldPair model) (suppress : Bool)
     (condition : ParallelFieldCondition model) : Bool :=
   condition.allLeaves (ParallelFieldLeaf.admitted pair suppress) &&
-    condition.anyLeaf (ParallelFieldLeaf.uses pair .left) &&
-    condition.anyLeaf (ParallelFieldLeaf.uses pair .right) && condition.guarded pair &&
+    pair.groups.joinedGroups.all (fun group => condition.anyLeaf (ParallelFieldLeaf.uses pair group)) &&
+    condition.guarded pair &&
     framesGuarded pair condition && innerGuarded pair condition && pinnedGuarded pair condition
 
 /-- Authored references alone satisfy the error-target gate; topology anchor declarations are not implicit condition references. -/
@@ -721,9 +714,11 @@ structure CheckedParallelFieldRule (model : FlatModel) where
 def checkParallelFieldRule (model : FlatModel) [FlatModel.Validity model]
     (leftField rightField errorField : FieldId) (condition : ParallelFieldCondition model)
     (errorCode : String) (severity : ValidationSeverity) (messagePlan : MessageRenderPlan)
-    (suppressExactScaleWarning : Bool := false) (errorGroup : Option GroupPath := none) :
+    (suppressExactScaleWarning : Bool := false) (errorGroup : Option GroupPath := none)
+    (partners : List RepeatableGroupDecl := []) :
     Except ParallelPresenceRuleAssemblyError (CheckedParallelFieldRule model) := do
   let pair ← checkParallelFieldPair model leftField rightField errorField errorCode severity messagePlan errorGroup
+    partners
   if hTarget : condition.errorTargetRefusal pair = none then
     if h : condition.admitted pair suppressExactScaleWarning = true then
       pure { pair, condition, suppressExactScaleWarning, errorTargetAllowed := hTarget, admitted := h }
@@ -731,8 +726,7 @@ def checkParallelFieldRule (model : FlatModel) [FlatModel.Validity model]
     -- Kernel's parallel-iteration class (`FieldNotFilled(L) And FieldNotFilled(M)`, a pair `Or` a custom
     -- leaf; `IterationNotValidVisitor`). Other incoherence keeps no class.
     else if condition.allLeaves (ParallelFieldLeaf.admitted pair suppressExactScaleWarning) &&
-        condition.anyLeaf (ParallelFieldLeaf.uses pair .left) &&
-        condition.anyLeaf (ParallelFieldLeaf.uses pair .right) then
+        pair.groups.joinedGroups.all (fun group => condition.anyLeaf (ParallelFieldLeaf.uses pair group)) then
       if !condition.guarded pair then throw (.static .parallelIterationInvalid)
       else if ParallelFieldCondition.framesGuarded pair condition &&
           (condition.innerUnguarded pair || !condition.pinnedGuarded pair) then
