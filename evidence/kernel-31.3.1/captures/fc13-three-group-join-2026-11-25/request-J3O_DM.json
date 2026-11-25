@@ -1,0 +1,52 @@
+{
+ "model": "J3O_DM.json",
+ "clock": "2026-11-25T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "keys",
+   "documentInline": {
+    "Form": {
+     "Plan": "Q",
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": "1"
+      },
+      {
+       "Dept": "B",
+       "Head": "2"
+      },
+      {
+       "Dept": "C",
+       "Head": "3"
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "B",
+       "Head": "2"
+      },
+      {
+       "Dept": "A",
+       "Head": "1"
+      }
+     ],
+     "Extra": [
+      {
+       "Dept": "C",
+       "Head": "3"
+      },
+      {
+       "Dept": "A",
+       "Head": "1"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -16,6 +16,13 @@
    "codes": [
     "RK_MODEL_VERSION_SKEW"
    ]
+  },
+  {
+   "model": "J3O_DM.json",
+   "valid": true,
+   "codes": [
+    "RK_MODEL_VERSION_SKEW"
+   ]
   }
  ]
 }

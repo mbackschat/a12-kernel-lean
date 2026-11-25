@@ -42,9 +42,9 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 - `status`: pending
 - `canonical`: [spec/07 §2](../spec/07-repetition-and-iteration.md#2-parallel-iteration--joining-two-repeatable-groups-by-key) and [spec/11](../spec/11-messages-and-custom.md#the-joined-row-proof)'s joined-row proof.
-- `delta`: a rule reading three keyed repeatable groups is admitted and joins them by key; a group list naming a third keyed group or a nonrepeatable group beside the two proves both joined rows.
+- `delta`: a rule reading three keyed repeatable groups is admitted and joins them by key, outer as a pair's join is; a group list naming a third keyed group or a nonrepeatable group beside the two proves both joined rows.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [three-group checkpoint](sources/key-join-and-parallel-probes.md#src-three-group-join).
-- `acceptance`: a12-dmkits' rule check agrees with the capture's 18 static rows and its interpreter with the runtime row's eight findings, or records per row why its account differs.
+- `acceptance`: a12-dmkits' rule check agrees with the capture's 18 static rows and its interpreter with the two runtime rows' findings, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.

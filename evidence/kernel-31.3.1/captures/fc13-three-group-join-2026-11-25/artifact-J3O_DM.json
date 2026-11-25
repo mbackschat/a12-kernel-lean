@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "J3O_DM.json",
+  "locale": "en_US",
+  "clock": "2026-11-25T12:00:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "keys",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "OrThree",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrThree",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Extra[-5]/Dept",
+        "/Form[1]/Extra[-5]/Head",
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrThree",
+       "field": "Form/Demand[3]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head",
+        "Form/Demand[3]/Dept",
+        "Form/Demand[3]/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Three",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "OrThree",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrThree",
+       "field": "Form/Demand[2]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Extra[-5]/Dept",
+        "/Form[1]/Extra[-5]/Head",
+        "Form/Demand[2]/Dept",
+        "Form/Demand[2]/Head",
+        "Form/Supply/Dept",
+        "Form/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "OrThree",
+       "field": "Form/Demand[3]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "/Form[1]/Supply[-5]/Dept",
+        "/Form[1]/Supply[-5]/Head",
+        "Form/Demand[3]/Dept",
+        "Form/Demand[3]/Head",
+        "Form/Extra/Dept",
+        "Form/Extra/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "Three",
+       "field": "Form/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Form/Demand/Dept",
+        "Form/Demand/Head",
+        "Form/Extra[2]/Dept",
+        "Form/Extra[2]/Head",
+        "Form/Supply[2]/Dept",
+        "Form/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
