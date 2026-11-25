@@ -197,6 +197,7 @@ Sources: [inbound 2026-11-05b](../docs/sources/inbound-handbacks.md#src-inbound-
 | the header's `id` or `modelVersion` absent or written `null` | build fails | 31.1.1 |
 | two type definitions of a model sharing an id, the empty id included | no model | 31.1.1 |
 | a header locale code the parser refuses ([§1.1](#member-binding)) | unreadable | 30.8.1; `EN` on 31.1.1 |
+| a hint-list locale the parser refuses: `en_us`, `EN_US`, `english`, `en_US#x` | unreadable | 31.3.1 ([checkpoint](../docs/sources/model-structure-and-declaration-probes.md#src-hint-locale-refusal)) |
 | a header locale with an empty language, or two header codes naming one locale ([§1.1](#member-binding)) | build fails | 31.1.1 |
 | a Number bound written as text outside the reader's decimal grammar ([§1.3](#13-declaration-generation-classes)) | unreadable | 31.1.1 |
 | a computation whose target the converter resolves to a field it drops, and a root group named exactly `""` holding a rule, computation or ordering member ([the converter](#the-validation-model-converter)) | no model | 31.1.1; an empty reference among them on 31.3.1 |

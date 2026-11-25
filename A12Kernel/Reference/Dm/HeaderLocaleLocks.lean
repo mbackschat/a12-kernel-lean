@@ -208,4 +208,11 @@ example : localeIdentity.map (fun (name, text) => (name, declarationLabels text)
     ("LcSpellBoth", some []), ("LcSpellNone", some [modelNotBuiltLabel])] := by
   native_decide
 
+/-- A hint list's locale is read by the same parser as a message's: a spelling it refuses, "en_us", "EN_US",
+"english" or "en_US#x", leaves no model, as the Kernel's DM-JSON binding refuses each, while "en_US" and the
+undeclared "de_DE" are read ([capture](../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/)). -/
+example : [include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/LhLowerCountry.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/LhUpperLanguage.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/LhWord.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/LhHash.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/LhDecl.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/LhUnd.json"].map declarationLabels =
+    [none, none, none, none, some ["MVK_VALUE_TOO_LONG"], some []] := by
+  native_decide
+
 end A12Kernel.Dm.HeaderLocaleLocks

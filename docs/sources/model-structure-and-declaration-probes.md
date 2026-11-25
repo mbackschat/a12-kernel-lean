@@ -541,6 +541,16 @@ Source checkpoints for how a **model** and a **rule's own declarations** are sha
 - `limit`: One library version on two JDKs; another JDK's country list is unmeasured.
 - `bytes`: [Verdicts](../../evidence/kernel-30.8.1/captures/locale-spelling-grammar-2026-10-29/verdicts.json). [Manifest](../../evidence/kernel-30.8.1/captures/locale-spelling-grammar-2026-10-29/MANIFEST.sha256), SHA-256 `c70406519f79078198ef8f6872195f7937ce34fc34674c9f8d5d8d5aeaa923e0`.
 
+<a id="src-hint-locale-refusal"></a>
+#### On kernel 31.3.1 a hint-list locale the parser refuses leaves no model, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `dmtool model check` and one `:adapter:kernelProbe` request per model, dmtool `0.15.0`, Kernel `31.3.1` built and runtime.
+- `model`: the [locale-identity capture](#src-locale-identity-carriers)'s `LcHintDecl`, declaring `en_US`, with its String field's one hint entry, `AB` under a maximum length of 1, given another locale.
+- `rows`: under `en_us` (`LhLowerCountry`), `EN_US` (`LhUpperLanguage`), `english` (`LhWord`) and `en_US#x` (`LhHash`) the model check stops at its precheck, and the kernel probe's stack shows the Kernel's own DM-JSON binding of the hint list refusing the locale's format, so no model is read; under `en_US` (`LhDecl`) the model draws `MVK_VALUE_TOO_LONG` and under the undeclared `de_DE` (`LhUnd`) it is valid. The capture's `model-check.json` records the four refusals as `deserialized: false`.
+- `local`: the [declaration reader](../../A12Kernel/Reference/Dm/FieldTypeDeclarationRead.lean) kept a refused hint-list spelling as written and read the model; it now keys the hint list's locale as a message's, a refused spelling failing the read, and [`HeaderLocaleLocks`](../../A12Kernel/Reference/Dm/HeaderLocaleLocks.lean) holds every row.
+- `limits`: a non-ASCII spelling and a bare uppercase pair stay outside the represented parser profile.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/), codes only, [manifest](../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/MANIFEST.sha256) SHA-256 `7fc11ee2c80c8a5678f6605ca15f37d1498730b25d1f8bb72a64d66c0fed169a`.
+
 <a id="src-locale-identity-carriers"></a>
 #### On kernel 31.3.1 a hint list and Enumeration labels match locales by parsed identity, and an undeclared locale's parameter needs one declared spelling, measured 2026-11-25
 

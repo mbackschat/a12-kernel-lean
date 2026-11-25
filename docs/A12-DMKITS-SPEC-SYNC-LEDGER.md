@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-08"></a>
+### SPEC-2026-11-25-08 — A hint-list locale the parser refuses leaves no model
+
+- `status`: pending
+- `canonical`: [spec/01](../spec/01-data-model.md#defects-that-leave-no-model)'s no-model table.
+- `delta`: a hint-list locale the locale parser refuses, such as `en_us`, `EN_US`, `english` or `en_US#x`, makes the model unreadable.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [hint-locale checkpoint](sources/model-structure-and-declaration-probes.md#src-hint-locale-refusal).
+- `acceptance`: a12-dmkits' model reader refuses the four spellings and reads the two controls, or records per model why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-07"></a>
 ### SPEC-2026-11-25-07 — A join offers both sides' index fields to the possible-cause filter
 

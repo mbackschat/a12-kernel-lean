@@ -31,20 +31,25 @@ namespace A12Kernel.Dm
 open Lean
 
 /-- A locale spelling keyed by its parsed form, or kept as written where the parser refuses it, for a
-carrier whose refused spelling is unmeasured, such as a hint list's locale. A spelling outside the
-represented profile stays an error. -/
+request's locale, which no model reader judges. A spelling outside the represented profile stays an error. -/
 def localeKey (spelling : String) : Except String String := do
   return match ← parseLocale? spelling with
     | some locale => locale.key
     | none => spelling
+
+/-- A model's locale spelling keyed by its parsed form; a spelling the parser refuses leaves no model, as the
+Kernel's DM-JSON binding refuses it on a message and on a hint list
+([capture](../../../evidence/kernel-31.3.1/captures/fc13-hint-locale-refusal-2026-11-25/)). -/
+def modelLocaleKey (spelling : String) (admitTagged : Bool := false) : Except String String := do
+  let some parsed ← parseLocale? spelling admitTagged | throw s!"locale {spelling} does not parse"
+  pure parsed.key
 
 private def localizedTextEntry (admitTagged : Bool) (entry : Json) : Except String (String × String) := do
   let .ok (.str locale) := entry.getObjVal? "locale"
     | throw s!"localized text {entry.compress} has no string locale"
   let .ok (.str text) := entry.getObjVal? "text"
     | throw s!"localized text {entry.compress} has no string text"
-  let some parsed ← parseLocale? locale admitTagged | throw s!"locale {locale} does not parse"
-  pure (parsed.key, text)
+  pure (← modelLocaleKey locale admitTagged, text)
 
 /-- The entries of a localized-text member's value, as `(locale, text)` pairs, each locale its parsed
 `ParsedLocale.key`. A label admits the locales the JDK tags specially, which `jdkTaggedLabel?` then

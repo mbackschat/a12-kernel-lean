@@ -69,7 +69,7 @@ private def readString (body : Json) : Except String StringTypeDeclaration := do
     lineBreaksPermitted := ← booleanMember? body "lineBreaksPermitted"
     pattern := ← optionalString body "pattern"
     hintList := ← (← frameMembers body "hintList").mapM fun entry => do
-      pure { locale := ← localeKey (← entry.getObjValAs? String "locale")
+      pure { locale := ← modelLocaleKey (← entry.getObjValAs? String "locale")
              values := ← (← frameMembers entry "values").mapM Json.getStr? }
     messages := ← readMessages body }
 
