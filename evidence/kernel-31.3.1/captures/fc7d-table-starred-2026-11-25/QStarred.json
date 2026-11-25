@@ -1,0 +1,5511 @@
+{
+ "header": {
+  "id": "QStarred_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QStarred_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Probe/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatOp",
+        "name": "CatOp",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "maxLength": 4
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatOpComp",
+        "name": "CatOpComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatOp",
+         "computationAlternatives": [
+          {
+           "operation": "FirstFilledValue(/Probe/R*/G -> Tier)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatOpComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/Fq",
+        "name": "Fq",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/FqComp",
+        "name": "FqComp",
+        "Computation": {
+         "computedFieldRelPath": "../Fq",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloT",
+        "name": "CatAloT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloGuard",
+        "name": "CatAloGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloGuardS",
+        "name": "CatAloGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloAlt1",
+        "name": "CatAloAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloAlt1S",
+        "name": "CatAloAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloAlt2",
+        "name": "CatAloAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatAloAlt2S",
+        "name": "CatAloAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloComp",
+        "name": "CatAloComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloGuardComp",
+        "name": "CatAloGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloGuardSComp",
+        "name": "CatAloGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatAloGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloAlt1Comp",
+        "name": "CatAloAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloAlt1SComp",
+        "name": "CatAloAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatAloAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloAlt2Comp",
+        "name": "CatAloAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatAloAlt2SComp",
+        "name": "CatAloAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatAloAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatAloAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatAloAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapT",
+        "name": "CatMapT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapGuard",
+        "name": "CatMapGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapGuardS",
+        "name": "CatMapGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapAlt1",
+        "name": "CatMapAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapAlt1S",
+        "name": "CatMapAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapAlt2",
+        "name": "CatMapAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatMapAlt2S",
+        "name": "CatMapAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapComp",
+        "name": "CatMapComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NoFieldValueIncludedInValueList(/Probe/R*/G In \"a\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapGuardComp",
+        "name": "CatMapGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapGuardSComp",
+        "name": "CatMapGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatMapGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapAlt1Comp",
+        "name": "CatMapAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NoFieldValueIncludedInValueList(/Probe/R*/G In \"a\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapAlt1SComp",
+        "name": "CatMapAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatMapAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapAlt2Comp",
+        "name": "CatMapAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatMapAlt2SComp",
+        "name": "CatMapAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatMapAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatMapAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatMapAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowT",
+        "name": "CatLowT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowGuard",
+        "name": "CatLowGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowGuardS",
+        "name": "CatLowGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowAlt1",
+        "name": "CatLowAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowAlt1S",
+        "name": "CatLowAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowAlt2",
+        "name": "CatLowAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatLowAlt2S",
+        "name": "CatLowAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowComp",
+        "name": "CatLowComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowT",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NumberOfFilledFields(/Probe/R*/G) >= 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowGuardComp",
+        "name": "CatLowGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowGuardSComp",
+        "name": "CatLowGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatLowGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowAlt1Comp",
+        "name": "CatLowAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NumberOfFilledFields(/Probe/R*/G) >= 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowAlt1SComp",
+        "name": "CatLowAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatLowAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowAlt2Comp",
+        "name": "CatLowAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatLowAlt2SComp",
+        "name": "CatLowAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatLowAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatLowAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatLowAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoET",
+        "name": "CatNoET",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoEGuard",
+        "name": "CatNoEGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoEGuardS",
+        "name": "CatNoEGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoEAlt1",
+        "name": "CatNoEAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoEAlt1S",
+        "name": "CatNoEAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoEAlt2",
+        "name": "CatNoEAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoEAlt2S",
+        "name": "CatNoEAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEComp",
+        "name": "CatNoEComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoET",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEGuardComp",
+        "name": "CatNoEGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoEGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEGuardSComp",
+        "name": "CatNoEGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoEGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNoEGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEAlt1Comp",
+        "name": "CatNoEAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoEAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEAlt1SComp",
+        "name": "CatNoEAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoEAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNoEAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEAlt2Comp",
+        "name": "CatNoEAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoEAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoEAlt2SComp",
+        "name": "CatNoEAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoEAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNoEAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoEAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllT",
+        "name": "CatNotAllT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllGuard",
+        "name": "CatNotAllGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllGuardS",
+        "name": "CatNotAllGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllAlt1",
+        "name": "CatNotAllAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllAlt1S",
+        "name": "CatNotAllAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllAlt2",
+        "name": "CatNotAllAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllAlt2S",
+        "name": "CatNotAllAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllComp",
+        "name": "CatNotAllComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllT",
+         "computationAlternatives": [
+          {
+           "precondition": "NotAllFieldValuesIncludedInValueList(/Probe/R*/G -> Tier In \"High\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllGuardComp",
+        "name": "CatNotAllGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllGuardSComp",
+        "name": "CatNotAllGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNotAllGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllAlt1Comp",
+        "name": "CatNotAllAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NotAllFieldValuesIncludedInValueList(/Probe/R*/G -> Tier In \"High\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllAlt1SComp",
+        "name": "CatNotAllAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNotAllAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllAlt2Comp",
+        "name": "CatNotAllAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllAlt2SComp",
+        "name": "CatNotAllAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNotAllAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllET",
+        "name": "CatNotAllET",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllEGuard",
+        "name": "CatNotAllEGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllEGuardS",
+        "name": "CatNotAllEGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllEAlt1",
+        "name": "CatNotAllEAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllEAlt1S",
+        "name": "CatNotAllEAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllEAlt2",
+        "name": "CatNotAllEAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNotAllEAlt2S",
+        "name": "CatNotAllEAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEComp",
+        "name": "CatNotAllEComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllET",
+         "computationAlternatives": [
+          {
+           "precondition": "NotAllFieldValuesIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"Low\") And NumberOfFilledFields(/Probe/R*/X) == 2",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEGuardComp",
+        "name": "CatNotAllEGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllEGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEGuardSComp",
+        "name": "CatNotAllEGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllEGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNotAllEGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEAlt1Comp",
+        "name": "CatNotAllEAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllEAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NotAllFieldValuesIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"Low\") And NumberOfFilledFields(/Probe/R*/X) == 2",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEAlt1SComp",
+        "name": "CatNotAllEAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllEAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNotAllEAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEAlt2Comp",
+        "name": "CatNotAllEAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllEAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNotAllEAlt2SComp",
+        "name": "CatNotAllEAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNotAllEAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNotAllEAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNotAllEAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvT",
+        "name": "CatFfvT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvGuard",
+        "name": "CatFfvGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvGuardS",
+        "name": "CatFfvGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvAlt1",
+        "name": "CatFfvAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvAlt1S",
+        "name": "CatFfvAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvAlt2",
+        "name": "CatFfvAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvAlt2S",
+        "name": "CatFfvAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvComp",
+        "name": "CatFfvComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvT",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(/Probe/R*/G -> Tier) == \"High\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvGuardComp",
+        "name": "CatFfvGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvGuardSComp",
+        "name": "CatFfvGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvAlt1Comp",
+        "name": "CatFfvAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(/Probe/R*/G -> Tier) == \"High\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvAlt1SComp",
+        "name": "CatFfvAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvAlt2Comp",
+        "name": "CatFfvAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvAlt2SComp",
+        "name": "CatFfvAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdT",
+        "name": "CatFfvOrdT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdGuard",
+        "name": "CatFfvOrdGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdGuardS",
+        "name": "CatFfvOrdGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdAlt1",
+        "name": "CatFfvOrdAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdAlt1S",
+        "name": "CatFfvOrdAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdAlt2",
+        "name": "CatFfvOrdAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvOrdAlt2S",
+        "name": "CatFfvOrdAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdComp",
+        "name": "CatFfvOrdComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdT",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(/Probe/R*/G -> Tier) == \"Low\" And FirstFilledValue(/Probe/R*/X) == 1 And Sum(/Probe/R*/X Having [/Probe/R/G] == \"c\") == 0 And NumberOfFilledFields(/Probe/R*/G) == 2 And NumberOfFilledFields(/Probe/R*/X) == 2",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdGuardComp",
+        "name": "CatFfvOrdGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdGuardSComp",
+        "name": "CatFfvOrdGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvOrdGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdAlt1Comp",
+        "name": "CatFfvOrdAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(/Probe/R*/G -> Tier) == \"Low\" And FirstFilledValue(/Probe/R*/X) == 1 And Sum(/Probe/R*/X Having [/Probe/R/G] == \"c\") == 0 And NumberOfFilledFields(/Probe/R*/G) == 2 And NumberOfFilledFields(/Probe/R*/X) == 2",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdAlt1SComp",
+        "name": "CatFfvOrdAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvOrdAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdAlt2Comp",
+        "name": "CatFfvOrdAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvOrdAlt2SComp",
+        "name": "CatFfvOrdAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvOrdAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvOrdAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvOrdAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipT",
+        "name": "CatFfvSkipT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipGuard",
+        "name": "CatFfvSkipGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipGuardS",
+        "name": "CatFfvSkipGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipAlt1",
+        "name": "CatFfvSkipAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipAlt1S",
+        "name": "CatFfvSkipAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipAlt2",
+        "name": "CatFfvSkipAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatFfvSkipAlt2S",
+        "name": "CatFfvSkipAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipComp",
+        "name": "CatFfvSkipComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipT",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(/Probe/R*/G -> Tier) == \"High\" And FirstFilledValue(/Probe/R*/X) == 1 And Sum(/Probe/R*/X Having FieldFilled(/Probe/R/G)) == 0 And NumberOfFilledFields(/Probe/R*/X) == 2",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipGuardComp",
+        "name": "CatFfvSkipGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipGuardSComp",
+        "name": "CatFfvSkipGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvSkipGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipAlt1Comp",
+        "name": "CatFfvSkipAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FirstFilledValue(/Probe/R*/G -> Tier) == \"High\" And FirstFilledValue(/Probe/R*/X) == 1 And Sum(/Probe/R*/X Having FieldFilled(/Probe/R/G)) == 0 And NumberOfFilledFields(/Probe/R*/X) == 2",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipAlt1SComp",
+        "name": "CatFfvSkipAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvSkipAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipAlt2Comp",
+        "name": "CatFfvSkipAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatFfvSkipAlt2SComp",
+        "name": "CatFfvSkipAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatFfvSkipAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatFfvSkipAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatFfvSkipAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpT",
+        "name": "RdCatOpT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpGuard",
+        "name": "RdCatOpGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpGuardS",
+        "name": "RdCatOpGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpAlt1",
+        "name": "RdCatOpAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpAlt1S",
+        "name": "RdCatOpAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpAlt2",
+        "name": "RdCatOpAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpAlt2S",
+        "name": "RdCatOpAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpComp",
+        "name": "RdCatOpComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/CatOp] == \"High\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpGuardComp",
+        "name": "RdCatOpGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpGuardSComp",
+        "name": "RdCatOpGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[RdCatOpGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpAlt1Comp",
+        "name": "RdCatOpAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/CatOp] == \"High\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpAlt1SComp",
+        "name": "RdCatOpAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdCatOpAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpAlt2Comp",
+        "name": "RdCatOpAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpAlt2SComp",
+        "name": "RdCatOpAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdCatOpAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpET",
+        "name": "RdCatOpET",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpEGuard",
+        "name": "RdCatOpEGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpEGuardS",
+        "name": "RdCatOpEGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpEAlt1",
+        "name": "RdCatOpEAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpEAlt1S",
+        "name": "RdCatOpEAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpEAlt2",
+        "name": "RdCatOpEAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdCatOpEAlt2S",
+        "name": "RdCatOpEAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEComp",
+        "name": "RdCatOpEComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpET",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(/Probe/CatOp) And NumberOfFilledFields(/Probe/R*/G) == 0",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEGuardComp",
+        "name": "RdCatOpEGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpEGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEGuardSComp",
+        "name": "RdCatOpEGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpEGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[RdCatOpEGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEAlt1Comp",
+        "name": "RdCatOpEAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpEAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(/Probe/CatOp) And NumberOfFilledFields(/Probe/R*/G) == 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEAlt1SComp",
+        "name": "RdCatOpEAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpEAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdCatOpEAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEAlt2Comp",
+        "name": "RdCatOpEAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpEAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdCatOpEAlt2SComp",
+        "name": "RdCatOpEAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdCatOpEAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdCatOpEAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdCatOpEAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFT",
+        "name": "NgfFT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFGuard",
+        "name": "NgfFGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFGuardS",
+        "name": "NgfFGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFAlt1",
+        "name": "NgfFAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFAlt1S",
+        "name": "NgfFAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFAlt2",
+        "name": "NgfFAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfFAlt2S",
+        "name": "NgfFAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFComp",
+        "name": "NgfFComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFT",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NumberOfFilledFields(/Probe/R*/X) >= 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFGuardComp",
+        "name": "NgfFGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFGuardSComp",
+        "name": "NgfFGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfFGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFAlt1Comp",
+        "name": "NgfFAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NumberOfFilledFields(/Probe/R*/X) >= 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFAlt1SComp",
+        "name": "NgfFAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfFAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFAlt2Comp",
+        "name": "NgfFAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfFAlt2SComp",
+        "name": "NgfFAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfFAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfFAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfFAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfET",
+        "name": "NgfET",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfEGuard",
+        "name": "NgfEGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfEGuardS",
+        "name": "NgfEGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfEAlt1",
+        "name": "NgfEAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfEAlt1S",
+        "name": "NgfEAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfEAlt2",
+        "name": "NgfEAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfEAlt2S",
+        "name": "NgfEAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEComp",
+        "name": "NgfEComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfET",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEGuardComp",
+        "name": "NgfEGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfEGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEGuardSComp",
+        "name": "NgfEGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfEGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfEGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEAlt1Comp",
+        "name": "NgfEAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfEAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEAlt1SComp",
+        "name": "NgfEAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfEAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfEAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEAlt2Comp",
+        "name": "NgfEAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfEAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfEAlt2SComp",
+        "name": "NgfEAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfEAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfEAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfEAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFT",
+        "name": "AlogFT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFGuard",
+        "name": "AlogFGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFGuardS",
+        "name": "AlogFGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFAlt1",
+        "name": "AlogFAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFAlt1S",
+        "name": "AlogFAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFAlt2",
+        "name": "AlogFAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFAlt2S",
+        "name": "AlogFAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFComp",
+        "name": "AlogFComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFGuardComp",
+        "name": "AlogFGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFGuardSComp",
+        "name": "AlogFGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFAlt1Comp",
+        "name": "AlogFAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFAlt1SComp",
+        "name": "AlogFAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFAlt2Comp",
+        "name": "AlogFAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFAlt2SComp",
+        "name": "AlogFAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFET",
+        "name": "AlogFET",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFEGuard",
+        "name": "AlogFEGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFEGuardS",
+        "name": "AlogFEGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFEAlt1",
+        "name": "AlogFEAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFEAlt1S",
+        "name": "AlogFEAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFEAlt2",
+        "name": "AlogFEAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFEAlt2S",
+        "name": "AlogFEAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEComp",
+        "name": "AlogFEComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFET",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NoFieldFilled(/Probe/R*/X)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEGuardComp",
+        "name": "AlogFEGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFEGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEGuardSComp",
+        "name": "AlogFEGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFEGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFEGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEAlt1Comp",
+        "name": "AlogFEAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFEAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NoFieldFilled(/Probe/R*/X)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEAlt1SComp",
+        "name": "AlogFEAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFEAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFEAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEAlt2Comp",
+        "name": "AlogFEAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFEAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFEAlt2SComp",
+        "name": "AlogFEAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFEAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFEAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFEAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUT",
+        "name": "AlogFUT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUGuard",
+        "name": "AlogFUGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUGuardS",
+        "name": "AlogFUGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUAlt1",
+        "name": "AlogFUAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUAlt1S",
+        "name": "AlogFUAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUAlt2",
+        "name": "AlogFUAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogFUAlt2S",
+        "name": "AlogFUAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUComp",
+        "name": "AlogFUComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NoFieldFilled(/Probe/R*/Y)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUGuardComp",
+        "name": "AlogFUGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUGuardSComp",
+        "name": "AlogFUGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFUGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUAlt1Comp",
+        "name": "AlogFUAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NoFieldFilled(/Probe/R*/Y)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUAlt1SComp",
+        "name": "AlogFUAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFUAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUAlt2Comp",
+        "name": "AlogFUAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogFUAlt2SComp",
+        "name": "AlogFUAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogFUAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogFUAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogFUAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqT",
+        "name": "RdFqT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqGuard",
+        "name": "RdFqGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqGuardS",
+        "name": "RdFqGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqAlt1",
+        "name": "RdFqAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqAlt1S",
+        "name": "RdFqAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqAlt2",
+        "name": "RdFqAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/RdFqAlt2S",
+        "name": "RdFqAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqComp",
+        "name": "RdFqComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/Fq] == 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqGuardComp",
+        "name": "RdFqGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqGuardSComp",
+        "name": "RdFqGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[RdFqGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqAlt1Comp",
+        "name": "RdFqAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/Fq] == 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqAlt1SComp",
+        "name": "RdFqAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdFqAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqAlt2Comp",
+        "name": "RdFqAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/RdFqAlt2SComp",
+        "name": "RdFqAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RdFqAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[RdFqAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RdFqAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneT",
+        "name": "CatNoneT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneGuard",
+        "name": "CatNoneGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneGuardS",
+        "name": "CatNoneGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneAlt1",
+        "name": "CatNoneAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneAlt1S",
+        "name": "CatNoneAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneAlt2",
+        "name": "CatNoneAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/CatNoneAlt2S",
+        "name": "CatNoneAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneComp",
+        "name": "CatNoneComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneT",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NumberOfFilledFields(/Probe/R*/G) == 0",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneGuardComp",
+        "name": "CatNoneGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneGuardSComp",
+        "name": "CatNoneGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNoneGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneAlt1Comp",
+        "name": "CatNoneAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"High\") And NumberOfFilledFields(/Probe/R*/G) == 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneAlt1SComp",
+        "name": "CatNoneAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNoneAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneAlt2Comp",
+        "name": "CatNoneAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/CatNoneAlt2SComp",
+        "name": "CatNoneAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../CatNoneAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[CatNoneAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CatNoneAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneT",
+        "name": "NgfNoneT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneGuard",
+        "name": "NgfNoneGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneGuardS",
+        "name": "NgfNoneGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneAlt1",
+        "name": "NgfNoneAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneAlt1S",
+        "name": "NgfNoneAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneAlt2",
+        "name": "NgfNoneAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfNoneAlt2S",
+        "name": "NgfNoneAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneComp",
+        "name": "NgfNoneComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneT",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NoFieldFilled(/Probe/R*/Y)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneGuardComp",
+        "name": "NgfNoneGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneGuardSComp",
+        "name": "NgfNoneGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfNoneGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneAlt1Comp",
+        "name": "NgfNoneAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And NoFieldFilled(/Probe/R*/Y)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneAlt1SComp",
+        "name": "NgfNoneAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfNoneAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneAlt2Comp",
+        "name": "NgfNoneAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfNoneAlt2SComp",
+        "name": "NgfNoneAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfNoneAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfNoneAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfNoneAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUT",
+        "name": "AlogUT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUGuard",
+        "name": "AlogUGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUGuardS",
+        "name": "AlogUGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUAlt1",
+        "name": "AlogUAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUAlt1S",
+        "name": "AlogUAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUAlt2",
+        "name": "AlogUAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/AlogUAlt2S",
+        "name": "AlogUAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUComp",
+        "name": "AlogUComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUT",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X) And NoFieldFilled(/Probe/R*/X)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUGuardComp",
+        "name": "AlogUGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUGuardSComp",
+        "name": "AlogUGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogUGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUAlt1Comp",
+        "name": "AlogUAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "AtLeastOneGroupFilled(/Probe/R*/X) And NoFieldFilled(/Probe/R*/X)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUAlt1SComp",
+        "name": "AlogUAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogUAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUAlt2Comp",
+        "name": "AlogUAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/AlogUAlt2SComp",
+        "name": "AlogUAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../AlogUAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[AlogUAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "AlogUAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUT",
+        "name": "NgfUT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUGuard",
+        "name": "NgfUGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUGuardS",
+        "name": "NgfUGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUAlt1",
+        "name": "NgfUAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUAlt1S",
+        "name": "NgfUAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUAlt2",
+        "name": "NgfUAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NgfUAlt2S",
+        "name": "NgfUAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUComp",
+        "name": "NgfUComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUT",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X) And NumberOfFilledFields(/Probe/R*/Y) >= 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUGuardComp",
+        "name": "NgfUGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUGuardSComp",
+        "name": "NgfUGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfUGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUAlt1Comp",
+        "name": "NgfUAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NoGroupFilled(/Probe/R*/X) And NumberOfFilledFields(/Probe/R*/Y) >= 1",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUAlt1SComp",
+        "name": "NgfUAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfUAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUAlt2Comp",
+        "name": "NgfUAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NgfUAlt2SComp",
+        "name": "NgfUAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NgfUAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[NgfUAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NgfUAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/R/G",
+           "name": "G",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "a"
+               },
+               {
+                "value": "b"
+               },
+               {
+                "value": "c"
+               }
+              ],
+              "categories": [
+               {
+                "name": "Tier",
+                "values": [
+                 "High",
+                 "High",
+                 "Low"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatT",
+           "name": "RowCatT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatGuard",
+           "name": "RowCatGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatGuardS",
+           "name": "RowCatGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatAlt1",
+           "name": "RowCatAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatAlt1S",
+           "name": "RowCatAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatAlt2",
+           "name": "RowCatAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowCatAlt2S",
+           "name": "RowCatAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatComp",
+           "name": "RowCatComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatT",
+            "computationAlternatives": [
+             {
+              "precondition": "AtLeastOneFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"Low\") And FieldNotFilled(G) And CurrentRepetition(/Probe/R) == 2",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/A] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatGuardComp",
+           "name": "RowCatGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatGuardSComp",
+           "name": "RowCatGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[RowCatGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatAlt1Comp",
+           "name": "RowCatAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "AtLeastOneFieldValueIncludedInValueList(/Probe/R*/G -> Tier In \"Low\") And FieldNotFilled(G) And CurrentRepetition(/Probe/R) == 2",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatAlt1SComp",
+           "name": "RowCatAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[RowCatAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatAlt2Comp",
+           "name": "RowCatAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/A] >= 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowCatAlt2SComp",
+           "name": "RowCatAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowCatAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[RowCatAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowCatAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogT",
+           "name": "RowAlogT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogGuard",
+           "name": "RowAlogGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogGuardS",
+           "name": "RowAlogGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogAlt1",
+           "name": "RowAlogAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogAlt1S",
+           "name": "RowAlogAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogAlt2",
+           "name": "RowAlogAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/RowAlogAlt2S",
+           "name": "RowAlogAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogComp",
+           "name": "RowAlogComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogT",
+            "computationAlternatives": [
+             {
+              "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And FieldNotFilled(X) And CurrentRepetition(/Probe/R) == 2",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/A] >= 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogGuardComp",
+           "name": "RowAlogGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogGuardSComp",
+           "name": "RowAlogGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[RowAlogGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogAlt1Comp",
+           "name": "RowAlogAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "AtLeastOneGroupFilled(/Probe/R*/X Having [/Probe/R/Y] > 0) And FieldNotFilled(X) And CurrentRepetition(/Probe/R) == 2",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogAlt1SComp",
+           "name": "RowAlogAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[RowAlogAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogAlt2Comp",
+           "name": "RowAlogAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/A] >= 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/RowAlogAlt2SComp",
+           "name": "RowAlogAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../RowAlogAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[RowAlogAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RowAlogAlt2SComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

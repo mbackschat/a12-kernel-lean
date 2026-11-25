@@ -255,6 +255,7 @@ import A12Kernel.Reference.Dm.ComputationTableScalarLocks
 import A12Kernel.Reference.Dm.ComputationTableAggregateLocks
 import A12Kernel.Reference.Dm.ComputationTableDateRangeLocks
 import A12Kernel.Reference.Dm.ComputationTablePatternLocks
+import A12Kernel.Reference.Dm.ComputationTableStarredLocks
 import A12Kernel.Reference.Dm.RaisePlacementLocks
 import A12Kernel.Reference.Dm.ComputedSampleControlLocks
 import A12Kernel.Reference.Dm.TemporalKeyAndPrecisionLocks

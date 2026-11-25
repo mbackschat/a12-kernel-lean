@@ -1,0 +1,141 @@
+{
+ "model": "QStarred.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "hi",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "G": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "G": "b"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "lo",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "G": "c"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mix",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "G": "a"
+      },
+      {
+       "G": "c"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "skip",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "G": "a",
+       "X": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "f0",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "X": 1,
+       "Y": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "f1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "X": 1,
+       "Y": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "G": "c",
+       "X": 1,
+       "Y": 1
+      },
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "yOnly",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "Y": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
