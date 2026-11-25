@@ -141,7 +141,7 @@ private def timeComponentsWellFormed (source : HavingTimeComponents) (model : Fl
       | .dateLiteral value false =>
           let authored : AuthoredDateLiteral := { year := none, month := value.month, day := value.day }
           authored.completedParts? model == some value
-      | .baseYearBound _ => model.hasBaseYear
+      | .baseYearBound _ | .baseYearDate => model.hasBaseYear
       | _ => true
 
 mutual
@@ -185,6 +185,8 @@ private def resolveCore (model : FlatModel) (numeric : HavingNumericResolvers)
   | .now => pure (.atom .now)
   | .baseYearBound bound =>
       if model.hasBaseYear then pure (.atom (.baseYearBound bound)) else throw .numericExpressionUnsupported
+  | .baseYearDate =>
+      if model.hasBaseYear then pure (.atom .baseYearDate) else throw .numericExpressionUnsupported
   | .grouped source => resolveCore model numeric resolveSelection resolve source
   | .combine operator first rest => do
       let first ← resolveCore model numeric resolveSelection resolve first

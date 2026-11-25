@@ -82,9 +82,17 @@ private def orderingSides (left right : Except CorrelationElabError ResolvedHavi
 /-- Resolve one authored numeric atom of a set expression, a filter's or a `SumOfTerms` term. -/
 def HavingLeafResolvers.resolveNumericAtom (resolvers : HavingLeafResolvers)
     (atom : SurfaceHavingNumericAtom) : Except CorrelationElabError HavingNumericAtom :=
-  resolvers.toHavingNumericResolvers.resolveWith atom
+  let general := resolvers.toHavingNumericResolvers.resolveWith atom
     (fun unit left right _ _ => resolvers.temporalDifference unit left right)
     (fun part source _ => resolvers.temporalExpressionPart part source)
+  match atom with
+  -- An unreached range bound faults when read, which only the temporal route carries
+  -- (src-fc2b-base-year-bound-routes).
+  | .baseYearDatePart (.range endpoint) part =>
+      if resolvers.baseYearFaults (.range endpoint) then
+        resolvers.temporalExpressionPart (.date part) (.baseYearBound endpoint)
+      else general
+  | _ => general
 
 /-- Resolve every atom of one authored numeric expression modelled as a set expression, keeping
 its shape; admission of the whole operation belongs to the consumer. -/

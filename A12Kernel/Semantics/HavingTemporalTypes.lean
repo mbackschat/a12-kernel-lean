@@ -48,6 +48,7 @@ inductive HavingTemporalAtom where
   | today
   | now
   | baseYearBound (bound : BaseYearRangeEndpoint)
+  | baseYearDate
 
 abbrev HavingTemporalCore := TemporalExpressionOf HavingTemporalAtom HavingTemporalOperation
 abbrev HavingTemporalAmount := AuthoredNumericExpr (HavingNumericAtomOf HavingTemporalCore)
@@ -73,6 +74,7 @@ private def format : HavingTemporalAtom → Std.Format
   | .today => "today"
   | .now => "now"
   | .baseYearBound bound => "baseYearBound " ++ repr bound
+  | .baseYearDate => "baseYearDate"
 termination_by value => sizeOf value
 decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
 private def formatCore : HavingTemporalCore → Std.Format
@@ -137,6 +139,7 @@ private def decideEqual (left right : HavingTemporalAtom) : Decidable (left = ri
   case timeLiteral.timeLiteral value next => exact decidable_of_iff (value = next) (by simp)
   case dateTimeLiteral.dateTimeLiteral value next => exact decidable_of_iff (value = next) (by simp)
   case baseYearBound.baseYearBound value next => exact decidable_of_iff (value = next) (by simp)
+  case baseYearDate.baseYearDate => exact isTrue rfl
   case shift.shift unit source amount nextUnit nextSource nextAmount =>
     letI := decideCoreEqual source nextSource
     letI := decideAmountEqual amount nextAmount

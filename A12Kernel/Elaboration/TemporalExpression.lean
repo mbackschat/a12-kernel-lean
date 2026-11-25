@@ -107,6 +107,9 @@ private def resolveScalarTemporalExpression (model : FlatModel) (rowGroup : Grou
   | .baseYearBound bound => do
       let some year := model.baseYear | throw .unsupportedSource
       pure (.atom (.baseYearBound (← scalarProfile model) year bound), TemporalComponents.fullDate)
+  | .baseYearDate => do
+      let some year := model.baseYear | throw .unsupportedSource
+      pure (.atom (.baseYearDate (← scalarProfile model) year), TemporalComponents.fullDate)
   | .valueAsDate reference endpoint => do
       let declaration ← (model.resolveFieldDeclarationUnchecked rowGroup reference).mapError .read
       let scope := targetGroup?.map model.repeatableScopeForGroupPath |>.getD []
@@ -258,7 +261,16 @@ private def resolveScalarDateComponent (model : FlatModel) (rowGroup : GroupPath
   match surface with
   | .inl source =>
       let scope := targetGroup?.map model.repeatableScopeForGroupPath |>.getD []
-      .inl <$> elaborateScalarDateLeaf model rowGroup scope position source
+      let leaf := .inl <$> elaborateScalarDateLeaf model rowGroup scope position source
+      match source with
+      -- An unreached range bound faults when read, which only the temporal route carries
+      -- (src-fc2b-base-year-bound-routes).
+      | .inl (.baseYearRangeExtractor endpoint part) =>
+          if model.baseYear.any ((BaseYearDateSource.range endpoint).faultsAt model.timeZoneId ·) then
+            if position.extractor? != some part then throw .incompatibleFormats
+            .inr <$> resolveScalarTemporalProjection model rowGroup targetGroup? (.baseYearBound endpoint) (.date part)
+          else leaf
+      | _ => leaf
   | .inr (part, source) =>
       if position.extractor? != some part then throw .incompatibleFormats
       .inr <$> resolveScalarTemporalProjection model rowGroup targetGroup? source (.date part)
@@ -464,6 +476,12 @@ private def readScalarTemporalAtom (model : FlatModel) (phase : Phase) (context 
   | .baseYearBound profile year bound =>
       if !profile.baseYearBoundReached year bound then throw .temporalValueFailure else
       match profile.resolveCompletedDateParts? (baseYearRangeParts year bound) with
+      | some value => pure (.value (.date value) true)
+      | none => throw .calendarUnavailable
+  -- Beyond the runtime calendar the date-typed Base Year is no date and reads as an empty Date does.
+  | .baseYearDate profile year =>
+      if !baseYearIsDate year then pure .notEvaluated else
+      match profile.resolveCompletedDateParts? (baseYearDateParts year) with
       | some value => pure (.value (.date value) true)
       | none => throw .calendarUnavailable
   | .rangeBound profile source => readScalarRangeBound phase profile source context.read

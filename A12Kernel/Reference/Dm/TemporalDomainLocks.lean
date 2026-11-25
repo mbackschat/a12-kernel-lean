@@ -694,17 +694,18 @@ private def boundRoutes : List Capture := [
 reads the `BaseYear` range bounds on the remaining routes at the Base Years -1, 2000, 10000 and
 1000000000: a `Having` comparison and a `Having` numeric atom in a computation and a rule, a repeatable
 row's extractor, a constructed Date, two Date targets, a validation extractor and a day difference.
-Below 1 and beyond ±999999999 every one faults, the `Having` computations over no row too. Lean agrees
-but on three extractors there, which read the bound's component where the Kernel faults: the validation
-extractor, the `Having` numeric atom and the constructed Date's component, whose atoms carry no model
-zone to decide the fault with. The `full` row differs on all three and the `empty` row on the `Having`
-computation's outcome; FC2b owns the residual. -/
+Below 1 and beyond ±999999999 every one faults, the `Having` computations over no row too, and Lean
+agrees on every row. Three extractors read the bound's component through its atom, which carries no model
+zone to decide the fault with: the validation extractor, the `Having` numeric atom and the constructed
+Date's component. Their elaborators therefore take the temporal route, which carries the zone, whenever
+the model's Base Year makes the bound fault, as a computation's extractor does; the scalar validation
+carriers refuse such an extractor so that the entity carrier reads it. -/
 example : (boundRoutes.mapM carrierRows ==
     some [
-      [("full", some false, false, some false), ("empty", some true, false, some true)],
       [("full", some true, true, some true), ("empty", some true, true, some true)],
       [("full", some true, true, some true), ("empty", some true, true, some true)],
-      [("full", some false, false, some false), ("empty", some true, false, some true)]]) = true := by
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)]]) = true := by
   native_decide
 
 private def dateReaders : List Capture := [
@@ -723,17 +724,17 @@ private def dateReaders : List Capture := [
 
 /-- The [date readers capture](../../../evidence/kernel-31.3.1/captures/fc2b-base-year-date-readers-2026-11-18/MANIFEST.sha256)
 reads the date-typed `BaseYear` by comparison, `DifferenceInDays`, `AddDays`, a `Having` filter and
-`DayFromDate`, and as a Date target, at -1, 2000, 10000 and 1000000000. Lean refuses the target at every
-year, so no row's computed outcomes compare. At 2000 and 10000 the codes agree. At -1 Lean faults
-`AddDays(BaseYear, 1) > [Full]`, which the Kernel reads as year -1's 2 January, and at 1000000000, where
-the Kernel reads `BaseYear` as no date and fires nothing, Lean fires three comparisons and faults the
-compute call: FC2b refuses every `BaseYear` read below 1 and beyond ±999999999 as `baseYearRead`. -/
+`DayFromDate`, and as a Date target, at -1, 2000, 10000 and 1000000000. Lean agrees on every row. The
+date-typed `BaseYear` is a temporal source of its own, not `StartOfDateRange(BaseYear)`, which faults below
+1 and beyond ±999999999. Within ±999999999 it is the model zone's 1 January of the year to every reader,
+below 1 too, and a Date target renders it by year of era. Beyond ±999999999 it is no date and reads as an
+empty Date does: no comparison fires, `DifferenceInDays` stores 0 and a Date target stores nothing. -/
 example : (dateReaders.mapM carrierRows ==
     some [
-      [("full", some false, false, some false), ("empty", some true, false, some true)],
-      [("full", some true, false, some true), ("empty", some true, false, some true)],
-      [("full", some true, false, some true), ("empty", some true, false, some true)],
-      [("full", some false, false, some false), ("empty", some true, false, some true)]]) = true := by
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)]]) = true := by
   native_decide
 
 /-- A clock as a12-dmkits captures it, the year signed beyond 0000 to 9999, reads as its exact epoch

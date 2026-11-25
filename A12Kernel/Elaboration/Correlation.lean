@@ -413,7 +413,7 @@ private def FlatModel.resolveHavingTemporalOperand (model : FlatModel)
         | .baseYear source => do
             let some year := model.baseYear | throw (.text .baseYearNotDeclared)
             pure (match source with
-              | .direct => .baseYearValue model.timeZoneId year
+              | .direct => .baseYearDate model.timeZoneId year
               | .range endpoint => .baseYearRangeValue model.timeZoneId year endpoint)
         | .literal literal => do
             let some instant := literal.comparisonInstant? model | throw .numericExpressionUnsupported
@@ -629,6 +629,7 @@ consumers use one scope and reject capture origins before accepting the resultin
       if op == .distinctCount then elaborateHavingDistinctCount model declaringGroup candidateLevels outerLevels source
       else HavingNumericAtomOf.aggregate op <$> HavingNumberAggregate.elaborate model declaringGroup candidateLevels outerLevels source
     baseYear := match model.baseYear with | some year => .ok year | none => .error .numericExpressionUnsupported
+    baseYearFaults := fun source => model.baseYear.any (source.faultsAt model.timeZoneId ·)
     clockPart := fun source part => do
       if !source.admits part then throw .numericExpressionUnsupported
       let some profile := ModelZone.ConcreteProfile.ofId? model.timeZoneId | throw .numericExpressionUnsupported

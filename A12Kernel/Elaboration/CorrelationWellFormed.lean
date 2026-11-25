@@ -105,7 +105,7 @@ def FlatTemporalOperand.havingEntry : FlatTemporalOperand → ComparisonEntryOpe
   | .localDateTimeValue _ _ => .literal (.temporal .dateTime)
   | .todayValue _ => .clock .date
   | .nowValue => .clock .dateTime
-  | .baseYearValue _ _ => .literal .number
+  | .baseYearValue _ _ | .baseYearNoDate _ => .literal .number
   | .baseYearRangeValue _ _ _ => .literal (.temporal .date)
   | .grouped source => .grouped source.havingEntry
 
@@ -121,6 +121,7 @@ private def FlatTemporalOperand.havingSourceAdmitted (model : FlatModel) : FlatT
   | .todayValue zone => zone == model.timeZoneId
   | .baseYearValue zone year | .baseYearRangeValue zone year _ =>
       zone == model.timeZoneId && model.baseYear == some year
+  | .baseYearNoDate year => model.baseYear == some year && !baseYearIsDate year
   | .localDateTimeValue profile _ => ModelZone.ConcreteProfile.ofId? model.timeZoneId == some profile
   | .literalValue _ components => components.isDateLiteral
   | .grouped source => source.havingSourceAdmitted model

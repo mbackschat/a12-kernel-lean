@@ -128,7 +128,7 @@ mutual
   | .constant "Today" => pure .today
   | .constant "BaseYear" => do
       if !sourceSlot then refuse "Having" "polymorphic BaseYear value"
-      pure (.baseYearBound .start)
+      pure .baseYearDate
   | .call "StartOfDateRange" [.mk (.constant "BaseYear") none] none none => pure (.baseYearBound .start)
   | .call "EndOfDateRange" [.mk (.constant "BaseYear") none] none none => pure (.baseYearBound .finish)
   | .call name [.mk (.entity { path, index := none, category := none, filter := none }) none] none none => do

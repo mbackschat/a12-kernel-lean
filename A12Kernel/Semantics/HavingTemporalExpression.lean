@@ -162,7 +162,7 @@ def componentsWith (baseYear : Option Int) :
             | .hours | .minutes | .seconds => components.isFullDateTime) then none else pure ()
           if !amount.isAdmittedResolvedNumericOperation || amount.numericOperationAuthoringCheck != .accepted then none
           else some components
-      | .partialDate _ | .today | .baseYearBound _ | .dateConstruction _ => some TemporalComponents.fullDate
+      | .partialDate _ | .today | .baseYearBound _ | .baseYearDate | .dateConstruction _ => some TemporalComponents.fullDate
   | .apply (.constructor .dateTime) date [time] => do
       if !coreAdmittedSourceSlot date true || !coreAdmittedSourceSlot time then none else pure ()
       let date ← componentsWith baseYear date
@@ -253,6 +253,13 @@ private def readAtom (profile : ModelZone.ConcreteProfile) (baseYear : Option In
       let some year := baseYear | throw context.unsupportedDateCalendar
       if !profile.baseYearBoundReached year bound then throw context.temporalValueFailure
       let some date := profile.resolveCompletedDateParts? (baseYearRangeParts year bound) |
+        throw context.unsupportedDateCalendar
+      pure (.value (.date date) true)
+  -- Beyond the runtime calendar the date-typed Base Year is no date and reads as an empty Date does.
+  | .baseYearDate => do
+      let some year := baseYear | throw context.unsupportedDateCalendar
+      if !baseYearIsDate year then pure .notEvaluated else
+      let some date := profile.resolveCompletedDateParts? (baseYearDateParts year) |
         throw context.unsupportedDateCalendar
       pure (.value (.date date) true)
   | .now => do

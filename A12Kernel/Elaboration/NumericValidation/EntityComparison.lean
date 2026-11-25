@@ -50,6 +50,15 @@ inductive EntityNumericComparisonElabError where
   | incoherent
   deriving Repr
 
+/-- The range endpoint and component of a `BaseYear` bound extractor that faults when read at the model's
+Base Year, which only the temporal route carries (src-fc2b-base-year-bound-routes). -/
+private def SurfaceNumericAtom.faultingBaseYearBound? (model : FlatModel) :
+    SurfaceNumericAtom SurfaceNumberEntitySource → Option (BaseYearRangeEndpoint × DateNumericPart)
+  | .baseYearDatePart (.range endpoint) part => do
+      let year ← model.baseYear
+      if (BaseYearDateSource.range endpoint).faultsAt model.timeZoneId year then some (endpoint, part) else none
+  | _ => none
+
 /-- The same atom read over a plain direct field list, when it reads no entity list. -/
 private def SurfaceNumericAtom.ofEntityAtom? :
     SurfaceNumericAtom SurfaceNumberEntitySource → Option SurfaceNumericAtom
@@ -97,11 +106,15 @@ private def resolveEntityAtom (model : FlatModel) [FlatModel.Validity model] (ro
       | none =>
           (checkMixedFilledGroupCountOperands model rowGroup operands bindingGroup).map
             .filledGroupCountMixed |>.mapError .ordinary
-  | .numeric atom => match SurfaceNumericAtom.ofEntityAtom? atom with
-      | some ordinary =>
-          (resolveAddressedNumericValidationAtom model bindingGroup ordinary rowGroup).map .ordinary
-            |>.mapError .ordinary
-      | none => throw .incoherent
+  | .numeric atom => match atom.faultingBaseYearBound? model with
+      | some (endpoint, part) =>
+          (elaborateTemporalNumericOperation model rowGroup (.projection (.date part) (.baseYearBound endpoint))
+            (some bindingGroup)).map .temporalExpression |>.mapError .temporalExpression
+      | none => match SurfaceNumericAtom.ofEntityAtom? atom with
+        | some ordinary =>
+            (resolveAddressedNumericValidationAtom model bindingGroup ordinary rowGroup).map .ordinary
+              |>.mapError .ordinary
+        | none => throw .incoherent
   | .filledFieldCount source =>
       (elaborateFieldFillList model rowGroup source bindingGroup).map .filledFieldCount |>.mapError .fieldFillSource
   | .firstFilled source =>
@@ -138,12 +151,17 @@ private def resolveEntityAtom (model : FlatModel) [FlatModel.Validity model] (ro
   | .error error => .error (.ordinary (.resolve error))
   | .ok () => do
       -- A comparison reading no entity list belongs to the ordinary carriers, so this carrier never
-      -- answers in their place.
+      -- answers in their place, except for a faulting `BaseYear` bound, which they refuse because only
+      -- this carrier's temporal operand carries its fault.
       let readsList : SurfaceNumericComputationAtom → Bool
         | .numeric (.aggregate _ _) | .numeric (.filledGroupCount _) => true
         | .numeric _ => false
         | _ => true
-      if !(left.anyAtom readsList || right.anyAtom readsList) then throw .readsNoList
+      let faultingBound : SurfaceNumericComputationAtom → Bool
+        | .numeric atom => (atom.faultingBaseYearBound? model).isSome
+        | _ => false
+      let ownedHere (atom : SurfaceNumericComputationAtom) := readsList atom || faultingBound atom
+      if !(left.anyAtom ownedHere || right.anyAtom ownedHere) then throw .readsNoList
       let core : OrderedNumericComparison model := {
         op, suppressExactScaleWarning
         left := ← left.mapM (resolveEntityAtom model rowGroup bindingGroup)

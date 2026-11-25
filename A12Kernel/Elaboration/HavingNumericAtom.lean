@@ -36,6 +36,9 @@ structure HavingNumericResolvers where
   collectionCount : SurfaceHavingCollectionCount → Except CorrelationElabError HavingCollectionCount := fun _ => throw .numericExpressionUnsupported
   aggregate : NumericAggregateOp → SurfaceHavingEntitySource → Except CorrelationElabError (HavingNumericAtomOf Empty) := fun _ _ => throw .numericExpressionUnsupported
   baseYear : Except CorrelationElabError Int := throw .numericExpressionUnsupported
+  /-- Whether reading a `BaseYear` extraction source faults at the model's Base Year, which only the
+  temporal route carries (src-fc2b-base-year-bound-routes). -/
+  baseYearFaults : BaseYearDateSource → Bool := fun _ => false
   clockPart : HavingClockSource → TemporalNumericPart → Except CorrelationElabError (HavingNumericAtomOf Empty) := fun _ _ => throw .numericExpressionUnsupported
   fieldValueAsNumber : SurfaceHavingStringRef → Except CorrelationElabError ResolvedFieldValueAsNumberSource := fun _ => throw .numericExpressionUnsupported
   stringValue : HavingOrigin → SurfaceFieldPath → Except CorrelationElabError FlatStringField := fun _ _ => throw .numericExpressionUnsupported

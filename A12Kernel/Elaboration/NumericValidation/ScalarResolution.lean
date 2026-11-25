@@ -113,7 +113,11 @@ private def resolveNumericAtom (model : FlatModel) [FlatModel.Validity model] (r
       pure (.fixedCurrentRepetition reference)
   | .baseYearDatePart source part =>
       match model.baseYear with
-      | some year => pure (.baseYearDatePart year source part)
+      -- An unreached range bound faults when read, which only the entity carrier's temporal operand
+      -- carries (src-fc2b-base-year-bound-routes).
+      | some year =>
+          if source.faultsAt model.timeZoneId year then throw .unsupportedExpression
+          else pure (.baseYearDatePart year source part)
       | none => throw .baseYearNotDeclared
   | .temporalFieldPart reference part => do
       let declaration ←

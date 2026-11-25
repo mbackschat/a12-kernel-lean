@@ -478,7 +478,7 @@ private def elaborateCore (model : FlatModel) (declaringGroup writtenGroup : Gro
                 id := declaration.id
                 kind := kind
                 components := components }
-            let baseYear := FlatTemporalOperand.baseYearValue model.timeZoneId year
+            let baseYear := FlatTemporalOperand.baseYearDate model.timeZoneId year
             pure (temporalPointComparison comparison position baseYear field)
           else
             match position with

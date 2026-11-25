@@ -228,10 +228,7 @@ private partial def lowerScalarTemporalExpressionAt (model : FlatModel) [FlatMod
       (.timeConstruction ·) <$> lowerTimeComponents arguments
   | .constant "Now" => pure .now
   | .constant "Today" => pure .today
-  | .constant "BaseYear" =>
-      match position with
-      | .source => pure (.baseYearBound .start)
-      | .value => refuse "TemporalExpression" "polymorphic BaseYear value"
+  | .constant "BaseYear" => pure .baseYearDate
   | .call "StartOfDateRange" [.mk source none] none none => lowerRangeSlot .start source
   | .call "EndOfDateRange" [.mk source none] none none => lowerRangeSlot .finish source
   | .call "DateFromDateTime" [.mk source none] none none =>

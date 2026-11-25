@@ -190,6 +190,8 @@ inductive SurfaceHavingTemporalExpression where
   | today
   | now
   | baseYearBound (bound : BaseYearRangeEndpoint)
+  /-- The date-typed `BaseYear`, which reads as a date below year 1 and as no date beyond the runtime calendar. -/
+  | baseYearDate
   | grouped (source : SurfaceHavingTemporalExpression)
   | dateTime (date time : SurfaceHavingTemporalExpression)
   | dateFromDateTime (source : SurfaceHavingTemporalExpression)
@@ -224,6 +226,7 @@ private def format : SurfaceHavingTemporalExpression → Std.Format
   | .today => "today"
   | .now => "now"
   | .baseYearBound bound => formatNode "baseYearBound" [repr bound]
+  | .baseYearDate => "baseYearDate"
   | .grouped source => formatNode "grouped" [format source]
   | .dateTime date time => formatNode "dateTime" [format date, format time]
   | .dateFromDateTime source => formatNode "dateFromDateTime" [format source]
@@ -326,6 +329,7 @@ private def decideEqual (left right : SurfaceHavingTemporalExpression) : Decidab
   case timeLiteral.timeLiteral first next => exact decidable_of_iff (first = next) (by simp)
   case dateTimeLiteral.dateTimeLiteral first next => exact decidable_of_iff (first = next) (by simp)
   case baseYearBound.baseYearBound first next => exact decidable_of_iff (first = next) (by simp)
+  case baseYearDate.baseYearDate => exact isTrue rfl
   case today.today => exact isTrue rfl
   case now.now => exact isTrue rfl
 private def decideListEqual (left right : List SurfaceHavingTemporalExpression) : Decidable (left = right) :=

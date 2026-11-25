@@ -115,6 +115,10 @@ inductive FlatTemporalOperand (Field : Type := FlatTemporalField) where
   | grouped (source : FlatTemporalOperand Field)
   | todayValue (zoneId : String)
   | baseYearValue (zoneId : String) (year : Int)
+  /-- The date-typed Base Year beyond the runtime calendar, where it is no date and reads as an empty
+  Date does ([date readers](../../docs/sources/kernel-31-calibration-probes.md#src-fc2b-base-year-date-readers)).
+  `baseYearDate` chooses between it and `baseYearValue`, which keeps its resolution within the calendar. -/
+  | baseYearNoDate (year : Int)
   | baseYearRangeValue (zoneId : String) (year : Int)
       (endpoint : BaseYearRangeEndpoint)
   | nowValue
@@ -126,6 +130,11 @@ def fieldValues : FlatTemporalOperand Field â†’ List Field
   | .fieldValue field => [field]
   | .grouped source => source.fieldValues
   | _ => []
+
+/-- The date-typed Base Year as a comparison operand: its January 1 within the runtime calendar's years,
+no date beyond them (`baseYearIsDate`). -/
+def baseYearDate (zoneId : String) (year : Int) : FlatTemporalOperand Field :=
+  if baseYearIsDate year then .baseYearValue zoneId year else .baseYearNoDate year
 
 def fields (operand : FlatTemporalOperand) : List FlatField :=
   operand.fieldValues.map FlatField.temporal
@@ -548,6 +557,7 @@ def FlatTemporalOperand.resolve (context : FlatContext) : FlatTemporalOperand â†
       | none => .unknown .malformed
   | .baseYearValue zoneId year =>
       context.resolveLocalDateComparisonOperand zoneId (baseYearDateParts year)
+  | .baseYearNoDate _ => .notEvaluated
   | .baseYearRangeValue zoneId year endpoint =>
       context.resolveLocalDateComparisonOperand zoneId
         (baseYearRangeParts year endpoint)

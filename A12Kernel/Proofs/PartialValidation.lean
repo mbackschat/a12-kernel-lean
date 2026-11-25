@@ -116,6 +116,7 @@ private theorem temporalOperand_resolve_agreesOn
   | baseYearValue zoneId year =>
       simp [FlatTemporalOperand.resolve,
         FlatContext.resolveLocalDateComparisonOperand, worldAgreement]
+  | baseYearNoDate year => rfl
   | baseYearRangeValue zoneId year endpoint =>
       simp [FlatTemporalOperand.resolve,
         FlatContext.resolveLocalDateComparisonOperand, worldAgreement]
