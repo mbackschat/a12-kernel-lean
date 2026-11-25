@@ -202,13 +202,23 @@ private def resolveCore (model : FlatModel) (numeric : HavingNumericResolvers)
       if !source.admittedSourceSlot then throw .numericExpressionUnsupported
       pure (.apply (.constructor .timeFromDateTime) (← resolveCore model numeric resolveSelection resolve source) [])
 
+/-- A resolved amount atom, read through the temporal route when it is the component of a `BaseYear` range
+bound that faults at the model's Base Year, which only that route carries
+(src-fc2c-base-year-completion). -/
+private def viaFaultingBound (model : FlatModel) : HavingNumericAtomOf HavingTemporalCore → HavingNumericAtomOf HavingTemporalCore
+  | .baseYearDatePart year (.range endpoint) part =>
+      if (BaseYearDateSource.range endpoint).faultsAt model.timeZoneId year then
+        .temporalExpressionPart (.date part) (.atom (.baseYearBound endpoint))
+      else .baseYearDatePart year (.range endpoint) part
+  | atom => atom
+
 private def resolveAmount (model : FlatModel) (numeric : HavingNumericResolvers)
     (resolveSelection : HavingTemporalSelection → SurfaceHavingEntitySource →
       Except CorrelationElabError (List (HavingFieldListSlot HavingTemporalSelectionRef)))
     (resolve : SurfaceHavingPresenceRef → Except CorrelationElabError FlatFieldDecl)
     (amount : SurfaceHavingTemporalAmount) : Except CorrelationElabError HavingTemporalAmount := do
   let result ← amount.mapMSubterm fun atom _ =>
-    numeric.resolveWith atom
+    viaFaultingBound model <$> numeric.resolveWith atom
       (fun unit left right _ _ => do
         if !left.admittedSourceSlot true || !right.admittedSourceSlot true then throw .numericExpressionUnsupported
         let left ← resolveCore model numeric resolveSelection resolve left

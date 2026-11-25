@@ -133,8 +133,8 @@ inductive ConstructedDateValidityOp where
 
 namespace ConstructedDateObservation
 
-/-- Resolve three cause-free checked components. `none` means empty; formal unavailability is intercepted before this seam, so this constructor cannot produce `.resolved .unknown`. -/
-def ofAvailableComponents (day month year : Option Int) :
+/-- Resolve three cause-free checked components, `real` judging a fully known label. `none` means empty; formal unavailability is intercepted before this seam, so this constructor cannot produce `.resolved .unknown`. -/
+def ofAvailableComponents (day month year : Option Int) (real : DateParts → Bool := DateParts.isReal) :
     ConstructedDateObservation :=
   let availability : Option Int → DateComponentAvailability
     | some _ => .present
@@ -145,7 +145,7 @@ def ofAvailableComponents (day month year : Option Int) :
           year
           month := Int.toNat month
           day := Int.toNat day }
-        if DateParts.isReal parts then
+        if real parts then
           .real parts
         else
           .unreal
@@ -265,6 +265,16 @@ def ResolvedConstructedDateComponents.sources (source : ResolvedConstructedDateC
     | .baseYear _ => []
     | .centuryAndShortYear century shortYear => [century, shortYear]
 
+/-- The calendar reality of a label: an authored year needs the positive era, while a completed Base Year
+within the runtime calendar is a proleptic year of any sign, below year 1 too, whose Gregorian leap
+pattern repeats every 400 years
+([completion](../../docs/sources/kernel-31-calibration-probes.md#src-fc2c-base-year-completion)). -/
+def ResolvedConstructedDateYear.isReal : ResolvedConstructedDateYear Source → DateParts → Bool
+  | .baseYear year, parts =>
+      if baseYearIsDate year then DateParts.isReal { parts with year := parts.year % 400 + 400 }
+      else DateParts.isReal parts
+  | _, parts => DateParts.isReal parts
+
 def ResolvedConstructedDateYear.readWith [Monad m] (checked : ResolvedConstructedDateYear Source)
     (readSource : Source → m CheckedConstructedDateComponent)
     (phase : Phase := .computation) :
@@ -315,7 +325,7 @@ private def availableAmount? : CheckedConstructedDateComponent → Option Int
           | year =>
               pure (ConstructedDateObservation.ofAvailableComponents
                 (availableAmount? day) (availableAmount? month)
-                (availableAmount? year))
+                (availableAmount? year) checked.year.isReal)
 
 /-- Resolve a real label at local midnight in the selected profile: `none` when the zone skips that
 midnight or the year exceeds `calendarMaxYear`, either leaving the Date unreal, and a runtime failure

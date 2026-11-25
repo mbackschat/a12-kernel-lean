@@ -425,8 +425,8 @@ theorem readDateDifference_evaluated
     (profile : ModelZone.ConcreteProfile)
     (left right : ResolvedDateDifferenceOperand) (operand : NumericOperand)
     (leftOperand rightOperand : DateDifferenceOperand)
-    (leftResolved : context.readDateDifferenceOperand left = .ok leftOperand)
-    (rightResolved : context.readDateDifferenceOperand right = .ok rightOperand)
+    (leftResolved : context.readDateDifferenceOperand profile left = .ok leftOperand)
+    (rightResolved : context.readDateDifferenceOperand profile right = .ok rightOperand)
     (evaluated : DateDifferenceOperand.evaluate profile unit leftOperand rightOperand = .ok operand) :
     context.readNumericComputationAtom (.dateDifference unit profile left right) =
       .ok operand.toComputationResult := by

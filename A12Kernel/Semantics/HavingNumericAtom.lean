@@ -146,10 +146,10 @@ private def readHavingClockPart (world : Option World) (unavailable : Error)
   | some amount => pure amount
   | none => throw unavailable
 
-private def readHavingDateOperand (world : Option World) (unavailable : Error)
+private def readHavingDateOperand (profile : ModelZone.ConcreteProfile) (world : Option World) (unavailable : Error)
     (read : HavingTemporalRef → Except Error CellObservation) :
     ResolvedDateDifferenceOperand HavingTemporalRef → Except Error DateDifferenceOperand :=
-  ResolvedDateDifferenceOperand.readDateOperand read
+  ResolvedDateDifferenceOperand.readDateOperand profile read
     (fun profile => DateDifferenceOperand.value <$> readHavingToday world unavailable profile)
 
 private def readHavingDayOperand (profile : ModelZone.ConcreteProfile)
@@ -174,7 +174,7 @@ The wider shift-amount controls separate these channels (docs/sources/temporal-r
   | .temporalExpressionPart part source => projection part source (by simp; omega)
   | .dateDifference unit profile left right => do
       let result ← readHavingCalendarDifference phase context.read frame
-        (readHavingDateOperand context.world context.unsupportedDateCalendar)
+        (readHavingDateOperand profile context.world context.unsupportedDateCalendar)
         (fun | .unavailable cause => some cause | _ => none) (fun cause => .ok (.unknown cause)) (DateDifferenceOperand.evaluate profile unit) left right
       match result with
       | .ok operand => pure operand.toValidationArithmetic

@@ -67,12 +67,12 @@ def componentsWith (fieldComponents : Field → TemporalComponents) :
   | .today _ => TemporalComponents.fullDate
   | .now _ _ => TemporalComponents.now
 
-def readDateOperand [Monad m] (read : Field → m CellObservation)
+def readDateOperand [Monad m] (profile : ModelZone.ConcreteProfile) (read : Field → m CellObservation)
     (today : ModelZone.ConcreteProfile → m DateDifferenceOperand) :
     ResolvedDateDifferenceOperand Field → m DateDifferenceOperand
-  | .literal source year profile => pure (.ofConstant profile (source.parts year) source.year.isSome)
+  | .literal source year sourceProfile => pure (.ofConstant sourceProfile (source.parts year) source.year.isSome)
   | .field source => DateDifferenceOperand.ofObservation <$> read source
-  | .baseYear year source => pure (.value (source.parts year))
+  | .baseYear year source => pure (.ofBaseYear profile year source)
   | .today profile => today profile
   | .now _ admitted => nomatch admitted
 

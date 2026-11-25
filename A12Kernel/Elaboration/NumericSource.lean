@@ -135,12 +135,12 @@ def references (field : FieldId) : ResolvedDateDifferenceOperand FlatTemporalFie
   | .field source => source.id == field
   | .baseYear _ _ | .today _ | .now _ _ => false
 
-def validationOperand (context : FlatContext) :
+def validationOperand (profile : ModelZone.ConcreteProfile) (context : FlatContext) :
     ResolvedDateDifferenceOperand → DateDifferenceOperand
-  | .literal source year profile => DateDifferenceOperand.ofConstant profile (source.parts year) source.year.isSome
+  | .literal source year sourceProfile => DateDifferenceOperand.ofConstant sourceProfile (source.parts year) source.year.isSome
   | .field source => DateDifferenceOperand.ofObservation
       (context.observeValidationAt source.id)
-  | .baseYear year source => .value (source.parts year)
+  | .baseYear year source => DateDifferenceOperand.ofBaseYear profile year source
   | .today profile => match todayParts? profile context.world with
       | some parts => .value parts
       | none => .unavailable .malformed

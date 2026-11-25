@@ -165,9 +165,10 @@ private def readTodayParts (context : ScalarComputationContext) (profile : Model
     | throw .unsupportedDateCalendar
   pure parts
 
-@[no_expose] def readDateDifferenceOperand (context : ScalarComputationContext) :
+@[no_expose] def readDateDifferenceOperand (context : ScalarComputationContext)
+    (profile : ModelZone.ConcreteProfile) :
     ResolvedDateDifferenceOperand → Except NumericComputationFault DateDifferenceOperand :=
-  ResolvedDateDifferenceOperand.readDateOperand
+  ResolvedDateDifferenceOperand.readDateOperand profile
     (fun source => pure (observeCell .computation (context.read source.id)))
     (fun profile => DateDifferenceOperand.value <$> context.readTodayParts profile)
 
@@ -259,7 +260,7 @@ def readNumericComputationAtomWith
           | none => throw (.fieldKindMismatch source.fieldId)
       | .unknown cause | .poison cause => pure (.poison cause)
   | .dateDifference unit profile left right => do
-      let pair ← readTemporalPair .computation (context.readDateDifferenceOperand)
+      let pair ← readTemporalPair .computation (context.readDateDifferenceOperand profile)
         (fun operand => match operand with | .unavailable cause => some cause | _ => none) left right
       match pair with
       | .error cause => pure (.poison cause)

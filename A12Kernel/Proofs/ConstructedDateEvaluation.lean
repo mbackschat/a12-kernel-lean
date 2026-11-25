@@ -221,8 +221,8 @@ theorem checkedConstructedDateComponents_day_unavailable
 
 /-- Resolving cause-free checked components cannot manufacture the cause-free UNKNOWN fallback. -/
 theorem constructedDateObservation_ofAvailableComponents_ne_unknown
-    (day month year : Option Int) :
-    ConstructedDateObservation.ofAvailableComponents day month year ≠
+    (day month year : Option Int) (real : DateParts → Bool) :
+    ConstructedDateObservation.ofAvailableComponents day month year real ≠
       .resolved .unknown := by
   cases day <;> cases month <;> cases year <;>
     simp [ConstructedDateObservation.ofAvailableComponents,

@@ -149,6 +149,17 @@ def ofConstant (profile : ModelZone.ConcreteProfile) (parts : DateParts) (yearPr
     | none => .noInstantConstant
   else .value parts
 
+/-- One direct or range-selected Base-Year endpoint as a completed-period difference reads it. A range
+bound the runtime cannot complete has no instant, as it has none to a day difference, while the date-typed
+Base Year beyond the runtime calendar is no date and reads as an empty Date does
+([completion](../../docs/sources/kernel-31-calibration-probes.md#src-fc2c-base-year-completion)). -/
+def ofBaseYear (profile : ModelZone.ConcreteProfile) (year : Int)
+    (source : BaseYearDateSource) : DateDifferenceOperand :=
+  match source with
+  | .range endpoint => if profile.baseYearBoundReached year endpoint then .value (source.parts year)
+      else .noInstantConstant
+  | .direct => if baseYearIsDate year then .value (source.parts year) else .empty
+
 /-- A constant without an instant fails the evaluation ahead of every other operand state, because the constant is reached whatever the other operand holds. Formal unavailability then dominates emptiness; emptiness yields the kernel's symmetric zero. The ordering of the failure against the other states is unmeasured on 31.1.1. -/
 def evaluate (profile : ModelZone.ConcreteProfile) (unit : DateDifferenceUnit)
     (left right : DateDifferenceOperand) : Except DifferenceEvaluationFault NumericOperand :=

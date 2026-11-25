@@ -491,7 +491,7 @@ theorem numericValidation_dateDifference_literal_delegates
     (literal : DecodedNumericLiteral) (context : FlatContext)
     (operand : NumericOperand)
     (evaluated : DateDifferenceOperand.evaluate profile unit
-      (left.validationOperand context) (right.validationOperand context) =
+      (left.validationOperand profile context) (right.validationOperand profile context) =
         .ok operand) :
     ({ op, left := .atom (.dateDifference unit profile left right),
         right := .literal literal } : NumericComparison).evalSelected context =

@@ -187,6 +187,19 @@ inductive ScalarTemporalNumericAtom (model : FlatModel) where
       (source : TemporalExpressionOf (ScalarTemporalAtom model) (ScalarTemporalTransform model))
 end
 
+/-- A resolved amount atom, read through the temporal route when it is the component of a `BaseYear` range
+bound that faults at the model's Base Year, which only that route carries
+([completion](../../../docs/sources/kernel-31-calibration-probes.md#src-fc2c-base-year-completion)). -/
+def ScalarTemporalNumericAtom.ofResolved (model : FlatModel)
+    (atom : HavingNumericAtomOf (TemporalExpressionOf (ScalarTemporalAtom model) (ScalarTemporalTransform model))) :
+    ScalarTemporalNumericAtom model :=
+  match atom, ModelZone.ConcreteProfile.ofId? model.timeZoneId with
+  | .baseYearDatePart year (.range endpoint) part, some profile =>
+      if (BaseYearDateSource.range endpoint).faultsAt model.timeZoneId year then
+        .projection (.date part) profile (.atom (.baseYearBound profile year endpoint))
+      else .numeric atom
+  | _, _ => .numeric atom
+
 abbrev ScalarTimeComponent (model : FlatModel) :=
   Sum (Sum (CheckedTimeComponent model) (CheckedIndexedTimeComponent model)) (ScalarTemporalNumericAtom model)
 

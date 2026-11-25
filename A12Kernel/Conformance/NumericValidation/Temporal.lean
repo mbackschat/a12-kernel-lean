@@ -409,7 +409,7 @@ example : todayVerdict (dayDifference (dateLiteral (some 2024) 3 31) .today) 1 =
     todayVerdict (dateDifference .years .today (dateLiteral (some 2023) 4 1)) (-1) = some (.fired .value) := by native_decide
 
 example :
-    (ResolvedDateDifferenceOperand.today .utc).validationOperand { read := fun _ => malformedCheckedCell } =
+    (ResolvedDateDifferenceOperand.today .utc).validationOperand .utc { read := fun _ => malformedCheckedCell } =
       .unavailable .malformed ∧
     (.today .utc : ResolvedDateDifferenceOperand).references 1 = false ∧
     NumericValidationAtom.admitted model ["Order"] .sameGroup

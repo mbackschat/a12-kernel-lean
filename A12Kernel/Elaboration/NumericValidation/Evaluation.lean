@@ -29,9 +29,9 @@ def FlatContext.resolveDateTimeDifferenceOperand
 /-- Whether a date difference reaches a date constant the model zone gives no instant, a Julian leap day under Europe/Berlin, which fails the rule's evaluation (spec/05 §1). Only the addressed route can raise that failure; the flat entry point below has no failure channel and reads such an atom as malformed. -/
 def ValidationEvaluationContext.differenceConstantFails
     (context : ValidationEvaluationContext) : NumericValidationAtom → Bool
-  | .dateDifference _ _ left right =>
-      left.validationOperand context.fields == .noInstantConstant ||
-        right.validationOperand context.fields == .noInstantConstant
+  | .dateDifference _ profile left right =>
+      left.validationOperand profile context.fields == .noInstantConstant ||
+        right.validationOperand profile context.fields == .noInstantConstant
   | .dayDifference profile left right =>
       left.calendarDayValidationOperand profile context.fields == .noInstantConstant ||
         right.calendarDayValidationOperand profile context.fields == .noInstantConstant
@@ -59,8 +59,8 @@ def ValidationEvaluationContext.resolveNumericValidationAtom
       (source.observeOperand (context.fields.observeValidationAt source.fieldId)).toValidationArithmetic
   | .dateDifference unit profile left right =>
       match DateDifferenceOperand.evaluate profile unit
-          (left.validationOperand context.fields)
-          (right.validationOperand context.fields) with
+          (left.validationOperand profile context.fields)
+          (right.validationOperand profile context.fields) with
       | .ok operand => operand.toValidationArithmetic
       | .error _ => .error (.formal .malformed)
   | .dateTimeDifference unit left right =>

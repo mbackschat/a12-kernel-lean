@@ -737,6 +737,55 @@ example : (dateReaders.mapM carrierRows ==
       [("full", some true, true, some true), ("empty", some true, true, some true)]]) = true := by
   native_decide
 
+private def completion : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BA_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BA_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BA_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BA_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BA_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BA_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BA_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BA_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BA_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BA_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BA_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BA_Yfar.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BB_Ym1.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BB_Ym1.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BB_Ym1.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BB_Yctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BB_Yctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BB_Yctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BB_Ybig.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BB_Ybig.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BB_Ybig.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/BB_Yfar.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/request-BB_Yfar.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/artifact-BB_Yfar.json" }]
+
+/-- The [completion capture](../../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/MANIFEST.sha256)
+reads a shift amount over a `BaseYear` bound's component, both calendar-unit differences over a bound, the
+date-typed `BaseYear` in both and the two-argument Date `Date("15", "6")` at the Base Years -1, 2000, 10000
+and 1000000000, and Lean agrees on every row. Below 1 and beyond ±999999999 the shift amount and each
+difference over a bound fail their computation with a value error, the empty row too, since the bound is
+reached whatever the other operand holds. The amount takes the temporal route at elaboration, as a bound's
+extractor does, and a calendar-unit difference reads the bound through the reach check a day difference
+uses. The date-typed `BaseYear` is year -1's 1 January below 1 and no date beyond ±999999999, where a
+difference reads it as an empty Date and stores 0. Within ±999999999 the two-argument Date completes to the
+Base Year's day and month, below year 1 too, where an authored year needs the positive era; beyond it
+nothing is stored and nothing fires. -/
+example : (completion.mapM carrierRows ==
+    some [
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)],
+      [("full", some true, true, some true), ("empty", some true, true, some true)]]) = true := by
+  native_decide
+
 /-- A clock as a12-dmkits captures it, the year signed beyond 0000 to 9999, reads as its exact epoch
 millisecond: Java's minimum instant is `Long.MIN_VALUE`, and its first midnight follows it by the rest of
 that day. -/

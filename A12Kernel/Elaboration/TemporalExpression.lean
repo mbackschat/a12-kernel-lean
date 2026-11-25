@@ -236,7 +236,7 @@ private def resolveScalarTemporalAmount (model : FlatModel) (rowGroup : GroupPat
       if !(resolved.originsWith (fun _ => [])).all (· == .inner) then throw .unsupportedSource
       if !resolved.admitsTemporalAmountSources model then throw .unsupportedSource
       if !resolved.wellFormedWith model scope scope (fun _ _ _ => true) (fun _ _ => true) then throw .unsupportedSource
-      pure (.numeric resolved)
+      pure (.ofResolved model resolved)
   if !core.isAdmittedResolvedNumericOperation then throw (.amount (.expression .unsupportedExpression))
   match core.numericOperationAuthoringCheck with
   | .accepted => pure ()
