@@ -309,6 +309,18 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the [controls capture](sources/kernel-31-calibration-probes.md#src-fc2b-base-year-controls), locked by [`BaseYearSampleControlLocks`](../A12Kernel/Reference/Dm/BaseYearSampleControlLocks.lean), and refusal controls for each shape; `BRng` and `BRng20` are evaluation rows, not answer controls.
 
+<a id="fc2c-base-year-reads"></a>
+## FC2c Base Year reads: `test-data-v28`
+
+- `profile`: `test-data-v28` is `test-data-v27`, [FC9b](#fc9b-callbacks-in-computations)'s profile, with Q1 and Q2 admitting a model [FC2b](#fc2b-base-year-bounds)'s `unreachedCompletion` or `baseYearRead` shape refuses; should another request take either number first, it takes the next free number and builds on the profile before it. Q3's handling of such a model stays as the starting revision draws it.
+- `admitted`: every occurrence of an omitted-year constant, of `StartOfDateRange(BaseYear)` or `EndOfDateRange(BaseYear)` and of the Base Year constant, in either language's spelling and in rule conditions, computation operations and preconditions, read as [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year paragraphs state ([`SPEC-2026-11-14-06`](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-14-06), [`SPEC-2026-11-25-01`](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-11-25-01)):
+  - `faults`: an omitted-year constant or range bound whose completion FC2b's `unreached` names faults wherever it is read, as a value failure of its rule or computation, an empty other operand and a filter over no row included.
+  - `baseYear`: the numeric `BaseYear` is the declared integer; the date-typed one is its year's 1 January within ±999999999, below year 1 too, a Date target computing it rendering by year of era, and no date beyond, read as empty.
+  - `dayMonth`: the two-argument `Date(Day, Month)` completes to the Base Year's day and month within ±999999999, below year 1 too, and is no date beyond.
+- `refused`: FC2b's `unrunnable` and `storedYearless` shapes stand, with their details and order; `baseYear.unreachedCompletion` and `baseYear.baseYearRead` retire.
+- `measured`: the [completion](sources/kernel-31-calibration-probes.md#src-fc2c-base-year-completion), [controls](sources/kernel-31-calibration-probes.md#src-fc2c-base-year-controls) and FC2b's checkpoints' cells, under UTC at the Base Years they name; beyond them each reading is assumed alike, **unverified**, among them other zones, a `Having` amount over a bound, a two-argument Date's 29 February under a negative Base Year and its reading below -999999999.
+- `controls`: FC2b's `BConst`, `BBound`, `BEra` and `BFar`, locked by [`BaseYearSampleControlLocks`](../A12Kernel/Reference/Dm/BaseYearSampleControlLocks.lean), and the controls capture's six models, locked by [`BaseYearCompletionControlLocks`](../A12Kernel/Reference/Dm/BaseYearCompletionControlLocks.lean).
+
 <a id="fc3-index-fields"></a>
 ## FC3 index fields: `test-data-v4`
 
@@ -822,7 +834,9 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | computations (Q2) | admitted, `test-data-v2` | FC1 |
 | computation targets and constructs Q3 refuses | partly admitted by FC1 `tables` | FC1b |
 | dates and times | admitted, `test-data-v3` | FC2 |
-| `baseYear` outside 1 to 9999 | refused | FC2b |
+| `baseYear` outside 1 to 9999 | admitted, `test-data-v12`, but for FC2b's four shapes | [FC2b](#fc2b-base-year-bounds) |
+| `baseYear.unreachedCompletion` and `baseYear.baseYearRead` | admitted, `test-data-v28` | [FC2c](#fc2c-base-year-reads) |
+| `baseYear.unrunnable` and `baseYear.storedYearless` | refused | none yet |
 | index role | fragment admitted, `test-data-v4` | FC3 |
 | `indexRoles`: non-empty Enumeration `sValue` | refused | FC3b |
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
