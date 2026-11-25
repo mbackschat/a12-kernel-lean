@@ -1,6 +1,6 @@
 # FC7d: `SumOfProducts` in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal, the `aggregates` request of item FC7d of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the fourth, blocker-free dry run, the measured positions, braces around the whole operation and the refused positions' admission tests, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `aggregates` request of item FC7d of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the fourth, blocker-free dry run, the measured positions, braces around the whole operation and the refused positions' admission tests, are unreviewed until the handback. The survivors' test route, corrected after a later request's dry run showed gate 3 cannot see a mutant planted in the encoding, is unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -71,7 +71,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - An operation computing no value where no cell is filled, or where no row has both cells filled: killed by `RdSpE0T`'s `selected(1)`.
    - The operation's result not fitted to its target, or clamped to its bound: killed by `RdSpBT`'s `aborts`.
 
-   These survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its admission test or leaves it to gate 3:
+   These survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its admission or encoding test, or reports it unkilled:
    - an operation computing no value over no row, as long as it computes 0 elsewhere; and, separately, one computing no value wherever a row has an unfilled cell, as long as it computes 0 over no row and where every row is filled;
    - the rows paired in any other order;
    - a poisoned cell read as 0 where its row's other cell is unfilled, or aborting the scan only in the first row, or only in the last;

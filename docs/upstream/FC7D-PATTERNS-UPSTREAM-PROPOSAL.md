@@ -1,6 +1,6 @@
 # FC7d: pattern conditions, patterned declarations and `FieldValueAsNumber` over a String in a12-dmkits' computation-table analysis
 
-> **Status:** temporary upstream proposal, the `patterns` request of item FC7d of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the second, blocker-free dry run, the out-of-fragment refusal's detail and place, the masked `fieldValueAsNumber` refusal, the field-read and case-insensitive survivors, are unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `patterns` request of item FC7d of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). The wording fixes after the second, blocker-free dry run, the out-of-fragment refusal's detail and place, the masked `fieldValueAsNumber` refusal, the field-read and case-insensitive survivors, are unreviewed until the handback. The survivors' test route, corrected after a later request's dry run showed gate 3 cannot see a mutant planted in the encoding, is unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -79,7 +79,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
    - A `Having` filter's pattern condition ignored: killed by `PmHavT`'s `selected(1)`.
    - From a row's table, the pattern condition's operand alone reading the first row: killed by `RowPmT`'s `selected(1)`.
 
-   These survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its admission test or leaves it to gate 3: a partial match at a computed target's declared pattern alone, every unmarked field read in a row's table reading the first row, and a pattern matched ignoring case, which changes no answer since every witness is lowercase and no "no" answer turns on case, though an uppercase value would then match.
+   These survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its admission or encoding test, or reports it unkilled: a partial match at a computed target's declared pattern alone, every unmarked field read in a row's table reading the first row, and a pattern matched ignoring case, which changes no answer since every witness is lowercase and no "no" answer turns on case, though an uppercase value would then match.
 
    Beyond the list, each assumed alike, **unverified**, as the contract's `measured` states: every pattern form but classes, literals, `+` and `*` over ASCII letters and digits and the empty pattern; `FieldValueAsNumber` under other comparisons and inside arithmetic; and every placement but the root's tables and operations, one `Having` filter there over `R`'s rows and one precondition in `R`'s rows.
 
