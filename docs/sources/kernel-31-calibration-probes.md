@@ -353,7 +353,7 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
   - `dayMonth`: `Date("15", "6")` completes to the Base Year's 15 June under -1, its rule firing and its target erroring with the year-of-era text `0002-06-15`, errors with a five-digit text at 10000, and beyond ±999999999 stores nothing and fires nothing.
   - `controls`: under 2000 every computation reads its date, a bound's or the date-typed Base Year's 1 January.
 - `local`: [`TemporalDomainLocks`](../../A12Kernel/Reference/Dm/TemporalDomainLocks.lean) locks every row, codes and computed outcomes agreeing, after a shift amount over a bound took the temporal route, calendar-unit differences took the day difference's reach check, the date-typed `BaseYear` beyond ±999999999 read as an empty Date in them, and a completed Base Year below 1 became a real year to the two-argument Date, as the [temporal implementation](../implementation/temporal.md) states. Before, Lean read the bound's date, failed the whole `BA_` compute call at 1000000000 and neither computed nor compared `Date("15", "6")` under -1.
-- `limits`: one zone; `DifferenceInDays` over a two-argument Date, a two-argument Date's own components and the date-typed `BaseYear` in a filter's value position are unmeasured.
+- `limits`: one zone; `DifferenceInDays` over a two-argument Date and a two-argument Date's own components are unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2c-base-year-completion-2026-11-25/MANIFEST.sha256) SHA-256 `3fa4648e223fc164ce017a6c850c987c49dade73b164ce39fd45c0f48aca7178`.
 
 <a id="src-fc2c-base-year-controls"></a>
