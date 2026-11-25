@@ -1,0 +1,136 @@
+{
+ "model": "QPatterns.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "tAb",
+   "documentInline": {
+    "Probe": {
+     "T": "ab"
+    }
+   }
+  },
+  {
+   "name": "tX",
+   "documentInline": {
+    "Probe": {
+     "T": "x"
+    }
+   }
+  },
+  {
+   "name": "tA",
+   "documentInline": {
+    "Probe": {
+     "T": "a"
+    }
+   }
+  },
+  {
+   "name": "s12",
+   "documentInline": {
+    "Probe": {
+     "S": "12"
+    }
+   }
+  },
+  {
+   "name": "s007",
+   "documentInline": {
+    "Probe": {
+     "S": "007"
+    }
+   }
+  },
+  {
+   "name": "s3",
+   "documentInline": {
+    "Probe": {
+     "S": "3"
+    }
+   }
+  },
+  {
+   "name": "a3",
+   "documentInline": {
+    "Probe": {
+     "A": 3
+    }
+   }
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "Probe": {
+     "A": 7
+    }
+   }
+  },
+  {
+   "name": "a1",
+   "documentInline": {
+    "Probe": {
+     "A": 1
+    }
+   }
+  },
+  {
+   "name": "hav",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "RT": "a",
+       "RN": 2
+      },
+      {
+       "RT": "b",
+       "RN": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "row2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {},
+      {
+       "RT": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "row1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "RT": "a"
+      },
+      {}
+     ]
+    }
+   }
+  }
+ ]
+}
