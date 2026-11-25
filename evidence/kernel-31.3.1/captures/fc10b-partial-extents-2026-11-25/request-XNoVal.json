@@ -1,0 +1,101 @@
+{
+ "model": "XNoVal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Tag": "b"
+      },
+      {
+       "Tag": "b"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Tag",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Tag": "b"
+      },
+      {
+       "Tag": "b"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Tag",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Tag",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wild",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Tag": "b"
+      },
+      {
+       "Tag": "b"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Tag"
+    }
+   ]
+  }
+ ]
+}

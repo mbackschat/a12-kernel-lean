@@ -1,0 +1,65 @@
+{
+ "model": "XGroupFilled.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "X": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "x",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "X": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Box/X"
+    }
+   ]
+  },
+  {
+   "name": "y",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Box": {
+      "X": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Box/Y"
+    }
+   ]
+  }
+ ]
+}

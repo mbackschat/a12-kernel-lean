@@ -1,0 +1,89 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "XSum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XFilled.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XDistinct.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XValCount.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XAtLeast.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XAllFilled.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XUnique.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XFirst.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XProd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XAnyVal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XNoVal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XGroupNot.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XGroupFilled.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XGroupCount.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "XNoGroup.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

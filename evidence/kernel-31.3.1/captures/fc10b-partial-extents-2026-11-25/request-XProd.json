@@ -1,0 +1,121 @@
+{
+ "model": "XProd.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "qty",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 6,
+       "Price": 1
+      },
+      {
+       "Qty": 6,
+       "Price": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 6,
+       "Price": 1
+      },
+      {
+       "Qty": 6,
+       "Price": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    },
+    {
+     "path": "/P/Rows/Price"
+    }
+   ]
+  },
+  {
+   "name": "rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 6,
+       "Price": 1
+      },
+      {
+       "Qty": 6,
+       "Price": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Price",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Price",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

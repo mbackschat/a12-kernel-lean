@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "XValCount.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "row1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "rows",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wild",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Rows[0]/Qty",
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
