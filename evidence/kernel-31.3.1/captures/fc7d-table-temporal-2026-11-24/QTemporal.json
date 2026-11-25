@@ -186,7 +186,8 @@
          "computedFieldRelPath": "../CS",
          "computationAlternatives": [
           {
-           "operation": "AddDays(/Probe/S, [/Probe/CN])"
+           "precondition": "[/Probe/CN] >= 0",
+           "operation": "AddDays(/Probe/S, 1)"
           }
          ],
          "errorMessage": [
@@ -1844,7 +1845,7 @@
          "computedFieldRelPath": "../VfYearT",
          "computationAlternatives": [
           {
-           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 365)",
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 365) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           },
           {
@@ -1906,7 +1907,7 @@
          "computedFieldRelPath": "../VfYearAlt1",
          "computationAlternatives": [
           {
-           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 365)",
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 365) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           }
          ],
@@ -2306,7 +2307,7 @@
          "computedFieldRelPath": "../VSpanT",
          "computationAlternatives": [
           {
-           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 28)",
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 28) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           },
           {
@@ -2368,7 +2369,7 @@
          "computedFieldRelPath": "../VSpanAlt1",
          "computationAlternatives": [
           {
-           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 28)",
+           "precondition": "ValueAsDate(/Probe/PD, FirstDay) == [/Probe/Ref] And ValueAsDate(/Probe/PD, LastDay) == AddDays(/Probe/Ref, 28) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           }
          ],
@@ -4288,6 +4289,237 @@
        },
        {
         "type": "Field",
+        "id": "/Probe/DrNeRgEmptyT",
+        "name": "DrNeRgEmptyT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrNeRgEmptyGuard",
+        "name": "DrNeRgEmptyGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrNeRgEmptyGuardS",
+        "name": "DrNeRgEmptyGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrNeRgEmptyAlt1",
+        "name": "DrNeRgEmptyAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrNeRgEmptyAlt1S",
+        "name": "DrNeRgEmptyAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrNeRgEmptyAlt2",
+        "name": "DrNeRgEmptyAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/DrNeRgEmptyAlt2S",
+        "name": "DrNeRgEmptyAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyComp",
+        "name": "DrNeRgEmptyComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyT",
+         "computationAlternatives": [
+          {
+           "precondition": "DateRange(/Probe/S, /Probe/E) != [/Probe/Rg] And FieldNotFilled(/Probe/Rg)",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyGuardComp",
+        "name": "DrNeRgEmptyGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyGuardSComp",
+        "name": "DrNeRgEmptyGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[DrNeRgEmptyGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyAlt1Comp",
+        "name": "DrNeRgEmptyAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "DateRange(/Probe/S, /Probe/E) != [/Probe/Rg] And FieldNotFilled(/Probe/Rg)",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyAlt1SComp",
+        "name": "DrNeRgEmptyAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[DrNeRgEmptyAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyAlt2Comp",
+        "name": "DrNeRgEmptyAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/A] >= 0",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/DrNeRgEmptyAlt2SComp",
+        "name": "DrNeRgEmptyAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../DrNeRgEmptyAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[DrNeRgEmptyAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "DrNeRgEmptyAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
         "id": "/Probe/DrNeEmptyT",
         "name": "DrNeEmptyT",
         "Field": {
@@ -5309,7 +5541,7 @@
          "computedFieldRelPath": "../RdSpanT",
          "computationAlternatives": [
           {
-           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 28)",
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 28) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           },
           {
@@ -5371,7 +5603,7 @@
          "computedFieldRelPath": "../RdSpanAlt1",
          "computationAlternatives": [
           {
-           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 28)",
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 28) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           }
          ],
@@ -5540,7 +5772,7 @@
          "computedFieldRelPath": "../RdYearT",
          "computationAlternatives": [
           {
-           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 365)",
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 365) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           },
           {
@@ -5602,7 +5834,7 @@
          "computedFieldRelPath": "../RdYearAlt1",
          "computationAlternatives": [
           {
-           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 365)",
+           "precondition": "[/Probe/Vf] == [/Probe/Ref] And [/Probe/Vl] == AddDays(/Probe/Ref, 365) And YearFromDate(/Probe/Ref) == 2024",
            "operation": "1"
           }
          ],

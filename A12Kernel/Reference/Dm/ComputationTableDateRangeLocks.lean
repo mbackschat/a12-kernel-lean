@@ -20,7 +20,7 @@ runs the controls that let FC7d's `temporal` request admit `ValueAsDate` and the
 table's preconditions and operations. `QTemporal`'s root holds a Number `A` bounded 0 to 9, a month-optional
 Date `PD`, a year-optional Date `PY`, Dates `Ref`, `S` and `E`, a range `Rg`, and computed fields: `CN`, above
 `A` 0 the value of `A` plus a division by `[A] - 3`, so poison at `A` 3 and no value where `A` is unfilled;
-`CS`, `S` shifted by `CN` days; `Vf`, `Vl` and `Vy`, `ValueAsDate` of `PD` at its first and last day and of
+`CS`, `S` shifted by one day where `[CN] >= 0`, so poison at `A` 3, an unfilled `CN` reading 0; `Vf`, `Vl` and `Vy`, `ValueAsDate` of `PD` at its first and last day and of
 `PY` at its first; and the ranges `Dr`, constructed from `S` and `E`, and `DrC`, from `CS` and `E`. A two-slot
 repeatable `R` holds a month-optional `PDr`. Each table's first alternative is the read under test, its second
 `[A] >= 0`; each follows the [control capture](../../../evidence/kernel-31.3.1/captures/q3-controls-2026-11-13)'s
@@ -30,19 +30,19 @@ a table separates an account only where its first alternative holds on no docume
 | Tables | First alternative | Its answer separates |
 |---|---|---|
 | `VfLt`, `VfGe`, `VfEq` | `ValueAsDate(PD, FirstDay)` against `Ref` | a month-only value resolves to its month's first day, a full one to itself |
-| `VlLeap`, `VlDec` | `ValueAsDate(PD, LastDay)` on February 29 or December 31 | the last day follows the leap year, a year-only value resolves to December 31 |
-| `VfYear`, `VFull` | both days of a year-only value a leap year apart, then both days of a full value on a 15th | a year-only value spans its whole year, a full one resolves to itself either way |
-| `VSpan` | the first day equal to `Ref` and the last 28 days later | only a leap February's month-only value, so the last day follows the leap year and the two days are not swapped |
+| `VlLeap`, `VlDec` | `ValueAsDate(PD, LastDay)` on February 29 or December 31 | none alone: a full value on that day meets it under any reading of the last day |
+| `VfYear`, `VFull` | in 2024, both days of a value 365 days apart, then both days of a full value on a 15th | a year-only value spans its whole year, its last day not the next year's first; a full one resolves to itself either way |
+| `VSpan` | in 2024, the first day equal to `Ref` and the last 28 days later | only a leap February's month-only value, so the last day follows the leap year, is not the next month's first, and the two days are not swapped |
 | `VyLt` | `ValueAsDate(PY, FirstDay) < [Ref]` | a year-only value's first day, not its year's end |
 | `VfAdd` | `AddDays` of the first day, equal to `Ref` | the resolved day is a Date operand of a shift |
 | `VfEmpty` | `ValueAsDate` of an unfilled `PD` either below or not below `Ref` | none alone: it never holds, an unfilled source comparing neither way |
 | `VfDiff`, `VfDiffE` | `DifferenceInDays` of the first day and `Ref` equal to 0, then only with `PD` unfilled | an unfilled source's difference reads 0, not UNKNOWN |
 | `DrEq`, `DrNe` | `DateRange(S, E)` equal to, then unequal to, `Rg` | the constructor compares as a range |
-| `DrRev`, `DrRevEq` | with `S` after `E`, the construction unequal, then equal, to `Rg` | a reversed construction compares as its ordered pair, neither aborting, reading UNKNOWN nor normalised |
-| `DrNeEmpty` | the constructed range unequal to `Rg` with `E` unfilled | none alone: it never holds, a range missing an endpoint comparing neither way |
-| `DrCs` | the range from `CS` equal to `Rg` | an unfilled shift amount moves nothing; a poisoned endpoint aborts the scan |
-| `RdVf`, `RdVl`, `RdVfE`, `RdVyE` | the targets of `Vf`, `Vl`, `Vy` read, filled or not | an operation computes the resolved day, and nothing from an unfilled source or an omitted year |
-| `RdSpan`, `RdYear` | `Vf` equal to `Ref` and `Vl` 28, then 365, days later | the operation resolves a leap February and a leap year's whole span, neither swapped |
+| `DrRev`, `DrRevEq` | with `S` after `E`, the construction unequal, then equal, to `Rg` | a reversed construction compares as the pair `(S, E)` as written, neither aborting, reading UNKNOWN nor swapped into order |
+| `DrNeRgEmpty`, `DrNeEmpty` | the constructed range unequal to `Rg` with `Rg`, then `E`, unfilled | none alone: they never hold, `!=` beside an unfilled side not holding |
+| `DrCs` | the range from `CS` equal to `Rg` | the constructor reads a computed endpoint; a poisoned one aborts the scan, also beside an unfilled `E` |
+| `RdVf`, `RdVl`, `RdVfE`, `RdVyE` | the targets of `Vf`, `Vl`, `Vy` read, filled or not | an operation computes a day, and nothing from an unfilled source or an omitted year; `RdVl` alone separates no reading of the last day |
+| `RdSpan`, `RdYear` | in 2024, `Vf` equal to `Ref` and `Vl` 28, then 365, days later | the operation resolves a leap February and a leap year's whole span, neither swapped nor ending at the next period's first day |
 | `RdDr`, `RdDrNoE`, `RdDrNoS` | `Dr` read, filled or with either endpoint unfilled | an operation computes the range, nothing without an endpoint, and a reversed range is a rejected attempt whose readers abort |
 | `RdDrC` | `DrC` read where `E` is more than 9 days after `S`, so `CS` never passes `E` | a poisoned endpoint poisons the constructed target, the only abort left |
 | `RowVf` | from `R`'s second row, its own `PDr`'s first day equal to `Ref` | the source is read in the evaluating row |
@@ -124,8 +124,8 @@ example : (do
 
 private def rootTables : List String :=
   ["VfLt", "VfGe", "VfEmpty", "VfEq", "VlLeap", "VlDec", "VfYear", "VFull", "VSpan", "VyLt", "VfDiff", "VfDiffE",
-    "VfAdd", "DrEq", "DrNe", "DrRev", "DrRevEq", "DrNeEmpty", "DrCs", "RdVf", "RdVl", "RdSpan", "RdYear", "RdVfE",
-    "RdVyE", "RdDr", "RdDrNoE", "RdDrNoS", "RdDrC"]
+    "VfAdd", "DrEq", "DrNe", "DrRev", "DrRevEq", "DrNeRgEmpty", "DrNeEmpty", "DrCs", "RdVf", "RdVl", "RdSpan", "RdYear",
+    "RdVfE", "RdVyE", "RdDr", "RdDrNoE", "RdDrNoS", "RdDrC"]
 
 /-- The root tables' answers, then the row table's at `R` and at `R[2]`, and whether every target follows its
 scan, from one agreeing run. -/
@@ -141,8 +141,8 @@ private def temporal : Option (List Answers × Bool) := do
   pure (root ++ perRow, follows.all id)
 
 /-- `QTemporal.json` agrees with the Kernel on every row. Over the whole searched domain, not only the captured
-documents: `VfEmpty`'s and `DrNeEmpty`'s first alternatives never hold, each requiring an unfilled source to
-compare, nor does `DrRevEq`'s, a reversed pair never equal to a stored ordered one; only `CS`'s poison at `A` 3,
+documents: `VfEmpty`'s, `DrNeRgEmpty`'s and `DrNeEmpty`'s first alternatives never hold, each requiring an unfilled
+side to compare, nor does `DrRevEq`'s, a reversed pair never equal to a stored ordered one; only `CS`'s poison at `A` 3,
 through `DrCs` and `RdDrC`, and the reversed range rejected at `Dr`, through its readers `RdDr`, `RdDrNoE` and
 `RdDrNoS`, abort; and `RowVf` holds only at `R[2]`, by its `CurrentRepetition` conjunct. -/
 example : temporal == some ([
@@ -155,13 +155,13 @@ example : temporal == some ([
     answer true [true, true] true false false, answer true [true, true] true false false,
     answer true [true, true] true false false, answer true [true, true] true false false,
     answer true [false, true] false false false, answer true [false, true] false false false,
-    answer true [true, true] true false true, answer true [true, true] true false false,
+    answer true [false, true] false false false, answer true [true, true] true false true,
     answer true [true, true] true false false, answer true [true, true] true false false,
     answer true [true, true] true false false, answer true [true, true] true false false,
-    answer true [true, true] true false false, answer true [true, true] true false true,
+    answer true [true, true] true false false, answer true [true, true] true false false,
     answer true [true, true] true false true, answer true [true, true] true false true,
-    answer true [true, true] true false true, answer true [false, true] false false false,
-    answer true [true, true] true false false],
+    answer true [true, true] true false true, answer true [true, true] true false true,
+    answer true [false, true] false false false, answer true [true, true] true false false],
     true) := by
   native_decide
 
