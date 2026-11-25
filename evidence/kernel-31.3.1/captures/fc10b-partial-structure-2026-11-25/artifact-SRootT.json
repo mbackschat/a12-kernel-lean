@@ -1,0 +1,537 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "SRootT.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "empty-all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "empty-root",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "empty-note",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "empty-meta",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sa",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sa",
+       "referenced": [],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "email-all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "email-root",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "email-note",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "email-email",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "email-ref",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "email-noteemail",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "sb",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "sb",
+       "referenced": [],
+       "fillToFix": []
+      },
+      {
+       "code": "sc",
+       "field": "P",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "sc",
+       "referenced": [
+        "P/Note"
+       ],
+       "fillToFix": [
+        "P/Note"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  }
+ ]
+}

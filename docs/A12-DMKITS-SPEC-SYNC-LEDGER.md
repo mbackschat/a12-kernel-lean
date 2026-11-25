@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-12"></a>
+### SPEC-2026-11-25-12 — A partial call reports no rule on the root, and the root's repetition answers under it
+
+- `status`: pending
+- `canonical`: [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3 and §5.6's structural-coordinate paragraph, and [spec/03 B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)'s partial relevance of the generated rule.
+- `delta`: a rule reporting on a nonrepeatable root reports nothing under a partial call, formerly unmeasured; `CurrentRepetition` of a nonrepeatable root answers under a coverage naming only the error field, as at one repetition level; a parent-relative requirement below a fixed parent in a repeatable row is not activated by a filled sibling outside that parent.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial structure checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-structure).
+- `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `SRootT`, `SRel` and `SCur` rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-11"></a>
 ### SPEC-2026-11-25-11 — A partial call judges an index default over the rows it touches, and a keyed no-match under wildcards decides
 

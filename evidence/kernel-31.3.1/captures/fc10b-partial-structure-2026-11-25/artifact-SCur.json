@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "SCur.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "X",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Y",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "root",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "eq",
+       "field": "P/X",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "eq",
+       "referenced": [
+        "P/X"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

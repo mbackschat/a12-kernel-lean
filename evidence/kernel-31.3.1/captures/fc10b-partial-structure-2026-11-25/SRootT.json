@@ -1,0 +1,136 @@
+{
+ "header": {
+  "id": "SRootT_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SRootT_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Note",
+        "name": "Note",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Email",
+        "name": "Email",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Meta",
+        "name": "Meta",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Meta/Ref",
+           "name": "Ref",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Meta/sa",
+           "name": "sa",
+           "Rule": {
+            "errorEntityRelPath": "../..",
+            "errorCode": "sa",
+            "errorCondition": "GroupNotFilled(..)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "sa"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Meta/sb",
+           "name": "sb",
+           "Rule": {
+            "errorEntityRelPath": "../..",
+            "errorCode": "sb",
+            "errorCondition": "GroupFilled(..)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "sb"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Meta/sc",
+           "name": "sc",
+           "Rule": {
+            "errorEntityRelPath": "../..",
+            "errorCode": "sc",
+            "errorCondition": "GroupFilled(..) And FieldNotFilled(../Note)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "sc"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

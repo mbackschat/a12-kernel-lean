@@ -286,6 +286,7 @@ import A12Kernel.Reference.Dm.PartialExtentControlLocks
 import A12Kernel.Reference.Dm.PartialKeyedControlLocks
 import A12Kernel.Reference.Dm.PartialParallelControlLocks
 import A12Kernel.Reference.Dm.PartialSampleControlLocks
+import A12Kernel.Reference.Dm.PartialStructureControlLocks
 
 /-! # The lock modules
 

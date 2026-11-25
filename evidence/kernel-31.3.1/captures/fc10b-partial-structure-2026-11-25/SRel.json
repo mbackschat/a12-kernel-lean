@@ -1,0 +1,158 @@
+{
+ "header": {
+  "id": "SRel_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SRel_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/A",
+        "name": "A",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/A/F",
+           "name": "F",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            },
+            "requirednessConfig": {
+             "mode": "relativeToParent"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/A/G",
+           "name": "G",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/C",
+        "name": "C",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/C/H",
+           "name": "H",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/C/K",
+           "name": "K",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/C/K/F5",
+              "name": "F5",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               },
+               "requirednessConfig": {
+                "mode": "relativeToParent"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/C/K/J",
+              "name": "J",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/zr",
+        "name": "zr",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "zr",
+         "errorCondition": "FieldFilled(Z) And FieldNotFilled(A/F)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "zr"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

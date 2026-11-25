@@ -1,0 +1,821 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "SRel.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "F",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "FG",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "A",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ZF",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "zr",
+       "field": "P/Z",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "zr",
+       "referenced": [
+        "P/A/F",
+        "P/Z"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "zr",
+       "field": "P/Z",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "zr",
+       "referenced": [
+        "P/A/F",
+        "P/Z"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "F5",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "F5J",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "F5H",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "C",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/A/F",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/A/F"
+       ],
+       "fillToFix": [
+        "P/A/F"
+       ]
+      },
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/C/K/F5",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "P/C/K/F5"
+       ],
+       "fillToFix": [
+        "P/C/K/F5"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

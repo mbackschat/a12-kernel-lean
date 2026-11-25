@@ -1,0 +1,148 @@
+{
+ "model": "SRootT.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "empty-all",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    },
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "empty-root",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "empty-note",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    }
+   ]
+  },
+  {
+   "name": "empty-meta",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Meta"
+    }
+   ]
+  },
+  {
+   "name": "email-all",
+   "documentInline": {
+    "P": {
+     "Email": "e"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    },
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "email-root",
+   "documentInline": {
+    "P": {
+     "Email": "e"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "email-note",
+   "documentInline": {
+    "P": {
+     "Email": "e"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    }
+   ]
+  },
+  {
+   "name": "email-email",
+   "documentInline": {
+    "P": {
+     "Email": "e"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Email"
+    }
+   ]
+  },
+  {
+   "name": "email-ref",
+   "documentInline": {
+    "P": {
+     "Email": "e"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "email-noteemail",
+   "documentInline": {
+    "P": {
+     "Email": "e"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    }
+   ]
+  }
+ ]
+}
