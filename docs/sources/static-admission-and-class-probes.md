@@ -335,6 +335,16 @@ Static admission, operand kind gates, and diagnostic-class probes. Evaluation an
 - `limit`: static admission only, one model, `en_US`. Nothing here evaluates a keyed overlap, and no row tests a key naming an absent row.
 - `sync`: no clause changes. The single-keyed-side restriction is this project's own representation limit and never entered `spec/`.
 
+<a id="src-overlap-operand-list"></a>
+#### On kernel 31.3.1 `AtLeastOneDateRangeOverlaps` takes one operand and an `In` list, and a `,` or `)` after the operand is a token defect, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `dmtool batch --observations` of 6 `rule check` ops, dmtool `0.15.0`, Kernel `31.3.1` built and runtime.
+- `model`: the [keyed overlap capture](#src-keyed-date-range-overlap-admits-both-sides)'s `Probe_SI.json` with its model version raised to `29.8.0`, so no version finding joins a row's verdict; each rule reports on `/Probe/SkuText` beside `FieldFilled(SkuText)`.
+- `rows`: `AtLeastOneDateRangeOverlaps` over two starred operands (`o1`), one keyed operand alone (`o2`), one starred operand alone (`o3`), three keyed operands (`o4`) and two keyed operands (`o6`), all comma-separated or closed after the operand, each draw `MVK_UNEXPECTED_TOKEN` and nothing else; the control `Spans/Span For "a" In Spans/Span For "b"` (`o5`) is admitted.
+- `local`: the [parser](../../A12Kernel/Reference/Dm/Parser.lean) reads one operand and requires `In` next for this operator, failing with the token class otherwise; before the change Lean refused these rows without a class. The [rule-check projection](../../A12Kernel/Evidence/RuleCheckProjection.lean) replays this batch and the retained row 007, no longer deferred.
+- `limits`: static admission only, one model.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-overlap-operand-list-2026-11-25/), codes only, [manifest](../../evidence/kernel-31.3.1/captures/fc13-overlap-operand-list-2026-11-25/MANIFEST.sha256) SHA-256 `145d4a22fbc63a3e4b3e6bae5042a1ef2bf4782e00fd6bae5333c03383ff1e9c`.
+
 <a id="src-first-filled-admits-a-repeatable-target"></a>
 #### A first-filled computation reading a starred source admits a **repeatable** target, on four carriers, measured 2026-09-06
 

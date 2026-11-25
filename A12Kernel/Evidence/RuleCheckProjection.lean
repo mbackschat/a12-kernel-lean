@@ -318,6 +318,8 @@ def captures : List (String × String × String) := [
 /-- Batches first measured on the later kernel, whose models and requests sit beside their observations under
 the observed root. -/
 def nativeCaptures : List (String × String × String) := [
+  ("captures/fc13-overlap-operand-list-2026-11-25/ops-obs.json", "captures/fc13-overlap-operand-list-2026-11-25/Probe_SI.json",
+    "captures/fc13-overlap-operand-list-2026-11-25/ops.json"),
   ("captures/derived-rows-2026-11-04/obs-rules.json", "captures/derived-rows-2026-11-04/S31_DM.json",
     "captures/derived-rows-2026-11-04/ops-rules.json"),
   ("captures/direct-aggregate-fixed-groups-2026-11-05/obs.json",
@@ -358,8 +360,7 @@ def deferred : List (String × String) :=
     "temporal-target-gate-reads-format-not-kind/results-sg21c.json#510|clockcol|worldtime-clock|T-clockfmt",
     "temporal-target-gate-reads-format-not-kind/results-sg21c.json#511|clockcol|worldtime-clock|D-datefmt",
     "temporal-target-gate-reads-format-not-kind/results-sg21c.json#512|clockcol|worldtime-clock|T-datefmt"].map
-      (·, "temporal computation classes, SG6")) ++
-  [("keyed-date-range-overlap-both-sides/results-si.json#007|si|atleastone-keyed-both", "keyed overlap operand class, SG9")]
+      (·, "temporal computation classes, SG6"))
 
 private def readJson (path : System.FilePath) : IO Json := do
   match Json.parse (← IO.FS.readFile path) with

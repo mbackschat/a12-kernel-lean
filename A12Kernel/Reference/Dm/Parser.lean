@@ -367,7 +367,14 @@ private partial def callBody (id : String) : P Expr := do
   -- `s6-slot-empty`).
   if (← peek) == some (.symbol ")") && id != "Time" then failHere .unexpectedToken
   if ← acceptSymbol ")" then return .call id [] none none
-  let arguments ← argumentList id
+  -- `AtLeastOneDateRangeOverlaps` reads one operand and its `In` list only, so a `,` or `)` after that
+  -- operand is a token defect whatever the operands are (fc13-overlap-operand-list-2026-11-25, `o1`–`o4`,
+  -- `o6`; keyed-date-range-overlap-both-sides row 007).
+  let arguments ← if id == "AtLeastOneDateRangeOverlaps" then do
+      let first ← argument id 0
+      if (← peek) != some (.keyword "In") then failHere .unexpectedToken
+      pure [first]
+    else argumentList id
   -- datumParam uses entitySpec; digit-only names are identifiers here (KF532; grammar idName), and
   -- so in a DateRange slot, where `StartOfDateRange(5)` draws the entity class
   -- (fc7d-table-temporal-2026-11-24, `TfStartNum`). Keep invalid shapes for the ordered admission

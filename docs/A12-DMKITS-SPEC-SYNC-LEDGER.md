@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-05"></a>
+### SPEC-2026-11-25-05 — `AtLeastOneDateRangeOverlaps` takes one operand and an `In` list
+
+- `status`: pending
+- `canonical`: [spec/05](../spec/05-dates-and-time.md)'s `AtLeastOneDateRangeOverlaps` admission bullet.
+- `delta`: a `,` or `)` after the operator's operand draws `MVK_UNEXPECTED_TOKEN`, starred or keyed operands alike.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [operand-list checkpoint](sources/static-admission-and-class-probes.md#src-overlap-operand-list).
+- `acceptance`: a12-dmkits' rule check agrees with the capture's 6 rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-04"></a>
 ### SPEC-2026-11-25-04 — A joined-row proof: a keyed operand proves nothing, a nested nonrepeatable presence proves, and four operands count as two
 

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "o1",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Probe/SkuText",
+   "--condition",
+   "FieldFilled(SkuText) And AtLeastOneDateRangeOverlaps(/Probe/Rows*/RowSpan, /Probe/Spans*/Span)",
+   "--code",
+   "O1"
+  ]
+ },
+ {
+  "id": "o2",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Probe/SkuText",
+   "--condition",
+   "FieldFilled(SkuText) And AtLeastOneDateRangeOverlaps(Spans/Span For \"a\")",
+   "--code",
+   "O2"
+  ]
+ },
+ {
+  "id": "o3",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Probe/SkuText",
+   "--condition",
+   "FieldFilled(SkuText) And AtLeastOneDateRangeOverlaps(/Probe/Rows*/RowSpan)",
+   "--code",
+   "O3"
+  ]
+ },
+ {
+  "id": "o4",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Probe/SkuText",
+   "--condition",
+   "FieldFilled(SkuText) And AtLeastOneDateRangeOverlaps(Spans/Span For \"a\", Spans/Span For \"b\", Spans/Span For \"c\")",
+   "--code",
+   "O4"
+  ]
+ },
+ {
+  "id": "o5",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Probe/SkuText",
+   "--condition",
+   "FieldFilled(SkuText) And AtLeastOneDateRangeOverlaps(Spans/Span For \"a\" In Spans/Span For \"b\")",
+   "--code",
+   "O5"
+  ]
+ },
+ {
+  "id": "o6",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--field",
+   "/Probe/SkuText",
+   "--condition",
+   "FieldFilled(SkuText) And AtLeastOneDateRangeOverlaps(Spans/Span For \"a\", Spans/Span For \"b\")",
+   "--code",
+   "O6"
+  ]
+ }
+]
