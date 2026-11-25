@@ -1,0 +1,389 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "PJOr.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "all",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "supplyKeys",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "demandOnly",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Supply[-5]/Dept",
+        "/P[1]/Supply[-5]/Head",
+        "P/Demand/Dept",
+        "P/Demand/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "/P[1]/Demand[-5]/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Demand[-5]/Dept",
+        "/P[1]/Demand[-5]/Head",
+        "P/Supply[2]/Dept",
+        "P/Supply[2]/Head"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/Demand/Dept",
+        "P/Demand/Head",
+        "P/Supply/Dept",
+        "P/Supply/Head"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "R",
+       "field": "P/Demand/Head",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "R",
+       "referenced": [
+        "/P[1]/Supply[-5]/Dept",
+        "/P[1]/Supply[-5]/Head",
+        "P/Demand/Dept",
+        "P/Demand/Head"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

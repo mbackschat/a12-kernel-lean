@@ -1,0 +1,113 @@
+{
+ "model": "PJOr.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 1
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "supplyKeys",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 1
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "demandOnly",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A",
+       "Head": 1
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    }
+   ]
+  }
+ ]
+}

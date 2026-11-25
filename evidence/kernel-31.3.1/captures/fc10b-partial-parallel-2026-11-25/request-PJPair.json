@@ -1,0 +1,229 @@
+{
+ "model": "PJPair.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "groups",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand"
+    },
+    {
+     "path": "/P/Supply"
+    }
+   ]
+  },
+  {
+   "name": "noDept",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "noSupplyHead",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Dept"
+    }
+   ]
+  },
+  {
+   "name": "noSupplyDept",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Dept"
+    },
+    {
+     "path": "/P/Demand/Head"
+    },
+    {
+     "path": "/P/Supply/Head"
+    }
+   ]
+  },
+  {
+   "name": "row1",
+   "documentInline": {
+    "P": {
+     "Demand": [
+      {
+       "Dept": "A",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "A"
+      },
+      {
+       "Dept": "B",
+       "Head": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Demand/Dept",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Demand/Head",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply/Dept",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Supply/Head",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
