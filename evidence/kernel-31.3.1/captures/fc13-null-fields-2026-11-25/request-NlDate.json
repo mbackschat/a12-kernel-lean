@@ -1,0 +1,146 @@
+{
+ "model": "NlDate.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "srcAbsent,tgtAbsent",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "srcAbsent,tgtNull",
+   "documentInline": {
+    "P": {
+     "D": null
+    }
+   }
+  },
+  {
+   "name": "srcAbsent,tgtEmpty",
+   "documentInline": {
+    "P": {
+     "D": ""
+    }
+   }
+  },
+  {
+   "name": "srcAbsent,tgtSet",
+   "documentInline": {
+    "P": {
+     "D": "2000-01-05"
+    }
+   }
+  },
+  {
+   "name": "srcNull,tgtAbsent",
+   "documentInline": {
+    "P": {
+     "E": null
+    }
+   }
+  },
+  {
+   "name": "srcNull,tgtNull",
+   "documentInline": {
+    "P": {
+     "E": null,
+     "D": null
+    }
+   }
+  },
+  {
+   "name": "srcNull,tgtEmpty",
+   "documentInline": {
+    "P": {
+     "E": null,
+     "D": ""
+    }
+   }
+  },
+  {
+   "name": "srcNull,tgtSet",
+   "documentInline": {
+    "P": {
+     "E": null,
+     "D": "2000-01-05"
+    }
+   }
+  },
+  {
+   "name": "srcEmpty,tgtAbsent",
+   "documentInline": {
+    "P": {
+     "E": ""
+    }
+   }
+  },
+  {
+   "name": "srcEmpty,tgtNull",
+   "documentInline": {
+    "P": {
+     "E": "",
+     "D": null
+    }
+   }
+  },
+  {
+   "name": "srcEmpty,tgtEmpty",
+   "documentInline": {
+    "P": {
+     "E": "",
+     "D": ""
+    }
+   }
+  },
+  {
+   "name": "srcEmpty,tgtSet",
+   "documentInline": {
+    "P": {
+     "E": "",
+     "D": "2000-01-05"
+    }
+   }
+  },
+  {
+   "name": "srcSet,tgtAbsent",
+   "documentInline": {
+    "P": {
+     "E": "2000-01-03"
+    }
+   }
+  },
+  {
+   "name": "srcSet,tgtNull",
+   "documentInline": {
+    "P": {
+     "E": "2000-01-03",
+     "D": null
+    }
+   }
+  },
+  {
+   "name": "srcSet,tgtEmpty",
+   "documentInline": {
+    "P": {
+     "E": "2000-01-03",
+     "D": ""
+    }
+   }
+  },
+  {
+   "name": "srcSet,tgtSet",
+   "documentInline": {
+    "P": {
+     "E": "2000-01-03",
+     "D": "2000-01-05"
+    }
+   }
+  }
+ ]
+}

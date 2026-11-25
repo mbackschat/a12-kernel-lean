@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-02"></a>
+### SPEC-2026-11-25-02 — A field written JSON `null` reads as an omitted one
+
+- `status`: pending
+- `canonical`: [spec/01 §2.3](../spec/01-data-model.md#23-reading-a-document-from-json)'s unquoted-value bullet.
+- `delta`: a declared Number or Date field written `null` reads as the omitted field and as `""` do, on validation and on compute's change partition, as a computation's source and as its target; the applied document's placement stays unobserved.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [null-field checkpoint](sources/domain-ingestion-probes.md#src-document-null-fields).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 32 rows, validation codes and computation outcomes, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-01"></a>
 ### SPEC-2026-11-25-01 — Base Year reads outside 1 to 9999 on the remaining reader positions
 

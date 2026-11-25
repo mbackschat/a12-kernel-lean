@@ -16,6 +16,16 @@
 - `codec-source`: The same `checkAndConvertFieldValue` calls `FormatDefinitionVordefiniert.convert` only after accepted formal checking, with the once-normalized text. A presentation opt-in chooses conversion; ordinary document validation leaves it off. The converter returns the two-argument codec's converted value and does not consume its optional error message. This is source characterization of invocation order and result selection, not a conversion-enabled runtime capture or a claim about arbitrary host codec algorithms.
 - `limit`: General population replay has no custom registry, so the 160 comparisons are purpose-specific readback, not a population gain. Conversion-enabled presentation profiles, host grapheme segmentation and validator algorithms remain explicit host inputs; no new host implementation is inferred.
 
+<a id="src-document-null-fields"></a>
+#### On kernel 31.3.1 a field written JSON `null` reads as an omitted one and as `""` on validation and on compute's change partition, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 2 `:adapter:kernelProbe` requests of 32 rows observing `validateFull` and `compute` at the clock `2026-11-18T12:00:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`. `dmtool model check` admits both models.
+- `models`: authored for FC13 under UTC over a root `P`: `NlNum` computes a Number `N` as `[S]`, `NlDate` a Date `D` as `[E]`; each request is the cross product of the source and the target written omitted, `null`, `""` or with a value.
+- `runtime`: on each model the `null` rows, the omitted rows and the `""` rows report the same codes and the same change partition: the Number target computes 0 from a source in any of the three states and the given value otherwise, its code firing only where the target holds a value other than the computed one; the Date target reports no outcome where both are empty, a clear where it holds a value and the source none, and the source's date otherwise.
+- `local`: [`DocumentNullFieldLocks`](../../A12Kernel/Reference/Dm/DocumentNullFieldLocks.lean) agrees with every row's codes, computed outcomes and formal-error channel and locks each model's accepted rows; the [document reader](../../A12Kernel/Reference/Dm/Document.lean) reads `null` as present-empty, which no row separates from absent.
+- `limits`: the compute observation reports changes only and observes no applied document, so whether a `null` cell is absent or present-empty there is unobserved on every maintained route; String, Boolean and Enumeration fields and a `null` inside a repeatable row are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-null-fields-2026-11-25/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc13-null-fields-2026-11-25/MANIFEST.sha256) SHA-256 `7ff7600a42f5b82db42682f7a11d04b87d53ace46271b5d5142c23d961643928`.
+
 <a id="src-undeclared-document-members"></a>
 #### The Kernel's Document JSON conversion drops an undeclared string or object of a fixed group and an undeclared string key of a row without a validation finding, measured 2026-10-22
 
