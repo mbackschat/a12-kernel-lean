@@ -740,7 +740,7 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 <a id="fc7d-patterns"></a>
 ### `patterns`
 
-- `operators`: Q3 admits these, in a table's preconditions and in a computed operand's table, transitively, where the Kernel model check admits them; a pattern condition anywhere else, an operation's `Having` filter included, keeps the `patterns` refusal:
+- `operators`: Q3 admits these where the Kernel model check admits them, in a computed operand's table too, transitively; a pattern condition outside a precondition, an operation's `Having` filter included, keeps the `patterns` refusal:
   - conditions: `[F] PatternMatched "p"` and `[F] PatternViolated "p"`, `F` a plain read of a String field, stored or computed, by absolute or relative path with no star, key, `$` mark or category read, that the table may read at that place under Q3, and `p` a pattern in [FC8](#fc8-patterns)'s `fragment`, the empty pattern included; directly in a precondition, or in the `Having` filter of a starred read Q3 admits under [FC1b `filters`](#fc1b-filters);
   - declarations: a model declaring a String field's pattern in FC8's `fragment`, on a stored or a computed field;
   - numbers: `FieldValueAsNumber(F)` over a String field the model check admits it on, at the places [`scalar`](#fc7d-scalar) admits it over an Enumeration field, `scalar` landed first.
@@ -753,7 +753,7 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
   - operands: a stored String, a stored patterned String and computed Strings poisoned, without a value and holding one; a computed patterned target holding a conforming value, nothing and a rejected attempt;
   - numbers: `FieldValueAsNumber` over a String declared `[0-9]+`, under `==` and as the whole operation;
   - placement: tables and operations at a non-repeatable root, one `Having` filter there over a two-slot `R`'s rows, and one precondition in `R`'s rows; a joined precondition and a computed operand read from a row unmeasured.
-- `refused`: a declared String pattern outside FC8's `fragment` refuses the model for every target under `patternOutsideFragment`, its detail the first such field's path, and a pattern condition outside it refuses its table under that construct; an authored rule's pattern refuses nothing, since a rule constrains no table; a starred, filtered, keyed or semantic-index operand of a condition, an operand in a model with one repeatable group below another and every shape the model check refuses keep their refusals; every other construct keeps Q3's refusal as the requests before this one leave it.
+- `refused`: a declared String pattern outside FC8's `fragment` refuses the model for every target under `patternOutsideFragment`, its detail the first such field's path, and a pattern condition outside it, at a place this item admits one, refuses its table with the detail `<target>: patternOutsideFragment`; an authored rule's pattern refuses nothing, since a rule constrains no table; a starred, filtered, keyed or semantic-index operand of a condition, an operand in a model with one repeatable group below another and every shape the model check refuses keep their refusals; every other construct keeps Q3's refusal as the requests before this one leave it.
 - `controls`: `QPatterns` of the [pattern capture](sources/fc1b-computation-table-probes.md#src-fc7d-table-patterns), locked by [`ComputationTablePatternLocks`](../A12Kernel/Reference/Dm/ComputationTablePatternLocks.lean).
 
 <a id="fc9-callbacks"></a>
