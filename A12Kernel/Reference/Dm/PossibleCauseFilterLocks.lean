@@ -238,4 +238,15 @@ example :
     unreferenced (shaped (filter [toJson (5 : Nat)] [])) = some ["5"] := by
   native_decide
 
+/-- A join beside the filter: `/Form` holds `Demand` and `Supply`, each keyed by `Dept` and holding `Head` and
+`Note`, and a rule there reports on `Demand/Head`. Beside `FieldFilled(Demand/Head) And FieldFilled(Supply/Head)`
+both sides' index fields are candidates, one at a time or together, while `Supply/Note` is not; beside
+`FieldFilled(Demand/Head)` alone, which joins nothing, `Demand/Dept` is not
+([capture](../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/), kernel 31.3.1). -/
+example :
+    [include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcJoinOwn.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcJoinPartner.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcJoinBoth.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcJoinRef.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcJoinNote.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcAloneOwn.json", include_str "../../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/PcAloneRef.json"].map
+      (fun text => (Json.parse text).toOption.map (referenceClasses ·)) =
+      [some "", some "", some "", some "", some filledClass, some filledClass, some ""] := by
+  native_decide
+
 end A12Kernel.Dm.PossibleCauseFilterLocks

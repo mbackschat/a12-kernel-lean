@@ -23,8 +23,9 @@ like any condition read, from the rule's group and then by short name where the 
 kernel 31.3.1, docs/sources/having-filter-probes.md#src-having-body-short-name). So does the index field
 a semantic index keys on, with a key written as a reference. `CurrentRepetition` names nothing, and
 `RepetitionNotUnique`'s `@From` scope is read as a group: spec/14 states neither for the scope, so that
-reading is unmeasured. The join index field a parallel iteration adds is not read here: no row of the filter
-measures it.
+reading is unmeasured. The join index fields a parallel iteration adds, one per side, come from the checked
+join rather than the condition (measured on kernel 31.3.1,
+docs/sources/key-join-and-parallel-probes.md#src-possible-cause-join-index).
 -/
 
 namespace A12Kernel.Dm
@@ -137,9 +138,16 @@ its legal set is the host's, so this theory never judges it, and a caller that d
   | .error refusal =>
       if refusal.kernelClass?.isSome then return []
       throw s!"rule {rule.name} is not lowered: {refusal.detail}"
-  | .ok _ =>
+  | .ok checked =>
       let candidates ← (possibleCauseCandidates model.flat language rule).mapError
         fun error => s!"rule {rule.name} does not parse: {repr error}"
-      pure (customErrorEntityRefusals false true candidates filter)
+      -- A join adds both sides' index fields, which the condition need not read; a rule joining nothing
+      -- does not offer its group's index field (fc13-possible-cause-join-index-2026-11-25).
+      let joined := match checked with
+        | .parallel parallel =>
+            [parallel.pair.groups.leftIndexDeclaration, parallel.pair.groups.rightIndexDeclaration].map
+              fun field => possibleCauseRelPath rule.group (field.groupPath ++ [field.name])
+        | .ordinary _ => []
+      pure (customErrorEntityRefusals false true (candidates ++ joined).eraseDups filter)
 
 end A12Kernel.Dm

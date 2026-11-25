@@ -1,0 +1,159 @@
+{
+ "header": {
+  "id": "PcJoinRef",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ]
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PcJoinRef"
+  },
+  "modelConfig": {
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   }
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Form",
+     "name": "Form",
+     "Group": {
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Form/Plan",
+        "name": "Plan",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Demand",
+        "name": "Demand",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Demand/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Form/Supply",
+        "name": "Supply",
+        "Group": {
+         "repeatability": 3,
+         "indexFieldName": "Dept",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Dept",
+           "name": "Dept",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Head",
+           "name": "Head",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Form/Supply/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Form/Flagged",
+        "name": "Flagged",
+        "Rule": {
+         "errorCode": "Flagged",
+         "errorEntityRelPath": "../Demand/Head",
+         "errorCondition": "FieldFilled(Demand/Head) And FieldFilled(Supply/Head)",
+         "severity": "ERROR",
+         "filterForPossiblyCausingEntities": {
+          "entitiesEnabledAsPossibleCauseIfFilled": [
+           {
+            "relativePath": "Supply/Head"
+           }
+          ],
+          "entitiesEnabledAsPossibleCauseIfNotFilled": []
+         },
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Check."
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

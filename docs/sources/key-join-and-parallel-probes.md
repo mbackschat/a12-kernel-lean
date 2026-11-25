@@ -2,6 +2,16 @@
 
 Source checkpoints for rules and computations over two repeatable groups joined by their index value: parallel iteration, joined rows and their carriers, unmatched sides and the rows nested below a joined side. Model and declaration shapes remain in [`model-structure-and-declaration-probes.md`](model-structure-and-declaration-probes.md). [`SOURCES.md`](../SOURCES.md) indexes every checkpoint here and owns the provenance contract; this file owns only the records below.
 
+<a id="src-possible-cause-join-index"></a>
+#### On kernel 31.3.1 a join offers both sides' index fields to the possible-cause filter, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `dmtool model check` of seven models, dmtool `0.15.0`, Kernel `31.3.1` built and runtime, every envelope `KERNEL_CONFIRMED`.
+- `model`: `/Form` holding `Plan` and the repeatable `Demand` and `Supply`, each keyed by a String `Dept` and holding `Head` and `Note`; one rule in `/Form` reports on `Demand/Head` with an *if filled* filter.
+- `rows`: beside `FieldFilled(Demand/Head) And FieldFilled(Supply/Head)` the entries `Demand/Dept` (`PcJoinOwn`), `Supply/Dept` (`PcJoinPartner`), both (`PcJoinBoth`) and `Supply/Head` (`PcJoinRef`) are admitted and `Supply/Note` (`PcJoinNote`) draws `MVK_REF_ERROR_ENTITY_IF_FILLED_NOT_REFERENCED`; beside `FieldFilled(Demand/Head)`, which joins nothing, `Demand/Dept` (`PcAloneOwn`) draws it and `Demand/Head` (`PcAloneRef`) is admitted.
+- `local`: [`PossibleCauseCheck`](../../A12Kernel/Reference/Dm/PossibleCauseCheck.lean) read the candidates off the condition alone and refused the three join rows; it now adds the checked join's two index fields, and [`PossibleCauseFilterLocks`](../../A12Kernel/Reference/Dm/PossibleCauseFilterLocks.lean) holds every row.
+- `limits`: one join of two sibling groups from their common parent, the *if not filled* slot unmeasured beside a join.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/), codes only, [manifest](../../evidence/kernel-31.3.1/captures/fc13-possible-cause-join-index-2026-11-25/MANIFEST.sha256) SHA-256 `b824d9c987c7cff4b9127926b4737ff9cf165d22bd89ed5b69099d035710419a`.
+
 <a id="src-parallel-number-index-tokens"></a>
 #### Number parallel iteration distinguishes rendered tokens from numeric lookup
 

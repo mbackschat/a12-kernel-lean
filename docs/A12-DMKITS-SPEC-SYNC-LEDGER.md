@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-07"></a>
+### SPEC-2026-11-25-07 — A join offers both sides' index fields to the possible-cause filter
+
+- `status`: pending
+- `canonical`: [spec/01](../spec/01-data-model.md#the-possible-cause-filter)'s candidates bullet.
+- `delta`: beside a join both sides' index fields are admitted filter entries, which a rule joining nothing refuses.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join-index checkpoint](sources/key-join-and-parallel-probes.md#src-possible-cause-join-index).
+- `acceptance`: a12-dmkits' model check agrees with the capture's seven models, or records per model why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-06"></a>
 ### SPEC-2026-11-25-06 — A dangling index nomination counts as a second index group on a join's error side
 

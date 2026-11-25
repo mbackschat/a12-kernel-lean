@@ -1,0 +1,53 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "PcJoinOwn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PcJoinPartner.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PcJoinBoth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PcJoinRef.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PcJoinNote.json",
+   "valid": false,
+   "codes": [
+    "MVK_REF_ERROR_ENTITY_IF_FILLED_NOT_REFERENCED"
+   ]
+  },
+  {
+   "model": "PcAloneOwn.json",
+   "valid": false,
+   "codes": [
+    "MVK_REF_ERROR_ENTITY_IF_FILLED_NOT_REFERENCED"
+   ]
+  },
+  {
+   "model": "PcAloneRef.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
