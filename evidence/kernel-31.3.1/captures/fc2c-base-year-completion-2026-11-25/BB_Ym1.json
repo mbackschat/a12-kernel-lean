@@ -1,0 +1,313 @@
+{
+ "header": {
+  "id": "BB_Ym1",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BB_Ym1",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": -1
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Full",
+        "name": "Full",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/RD",
+           "name": "RD",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "yyyy-MM-dd"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/RN",
+           "name": "RN",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Ht",
+        "name": "Ht",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CHt",
+        "name": "CHt",
+        "Computation": {
+         "computedFieldRelPath": "../Ht",
+         "computationAlternatives": [
+          {
+           "operation": "Sum(R*/RN Having [RD] > AddDays(BaseYear, 1))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CHt"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Pd",
+        "name": "Pd",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CPd",
+        "name": "CPd",
+        "Computation": {
+         "computedFieldRelPath": "../Pd",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "[Full] > BaseYear"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CPd"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Pb",
+        "name": "Pb",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CPb",
+        "name": "CPb",
+        "Computation": {
+         "computedFieldRelPath": "../Pb",
+         "computationAlternatives": [
+          {
+           "operation": "1",
+           "precondition": "[Full] > EndOfDateRange(BaseYear)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CPb"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Nb",
+        "name": "Nb",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CNb",
+        "name": "CNb",
+        "Computation": {
+         "computedFieldRelPath": "../Nb",
+         "computationAlternatives": [
+          {
+           "operation": "BaseYear + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CNb"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Dm",
+        "name": "Dm",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CDm",
+        "name": "CDm",
+        "Computation": {
+         "computedFieldRelPath": "../Dm",
+         "computationAlternatives": [
+          {
+           "operation": "Date(\"15\", \"6\")"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CDm"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RHt",
+        "name": "RHt",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RHt",
+         "errorCondition": "FieldFilled(Full) And Sum(R*/RN Having [RD] > AddDays(BaseYear, 1)) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RHt"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RNb",
+        "name": "RNb",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RNb",
+         "errorCondition": "FieldFilled(Full) And BaseYear > 5",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RNb"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RDm",
+        "name": "RDm",
+        "Rule": {
+         "errorEntityRelPath": "../Full",
+         "errorCode": "RDm",
+         "errorCondition": "FieldFilled(Full) And Date(\"15\", \"6\") < [Full]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RDm"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

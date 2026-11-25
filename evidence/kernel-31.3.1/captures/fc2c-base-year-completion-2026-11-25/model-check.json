@@ -1,0 +1,54 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "BA_Ym1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BA_Yctl.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BA_Ybig.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BA_Yfar.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BB_Ym1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BB_Yctl.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BB_Ybig.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BB_Yfar.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

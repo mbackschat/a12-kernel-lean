@@ -1,0 +1,31 @@
+{
+ "model": "BA_Yfar.json",
+ "clock": "2026-11-18T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "full",
+   "documentInline": {
+    "P": {
+     "Full": "2000-06-15",
+     "R": [
+      {
+       "RD": "2000-06-15",
+       "RN": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}
