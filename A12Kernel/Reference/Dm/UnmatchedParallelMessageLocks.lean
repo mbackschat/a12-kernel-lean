@@ -278,6 +278,9 @@ private def residualRows : List (String × String × String × Bool × Option St
   ("u8ts", "MoreThanOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Supply$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
   ("u9td", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Demand$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
   ("u9ts", "AtLeastOneFieldFilled(Demand/Head, Demand/Note, Demand/Rate, Supply/Head)", "$#/Form/Supply$", false, some "INVALID_USE_OF_ITERATION_PARAM"),
+  -- A row of the [three-group capture](../../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/).
+  ("f1td", "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0", "$#/Form/Demand$", false, none),
+  ("f1ts", "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0", "$#/Form/Supply$", false, none),
   -- Two peer rows of the KF546 correction (Letter I §4), re-expressed on this carrier: the keyed
   -- `FieldNotFilled`, which guards nothing (`k4ka`), stands in for the peer's unkeyed conjunct so that no conjunct
   -- iterates `Demand`, and the outside operand is the root field `Plan`, outside `Demand` as the peer's is outside
@@ -304,11 +307,14 @@ are admitted as the conjunction and disjunction of their presences, as are the p
 two groups inside one joined group (`r12`), and a keyed token beside `AtLeastOneFieldFilled`,
 `MoreThanOneFieldFilled`, `AllFieldsFilled` or `AtLeastOneGroupFilled` over operands under its own key is
 admitted, a field outside the keyed group refusing it (`k1`-`k3`, `k5`, `k7`). A negative three-operand
-quantifier across the join guards no iteration, as the rule check measured on row `n3x`. -/
+quantifier across the join guards no iteration, as the rule check measured on row `n3x`, and a filtered `Sum` over
+`Demand` beside a `Supply` read leaves the error field unreferenced, as on the three-group capture's row `f2`. -/
 example :
     (residualRows.filter fun (_, condition, token, inDemand, kernel) =>
       tokenClass condition token inDemand != kernel).map (·.1) = [] ∧
-    ruleClass "NoFieldFilled(Demand/Head, Demand/Note, Supply/Head)" = some "MVK_PARALLEL_ITERATION_INVALID" := by
+    ruleClass "NoFieldFilled(Demand/Head, Demand/Note, Supply/Head)" = some "MVK_PARALLEL_ITERATION_INVALID" ∧
+    ruleClass "Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0 And FieldFilled(Supply/Head)" =
+      some "MVK_ERROR_FIELD_NOT_REFERENCED" := by
   native_decide
 
 end A12Kernel.Dm.UnmatchedParallelMessageLocks

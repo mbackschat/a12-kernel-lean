@@ -283,6 +283,8 @@ Sources: [temporal difference gates read the format](../docs/sources/computation
 
 When a rule references **two repeatable groups where neither is nested in the other**, they are iterated **jointly, keyed by an index field** that each group declares under the same name, with kinds that form an admitted pair (§2.2). This is an **outer join** over the index values: every key either side carries is visited once per rendered token (§2.3), a side with a row for the key binds that row, and a side without one binds the unmatched sentinel.
 
+Three such groups keyed under one index name are joined too: on kernel 31.3.1 a rule in their common parent reading `Demand`, `Supply` and `Extra`, by three presences or by `AllGroupsFilled(Demand, Supply, Extra)`, is admitted, matches rows by key rather than position, and under those presences fires once, for the one key all three carry ([three-group checkpoint](../docs/sources/key-join-and-parallel-probes.md#src-three-group-join)). Whether an unmatched side binds the sentinel there, the static gates beyond the pair's, and four or more groups are unmeasured.
+
 ```
 FieldsNotCollectivelyFilled(Demand/Units, Capacity/Units)   -- iterated per shared Warehouse index value
 ```

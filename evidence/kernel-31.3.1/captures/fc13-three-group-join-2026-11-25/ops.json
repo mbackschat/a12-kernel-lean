@@ -1,0 +1,206 @@
+[
+ {
+  "id": "x1td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x1td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply, Extra)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "x1ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x1ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply, Extra)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "x2td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x2td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply, Misc)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "x2ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x2ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply, Misc)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "x3td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x3td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "x3ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x3ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "x4td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x4td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "x4ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "x4ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Supply) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "f1td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "f1td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "f1ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "f1ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ },
+ {
+  "id": "f2td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "f2td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "f2ts",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "f2ts",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "Sum(Demand*/Rate Having [Demand/Note] == \"x\") > 0 And FieldFilled(Supply/Head)",
+   "--message",
+   "en_US=Check $#/Form/Supply$."
+  ]
+ }
+]

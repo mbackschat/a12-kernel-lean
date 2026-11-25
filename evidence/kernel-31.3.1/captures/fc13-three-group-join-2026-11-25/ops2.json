@@ -1,0 +1,104 @@
+[
+ {
+  "id": "s1td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "s1td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "s1te",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "s1te",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And FieldFilled(Extra/Head)",
+   "--message",
+   "en_US=Check $#/Form/Extra$."
+  ]
+ },
+ {
+  "id": "s2td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "s2td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Extra)",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "s2te",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "s2te",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "AllGroupsFilled(Demand, Extra)",
+   "--message",
+   "en_US=Check $#/Form/Extra$."
+  ]
+ },
+ {
+  "id": "s3td",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "s3td",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "[Demand/Head] > [Supply/Head] And [Demand/Head] > [Extra/Head]",
+   "--message",
+   "en_US=Check $#/Form/Demand$."
+  ]
+ },
+ {
+  "id": "s3te",
+  "verb": "rule",
+  "args": [
+   "check",
+   "--code",
+   "s3te",
+   "--field",
+   "/Form/Demand/Head",
+   "--group",
+   "/Form",
+   "--condition",
+   "[Demand/Head] > [Supply/Head] And [Demand/Head] > [Extra/Head]",
+   "--message",
+   "en_US=Check $#/Form/Extra$."
+  ]
+ }
+]

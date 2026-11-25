@@ -1,0 +1,84 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "41d7747c8c8b2c385cf7134c5f357f70d86ec38c9e94a6eb288d490a3704475c",
+  "observations" : [ {
+    "id" : "x1td",
+    "inputHash" : "71ea81c27fe698f5bb282e580cae8a9f412d407f1770d8ed6a85ced522b99fcf",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x1ts",
+    "inputHash" : "bb38b05c731002ad7da6b072909bfaccba31c6c5cffd664720adde025d93e833",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x2td",
+    "inputHash" : "9360e0c31aab1a40bf3fc921bee2322243b84dd2ee7b09e36a6e4082c84bf31c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x2ts",
+    "inputHash" : "f10c85c9731ce2138130f50dc44ac00612cd95c13227a0d24bca63db87b699c7",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x3td",
+    "inputHash" : "8e1cf74fd11397f978772c174f738dd177a8fbaa3b70fb9d9e03a753a257d41e",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x3ts",
+    "inputHash" : "c515a81775fee07ad7ff385e6dabb1637313892056152f6ed0d6ebb72471aff1",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x4td",
+    "inputHash" : "41e7f79e8cc71be3c3976a94374aaae93ed48e01372bc9b68d35889957230b30",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "x4ts",
+    "inputHash" : "3aa806c910135c8b41c7ce7c67ca0db68b36e850f9998c65fc9bda20bfaf54d6",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "f1td",
+    "inputHash" : "c2f60d27b25def9034f0ef773053e795baf0899eb1d89cc3b38b1a22edb04e1f",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "f1ts",
+    "inputHash" : "4dd57b841bba8aed3cf3d0b2620f1d7f2b314318ff9c7fc2f42be51aa2675732",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "f2td",
+    "inputHash" : "04547dc61c57cf80668c9a41959ca12bb96360dccf9be0d67892a525000f5428",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_NOT_REFERENCED" ]
+  }, {
+    "id" : "f2ts",
+    "inputHash" : "466510003a784e27de67a141e77f1d781535c587707f44e69f5d3baef1e35b01",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "MVK_ERROR_FIELD_NOT_REFERENCED" ]
+  } ]
+}

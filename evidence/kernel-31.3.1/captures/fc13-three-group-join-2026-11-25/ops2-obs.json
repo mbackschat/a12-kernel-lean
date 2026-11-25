@@ -1,0 +1,48 @@
+{
+  "schemaVersion" : 2,
+  "dmtool" : "0.15.0",
+  "kernelBuilt" : "31.3.1",
+  "kernelRuntime" : "31.3.1",
+  "source" : {
+    "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+    "state" : "CLEAN"
+  },
+  "model" : "41d7747c8c8b2c385cf7134c5f357f70d86ec38c9e94a6eb288d490a3704475c",
+  "observations" : [ {
+    "id" : "s1td",
+    "inputHash" : "c7fd0d3455a5a5db9c190aa17d9105f4073437971c1494f575f76d25ee7e950c",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "s1te",
+    "inputHash" : "c905d9f5e62cff326e2332af457676941424d682ccc762e92db3eaa2c0caf58f",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "s2td",
+    "inputHash" : "0a8a05b62a9c63376a9dd9ac365c8566fff135ab49133e8e77311ce5ddf89e6a",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "s2te",
+    "inputHash" : "6d3eeac01d067e9d98cb360c59615609d9cda70b1e5fc5287bdfb6ea2b236255",
+    "ok" : true,
+    "valid" : true,
+    "codes" : [ ]
+  }, {
+    "id" : "s3td",
+    "inputHash" : "8cd51200693086136dafa6129c191ebb60cd6ec4cea424956d42d7a26913dfa2",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "INVALID_USE_OF_ITERATION_PARAM" ]
+  }, {
+    "id" : "s3te",
+    "inputHash" : "c96c85b4e44216fb22bbc889fb1061cb15983da9f149bbdea9ade2ed2474e7eb",
+    "ok" : true,
+    "valid" : false,
+    "codes" : [ "INVALID_USE_OF_ITERATION_PARAM" ]
+  } ]
+}

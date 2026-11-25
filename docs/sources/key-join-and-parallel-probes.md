@@ -2,6 +2,17 @@
 
 Source checkpoints for rules and computations over two repeatable groups joined by their index value: parallel iteration, joined rows and their carriers, unmatched sides and the rows nested below a joined side. Model and declaration shapes remain in [`model-structure-and-declaration-probes.md`](model-structure-and-declaration-probes.md). [`SOURCES.md`](../SOURCES.md) indexes every checkpoint here and owns the provenance contract; this file owns only the records below.
 
+<a id="src-three-group-join"></a>
+#### On kernel 31.3.1 three keyed repeatable groups join by key, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; two `dmtool batch --observations` runs of `rule check` ops on `P31X_DM`, and `dmtool model check` with one `:adapter:kernelProbe` request observing `validateFull` on `J3R_DM`, dmtool `0.15.0`, Kernel `31.3.1` built and runtime.
+- `model`: `P31X_DM` is the [joined-row carrier](message-parameter-rendering-probes.md#src-joined-row-unmeasured-forms) with a third repeatable `Extra`, `Supply`'s twin keyed by `Dept`, and a nonrepeatable `Misc` holding `Memo`; each rule in `/Form` reports on `Demand/Head` with the message `Check $#/Form/Demand$.`, `$#/Form/Supply$` or `$#/Form/Extra$`. `J3R_DM` adds the rules `Three` (presences of `Demand/Head`, `Supply/Head` and `Extra/Head`), `Pair` (the first two) and `Groups` (`AllGroupsFilled(Demand, Supply, Extra)`).
+- `static`: every token is admitted beside `AllGroupsFilled(Demand, Supply, Extra)` (`x1`), `AllGroupsFilled(Demand, Supply, Misc)` (`x2`), `AllGroupsFilled(Demand, Supply)` (`x3`), the same with `FieldFilled(Extra/Head)` (`x4`), the three presences (`s1`), `AllGroupsFilled(Demand, Extra)` (`s2`) and `FieldFilled(Demand/Head) And FieldFilled(Supply/Head) And Sum(Demand*/Rate Having [Demand/Note] == "x") > 0` (`f1`); `[Demand/Head] > [Supply/Head] And [Demand/Head] > [Extra/Head]` (`s3`) draws `INVALID_USE_OF_ITERATION_PARAM` for both tokens, and the filtered `Sum` beside `FieldFilled(Supply/Head)` alone (`f2`) draws `MVK_ERROR_FIELD_NOT_REFERENCED`.
+- `runtime`: over `Demand` keyed A, B, C, `Supply` keyed B, A and `Extra` keyed C, A, all heads filled, both engines agree: `Pair` fires at `Demand[1]` and `Demand[2]`, its referenced index fields naming `Supply[2]` and `Supply[1]`, and `Three` and `Groups` fire once, at `Demand[1]`, naming `Supply[2]` and `Extra[2]`.
+- `local`: the [parallel carrier](../../A12Kernel/Reference/Dm/ParallelValidation.lean) joins a pair, so it refuses `x1`, `x2` and `x4` without a class; `x3`, `f1` and `f2` agree, and the residual rows of [`UnmatchedParallelMessageLocks`](../../A12Kernel/Reference/Dm/UnmatchedParallelMessageLocks.lean) hold `f1` and `f2`. [SG9](../gaps/paths-and-groups.md#gap-sg9) owns the three-group join.
+- `limits`: the presences cannot tell whether an unmatched side binds the sentinel, as a pair's does; the static gates beyond a pair's and four or more groups are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/), codes only, message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc13-three-group-join-2026-11-25/MANIFEST.sha256) SHA-256 `061d78cad24788be5dc71c0aa9d0cc2beacac7cdb79e091c82b448d6461a9e42`.
+
 <a id="src-possible-cause-join-index"></a>
 #### On kernel 31.3.1 a join offers both sides' index fields to the possible-cause filter, measured 2026-11-25
 
