@@ -1,0 +1,156 @@
+{
+ "model": "DRepNF.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "one-k",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  },
+  {
+   "name": "one-r",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "two-k1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-k1v1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-k1v2",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-k",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "x"
+      },
+      {
+       "V": "y"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/K"
+    }
+   ]
+  }
+ ]
+}

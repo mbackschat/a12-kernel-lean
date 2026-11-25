@@ -1,0 +1,121 @@
+{
+ "model": "KGroup.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 6
+      },
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 6
+      },
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "qty",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 6
+      },
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 6
+      },
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

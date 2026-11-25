@@ -1,0 +1,74 @@
+{
+ "model": "KField.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 6
+      },
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "kqq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 6
+      },
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Q"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  }
+ ]
+}

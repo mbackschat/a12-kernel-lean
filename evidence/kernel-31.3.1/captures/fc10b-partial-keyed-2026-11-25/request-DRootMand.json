@@ -1,0 +1,71 @@
+{
+ "model": "DRootMand.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "empty-k",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "empty-v",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  },
+  {
+   "name": "filledB-k",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "filledB-v",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "B"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  }
+ ]
+}

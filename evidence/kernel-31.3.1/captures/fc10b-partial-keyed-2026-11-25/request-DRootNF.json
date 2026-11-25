@@ -1,0 +1,59 @@
+{
+ "model": "DRootNF.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N/K"
+    }
+   ]
+  },
+  {
+   "name": "n",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N"
+    }
+   ]
+  },
+  {
+   "name": "kv",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "x"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/N/K"
+    },
+    {
+     "path": "/P/N/V"
+    }
+   ]
+  }
+ ]
+}

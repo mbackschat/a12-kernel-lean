@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-11"></a>
+### SPEC-2026-11-25-11 — A partial call judges an index default over the rows it touches
+
+- `status`: pending
+- `canonical`: [spec/10 §5.3](../spec/10-validation-and-polarity.md#53-reading-a-cell-under-a-relevant-set)'s default-staging paragraph and [spec/03 B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s partial-call paragraph.
+- `delta`: a partial call judges a repeatable nomination's lone-row `sValue` default over the rows its patterns touch, so one key named alone in a group of two empty rows is silently unavailable and draws no requirement, while beside a field of the other row it draws one; a non-repeatable nomination's `sValue` leaves its empty key silently unavailable where the requirement would fire over covered content, and empty elsewhere; no partial call stages a default value.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial keyed checkpoint](sources/kernel-31-calibration-probes.md#src-fc10b-partial-keyed).
+- `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `DRoot`, `DRootMand`, `DRep`, `DNest`, `DRepGate`, `DRepRows`, `DNestRep`, `DRootNF` and `DRepNF` rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-10"></a>
 ### SPEC-2026-11-25-10 — A joined-row proof: filtered aggregates, five operands, a nested repeatable group and the gate's order
 

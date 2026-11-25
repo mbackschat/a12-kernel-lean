@@ -240,9 +240,10 @@ private def FlatFieldDecl.indexDefaultStored? (declaration : FlatFieldDecl) :
       checked.declaration.defaultStoredToken
   | _, _, _ => none
 
-/-- Share singleton and declaration eligibility while keeping cache admission separate from authored readability (spec/08 §4.3). -/
-private def CheckedDocument.indexDefaultsForGroup
-    (checked : CheckedDocument model) (group : RepeatableGroupDecl)
+/-- The S-value defaults of `group`'s lone rows among `levelRows`, its rows a call sees, each where `accepts`
+its cell. -/
+private def CheckedDocument.indexDefaultsAmong
+    (checked : CheckedDocument model) (group : RepeatableGroupDecl) (levelRows : List RowAddr)
     (accepts : CheckedCell → Bool) :
     List CheckedIndexDefault :=
   match group.indexField with
@@ -254,7 +255,7 @@ private def CheckedDocument.indexDefaultsForGroup
           match declaration.indexDefaultStored? with
           | none => []
           | some stored =>
-              byParent (·.path.dropLast) (checked.source.rowsAtLevel group.level) |>.filterMap fun
+              byParent (·.path.dropLast) levelRows |>.filterMap fun
                 | [row] =>
                     let address : CellAddr :=
                       { field := declaration.id, path := row.path }
@@ -266,6 +267,13 @@ private def CheckedDocument.indexDefaultsForGroup
                           none
                     | .error _ => none
                 | _ => none
+
+/-- Share singleton and declaration eligibility while keeping cache admission separate from authored readability (spec/08 §4.3). -/
+private def CheckedDocument.indexDefaultsForGroup
+    (checked : CheckedDocument model) (group : RepeatableGroupDecl)
+    (accepts : CheckedCell → Bool) :
+    List CheckedIndexDefault :=
+  checked.indexDefaultsAmong group (checked.source.rowsAtLevel group.level) accepts
 
 def CheckedDocument.indexDefaults
     (checked : CheckedDocument model) :
@@ -579,18 +587,34 @@ private def applyIndexPreliminaryForGroups
   let stage ← checked.indexPreliminaryStage stageNonrepeatable contentField
   stage.finish selected (model.repeatableGroups.filter fun group => group.indexField.any selected)
 
-/-- A partial call's index preliminary over `relevance`: no default staged, and the findings of every
-repeatable group and of the non-repeatable nominations whose group holds the call's relevant `rows` and
-`cells`, with each address in `silentlyUnavailable` silently unavailable rather than a candidate. -/
+/-- A partial call's index preliminary over `relevance`, with the keys it leaves silently unavailable among
+`relevantAddress`. It stages no value. A repeatable nomination's empty key in a lone row among the call's
+relevant `rows` is unavailable, its parent's other rows unseen, and so is a non-repeatable nomination's under
+an S-value where its requirement would fire over the call's relevant `rows` and `cells`; neither draws a
+finding. One key named alone in a group of two empty rows is thus unavailable, and draws its requirement beside
+a field of the other row (kernel 31.3.1,
+[partial keyed checkpoint](../../docs/sources/kernel-31-calibration-probes.md#src-fc10b-partial-keyed),
+`DRepGate`, `DRepRows`, `DRootNF` and `DRepNF`). Every repeatable group's findings and the remaining
+non-repeatable ones follow, each unavailable address no candidate. -/
 def partialIndexPreliminary (checked : CheckedDocument model) (relevance : ValidationRelevanceScope)
-    (silentlyUnavailable : List CellAddr) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
-    Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) := do
-  pure {
+    (relevantAddress : CellAddr → Bool) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
+    Except CheckedIndexPreliminaryError
+      ({ unavailable : List CellAddr // ∀ address ∈ unavailable, relevantAddress address = true } ×
+        CheckedIndexPreliminary model) := do
+  let nonrepeatable ← checked.nonrepeatableIndexFindings relevance rows cells
+  let defaulted := fun (finding : IndexPreliminaryFinding) =>
+    ((model.lookupUniqueId finding.address.field).toOption.bind (·.indexDefaultStored?)).isSome
+  let loneRows := model.repeatableGroups.flatMap fun group =>
+    checked.indexDefaultsAmong group (rows.filter (·.group == group.level))
+      (fun cell => observeCell .validation cell == .empty)
+  let silentlyUnavailable :=
+    (loneRows.map (·.address) ++ (nonrepeatable.filter defaulted).map (·.address)).filter relevantAddress
+  pure (⟨silentlyUnavailable, fun _ member => (List.mem_filter.mp member).2⟩, {
     base := checked
     defaulted := []
-    findings := (← checked.indexFindings (.of [] []) silentlyUnavailable relevance
-      model.repeatableGroups) ++ (← checked.nonrepeatableIndexFindings relevance rows cells)
-  }
+    findings := (← checked.indexFindings (.of [] []) silentlyUnavailable relevance model.repeatableGroups) ++
+      nonrepeatable.filter (!defaulted ·)
+  })
 
 /-- Run every model-declared index mandatory/uniqueness preliminary rule over the immutable base checked document without mutating it. -/
 def applyFullIndexPreliminary (checked : CheckedDocument model) :

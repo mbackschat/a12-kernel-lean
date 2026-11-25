@@ -127,7 +127,7 @@ variable {first second : CheckedDocument model}
 private theorem indexDefaultsForGroup (agree : AgreeOn model.repeatableIndexField first second)
     (group : RepeatableGroupDecl) (owned : group ∈ model.repeatableGroups) (accepts : CheckedCell → Bool) :
     first.indexDefaultsForGroup group accepts = second.indexDefaultsForGroup group accepts := by
-  unfold CheckedDocument.indexDefaultsForGroup
+  unfold CheckedDocument.indexDefaultsForGroup CheckedDocument.indexDefaultsAmong
   split
   · rfl
   · rename_i field indexed

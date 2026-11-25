@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "DRootMand.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "empty-k",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "ReqK",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": [
+        "P/N/K"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "ReqK",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": [
+        "P/N/K"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "ReqK",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": [
+        "P/N/K"
+       ]
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "ReqK",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": [
+        "P/N/K"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "empty-v",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "ReqK",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": [
+        "P/N/K"
+       ]
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "mandatoryField",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "ReqK",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": [
+        "P/N/K"
+       ]
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  },
+  {
+   "name": "filledB-k",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "KF",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "KF",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "KF",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "KF",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": []
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "KF",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "KF",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "KF",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "KF",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "filledB-v",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "KF",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "KF",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "KF",
+       "field": "P/N/K",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "KF",
+       "referenced": [
+        "P/N/K"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": []
+    }
+   ]
+  }
+ ]
+}

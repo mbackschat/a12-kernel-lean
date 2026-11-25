@@ -212,22 +212,17 @@ private def applyPartialGeneratedPreliminaryNormalized
     (relevance : ValidationRelevanceScope) :
     Except CheckedIndexPreliminaryError (CheckedPartialPreliminary model) := do
   let checked := checked.withoutIndexFindings
-  let silentlyUnavailable :=
-    checked.indexDefaults model.repeatableGroups
-      |>.map (·.address)
-      |>.filter (partialAddressRelevant model relevance)
   let rows := checked.source.instantiatedRows.filter
     (relevanceCoversRow relevance model)
   let cells := checked.checkedCells.filter (partialAddressRelevant model relevance ·.address)
-  let index ← checked.partialIndexPreliminary relevance silentlyUnavailable rows cells
+  let (unavailable, index) ←
+    checked.partialIndexPreliminary relevance (partialAddressRelevant model relevance) rows cells
   pure {
     relevance
     index
-    silentlyUnavailable
+    silentlyUnavailable := unavailable.val
     required := ← checked.requiredEvaluations relevance rows cells |>.mapError .required
-    silentRelevant := by
-      intro address member
-      simpa using (List.mem_filter.mp member).2
+    silentRelevant := unavailable.property
   }
 
 /-- Build the no-default partial generated-preliminary view from a relevance scope. Caller paths and coordinate shapes are checked and model-owned globals are added before projection. Retain excess selectors: CheckCommand.addAllParentGroups can still make their in-capacity ancestors relevant; actual row and cell admission own capacity exclusion. -/
