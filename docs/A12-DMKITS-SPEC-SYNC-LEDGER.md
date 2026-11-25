@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-03"></a>
+### SPEC-2026-11-25-03 — Hint lists and Enumeration labels match locales by parsed identity, and an undeclared locale's parameter needs one declared spelling
+
+- `status`: pending
+- `canonical`: [spec/01](../spec/01-data-model.md#field-type-bodies)'s hint-list bullet and [Enumeration](../spec/01-data-model.md#enumeration-declarations) label bullet, and [spec/11 §A.1](../spec/11-messages-and-custom.md#a1-the-rule-owned-template-characters-dollars-and-locales)'s build read of an undeclared locale's message.
+- `delta`: a hint-list entry and an Enumeration label match a declared locale by parsed identity, `en-US` under a declared `en_US`; an undeclared locale's message parameter needs its spelling in one declared text, not every one.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [locale identity checkpoint](sources/model-structure-and-declaration-probes.md#src-locale-identity-carriers).
+- `acceptance`: a12-dmkits' model check reading agrees with the capture's 10 models, or records per model why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-02"></a>
 ### SPEC-2026-11-25-02 — A field written JSON `null` reads as an omitted one
 

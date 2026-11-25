@@ -1,0 +1,74 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "LcHintHyph.json",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ]
+  },
+  {
+   "model": "LcHintDecl.json",
+   "valid": false,
+   "codes": [
+    "MVK_VALUE_TOO_LONG"
+   ]
+  },
+  {
+   "model": "LcHintUnd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LcEnumSplit.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LcEnumDup.json",
+   "valid": false,
+   "codes": [
+    "MVK_DISPLAY_VALUES_DUPLICATE"
+   ]
+  },
+  {
+   "model": "LcEnumCtl.json",
+   "valid": false,
+   "codes": [
+    "MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES"
+   ]
+  },
+  {
+   "model": "LcSpellFirst.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LcSpellSecond.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LcSpellBoth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LcSpellNone.json",
+   "valid": false,
+   "codes": [
+    null
+   ]
+  }
+ ]
+}

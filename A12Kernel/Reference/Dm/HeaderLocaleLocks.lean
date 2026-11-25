@@ -174,4 +174,38 @@ example :
     ((read ["en_US"] []).toOption.getD []).map (·.1) = [modelNotBuiltLabel] := by
   native_decide
 
+/-- The
+[locale identity capture](../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/MANIFEST.sha256)'s
+models, checked by `dmtool model check` on kernel 31.3.1 beside a declared "en_US" (and "de_DE" in the spelling rows). -/
+private def localeIdentity : List (String × String) := [
+  ("LcHintHyph", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcHintHyph.json"),
+  ("LcHintDecl", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcHintDecl.json"),
+  ("LcHintUnd", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcHintUnd.json"),
+  ("LcEnumSplit", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcEnumSplit.json"),
+  ("LcEnumDup", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcEnumDup.json"),
+  ("LcEnumCtl", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcEnumCtl.json"),
+  ("LcSpellFirst", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcSpellFirst.json"),
+  ("LcSpellSecond", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcSpellSecond.json"),
+  ("LcSpellBoth", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcSpellBoth.json"),
+  ("LcSpellNone", include_str "../../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/LcSpellNone.json")]
+
+private def declarationLabels (text : String) : Option (List String) :=
+  match Json.parse text with
+  | .ok json => (fieldTypeDeclarationNotifications json fun _ => .compiled fun _ => true).toOption.map
+      (·.map Prod.fst)
+  | .error _ => none
+
+/-- The parsed locale identity holds on a hint list's value laws and on Enumeration label counting: an
+`en-US` hint value past the maximum length is judged under the declared "en_US", and labels split between
+`en-US` and "en_US" count as one locale, a shared text drawing the duplicate class. An undeclared locale's
+message parameter needs its spelling in one declared text only, the first or the second, while no declared
+spelling leaves no model (spec/11 §A.1). -/
+example : localeIdentity.map (fun (name, text) => (name, declarationLabels text)) = [
+    ("LcHintHyph", some ["MVK_VALUE_TOO_LONG"]), ("LcHintDecl", some ["MVK_VALUE_TOO_LONG"]),
+    ("LcHintUnd", some []), ("LcEnumSplit", some []), ("LcEnumDup", some ["MVK_DISPLAY_VALUES_DUPLICATE"]),
+    ("LcEnumCtl", some ["MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES"]),
+    ("LcSpellFirst", some []), ("LcSpellSecond", some []),
+    ("LcSpellBoth", some []), ("LcSpellNone", some [modelNotBuiltLabel])] := by
+  native_decide
+
 end A12Kernel.Dm.HeaderLocaleLocks

@@ -531,6 +531,16 @@ Source checkpoints for how a **model** and a **rule's own declarations** are sha
 - `limit`: One library version on two JDKs; another JDK's country list is unmeasured.
 - `bytes`: [Verdicts](../../evidence/kernel-30.8.1/captures/locale-spelling-grammar-2026-10-29/verdicts.json). [Manifest](../../evidence/kernel-30.8.1/captures/locale-spelling-grammar-2026-10-29/MANIFEST.sha256), SHA-256 `c70406519f79078198ef8f6872195f7937ce34fc34674c9f8d5d8d5aeaa923e0`.
 
+<a id="src-locale-identity-carriers"></a>
+#### On kernel 31.3.1 a hint list and Enumeration labels match locales by parsed identity, and an undeclared locale's parameter needs one declared spelling, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; `dmtool model check`, dmtool `0.15.0`, Kernel `31.3.1` built and runtime, on 10 models.
+- `models`: authored for FC13 under a declared `en_US`, the spelling rows `en_US` and `de_DE`: a String field of maximum length 1 whose hint list holds `AB` under `en-US`, `en_US` or `de_DE`; an Enumeration whose two values are labelled under `en-US` and `en_US` with distinct texts, with one shared text, or under `en_US` and `de_DE`; a rule whose `fr_FR` message spells `$BaseYear$` beside declared texts spelling it in the first, the second, both or neither.
+- `results`: the `en-US` hint value draws `MVK_VALUE_TOO_LONG` as the `en_US` one does, the `de_DE` one nothing; the split labels draw nothing and the shared text `MVK_DISPLAY_VALUES_DUPLICATE`, while `de_DE` leaves a value unlabelled for `en_US`, drawing `MVK_INTERNAL_VALUES_AND_DISPLAY_VALUES`; the spelling in one declared text builds, first or second, and in neither leaves no model, one codeless error.
+- `local`: [`HeaderLocaleLocks`](../../A12Kernel/Reference/Dm/HeaderLocaleLocks.lean) reads every model through the declaration reader and agrees with every row; under the rival account, `en-US` distinct and the spelling needed in every declared text, it fails.
+- `limits`: field-message matching by parsed identity stays unmeasured; one spelling pair and one parameter.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/), codes only, [manifest](../../evidence/kernel-31.3.1/captures/fc13-locale-identity-2026-11-25/MANIFEST.sha256) SHA-256 `413ada815b0c88ff6ee61a5edf222c93b1aeb35572f29b2bfa6451449a8e9a2d`.
+
 <a id="src-header-locale-codes"></a>
 #### A header locale code is read by the entry parser, an empty language and two codes naming one locale fail the build, two distinct locales with one JDK language tag draw `MVK_SUPP_LANGUAGES_DUPLICATE`, and no well-formed language tag is demanded, measured by `model check` 2026-10-29
 
