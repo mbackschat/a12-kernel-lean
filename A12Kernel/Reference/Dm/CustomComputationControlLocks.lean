@@ -171,8 +171,8 @@ private def accepted (c : Capture) : Option (List String) := do
   pure (rows.filterMap fun (name, kernel, _) => if kernel.isEmpty then some name else none)
 
 /-- Lean's validation codes equal the Kernel's on every row of every control, and the rows accepted are the
-measured ones. A faulting call, as under `CbUnreg`, reports the generated rule's own code, which Lean reaches
-as well. -/
+measured ones. A generated rule that reaches the undeclared type, as under `CbUnreg`, aborts and reports its own
+code, which Lean reaches as well. -/
 example : controls.map (fun (name, c) => (name, accepted c)) = [
     ("CbCopy", ["S=ab,CT=ab"]),
     ("CbCopyU", []),
