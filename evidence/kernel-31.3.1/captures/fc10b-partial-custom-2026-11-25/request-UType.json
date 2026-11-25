@@ -1,0 +1,102 @@
+{
+ "model": "UType.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "customFieldTypes": {
+  "Code": {
+   "pattern": "[A-Z]+"
+  }
+ },
+ "rows": [
+  {
+   "name": "bad-S",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    }
+   ]
+  },
+  {
+   "name": "bad-V",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "bad-SV",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/S"
+    },
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "good-V",
+   "documentInline": {
+    "P": {
+     "S": "AB",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "empty-V",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "bad-root",
+   "documentInline": {
+    "P": {
+     "S": "a",
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

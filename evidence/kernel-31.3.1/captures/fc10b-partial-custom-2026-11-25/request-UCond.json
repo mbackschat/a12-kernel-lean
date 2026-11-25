@@ -1,0 +1,94 @@
+{
+ "model": "UCond.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "customConditions": {
+  "Always": {
+   "returns": true
+  },
+  "Never": {
+   "returns": false
+  },
+  "WhenW": {
+   "whenFilled": "P/W"
+  }
+ },
+ "rows": [
+  {
+   "name": "V",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "W",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "VW",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "noW-V",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "root",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

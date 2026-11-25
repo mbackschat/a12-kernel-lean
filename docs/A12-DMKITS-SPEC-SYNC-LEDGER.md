@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-25-13"></a>
+### SPEC-2026-11-25-13 — A custom condition reads a nonrepeatable cell the partial call leaves uncovered
+
+- `status`: pending
+- `canonical`: [spec/11 B.3](../spec/11-messages-and-custom.md#b3-the-invocation)'s data-view bullet.
+- `delta`: the callback's view reads a nonrepeatable cell the call does not cover as full validation does, where the bullet named a repeatable cell only; measured on kernel 31.3.1 beside a repeatable row the call does not name.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [partial custom checkpoint](sources/fc10b-partial-probes.md#src-fc10b-partial-custom).
+- `acceptance`: a12-dmkits' interpreter agrees with the partial channel of the capture's `UCond` and `URows` rows, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-12"></a>
 ### SPEC-2026-11-25-12 — A partial call reports no rule on the root, and the root's repetition answers under it
 

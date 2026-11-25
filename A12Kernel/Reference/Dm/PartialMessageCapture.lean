@@ -30,17 +30,22 @@ def sortMessages (messages : List (String × String × String)) : List (String �
   messages.mergeSort fun a b => compare (toString (repr a)) (toString (repr b)) != .gt
 
 /-- Per request row its name and partial messages as code, error pointer and type, sorted, Lean's from each checked
-rule's partial run and the Kernel's from its partial channel less the generated codes `partialGeneratedFindings`
-compares, matched by name; `none` when a byte set does not read, a document is refused or a rule is not checked.
-Unlike the replay, which attributes messages per rule, it compares every rule message a row reports. -/
+rule's partial run and the Kernel's from its partial channel under the model's rule and computation codes,
+matched by name; `none` when a byte set does not read, a document is refused or a rule is not checked. Unlike the
+replay, which attributes messages per rule, it compares every rule message a row reports; generated findings are
+`partialGeneratedFindings`', and a formal finding shows only in acceptance. -/
 def partialMessages (modelText requestText artifactText : String) :
     Option (List (String × List (String × String × String) × List (String × String × String))) := do
   let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
   let request ← (Json.parse requestText).toOption
   let artifact ← (Json.parse artifactText).toOption
   let world ← SampleAcceptanceCapture.requestWorld request
-  let acceptance ← prepareAcceptance world dm
+  let locale := (request.getObjValAs? String "locale").toOption.getD "en_US"
+  -- The request's declared callbacks, as the acceptance route and the replay apply them.
+  let registry ← (DeclaredCallbacks.conditions dm.flat request).toOption
+  let acceptance ← prepareAcceptance world dm locale registry
   let rules ← acceptance.rules
+  let ruleCodes := dm.rules.map (·.errorCode) ++ dm.computations.map (·.effectiveCode)
   let rows ← (request.getObjValAs? (List Json) "rows").toOption
   let observed ← (artifact.getObjValAs? (List Json) "rows").toOption
   rows.mapM fun row => do
@@ -50,15 +55,15 @@ def partialMessages (modelText requestText artifactText : String) :
     let relevant ← SampleAcceptanceCapture.relevantSet row
     let input ← (readDocument dm document).toOption
     if !input.refusals.isEmpty then none
-    let checked ← (checkDocument acceptance.prepared "en_US" input.data).toOption
-    let fired ← rules.flatMapM fun rule => (runRulePartial world checked relevant rule).toOption
+    let checked ← (checkDocument acceptance.prepared locale input.data).toOption
+    let fired ← rules.flatMapM fun rule => (runRulePartial world checked relevant rule registry).toOption
     let lean := fired.map fun message =>
       let o := observe dm.flat message
       (o.code, o.pointer, o.messageType)
     let engines ← (kernel.getObjValAs? (List Json) "engines").toOption
     let messages ← (engines.head?.bind fun engine => (engine.getObjValAs? (List Json) "partialMessages").toOption)
     let ruleMessages := messages.filter fun message =>
-      !generatedCodes.contains ((message.getObjValAs? String "code").toOption.getD "")
+      ruleCodes.contains ((message.getObjValAs? String "code").toOption.getD "")
     let kernelMessages ← ruleMessages.mapM fun message => do
       let text := fun key => (message.getObjValAs? String key).toOption
       pure (← text "code", ← text "field", ← text "type")

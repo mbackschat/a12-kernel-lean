@@ -1,0 +1,1175 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "UCond.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "V",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "W",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "VW",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "/P[0]/V",
+        "/P[0]/W"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "/P[0]/V",
+        "/P[0]/W"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "/P[0]/V",
+        "/P[0]/W"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "/P[0]/V",
+        "/P[0]/W"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "/P[0]/V",
+        "/P[0]/W"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "/P[0]/V",
+        "/P[0]/W"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "noW-V",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "/P[0]/V"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "root",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "P[0]"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "P[0]"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "P[0]"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "partialMessages": [
+      {
+       "code": "ca",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "ca",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "co",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "co",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      },
+      {
+       "code": "cw",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "cw",
+       "referenced": [
+        "P/V"
+       ],
+       "fillToFix": []
+      }
+     ],
+     "customConditionCalls": [
+      {
+       "observation": "validateFull",
+       "name": "Always",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "WhenW",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validateFull",
+       "name": "Never",
+       "relevant": null,
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      },
+      {
+       "observation": "validatePart",
+       "name": "Always",
+       "relevant": [
+        "P[0]"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "WhenW",
+       "relevant": [
+        "P[0]"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": true
+      },
+      {
+       "observation": "validatePart",
+       "name": "Never",
+       "relevant": [
+        "P[0]"
+       ],
+       "formallyIncorrect": [],
+       "errorEntity": "P/V",
+       "result": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

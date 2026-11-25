@@ -1,0 +1,103 @@
+{
+ "model": "URows.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "customConditions": {
+  "When2": {
+   "whenFilled": "P/R[2]/V"
+  }
+ },
+ "rows": [
+  {
+   "name": "r1",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "a"
+      },
+      {
+       "V": "b"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "r2",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "a"
+      },
+      {
+       "V": "b"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/V",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "a"
+      },
+      {
+       "V": "b"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  },
+  {
+   "name": "one-all",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/R/V"
+    }
+   ]
+  }
+ ]
+}
