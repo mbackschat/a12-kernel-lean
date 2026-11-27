@@ -40,7 +40,9 @@ validation's per-lookup failure and computation's per-column failure (`spec/08` 
       | none => .empty
 
 /-- Decode an observed key without collapsing formal unavailability into a failed match. The
-index declaration chooses numeric identity or normalized cache text (`spec/08` §4.1). -/
+index declaration chooses numeric identity or normalized cache text (`spec/08` §4.1). A text key reaches a
+Number index only as a comma-spelled literal, whose text no Number entry carries, so it misses like any
+other key ([comma keys](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-number-comma-keys)). -/
 def semanticIndexObserved {α : Type} (phase : Phase) (numericIndex : Bool)
     (key : CellObservation) (lookup : SemanticIndexKey → CellObservation α)
     (noMatch : CellObservation α) : CellObservation α :=
@@ -52,7 +54,7 @@ def semanticIndexObserved {α : Type} (phase : Phase) (numericIndex : Bool)
   | .unknown cause | .poison cause => unavailable cause
   | .value value => match numericIndex, value with
     | true, .num number => lookup (.number number)
-    | false, .str text => if text.isEmpty then noMatch else lookup (.text text)
+    | _, .str text => if text.isEmpty then noMatch else lookup (.text text)
     | _, _ => unavailable .malformed
 
 namespace ResolvedSemanticIndexColumn
@@ -104,12 +106,13 @@ def lookupNumberValue (column : ResolvedSemanticIndexColumn)
     (phase : Phase) (value : Rat) : CellObservation :=
   column.lookupKey phase (.number value)
 
-/-- Resolve one phase-indexed Number key observation through the same canonical column. Empty means a genuine no-match, not an unavailable key; the column's match/no-match phase policy still applies. -/
+/-- Resolve one phase-indexed Number key observation through the same canonical column. Empty means a genuine no-match, not an unavailable key; the column's match/no-match phase policy still applies. A text key, a comma-spelled literal, misses as `semanticIndexObserved` reads it. -/
 @[no_expose] def lookupNumberObservation (column : ResolvedSemanticIndexColumn)
     (phase : Phase) (key : CellObservation) : CellObservation :=
   match key with
   | .empty => column.noMatch phase
   | .value (.num value) => column.lookupNumberValue phase value
+  | .value (.str text) => if text.isEmpty then column.noMatch phase else column.lookupValue phase text
   | .unknown cause | .poison cause => unavailableObservedKey phase cause
   | .value _ => unavailableObservedKey phase .malformed
 

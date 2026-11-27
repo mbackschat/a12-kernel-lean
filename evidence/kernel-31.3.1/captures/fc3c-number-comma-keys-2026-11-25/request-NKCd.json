@@ -1,0 +1,75 @@
+{
+ "model": "NKCd.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "five",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 5,
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "fiveHundred",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 500,
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "fiveThousand",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 5000,
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneHalf",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 1.5,
+       "V": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "fifteen",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": 15,
+       "V": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

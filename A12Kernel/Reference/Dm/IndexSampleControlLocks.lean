@@ -393,6 +393,33 @@ example : keyCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (
 example : keyCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-! ## Comma-spelled Number keys
+
+The [comma-key capture](../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/MANIFEST.sha256)
+reads `NK`'s Number index by the literals `5,00`, `5.00`, `1,5`, `1.5` and `500`, declaring `.` as the
+model's decimal separator (`NKCd`) and `,` (`NKCc`), over rows keyed 5, 500, 5000, 1.5 and 15. -/
+
+private def commaKeyCaptures : List Capture :=
+  [ { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/NKCd.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/request-NKCd.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/artifact-NKCd.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/NKCc.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/request-NKCc.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/artifact-NKCc.json" } ]
+
+/-- A comma-spelled Number key selects no row under either declared separator, so its read is the empty
+target on every row (`KC`, `KOC`), while the dot spellings and `500` select the row their value names.
+The rows keyed 500 and 15 separate a comma read as a grouping mark or dropped from one read as nothing. -/
+example : commaKeyCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some (List.replicate 2
+      [("five", ["K500", "KC", "KOC", "KOD"], true), ("fiveHundred", ["KC", "KD", "KOC", "KOD"], true),
+        ("fiveThousand", ["K500", "KC", "KD", "KOC", "KOD"], true), ("oneHalf", ["K500", "KC", "KD", "KOC"], true),
+        ("fifteen", ["K500", "KC", "KD", "KOC", "KOD"], true)]) := by
+  native_decide
+
+example : commaKeyCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 /-! ## Keyed reads over a non-repeatable nomination
 
 The [non-repeatable keyed capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-nonrep-2026-11-19/MANIFEST.sha256)

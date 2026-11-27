@@ -1,0 +1,177 @@
+{
+ "header": {
+  "id": "NKCd_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NKCd_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 2
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/KC",
+        "name": "KC",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "KC",
+         "errorCondition": "[/P/R/V For \"5,00\"] != 7 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KC"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/KD",
+        "name": "KD",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "KD",
+         "errorCondition": "[/P/R/V For \"5.00\"] != 7 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/KOC",
+        "name": "KOC",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "KOC",
+         "errorCondition": "[/P/R/V For \"1,5\"] != 7 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KOC"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/KOD",
+        "name": "KOD",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "KOD",
+         "errorCondition": "[/P/R/V For \"1.5\"] != 7 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KOD"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/K500",
+        "name": "K500",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "K500",
+         "errorCondition": "[/P/R/V For \"500\"] != 7 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "K500"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

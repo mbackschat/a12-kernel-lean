@@ -145,6 +145,18 @@ inductive StarredNumberSemanticIndexRefusalError where
   | incoherentCore
   deriving Repr, DecidableEq
 
+/-- The identity a literal key spelling has in `index`'s column. A Number index reads a dot spelling as a
+decimal. A comma spelling passes the key's shape check but keeps its text, which equals no Number key, so it
+selects no row whatever separator the model declares ([comma keys](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-number-comma-keys)).
+Any other index keeps the text. `none` is a spelling the Number column cannot read. -/
+def FlatFieldDecl.semanticIndexLiteral? (index : FlatFieldDecl) (spelling : String) :
+    Option SemanticIndexKey :=
+  match index.policy.kind with
+  | .number _ =>
+      if spelling.contains ',' then some (.text spelling)
+      else (parseNumericFormalRead? spelling).map (.number ·.value)
+  | _ => some (.text spelling)
+
 inductive CheckedSemanticIndexKey where
   | literal (token : SemanticIndexKey) (spelling : Option String := none)
   | field (source : FlatFieldDecl)
@@ -166,12 +178,13 @@ def bindingScope : CheckedSemanticIndexKey → List RepeatableLevel
   | .field source => source.repeatableScope
 
 /-- Key identity must match the index declaration even when a checked source is constructed
-without the surface elaborator (`SemanticIndexAdmission.keyAgreementRefusal`). -/
+without the surface elaborator (`SemanticIndexAdmission.keyAgreementRefusal`). A Number index admits a
+text literal only as the text its own reader keeps for that spelling, which selects no row. -/
 def agreesWith (key : CheckedSemanticIndexKey) (index : FlatFieldDecl) : Bool :=
   match key with
-  | .literal token _ => match token, index.policy.kind with
+  | .literal token spelling => match token, index.policy.kind with
     | .number _, .number _ => true
-    | .text _, .number _ => false
+    | .text _, .number _ => spelling.bind index.semanticIndexLiteral? == some token
     | .number _, _ => false
     | .text _, _ => true
   | .field source => source.policy.kind.surfaceKind.sharesValueListBaseType index.policy.kind.surfaceKind
@@ -240,15 +253,6 @@ indexed group is nearest decides nothing beyond the sole one, because a second i
 kind, refuses the selection ([single-instance key](../../docs/sources/model-structure-and-declaration-probes.md#src-single-instance-key)). -/
 def FlatModel.semanticIndexGroupForPath? (model : FlatModel) (path : GroupPath) : Option SemanticIndexGroup :=
   (model.semanticIndexGroupsOnPath path).getLast?
-
-/-- The identity a literal key spelling has in `index`'s column. A Number index reads it as a decimal,
-taking a comma for the separator; any other index keeps the text. `none` is a spelling the Number
-column cannot read. -/
-def FlatFieldDecl.semanticIndexLiteral? (index : FlatFieldDecl) (spelling : String) :
-    Option SemanticIndexKey :=
-  match index.policy.kind with
-  | .number _ => (parseNumericFormalRead? (spelling.replace "," ".")).map (.number ·.value)
-  | _ => some (.text spelling)
 
 /-- A target lies inside the selected group, at its level or at a repeatable level below it. The
 selection replaces only the group's own coordinate; every level below it is the rule's to bind, and an
@@ -419,16 +423,12 @@ private def elaborateSemanticIndexSelectionWithValidatedModel
     | some indexId => pure indexId
     | none => throw (.missingIndexField group.path)
   let indexDeclaration ← model.lookupUniqueId indexId |>.mapError .resolve
-  let numericIndex := match indexDeclaration.policy.kind with
-    | .number _ => true
-    | _ => false
   let key ← match authored with
     | .literal token spelling =>
         -- The literal identity domain is owned by the declared index column, not by its carrier.
-        match token, numericIndex with
-        | .number _, true | .text _, false => pure (.literal token spelling)
-        | _, _ =>
-            throw (.indexKeyDomainMismatch indexDeclaration.path token)
+        let key : CheckedSemanticIndexKey := .literal token spelling
+        if key.agreesWith indexDeclaration then pure key
+        else throw (.indexKeyDomainMismatch indexDeclaration.path token)
     | .field reference =>
         let declaration ← model.resolveFieldDeclarationUnchecked
           declaringGroup reference |>.mapError .resolve

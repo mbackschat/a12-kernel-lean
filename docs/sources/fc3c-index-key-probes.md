@@ -118,6 +118,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-separators-2026-11-19/MANIFEST.sha256) SHA-256 `ce4faec56174e0a45bf3099f77517dba793423b1a482b44830683473ee322b5d`.
 - `limits`: validation only; String keys; one index level.
 
+<a id="src-fc3c-number-comma-keys"></a>
+#### On kernel 31.3.1 a comma-spelled Number key passes its shape check and selects no row under either declared separator, measured 2026-11-25
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; two `:adapter:kernelProbe` requests of 5 rows each observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; both models pass `dmtool model check`, recorded in the capture's `model-check.json`. Asked by the FC3c `keyed` handback's [observation](inbound-test-data-generator.md#src-inbound-2026-11-25d).
+- `models`: `NK`'s frame, a non-repeatable root `P` holding a String `Z` and a repeatable `R` keyed by a Number `K` of at most two fraction digits beside a Number `V`, with five root rules reporting on `Z`, each `[/P/R/V For "k"] != 7 Or FieldFilled(Z)`, keyed `5,00` (`KC`), `5.00` (`KD`), `1,5` (`KOC`), `1.5` (`KOD`) and `500` (`K500`); `NKCd` declares `.` as its decimal separator and `NKCc` `,`. Each row holds one `R` row with `V` 7, keyed 5, 500, 5000, 1.5 and 15. A first run also declaring the key `5,000` was refused `MVK_INDEX_VALUE_INVALID` at model check on both models, its three fraction digits over the field's two, and was dropped.
+- `runtime`: identical under both separators: `KC` and `KOC` fire on every row, so neither comma spelling selects the row of its decimal value, nor 500, 5000 or 15 as a grouping mark or a dropped comma would; `KD` and `KOD` stay silent exactly on the rows keyed 5 and 1.5, and `K500` on the row keyed 500.
+- `local`: [`IndexSampleControlLocks`](../../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean) failed on `KC` and `KOC` while `FlatFieldDecl.semanticIndexLiteral?` read a comma as the decimal separator; a comma spelling now keeps its text, which equals no Number key, and every row agrees.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/), messages the models' own codes, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-number-comma-keys-2026-11-25/MANIFEST.sha256) SHA-256 `c97c498d31a732043f41e91dde992e046db7e32a1322b87ab8bacb34e5a5432a`.
+- `limits`: validation only; literal keys only, a comma in a field-valued key being stored text the Number reader refuses; one index level; compute and message rendering of a comma key unmeasured.
+
 <a id="src-fc3c-placements"></a>
 #### On kernel 31.3.1 every index placement draws its own group kind's generated checks, and a nomination may be spelled as a relative path, measured 2026-11-19
 
