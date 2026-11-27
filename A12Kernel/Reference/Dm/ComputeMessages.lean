@@ -110,6 +110,29 @@ order is not compared. -/
     structural ++ valueless
   pure ((messages.filter (!instances.contains ·.pointer)).mergeSort (compare · · != .gt))
 
+/-- `computationMessages` with the produced targets' pointers filed once: each message was tested against
+every produced target, so a document whose targets each produce a message grew with them squared
+(2026-11-27). -/
+@[no_expose] def computationMessagesFast (model : FlatModel) (patterns : PreparedFlatStringPatterns model compilePattern)
+    (checked : CheckedDocument model) (inputPlan : CheckedComputationFormalInputPlan model)
+    (result : MixedComputationCheckedResult) : List ComputedMessage := Id.run do
+  let pointer (address : CellAddr) := renderPointer model (MessagePointer.ofCellAddr address)
+  let targets := result.outcomes.map targetReport
+  let structural := (inputPlan.structuralFindings checked).filterMap fun finding =>
+    (structuralPointer model finding.node).map fun at_ =>
+      { pointer := renderPointer model at_, code := overRepetitionCode finding.code }
+  let valueless := targets.filterMap fun (address, _, valueless) =>
+    if valueless then some { pointer := pointer address, code := berechnungsWertFehler } else none
+  let instances := SlotSet.of (targets.filterMap fun (address, produced, _) =>
+    if produced then some (pointer address) else none)
+  let messages := result.formalErrorsInOperands.filterMap (findingMessage model patterns checked) ++
+    structural ++ valueless
+  pure ((messages.filter (!instances.contains ·.pointer)).mergeSort (compare · · != .gt))
+
+@[csimp] theorem computationMessages_eq_fast : @computationMessages = @computationMessagesFast := by
+  funext compilePattern model patterns checked inputPlan result
+  simp only [computationMessages, computationMessagesFast, SlotSet.contains_of]
+
 /-- Run a prepared plan over one document and return its outcomes beside the formal-error channel. The plan
 depends on the model alone, so a caller running many documents lowers and plans once
 ([`planLoweredComputations`](Compute.lean)). -/

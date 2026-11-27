@@ -734,12 +734,10 @@ def documentAttempt? : DocumentTargetOutcome → Option String
 
 /-- The change projection of one String or whole-document outcome at its address: an unchanged value
 is no change, and a target that held a value and now holds none is cleared. -/
-private def textOutcome (model : FlatModel) (checked : CheckedDocument model) (address : CellAddr)
-    (value? errored? : Option String) : Option ComputedOutcome :=
+private def textOutcomeWith (model : FlatModel) (checked : CheckedDocument model) (unconverted : Bool)
+    (address : CellAddr) (value? errored? : Option String) : Option ComputedOutcome :=
   let pointer := renderPointer model (MessagePointer.ofCellAddr address)
   let stored := (checked.storedTextAt address).getD ""
-  let unconverted := checked.source.cells.any fun cell =>
-    cell.address == address && cell.sourceRepresentation == .unconvertedText
   let retainsTextIdentity := match (model.fieldWithId? address.field).map (·.policy.kind) with
     | some .string | some .enumeration => true
     | _ => !unconverted
@@ -747,6 +745,31 @@ private def textOutcome (model : FlatModel) (checked : CheckedDocument model) (a
   | some value, _ => if retainsTextIdentity && value == stored then none else some { pointer, outcome := s!"value {value}" }
   | none, some attempted => some { pointer, outcome := s!"errored {attempted}" }
   | none, none => if !stored.isEmpty then some { pointer, outcome := "cleared" } else none
+
+private def unconvertedAt (checked : CheckedDocument model) (address : CellAddr) : Bool :=
+  checked.source.cells.any fun cell => cell.address == address && cell.sourceRepresentation == .unconvertedText
+
+private def textOutcome (model : FlatModel) (checked : CheckedDocument model) (address : CellAddr)
+    (value? errored? : Option String) : Option ComputedOutcome :=
+  textOutcomeWith model checked (unconvertedAt checked address) address value? errored?
+
+/-- The addresses of the source cells kept as unconverted text, filed once for a projection testing every
+outcome: each outcome scanned the source cells, so projecting grew with the targets times the cells
+(2026-11-27). -/
+private def unconvertedTable (checked : CheckedDocument model) : FirstByKey CellAddr CellAddr :=
+  .of (fun address => (hash (address.field, address.path)).toNat) id
+    (checked.source.cells.filterMap fun cell =>
+      if cell.sourceRepresentation == .unconvertedText then some cell.address else none)
+
+private theorem unconvertedTable_find? (checked : CheckedDocument model) (address : CellAddr) :
+    ((unconvertedTable checked).find? address).isSome = unconvertedAt checked address := by
+  unfold unconvertedTable unconvertedAt
+  rw [FirstByKey.find?_of]
+  induction checked.source.cells with
+  | nil => rfl
+  | cons cell rest restEq =>
+      by_cases kept : cell.sourceRepresentation = .unconvertedText <;>
+        by_cases same : cell.address = address <;> simp_all
 
 /-- Certify the lowered computations as one plan and run one checked call, returning the plan beside
 its result, whose message channel is scoped by that plan. -/
@@ -788,6 +811,22 @@ def runPreparedComputations (world : World) (prepared : PreparedFlatStringContex
     | .string target _ => textOutcome model checked { field := target, path := [] } none none
     | .document address outcome => textOutcome model checked address outcome.storedText?
         (documentAttempt? outcome)
+
+/-- `projectOutcomes` with the unconverted source addresses filed once. -/
+@[no_expose] def projectOutcomesFast (checked : CheckedDocument model) (result : MixedComputationCheckedResult) :
+    List ComputedOutcome :=
+  let unconverted := unconvertedTable checked
+  let outcome (address : CellAddr) := textOutcomeWith model checked (unconverted.find? address).isSome address
+  result.outcomes.filterMap fun
+    | .number entry => numberOutcome model entry
+    | .string target (.accepted value) => outcome { field := target, path := [] } (some value.text) none
+    | .string target (.errored attempted _) => outcome { field := target, path := [] } none (some attempted.text)
+    | .string target _ => outcome { field := target, path := [] } none none
+    | .document address outcome' => outcome address outcome'.storedText? (documentAttempt? outcome')
+
+@[csimp] theorem projectOutcomes_eq_fast : @projectOutcomes = @projectOutcomesFast := by
+  funext model checked result
+  simp only [projectOutcomes, projectOutcomesFast, textOutcome, unconvertedTable_find?]
 
 /-- Assemble one checked call before projecting the lowered computations' changes. -/
 def runComputations (world : World) (prepared : PreparedFlatStringContext model compilePattern)
