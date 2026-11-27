@@ -1,0 +1,67 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "SSum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SNone.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SFix.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SRoot.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SRootMiss.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SFilt.json",
+   "valid": false,
+   "codes": [
+    "MVK_SEMANTIC_INDEX_NOT_ALLOWED"
+   ]
+  },
+  {
+   "model": "SFiltA.json",
+   "valid": false,
+   "codes": [
+    "MVK_SEMANTIC_INDEX_NOT_ALLOWED"
+   ]
+  },
+  {
+   "model": "SFiltC.json",
+   "valid": false,
+   "codes": [
+    "MVK_SEMANTIC_INDEX_NOT_ALLOWED"
+   ]
+  },
+  {
+   "model": "SFiltE.json",
+   "valid": false,
+   "codes": [
+    "MVK_SEMANTIC_INDEX_NOT_ALLOWED"
+   ]
+  }
+ ]
+}

@@ -135,4 +135,106 @@ example : ["DRootMand", "DRep", "DRepGate", "DRepRows", "DNestRep", "DRepNF", "D
     ((controls.lookup name).bind fun c => partialGeneratedFindings c.model c.request c.artifact).any (·.any fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 
+/-! ## A selected list, a fixed indexed group and a repeatable root's index
+
+The [keyed-remaining controls](../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/MANIFEST.sha256)
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-remaining)):
+
+| Control | Mechanism | Accepted under the partial call |
+|---|---|---|
+| SSum | `Sum` over the list below a matched key | everything but the key and the list's wildcards, or the group: row 1's key beside both of its slots stays undecided |
+| SNone | a list below a key selecting no row | `K` alone and every concrete cell: absence needs the wildcards |
+| SFix | a key over a fixed indexed group | the key or the target alone, on a match and a miss |
+| SRoot, SRootMiss | a key over a repeatable root's index | where the call covers neither the selected row's key and target nor both wildcards; the root's index checks draw over the covered keys |
+
+The lookup takes only covered index cells, so with row 1 alone covered, a duplicate partner or an empty key in
+row 2 neither draws its finding nor leaves the selection unavailable, and `SRoot` fires where full validation
+reports only the index findings. -/
+
+private def remaining : List (String × Capture) := [
+  ("SSum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SSum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/request-SSum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/artifact-SSum.json" }),
+  ("SNone",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SNone.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/request-SNone.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/artifact-SNone.json" }),
+  ("SFix",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFix.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/request-SFix.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/artifact-SFix.json" }),
+  ("SRoot",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SRoot.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/request-SRoot.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/artifact-SRoot.json" }),
+  ("SRootMiss",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SRootMiss.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/request-SRootMiss.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/artifact-SRootMiss.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every row, and exactly these rows pass. -/
+example : remaining.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("SSum", ["v", "row1", "row1part", "cross", "n", "k"]), ("SNone", ["k", "all"]),
+    ("SFix", ["match-v", "match-k", "match-amt", "miss-v", "miss-k", "miss-amt"]),
+    ("SRoot", ["ab-z", "ab-k", "ab-v", "ab-k2v1", "ab-k1", "ab-k2", "ba-z", "ba-k", "ba-v", "ba-r1", "ba-k2v1", "ba-k1",
+      "ba-k2", "dup-z", "dup-v", "dup-k2v1", "dup-k1", "dup-k2", "nokey-z", "nokey-v", "nokey-k1"]),
+    ("SRootMiss", ["ab-z", "ab-k", "ab-v", "ab-r1", "ab-k2v1", "ab-k1", "ab-k2", "ba-z", "ba-k", "ba-v", "ba-r1",
+      "ba-k2v1", "ba-k1", "ba-k2", "dup-z", "dup-v", "dup-r1", "dup-k2v1", "dup-k1", "dup-k2", "nokey-z", "nokey-v",
+      "nokey-r1", "nokey-k1"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Full validation agrees with `sampleAcceptance` on every row. -/
+example : remaining.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+/-- Every row's partial messages agree by code, error pointer and type, the root's index findings included, and
+some row of each control fires. -/
+example : remaining.all fun (_, c) => (partialMessages c.model c.request c.artifact).any fun rows =>
+    rows.all (fun (_, lean, kernel) => lean == kernel) && rows.any (fun (_, _, kernel) => !kernel.isEmpty) := by
+  native_decide
+
+/-! A keyed read inside a filter has no admitted form among the four spellings measured: after a literal key,
+a body reading the keyed path or the field alone, a body carrying the key, and a marked keyed read in an
+unkeyed operand's filter each draw `MVK_SEMANTIC_INDEX_NOT_ALLOWED`, so no partial call reaches one. -/
+
+private def filterModels : List (String × String) := [
+  ("SFilt", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFilt.json"),
+  ("SFiltA", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFiltA.json"),
+  ("SFiltC", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFiltC.json"),
+  ("SFiltE", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFiltE.json")]
+
+private def remainingCheck : String :=
+  include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/model-check.json"
+
+/-- The 31.3.1 model check's codes per model. -/
+private def kernelClasses : Option (List (String × List String)) := do
+  let checks ← ((Json.parse remainingCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
+  checks.toList.mapM fun check => do
+    let model ← (check.getObjValAs? String "model").toOption
+    let codes ← (check.getObjValAs? (Array String) "codes").toOption
+    pure ((model.dropEnd 5).toString, codes.toList)
+
+/-- Lean's static classes of each model's one rule, `[]` when admitted; a refusal the Kernel has no class for keeps
+its detail, so it never reads as an admission. -/
+private def leanClasses : Option (List (String × List String)) :=
+  let admitted : List (String × String) := remaining.map fun entry => (entry.1, entry.2.model)
+  (admitted ++ filterModels).mapM fun (name, text) => do
+    let dm ← ((parseModelJson text).bind (readModel ·)).toOption
+    let language ← Language.ofCode? dm.conditionLanguage
+    let rule ← dm.rules.head?
+    pure (name, match checkValidationRule dm language rule with
+      | .ok _ => []
+      | .error refusal => if refusal.kernelClasses.isEmpty then [refusal.detail] else refusal.kernelClasses)
+
+/-- Every model has the model check's classes: the five controls admitted, the four filters refused. -/
+example : (do
+    let kernel ← kernelClasses
+    let lean ← leanClasses
+    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc,
+      (kernel.filter (!·.2.isEmpty)).map (·.1))) =
+    some (9, true, ["SFilt", "SFiltA", "SFiltC", "SFiltE"]) := by
+  native_decide
+
 end A12Kernel.Dm.PartialKeyedControlLocks

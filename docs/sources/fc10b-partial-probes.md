@@ -42,6 +42,19 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: a pattern naming an ancestor group alone is not separable here, since it covers every key below it.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/), the Kernel's own message text redacted; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-touched-rows-2026-11-25/MANIFEST.sha256) SHA-256 `d9609dff29a0128b696a7aaa82f99bdc3e04ed0f8adac56ce2acaa0ebfed2c02`.
 
+<a id="src-fc10b-partial-keyed-remaining"></a>
+#### On kernel 31.3.1 a selected list, a fixed indexed group and a repeatable root's index follow the partial keyed account, and a key in a filter is refused, measured 2026-11-27
+
+- `producer`: as the [partial keyed checkpoint](#src-fc10b-partial-keyed); `dmtool model check` over nine models and five `:adapter:kernelProbe` requests, 94 rows, both engines agreeing on every row.
+- `models`: below a root `P` reporting on `V`, `SSum` is `Sum(Rows/Items*/N For "A") > 5` and `SNone` `NoFieldFilled(Rows/Items*/N For "C")` over `Rows` of two keyed by a String `K`, each holding `Items` of two of a Number `N`; `SFix` is `[Cover/Amt For "5"] != 7` over a fixed `Cover` keyed by a Number `K`; `SRoot` and `SRootMiss` read a repeatable root `P` of two keyed by a String `K` beside a String `V`, `[/P/V For "A"] == "x"` and `FieldNotFilled(/P/V For "C")`, from a root `Q` reporting on `Z`, over rows keyed A and B, B and A, A twice, and A beside an empty key.
+- `selected`: `SSum` is decided only under the key and list wildcards or the group, row 1's key beside both of its slots staying UNKNOWN, as `Sum`'s all-rows extent predicts; `SNone` fires under both wildcards or the group, and is silent with `K` alone or every concrete cell.
+- `fixed`: `SFix` is decided with both `Cover/K` and `Cover/Amt` covered, or `Cover`, on a match and a miss alike, and is silent with either alone.
+- `root`: a match is decided with the selected row's key and target covered, or both wildcards, or `P`; a miss only under both wildcards or `P`. The root's `mandatoryField` draws only at a covered empty key and `uniqueIndex` only with both duplicates covered, and the lookup reads only covered index cells: with row 1 alone covered, `SRoot` fires beside an uncovered duplicate or empty key in row 2, where full validation reports only the index findings.
+- `filter`: four keyed reads in a filter draw `MVK_SEMANTIC_INDEX_NOT_ALLOWED`: after a literal key, a body reading the keyed path (`SFilt`), the field alone (`SFiltA`) or the key itself (`SFiltC`), and a marked keyed read beside a binding read in an unkeyed operand's filter (`SFiltE`); no admitted spelling was found, so no partial call reaches one.
+- `local`: Lean agreed with every row and every model check class unchanged; [`PartialKeyedControlLocks`](../../A12Kernel/Reference/Dm/PartialKeyedControlLocks.lean) locks each row's acceptance and partial messages and the nine classes.
+- `limits`: one String or Number index per model, one lower level; a field-valued key over these carriers, a count or list quantifier below a key and a computation are not observed here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/), the Kernel's own message text redacted, authored rule texts kept; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/MANIFEST.sha256) SHA-256 `a06b8a9190515a708603b3abeb19457805217efa6121e231f2dd7888f1fd4f00`.
+
 <a id="src-fc10b-partial-parallel"></a>
 #### On kernel 31.3.1 a partial call joins keys only from covered index cells, and an unmatched side is decided only under its wildcards, measured 2026-11-25
 

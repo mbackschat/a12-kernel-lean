@@ -1,0 +1,211 @@
+{
+ "model": "SFix.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "match-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 5,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "match-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 5,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover/K"
+    }
+   ]
+  },
+  {
+   "name": "match-amt",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 5,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover/Amt"
+    }
+   ]
+  },
+  {
+   "name": "match-kamt",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 5,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover/K"
+    },
+    {
+     "path": "/P/Cover/Amt"
+    }
+   ]
+  },
+  {
+   "name": "match-cover",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 5,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover"
+    }
+   ]
+  },
+  {
+   "name": "miss-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 4,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "miss-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 4,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover/K"
+    }
+   ]
+  },
+  {
+   "name": "miss-amt",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 4,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover/Amt"
+    }
+   ]
+  },
+  {
+   "name": "miss-kamt",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 4,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover/K"
+    },
+    {
+     "path": "/P/Cover/Amt"
+    }
+   ]
+  },
+  {
+   "name": "miss-cover",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Cover": {
+      "K": 4,
+      "Amt": 6
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Cover"
+    }
+   ]
+  }
+ ]
+}

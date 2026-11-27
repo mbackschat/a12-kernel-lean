@@ -1,0 +1,211 @@
+{
+ "model": "SNone.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "kn",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "A",
+       "Items": [
+        {
+         "N": 3
+        },
+        {
+         "N": 4
+        }
+       ]
+      },
+      {
+       "K": "B",
+       "Items": [
+        {
+         "N": 9
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Items/N"
+    }
+   ]
+  },
+  {
+   "name": "group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "A",
+       "Items": [
+        {
+         "N": 3
+        },
+        {
+         "N": 4
+        }
+       ]
+      },
+      {
+       "K": "B",
+       "Items": [
+        {
+         "N": 9
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "A",
+       "Items": [
+        {
+         "N": 3
+        },
+        {
+         "N": 4
+        }
+       ]
+      },
+      {
+       "K": "B",
+       "Items": [
+        {
+         "N": 9
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "all",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "K": "A",
+       "Items": [
+        {
+         "N": 3
+        },
+        {
+         "N": 4
+        }
+       ]
+      },
+      {
+       "K": "B",
+       "Items": [
+        {
+         "N": 9
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Items/N",
+     "reps": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Items/N",
+     "reps": [
+      1,
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Items/N",
+     "reps": [
+      1,
+      2,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Items/N",
+     "reps": [
+      1,
+      2,
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}
