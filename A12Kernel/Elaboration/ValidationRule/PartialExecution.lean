@@ -299,6 +299,7 @@ def evalOrdinaryOncePartial
     else
       rule.repetitionNotUniqueResults checked preliminary.relevance
         admittedEnvironments
+  let repetitionNotUniqueTable := RepetitionNotUniqueTable.of repetitionNotUniqueResults
   let failureErrorPath ← match preliminary.relevance.iteratorStart? model errorDeclaration.path
       boundLevels environments with
     | none => pure []
@@ -310,7 +311,7 @@ def evalOrdinaryOncePartial
         if !admitted then
           pure ((environment, .skipped) :: (← evaluate remaining))
         else
-          let result? := repetitionNotUniqueResults.find? (·.row == environment)
+          let result? := repetitionNotUniqueTable.find? environment
           let errorPath ← rule.errorPathAt environment
           match ← rule.evalOrdinaryPartialAdmittedAt preliminary references environment
               errorPath result? failureErrorPath world registry with

@@ -171,6 +171,33 @@ def evalAddressedFull (rule : ResolvedValidationRule model)
 
 end ResolvedValidationRule
 
+/-- A rule's `RepetitionNotUnique` results filed once by their row, so a loop over the rule's rows reads one
+slot per row: finding each row's result by scanning them all cost a rule its rows squared (found by reading
+`evalOrdinaryRepeatableFullWith` and the partial loop, 2026-11-25). A value, not a closure, so a loop holding
+it does not refile the results per row. -/
+structure RepetitionNotUniqueTable where
+  slots : Nat
+  table : Array (List RepetitionNotUniqueResult)
+
+namespace RepetitionNotUniqueTable
+
+def of (results : List RepetitionNotUniqueResult) : RepetitionNotUniqueTable :=
+  { slots := results.length + 1, table := slotted (results.length + 1) (fun result => (hash result.row).toNat) results }
+
+/-- The first result for `row`, read from its slot. -/
+def find? (results : RepetitionNotUniqueTable) (row : Env) : Option RepetitionNotUniqueResult :=
+  (results.table.getD ((hash row).toNat % results.slots) []).find? (·.row == row)
+
+/-- A slot read finds what scanning every result for the row finds. -/
+theorem find?_of (results : List RepetitionNotUniqueResult) (row : Env) :
+    (of results).find? row = results.find? (·.row == row) := by
+  unfold find? of
+  simp only
+  rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+    (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
+
+end RepetitionNotUniqueTable
+
 namespace CheckedResolvedValidationRule
 
 /-- The error field of a rule reporting on a field. Partial validation is defined for field targets
@@ -538,6 +565,7 @@ against. A fired message's references read the duplicate cluster from the same r
   if !rule.condition.core.supportsOrdinaryIteration then
     throw .unsupportedCondition
   let (environments, repetitionNotUniqueResults) ← rule.fullRowsAndRepetitionResultsFrom input
+  let repetitionNotUniqueTable := RepetitionNotUniqueTable.of repetitionNotUniqueResults
   -- The generated rule handler surrounds the whole loop (CodeGenRuleDefinition.st), so a
   -- reached runtime failure keeps earlier messages and terminates before later row reads.
   -- Its error address uses EbenenIterator.get(), which restarts at the first environment.
@@ -549,7 +577,7 @@ against. A fired message's references read the duplicate cluster from the same r
       (List (Env × FlatRuleOutcome))
     | [] => pure []
     | environment :: remaining => do
-        let result? := (repetitionNotUniqueResults.find? (·.row == environment)).orElse fun _ =>
+        let result? := (repetitionNotUniqueTable.find? environment).orElse fun _ =>
           rule.condition.core.repetitionNotUniqueSource?.map fun _ =>
             { row := environment, verdict := .notFired, cluster := [] }
         match ← rule.evalOrdinaryRepeatableAt input environment failureErrorPath result? world registry with
