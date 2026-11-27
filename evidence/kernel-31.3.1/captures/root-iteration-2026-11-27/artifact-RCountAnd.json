@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "producer": {
+  "dmtoolVersion": "0.15.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "RCountAnd.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "none",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": []
+    }
+   ]
+  },
+  {
+   "name": "empty",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": []
+    }
+   ]
+  },
+  {
+   "name": "emptyTwo",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": []
+    }
+   ]
+  },
+  {
+   "name": "v",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/V",
+        "P/W"
+       ],
+       "fillToFix": [
+        "P/V",
+        "P/W"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P/V",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "R",
+       "referenced": [
+        "P/V",
+        "P/W"
+       ],
+       "fillToFix": [
+        "P/V",
+        "P/W"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "w",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": []
+    }
+   ]
+  },
+  {
+   "name": "emptyV",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P[2]/V",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "R",
+       "referenced": [
+        "P[2]/V",
+        "P[2]/W"
+       ],
+       "fillToFix": [
+        "P[2]/V",
+        "P[2]/W"
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "R",
+       "field": "P[2]/V",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "R",
+       "referenced": [
+        "P[2]/V",
+        "P[2]/W"
+       ],
+       "fillToFix": [
+        "P[2]/V",
+        "P[2]/W"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vLow",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": []
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": []
+    }
+   ]
+  }
+ ]
+}

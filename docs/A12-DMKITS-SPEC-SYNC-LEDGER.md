@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-27-01"></a>
+### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs only at instances holding the content it reads
+
+- `status`: pending
+- `canonical`: [spec/07 §1.3](../spec/07-repetition-and-iteration.md#13-evaluation-domains)'s root dispatch.
+- `delta`: a rule declared in a repeatable root reading a second root, or holding a small-side count, beside a positive presence or value comparison of the instance's fields is admitted and fires only at instances holding that content, formerly unobserved; every shape that could hold without content stays refused statically.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [root-iteration checkpoint](sources/model-structure-and-declaration-probes.md#src-root-iteration-content).
+- `acceptance`: a12-dmkits' interpreter agrees with every row of the capture's `RAnd`, `RAlone`, `RCountAnd` and `RNe`, or records per row why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-25-13"></a>
 ### SPEC-2026-11-25-13 — A custom condition reads a cell the partial call leaves uncovered, and a generated computation rule answers a partial call
 

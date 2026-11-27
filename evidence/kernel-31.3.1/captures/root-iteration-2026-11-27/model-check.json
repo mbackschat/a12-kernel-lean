@@ -1,0 +1,74 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "RAnd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RAlone.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RCountAnd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNegAnd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNe.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RAndW.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NOT_REFERENCED"
+   ]
+  },
+  {
+   "model": "ROr.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "RNeg.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "RCount.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "RNo.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  }
+ ]
+}

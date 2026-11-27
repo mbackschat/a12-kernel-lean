@@ -1,0 +1,95 @@
+{
+ "model": "RNe.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": [
+     {}
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "emptyTwo",
+   "documentInline": {
+    "P": [
+     {},
+     {}
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "w",
+   "documentInline": {
+    "P": [
+     {
+      "W": "y"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "emptyV",
+   "documentInline": {
+    "P": [
+     {},
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "vLow",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x",
+      "W": "y"
+     }
+    ],
+    "Q": {
+     "O": 1
+    }
+   }
+  }
+ ]
+}
