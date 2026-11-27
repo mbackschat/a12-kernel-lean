@@ -52,6 +52,21 @@ structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
       CheckedIndexPreliminary.ResultAgree model.repeatableIndexField result
         (checked.applySelectedFullIndexPreliminary [field]) := by
     intro _ _ answered; cases answered
+  /-- The entry lookup of `target` in `group`'s column read from `outer`, held per parent row where the
+  reading row binds nothing a projected target depends on: rebuilding and projecting the column per read
+  made a rule reading a keyed list per row of one parent grow with that parent's rows squared
+  (2026-11-27). `none` leaves the read to derive it. -/
+  selecting : SemanticIndexGroup → FieldId → Env →
+      Option (Except CheckedIndexColumnError SemanticIndexEntryLookup) := fun _ _ _ => none
+  selecting_sound : ∀ group target outer result, selecting group target outer = some result →
+      ∀ field preliminary, group.indexField = some field →
+        checked.applySelectedFullIndexPreliminary [field] = .ok preliminary →
+        result = (do
+          let column ← preliminary.resolveIndexColumn group outer
+          column.toSemanticIndexColumnWith
+            (if group.indexField == some target then preliminary.readComputation else checked.read)
+            target outer).map ResolvedSemanticIndexColumn.entryLookup := by
+    intro _ _ _ _ answered; cases answered
 
 /-- The selected preliminaries derived per read, for a caller holding no document-wide set. -/
 def SelectedIndexPreliminaries.direct (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
@@ -165,7 +180,114 @@ private theorem lookupView_outer (column : ResolvedCheckedIndexColumn model)
             funext token
             rw [← targetFor?_clear token left, ← targetFor?_clear token right, entries]
 
+/-- An entry whose environment is rebound to a reading row's bindings. -/
+private def rebindEntry (outer : Env) (entry : ResolvedSemanticIndexEntry) : ResolvedSemanticIndexEntry :=
+  { entry with environment := entry.environment.map (ResolvedCheckedIndexColumn.selectedEnvironment · outer) }
+
+/-- A lookup whose selected entries are rebound to a reading row's bindings. -/
+private def rebind (outer : Env) (lookup : SemanticIndexEntryLookup) : SemanticIndexEntryLookup :=
+  { lookup with entryFor := fun token => (lookup.entryFor token).map (rebindEntry outer) }
+
+private theorem mapM_eq_map_mapM (k : β → γ) (f : α → Except ε γ) (g : α → Except ε β) :
+    ∀ xs : List α, (∀ x ∈ xs, f x = (g x).map k) → xs.mapM f = (xs.mapM g).map (List.map k)
+  | [], _ => rfl
+  | x :: xs, agree => by
+      have head := agree x (List.mem_cons_self ..)
+      have tail := mapM_eq_map_mapM k f g xs fun y member => agree y (List.mem_cons_of_mem _ member)
+      simp only [List.mapM_cons]
+      rw [head, tail]
+      cases g x <;> cases xs.mapM g <;> rfl
+
+/-- An entry binding every level of `declaration`'s scope projects, from `outer`, its projection from no
+row with `outer`'s other bindings added. -/
+private theorem projectEntry_rebind (column : ResolvedCheckedIndexColumn model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) (target : FieldId) (declaration : FlatFieldDecl)
+    (outer : Env) (entry : ResolvedCheckedIndexEntry)
+    (bound : declaration.repeatableScope.all (fun level => entry.environment.any (·.1 == level)) = true) :
+    column.projectEntry read target declaration outer entry =
+      (column.projectEntry read target declaration [] entry).map (rebindEntry outer) := by
+  have empty : ResolvedCheckedIndexColumn.selectedEnvironment entry.environment [] = entry.environment := by
+    simp [ResolvedCheckedIndexColumn.selectedEnvironment]
+  unfold ResolvedCheckedIndexColumn.projectEntry
+  simp only [pathForScope_selected _ _ _ bound, empty]
+  cases entry.environment.pathForScope declaration.repeatableScope with
+  | error => rfl
+  | ok path =>
+      simp only [Except.mapError, bind, Except.bind]
+      split <;> (try split) <;> rfl
+
+/-- A target whose scope every selected row binds reads, from `outer`, the lookup read from no row with each
+selected entry rebound to `outer`. -/
+private theorem entryLookup_rebind (column : ResolvedCheckedIndexColumn model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) (target : FieldId) (outer : Env)
+    (declaration : FlatFieldDecl) (declared : model.lookupUniqueId target = .ok declaration)
+    (bound : column.entries.all (fun entry =>
+      declaration.repeatableScope.all fun level => entry.environment.any (·.1 == level)) = true) :
+    (column.toSemanticIndexColumnWith read target outer).map (·.entryLookup) =
+      (column.toSemanticIndexColumnWith read target []).map fun resolved => rebind outer resolved.entryLookup := by
+  have entries := mapM_eq_map_mapM (rebindEntry outer) (column.projectEntry read target declaration outer)
+    (column.projectEntry read target declaration [])
+    (column.entries.filter fun entry => column.admitsSemanticKey entry.key) fun entry member =>
+      projectEntry_rebind column read target declaration outer entry
+        (List.all_eq_true.mp bound entry (List.mem_filter.mp member).1)
+  unfold ResolvedCheckedIndexColumn.toSemanticIndexColumnWith
+  simp only [declared, Except.mapError, bind, Except.bind]
+  split
+  · rfl
+  · rw [entries]
+    cases (column.entries.filter fun entry => column.admitsSemanticKey entry.key).mapM
+      (column.projectEntry read target declaration []) with
+    | error => rfl
+    | ok projected =>
+        simp only [Except.map, pure, Except.pure, ResolvedSemanticIndexColumn.entryLookup, rebind,
+          Except.ok.injEq, SemanticIndexEntryLookup.mk.injEq, true_and]
+        funext token
+        rw [List.find?_map]
+        rfl
+
 end Projection
+
+/-- `group`'s column under the enclosing `parent` row with `target`'s declaration, where every selected row
+binds that declaration's whole scope, so no projected target depends on more of the reading row than
+`parent`: `none` otherwise, or where the target is undeclared. -/
+private def boundColumn (preliminary : CheckedIndexPreliminary model) (group : RepeatableGroupDecl)
+    (parent : List Nat) (target : FieldId) :
+    Option (Except CheckedIndexColumnError (ResolvedCheckedIndexColumn model × FlatFieldDecl)) :=
+  match preliminary.resolveIndexColumnAt (.repeatable group) (fun _ => .ok parent) with
+  | .error error => some (.error error)
+  | .ok column =>
+      match model.lookupUniqueId target with
+      | .error _ => none
+      | .ok declaration =>
+          if column.entries.all (fun entry =>
+              declaration.repeatableScope.all fun level => entry.environment.any (·.1 == level)) then
+            some (.ok (column, declaration))
+          else none
+
+private theorem boundColumn_some {preliminary : CheckedIndexPreliminary model} {group : RepeatableGroupDecl}
+    {parent : List Nat} {target : FieldId} {found}
+    (held : boundColumn preliminary group parent target = some found) :
+    (∃ error, found = .error error ∧
+        preliminary.resolveIndexColumnAt (.repeatable group) (fun _ => .ok parent) = .error error) ∨
+      ∃ column declaration, found = .ok (column, declaration) ∧
+        preliminary.resolveIndexColumnAt (.repeatable group) (fun _ => .ok parent) = .ok column ∧
+        model.lookupUniqueId target = .ok declaration ∧
+        column.entries.all (fun entry =>
+          declaration.repeatableScope.all fun level => entry.environment.any (·.1 == level)) = true := by
+  unfold boundColumn at held
+  split at held
+  · rename_i error resolved
+    cases held
+    exact .inl ⟨error, rfl, resolved⟩
+  · rename_i column resolved
+    split at held
+    · cases held
+    · rename_i declaration declared
+      split at held
+      · rename_i bound
+        cases held
+        exact .inr ⟨column, declaration, rfl, resolved, declared, bound⟩
+      · cases held
 
 /-- The lookup of `target` in `group`'s column under the enclosing `parent` row, built once: `none` where
 the per-read lookup could depend on more of the reading row than `parent`, a target below the group's
@@ -176,17 +298,12 @@ private def cachedLookup (preliminary : Except CheckedIndexPreliminaryError (Che
   match preliminary with
   | .error _ => none
   | .ok preliminary =>
-      match preliminary.resolveIndexColumnAt (.repeatable group) (fun _ => .ok parent) with
-      | .error error => some (.error (.checkedColumn error))
-      | .ok column =>
-          match model.lookupUniqueId target with
-          | .error _ => none
-          | .ok declaration =>
-              if column.entries.all (fun entry =>
-                  declaration.repeatableScope.all fun level => entry.environment.any (·.1 == level)) then
-                some (((column.toSemanticIndexColumnWith preliminary.readAuthoredValidation target []).mapError
-                  .checkedColumn).map fun resolved => resolved.lookupTabled.val)
-              else none
+      (boundColumn preliminary group parent target).map fun found =>
+        ((do
+          let (column, _) ← found
+          column.toSemanticIndexColumnWith preliminary.readAuthoredValidation target []).mapError
+          SemanticIndexContextError.checkedColumn).map fun resolved : ResolvedSemanticIndexColumn =>
+            resolved.lookupTabled.val
 
 /-- What a cached lookup promises: wherever it answers, the per-read lookup of every source reading
 `target` in `group` from a row under `parent` agrees with it. -/
@@ -217,38 +334,82 @@ private theorem cachedLookup_sound (checked : CheckedDocument model) (field : Fi
   rw [derived] at cached
   unfold CheckedSemanticIndexSource.keyedLookup CheckedSemanticIndexSource.resolvePreliminaryColumn
   rw [grouped, targeted, resolveIndexColumn_parent preliminary group outer parent enclosing]
-  simp only [cachedLookup] at cached
+  simp only [cachedLookup, Option.map_eq_some_iff] at cached
+  obtain ⟨found, held, answer⟩ := cached
+  subst answer
   have tabled : ∀ resolved : ResolvedSemanticIndexColumn, resolved.lookupTabled.val = resolved.lookupView :=
     fun resolved => resolved.lookupTabled.property
-  cases resolvedColumn : preliminary.resolveIndexColumnAt (.repeatable group) (fun _ => .ok parent) with
-  | error error =>
-      simp only [resolvedColumn, Option.some.injEq] at cached
-      subst cached
-      rfl
-  | ok column =>
-      simp only [resolvedColumn] at cached
-      cases declared : model.lookupUniqueId target with
-      | error _ => simp [declared] at cached
-      | ok declaration =>
-          simp only [declared] at cached
-          split at cached
-          · rename_i bound
-            simp only [Option.some.injEq] at cached
-            subst cached
-            have outerFree := lookupView_outer column preliminary.readAuthoredValidation target outer declaration
-              declared bound
-            simp only [Except.mapError, bind, Except.bind]
-            revert outerFree
-            cases column.toSemanticIndexColumnWith preliminary.readAuthoredValidation target outer <;>
-              cases column.toSemanticIndexColumnWith preliminary.readAuthoredValidation target [] <;>
-              intro outerFree <;> simp_all [Except.map]
-          · cases cached
+  rcases boundColumn_some held with ⟨error, rfl, resolved⟩ | ⟨column, declaration, rfl, resolved, declared, bound⟩
+  · rw [resolved]
+    rfl
+  · rw [resolved]
+    have outerFree := lookupView_outer column preliminary.readAuthoredValidation target outer declaration
+      declared bound
+    simp only [Except.mapError, bind, Except.bind]
+    revert outerFree
+    cases column.toSemanticIndexColumnWith preliminary.readAuthoredValidation target outer <;>
+      cases column.toSemanticIndexColumnWith preliminary.readAuthoredValidation target [] <;>
+      intro outerFree <;> simp_all [Except.map]
 
-/-- One target's cached lookup under one parent row. -/
+/-- The entry lookup of `target` in `group`'s column under the enclosing `parent` row, read from no row and
+built once, its non-index targets read from the document as validation's column reader reads them: `none`
+where a projected target could depend on more of the reading row than `parent`. -/
+private def cachedSelection (checked : CheckedDocument model)
+    (preliminary : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model))
+    (group : RepeatableGroupDecl) (parent : List Nat) (target : FieldId) :
+    Option (Except CheckedIndexColumnError SemanticIndexEntryLookup) :=
+  match preliminary with
+  | .error _ => none
+  | .ok preliminary =>
+      (boundColumn preliminary group parent target).map fun found =>
+        (do
+          let (column, _) ← found
+          column.toSemanticIndexColumnWith
+            (if group.indexField == some target then preliminary.readComputation else checked.read) target []).map
+          fun resolved : ResolvedSemanticIndexColumn => resolved.entryLookupTabled.val
+
+/-- What a cached selection promises: rebound to any reading row under `parent`, it is the entry lookup of
+the column that row derives. -/
+private def SelectionSound (checked : CheckedDocument model) (field : FieldId) (group : RepeatableGroupDecl)
+    (parent : List Nat) (target : FieldId)
+    (cached : Option (Except CheckedIndexColumnError SemanticIndexEntryLookup)) : Prop :=
+  ∀ result, cached = some result → ∀ preliminary,
+    checked.applySelectedFullIndexPreliminary [field] = .ok preliminary →
+    ∀ outer, outer.pathForScope (model.repeatableScopeForGroupPath group.path).dropLast = .ok parent →
+      result.map (rebind outer) = (do
+        let column ← preliminary.resolveIndexColumn (.repeatable group) outer
+        column.toSemanticIndexColumnWith
+          (if group.indexField == some target then preliminary.readComputation else checked.read)
+          target outer).map ResolvedSemanticIndexColumn.entryLookup
+
+private theorem cachedSelection_sound (checked : CheckedDocument model) (field : FieldId)
+    (group : RepeatableGroupDecl) (parent : List Nat) (target : FieldId) :
+    SelectionSound checked field group parent target
+      (cachedSelection checked (checked.applySelectedFullIndexPreliminary [field]) group parent target) := by
+  intro result cached preliminary derived outer enclosing
+  rw [derived] at cached
+  rw [resolveIndexColumn_parent preliminary group outer parent enclosing]
+  simp only [cachedSelection, Option.map_eq_some_iff] at cached
+  obtain ⟨found, held, answer⟩ := cached
+  subst answer
+  rcases boundColumn_some held with ⟨error, rfl, resolved⟩ | ⟨column, declaration, rfl, resolved, declared, bound⟩
+  · rw [resolved]
+    rfl
+  · rw [resolved]
+    have moved := entryLookup_rebind column
+      (if group.indexField == some target then preliminary.readComputation else checked.read)
+      target outer declaration declared bound
+    simp only [bind, Except.bind]
+    rw [moved]
+    cases column.toSemanticIndexColumnWith _ target [] <;>
+      simp [Except.map, (ResolvedSemanticIndexColumn.entryLookupTabled _).property]
+
+/-- One target's cached lookup and selection under one parent row. -/
 private structure CachedTarget (checked : CheckedDocument model) (field : FieldId) (group : RepeatableGroupDecl)
     (parent : List Nat) where
   target : FieldId
   value : Thunk {cached // CachedSound checked field group parent target cached}
+  selection : Thunk {cached // SelectionSound checked field group parent target cached}
 
 /-- The cached lookups of `group`'s targets under one parent row, built when first read. -/
 private structure CachedParent (checked : CheckedDocument model) (field : FieldId) where
@@ -283,7 +444,9 @@ private def cachedParents (checked : CheckedDocument model) (field : FieldId)
         targets := Thunk.mk fun _ => targets.map fun declaration =>
           { target := declaration.id
             value := Thunk.mk fun _ => ⟨cachedLookup preliminary group parent declaration.id, by
-              rw [derived]; exact cachedLookup_sound checked field group parent declaration.id⟩ } }
+              rw [derived]; exact cachedLookup_sound checked field group parent declaration.id⟩
+            selection := Thunk.mk fun _ => ⟨cachedSelection checked preliminary group parent declaration.id, by
+              rw [derived]; exact cachedSelection_sound checked field group parent declaration.id⟩ } }
 
 /-- Read `source`'s cached lookup under `parent`, if one is held. -/
 private def readCached (table : Array (List (CachedParent checked field))) (slots : Nat)
@@ -296,6 +459,21 @@ private def readCached (table : Array (List (CachedParent checked field))) (slot
       let cached ← entry.targets.get.find? (·.target == source.targetDeclaration.id)
       if sameTarget : cached.target = source.targetDeclaration.id then
         some (sameGroup ▸ sameParent ▸ sameTarget ▸ cached.value.get)
+      else none
+    else none
+  else none
+
+/-- Read `target`'s cached selection under `parent`, if one is held. -/
+private def readSelection (table : Array (List (CachedParent checked field))) (slots : Nat)
+    (target : FieldId) (group : RepeatableGroupDecl) (parent : List Nat) :
+    Option {cached // SelectionSound checked field group parent target cached} := do
+  let entry ← (table.getD (parentSlot group parent % slots) []).find? fun entry =>
+    entry.group == group && entry.parent == parent
+  if sameGroup : entry.group = group then
+    if sameParent : entry.parent = parent then
+      let cached ← entry.targets.get.find? (·.target == target)
+      if sameTarget : cached.target = target then
+        some (sameGroup ▸ sameParent ▸ sameTarget ▸ cached.selection.get)
       else none
     else none
   else none
@@ -344,7 +522,51 @@ def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIn
               have := List.find?_some found
               simpa using this
             subst sameField
-            exact cached.property lookup answer preliminary derived source outer grouped rfl enclosing }
+            exact cached.property lookup answer preliminary derived source outer grouped rfl enclosing
+    selecting := fun group target outer =>
+      match group with
+      | .single _ _ => none
+      | .repeatable group =>
+          match outer.pathForScope (model.repeatableScopeForGroupPath group.path).dropLast with
+          | .error _ => none
+          | .ok parent =>
+              match group.indexField with
+              | none => none
+              | some field =>
+                  match (tables.getD (field % fieldSlots) []).find? (·.1 == field) with
+                  | none => none
+                  | some ⟨_, table⟩ =>
+                      ((readSelection table.get.1 table.get.2 target group parent).bind (·.val)).map
+                        (·.map (rebind outer))
+    selecting_sound := by
+      intro group target outer result answered field preliminary indexed derived
+      revert answered
+      split
+      · intro answered; cases answered
+      · rename_i group
+        split
+        · intro answered; cases answered
+        · rename_i parent enclosing
+          split
+          · intro answered; cases answered
+          · rename_i field' indexed'
+            have sameIndex : field' = field := by
+              simp only [SemanticIndexGroup.indexField] at indexed
+              rw [indexed] at indexed'
+              exact (Option.some.inj indexed').symm
+            subst sameIndex
+            split
+            · intro answered; cases answered
+            · rename_i found table held
+              intro answered
+              obtain ⟨cachedResult, inner, mapped⟩ := Option.map_eq_some_iff.mp answered
+              obtain ⟨cached, _, answer⟩ := Option.bind_eq_some_iff.mp inner
+              have sameField : found = field' := by
+                have := List.find?_some held
+                simpa using this
+              subst sameField
+              subst mapped
+              exact cached.property cachedResult answer preliminary derived outer enclosing }
 
 /-- The repeatable groups' index fields as a key set, built once per caller. -/
 def FlatModel.repeatableIndexFieldSet (model : FlatModel) :

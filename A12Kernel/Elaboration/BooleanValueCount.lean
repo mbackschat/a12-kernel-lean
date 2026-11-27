@@ -513,7 +513,7 @@ def sideIn (source : CheckedSelectedBooleanCountEntity model expected) (phase : 
     (selected : SelectedIndexPreliminaries document := .direct document) : Except CheckedAddressingError (ResolvedValueListSide .token) :=
   source.sideWith phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.resolveSemanticIndexColumnWith document.read selected)
+    (document.validationColumnReader selected)
 
 end CheckedSelectedBooleanCountEntity
 

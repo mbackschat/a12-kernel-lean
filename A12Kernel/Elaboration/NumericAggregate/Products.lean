@@ -33,7 +33,7 @@ def sideIn (source : CheckedKeyedNumberProductOperand model) (phase : Phase)
     Except CheckedAddressingError (ResolvedValueListSide .number) :=
   source.sideWith phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.resolveSemanticIndexColumnWith document.read selected)
+    (document.validationColumnReader selected)
 
 end CheckedKeyedNumberProductOperand
 

@@ -75,7 +75,7 @@ def sideIn (source : CheckedSelectedTokenEntity model) (phase : Phase)
     Except CheckedAddressingError (ResolvedValueListSide .token) :=
   source.sideWith (missingStarIsOmitted := missingStarIsOmitted) phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.resolveSemanticIndexColumnWith document.read selected)
+    (document.validationColumnReader selected)
 
 def sideAt (source : CheckedSelectedTokenEntity model) (phase : Phase)
     (context : ScalarComputationContext) : Except CheckedAddressingError (ResolvedValueListSide .token) := do

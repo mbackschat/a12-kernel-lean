@@ -134,14 +134,14 @@ for the target, so a selected row lacking the target's lower row selects as empt
 private def selectedEnvironment (source : CheckedSemanticIndexSource model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
     (outer : Env) : Except CheckedAddressingError (CellObservation Env) := do
-  let column ← input.resolveSemanticIndexColumnWith read (.direct input) source.group source.targetDeclaration.id outer
+  let column ← input.semanticIndexColumnWith read (.direct input) source.group source.targetDeclaration.id outer
   let (cell, stored) ← match source.key with
     | .literal _ _ => pure (malformedCheckedCell, none)
     | .field declaration => do
         let address ← input.cellAddress outer declaration.id
         let cell ← (read address).mapError .document
         pure (cell, input.storedTextForCell address cell)
-  source.selectEnvironmentWith .computation (fun _ _ _ => pure column) outer
+  source.selectEnvironmentWith .computation { column := fun _ _ _ => pure column } outer
     (fun _ => cell) (fun _ => stored)
 
 private def scanFieldRows (input : CheckedDocument model)

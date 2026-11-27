@@ -213,6 +213,7 @@ public import A12Kernel.Elaboration.IndexedGroupFieldFill
 public import A12Kernel.Elaboration.SemanticIndexDateRange
 public import A12Kernel.Elaboration.NumericStar
 public import A12Kernel.Elaboration.StarPath
+public import A12Kernel.Elaboration.CheckedAddressing
 public import A12Kernel.Elaboration.CheckedStarDocument
 public import A12Kernel.Elaboration.BooleanComputationResult
 public import A12Kernel.Elaboration.BooleanConstantComputation

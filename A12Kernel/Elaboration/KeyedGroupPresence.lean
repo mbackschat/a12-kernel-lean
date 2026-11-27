@@ -34,7 +34,7 @@ def validationGroupStates (source : CheckedKeyedEntityExtent model) (document : 
     (outer : Env) (selectedPreliminaries : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (Option (List GroupPresenceState)) := do
   let selected ← source.selectWith document.source.toDocument .validation
-    (document.resolveSemanticIndexColumnWith document.read selectedPreliminaries)
+    (document.validationColumnReader selectedPreliminaries)
     outer (document.computationContextAt outer).read (document.computationContextAt outer).storedText
   match selected with
   | .unknown _ | .poison _ => pure none

@@ -162,10 +162,11 @@ def columnModel (rows : Nat) : FlatModel := {
     { level := 1, path := ["Form", "Parents"], repeatability := some 1 },
     { level := 10, path := ["Form", "Parents", "Rows"], repeatability := some rows, indexField := some 3 }] }
 
-/-- Full validation of a rule reading the parent's key through the indexed column from each of `rows` rows:
-the number of messages it fires. Each read rebuilt and projected the column, appending each row's entry
-to the end of it, and the index field's uniqueness tested every pair of rows, so the run grew with the
-rows cubed (2026-11-17). -/
+/-- Full validation of a rule reading the parent's key through the indexed column from each of `rows` rows,
+as a field and as a keyed group's field list: the number of messages it fires. Each read rebuilt and
+projected the column, appending each row's entry to the end of it, and the index field's uniqueness tested
+every pair of rows, so the run grew with the rows cubed (2026-11-17); the list rebuilt it per read after the
+field no longer did, so it grew with the rows squared (2026-11-27). -/
 def columnRun (rows : Nat) : Option Nat := do
   let flat := columnModel rows
   let dm : DmModel := { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
@@ -177,7 +178,7 @@ def columnRun (rows : Nat) : Option Nat := do
   let rule ← (checkRule dm .english {
     group := ["Form", "Parents"], name := "Column", errorCode := "COLUMN",
     severity := "ERROR", errorEntityRelPath := "../Rows/N",
-    condition := "[Rows/N] > 0 And [Rows/N For Key] > 0" } fixedWorld).toOption
+    condition := "[Rows/N] > 0 And [Rows/N For Key] > 0 And AllFieldsFilled(Rows For Key)" } fixedWorld).toOption
   let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
   (runRuleWith fixedWorld input rule).toOption.map (·.length)
 

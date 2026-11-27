@@ -235,4 +235,60 @@ def computationFillSlot (column : ResolvedSemanticIndexColumn)
 
 end ResolvedSemanticIndexColumn
 
+/-- A column's entries by key: all a target read or a row selection asks of a column, so a holder can answer
+it without rebuilding the column per read. -/
+structure SemanticIndexEntryLookup where
+  unavailableKey : Option FormalCause
+  entryFor : SemanticIndexKey → Option ResolvedSemanticIndexEntry
+
+namespace SemanticIndexEntryLookup
+
+/-- `ResolvedSemanticIndexColumn.lookupObservationForIndex` through the lookup. -/
+def observe (lookup : SemanticIndexEntryLookup) (phase : Phase) (numericIndex : Bool) (key : CellObservation) :
+    CellObservation :=
+  SemanticIndexLookup.observe ⟨lookup.unavailableKey, fun token => (lookup.entryFor token).map (·.target)⟩
+    phase numericIndex key
+
+/-- `ResolvedSemanticIndexColumn.lookupEnvironment` through the lookup. -/
+def lookupEnvironment (lookup : SemanticIndexEntryLookup) (phase : Phase) (numericIndex : Bool)
+    (key : CellObservation) : CellObservation (Option Env) :=
+  let select token := semanticIndexSelected phase lookup.unavailableKey (lookup.entryFor token)
+    (fun entry => if entry.targetRowAbsent then .empty else .value entry.environment)
+  semanticIndexObserved phase numericIndex key select
+    (semanticIndexSelected phase lookup.unavailableKey (none : Option ResolvedSemanticIndexEntry) (fun entry => .value entry.environment))
+
+end SemanticIndexEntryLookup
+
+namespace ResolvedSemanticIndexColumn
+
+/-- The column's entries by key, each key's first entry. -/
+def entryLookup (column : ResolvedSemanticIndexColumn) : SemanticIndexEntryLookup :=
+  ⟨column.unavailableKey, fun token => column.entries.find? (·.token == token)⟩
+
+/-- `entryLookup` with the entries filed by key once, for a holder answering many keys. -/
+def entryLookupTabled (column : ResolvedSemanticIndexColumn) :
+    {lookup : SemanticIndexEntryLookup // lookup = column.entryLookup} :=
+  let slots := column.entries.length + 1
+  let table := slotted slots (·.token.slotKey) column.entries
+  ⟨⟨column.unavailableKey, fun token => (table.getD (token.slotKey % slots) []).find? (·.token == token)⟩, by
+    unfold entryLookup
+    congr
+    funext token
+    rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+      (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]⟩
+
+theorem entryLookup_observe (column : ResolvedSemanticIndexColumn) (phase : Phase) (numericIndex : Bool)
+    (key : CellObservation) :
+    column.entryLookup.observe phase numericIndex key = column.lookupObservationForIndex phase numericIndex key := by
+  rw [lookupObservationForIndex_eq_observe]
+  unfold SemanticIndexEntryLookup.observe entryLookup lookupView
+  simp only [targetFor?_eq_find]
+
+theorem entryLookup_lookupEnvironment (column : ResolvedSemanticIndexColumn) (phase : Phase)
+    (numericIndex : Bool) (key : CellObservation) :
+    column.entryLookup.lookupEnvironment phase numericIndex key = column.lookupEnvironment phase numericIndex key :=
+  rfl
+
+end ResolvedSemanticIndexColumn
+
 end A12Kernel

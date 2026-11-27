@@ -77,7 +77,7 @@ def resolveKeyedOverlapCore (source : CheckedKeyedEntityExtent model)
     Except CheckedAddressingError ResolvedDateRangeOverlapCore := do
   let context := document.computationContextAt outer
   let selection ← source.selectWith document.source.toDocument .validation
-    (document.resolveSemanticIndexColumnWith document.read selected)
+    (document.validationColumnReader selected)
     outer context.read context.storedText
   match selection with
   | .empty => pure (.selected .empty)

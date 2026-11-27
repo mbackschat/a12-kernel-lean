@@ -1,5 +1,6 @@
 module
 
+public import A12Kernel.Elaboration.CheckedAddressing
 public import A12Kernel.Elaboration.SemanticIndex
 public import A12Kernel.Elaboration.SelectedIndexPreliminaries
 public import A12Kernel.Elaboration.RuleIterationDomain
@@ -18,135 +19,6 @@ This boundary joins the immutable checked input to the existing checked star pat
 -/
 
 namespace A12Kernel
-
-/-- Missing filter coordinates read empty; concrete coordinates retain the caller's phase and
-completed-target overlay. No row is added to the source document (KF528). -/
-def FlatModel.filterRead (model : FlatModel) (document : Document)
-    (read : Env → FieldId → CheckedCell) (environment : Env) (field : FieldId) : CheckedCell :=
-  match (model.lookupUniqueId field).toOption with
-  | none => malformedCheckedCell
-  | some declaration => match (environment.pathForScope declaration.repeatableScope).toOption with
-      | none => malformedCheckedCell
-      | some path =>
-          if (repeatableAncestorRowsFor declaration.repeatableScope path).all document.instantiatedRows.contains
-          then read environment field else checkAdmittedRawCell .empty
-
-/-- `filterRead` testing each ancestor row through the document's row table: a filtered star read every
-candidate's ancestors against every row of the document (scaling guard, 2026-11-16). -/
-def FlatModel.filterReadFast (model : FlatModel) (document : Document)
-    (read : Env → FieldId → CheckedCell) (environment : Env) (field : FieldId) : CheckedCell :=
-  match (model.lookupUniqueId field).toOption with
-  | none => malformedCheckedCell
-  | some declaration => match (environment.pathForScope declaration.repeatableScope).toOption with
-      | none => malformedCheckedCell
-      | some path =>
-          if (repeatableAncestorRowsFor declaration.repeatableScope path).all document.hasRow
-          then read environment field else checkAdmittedRawCell .empty
-
-@[csimp] theorem FlatModel.filterRead_eq_fast : @filterRead = @filterReadFast := by
-  funext model document read environment field
-  simp only [filterRead, filterReadFast]
-  rfl
-
-
-/-- Raw-document consumers retain filter failures in their existing addressing channel. Missing
-capabilities refuse at the reached leaf rather than turning a failed filter into UNKNOWN. -/
-def CorrelationContext.asStarResolving (context : CorrelationContext) :
-    ResolvingCorrelationContext StarAddressingError :=
-  let failure : CorrelationRuntimeFault → StarAddressingError
-    | .calendarUnavailable => .unsupportedDateCalendar
-    | .valueFailure => .temporalValueFailure
-    | .worldUnavailable => .worldUnavailable
-    | .typeValidityValueFailure => .typeValidityValueFailure
-    | .stringExpressionUnavailable => .stringExpressionUnavailable
-    | .storedTextUnavailable field => .storedTextUnavailable field
-    | .groupUnavailable path => .unsupportedGroupOperand path
-  { read := fun env field => pure (context.read env field)
-    storedText := context.storedText
-    numberText := context.numberText
-    world := context.world
-    bindingError := EnvBindingError.toStarAddressingError
-    stringExpressionUnavailable := .stringExpressionUnavailable
-    unsupportedDateCalendar := .unsupportedDateCalendar
-    temporalValueFailure := .temporalValueFailure
-    worldUnavailable := .worldUnavailable
-    typeValidityValueFailure := .typeValidityValueFailure
-    groupUnavailable := .unsupportedGroupOperand
-    storedTextUnavailable := .storedTextUnavailable
-    groups := context.groups.map fun groups => {
-      validation := fun env reference => (groups.validation env reference).mapError failure
-      computation := fun env source => (groups.computation env source).mapError failure
-      fieldExtent := fun path env depth field => (groups.fieldExtent path env depth field).mapError failure
-      groupExtent? := groups.groupExtent?.map fun extent path env selection =>
-        (extent path env selection).mapError failure } }
-
-inductive CheckedAddressingError where
-  | temporalValueFailure
-  | worldUnavailable
-  | typeValidityValueFailure
-  | customCondition (cause : CustomConditionLookupError)
-  | unsupportedIndexedFillQuantifier
-  | semanticIndex (cause : SemanticIndexContextError)
-  | indexPreliminary (cause : CheckedIndexPreliminaryError)
-  | stringExpression (cause : StringComputationFault)
-  | temporalUnavailable
-  | constructedDate (cause : ConstructedDateEvaluationFault)
-  | addressing (cause : StarAddressingError)
-  | group (cause : CheckedGroupPresenceError)
-  | field (field : FieldId) (cause : ResolveError)
-  | environment (cause : EnvBindingError)
-  | document (cause : CheckedDocumentError)
-  | rowEnvironment (cause : ActualRowEnvironmentError)
-  | checkedDocumentRequired (path : GroupPath)
-  | repetitionNotUniqueResult (row : Env)
-  | partialUnavailable (row : Env) (field : FieldId)
-  | filteredFieldFillComputation
-  /-- A certified operand's stored payload contradicted the declaration that certified it. No
-  checked certificate can produce one, so this class exists to be *reported* rather than skipped:
-  a family whose standalone evaluation names such a payload and whose condition-leaf evaluation
-  silently dropped it would be two accounts of one certificate. -/
-  | operandPayload (address : CellAddr)
-  deriving Repr, DecidableEq
-
-def CheckedAddressingError.isFilterValueFailure : CheckedAddressingError → Bool
-  | .temporalValueFailure | .typeValidityValueFailure
-  | .stringExpression .emptyPattern => true
-  | .addressing error => error.isFilterValueFailure
-  | _ => false
-
-/-- A model-independent computation context asks its checked document to resolve a column;
-the document retains index preparation and exact selected addresses. -/
-abbrev SemanticIndexColumnReader := SemanticIndexGroup → FieldId → Env →
-  Except CheckedAddressingError ResolvedSemanticIndexColumn
-
-/-- Read a certified key and target through one phase-aware selection path. The column reader
-retains current computed payloads; `spec/08` §4.2 owns per-lookup versus per-column failure. -/
-def CheckedSemanticIndexSource.observeColumnWith (source : CheckedSemanticIndexSource model)
-    (phase : Phase) (readColumn : SemanticIndexColumnReader) (outer : Env)
-    (read : FieldId → CheckedCell) (stored : FieldId → Option String) :
-    Except CheckedAddressingError CellObservation := do
-  let column ← readColumn source.group source.targetDeclaration.id outer
-  let key ← source.observeCurrentKey phase read stored |>.mapError .semanticIndex
-  pure (column.lookupObservationForIndex phase source.numericIndex key)
-
-/-- Select a concrete row through the phase-aware index column without reading its target.
-A scalar-only column cannot supply a row and is a structural failure, not an absent key. The column
-is resolved for the target, so a selected row lacking the target's lower row selects as empty. -/
-def CheckedSemanticIndexSource.selectEnvironmentWith (source : CheckedSemanticIndexSource model)
-    (phase : Phase) (readColumn : SemanticIndexColumnReader) (outer : Env)
-    (read : FieldId → CheckedCell) (stored : FieldId → Option String) :
-    Except CheckedAddressingError (CellObservation Env) := do
-  let column ← readColumn source.group source.targetDeclaration.id outer
-  let key ← source.observeCurrentKey phase read stored |>.mapError .semanticIndex
-  match column.lookupEnvironment phase source.numericIndex key with
-  | .value (some environment) => pure (.value environment)
-  | .value none => throw (.checkedDocumentRequired source.group.path)
-  | .empty => pure .empty
-  | .unknown cause => pure (.unknown cause)
-  | .poison cause => pure (.poison cause)
-
-/-- Compatibility name for the original one-star projection API. -/
-abbrev CheckedStarDocumentError := CheckedAddressingError
 
 /-- One topology-produced field instance with its complete environment, derived physical address, exact stored payload, and cached checked cell. `none` stored text is physical absence; `some ""` is a present empty cell. -/
 structure CheckedAddressedCell where
@@ -325,9 +197,10 @@ def numberTextWithRead (checked : CheckedDocument model)
 dependency view. An index field itself uses its prepared cell because computation targets cannot
 be index fields (`spec/09`). `selected` is the document's selected preliminaries, derived once when the
 caller holds them. -/
-def resolveSemanticIndexColumnWith (checked : CheckedDocument model)
+def semanticIndexColumnWith (checked : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (selected : SelectedIndexPreliminaries checked := .direct checked) : SemanticIndexColumnReader :=
+    (selected : SelectedIndexPreliminaries checked := .direct checked) :
+    SemanticIndexGroup → FieldId → Env → Except CheckedAddressingError ResolvedSemanticIndexColumn :=
   fun group target outer => do
     let preliminary ← (match group.indexField with
       | some field => selected.get field
@@ -340,23 +213,24 @@ def resolveSemanticIndexColumnWith (checked : CheckedDocument model)
       |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
 
 /-- A column read does not depend on which holder of the selected preliminaries supplies them. -/
-theorem resolveSemanticIndexColumnWith_selected (checked : CheckedDocument model)
+theorem semanticIndexColumnWith_selected (checked : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (selected : SelectedIndexPreliminaries checked) :
-    checked.resolveSemanticIndexColumnWith read selected = checked.resolveSemanticIndexColumnWith read (.direct checked) := by
-  unfold resolveSemanticIndexColumnWith
+    checked.semanticIndexColumnWith read selected = checked.semanticIndexColumnWith read (.direct checked) := by
+  unfold semanticIndexColumnWith
   rw [selected.get_eq, (SelectedIndexPreliminaries.direct checked).get_eq]
 
-/-- `resolveSemanticIndexColumnWith` reading a repeatable group's column through the preliminary `selected`
+/-- `semanticIndexColumnWith` reading a repeatable group's column through the preliminary `selected`
 holds for documents agreeing with this one on the repeatable index fields, derived once for a computation
 run instead of per keyed read of each step (`CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary`). A
 read of the index field itself keeps its own preliminary, whose cells it projects. -/
-def resolveSemanticIndexColumnWithFast (checked : CheckedDocument model)
+def semanticIndexColumnWithFast (checked : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (selected : SelectedIndexPreliminaries checked := .direct checked) : SemanticIndexColumnReader :=
+    (selected : SelectedIndexPreliminaries checked := .direct checked) :
+    SemanticIndexGroup → FieldId → Env → Except CheckedAddressingError ResolvedSemanticIndexColumn :=
   fun group target outer =>
     match group.indexField with
     | some field =>
-        if field == target then checked.resolveSemanticIndexColumnWith read selected group target outer
+        if field == target then checked.semanticIndexColumnWith read selected group target outer
         else match selected.agreeing field with
           | some result => do
               let preliminary ← result |>.mapError .indexPreliminary
@@ -364,13 +238,13 @@ def resolveSemanticIndexColumnWithFast (checked : CheckedDocument model)
                 |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
               column.toSemanticIndexColumnWith read target outer
                 |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
-          | none => checked.resolveSemanticIndexColumnWith read selected group target outer
-    | none => checked.resolveSemanticIndexColumnWith read selected group target outer
+          | none => checked.semanticIndexColumnWith read selected group target outer
+    | none => checked.semanticIndexColumnWith read selected group target outer
 
-@[csimp] theorem resolveSemanticIndexColumnWith_eq_fast :
-    @resolveSemanticIndexColumnWith = @resolveSemanticIndexColumnWithFast := by
+@[csimp] theorem semanticIndexColumnWith_eq_fast :
+    @semanticIndexColumnWith = @semanticIndexColumnWithFast := by
   funext model checked read selected group target outer
-  unfold resolveSemanticIndexColumnWithFast
+  unfold semanticIndexColumnWithFast
   split
   · rename_i field indexed
     split
@@ -379,7 +253,7 @@ def resolveSemanticIndexColumnWithFast (checked : CheckedDocument model)
       split
       · rename_i result answered
         obtain ⟨repeatable, agrees⟩ := selected.agreeing_sound field result answered
-        unfold resolveSemanticIndexColumnWith
+        unfold semanticIndexColumnWith
         rw [selected.get_eq]
         simp only [indexed]
         have notIndex : (some field == some target) = false := by simpa using other
@@ -397,6 +271,50 @@ def resolveSemanticIndexColumnWithFast (checked : CheckedDocument model)
       · rfl
   · rfl
 
+/-- `semanticIndexColumnWith` as a reader, its lookups read from the columns it resolves. -/
+def resolveSemanticIndexColumnWith (checked : CheckedDocument model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) : SemanticIndexColumnReader :=
+  { column := checked.semanticIndexColumnWith read selected }
+
+/-- A reader does not depend on which holder of the selected preliminaries supplies them. -/
+theorem resolveSemanticIndexColumnWith_selected (checked : CheckedDocument model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) (selected : SelectedIndexPreliminaries checked) :
+    checked.resolveSemanticIndexColumnWith read selected = checked.resolveSemanticIndexColumnWith read (.direct checked) := by
+  unfold resolveSemanticIndexColumnWith
+  simp only [semanticIndexColumnWith_selected]
+
+/-- Validation's reader, `resolveSemanticIndexColumnWith checked.read selected`, answering a keyed read's
+lookup from the selection `selected` holds for the reading row's parent, where it holds one. -/
+def validationColumnReader (checked : CheckedDocument model) (selected : SelectedIndexPreliminaries checked) :
+    SemanticIndexColumnReader where
+  column := checked.semanticIndexColumnWith checked.read selected
+  lookup group target outer :=
+    match indexed : group.indexField, answered : selected.selecting group target outer with
+    | some field, some held => do
+        let _ ← selected.get field |>.mapError .indexPreliminary
+        held.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
+    | _, _ => (checked.semanticIndexColumnWith checked.read selected group target outer).map (·.entryLookup)
+  lookup_eq := by
+    intro group target outer
+    split
+    · rename_i field held indexed answered
+      unfold semanticIndexColumnWith
+      simp only [indexed]
+      rw [selected.get_eq]
+      dsimp only
+      cases derived : checked.applySelectedFullIndexPreliminary [field] with
+      | error => rfl
+      | ok preliminary =>
+          rw [selected.selecting_sound group target outer held answered field preliminary indexed derived]
+          simp only [Except.mapError, bind, Except.bind, indexed]
+          cases preliminary.resolveIndexColumn group outer with
+          | error => rfl
+          | ok column =>
+              simp only
+              cases column.toSemanticIndexColumnWith _ target outer <;> rfl
+    · rfl
+
 /-- Supply prepared columns without binding selected target reads to the immutable document.
 `selected` is the document's selected preliminaries, derived once when a full-validation caller holds them. -/
 def indexedComputationFillContext (checked : CheckedDocument model)
@@ -405,7 +323,7 @@ def indexedComputationFillContext (checked : CheckedDocument model)
     indexColumn := fun path outer => do
       let group ← model.semanticIndexGroupAt? path
       let index ← group.indexField
-      (checked.resolveSemanticIndexColumnWith checked.read selected group index outer).toOption }
+      (checked.semanticIndexColumnWith checked.read selected group index outer).toOption }
 
 def indexedComputationContextAt (checked : CheckedDocument model) (environment : Env)
     (selected : SelectedIndexPreliminaries checked := .direct checked) : ScalarComputationContext :=
@@ -864,8 +782,8 @@ end CheckedStarFieldPath
 
 /-- Keep prepared index cells for an index-field target; other payloads use the current overlay.
 Missing preparation or row identity is structural failure, never an empty selected value. -/
-def ScalarComputationContext.semanticIndexColumnReader (context : ScalarComputationContext) : SemanticIndexColumnReader :=
-  fun group target outer => do
+def ScalarComputationContext.semanticIndexColumnReader (context : ScalarComputationContext) : SemanticIndexColumnReader where
+  column group target outer := do
     let some addressed := context.addressed | throw (.checkedDocumentRequired group.path)
     let some column := addressed.indexColumn group.path outer | throw (.checkedDocumentRequired group.path)
     if group.indexField == some target then return column
@@ -884,6 +802,6 @@ def ScalarComputationContext.withIndexColumnReader (context : ScalarComputationC
       { addressed with indexColumn := fun path outer => do
           let group ← model.semanticIndexGroupAt? path
           let index ← group.indexField
-          (column group index outer).toOption } }
+          (column.column group index outer).toOption } }
 
 end A12Kernel
