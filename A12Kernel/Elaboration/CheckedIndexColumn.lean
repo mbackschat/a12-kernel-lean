@@ -243,6 +243,49 @@ def selectableEntryFor? (column : ResolvedCheckedIndexColumn model)
   else
     none
 
+/-- A column's selection filed by key once, for a caller selecting many keys from it: `selectableEntryFor?`
+scans the entries and the duplicate keys per key, so a join selecting each of its K keys from columns of R
+rows paid K·R per outer row (found by the FC14 cold review's reading, 2026-11-25). A value, not a closure,
+so a caller holding it does not refile the column per key. -/
+structure SelectableTable where
+  slots : Nat
+  entries : Array (List ResolvedCheckedIndexEntry)
+  duplicates : Array (List SemanticIndexKey)
+
+def selectableTable (column : ResolvedCheckedIndexColumn model) : SelectableTable :=
+  let slots := column.entries.length + column.duplicateKeys.length + 1
+  { slots
+    entries := slotted slots (·.key.slotKey) column.entries
+    duplicates := slotted slots (·.slotKey) column.duplicateKeys }
+
+def SelectableTable.admits (table : SelectableTable) (key : SemanticIndexKey) : Bool :=
+  !(table.duplicates.getD (key.slotKey % table.slots) []).contains key
+
+def SelectableTable.entryFor? (table : SelectableTable) (key : SemanticIndexKey) :
+    Option ResolvedCheckedIndexEntry :=
+  if table.admits key then (table.entries.getD (key.slotKey % table.slots) []).find? (·.key == key) else none
+
+/-- The table admits exactly the keys the column admits. -/
+theorem selectableTable_admits (column : ResolvedCheckedIndexColumn model) (key : SemanticIndexKey) :
+    column.selectableTable.admits key = column.admitsSelectableKey key := by
+  unfold SelectableTable.admits selectableTable admitsSelectableKey
+  have filed := slotted_contains (slots := column.entries.length + column.duplicateKeys.length + 1)
+    (fun x : SemanticIndexKey => x.slotKey) (Nat.succ_pos _) column.duplicateKeys key
+  simp only at filed ⊢
+  rw [filed]
+
+/-- The table selects exactly the entry the column selects. -/
+theorem selectableTable_entryFor? (column : ResolvedCheckedIndexColumn model) (key : SemanticIndexKey) :
+    column.selectableTable.entryFor? key = column.selectableEntryFor? key := by
+  unfold SelectableTable.entryFor? selectableEntryFor?
+  rw [selectableTable_admits]
+  split
+  · unfold selectableTable
+    simp only
+    rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+      (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
+  · rfl
+
 end ResolvedCheckedIndexColumn
 
 namespace CheckedParallelIndexGroups
@@ -550,9 +593,10 @@ private def parallelNumberToken (preliminary : CheckedIndexPreliminary model)
   pure (decimal.formalReadText column.indexDeclaration.numericTargetConstraints.minFractionalDigits)
 
 private def parallelKeys (preliminary : CheckedIndexPreliminary model)
-    (column : ResolvedCheckedIndexColumn model) :
+    (column : ResolvedCheckedIndexColumn model) (table : ResolvedCheckedIndexColumn.SelectableTable) :
     Except CheckedIndexColumnError (List (String × SemanticIndexKey)) := do
-  let entries := column.entries.filter fun entry => column.admitsParallelKey entry.key
+  -- `table` is the column's `selectableTable`, whose `admits` is `admitsParallelKey`.
+  let entries := column.entries.filter fun entry => table.admits entry.key
   entries.mapM fun entry => do
     let token ← match entry.key with
       | .text token => pure token
@@ -560,11 +604,12 @@ private def parallelKeys (preliminary : CheckedIndexPreliminary model)
     pure (token, entry.key)
 
 private def parallelSide (group : RepeatableGroupDecl) (column : ResolvedCheckedIndexColumn model)
-    (key : SemanticIndexKey) : ResolvedParallelIndexSide := {
+    (table : ResolvedCheckedIndexColumn.SelectableTable) (key : SemanticIndexKey) : ResolvedParallelIndexSide := {
   group
-  environment := (column.selectableEntryFor? key).map (·.environment)
+  -- `table` is the column's `selectableTable`, so these are `selectableEntryFor?` and the duplicate test.
+  environment := (table.entryFor? key).map (·.environment)
   unavailableKey := column.unavailableKey
-  duplicatePointer := column.duplicateKeys.contains key
+  duplicatePointer := !table.admits key
 }
 
 private def resolveCheckedParallelIndexJoinAt
@@ -579,8 +624,16 @@ private def resolveCheckedParallelIndexJoinAt
   -- Partners share the pair's common scope, so either side's outer environment binds them.
   let partnerColumns ← groups.partners.mapM fun (group, _) =>
     (group, ·) <$> preliminary.resolveIndexColumn group leftOuter includeAddress
-  let keyLists ← ([leftColumn, rightColumn] ++ partnerColumns.map (·.2)).mapM preliminary.parallelKeys
-  let keys := keyLists.flatten.eraseDups.mergeSort fun first second =>
+  let leftTable := leftColumn.selectableTable
+  let rightTable := rightColumn.selectableTable
+  let partnerTables := partnerColumns.map fun (group, column) => (group, column, column.selectableTable)
+  let sides : List (ResolvedCheckedIndexColumn model × ResolvedCheckedIndexColumn.SelectableTable) :=
+    [(leftColumn, leftTable), (rightColumn, rightTable)] ++
+      partnerTables.map fun (_, column, table) => (column, table)
+  let keyLists ← sides.mapM fun (column, table) => preliminary.parallelKeys column table
+  -- Equal keys share a token, so the token's hash files them together (`eraseDupsSlotted_eq`).
+  let keys := (eraseDupsSlotted (fun (key : String × SemanticIndexKey) => (hash key.1).toNat)
+    keyLists.flatten).mergeSort fun first second =>
     compare first.1 second.1 != .gt
   pure {
     leftGroup := groups.leftGroup
@@ -588,9 +641,9 @@ private def resolveCheckedParallelIndexJoinAt
     rows := keys.map fun (iterationToken, key) => {
       iterationToken
       key
-      left := parallelSide groups.leftGroup leftColumn key
-      right := parallelSide groups.rightGroup rightColumn key
-      partners := partnerColumns.map fun (group, column) => parallelSide group column key
+      left := parallelSide groups.leftGroup leftColumn leftTable key
+      right := parallelSide groups.rightGroup rightColumn rightTable key
+      partners := partnerTables.map fun (group, column, table) => parallelSide group column table key
     }
   }
 

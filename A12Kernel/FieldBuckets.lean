@@ -228,4 +228,52 @@ theorem eraseDupsFast_eq (xs : List Nat) : eraseDupsFast xs = xs.eraseDups := by
   simp only [Array.getD_eq_getD_getElem?, Array.getElem?_replicate]
   split <;> rfl
 
+/-- `xs` without repeats, first occurrences kept, skipping what the slots of `seen` hold; each value kept
+files itself in its slot, so the pass reads one slot per value rather than scanning the values kept before
+it. -/
+def dedupSlotted [BEq α] (slots : Nat) (slotKey : α → Nat) (seen : Array (List α)) : List α → List α
+  | [] => []
+  | x :: rest =>
+      if (seen.getD (slotKey x % slots) []).contains x then dedupSlotted slots slotKey seen rest
+      else x :: dedupSlotted slots slotKey (seen.modify (slotKey x % slots) (x :: ·)) rest
+
+theorem dedupSlotted_eq [BEq α] [LawfulBEq α] {slots : Nat} (slotKey : α → Nat) (positive : 0 < slots) :
+    ∀ (seen : Array (List α)) (xs : List α), seen.size = slots →
+      dedupSlotted slots slotKey seen xs =
+        (xs.filter fun x => !(seen.getD (slotKey x % slots) []).contains x).eraseDups
+  | _, [], _ => rfl
+  | seen, x :: rest, sized => by
+      rw [dedupSlotted, List.filter_cons]
+      by_cases held : (seen.getD (slotKey x % slots) []).contains x = true
+      · simp only [held, ↓reduceIte, Bool.not_true, Bool.false_eq_true]
+        exact dedupSlotted_eq slotKey positive seen rest sized
+      · simp only [held, ↓reduceIte, Bool.not_false, Bool.false_eq_true]
+        rw [List.eraseDups_cons, dedupSlotted_eq slotKey positive _ rest (by simpa using sized),
+          List.filter_filter]
+        congr 2
+        apply List.filter_congr
+        intro y _
+        have inBounds : slotKey y % slots < seen.size := by rw [sized]; exact Nat.mod_lt _ positive
+        rw [getD_modify _ _ _ _ inBounds]
+        by_cases same : y = x
+        · subst same
+          simp
+        · by_cases slot : slotKey x % slots = slotKey y % slots
+          · simp [slot, same]
+          · simp [slot, same]
+
+/-- `List.eraseDups` filing each kept value in a slot by `slotKey`: `eraseDups` compares every value with
+every value kept before it, so deduplicating a join's keys per outer row grew with their number squared
+(found by the FC14 cold review's reading, 2026-11-25). -/
+def eraseDupsSlotted [BEq α] (slotKey : α → Nat) (xs : List α) : List α :=
+  dedupSlotted (xs.length + 1) slotKey (Array.replicate (xs.length + 1) []) xs
+
+theorem eraseDupsSlotted_eq [BEq α] [LawfulBEq α] (slotKey : α → Nat) (xs : List α) :
+    eraseDupsSlotted slotKey xs = xs.eraseDups := by
+  rw [eraseDupsSlotted, dedupSlotted_eq slotKey (Nat.succ_pos _) _ _ (by simp)]
+  congr 1
+  rw [List.filter_eq_self]
+  intro x _
+  simp [Array.getD_eq_getD_getElem?, Nat.mod_lt _ (Nat.succ_pos xs.length)]
+
 end A12Kernel
