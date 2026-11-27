@@ -313,20 +313,20 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [placements](sources/fc3c-index-key-probes.md#src-fc3c-placements), [placement content](sources/fc3c-index-key-probes.md#src-fc3c-placement-content), [placement controls](sources/fc3c-index-key-probes.md#src-fc3c-placement-controls), [spellings](sources/fc3c-index-key-probes.md#src-fc3c-spellings), [second nominations](sources/fc3c-index-key-probes.md#src-fc3c-second), [root](sources/fc3c-index-key-probes.md#src-fc3c-root) and [depth](sources/fc3c-index-key-probes.md#src-fc3c-depth); the narrowed statement's Kernel 30.8.1 [checkpoint](sources/model-structure-and-declaration-probes.md#src-error-target-declaration).
 - `acceptance`: a12-dmkits' interpreter agrees with the seven captures' rows, each under the FC3c request owning its placement: `placements`, `second`, `spellings`, `root` and `depth`, the joins `PJoin0`'s and `PJoinDeep`'s rows under FC3c's `joins`.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `2bc4ca6c53f26f0dc53f0d7a132950119504e5c8`, for the placement, placement-content, placement-control and spelling captures.
+- `disposition`: open; the `placements` and `spellings` portion is accepted by the [FC3c checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-27), the interpreter corrected at `ce343e45f` and agreeing with `placements`' 84 rows and `spellings`' 94; the `second`, `root`, `depth` and `joins` portions remain.
 
 <a id="spec-2026-11-19-03"></a>
 ### SPEC-2026-11-19-03 — Keyed reads: an absent or empty fixed instance is a clean no-match, a keyed group presence may report on its group, and a keyed level is not iterated, measured
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-)'s fixed-group selection bullets.
 - `delta`: Adds that a key over a fixed indexed group reads an absent instance, and one present and holding nothing, as a clean no-match, that over an absent or empty root only the presence negations fire, that `GroupFilled(N For "a")` may report on `N` itself, and that over an indexed repeatable `R` the keyed group presence reporting on `R` or a group inside it reports at the bare group path. Adds that a keyed level adds nothing to a field key's declared product, that a rule whose only repeatable references are keyed runs once wherever it is declared, and that an Enumeration key selects as a String one.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [non-repeatable keyed reads](sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep) and [keyed read loci](sources/fc3c-index-key-probes.md#src-fc3c-keyed-loci).
 - `acceptance`: a12-dmkits' interpreter agrees with the `NKey` and `NKeyG` rows and the locus capture's rows, under FC3c's `keyed` request.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `580ff82f8f0d6f8c118533763235cc267e9e8f81`, the `keyed` handback, and `2bc4ca6c53f26f0dc53f0d7a132950119504e5c8`, the checkpoint re-running its gates.
+- `disposition`: accepted 2026-11-27 by the [FC3c checkpoint review](sources/inbound-test-data-generator.md#src-inbound-2026-11-27): the interpreter agrees with all 224 rows of the `keyed` request's 31 requests at both revisions, the `NKey`, `NKeyG` and locus rows among them.
 
 <a id="spec-2026-11-19-02"></a>
 ### SPEC-2026-11-19-02 — A shifted yearless Date reaching a leap day fails a day-month target's whole compute call under a common Base Year, measured
