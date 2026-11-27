@@ -799,6 +799,47 @@ theorem toSemanticIndexColumnWith_congr (column : ResolvedCheckedIndexColumn mod
     simp only [projectEntry, same]
   simp only [toSemanticIndexColumnWith, project]
 
+private theorem mapM_ok_all {f : α → Except ε β} {holds : β → Bool} (each : ∀ x y, f x = .ok y → holds y = true) :
+    ∀ {xs : List α} {ys : List β}, xs.mapM f = .ok ys → ys.all holds = true
+  | [], ys, mapped => by
+      simp only [List.mapM_nil, pure, Except.pure, Except.ok.injEq] at mapped
+      subst mapped; rfl
+  | x :: xs, ys, mapped => by
+      rw [List.mapM_cons] at mapped
+      cases first : f x with
+      | error => simp [first, bind, Except.bind] at mapped
+      | ok y =>
+          cases rest : xs.mapM f with
+          | error => simp [first, rest, bind, Except.bind] at mapped
+          | ok zs =>
+              simp only [first, rest, bind, Except.bind, pure, Except.pure, Except.ok.injEq] at mapped
+              subst mapped
+              simp only [List.all_cons, each x y first, mapM_ok_all each rest, Bool.true_and]
+
+/-- Every projected entry keeps the row it was read at, as a keyed read's later target reads need. -/
+theorem toSemanticIndexColumnWith_environments (column : ResolvedCheckedIndexColumn model)
+    {read : CellAddr → Except CheckedDocumentError CheckedCell} {target : FieldId} {outer : Env}
+    {resolved : ResolvedSemanticIndexColumn}
+    (projected : column.toSemanticIndexColumnWith read target outer = .ok resolved) :
+    resolved.entries.all (·.environment.isSome) = true := by
+  have each : ∀ (declaration : FlatFieldDecl) entry result,
+      column.projectEntry read target declaration outer entry = .ok result → result.environment.isSome = true := by
+    intro declaration entry result answered
+    revert answered
+    unfold projectEntry
+    simp only [bind, Except.bind, Except.mapError, pure, Except.pure]
+    repeat' split
+    all_goals first
+      | (intro answered; cases answered; rfl)
+      | (intro answered; cases answered; done)
+  revert projected
+  unfold toSemanticIndexColumnWith
+  simp only [bind, Except.bind, Except.mapError, pure, Except.pure]
+  repeat' split
+  all_goals first
+    | (intro projected; cases projected; exact mapM_ok_all (each _) (by assumption))
+    | (intro projected; cases projected; done)
+
 /-- The immutable validation view is the current-reader projection specialized to preliminary cells. -/
 def toSemanticIndexColumn (column : ResolvedCheckedIndexColumn model)
     (preliminary : CheckedIndexPreliminary model) (target : FieldId) (outer : Env) :

@@ -320,19 +320,65 @@ theorem heldColumnReader_eq (checked : CheckedDocument model) (selected : Select
     checked.heldColumnReader selected = checked.resolveSemanticIndexColumnWith checked.read selected :=
   SemanticIndexColumnReader.ext_column rfl
 
+/-- A column `semanticIndexColumnWith` resolves keeps each entry's row. -/
+theorem semanticIndexColumnWith_environments (checked : CheckedDocument model)
+    {read : CellAddr → Except CheckedDocumentError CheckedCell} {selected : SelectedIndexPreliminaries checked}
+    {group : SemanticIndexGroup} {target : FieldId} {outer : Env} {column : ResolvedSemanticIndexColumn}
+    (resolved : checked.semanticIndexColumnWith read selected group target outer = .ok column) :
+    column.entries.all (·.environment.isSome) = true := by
+  revert resolved
+  unfold semanticIndexColumnWith
+  simp only [bind, Except.bind, Except.mapError]
+  repeat' split
+  all_goals first
+    | (intro resolved; cases resolved; rename_i projected; exact ResolvedCheckedIndexColumn.toSemanticIndexColumnWith_environments _ projected)
+    | (intro resolved; cases resolved; done)
+    | (rename_i projected; exact ResolvedCheckedIndexColumn.toSemanticIndexColumnWith_environments _ projected)
+
 /-- Supply prepared columns without binding selected target reads to the immutable document.
-`selected` is the document's selected preliminaries, derived once when a full-validation caller holds them. -/
+`selected` is the document's selected preliminaries, derived once when a full-validation caller holds them;
+their column lookups held per parent row answer `indexLookup`. -/
 def indexedComputationFillContext (checked : CheckedDocument model)
     (selected : SelectedIndexPreliminaries checked := .direct checked) : ComputationFillContext :=
   { checked.computationFillContext with
     indexColumn := fun path outer => do
       let group ← model.semanticIndexGroupAt? path
       let index ← group.indexField
-      (checked.semanticIndexColumnWith checked.read selected group index outer).toOption }
+      (checked.semanticIndexColumnWith checked.read selected group index outer).toOption
+    indexLookup := fun path outer => do
+      let group ← model.semanticIndexGroupAt? path
+      let index ← group.indexField
+      ((checked.heldColumnReader selected).lookup group index outer).toOption
+    indexLookup_sound := by
+      intro path outer lookup held
+      simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at held
+      obtain ⟨group, found, index, indexed, answered⟩ := held
+      rw [(checked.heldColumnReader selected).lookup_eq] at answered
+      simp only [heldColumnReader] at answered
+      cases resolved : checked.semanticIndexColumnWith checked.read selected group index outer with
+      | error => simp [resolved, Except.map, Except.toOption] at answered
+      | ok column =>
+          simp only [resolved, Except.map, Except.toOption, Option.some.injEq] at answered
+          exact ⟨column, by simp [found, indexed, resolved, Except.toOption],
+            checked.semanticIndexColumnWith_environments resolved, answered.symm⟩ }
+
+/-- The fill context does not depend on which holder of the selected preliminaries supplies it. -/
+theorem indexedComputationFillContext_selected (checked : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries checked) :
+    checked.indexedComputationFillContext selected = checked.indexedComputationFillContext := by
+  have reader : checked.heldColumnReader selected = checked.heldColumnReader (.direct checked) := by
+    rw [heldColumnReader_eq, heldColumnReader_eq, resolveSemanticIndexColumnWith_selected]
+  unfold indexedComputationFillContext
+  simp only [semanticIndexColumnWith_selected, reader]
 
 def indexedComputationContextAt (checked : CheckedDocument model) (environment : Env)
     (selected : SelectedIndexPreliminaries checked := .direct checked) : ScalarComputationContext :=
   { checked.computationContextAt environment with addressed := some (checked.indexedComputationFillContext selected) }
+
+theorem indexedComputationContextAt_selected (checked : CheckedDocument model) (environment : Env)
+    (selected : SelectedIndexPreliminaries checked) :
+    checked.indexedComputationContextAt environment selected = checked.indexedComputationContextAt environment := by
+  simp only [indexedComputationContextAt, indexedComputationFillContext_selected]
 
 def indexedScalarComputationContext (checked : CheckedDocument model) (world : World) : ScalarComputationContext :=
   { checked.scalarComputationContext world with addressed := some checked.indexedComputationFillContext }
@@ -784,29 +830,5 @@ def resolveCheckedPartialValidationEntityOperandCore
   }
 
 end CheckedStarFieldPath
-
-/-- Keep prepared index cells for an index-field target; other payloads use the current overlay.
-Missing preparation or row identity is structural failure, never an empty selected value. -/
-def ScalarComputationContext.semanticIndexColumnReader (context : ScalarComputationContext) : SemanticIndexColumnReader where
-  column group target outer := do
-    let some addressed := context.addressed | throw (.checkedDocumentRequired group.path)
-    let some column := addressed.indexColumn group.path outer | throw (.checkedDocumentRequired group.path)
-    if group.indexField == some target then return column
-    let entries ← column.entries.mapM fun entry => do
-      let some environment := entry.environment | throw (.checkedDocumentRequired group.path)
-      if addressed.rowsPresent environment target then
-        pure { entry with target := addressed.read environment target }
-      else pure { entry with target := checkAdmittedRawCell .empty, targetRowAbsent := true }
-    pure { column with entries }
-
-/-- Existing checked evaluators may already own the prepared-column resolver. Retain its index
-entries in the addressed context so nested temporal reads share the current payload overlay. -/
-def ScalarComputationContext.withIndexColumnReader (context : ScalarComputationContext) (model : FlatModel)
-    (column : SemanticIndexColumnReader) : ScalarComputationContext :=
-  { context with addressed := context.addressed.map fun addressed =>
-      { addressed with indexColumn := fun path outer => do
-          let group ← model.semanticIndexGroupAt? path
-          let index ← group.indexField
-          (column.column group index outer).toOption } }
 
 end A12Kernel

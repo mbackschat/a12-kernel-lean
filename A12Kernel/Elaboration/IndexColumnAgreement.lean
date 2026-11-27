@@ -263,6 +263,14 @@ private theorem readAuthoredValidation (agree : first.AgreeOn model.repeatableIn
     CheckedIndexPreliminary.annotateCell, CheckedIndexPreliminary.stagedCell, CheckedIndexPreliminary.findingAt?,
     agree.1.read address shown, agree.2.1, agree.2.2]
 
+/-- Agreeing preliminaries read a repeatable index field's prepared cells alike. -/
+theorem readComputation (agree : first.AgreeOn model.repeatableIndexField second) (address : CellAddr)
+    (shown : model.repeatableIndexField address.field = true) :
+    first.readComputation address = second.readComputation address := by
+  simp only [CheckedIndexPreliminary.readComputation, CheckedIndexPreliminary.readPreparedCell,
+    CheckedIndexPreliminary.annotateCell, CheckedIndexPreliminary.stagedCell, CheckedIndexPreliminary.findingAt?,
+    agree.1.read address shown, agree.2.1, agree.2.2]
+
 private theorem storedAt? (agree : first.AgreeOn model.repeatableIndexField second) (address : CellAddr)
     (shown : model.repeatableIndexField address.field = true) :
     first.storedAt? address = second.storedAt? address := by

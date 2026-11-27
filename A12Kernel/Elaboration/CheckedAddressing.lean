@@ -164,4 +164,98 @@ def CheckedSemanticIndexSource.selectEnvironmentWith (source : CheckedSemanticIn
 /-- Compatibility name for the original one-star projection API. -/
 abbrev CheckedStarDocumentError := CheckedAddressingError
 
+/-- An index entry with `target` read through `addressed` at its row; an entry without a row is a structural
+failure. -/
+private def projectedEntry (addressed : ComputationFillContext) (path : GroupPath) (target : FieldId)
+    (entry : ResolvedSemanticIndexEntry) : Except CheckedAddressingError ResolvedSemanticIndexEntry := do
+  let some environment := entry.environment | throw (.checkedDocumentRequired path)
+  if addressed.rowsPresent environment target then
+    pure { entry with target := addressed.read environment target }
+  else pure { entry with target := checkAdmittedRawCell .empty, targetRowAbsent := true }
+
+/-- Keep prepared index cells for an index-field target; other payloads use the current overlay.
+Missing preparation or row identity is structural failure, never an empty selected value. -/
+def ScalarComputationContext.semanticIndexColumn (context : ScalarComputationContext)
+    (group : SemanticIndexGroup) (target : FieldId) (outer : Env) :
+    Except CheckedAddressingError ResolvedSemanticIndexColumn := do
+  let some addressed := context.addressed | throw (.checkedDocumentRequired group.path)
+  let some column := addressed.indexColumn group.path outer | throw (.checkedDocumentRequired group.path)
+  if group.indexField == some target then return column
+  let entries ← column.entries.mapM (projectedEntry addressed group.path target)
+  pure { column with entries }
+
+/-- An index entry with `target` read through `addressed` at its row, as `semanticIndexColumn` projects it. -/
+private def retarget (addressed : ComputationFillContext) (target : FieldId)
+    (entry : ResolvedSemanticIndexEntry) : ResolvedSemanticIndexEntry :=
+  match entry.environment with
+  | some environment =>
+      if addressed.rowsPresent environment target then { entry with target := addressed.read environment target }
+      else { entry with target := checkAdmittedRawCell .empty, targetRowAbsent := true }
+  | none => entry
+
+private theorem retarget_token (addressed : ComputationFillContext) (target : FieldId)
+    (entry : ResolvedSemanticIndexEntry) : (retarget addressed target entry).token = entry.token := by
+  unfold retarget; split
+  · split <;> rfl
+  · rfl
+
+private theorem mapM_retarget (addressed : ComputationFillContext) (target : FieldId) (path : GroupPath) :
+    ∀ entries : List ResolvedSemanticIndexEntry, entries.all (·.environment.isSome) = true →
+      entries.mapM (projectedEntry addressed path target) = Except.ok (entries.map (retarget addressed target))
+  | [], _ => rfl
+  | entry :: entries, rows => by
+      simp only [List.all_cons, Bool.and_eq_true] at rows
+      obtain ⟨present, rest⟩ := rows
+      rw [List.mapM_cons, mapM_retarget addressed target path entries rest]
+      cases row : entry.environment with
+      | none => simp [row] at present
+      | some environment =>
+          simp only [projectedEntry, row, retarget, List.map_cons]
+          split <;> rfl
+
+/-- `semanticIndexColumn` as a reader, a keyed read's lookup answered from the fill context's held lookup
+for the reading row's parent where it holds one, each selected entry's target then read at its row: a row
+computation reading a key per row otherwise projected the whole column per read (2026-11-27). -/
+def ScalarComputationContext.semanticIndexColumnReader (context : ScalarComputationContext) : SemanticIndexColumnReader where
+  column := context.semanticIndexColumn
+  lookup group target outer :=
+    match context.addressed with
+    | some addressed =>
+        match addressed.indexLookup group.path outer with
+        | some lookup =>
+            if group.indexField == some target then .ok lookup
+            else .ok ⟨lookup.unavailableKey, fun token => (lookup.entryFor token).map (retarget addressed target)⟩
+        | none => (context.semanticIndexColumn group target outer).map (·.entryLookup)
+    | none => (context.semanticIndexColumn group target outer).map (·.entryLookup)
+  lookup_eq := by
+    intro group target outer
+    split
+    · rename_i addressed present
+      split
+      · rename_i lookup held
+        obtain ⟨column, indexed, rows, same⟩ := addressed.indexLookup_sound _ _ _ held
+        subst same
+        unfold semanticIndexColumn
+        simp only [present, indexed]
+        by_cases self : (group.indexField == some target) = true
+        · simp [self, pure, Except.pure, Except.map]
+        · simp only [self, Bool.false_eq_true, ↓reduceIte,
+            mapM_retarget addressed target group.path column.entries rows, bind, Except.bind, pure, Except.pure,
+            Except.map, ResolvedSemanticIndexColumn.entryLookup, List.find?_map, Function.comp_def, retarget_token]
+      · rfl
+    · rfl
+
+/-- Existing checked evaluators may already own the prepared-column resolver. Retain its index
+entries in the addressed context so nested temporal reads share the current payload overlay. -/
+def ScalarComputationContext.withIndexColumnReader (context : ScalarComputationContext) (model : FlatModel)
+    (column : SemanticIndexColumnReader) : ScalarComputationContext :=
+  { context with addressed := context.addressed.map fun addressed =>
+      { addressed with
+          indexColumn := fun path outer => do
+            let group ← model.semanticIndexGroupAt? path
+            let index ← group.indexField
+            (column.column group index outer).toOption
+          indexLookup := fun _ _ => none
+          indexLookup_sound := fun _ _ _ held => by cases held } }
+
 end A12Kernel

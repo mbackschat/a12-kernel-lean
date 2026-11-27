@@ -55,4 +55,14 @@ structure ResolvedSemanticIndexColumn where
   unavailableKey : Option FormalCause
   deriving Repr, DecidableEq
 
+/-- A column's entries by key: all a target read or a row selection asks of a column, so a holder can answer
+it without rebuilding the column per read. -/
+structure SemanticIndexEntryLookup where
+  unavailableKey : Option FormalCause
+  entryFor : SemanticIndexKey → Option ResolvedSemanticIndexEntry
+
+/-- The column's entries by key, each key's first entry. -/
+def ResolvedSemanticIndexColumn.entryLookup (column : ResolvedSemanticIndexColumn) : SemanticIndexEntryLookup :=
+  ⟨column.unavailableKey, fun token => column.entries.find? (·.token == token)⟩
+
 end A12Kernel

@@ -654,7 +654,7 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       pure ((state.addFixed (ScalarComputationCompletion.document step.target outcome cell).placement).record
         [.document { field := step.target, path := [] } outcome])
   | .rows step => do
-      let results ← (step.run world patterns (plan.documentFor state input)).mapError (.rows step.target)
+      let results ← (step.runHeld world patterns (plan.documentFor state input) selected).mapError (.rows step.target)
       pure (state.withRowResults results)
   | .joinedRows step => do
       let results ← (step.execute world patterns.targetMatcher? (plan.documentFor state input)).mapError

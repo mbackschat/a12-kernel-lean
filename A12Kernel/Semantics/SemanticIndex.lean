@@ -235,12 +235,6 @@ def computationFillSlot (column : ResolvedSemanticIndexColumn)
 
 end ResolvedSemanticIndexColumn
 
-/-- A column's entries by key: all a target read or a row selection asks of a column, so a holder can answer
-it without rebuilding the column per read. -/
-structure SemanticIndexEntryLookup where
-  unavailableKey : Option FormalCause
-  entryFor : SemanticIndexKey → Option ResolvedSemanticIndexEntry
-
 namespace SemanticIndexEntryLookup
 
 /-- `ResolvedSemanticIndexColumn.lookupObservationForIndex` through the lookup. -/
@@ -260,10 +254,6 @@ def lookupEnvironment (lookup : SemanticIndexEntryLookup) (phase : Phase) (numer
 end SemanticIndexEntryLookup
 
 namespace ResolvedSemanticIndexColumn
-
-/-- The column's entries by key, each key's first entry. -/
-def entryLookup (column : ResolvedSemanticIndexColumn) : SemanticIndexEntryLookup :=
-  ⟨column.unavailableKey, fun token => column.entries.find? (·.token == token)⟩
 
 /-- `entryLookup` with the entries filed by key once, for a holder answering many keys. -/
 def entryLookupTabled (column : ResolvedSemanticIndexColumn) :

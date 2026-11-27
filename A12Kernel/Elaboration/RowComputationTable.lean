@@ -214,7 +214,8 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
 /-- Evaluate only a selected operation; target checking cannot influence which alternative wins. -/
 @[no_expose] def evaluateAt (operation : CheckedRowComputationOperation model) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
-    (environment : Env) : Except RowComputationTableFault (DocumentTargetOutcome × CheckedCell) := do
+    (environment : Env) (selected : SelectedIndexPreliminaries document := .direct document) :
+    Except RowComputationTableFault (DocumentTargetOutcome × CheckedCell) := do
   match operation with
   | .document operation => (operation.runSelected world patterns.targetMatcher? document).mapError .readBack
   | .fixedString table alternative => do
@@ -229,7 +230,7 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
   | .stringExpression operation =>
       let field := operation.targetField
       let some matcher := patterns.targetMatcher? field | throw (.targetPatternUnavailable field)
-      operation.evaluateIn matcher (document.indexedComputationContextAt environment)
+      operation.evaluateIn matcher (document.indexedComputationContextAt environment selected)
         ((document.computationContextAt environment).withWorld world)
   | .stringConstant operation =>
       let some matcher := patterns.targetMatcher? operation.checkedTarget.targetField
@@ -239,7 +240,7 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
   | .booleanConstant operation => pure (booleanOutcome operation.operation.operation)
   | .fixedBooleanConstant operation => pure (booleanOutcome operation.operation.operation)
   | .temporalExpression operation =>
-      let context := document.indexedComputationContextAt environment
+      let context := document.indexedComputationContextAt environment selected
       (operation.run (context.withWorld world)).mapError .readBack
   | .dateLiteral operation =>
       match operation.outcome? with
@@ -248,7 +249,7 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
           let cell ← (DocumentComputationReadBack.dateConstant operation.dateTarget outcome).mapError .readBack
           pure (.fullDate outcome, cell)
   | .dateRangeConstruction operation =>
-      let outcome ← (operation.evaluateWith (document.indexedComputationContextAt environment)).mapError .dateRangeConstruction
+      let outcome ← (operation.evaluateWith (document.indexedComputationContextAt environment selected)).mapError .dateRangeConstruction
       pure (.dateRange outcome, ← (DocumentComputationReadBack.dateRange model operation.target.policy outcome).mapError .readBack)
   | .enumeration operation =>
       let result ← (operation.evaluateAtWithRead document.read environment).mapError .enumeration
@@ -265,6 +266,13 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
       let context := document.indexedComputationContextAt environment
       let outcome := (operation.source.evaluate { read := context.read }).asExactStringTargetOutcome
       pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
+
+theorem evaluateAt_selected (operation : CheckedRowComputationOperation model) (world : World)
+    (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
+    (environment : Env) (selected : SelectedIndexPreliminaries document) :
+    operation.evaluateAt world patterns document environment selected =
+      operation.evaluateAt world patterns document environment := by
+  simp only [evaluateAt, CheckedDocument.indexedComputationContextAt_selected]
 
 end CheckedRowComputationOperation
 
@@ -316,9 +324,11 @@ def protectionConditions (table : CheckedRowComputationTable model) : List (Opti
   table.alternatives.map (·.precondition)
 
 /-- Traverse the existing target domain, including the fixed empty address. An over-limit row clears without guard or operation
-reads; an admitted row selects once using the same addressed overlay as the operation reads. -/
+reads; an admitted row selects once using the same addressed overlay as the operation reads. Keyed reads take the
+column lookups `selected` holds per parent row. -/
 def execute (table : CheckedRowComputationTable model) (world : World)
-    (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model) :
+    (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except RowComputationTableFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) :=
   let target := table.target
   let scope := table.scope
@@ -329,17 +339,26 @@ def execute (table : CheckedRowComputationTable model) (world : World)
   document.computationTargetOutcomes scope .rows
     (fun environment => atRow environment family.noValue DocumentComputationReadBack.empty)
     (fun environment => do
-      let context := (document.indexedComputationContextAt environment).withWorld world
+      let context := (document.indexedComputationContextAt environment selected).withWorld world
       match CheckedComputationAlternative.selectFirstChecked table.alternatives context
-          (some (document.resolveSemanticIndexColumnWith document.read)) with
+          (some (document.heldColumnReader selected)) with
       | .error error =>
           if error.isValueFailure then atRow environment (.valueError family) DocumentComputationReadBack.poison
           else throw (.guardBinding error)
       | .ok .noMatch => atRow environment family.noValue DocumentComputationReadBack.empty
       | .ok (.poison cause) => atRow environment (family.poison cause) DocumentComputationReadBack.poison
       | .ok (.selected operation) =>
-          let (outcome, cell) ← operation.evaluateAt world patterns document environment
+          let (outcome, cell) ← operation.evaluateAt world patterns document environment selected
           atRow environment outcome cell)
+
+/-- A run does not depend on which holder of the selected preliminaries supplies them. -/
+theorem execute_selected (table : CheckedRowComputationTable model) (world : World)
+    (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document) :
+    table.execute world patterns document selected = table.execute world patterns document := by
+  simp only [execute, CheckedRowComputationOperation.evaluateAt_selected,
+    CheckedDocument.indexedComputationContextAt_selected, CheckedDocument.heldColumnReader_eq,
+    CheckedDocument.resolveSemanticIndexColumnWith_selected]
 
 end CheckedRowComputationTable
 end A12Kernel

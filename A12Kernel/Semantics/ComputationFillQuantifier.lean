@@ -50,6 +50,14 @@ structure ComputationFillContext where
   /-- Prepared index entries are immutable because index fields cannot be computed (spec/09).
   Target payloads are projected through the current read channel after selecting a row. -/
   indexColumn : GroupPath → Env → Option ResolvedSemanticIndexColumn := fun _ _ => none
+  /-- `indexColumn`'s entries by key, held per parent row where its holder holds one: a keyed read of a row
+  computation's target projected the whole column per read, so the run grew with the rows squared
+  (2026-11-27). It names only `indexColumn`, so an overlay of the read channels keeps it. -/
+  indexLookup : GroupPath → Env → Option SemanticIndexEntryLookup := fun _ _ => none
+  indexLookup_sound : ∀ path outer lookup, indexLookup path outer = some lookup →
+      ∃ column, indexColumn path outer = some column ∧
+        column.entries.all (·.environment.isSome) = true ∧ lookup = column.entryLookup := by
+    intro _ _ _ held; cases held
 
 inductive ComputationFillError where
   | indexedOperandNotSupported

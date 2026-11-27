@@ -19,8 +19,8 @@ phase, 4 for a quadratic one. Each phase runs through the reader's real route: p
 and planning its computations and checking its rules; per document, the computations with their formal-error
 channel and full validation's acceptance. A separate model, `selectedModel`, grows a document's rows
 under one rule whose error placement resolves an index key per firing, and `columnModel` grows the indexed
-rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a
-computation reads a key from, and `starModel` grows the parents a rule reads
+rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a Number and a String
+computation read a key from, and `starModel` grows the parents a rule reads
 the rows below through a star. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
@@ -34,6 +34,10 @@ private def number (maximum : Nat) : Json :=
 
 private def field (group name : String) (maximum : Nat := 9999) : Json :=
   Json.mkObj [("type", "Field"), ("id", s!"{group}/{name}"), ("name", name), ("Field", number maximum)]
+
+private def stringField (group name : String) : Json :=
+  Json.mkObj [("type", "Field"), ("id", s!"{group}/{name}"), ("name", name), ("Field", Json.mkObj [
+    ("fieldType", Json.mkObj [("type", "StringType"), ("StringType", Json.mkObj [("maxLength", (50 : Nat))])])])]
 
 private def computation (group name target : String) (alternatives : List (Option String × String)) : Json :=
   Json.mkObj [("type", "Computation"), ("id", s!"{group}/{name}"), ("name", name), ("Computation", Json.mkObj [
@@ -192,15 +196,18 @@ def keyedRowsModel (rows : Nat) : String :=
   let group (name : String) (members : List (String × Json)) (elements : List Json) : Json :=
     Json.mkObj [("type", "Group"), ("id", s!"/P/{name}"), ("name", name),
       ("Group", Json.mkObj ([("repeatability", toJson rows)] ++ members ++ [("elements", Json.arr elements.toArray)]))]
-  modelOf [group "L" [("indexFieldName", "K")] [field "/P/L" "K", field "/P/L" "V"],
-    group "R" [] [field "/P/R" "X", field "/P/R" "Z", computation "/P/R" "ZComp" "Z" [(none, "[../L/V For X] + 1")]]]
+  modelOf [group "L" [("indexFieldName", "K")] [field "/P/L" "K", field "/P/L" "V", stringField "/P/L" "W"],
+    group "R" [] [field "/P/R" "X", field "/P/R" "Z", computation "/P/R" "ZComp" "Z" [(none, "[../L/V For X] + 1")],
+      stringField "/P/R" "S", computation "/P/R" "SComp" "S" [(none, "[../L/W For X]")]]]
 
-/-- A row computation reading a key through the indexed column from each of `rows` rows: whether it plans
-and runs. Each read derived the index preliminary and built the column, so the run grew with the rows squared
-(2026-11-27). -/
+/-- A Number and a String row computation, each reading a key through the indexed column from each of `rows`
+rows: whether they plan and run. Each read derived the index preliminary and built the column, so the run grew
+with the rows squared (2026-11-27); the String one runs as a row step, which projected the column per read
+(98 to 5343 ms from 25 to 200 rows, 2026-11-27). -/
 def keyedRowsRun (rows : Nat) : Bool :=
   let document := Json.mkObj [("P", Json.mkObj [
-    ("L", Json.arr ((List.range rows).map fun i => Json.mkObj [("K", (i + 1 : Nat)), ("V", (i : Nat))]).toArray),
+    ("L", Json.arr ((List.range rows).map fun i =>
+      Json.mkObj [("K", (i + 1 : Nat)), ("V", (i : Nat)), ("W", s!"w{i}")]).toArray),
     ("R", Json.arr ((List.range rows).map fun i => Json.mkObj [("X", (i + 1 : Nat))]).toArray)])]
   match (parseModelJson (keyedRowsModel rows)).bind (readModel ·) with
   | .ok dm => ((planned? dm fixedWorld).bind fun planned => leanOutcomesPlanned dm planned document).isSome

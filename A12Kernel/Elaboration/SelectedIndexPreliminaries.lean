@@ -600,8 +600,8 @@ def FlatModel.repeatableIndexFieldSet (model : FlatModel) :
 
 /-- The selected preliminaries of `checked`, a document agreeing with `base` on every repeatable index field,
 answering those fields from `base`'s, derived once. The other fields are derived from `checked` per read. A
-keyed read of a target `visible` selects, on which the two documents also agree, takes `held`'s column lookup
-for the reading row's parent: a run's row step reading a key per row otherwise built the column per read, so
+keyed read of a target `visible` selects, on which the two documents also agree, or of the index field, whose
+prepared cells agreeing preliminaries share, takes `held`'s column lookup for the reading row's parent: a run's row step reading a key per row otherwise built the column per read, so
 the run grew with the rows squared (2026-11-27). Building the held lookups per step instead cost every index
 field per step, the steps times the model (scaling guard, 2026-11-27). -/
 def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
@@ -621,15 +621,15 @@ def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
         exact ⟨(indexFields.property field) ▸ indexed, agree.applySelectedFullIndexPreliminary nominated [field]⟩
       · cases answered
     selecting := fun group target outer =>
-      if group.indexField.all indexFields.val.contains && visible target && !(group.indexField == some target) then
+      if group.indexField.all indexFields.val.contains && (visible target || group.indexField == some target) then
         held.selecting group target outer
       else none
     selecting_sound := by
       intro group target outer result answered field own indexed derived
       split at answered
       · rename_i shown
-        simp only [indexed, Option.all_some, Bool.and_eq_true, Bool.not_eq_true'] at shown
-        obtain ⟨⟨contained, seen⟩, other⟩ := shown
+        simp only [indexed, Option.all_some, Bool.and_eq_true, Bool.or_eq_true] at shown
+        obtain ⟨contained, seen⟩ := shown
         have repeatable : ∀ field', group.indexField = some field' → model.repeatableIndexField field' = true := by
           intro field' indexed'
           rw [indexed] at indexed'
@@ -650,12 +650,22 @@ def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
             cases own.resolveIndexColumn group outer with
             | error => rfl
             | ok column =>
-                have unindexed : ¬(group.indexField == some target) = true := by
-                  rw [indexed]; intro same; rw [same] at other; cases other
                 simp only [bind, Except.bind]
-                simp only [unindexed, Bool.false_eq_true, ↓reduceIte]
-                rw [column.toSemanticIndexColumnWith_congr target outer
-                  (fun path => agreeVisible.read { field := target, path } seen)]
+                by_cases selfIndexed : (group.indexField == some target) = true
+                · simp only [selfIndexed, ↓reduceIte]
+                  have same : field = target := by
+                    rw [indexed] at selfIndexed; simpa using selfIndexed
+                  subst same
+                  rw [column.toSemanticIndexColumnWith_congr field outer
+                    (fun path => agreeing.readComputation { field, path } (repeatable field indexed))]
+                · simp only [selfIndexed, Bool.false_eq_true, ↓reduceIte]
+                  have visibleTarget : visible target = true := by
+                    rw [indexed] at selfIndexed
+                    rcases seen with seen | same
+                    · exact seen
+                    · exact absurd same selfIndexed
+                  rw [column.toSemanticIndexColumnWith_congr target outer
+                    (fun path => agreeVisible.read { field := target, path } visibleTarget)]
       · cases answered }
 
 end A12Kernel

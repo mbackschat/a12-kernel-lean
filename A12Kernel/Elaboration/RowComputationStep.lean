@@ -62,6 +62,13 @@ structure CheckedRowComputationStep (model : FlatModel) (compilePattern : String
   sourceTable? : Option (CheckedRowComputationTable model) := none
   run : World → PreparedFlatStringPatterns model compilePattern → CheckedDocument model →
     Except RowComputationStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell))
+  /-- `run` with keyed reads taking the column lookups a run's caller holds per parent row. -/
+  runHeld : World → PreparedFlatStringPatterns model compilePattern → (document : CheckedDocument model) →
+      SelectedIndexPreliminaries document →
+      Except RowComputationStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) :=
+    fun world patterns document _ => run world patterns document
+  runHeld_eq : ∀ world patterns document selected, runHeld world patterns document selected = run world patterns document := by
+    intros; rfl
 
 namespace CheckedRowComputationStep
 
@@ -84,12 +91,20 @@ private def checked? (target : FieldId) (family : DocumentTargetFamily) (reads :
       CheckedDocument model →
       Except RowComputationStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)))
     (guards : List (Option (CheckedComputationCondition model)) := [none])
-    (sourceTable? : Option (CheckedRowComputationTable model) := none) :
+    (sourceTable? : Option (CheckedRowComputationTable model) := none)
+    (runHeld : ∀ compilePattern, World → PreparedFlatStringPatterns model compilePattern →
+      (document : CheckedDocument model) → SelectedIndexPreliminaries document →
+      Except RowComputationStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) :=
+        fun compilePattern world patterns document _ => run compilePattern world patterns document)
+    (runHeld_eq : ∀ compilePattern world patterns document selected,
+      runHeld compilePattern world patterns document selected = run compilePattern world patterns document := by
+        intros; rfl) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
   if h : reads target (·.forbidsTarget target) = false then
     some fun compilePattern =>
       { target, family, operationReferencesWith := reads, excludesTarget := h,
-        protectionConditions := guards, sourceTable?, run := run compilePattern }
+        protectionConditions := guards, sourceTable?, run := run compilePattern,
+        runHeld := runHeld compilePattern, runHeld_eq := runHeld_eq compilePattern }
   else none
 
 /-- A table supplies its complete guard inventory to dependency analysis before execution. -/
@@ -98,6 +113,8 @@ def ofTable? (table : CheckedRowComputationTable model) :
   checked? table.target table.family table.operationReferencesWith
     (fun _ world patterns document => (table.execute world patterns document).mapError .table)
     table.protectionConditions (some table)
+    (fun _ world patterns document selected => (table.execute world patterns document selected).mapError .table)
+    (fun _ world patterns document selected => by simp only [CheckedRowComputationTable.execute_selected])
 
 /-- Consolidation reuses the retained table so a selected empty/poisoned operation cannot fall
 through to another declaration merely because its public outcome has no value (spec/09 §2). -/
