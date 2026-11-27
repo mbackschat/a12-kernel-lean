@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.DeclarationAdmission
+public import A12Kernel.FieldBuckets
 public import A12Kernel.Elaboration.Enumeration
 public import A12Kernel.Elaboration.JavaHashMapOrder
 public import A12Kernel.Elaboration.StaticDiagnostic
@@ -85,6 +86,23 @@ def containsSupplementaryScalar (declaration : EnumerationDeclaration) : Bool :=
 /-- The distinct values occurring more than once, in first-occurrence order. -/
 def duplicated (tokens : List String) : List String :=
   tokens.eraseDups.filter fun token => 1 < tokens.count token
+
+/-- `duplicated` with the tokens filed by hash once: `eraseDups` and a `count` per distinct token each
+scanned every token, a declaration's tokens squared (P4 review, 2026-11-17). -/
+def duplicatedFast (tokens : List String) : List String :=
+  let slots := tokens.length + 1
+  let table := slotted slots (fun token => (hash token).toNat) tokens
+  (eraseDupsSlotted (fun token => (hash token).toNat) tokens).filter fun token =>
+    1 < ((table.getD ((hash token).toNat % slots) []).filter (· == token)).length
+
+@[csimp] theorem duplicated_eq_fast : @duplicated = @duplicatedFast := by
+  funext tokens
+  unfold duplicated duplicatedFast
+  rw [eraseDupsSlotted_eq]
+  apply List.filter_congr
+  intro token _
+  rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by rw [beq_iff_eq.mp same]),
+    List.count_eq_length_filter]
 
 /-- The distinct stored values occurring more than once as written. -/
 def duplicatedStoredTokens (declaration : EnumerationDeclaration) : List String :=
