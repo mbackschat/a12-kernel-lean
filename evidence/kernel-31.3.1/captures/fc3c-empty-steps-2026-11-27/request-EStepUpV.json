@@ -1,0 +1,82 @@
+{
+ "model": "EStepUpV.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      },
+      {
+       "K": "b"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      },
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rowNoKey",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "parentKey",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "R": [
+      {
+       "V": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "vDup",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": 1
+      },
+      {
+       "K": "b",
+       "V": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

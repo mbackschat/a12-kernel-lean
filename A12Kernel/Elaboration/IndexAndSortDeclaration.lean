@@ -121,7 +121,7 @@ them; the cause is kept only so a consumer can say which step refused. -/
 inductive NominationFailure where
   /-- A leading `/`: the Kernel's reader cannot read an absolute spelling as a relative path. -/
   | absolute
-  /-- More `..` steps than the group has enclosing levels, so a step climbs past the model root. -/
+  /-- A `..` step taken where the path read so far has no level left, so it climbs past the model root. -/
   | climbsAboveRoot
   deriving Repr, DecidableEq
 
@@ -132,11 +132,13 @@ inductive NominationBuildFailure where
   deriving Repr, DecidableEq
 
 /-- The path a written nomination reads as, joined to its group: each `..` steps up one level from the
-group itself and every other segment descends, empty segments (a doubled or trailing `/`) being dropped,
-a choice no measurement settles. `none` when a step climbs above the root, so the group's own depth is the
-number of `..` it may take. -/
+group itself and every other segment descends, the empty one between two adjacent slashes included, so a
+following `..` undoes it: on kernel 31.3.1 `K//..` arms `K`, and `X//../../../../K` builds from a group two
+levels deep where dropping the empty step would climb above the root
+([empty-step capture](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-empty-steps)). Trailing slashes
+are dropped, `K/` arming `K`. `none` when a step climbs above the root. -/
 def nominationLanding (group : GroupPath) (written : String) : Option GroupPath :=
-  ((written.splitOn "/").filter (!·.isEmpty)).foldlM (init := group) fun path step =>
+  ((written.splitOn "/").reverse.dropWhile (·.isEmpty)).reverse.foldlM (init := group) fun path step =>
     if step == ".." then (if path.isEmpty then none else some path.dropLast) else some (path ++ [step])
 
 /-- The short name a nomination is judged by: the last segment of its joined path, and for the empty

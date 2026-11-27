@@ -177,6 +177,18 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-spellings-2026-11-20/MANIFEST.sha256) SHA-256 `7dc6e1dedcf22f47271eaf6743f1263b239fa654ca52120e23cf4d1c0fe3cb96`.
 - `limits`: validation only; String and Enumeration keys; each model nominates once; the spellings measured are `./K`, `../K`, `../N/K`, `../R/K` and `R/K`.
 
+<a id="src-fc3c-empty-steps"></a>
+#### On kernel 31.3.1 an empty step between two slashes of a nomination spelling is a step a following `..` undoes, measured 2026-11-27
+
+- `producer`: as [the spelling capture](#src-fc3c-spellings)'s, dmtool `0.15.0`; five `:adapter:kernelProbe` requests of 5 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; eight models checked by `dmtool model check`, recorded in the capture's `model-check.json`. Asked by the FC3c `spellings` handback's [observation](inbound-test-data-generator.md#src-inbound-2026-11-27) of a12-dmkits' KF295.
+- `models`: each respells `PSpellOut`'s nomination on the repeatable `/P/R`, which holds a String `K` and a Number `V` below a root holding a String `K`: `EStepUp` `K//..`, `EStepUpV` `K/V//..`, `EStepClimb` `X//../../../../K`, `EStepClimbOver` `X//../../../../../K`, `StepUpV` `K/V/..` and `TrailSlash` `K/`; `SortEStep` and `SortEStepClimb` keep the index `K` and add the sort nomination `K//..` or `X//../../../../K`. The requests add to `PSpellOut`'s rows `vDup`, two keyed rows sharing `V`.
+- `static`: every model but `EStepClimbOver` checks valid with no code, both sort nominations included; `EStepClimbOver` is refused by the instrument's loader with `RK_MODEL_INPUT_INVALID`, leaving no model.
+- `runtime`: `EStepUpV` arms `R/V`: a row without `V` draws `mandatoryField` on it and `vDup` `uniqueIndex` on both rows; the other four arm `R/K` exactly as `PSpellOut` does, `StepUpV` included, so the name before the parent step is not the one kept.
+- `account`: the spelling splits at each slash, trailing empty segments dropped; an empty segment between two slashes descends like a name, so the next `..` removes it, and a `..` with no level left leaves no model.
+- `local`: [`IndexSpellingLocks`](../../A12Kernel/Reference/Dm/IndexSpellingLocks.lean) failed on `EStepUp`, `EStepUpV`, `EStepClimb` and both sort models while `nominationLanding` dropped every empty segment, and agrees with every row and verdict since it keeps the interior ones.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-empty-steps-2026-11-27/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-empty-steps-2026-11-27/MANIFEST.sha256) SHA-256 `ab53f72bbe82833fb27b3c32e14260071a26ce6dcc14de15d44d9724efc74de2`.
+- `limits`: validation only, one repeatable group two levels deep; two or more adjacent empty segments and an empty segment followed by a name are not measured.
+
 <a id="src-fc3c-second"></a>
 #### On kernel 31.3.1 each of two index nominations keeps its own scope, and two keyed siblings join on a shared key name, measured 2026-11-20
 
