@@ -152,12 +152,13 @@ def operandCellsWith
     (table : CheckedParallelNumericAlternativeTable model)
     (preliminary : CheckedIndexPreliminary model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (targetEnvironment : Env) (key : SemanticIndexKey) :
+    (targetEnvironment : Env) (key : SemanticIndexKey)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except CheckedIsolatedParallelNumericDirectRun.ExecutionError
       (List (FieldId × CheckedCell)) := do
   let nested ← table.alternatives.mapM fun alternative =>
     alternative.operation.operandCellsWith preliminary read
-      targetEnvironment key
+      targetEnvironment key held
   pure nested.flatten
 
 /-- Evaluate the selected table row at one already-certified target coverage entry. The supplied target owns the returned exact address; `ordinaryAt` supplies the document at a target or partner row. -/
@@ -166,15 +167,16 @@ def executeTargetWith
     (preliminary : CheckedIndexPreliminary model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
     (ordinaryAt : Env → NumericComputationEvaluationContext)
-    (target : ParallelNumericTargetCoverage) :
+    (target : ParallelNumericTargetCoverage)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except CheckedIsolatedParallelNumericDirectRun.ExecutionError
       ParallelNumericDirectOutcome := do
   let key ← table.first.operation.targetKeyFor preliminary
-    target.environment target.address
+    target.environment target.address held
   let cells ← table.operandCellsWith preliminary read
-    target.environment key
+    target.environment key held
   let partners ← CheckedIsolatedParallelNumericDirectRun.partnerEnvironments (table.operandRoutes.map (·.join))
-    preliminary target.environment key
+    preliminary target.environment key held
   let context := CheckedIsolatedParallelNumericDirectRun.guardContextAt cells partners ordinaryAt
     target.environment
   pure {

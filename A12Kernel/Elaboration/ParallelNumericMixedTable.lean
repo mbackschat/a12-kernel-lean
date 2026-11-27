@@ -85,15 +85,16 @@ def operandRoutes (table : CheckedMixedParallelNumericTable model) : List (Check
 
 def executeTarget (table : CheckedMixedParallelNumericTable model)
     (preliminary : CheckedIndexPreliminary model) (document : CheckedDocument model)
-    (target : ParallelNumericTargetCoverage) :
+    (target : ParallelNumericTargetCoverage)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except CheckedIsolatedParallelNumericDirectRun.ExecutionError ParallelNumericDirectOutcome := do
-  let column ← preliminary.resolveIndexColumn table.primary.groups.leftGroup target.environment
+  let found ← held.entryAtEnvironment table.primary.groups.leftGroup target.environment target.environment
     |>.mapError (CheckedIsolatedParallelNumericDirectRun.ExecutionError.indexColumn .target)
-  let some entry := column.entries.find? (·.environment == target.environment)
+  let some entry := found
     | throw (.missingTargetIndex target.address)
   let key := entry.key
   let cells ← table.operations.mapM fun operation =>
-    operation.operandCellsWith preliminary document.read target.environment key
+    operation.operandCellsWith preliminary document.read target.environment key held
   let ordinary := document.parallelGuardContextAt target.environment
   let bound := ordinary.scalar
   let scalar := { bound with read := fun field =>
@@ -101,7 +102,7 @@ def executeTarget (table : CheckedMixedParallelNumericTable model)
     | some (_, cell) => cell
     | none => bound.read field }
   let partners ← CheckedIsolatedParallelNumericDirectRun.partnerEnvironments (table.operandRoutes.map (·.join)) preliminary
-    target.environment key
+    target.environment key held
   let context : ParallelNumericGuardContext := {
     joinedRead := scalar.read, ordinary := { ordinary with scalar }
     partnerAt := fun group => (partners.lookup group).map document.parallelGuardContextAt }

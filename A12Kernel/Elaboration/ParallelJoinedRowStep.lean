@@ -230,6 +230,9 @@ def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matcher
   let preliminary ← (document.applySelectedFullIndexPreliminary selected).mapError .preliminary
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage step.primary step.additional
     preliminary).mapError .execution
+  -- Every target row asks its join columns, which the rows under one parent share (2026-11-27).
+  let held := HeldIndexColumns.hold preliminary
+    (step.primary.groups.leftGroup :: step.joins.map (·.groups.rightGroup)) (targets.map (·.environment))
   targets.mapM fun target => do
     if target.overLimit then
       return (target.address, step.family.noValue, DocumentComputationReadBack.empty)
@@ -238,9 +241,9 @@ def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matcher
     if target.indexInvalid then
       return (target.address, step.family.poison .computedDependency, DocumentComputationReadBack.poison)
     let key ← (CheckedIsolatedParallelNumericDirectRun.joinTargetKeyFor step.primary preliminary
-      target.environment target.address).mapError .execution
+      target.environment target.address held).mapError .execution
     let partners ← (CheckedIsolatedParallelNumericDirectRun.partnerEnvironments step.joins preliminary
-      target.environment key).mapError .execution
+      target.environment key held).mapError .execution
     let context := step.instanceContext document world partners target.environment
     let guardContext : ParallelNumericGuardContext := {
       joinedRead := context.read, ordinary := document.parallelGuardContextAt target.environment

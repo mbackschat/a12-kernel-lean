@@ -103,6 +103,11 @@ def execute (step : CheckedParallelNumericStep model) (document : CheckedDocumen
   let preliminary ← (document.applySelectedFullIndexPreliminary selected).mapError .preliminary
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage
     step.primary.join ((step.operandRoutes.drop 1).map (·.join)) preliminary).mapError .execution
+  -- Every target row asks its join columns, which the rows under one parent share (2026-11-27).
+  let held := HeldIndexColumns.hold preliminary
+    (step.primary.groups.leftGroup :: step.operandRoutes.flatMap fun route =>
+      [route.groups.rightGroup, route.join.groups.rightGroup]).eraseDups
+    (targets.map (·.environment))
   targets.mapM fun target => do
     if target.overLimit then
       pure { address := target.address, outcome := .noValue }
@@ -112,10 +117,11 @@ def execute (step : CheckedParallelNumericStep model) (document : CheckedDocumen
       match step with
       | .single operation =>
           (operation.executeTargetWith preliminary document.read document.parallelGuardContextAt
-            target.environment target.address).mapError .execution
+            target.environment target.address held).mapError .execution
       | .alternatives table =>
-          (table.executeTargetWith preliminary document.read document.parallelGuardContextAt target).mapError .execution
-      | .mixed table => (table.executeTarget preliminary document target).mapError .execution
+          (table.executeTargetWith preliminary document.read document.parallelGuardContextAt target held).mapError
+            .execution
+      | .mixed table => (table.executeTarget preliminary document target held).mapError .execution
 
 end CheckedParallelNumericStep
 end A12Kernel

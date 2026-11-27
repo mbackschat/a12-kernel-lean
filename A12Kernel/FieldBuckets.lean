@@ -276,4 +276,26 @@ theorem eraseDupsSlotted_eq [BEq α] [LawfulBEq α] (slotKey : α → Nat) (xs :
   intro x _
   simp [Array.getD_eq_getD_getElem?, Nat.mod_lt _ (Nat.succ_pos xs.length)]
 
+
+/-- `xs` filed by `slotKey` of `key`, for a caller asking many keys for their first element. -/
+structure FirstByKey (κ α : Type) where
+  key : α → κ
+  slotKey : κ → Nat
+  slots : Nat
+  table : Array (List α)
+
+def FirstByKey.of (slotKey : κ → Nat) (key : α → κ) (xs : List α) : FirstByKey κ α :=
+  ⟨key, slotKey, xs.length + 1, slotted (xs.length + 1) (fun x => slotKey (key x)) xs⟩
+
+/-- The first element whose key is `wanted`, searched in its slot only. -/
+def FirstByKey.find? [BEq κ] (filed : FirstByKey κ α) (wanted : κ) : Option α :=
+  (filed.table.getD (filed.slotKey wanted % filed.slots) []).find? (filed.key · == wanted)
+
+theorem FirstByKey.find?_of [BEq κ] [LawfulBEq κ] (slotKey : κ → Nat) (key : α → κ) (xs : List α) (wanted : κ) :
+    (FirstByKey.of slotKey key xs).find? wanted = xs.find? (key · == wanted) := by
+  unfold FirstByKey.of FirstByKey.find?
+  dsimp only
+  rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
+    (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
+
 end A12Kernel

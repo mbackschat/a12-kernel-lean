@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ParallelNumericOperand
+public import A12Kernel.Elaboration.HeldIndexColumns
 
 public section
 
@@ -148,13 +149,12 @@ private def operandCellsForRoute
     (declarations : List FlatFieldDecl)
     (preliminary : CheckedIndexPreliminary model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (targetEnvironment : Env) (key : SemanticIndexKey) :
+    (targetEnvironment : Env) (key : SemanticIndexKey) (held : HeldIndexColumns preliminary) :
     Except ExecutionError (List (FieldId × CheckedCell)) := do
-  let operandColumn ←
-    preliminary.resolveIndexColumn
-      route.groups.rightGroup targetEnvironment
+  let operandEntry ←
+    held.entryForKey route.groups.rightGroup targetEnvironment key
       |>.mapError (ExecutionError.indexColumn .operand)
-  match operandColumn.entries.find? fun entry => entry.key == key with
+  match operandEntry with
   | none =>
       pure (declarations.map fun declaration =>
         (declaration.id,
@@ -173,13 +173,14 @@ private def operandCellsForRoute
 /-- The row each route's partner group binds at one target key, for a guard part read at that row:
 the matched row, or a key-only row when the key matches none. A group with neither has no entry. -/
 def partnerEnvironments (joins : List (CheckedParallelTargetJoin model))
-    (preliminary : CheckedIndexPreliminary model) (targetEnvironment : Env) (key : SemanticIndexKey) :
+    (preliminary : CheckedIndexPreliminary model) (targetEnvironment : Env) (key : SemanticIndexKey)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except ExecutionError (List (GroupPath × Env)) := do
   let found ← joins.mapM fun join => do
     let group : RepeatableGroupDecl := join.groups.rightGroup
-    let column ← preliminary.resolveIndexColumn group targetEnvironment
+    let entry ← held.entryForKey group targetEnvironment key
       |>.mapError (ExecutionError.indexColumn .operand)
-    pure <| (group.path, ·) <$> match column.entries.find? (·.key == key) with
+    pure <| (group.path, ·) <$> match entry with
       | some entry => some entry.environment
       | none => preliminary.base.keyOnlyEnvironment? targetEnvironment group
   pure found.reduceOption
@@ -201,7 +202,8 @@ def operandCellsWith
     (checked : CheckedIsolatedParallelNumericDirectRun model)
     (preliminary : CheckedIndexPreliminary model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (targetEnvironment : Env) (key : SemanticIndexKey) :
+    (targetEnvironment : Env) (key : SemanticIndexKey)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except ExecutionError (List (FieldId × CheckedCell)) := do
   let guardDeclarations :=
     (parallelNumericGuardFields checked.precondition).filterMap fun field =>
@@ -222,7 +224,7 @@ def operandCellsWith
   let nested ← checked.operandRoutes.mapM fun route => do
     let owned := declarations.filter fun declaration => !bound declaration &&
       (route.admitsExpressionDeclaration declaration || route.join.admitsGuardField declaration.id)
-    operandCellsForRoute route owned preliminary read targetEnvironment key
+    operandCellsForRoute route owned preliminary read targetEnvironment key held
   pure (boundCells ++ nested.flatten)
 
 /-- Preserve the isolated-run entry point by reading carriers from the immutable preliminary document. -/
@@ -238,26 +240,24 @@ def operandCells
 def joinTargetKeyFor
     (join : CheckedParallelTargetJoin model)
     (preliminary : CheckedIndexPreliminary model)
-    (targetEnvironment : Env) (address : CellAddr) :
+    (targetEnvironment : Env) (address : CellAddr)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except ExecutionError SemanticIndexKey := do
-  let targetColumn ←
-    preliminary.resolveIndexColumn
-      join.groups.leftGroup targetEnvironment
-      |>.mapError (ExecutionError.indexColumn .target)
   -- A target below its joined group joins the key of the joined row holding it.
-  let joinedScope := model.repeatableScopeForGroupPath join.groups.leftGroup.path
-  let targetJoined := (targetEnvironment.pathForScope joinedScope).toOption
-  match targetColumn.entries.find? fun entry =>
-      targetJoined.isSome && (entry.environment.pathForScope joinedScope).toOption == targetJoined with
+  let targetJoined := (targetEnvironment.pathForScope (join.groups.leftGroup.rowScope model)).toOption
+  let found ← held.entryAtRow join.groups.leftGroup targetEnvironment targetJoined
+    |>.mapError (ExecutionError.indexColumn .target)
+  match found with
   | some entry => pure entry.key
   | none => throw (.missingTargetIndex address)
 
 def targetKeyFor
     (checked : CheckedIsolatedParallelNumericDirectRun model)
     (preliminary : CheckedIndexPreliminary model)
-    (targetEnvironment : Env) (address : CellAddr) :
+    (targetEnvironment : Env) (address : CellAddr)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except ExecutionError SemanticIndexKey :=
-  joinTargetKeyFor checked.route.join preliminary targetEnvironment address
+  joinTargetKeyFor checked.route.join preliminary targetEnvironment address held
 
 /-- Evaluate an already-selected checked operation against one addressed carrier context. Guard selection remains with the caller, allowing both the singleton run and a wider first-selected table to share target semantics without inspecting outcomes to recover selection. -/
 def evaluateSelected
@@ -281,11 +281,12 @@ def executeTargetWith
     (preliminary : CheckedIndexPreliminary model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
     (ordinaryAt : Env → NumericComputationEvaluationContext)
-    (targetEnvironment : Env) (address : CellAddr) :
+    (targetEnvironment : Env) (address : CellAddr)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
     Except ExecutionError ParallelNumericDirectOutcome := do
-  let key ← checked.targetKeyFor preliminary targetEnvironment address
-  let cells ← checked.operandCellsWith preliminary read targetEnvironment key
-  let partners ← partnerEnvironments (checked.operandRoutes.map (·.join)) preliminary targetEnvironment key
+  let key ← checked.targetKeyFor preliminary targetEnvironment address held
+  let cells ← checked.operandCellsWith preliminary read targetEnvironment key held
+  let partners ← partnerEnvironments (checked.operandRoutes.map (·.join)) preliminary targetEnvironment key held
   let guardContext := guardContextAt cells partners ordinaryAt targetEnvironment
   let guardResult ← match checked.precondition with
     | none => pure ComputationConditionResult.holds

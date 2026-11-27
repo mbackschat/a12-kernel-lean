@@ -181,6 +181,7 @@ public import A12Kernel.Elaboration.ComputationCondition
 public import A12Kernel.Elaboration.CheckedGroupPresence
 public import A12Kernel.Elaboration.CheckedIndexPreliminary
 public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.HeldIndexColumns
 public import A12Kernel.Elaboration.ParallelComputationClearing
 public import A12Kernel.Elaboration.ParallelComputationClearingApplication
 public import A12Kernel.Elaboration.ParallelInstanceView

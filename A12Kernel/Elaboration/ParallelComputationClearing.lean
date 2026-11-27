@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.CheckedIndexColumn
+public import A12Kernel.Elaboration.HeldIndexColumns
 public import A12Kernel.Elaboration.NumericComputation.SourceTarget
 public import A12Kernel.Semantics.ParallelComputationClearing
 
@@ -151,6 +152,33 @@ def invalidIndexMarks (join : CheckedParallelTargetJoin model)
       column.unavailableKey targetEnvironment
         |>.mapError ParallelComputationMarkingError.targetEnvironment
   pure (candidates.filterMap id).eraseDups
+
+/-- `invalidIndexMarks` with the target rows' columns resolved once per parent row: each row resolved its
+column again, so marking grew with a join's rows squared (2026-11-27). -/
+def invalidIndexMarksFast (join : CheckedParallelTargetJoin model)
+    (preliminary : CheckedIndexPreliminary model)
+    (side : ParallelComputationIndexSide) :
+    Except ParallelComputationMarkingError
+      (List (ParallelComputationMark (join.markPlanFor side))) := do
+  let targetEnvironments ←
+    join.targetEnvironments preliminary.base
+      |>.mapError .targetRows
+  let group := match side with
+    | .target => join.groups.leftGroup
+    | .operand => join.groups.rightGroup
+  let held := HeldIndexColumns.hold preliminary [group] targetEnvironments
+  let candidates ← targetEnvironments.mapM fun targetEnvironment => do
+    let column ←
+      held.column group targetEnvironment
+        |>.mapError ParallelComputationMarkingError.indexColumn
+    (join.markPlanFor side).markForUnavailable
+      column.unavailableKey targetEnvironment
+        |>.mapError ParallelComputationMarkingError.targetEnvironment
+  pure (candidates.filterMap id).eraseDups
+
+@[csimp] theorem invalidIndexMarks_eq_fast : @invalidIndexMarks = @invalidIndexMarksFast := by
+  funext model join preliminary side
+  cases side <;> simp only [invalidIndexMarks, invalidIndexMarksFast, HeldIndexColumns.column_eq]
 
 /-- Classify one already-enumerated target list against already-derived marks from both checked sides. This is the shared coverage crossing used by execution and public clearing. -/
 def targetCoverageWithMarks

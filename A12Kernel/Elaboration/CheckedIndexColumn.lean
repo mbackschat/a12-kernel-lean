@@ -557,6 +557,17 @@ def resolveIndexColumn (preliminary : CheckedIndexPreliminary model)
     Except CheckedIndexColumnError (ResolvedCheckedIndexColumn model) :=
   preliminary.resolveIndexColumnAt group outer.pathForScope includeAddress
 
+/-- A repeatable group's column reads only the enclosing row `outer` binds, so rows under one parent share
+it. -/
+theorem resolveIndexColumn_parent (preliminary : CheckedIndexPreliminary model)
+    (group : RepeatableGroupDecl) (outer : Env) (parent : List Nat)
+    (enclosing : outer.pathForScope (model.repeatableScopeForGroupPath group.path).dropLast = .ok parent) :
+    preliminary.resolveIndexColumn (.repeatable group) outer =
+      preliminary.resolveIndexColumnAt (.repeatable group) (fun _ => .ok parent) := by
+  unfold CheckedIndexPreliminary.resolveIndexColumn CheckedIndexPreliminary.resolveIndexColumnAt
+  simp only [SemanticIndexGroup.level?, SemanticIndexGroup.path, enclosing]
+  rfl
+
 /-- One-sided frames use the shared declared-product/occupied-prefix validation domain. The parallel key slot contributes no numeric bound. Empty declared frames can still join keys supplied by the other side (partial-parallel frame controls, 2026-10-10). -/
 def resolveCheckedParallelFrameEnvironments
     (preliminary : CheckedIndexPreliminary model)

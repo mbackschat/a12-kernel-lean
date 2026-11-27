@@ -20,7 +20,7 @@ and planning its computations and checking its rules; per document, the computat
 channel and full validation's acceptance. A separate model, `selectedModel`, grows a document's rows
 under one rule whose error placement resolves an index key per firing, and `columnModel` grows the indexed
 rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a Number and a String
-computation read a key from, and `starModel` grows the parents a rule reads
+computation read a key from and the rows two computations copy a joined row into, and `starModel` grows the parents a rule reads
 the rows below through a star. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
@@ -198,17 +198,25 @@ def keyedRowsModel (rows : Nat) : String :=
       ("Group", Json.mkObj ([("repeatability", toJson rows)] ++ members ++ [("elements", Json.arr elements.toArray)]))]
   modelOf [group "L" [("indexFieldName", "K")] [field "/P/L" "K", field "/P/L" "V", stringField "/P/L" "W"],
     group "R" [] [field "/P/R" "X", field "/P/R" "Z", computation "/P/R" "ZComp" "Z" [(none, "[../L/V For X] + 1")],
-      stringField "/P/R" "S", computation "/P/R" "SComp" "S" [(none, "[../L/W For X]")]]]
+      stringField "/P/R" "S", computation "/P/R" "SComp" "S" [(none, "[../L/W For X]")]],
+    group "D" [("indexFieldName", "J")] [field "/P/D" "J", stringField "/P/D" "Label", field "/P/D" "N"],
+    group "Q" [("indexFieldName", "J")] [field "/P/Q" "J", stringField "/P/Q" "T",
+      computation "/P/Q" "TComp" "T" [(none, "[/P/D/Label]")], field "/P/Q" "U",
+      computation "/P/Q" "UComp" "U" [(none, "[/P/D/N] + 1")]]]
 
 /-- A Number and a String row computation, each reading a key through the indexed column from each of `rows`
-rows: whether they plan and run. Each read derived the index preliminary and built the column, so the run grew
-with the rows squared (2026-11-27); the String one runs as a row step, which projected the column per read
-(98 to 5343 ms from 25 to 200 rows, 2026-11-27). -/
+rows, and a String and a Number computation in each of `rows` rows copying the row of a parallel group their
+key joins: whether they plan and run. Each keyed read derived the index preliminary and built the column, so
+the run grew with the rows squared (2026-11-27); the String one runs as a row step, which projected the column
+per read (98 to 5343 ms from 25 to 200 rows, 2026-11-27); each joined target resolved its join columns again
+(71 to 3634 and 93 to 5612 ms, 2026-11-27). -/
 def keyedRowsRun (rows : Nat) : Bool :=
   let document := Json.mkObj [("P", Json.mkObj [
     ("L", Json.arr ((List.range rows).map fun i =>
       Json.mkObj [("K", (i + 1 : Nat)), ("V", (i : Nat)), ("W", s!"w{i}")]).toArray),
-    ("R", Json.arr ((List.range rows).map fun i => Json.mkObj [("X", (i + 1 : Nat))]).toArray)])]
+    ("R", Json.arr ((List.range rows).map fun i => Json.mkObj [("X", (i + 1 : Nat))]).toArray),
+    ("D", Json.arr ((List.range rows).map fun i => Json.mkObj [("J", (i + 1 : Nat)), ("Label", s!"d{i}"), ("N", (i : Nat))]).toArray),
+    ("Q", Json.arr ((List.range rows).map fun i => Json.mkObj [("J", (i + 1 : Nat))]).toArray)])]
   match (parseModelJson (keyedRowsModel rows)).bind (readModel ·) with
   | .ok dm => ((planned? dm fixedWorld).bind fun planned => leanOutcomesPlanned dm planned document).isSome
   | .error _ => false
