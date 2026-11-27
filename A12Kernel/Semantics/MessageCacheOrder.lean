@@ -262,8 +262,11 @@ theorem messageCacheCapacitiesFast_eq (population : List MessageCachePopulationE
     · next same => subst same; exact peakFrom_eq population (by decide)
     · rfl
 
-/-- The slot key of an association's level and parent. -/
-def messageAssociationSlot (group : RepeatableLevel) (parent : List Nat) : Nat := (hash (group, parent)).toNat
+/-- The slot key of an association's level, parent and key. The key is part of it: filed by level and parent
+alone, N keyed siblings under one parent shared a slot, so each lookup scanned all N and a document's
+lookups cost N² (found by reading the code, /simplify of 2026-11-17). -/
+def messageAssociationSlot (group : RepeatableLevel) (parent : List Nat) (key : SemanticIndexKey) : Nat :=
+  (hash (group, parent, key.slotKey)).toNat
 
 /-- A derived context's population, its row order and its defaults, with what every lookup reads of them:
 the capacity envelope, the occupancy of the 64 buckets, and the associations and defaults filed by level
@@ -280,9 +283,11 @@ structure PreparedMessagePopulation where
   slots_pos : 0 < slots
   associations : Array (List (UInt32 × MessageIndexInsertion))
   associations_eq : associations =
-    slotted slots (fun entry => messageAssociationSlot entry.2.group entry.2.parentPath) (messageCacheIndexed population)
+    slotted slots (fun entry => messageAssociationSlot entry.2.group entry.2.parentPath entry.2.key)
+      (messageCacheIndexed population)
   defaultsAt : Array (List MessageIndexInsertion)
-  defaultsAt_eq : defaultsAt = slotted slots (fun entry => messageAssociationSlot entry.group entry.parentPath) defaults
+  defaultsAt_eq : defaultsAt =
+    slotted slots (fun entry => messageAssociationSlot entry.group entry.parentPath entry.key) defaults
 
 def PreparedMessagePopulation.of (population : List MessageCachePopulationEntry) (rowOrder : MessageCacheRowOrder)
     (defaults : List MessageIndexInsertion) : PreparedMessagePopulation :=
@@ -292,10 +297,10 @@ def PreparedMessagePopulation.of (population : List MessageCachePopulationEntry)
     capacities_eq := messageCacheCapacitiesFast_eq population
     counts64 := messageCacheBucketCounts population 64, counts64_eq := rfl
     slots, slots_pos := Nat.succ_pos _
-    associations := slotted slots (fun entry => messageAssociationSlot entry.2.group entry.2.parentPath)
+    associations := slotted slots (fun entry => messageAssociationSlot entry.2.group entry.2.parentPath entry.2.key)
       (messageCacheIndexed population)
     associations_eq := rfl
-    defaultsAt := slotted slots (fun entry => messageAssociationSlot entry.group entry.parentPath) defaults
+    defaultsAt := slotted slots (fun entry => messageAssociationSlot entry.group entry.parentPath entry.key) defaults
     defaultsAt_eq := rfl }
 
 /-- `MessageIndexContext.lookup` of the derived context, reading the prepared tables. -/
@@ -304,7 +309,7 @@ def PreparedMessagePopulation.lookup (prepared : PreparedMessagePopulation) (gro
     Except MessageCacheOrderError MessageRepetitionCoordinate := do
   let some key := key | return .unknown
   if key == .text "" then return .unknown
-  let slot := messageAssociationSlot group parentPath % prepared.slots
+  let slot := messageAssociationSlot group parentPath key % prepared.slots
   let named (association : MessageIndexInsertion) :=
     association.group == group && association.parentPath == parentPath && association.key == key
   match ({ insertions := (prepared.defaultsAt.getD slot []).filter named } : MessageIndexCache).lookup
@@ -355,15 +360,15 @@ theorem PreparedMessagePopulation.lookup_eq (prepared : PreparedMessagePopulatio
   | some key =>
       have agrees (target : List Nat) : ∀ entry : MessageIndexInsertion,
           (entry.group == group && entry.parentPath == target && entry.key == key) = true →
-            messageAssociationSlot entry.group entry.parentPath = messageAssociationSlot group target := by
+            messageAssociationSlot entry.group entry.parentPath entry.key = messageAssociationSlot group target key := by
         intro entry same
         simp only [Bool.and_eq_true, beq_iff_eq] at same
-        rw [same.1.1, same.1.2]
+        rw [same.1.1, same.1.2, same.2]
       have defaults := slotted_filter (fun entry : MessageIndexInsertion =>
-          messageAssociationSlot entry.group entry.parentPath) _ _ prepared.slots_pos (agrees parentPath)
+          messageAssociationSlot entry.group entry.parentPath entry.key) _ _ prepared.slots_pos (agrees parentPath)
         prepared.defaults
       have associations := slotted_filter (fun entry : UInt32 × MessageIndexInsertion =>
-          messageAssociationSlot entry.2.group entry.2.parentPath)
+          messageAssociationSlot entry.2.group entry.2.parentPath entry.2.key)
         (fun entry => entry.2.group == group && entry.2.parentPath == parentPath && entry.2.key == key)
         _ prepared.slots_pos (fun entry same => agrees parentPath entry.2 same) (messageCacheIndexed prepared.population)
       have occupancy : (fun hash => prepared.counts64.getD (messageCacheBucket 64 hash) 0) =
