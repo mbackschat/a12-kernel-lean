@@ -46,6 +46,11 @@ namespace CheckedDocument.AgreeOn
 
 variable {visible : FieldId → Bool} {first second : CheckedDocument model}
 
+/-- Agreement on the fields `visible` selects holds on any narrower selection. -/
+theorem mono (agree : AgreeOn visible first second) {narrower : FieldId → Bool}
+    (within : ∀ field, narrower field = true → visible field = true) : AgreeOn narrower first second :=
+  ⟨agree.1, fun address shown => agree.2 address (within _ shown)⟩
+
 theorem hasRow (agree : AgreeOn visible first second) : first.hasRow = second.hasRow := by
   funext row
   simp only [CheckedDocument.hasRow, agree.1]

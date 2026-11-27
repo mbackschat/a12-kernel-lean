@@ -319,7 +319,7 @@ def evaluate (construction : CheckedDateRangeConstruction model)
   let context := input.computationContextAt []
   construction.evaluateWith phase
     (fun field => (input.read { field, path := [] }).mapError .document)
-    (fun source => (source.observeColumnWith phase (input.validationColumnReader selected)
+    (fun source => (source.observeColumnWith phase (input.heldColumnReader selected)
       [] context.read context.storedText).mapError .addressing)
 
 end CheckedDateRangeConstruction

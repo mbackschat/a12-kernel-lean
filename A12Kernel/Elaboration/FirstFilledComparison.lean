@@ -308,7 +308,7 @@ private def scanTypedFirstFilled (document : CheckedDocument model) (outer : Env
         | .keyed source => do
             let context := document.computationContextAt outer
             let selection ← source.selectWith document.source.toDocument .validation
-              (document.validationColumnReader selected)
+              (document.heldColumnReader selected)
               outer context.read context.storedText
             let cells ← source.observationsWith .validation document.source.toDocument selection document.computationFillContext.read
             let emptyPrefix ← (match selection with

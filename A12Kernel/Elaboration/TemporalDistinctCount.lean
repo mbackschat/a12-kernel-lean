@@ -542,7 +542,7 @@ def evaluate (operation : CheckedTemporalDistinctCountRun model)
     | .selected source _ | .slot (.selected source _) =>
         source.sideWith .validation document.source.toDocument outer (document.computationContextAt outer).read
           (document.computationContextAt outer).storedText document.computationFillContext.read document.storedTextIn
-          (document.validationColumnReader selected)
+          (document.heldColumnReader selected)
           (fun field cell _ => pure (temporalDistinctCountCell .validation field.components model.baseYear operation.arm cell))
     | _ =>
         let core ← operand.resolveDistinctCountCore (world := world) document outer

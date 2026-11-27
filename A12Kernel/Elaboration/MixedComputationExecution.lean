@@ -9,11 +9,13 @@ public section
 
 A run's steps each read their own view of the input: the targets completed so far placed, the others hidden.
 Their keyed reads of a repeatable group's index field read the input's selected preliminary, derived once per
-run, wherever the plan allows it (`CheckedMixedComputationPlan.sharesIndexColumns`) and no completed step has
-placed an index field: the views then agree with the input on every repeatable index field, so each derives
-the same column (`CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary`). Derived per step, each keyed
-read cost the whole document, and a run reading a key per step grew with its steps squared (scaling guard
-`compute`, 2026-11-17). -/
+run, wherever the plan allows it (`CheckedMixedComputationPlan.sharesIndexColumns`) and every completed step
+has placed only targets: the views then agree with the input on every field no step targets, which includes
+every repeatable index field, so each derives the same column
+(`CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary`). Derived per step, each keyed read cost the whole
+document, and a run reading a key per step grew with its steps squared (scaling guard `compute`, 2026-11-17).
+A keyed read of an untargeted field likewise takes the column lookup the input's selected preliminaries hold
+for the reading row's parent, built once per run. -/
 
 namespace A12Kernel
 
@@ -25,8 +27,8 @@ private theorem executeStep_selected (plan : CheckedMixedComputationPlan model c
     (step : MixedComputationStep model compilePattern) :
     plan.executeStep world patterns input state selected step =
       plan.executeStep world patterns input state (.direct _) step := by
-  cases step <;> simp only [executeStep, CheckedRepeatableNumberPlan.executeFixed_selected,
-    CheckedRepeatableNumberPlan.executeRows_selected, CheckedDocument.resolveSemanticIndexColumnWith_selected]
+  cases step <;> simp only [executeStep, CheckedDocument.heldColumnReader_eq,
+    CheckedDocument.resolveSemanticIndexColumnWith_selected]
 
 /-- A step only adds placements: each completed placement stays. -/
 private theorem executeStep_extends (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
@@ -40,21 +42,42 @@ private theorem executeStep_extends (plan : CheckedMixedComputationPlan model co
       | exact ⟨[_], [], rfl, rfl⟩
       | exact ⟨[], _, rfl, rfl⟩
 
-private theorem agreeOn_documentFor (plan : CheckedMixedComputationPlan model compilePattern)
-    (input : CheckedDocument model) (state : MixedComputationState) (sharing : plan.sharesIndexColumns = true)
-    (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, model.repeatableIndexField placement.address.field = false) :
-    (plan.filterInput input).AgreeOn model.repeatableIndexField (plan.documentFor state input) := by
-  rw [plan.sharesIndexColumns_eq, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at sharing
+private theorem targeted (plan : CheckedMixedComputationPlan model compilePattern) (field : FieldId)
+    (member : field ∈ plan.targetFields) : plan.targetSet.contains field = true := by
+  rw [plan.targetSet_eq, KeySet.contains_of]
+  simpa [targetFields] using member
+
+/-- Every step's view agrees with the input on each field no step targets, while every placement so far is
+a target's. -/
+private theorem agreeOn_untargeted (plan : CheckedMixedComputationPlan model compilePattern)
+    (input : CheckedDocument model) (state : MixedComputationState)
+    (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true) :
+    (plan.filterInput input).AgreeOn (fun field => !plan.targetSet.contains field) (plan.documentFor state input) := by
   apply CheckedDocument.agreeOn_overlayCells
   · intro field member
-    obtain ⟨step, authored, same⟩ := List.mem_map.mp member
-    have := sharing.2 step authored
-    rw [plan.indexFields.property, same] at this
-    simpa using this
+    simp [targeted plan field member]
   · intro placement member
-    apply clean
-    simp only [MixedComputationState.fixed, MixedComputationState.rows, List.mem_append, List.mem_reverse] at member ⊢
-    exact member
+    have placed := clean placement (by
+      simp only [MixedComputationState.fixed, MixedComputationState.rows, List.mem_append, List.mem_reverse] at member ⊢
+      exact member)
+    simp [placed]
+
+private theorem agreeOn_documentFor (plan : CheckedMixedComputationPlan model compilePattern)
+    (input : CheckedDocument model) (state : MixedComputationState) (sharing : plan.sharesIndexColumns = true)
+    (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true) :
+    (plan.filterInput input).AgreeOn model.repeatableIndexField (plan.documentFor state input) := by
+  rw [plan.sharesIndexColumns_eq, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at sharing
+  apply (agreeOn_untargeted plan input state clean).mono
+  intro field repeatable
+  cases targetedField : plan.targetSet.contains field with
+  | false => rfl
+  | true =>
+      rw [plan.targetSet_eq, KeySet.contains_of] at targetedField
+      obtain ⟨step, authored, same⟩ : ∃ step ∈ plan.authored, step.targetField = field := by
+        simpa using targetedField
+      have := sharing.2 step authored
+      rw [plan.indexFields.property, same, repeatable] at this
+      exact absurd rfl this
 
 private theorem nominated_of (plan : CheckedMixedComputationPlan model compilePattern)
     (sharing : plan.sharesIndexColumns = true) : model.nonrepeatableIndexFields = [] := by
@@ -78,21 +101,19 @@ private theorem clean_next (plan : CheckedMixedComputationPlan model compilePatt
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model)
     (state next : MixedComputationState) (step : MixedComputationStep model compilePattern)
     (ran : plan.executeStep world patterns input state (.direct _) step = .ok next)
-    (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, model.repeatableIndexField placement.address.field = false)
-    (fresh : (added state next).all (fun placement => !plan.indexFields.val.contains placement.address.field) = true) :
-    ∀ placement ∈ next.fixedRev ++ next.rowsRev, model.repeatableIndexField placement.address.field = false := by
+    (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true)
+    (fresh : (added state next).all (fun placement => plan.targetSet.contains placement.address.field) = true) :
+    ∀ placement ∈ next.fixedRev ++ next.rowsRev, plan.targetSet.contains placement.address.field = true := by
   obtain ⟨fixed, rows, fixedEq, rowsEq⟩ := executeStep_extends plan world patterns input state next step ran
   rw [List.all_eq_true] at fresh
   intro placement member
   have newly : ∀ placement, (placement ∈ fixed ∨ placement ∈ rows) →
-      model.repeatableIndexField placement.address.field = false := by
+      plan.targetSet.contains placement.address.field = true := by
     intro placement source
-    have kept := fresh placement (by
+    exact fresh placement (by
       rw [added_eq, fixedEq, rowsEq]
       simp only [List.length_append, Nat.add_sub_cancel, List.take_left', List.mem_append]
       exact source)
-    rw [plan.indexFields.property] at kept
-    simpa using kept
   rw [fixedEq, rowsEq] at member
   simp only [List.mem_append] at member
   rcases member with (inFixed | old) | (inRows | old)
@@ -101,25 +122,25 @@ private theorem clean_next (plan : CheckedMixedComputationPlan model compilePatt
   · exact newly _ (.inr inRows)
   · exact clean _ (List.mem_append_right _ old)
 
-/-- `executeSteps` with each step's keyed reads of a repeatable index field answered from the input's
-selected preliminaries while no completed step has placed such a field, and derived per step after one has. -/
+/-- `executeSteps` with each step's keyed reads answered from the input's selected preliminaries `held`
+while every completed step has placed only targets, and derived per step after one has not. -/
 private def runShared (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model)
     (sharing : plan.sharesIndexColumns = true)
-    (baseSelected : {get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) //
-      get = fun field => (plan.filterInput input).applySelectedFullIndexPreliminary [field]}) :
+    (held : SelectedIndexPreliminaries (plan.filterInput input)) :
     (steps : List (MixedComputationStep model compilePattern)) → (state : MixedComputationState) →
-      (∀ placement ∈ state.fixedRev ++ state.rowsRev, model.repeatableIndexField placement.address.field = false) →
+      (∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true) →
       Except MixedComputationPlanFault MixedComputationState
   | [], state, _ => pure state
   | step :: remaining, state, clean =>
       let selected := SelectedIndexPreliminaries.sharing (plan.documentFor state input) (plan.filterInput input)
-        (agreeOn_documentFor plan input state sharing clean) (nominated_of plan sharing) plan.indexFields baseSelected
+        (agreeOn_documentFor plan input state sharing clean) (nominated_of plan sharing) plan.indexFields held
+        (fun field => !plan.targetSet.contains field) (agreeOn_untargeted plan input state clean)
       match ran : plan.executeStep world patterns input state selected step with
       | .error fault => .error fault
       | .ok next =>
-          if fresh : (added state next).all (fun placement => !plan.indexFields.val.contains placement.address.field) then
-            runShared plan world patterns input sharing baseSelected remaining next
+          if fresh : (added state next).all (fun placement => plan.targetSet.contains placement.address.field) then
+            runShared plan world patterns input sharing held remaining next
               (clean_next plan world patterns input state next step
                 (by rw [← executeStep_selected plan world patterns input state selected step]; exact ran) clean fresh)
           else plan.executeSteps world patterns input remaining next
@@ -127,9 +148,8 @@ private def runShared (plan : CheckedMixedComputationPlan model compilePattern) 
 private theorem runShared_eq (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model)
     (sharing : plan.sharesIndexColumns = true)
-    (baseSelected : {get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) //
-      get = fun field => (plan.filterInput input).applySelectedFullIndexPreliminary [field]}) :
-    ∀ steps state clean, runShared plan world patterns input sharing baseSelected steps state clean =
+    (held : SelectedIndexPreliminaries (plan.filterInput input)) :
+    ∀ steps state clean, runShared plan world patterns input sharing held steps state clean =
       plan.executeSteps world patterns input steps state
   | [], _, _ => rfl
   | step :: remaining, state, clean => by
@@ -143,7 +163,7 @@ private theorem runShared_eq (plan : CheckedMixedComputationPlan model compilePa
         rw [executeStep_selected] at ran
         simp only [ran, bind, Except.bind]
         split
-        · exact runShared_eq plan world patterns input sharing baseSelected remaining next _
+        · exact runShared_eq plan world patterns input sharing held remaining next _
         · rfl
 
 /-- `executeSteps` through `runShared` where the plan allows it. -/
@@ -153,12 +173,9 @@ def executeStepsFast (plan : CheckedMixedComputationPlan model compilePattern) (
     Except MixedComputationPlanFault MixedComputationState :=
   if sharing : plan.sharesIndexColumns = true then
     if clean : (state.fixedRev ++ state.rowsRev).all
-        (fun placement => !plan.indexFields.val.contains placement.address.field) then
-      runShared plan world patterns input sharing (plan.filterInput input).selectedIndexPreliminaries steps state
-        (fun placement member => by
-          have := List.all_eq_true.mp clean placement member
-          rw [plan.indexFields.property] at this
-          simpa using this)
+        (fun placement => plan.targetSet.contains placement.address.field) then
+      runShared plan world patterns input sharing (.of (plan.filterInput input)) steps state
+        (fun placement member => List.all_eq_true.mp clean placement member)
     else plan.executeSteps world patterns input steps state
   else plan.executeSteps world patterns input steps state
 

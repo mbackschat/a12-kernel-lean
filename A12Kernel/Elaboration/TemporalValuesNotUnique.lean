@@ -456,7 +456,7 @@ def evaluateCheckedDocumentValuesNotUnique
     | .selected source _ =>
         let side ← source.sideWith .validation document.source.toDocument outer (document.computationContextAt outer).read
           (document.computationContextAt outer).storedText document.computationFillContext.read document.storedTextIn
-          (document.validationColumnReader selected)
+          (document.heldColumnReader selected)
           (fun _ cell stored => pure (storedTextIdentityCell cell stored))
         pure (scanValidationUniquenessCells side.hasHaving side.cells state)
     | _ =>

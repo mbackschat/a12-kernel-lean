@@ -185,7 +185,7 @@ def sideIn (source : CheckedSelectedNumberEntity model) (phase : Phase)
     Except CheckedAddressingError (ResolvedValueListSide .number) :=
   source.sideWith (missingStarIsOmitted := missingStarIsOmitted) phase document.source.toDocument outer (document.computationContextAt outer).read
     (document.computationContextAt outer).storedText document.computationFillContext.read
-    (document.validationColumnReader selected)
+    (document.heldColumnReader selected)
 
 def aggregateSidesIn (source : CheckedSelectedNumberEntity model) (phase : Phase)
     (document : CheckedDocument model) (outer : Env) (missingStarIsOmitted : Bool := false)
@@ -193,7 +193,7 @@ def aggregateSidesIn (source : CheckedSelectedNumberEntity model) (phase : Phase
     Except CheckedAddressingError ResolvedNumberEntityAggregateSides :=
   source.aggregateSidesWith (missingStarIsOmitted := missingStarIsOmitted) phase document.source.toDocument outer
     (document.computationContextAt outer).read (document.computationContextAt outer).storedText
-    document.computationFillContext.read (document.validationColumnReader selected)
+    document.computationFillContext.read (document.heldColumnReader selected)
 
 end CheckedSelectedNumberEntity
 

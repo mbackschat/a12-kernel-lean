@@ -119,7 +119,7 @@ def executeFixed (table : CheckedNumericComputationTable model) (world : World)
     (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
     (numberText : Env → FieldId → Option String := fun _ _ => none)
-    (selected : SelectedIndexPreliminaries input := .direct input) :
+    (indexColumn : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except RepeatableNumberPlanFault (SourcedNumericTargetOutcome CellAddr) := do
   let outcome ← supportedOutcome table <| table.evaluateIn {
       scalar := { input.computationContextAt [] with
@@ -131,7 +131,7 @@ def executeFixed (table : CheckedNumericComputationTable model) (world : World)
       filterNumberText := numberText
       starRead := cellAt input read
       starStoredText := input.storedTextWithRead read
-      indexColumn? := some (input.resolveSemanticIndexColumnWith read selected)
+      indexColumn? := some indexColumn
     }
   let target : CellAddr := { field := table.targetField, path := [] }
   pure { targetField := target, outcome, source := input.numericTargetPlacementStateAt target }
@@ -144,7 +144,7 @@ def executeRows (table : CheckedNumericComputationTable model) (world : World)
     (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
     (numberText : Env → FieldId → Option String := fun _ _ => none)
-    (selected : SelectedIndexPreliminaries input := .direct input) :
+    (indexColumn : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except RepeatableNumberPlanFault (List (SourcedNumericTargetOutcome CellAddr)) :=
   let scope := table.readingScope
   let addressAt (environment : Env) : Except RepeatableNumberPlanFault CellAddr := do
@@ -167,21 +167,9 @@ def executeRows (table : CheckedNumericComputationTable model) (world : World)
           filterNumberText := numberText
           starRead := cellAt input read
           starStoredText := input.storedTextWithRead read
-          indexColumn? := some (input.resolveSemanticIndexColumnWith read selected)
+          indexColumn? := some indexColumn
         }
       pure { targetField := target, outcome, source := input.numericTargetPlacementStateAt target })
-
-theorem executeFixed_selected (table : CheckedNumericComputationTable model) (world : World)
-    (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (numberText : Env → FieldId → Option String) (selected : SelectedIndexPreliminaries input) :
-    executeFixed table world input read numberText selected = executeFixed table world input read numberText := by
-  simp only [executeFixed, CheckedDocument.resolveSemanticIndexColumnWith_selected]
-
-theorem executeRows_selected (table : CheckedNumericComputationTable model) (world : World)
-    (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (numberText : Env → FieldId → Option String) (selected : SelectedIndexPreliminaries input) :
-    executeRows table world input read numberText selected = executeRows table world input read numberText := by
-  simp only [executeRows, CheckedDocument.resolveSemanticIndexColumnWith_selected]
 
 def executeSteps (plan : CheckedRepeatableNumberPlan model) (world : World)
     (input : CheckedDocument model) :

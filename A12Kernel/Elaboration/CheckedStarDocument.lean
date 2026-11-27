@@ -284,15 +284,16 @@ theorem resolveSemanticIndexColumnWith_selected (checked : CheckedDocument model
   unfold resolveSemanticIndexColumnWith
   simp only [semanticIndexColumnWith_selected]
 
-/-- Validation's reader, `resolveSemanticIndexColumnWith checked.read selected`, answering a keyed read's
-lookup from the selection `selected` holds for the reading row's parent, where it holds one. -/
-def validationColumnReader (checked : CheckedDocument model) (selected : SelectedIndexPreliminaries checked) :
+/-- `resolveSemanticIndexColumnWith checked.read selected` (`heldColumnReader_eq`), answering a keyed read's
+lookup from the selection `selected` holds for the reading row's parent, where it holds one, so reads under
+one parent share one column rather than each building it. -/
+def heldColumnReader (checked : CheckedDocument model) (selected : SelectedIndexPreliminaries checked) :
     SemanticIndexColumnReader where
   column := checked.semanticIndexColumnWith checked.read selected
   lookup group target outer :=
     match indexed : group.indexField, answered : selected.selecting group target outer with
     | some field, some held => do
-        let _ ← selected.get field |>.mapError .indexPreliminary
+        let _ ← selected.derives field |>.mapError .indexPreliminary
         held.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
     | _, _ => (checked.semanticIndexColumnWith checked.read selected group target outer).map (·.entryLookup)
   lookup_eq := by
@@ -301,7 +302,7 @@ def validationColumnReader (checked : CheckedDocument model) (selected : Selecte
     · rename_i field held indexed answered
       unfold semanticIndexColumnWith
       simp only [indexed]
-      rw [selected.get_eq]
+      rw [selected.derives_eq, selected.get_eq]
       dsimp only
       cases derived : checked.applySelectedFullIndexPreliminary [field] with
       | error => rfl
@@ -314,6 +315,10 @@ def validationColumnReader (checked : CheckedDocument model) (selected : Selecte
               simp only
               cases column.toSemanticIndexColumnWith _ target outer <;> rfl
     · rfl
+
+theorem heldColumnReader_eq (checked : CheckedDocument model) (selected : SelectedIndexPreliminaries checked) :
+    checked.heldColumnReader selected = checked.resolveSemanticIndexColumnWith checked.read selected :=
+  SemanticIndexColumnReader.ext_column rfl
 
 /-- Supply prepared columns without binding selected target reads to the immutable document.
 `selected` is the document's selected preliminaries, derived once when a full-validation caller holds them. -/

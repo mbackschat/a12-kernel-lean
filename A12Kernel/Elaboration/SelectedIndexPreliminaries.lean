@@ -68,6 +68,28 @@ structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
             target outer).map ResolvedSemanticIndexColumn.entryLookup := by
     intro _ _ _ _ answered; cases answered
 
+/-- Whether `field`'s preliminary derives, answered from the agreeing preliminary where one is held, since
+agreeing derivations fail alike: asking `get` derived the whole preliminary per keyed read of a computation
+run's step. -/
+def SelectedIndexPreliminaries.derives (selected : SelectedIndexPreliminaries checked) (field : FieldId) :
+    Except CheckedIndexPreliminaryError Unit :=
+  match selected.agreeing field with
+  | some result => result.map fun _ => ()
+  | none => (selected.get field).map fun _ => ()
+
+theorem SelectedIndexPreliminaries.derives_eq (selected : SelectedIndexPreliminaries checked) (field : FieldId) :
+    selected.derives field = (selected.get field).map fun _ => () := by
+  unfold derives
+  split
+  · rename_i result answered
+    have agrees := (selected.agreeing_sound field result answered).2
+    rw [selected.get_eq]
+    dsimp only
+    revert agrees
+    cases result <;> cases checked.applySelectedFullIndexPreliminary [field] <;>
+      simp [CheckedIndexPreliminary.ResultAgree, Except.map]
+  · rfl
+
 /-- The selected preliminaries derived per read, for a caller holding no document-wide set. -/
 def SelectedIndexPreliminaries.direct (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
   { get := fun field => checked.applySelectedFullIndexPreliminary [field], get_eq := rfl }
@@ -577,23 +599,63 @@ def FlatModel.repeatableIndexFieldSet (model : FlatModel) :
     simp⟩
 
 /-- The selected preliminaries of `checked`, a document agreeing with `base` on every repeatable index field,
-answering those fields from `base`'s, derived once. The other fields are derived from `checked` per read. -/
+answering those fields from `base`'s, derived once. The other fields are derived from `checked` per read. A
+keyed read of a target `visible` selects, on which the two documents also agree, takes `held`'s column lookup
+for the reading row's parent: a run's row step reading a key per row otherwise built the column per read, so
+the run grew with the rows squared (2026-11-27). Building the held lookups per step instead cost every index
+field per step, the steps times the model (scaling guard, 2026-11-27). -/
 def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
     (agree : base.AgreeOn model.repeatableIndexField checked) (nominated : model.nonrepeatableIndexFields = [])
     (indexFields : {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field})
-    (baseSelected : {get : FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) //
-      get = fun field => base.applySelectedFullIndexPreliminary [field]}) :
+    (held : SelectedIndexPreliminaries base) (visible : FieldId → Bool) (agreeVisible : base.AgreeOn visible checked) :
     SelectedIndexPreliminaries checked :=
   { get := fun field => checked.applySelectedFullIndexPreliminary [field]
     get_eq := rfl
-    agreeing := fun field => if indexFields.val.contains field then some (baseSelected.val field) else none
+    agreeing := fun field => if indexFields.val.contains field then some (held.get field) else none
     agreeing_sound := by
       intro field result answered
       split at answered
       · rename_i indexed
         cases answered
-        rw [baseSelected.property]
+        rw [held.get_eq]
         exact ⟨(indexFields.property field) ▸ indexed, agree.applySelectedFullIndexPreliminary nominated [field]⟩
+      · cases answered
+    selecting := fun group target outer =>
+      if group.indexField.all indexFields.val.contains && visible target && !(group.indexField == some target) then
+        held.selecting group target outer
+      else none
+    selecting_sound := by
+      intro group target outer result answered field own indexed derived
+      split at answered
+      · rename_i shown
+        simp only [indexed, Option.all_some, Bool.and_eq_true, Bool.not_eq_true'] at shown
+        obtain ⟨⟨contained, seen⟩, other⟩ := shown
+        have repeatable : ∀ field', group.indexField = some field' → model.repeatableIndexField field' = true := by
+          intro field' indexed'
+          rw [indexed] at indexed'
+          cases indexed'
+          rw [← indexFields.property]
+          exact contained
+        have agreed := agree.applySelectedFullIndexPreliminary nominated [field]
+        rw [derived] at agreed
+        cases baseDerived : base.applySelectedFullIndexPreliminary [field] with
+        | error failure =>
+            rw [baseDerived] at agreed
+            simp [CheckedIndexPreliminary.ResultAgree] at agreed
+        | ok basePreliminary =>
+            rw [baseDerived] at agreed
+            have agreeing : basePreliminary.AgreeOn model.repeatableIndexField own := agreed
+            rw [held.selecting_sound group target outer result answered field basePreliminary indexed baseDerived,
+              agreeing.resolveIndexColumn group outer _ repeatable]
+            cases own.resolveIndexColumn group outer with
+            | error => rfl
+            | ok column =>
+                have unindexed : ¬(group.indexField == some target) = true := by
+                  rw [indexed]; intro same; rw [same] at other; cases other
+                simp only [bind, Except.bind]
+                simp only [unindexed, Bool.false_eq_true, ↓reduceIte]
+                rw [column.toSemanticIndexColumnWith_congr target outer
+                  (fun path => agreeVisible.read { field := target, path } seen)]
       · cases answered }
 
 end A12Kernel

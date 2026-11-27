@@ -625,11 +625,13 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       -- with the original target (calendar review-control grid, 2026-10-04).
       let current := plan.documentFor state input
       if table.readingScope.isEmpty then
-        let outcome ← (CheckedRepeatableNumberPlan.executeFixed table world current current.read current.computationFillContext.numberText selected).mapError .number
+        let outcome ← (CheckedRepeatableNumberPlan.executeFixed table world current current.read current.computationFillContext.numberText
+          (current.heldColumnReader selected)).mapError .number
         let outcome := { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
         pure ((state.addFixed (numberCompletion outcome).placement).record [.number outcome])
       else
-        let outcomes ← (CheckedRepeatableNumberPlan.executeRows table world current current.read current.computationFillContext.numberText selected).mapError .number
+        let outcomes ← (CheckedRepeatableNumberPlan.executeRows table world current current.read current.computationFillContext.numberText
+          (current.heldColumnReader selected)).mapError .number
         let outcomes := outcomes.map fun outcome =>
           { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
         pure ((state.addRows (outcomes.map numberPlacement)).record (outcomes.map .number))
@@ -643,7 +645,7 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       let current := plan.documentFor state input
       let completion ← (table.evaluateCompletion patterns (plan.stringContext state input)
         (current.scalarComputationContext world)
-        (some (current.resolveSemanticIndexColumnWith current.read selected))).mapError .string
+        (some (current.heldColumnReader selected))).mapError .string
       pure ((state.addFixed (ScalarComputationCompletion.string completion).placement).record
         [.string completion.targetField completion.outcome])
   | .document step => do

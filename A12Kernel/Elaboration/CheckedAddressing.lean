@@ -117,13 +117,23 @@ def CheckedAddressingError.isFilterValueFailure : CheckedAddressingError → Boo
 
 /-- A model-independent computation context asks its checked document to resolve a column;
 the document retains index preparation and exact selected addresses. A keyed read asks only for `lookup`,
-which a reader may answer without building the column per read (`CheckedDocument.validationColumnReader`). -/
+which a reader may answer without building the column per read (`CheckedDocument.heldColumnReader`). -/
 structure SemanticIndexColumnReader where
   column : SemanticIndexGroup → FieldId → Env → Except CheckedAddressingError ResolvedSemanticIndexColumn
   lookup : SemanticIndexGroup → FieldId → Env → Except CheckedAddressingError SemanticIndexEntryLookup :=
     fun group target outer => (column group target outer).map (·.entryLookup)
   lookup_eq : ∀ group target outer, lookup group target outer = (column group target outer).map (·.entryLookup) := by
     intros; rfl
+
+/-- Two readers resolving the same columns are one reader, since `SemanticIndexColumnReader.lookup_eq` fixes each one's lookup: a caller
+may hand over a reader with cheaper lookups wherever a proof names the plain one. -/
+theorem SemanticIndexColumnReader.ext_column {a b : SemanticIndexColumnReader} (same : a.column = b.column) :
+    a = b := by
+  cases a with | mk column lookup lookup_eq =>
+  cases b with | mk column' lookup' lookup_eq' =>
+  cases same
+  have : lookup = lookup' := by funext group target outer; rw [lookup_eq, lookup_eq']
+  subst this; rfl
 
 /-- Read a certified key and target through one phase-aware selection path. The column reader
 retains current computed payloads; `spec/08` §4.2 owns per-lookup versus per-column failure. -/

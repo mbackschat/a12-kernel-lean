@@ -789,6 +789,16 @@ def toSemanticIndexColumnWith (column : ResolvedCheckedIndexColumn model)
     column.admitsSemanticKey entry.key).mapM (column.projectEntry read target declaration outer)
   pure { entries, unavailableKey := column.unavailableKey }
 
+/-- The projection reads only `target`'s cells, so readers agreeing on those project alike. -/
+theorem toSemanticIndexColumnWith_congr (column : ResolvedCheckedIndexColumn model)
+    {first second : CellAddr → Except CheckedDocumentError CheckedCell} (target : FieldId) (outer : Env)
+    (same : ∀ path, first { field := target, path } = second { field := target, path }) :
+    column.toSemanticIndexColumnWith first target outer = column.toSemanticIndexColumnWith second target outer := by
+  have project : column.projectEntry first target = column.projectEntry second target := by
+    funext declaration outer entry
+    simp only [projectEntry, same]
+  simp only [toSemanticIndexColumnWith, project]
+
 /-- The immutable validation view is the current-reader projection specialized to preliminary cells. -/
 def toSemanticIndexColumn (column : ResolvedCheckedIndexColumn model)
     (preliminary : CheckedIndexPreliminary model) (target : FieldId) (outer : Env) :

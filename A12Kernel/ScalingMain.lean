@@ -19,7 +19,8 @@ phase, 4 for a quadratic one. Each phase runs through the reader's real route: p
 and planning its computations and checking its rules; per document, the computations with their formal-error
 channel and full validation's acceptance. A separate model, `selectedModel`, grows a document's rows
 under one rule whose error placement resolves an index key per firing, and `columnModel` grows the indexed
-rows under one parent, each reading a key through their column, and `starModel` grows the parents a rule reads
+rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a
+computation reads a key from, and `starModel` grows the parents a rule reads
 the rows below through a star. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
@@ -79,9 +80,8 @@ private def block (i : Nat) : List Json :=
     rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)",
     rule "/P" s!"n{i}" s!"S{i}" s!"[L{i}/V For A] > 2 And [S{i}] > 250"]
 
-/-- The model of `size` blocks, as model JSON text. -/
-def modelText (size : Nat) : String :=
-  let elements := field "/P" "A" :: (List.range size).flatMap (block ·.succ)
+/-- A model whose root group `/P` holds `elements`, as model JSON text. -/
+private def modelOf (elements : List Json) : String :=
   (Json.mkObj [
     ("header", Json.mkObj [("id", "Scaling_DM"), ("modelType", "document"), ("modelVersion", "29.8.0"),
       ("locales", Json.arr #[Json.mkObj [("code", "en_US")]]), ("labels", Json.arr #[]),
@@ -94,6 +94,10 @@ def modelText (size : Nat) : String :=
       ("modelRoot", Json.mkObj [("rootGroups", Json.arr #[Json.mkObj [("type", "Group"), ("id", "/P"),
         ("name", "P"), ("Group", Json.mkObj [("repeatability", (1 : Nat)),
           ("elements", Json.arr elements.toArray)])]])])])]).compress
+
+/-- The model of `size` blocks, as model JSON text. -/
+def modelText (size : Nat) : String :=
+  modelOf (field "/P" "A" :: (List.range size).flatMap (block ·.succ))
 
 /-- A document filling every block's repeatable groups with two rows: the filter keeps one of the first group's,
 and the parallel rule fires on one of the keyed pairs. -/
@@ -182,6 +186,26 @@ def columnRun (rows : Nat) : Option Nat := do
   let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
   (runRuleWith fixedWorld input rule).toOption.map (·.length)
 
+/-- The `rows` phase's model: `rows` rows of `/P/R`, each computing its `Z` from the `V` its own `X` selects
+in `/P/L`, `rows` rows indexed by `K`. -/
+def keyedRowsModel (rows : Nat) : String :=
+  let group (name : String) (members : List (String × Json)) (elements : List Json) : Json :=
+    Json.mkObj [("type", "Group"), ("id", s!"/P/{name}"), ("name", name),
+      ("Group", Json.mkObj ([("repeatability", toJson rows)] ++ members ++ [("elements", Json.arr elements.toArray)]))]
+  modelOf [group "L" [("indexFieldName", "K")] [field "/P/L" "K", field "/P/L" "V"],
+    group "R" [] [field "/P/R" "X", field "/P/R" "Z", computation "/P/R" "ZComp" "Z" [(none, "[../L/V For X] + 1")]]]
+
+/-- A row computation reading a key through the indexed column from each of `rows` rows: whether it plans
+and runs. Each read derived the index preliminary and built the column, so the run grew with the rows squared
+(2026-11-27). -/
+def keyedRowsRun (rows : Nat) : Bool :=
+  let document := Json.mkObj [("P", Json.mkObj [
+    ("L", Json.arr ((List.range rows).map fun i => Json.mkObj [("K", (i + 1 : Nat)), ("V", (i : Nat))]).toArray),
+    ("R", Json.arr ((List.range rows).map fun i => Json.mkObj [("X", (i + 1 : Nat))]).toArray)])]
+  match (parseModelJson (keyedRowsModel rows)).bind (readModel ·) with
+  | .ok dm => ((planned? dm fixedWorld).bind fun planned => leanOutcomesPlanned dm planned document).isSome
+  | .error _ => false
+
 /-- A repeatable group of `parents` rows, each holding a repeatable group of two rows below it. -/
 def starModel (parents : Nat) : FlatModel := {
   fields := [
@@ -236,7 +260,8 @@ private def fastest (repeats : Nat) (input : α) (run : α → IO Bool) : IO Flo
 
 /-- Each phase's time at `size`: per model, reading, lowering and planning the computations, and checking
 the rules; per document, the computations, full validation, the key-selected rule over `size` rows, the
-column read from each of `size / 4` rows under one parent, and the star reads below `size` parents. -/
+column read from each of `size / 4` rows under one parent, a row computation's keyed read from each of
+`size / 4` rows, and the star reads below `size` parents. -/
 def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let text := modelText size
   let doc := document size
@@ -251,9 +276,10 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let validate ← fastest repeats doc fun doc => pure (acceptance.full doc).isSome
   let selected ← fastest repeats size fun size => pure (selectedRun size == some size)
   let column ← fastest repeats (size / 4) fun rows => pure (columnRun rows == some rows)
+  let keyedRows ← fastest repeats (size / 4) fun rows => pure (keyedRowsRun rows)
   let star ← fastest repeats size fun size => pure (starRuns size)
   pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate),
-    ("selected", selected), ("column", column), ("star", star)]
+    ("selected", selected), ("column", column), ("rows", keyedRows), ("star", star)]
 
 /-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
 def ratioBound : Float := 2.5
@@ -298,6 +324,7 @@ def phaseOnce (phase : String) (size : Nat) : Option Bool :=
         acceptance.full (document size)).isSome
     | "selected" => some (selectedRun size == some size)
     | "column" => some (columnRun (size / 4) == some (size / 4))
+    | "rows" => some (keyedRowsRun (size / 4))
     | "star" => some (starRuns size)
     | _ => none
 

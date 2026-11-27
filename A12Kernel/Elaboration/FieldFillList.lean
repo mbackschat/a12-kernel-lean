@@ -167,7 +167,7 @@ private def keyedValidationSelection (source : CheckedKeyedEntityExtent model)
     (selected : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (CellObservation Env) :=
   source.selectWith document.source.toDocument .validation
-    (document.validationColumnReader selected) outer
+    (document.heldColumnReader selected) outer
     (document.computationContextAt outer).read (document.computationContextAt outer).storedText
 
 @[no_expose] def observations (document : CheckedDocument model) (outer : Env)
