@@ -205,12 +205,9 @@ private def filterModels : List (String × String) := [
   ("SFiltC", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFiltC.json"),
   ("SFiltE", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/SFiltE.json")]
 
-private def remainingCheck : String :=
-  include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/model-check.json"
-
-/-- The 31.3.1 model check's codes per model. -/
-private def kernelClasses : Option (List (String × List String)) := do
-  let checks ← ((Json.parse remainingCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
+/-- A capture's 31.3.1 model check codes per model. -/
+private def kernelClasses (check : String) : Option (List (String × List String)) := do
+  let checks ← ((Json.parse check).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
   checks.toList.mapM fun check => do
     let model ← (check.getObjValAs? String "model").toOption
     let codes ← (check.getObjValAs? (Array String) "codes").toOption
@@ -218,9 +215,8 @@ private def kernelClasses : Option (List (String × List String)) := do
 
 /-- Lean's static classes of each model's one rule, `[]` when admitted; a refusal the Kernel has no class for keeps
 its detail, so it never reads as an admission. -/
-private def leanClasses : Option (List (String × List String)) :=
-  let admitted : List (String × String) := remaining.map fun entry => (entry.1, entry.2.model)
-  (admitted ++ filterModels).mapM fun (name, text) => do
+private def leanClasses (models : List (String × String)) : Option (List (String × List String)) :=
+  models.mapM fun (name, text) => do
     let dm ← ((parseModelJson text).bind (readModel ·)).toOption
     let language ← Language.ofCode? dm.conditionLanguage
     let rule ← dm.rules.head?
@@ -228,13 +224,75 @@ private def leanClasses : Option (List (String × List String)) :=
       | .ok _ => []
       | .error refusal => if refusal.kernelClasses.isEmpty then [refusal.detail] else refusal.kernelClasses)
 
+/-- The number of models checked, whether Lean names each one's classes in the model check's order, and the
+models refused. -/
+private def classesAgree (check : String) (admitted : List (String × Capture)) (refused : List (String × String)) :
+    Option (Nat × Bool × List String) := do
+  let kernel ← kernelClasses check
+  let lean ← leanClasses (admitted.map (fun entry => (entry.1, entry.2.model)) ++ refused)
+  pure (kernel.length, kernel.length == lean.length && (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc,
+    (kernel.filter (!·.2.isEmpty)).map (·.1))
+
 /-- Every model has the model check's classes: the five controls admitted, the four filters refused. -/
-example : (do
-    let kernel ← kernelClasses
-    let lean ← leanClasses
-    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc,
-      (kernel.filter (!·.2.isEmpty)).map (·.1))) =
+example : classesAgree
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/model-check.json")
+      remaining filterModels =
     some (9, true, ["SFilt", "SFiltA", "SFiltC", "SFiltE"]) := by
+  native_decide
+
+/-! ## Group presence below a key
+
+The [keyed-group controls](../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/MANIFEST.sha256)
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-groups)) read `Items` below
+`Rows` keyed `"A"`, over a row whose `Items` holds a filled `N` and one whose `Items` is absent:
+
+| Control | Mechanism | Accepted under the partial call |
+|---|---|---|
+| GAtl | `AtLeastOneGroupFilled` over the selected row's `Items` | wherever the call covers no filled slot of the selected row beside its key |
+| GNo | `NoGroupFilled` over the selected row's `Items` | wherever a declared slot of the selected row, or its key, stays uncovered |
+| GNoMiss | `NoGroupFilled` below a key selecting no row | everything but the key and list wildcards, or the group: concrete coverage of row 1 does not replace the wildcard |
+
+`NumberOfFilledGroups` over the same keyed operand is refused `MVK_SEMANTIC_INDEX_NOT_ALLOWED`. -/
+
+private def groups : List (String × Capture) := [
+  ("GAtl",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/GAtl.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/request-GAtl.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/artifact-GAtl.json" }),
+  ("GNo",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/GNo.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/request-GNo.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/artifact-GNo.json" }),
+  ("GNoMiss",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/GNoMiss.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/request-GNoMiss.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/artifact-GNoMiss.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every row, and exactly these rows pass. -/
+example : groups.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("GAtl", ["filled-v", "filled-k", "filled-n", "filled-cross", "emptyA-v", "emptyA-kn", "emptyA-ki", "emptyA-k",
+      "emptyA-n", "emptyA-row1", "emptyA-row1first", "emptyA-row1i", "emptyA-cross", "emptyA-group"]),
+    ("GNo", ["filled-v", "filled-kn", "filled-ki", "filled-k", "filled-n", "filled-row1", "filled-row1first",
+      "filled-row1i", "filled-cross", "filled-group", "emptyA-v", "emptyA-k", "emptyA-n", "emptyA-row1first",
+      "emptyA-cross"]),
+    ("GNoMiss", ["filled-v", "filled-k", "filled-n", "filled-row1", "filled-row1first", "filled-row1i",
+      "filled-cross"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Full validation agrees with `sampleAcceptance` on every row. -/
+example : groups.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+/-- Every row's partial messages agree by code, error pointer and type, and some row of each control fires. -/
+example : groups.all fun (_, c) => (partialMessages c.model c.request c.artifact).any fun rows =>
+    rows.all (fun (_, lean, kernel) => lean == kernel) && rows.any (fun (_, _, kernel) => !kernel.isEmpty) := by
+  native_decide
+
+/-- Every model has the model check's classes: the three controls admitted, the keyed count refused. -/
+example : classesAgree (include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/model-check.json") groups
+      [("GCnt", include_str "../../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/GCnt.json")] =
+    some (4, true, ["GCnt"]) := by
   native_decide
 
 end A12Kernel.Dm.PartialKeyedControlLocks

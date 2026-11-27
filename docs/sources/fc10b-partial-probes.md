@@ -55,6 +55,18 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one String or Number index per model, one lower level; a field-valued key over these carriers, a count or list quantifier below a key and a computation are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/), the Kernel's own message text redacted, authored rule texts kept; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-remaining-2026-11-27/MANIFEST.sha256) SHA-256 `a06b8a9190515a708603b3abeb19457805217efa6121e231f2dd7888f1fd4f00`.
 
+<a id="src-fc10b-partial-keyed-groups"></a>
+#### On kernel 31.3.1 group presence below a key follows the selected parent's declared slots under a partial call, and a keyed group count is refused, measured 2026-11-27
+
+- `producer`: as the [partial keyed checkpoint](#src-fc10b-partial-keyed); `dmtool model check` over four models and three `:adapter:kernelProbe` requests, 50 rows, both engines agreeing on every row.
+- `models`: the [keyed-remaining](#src-fc10b-partial-keyed-remaining) `SSum` frame, `Rows` of two keyed by a String `K`, each holding `Items` of two of a Number `N`, with `AtLeastOneGroupFilled(Rows/Items* For "A")` (`GAtl`), `NoGroupFilled(Rows/Items* For "A")` (`GNo`), `NoGroupFilled(Rows/Items* For "C")` (`GNoMiss`) and `NumberOfFilledGroups(Rows/Items* For "A") > 0` (`GCnt`), over row A holding one filled `N` or no `Items`, beside row B holding one.
+- `presence`: `GAtl` fires once the selected row's key and its one filled slot are covered, by field or group pattern, and is silent with the key or `N` alone or another row's key; `GNo` over row A's absent `Items` fires once its key and both declared slots are covered, by field or group pattern, and is silent with one slot.
+- `missing`: `GNoMiss` fires only under the key and list wildcards or the group; row 1's key beside its slots, by field or group pattern, stays UNKNOWN.
+- `count`: `GCnt` draws `MVK_SEMANTIC_INDEX_NOT_ALLOWED` at model check.
+- `local`: Lean agreed with every row and class unchanged; [`PartialKeyedControlLocks`](../../A12Kernel/Reference/Dm/PartialKeyedControlLocks.lean) locks each row's acceptance and partial messages and the four classes.
+- `limits`: one lower level, a String index; a fixed group below the key, `NotAllGroupsFilled` and `AllGroupsFilled` below a key are not observed here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/), every message the authored rule `R`'s own text; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-groups-2026-11-27/MANIFEST.sha256) SHA-256 `4c8c90509a1298d44e1a1b8a80445325441beeb8e3a5e31e5862698927ef2f78`.
+
 <a id="src-fc10b-partial-parallel"></a>
 #### On kernel 31.3.1 a partial call joins keys only from covered index cells, and an unmatched side is decided only under its wildcards, measured 2026-11-25
 
