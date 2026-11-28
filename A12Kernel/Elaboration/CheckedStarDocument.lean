@@ -7,6 +7,7 @@ public import A12Kernel.Elaboration.RuleIterationDomain
 public import A12Kernel.Elaboration.ConstructedDateEvaluation
 public import A12Kernel.Semantics.CustomCondition
 public import A12Kernel.Elaboration.CheckedGroupPresence
+public import A12Kernel.Elaboration.GroupRowEnvironments
 public import A12Kernel.Elaboration.StarPath
 public import A12Kernel.Semantics.Correlation
 public import A12Kernel.Semantics.NumericAggregate
@@ -472,19 +473,22 @@ def fullValidationAddressedCell (checked : CheckedDocument model)
 
 end CheckedDocument
 
-/-- Group filters use the same exact-address view as fields. Enumerating model-owned positions includes values computed into previously absent cells; immutable rows still own structural content (spec/02 and spec/09). -/
-def FlatModel.correlationGroupsWithRead (model : FlatModel) (document : Document)
-    (read : Env → FieldId → Except CheckedAddressingError CheckedCell) :
+/-- `FlatModel.correlationGroupsWithRead` with a group's row facts read by `rowFacts`, an input whose cells are
+left empty, and a field scope's environments under an address prefix read by `environmentsUnder`. -/
+def FlatModel.correlationGroupsWith (model : FlatModel) (document : Document)
+    (read : Env → FieldId → Except CheckedAddressingError CheckedCell)
+    (rowFacts : GroupPath → Env → Except CheckedGroupPresenceError ResolvedGroupPresenceInput)
+    (environmentsUnder : List RepeatableLevel → List Nat → Except ActualRowEnvironmentError (List Env)) :
     CorrelationGroupReads CheckedAddressingError where
   groupExtent? := some fun _ environment path =>
     (path.inCapacityEnvironments document environment).mapError .addressing
   validation environment reference := do
-    let base ← (model.groupPresenceInputFromSlice document.instantiatedRows [] reference.path environment .fullyRelevant false).mapError .group
+    let base ← (rowFacts reference.path environment).mapError .group
     let addressPrefix ← (environment.pathForScope (model.repeatableScopeForGroupPath reference.path)).mapError .environment
     let cells ← (model.groupSubtreeFields reference.path).mapM fun declaration => do
-      let environments ← if declaration.repeatableScope.isEmpty then pure [[]]
-        else (model.actualRowEnvironments document.instantiatedRows declaration.repeatableScope).mapError .rowEnvironment
-      let selected := environments.filter fun env => addressPrefix.isPrefixOf (env.map (·.2))
+      let selected ← if declaration.repeatableScope.isEmpty then
+          pure ([[]].filter fun env => addressPrefix.isPrefixOf (env.map (·.2)))
+        else (environmentsUnder declaration.repeatableScope addressPrefix).mapError .rowEnvironment
       selected.mapM fun env => read env declaration.id
     pure ({ base with descendantCells := cells.flatten }.derive)
   computation environment source :=
@@ -492,6 +496,44 @@ def FlatModel.correlationGroupsWithRead (model : FlatModel) (document : Document
   fieldExtent _ environment boundCount field := do
     let declaration ← (model.lookupUniqueId field).mapError (.field field)
     (model.groupOperandExtent document environment boundCount declaration.repeatableScope).mapError .addressing
+
+/-- Group filters use the same exact-address view as fields. Enumerating model-owned positions includes values computed into previously absent cells; immutable rows still own structural content (spec/02 and spec/09). -/
+def FlatModel.correlationGroupsWithRead (model : FlatModel) (document : Document)
+    (read : Env → FieldId → Except CheckedAddressingError CheckedCell) :
+    CorrelationGroupReads CheckedAddressingError :=
+  model.correlationGroupsWith document read
+    (fun path environment =>
+      model.groupPresenceInputFromSlice document.instantiatedRows [] path environment .fullyRelevant false)
+    (model.environmentsUnder document.instantiatedRows)
+
+/-- `FlatModel.correlationGroupsWithRead` read from tables over the document's rows, forced by the first
+group read (`A12Kernel.GroupRowTables.environmentsUnder`). -/
+def FlatModel.correlationGroupsFromTables (model : FlatModel) (tables : Thunk (GroupRowTables model))
+    (document : Document) (read : Env → FieldId → Except CheckedAddressingError CheckedCell) :
+    CorrelationGroupReads CheckedAddressingError :=
+  model.correlationGroupsWith document read
+    (fun path environment => model.groupRowFactsFromTables tables.get path environment .fullyRelevant false)
+    fun scope addressPrefix => tables.get.environmentsUnder scope addressPrefix
+
+theorem FlatModel.correlationGroupsFromTables_eq (model : FlatModel) (tables : Thunk (GroupRowTables model))
+    (document : Document) (read : Env → FieldId → Except CheckedAddressingError CheckedCell)
+    (rows : tables.get.rows = document.instantiatedRows) :
+    model.correlationGroupsFromTables tables document read = model.correlationGroupsWithRead document read := by
+  unfold correlationGroupsFromTables correlationGroupsWithRead
+  congr 1 <;> funext first second
+  · rw [FlatModel.groupRowFactsFromTables_eq, rows]
+  · rw [GroupRowTables.environmentsUnder_eq, rows]
+
+/-- `FlatModel.correlationGroupsWithRead` over row tables built for this reader; a document holds its own. -/
+def FlatModel.correlationGroupsWithReadTabled (model : FlatModel) (document : Document)
+    (read : Env → FieldId → Except CheckedAddressingError CheckedCell) :
+    CorrelationGroupReads CheckedAddressingError :=
+  model.correlationGroupsFromTables (Thunk.mk fun _ => .of model document.instantiatedRows) document read
+
+@[csimp] theorem FlatModel.correlationGroupsWithRead_eq_tabled :
+    @FlatModel.correlationGroupsWithRead = @FlatModel.correlationGroupsWithReadTabled := by
+  funext model document read
+  exact (model.correlationGroupsFromTables_eq _ document read rfl).symm
 
 private def FlatModel.correlationFieldExtent (model : FlatModel) (document : Document)
     (unavailable : GroupPath → Error) (path : GroupPath) (environment : Env) (boundCount : Nat)
@@ -525,6 +567,19 @@ def correlationGroupsWithRead (checked : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) :
     CorrelationGroupReads CheckedAddressingError :=
   model.correlationGroupsWithRead checked.source.toDocument (checked.checkedCellWithRead read)
+
+/-- `correlationGroupsWithRead` read from the document's row tables. -/
+def correlationGroupsWithReadTabled (checked : CheckedDocument model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) :
+    CorrelationGroupReads CheckedAddressingError :=
+  model.correlationGroupsFromTables (Thunk.mk fun _ => checked.rowTables.get.val) checked.source.toDocument
+    (checked.checkedCellWithRead read)
+
+@[csimp] theorem correlationGroupsWithRead_eq_tabled :
+    @correlationGroupsWithRead = @correlationGroupsWithReadTabled := by
+  funext model checked read
+  exact (model.correlationGroupsFromTables_eq (Thunk.mk fun _ => checked.rowTables.get.val) checked.source.toDocument
+    _ (by simp only [Thunk.get]; exact checked.rowTables.get.property)).symm
 
 /-- Correlation reads through one caller-supplied exact-address view and preserve field/address failures separately from semantic UNKNOWN or computation poison. -/
 def resolvingCorrelationContextWithRead (checked : CheckedDocument model)

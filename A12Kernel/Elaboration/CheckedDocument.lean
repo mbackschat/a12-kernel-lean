@@ -64,11 +64,15 @@ structure CheckedDocument (model : FlatModel) where
     built.Reads cellsThunk.get source.instantiatedRows} :=
     Squash.mk ⟨some (.indexed (Thunk.mk fun _ => .of cellsThunk.get source.instantiatedRows)), by
       intro built same; cases same; exact CellReader.indexed_reads _⟩
+  /-- This document's rows filed for group-presence slices and row environments, built when first read. Its
+  type ties it to the rows alone, so a cell overlay keeps it. -/
+  rowTables : Thunk {tables : GroupRowTables model // tables.rows = source.instantiatedRows} :=
+    Thunk.mk fun _ => ⟨.of model source.instantiatedRows, rfl⟩
   /-- Group-presence slices read through tables over this document's own cells and rows, built when first
   read. Its type ties it to both lists, so a document that changes either must replace it; `none` scans. -/
   presence : Option (Thunk {tables : GroupPresenceTables model //
     tables.cells = cellsThunk.get ∧ tables.rows = source.instantiatedRows}) :=
-    some (Thunk.mk fun _ => ⟨.of model cellsThunk.get source.instantiatedRows, rfl, rfl⟩)
+    some (Thunk.mk fun _ => ⟨.ofRows model cellsThunk.get rowTables.get.val, rfl, rowTables.get.property⟩)
 
 /-- `checkDocument` with row membership answered by `hasRow`, which must agree with the document's rows. -/
 def checkDocumentWith (prepared : PreparedFlatStringContext model compilePattern)
@@ -215,7 +219,8 @@ def withCellIndex (checked : CheckedDocument model) : CheckedDocument model :=
   { checked with
     cellIndex := Squash.mk ⟨some (.indexed (Thunk.mk fun _ => .of checked.checkedCells checked.source.instantiatedRows)),
       by intro built same; cases same; exact CellReader.indexed_reads _⟩
-    presence := some (Thunk.mk fun _ => ⟨.of model checked.checkedCells checked.source.instantiatedRows, rfl, rfl⟩) }
+    presence := some (Thunk.mk fun _ =>
+      ⟨.ofRows model checked.checkedCells checked.rowTables.get.val, rfl, checked.rowTables.get.property⟩) }
 
 /-- The document a later computation of one run reads: each listed nonrepeatable field's own placement
 replaced by the listed placement, or removed, so that field reads empty. Inside a run a completed target

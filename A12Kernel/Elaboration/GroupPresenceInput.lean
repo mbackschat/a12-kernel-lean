@@ -171,6 +171,15 @@ def FlatModel.presenceRowPairs (model : FlatModel) (i j : Nat) (rows : List RowA
     | some group => some ((group.path.take i, row.path.take j), row)
     | none => none
 
+/-- The rows of known levels whose address length differs from their level's repeatable scope, each under its
+level: the rows `FlatModel.actualRowEnvironments` refuses. -/
+def FlatModel.incoherentRowPairs (model : FlatModel) (rows : List RowAddr) : List (RepeatableLevel × RowAddr) :=
+  rows.filterMap fun row =>
+    match model.repeatableGroupAtLevel? row.group with
+    | some group =>
+        if row.path.length == (model.repeatableScopeForGroupPath group.path).length then none else some (row.group, row)
+    | none => none
+
 /-- `pairs i j` filed per pair of lengths below `depth` and `width`, each slot grouped by cut, each cut's
 elements summarized once, and each table built when first read. -/
 def presenceTablesOf (depth width slots : Nat) (pairs : Nat → Nat → List (PresenceCut × β))
@@ -231,38 +240,64 @@ structure PresenceCells where
 def PresenceCells.of (cells : List CheckedCell) : PresenceCells :=
   ⟨cells, cells.any CheckedCell.admitsGroupContent, cells.any CheckedCell.hasGroupError⟩
 
-/-- A document's cells and rows filed for group-presence slices. -/
-structure GroupPresenceTables (model : FlatModel) where
-  cells : List CheckedCellPlacement
+/-- A document's rows filed for group-presence slices and row environments. Cell overlays keep a document's
+rows, so a document holds these apart from its cells' tables, which an overlay replaces. -/
+structure GroupRowTables (model : FlatModel) where
   rows : List RowAddr
   depth : Nat
   width : Nat
   slots : Nat
   slots_pos : 0 < slots
-  cellTables : Array (Array (Thunk (Array (List (PresenceCut × PresenceCells)))))
-  cellTables_eq : cellTables =
-    presenceTablesOf depth width slots (fun i j => model.presenceCellPairs i j cells) PresenceCells.of
-  /-- Whether a cut holds a row. -/
-  rowTables : Array (Array (Thunk (Array (List (PresenceCut × Bool)))))
+  /-- The rows a cut holds, in the document's order. -/
+  rowTables : Array (Array (Thunk (Array (List (PresenceCut × List RowAddr)))))
   rowTables_eq : rowTables =
-    presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows) fun rows => !rows.isEmpty
+    presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows) fun rows => rows
+  /-- The rows whose address does not fit their level's scope, filed by level. -/
+  incoherent : Thunk (Array (List (RepeatableLevel × RowAddr)))
+  incoherent_eq : incoherent.get = slotted slots (·.1) (model.incoherentRowPairs rows)
 
-/-- The tables over `cells` and `rows`, sized by the model's deepest group path and the deeper of its
-deepest repeatable scope and the rows' deepest address; a slice beyond them is scanned. Sized by the rows
-alone, a group read below every instantiated row, such as at an implicit row, scanned the whole
-document (cold review of P4, 2026-11-17). -/
-def GroupPresenceTables.of (model : FlatModel) (cells : List CheckedCellPlacement) (rows : List RowAddr) :
-    GroupPresenceTables model :=
+/-- The tables over `rows`, sized by the model's deepest group path and the deeper of its deepest repeatable
+scope and the rows' deepest address; a slice beyond them is scanned. Sized by the rows alone, a group read
+below every instantiated row, such as at an implicit row, scanned the whole document (cold review of P4,
+2026-11-17). -/
+def GroupRowTables.of (model : FlatModel) (rows : List RowAddr) : GroupRowTables model :=
   let depth := model.fields.foldl (fun deepest field => max deepest field.groupPath.length) 0 + 1
   let scopeWidth := model.fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0
   let width := rows.foldl (fun deepest row => max deepest row.path.length) scopeWidth + 1
-  let slots := cells.length + rows.length + 1
-  { cells, rows, depth, width, slots, slots_pos := by omega
-    cellTables := presenceTablesOf depth width slots (fun i j => model.presenceCellPairs i j cells) PresenceCells.of
-    cellTables_eq := rfl
-    rowTables := presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows)
-      fun rows => !rows.isEmpty
-    rowTables_eq := rfl }
+  let slots := rows.length + 1
+  { rows, depth, width, slots, slots_pos := by omega
+    rowTables := presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows) fun rows => rows
+    rowTables_eq := rfl
+    incoherent := Thunk.mk fun _ => slotted slots (·.1) (model.incoherentRowPairs rows)
+    incoherent_eq := rfl }
+
+/-- A document's cells filed for group-presence slices, over its rows' tables and sized as they are. -/
+structure GroupPresenceTables (model : FlatModel) where
+  cells : List CheckedCellPlacement
+  rowPart : GroupRowTables model
+  slots : Nat
+  slots_pos : 0 < slots
+  cellTables : Array (Array (Thunk (Array (List (PresenceCut × PresenceCells)))))
+  cellTables_eq : cellTables =
+    presenceTablesOf rowPart.depth rowPart.width slots (fun i j => model.presenceCellPairs i j cells) PresenceCells.of
+
+abbrev GroupPresenceTables.rows (tables : GroupPresenceTables model) : List RowAddr := tables.rowPart.rows
+abbrev GroupPresenceTables.depth (tables : GroupPresenceTables model) : Nat := tables.rowPart.depth
+abbrev GroupPresenceTables.width (tables : GroupPresenceTables model) : Nat := tables.rowPart.width
+
+/-- The tables over `cells` and the rows `rowPart` files. -/
+def GroupPresenceTables.ofRows (model : FlatModel) (cells : List CheckedCellPlacement) (rowPart : GroupRowTables model) :
+    GroupPresenceTables model :=
+  let slots := cells.length + 1
+  { cells, rowPart, slots, slots_pos := by omega
+    cellTables := presenceTablesOf rowPart.depth rowPart.width slots (fun i j => model.presenceCellPairs i j cells)
+      PresenceCells.of
+    cellTables_eq := rfl }
+
+/-- The tables over `cells` and `rows`. -/
+def GroupPresenceTables.of (model : FlatModel) (cells : List CheckedCellPlacement) (rows : List RowAddr) :
+    GroupPresenceTables model :=
+  .ofRows model cells (.of model rows)
 
 /-- Whether an address in `addresses` lies in the slice of `groupPath` at `addressPrefix`, as
 `groupPresenceInputFromSlice` decides it. -/
@@ -293,7 +328,7 @@ def FlatModel.groupPresenceInputFromTables (model : FlatModel) (tables : GroupPr
           .ok {
             descendantCells :=
               (presenceSliceOf tables.cellTables tables.slots (PresenceCells.of []) (groupPath, addressPrefix)).cells
-            hasInstantiatedRow := presenceSliceOf tables.rowTables tables.slots false (groupPath, addressPrefix)
+            hasInstantiatedRow := !(presenceSliceOf tables.rowPart.rowTables tables.rowPart.slots [] (groupPath, addressPrefix)).isEmpty
             structuralError
             silentError := model.presenceSilentError groupPath addressPrefix silentErrorAddresses
             relevance
@@ -391,11 +426,56 @@ theorem FlatModel.groupPresenceInputFromTables_eq (model : FlatModel) (tables : 
         rename_i known
         simp only [known, scope]
         rw [tables.cellTables_eq, presenceSliceOf_eq rfl inTables.1 inTables.2 tables.slots_pos,
-          tables.rowTables_eq, presenceSliceOf_eq (absent := false)
-            (summarize := fun rows : List RowAddr => !rows.isEmpty) rfl inTables.1 inTables.2 tables.slots_pos]
+          tables.rowPart.rowTables_eq, presenceSliceOf_eq (absent := [])
+            (summarize := fun rows : List RowAddr => rows) rfl inTables.1 inTables.2 tables.rowPart.slots_pos]
         simp only [PresenceCells.of]
         rw [cellPairs_slice, rowPairs_slice]
         simp only [Bool.false_eq_true, ite_false]
+        rfl
+      · rfl
+
+/-- `groupPresenceInputFromSlice` over no cells, its row facts read from `tables`. -/
+def FlatModel.groupRowFactsFromTables (model : FlatModel) (tables : GroupRowTables model)
+    (groupPath : GroupPath) (environment : Env) (relevance : GroupRelevance) (structuralError : Bool) :
+    Except CheckedGroupPresenceError ResolvedGroupPresenceInput :=
+  if !model.hasGroupPath groupPath then
+    .error (.unknownGroup groupPath)
+  else
+    match CheckedDocument.resolveGroupPresenceScope model groupPath environment [] with
+    | .error error => .error error
+    | .ok addressPrefix =>
+        if groupPath.length < tables.depth ∧ addressPrefix.length < tables.width then
+          .ok { descendantCells := []
+                hasInstantiatedRow :=
+                  !(presenceSliceOf tables.rowTables tables.slots [] (groupPath, addressPrefix)).isEmpty
+                structuralError, relevance }
+        else
+          model.groupPresenceInputFromSlice tables.rows [] groupPath environment relevance structuralError
+
+theorem FlatModel.groupRowFactsFromTables_eq (model : FlatModel) (tables : GroupRowTables model)
+    (groupPath : GroupPath) (environment : Env) (relevance : GroupRelevance) (structuralError : Bool) :
+    model.groupRowFactsFromTables tables groupPath environment relevance structuralError =
+      model.groupPresenceInputFromSlice tables.rows [] groupPath environment relevance structuralError := by
+  unfold groupRowFactsFromTables
+  split
+  · unfold groupPresenceInputFromSlice
+    rename_i unknown
+    simp only [unknown, ite_true]
+  · cases scope : CheckedDocument.resolveGroupPresenceScope model groupPath environment [] with
+    | error error =>
+      unfold groupPresenceInputFromSlice
+      rename_i known
+      simp only [known, scope, Bool.false_eq_true, ite_false]
+    | ok addressPrefix =>
+      dsimp only
+      split
+      · rename_i inTables
+        unfold groupPresenceInputFromSlice
+        rename_i known
+        simp only [known, scope]
+        rw [tables.rowTables_eq, presenceSliceOf_eq (absent := [])
+            (summarize := fun rows : List RowAddr => rows) rfl inTables.1 inTables.2 tables.slots_pos,
+          rowPairs_slice]
         rfl
       · rfl
 
@@ -415,7 +495,7 @@ def FlatModel.groupPresenceStateFromTables (model : FlatModel) (tables : GroupPr
         if groupPath.length < tables.depth ∧ addressPrefix.length < tables.width then
           let found := presenceSliceOf tables.cellTables tables.slots (PresenceCells.of []) (groupPath, addressPrefix)
           .ok {
-            content := presenceSliceOf tables.rowTables tables.slots false (groupPath, addressPrefix) ||
+            content := !(presenceSliceOf tables.rowPart.rowTables tables.rowPart.slots [] (groupPath, addressPrefix)).isEmpty ||
               found.admitsContent
             erroneous := structuralError || model.presenceSilentError groupPath addressPrefix silentErrorAddresses ||
               found.hasError

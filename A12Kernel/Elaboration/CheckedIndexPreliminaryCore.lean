@@ -155,8 +155,8 @@ structure CheckedIndexPreliminary (model : FlatModel) where
   presence : Thunk {tables : GroupPresenceTables model //
       tables.cells = preliminaryPlacements base defaulted findings byAddress.get ∧
         tables.rows = base.source.instantiatedRows} :=
-    Thunk.mk fun _ => ⟨.of model (preliminaryPlacements base defaulted findings byAddress.get)
-      base.source.instantiatedRows, rfl, rfl⟩
+    Thunk.mk fun _ => ⟨.ofRows model (preliminaryPlacements base defaulted findings byAddress.get)
+      base.rowTables.get.val, rfl, base.rowTables.get.property⟩
 
 private structure CheckedIndexCandidate where
   address : CellAddr
