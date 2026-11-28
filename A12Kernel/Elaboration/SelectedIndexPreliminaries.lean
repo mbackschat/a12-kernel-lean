@@ -431,17 +431,19 @@ private theorem cachedSelection_sound (checked : CheckedDocument model) (field :
       simp [Except.map, (ResolvedSemanticIndexColumn.entryLookupTabled _).property]
 
 /-- One target's cached lookup and selection under one parent row. -/
-private structure CachedTarget (checked : CheckedDocument model) (field : FieldId) (group : RepeatableGroupDecl)
-    (parent : List Nat) where
-  target : FieldId
+private structure CachedEntry (checked : CheckedDocument model) (field : FieldId) (group : RepeatableGroupDecl)
+    (target : FieldId) where
+  parent : List Nat
   value : Thunk {cached // CachedSound checked field group parent target cached}
   selection : Thunk {cached // SelectionSound checked field group parent target cached}
 
-/-- The cached lookups of `group`'s targets under one parent row, built when first read. -/
-private structure CachedParent (checked : CheckedDocument model) (field : FieldId) where
+/-- One target's cached lookups under every parent row of `group`, filed by parent and built when the target
+is first read: filed per parent with every target of the group, a read of one target cost each parent the
+group's every field (scaling probe, 2026-11-28). -/
+private structure CachedColumn (checked : CheckedDocument model) (field : FieldId) where
   group : RepeatableGroupDecl
-  parent : List Nat
-  targets : Thunk (List (CachedTarget checked field group parent))
+  target : FieldId
+  parents : Thunk (Array (List (CachedEntry checked field group target)) × Nat)
 
 /-- `parents` without repeats, in first-occurrence order, each tested against the earlier ones sharing its
 slot only. -/
@@ -454,52 +456,66 @@ private def distinctParents (parents : List (List Nat)) : List (List Nat) :=
       else (seen.modify slot (parent :: ·), parent :: kept)
   kept.reverse
 
-private def parentSlot (group : RepeatableGroupDecl) (parent : List Nat) : Nat :=
-  (hash (group.path, parent)).toNat
+private def columnSlot (group : RepeatableGroupDecl) (target : FieldId) : Nat :=
+  (hash (group.path, target)).toNat
 
-/-- The cached lookups of `field`'s groups, one entry per group and parent row the document holds. -/
-private def cachedParents (checked : CheckedDocument model) (field : FieldId)
+/-- The cached lookups of `field`'s groups, one column per group and own-scope target. -/
+private def cachedColumns (checked : CheckedDocument model) (field : FieldId)
     (preliminary : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model))
     (derived : preliminary = checked.applySelectedFullIndexPreliminary [field]) :
-    List (CachedParent checked field) :=
+    List (CachedColumn checked field) :=
   (model.groupsWithIndexField field).flatMap fun group =>
     let scope := model.repeatableScopeForGroupPath group.path
     let targets := (model.subtreeFieldsAt group.path).filter (·.repeatableScope == scope)
-    (distinctParents ((checked.source.rowsAtLevel group.level).map (·.path.dropLast))).map fun parent =>
-      { group, parent
-        targets := Thunk.mk fun _ => targets.map fun declaration =>
-          { target := declaration.id
-            value := Thunk.mk fun _ => ⟨cachedLookup preliminary group parent declaration.id, by
-              rw [derived]; exact cachedLookup_sound checked field group parent declaration.id⟩
-            selection := Thunk.mk fun _ => ⟨cachedSelection checked preliminary group parent declaration.id, by
-              rw [derived]; exact cachedSelection_sound checked field group parent declaration.id⟩ } }
+    let parents := Thunk.mk fun _ => distinctParents ((checked.source.rowsAtLevel group.level).map (·.path.dropLast))
+    targets.map fun declaration =>
+      { group, target := declaration.id
+        parents := Thunk.mk fun _ =>
+          let entries := parents.get.map fun parent =>
+            ({ parent
+               value := Thunk.mk fun _ => ⟨cachedLookup preliminary group parent declaration.id, by
+                 rw [derived]; exact cachedLookup_sound checked field group parent declaration.id⟩
+               selection := Thunk.mk fun _ => ⟨cachedSelection checked preliminary group parent declaration.id, by
+                 rw [derived]; exact cachedSelection_sound checked field group parent declaration.id⟩ } :
+              CachedEntry checked field group declaration.id)
+          let slots := entries.length + 1
+          (slotted slots (fun entry => (hash entry.parent).toNat) entries, slots) }
+
+/-- `target`'s column in `group`, if one is held. -/
+private def findColumn (table : Array (List (CachedColumn checked field))) (slots : Nat)
+    (group : RepeatableGroupDecl) (target : FieldId) : Option (CachedColumn checked field) :=
+  (table.getD (columnSlot group target % slots) []).find? fun column =>
+    column.group == group && column.target == target
+
+/-- `column`'s entry under `parent`, if one is held. -/
+private def findEntry (column : CachedColumn checked field) (parent : List Nat) :
+    Option (CachedEntry checked field column.group column.target) :=
+  (column.parents.get.1.getD ((hash parent).toNat % column.parents.get.2) []).find? (·.parent == parent)
 
 /-- Read `source`'s cached lookup under `parent`, if one is held. -/
-private def readCached (table : Array (List (CachedParent checked field))) (slots : Nat)
+private def readCached (table : Array (List (CachedColumn checked field))) (slots : Nat)
     (source : CheckedSemanticIndexSource model) (group : RepeatableGroupDecl) (parent : List Nat) :
     Option {cached // CachedSound checked field group parent source.targetDeclaration.id cached} := do
-  let entry ← (table.getD (parentSlot group parent % slots) []).find? fun entry =>
-    entry.group == group && entry.parent == parent
-  if sameGroup : entry.group = group then
-    if sameParent : entry.parent = parent then
-      let cached ← entry.targets.get.find? (·.target == source.targetDeclaration.id)
-      if sameTarget : cached.target = source.targetDeclaration.id then
-        some (sameGroup ▸ sameParent ▸ sameTarget ▸ cached.value.get)
+  let column ← findColumn table slots group source.targetDeclaration.id
+  if sameGroup : column.group = group then
+    if sameTarget : column.target = source.targetDeclaration.id then
+      let entry ← findEntry column parent
+      if sameParent : entry.parent = parent then
+        some (sameGroup ▸ sameTarget ▸ sameParent ▸ entry.value.get)
       else none
     else none
   else none
 
 /-- Read `target`'s cached selection under `parent`, if one is held. -/
-private def readSelection (table : Array (List (CachedParent checked field))) (slots : Nat)
+private def readSelection (table : Array (List (CachedColumn checked field))) (slots : Nat)
     (target : FieldId) (group : RepeatableGroupDecl) (parent : List Nat) :
     Option {cached // SelectionSound checked field group parent target cached} := do
-  let entry ← (table.getD (parentSlot group parent % slots) []).find? fun entry =>
-    entry.group == group && entry.parent == parent
-  if sameGroup : entry.group = group then
-    if sameParent : entry.parent = parent then
-      let cached ← entry.targets.get.find? (·.target == target)
-      if sameTarget : cached.target = target then
-        some (sameGroup ▸ sameParent ▸ sameTarget ▸ cached.selection.get)
+  let column ← findColumn table slots group target
+  if sameGroup : column.group = group then
+    if sameTarget : column.target = target then
+      let entry ← findEntry column parent
+      if sameParent : entry.parent = parent then
+        some (sameGroup ▸ sameTarget ▸ sameParent ▸ entry.selection.get)
       else none
     else none
   else none
@@ -512,10 +528,10 @@ def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIn
   let tables := Thunk.mk fun _ => let fieldSlots := model.indexFields.length + 1
     (slotted fieldSlots (·.1) (model.indexFields.map fun field =>
     (⟨field, Thunk.mk fun _ =>
-      let entries := cachedParents checked field (selected.val field) (by rw [selected.property])
-      let slots := entries.length + 1
-      (slotted slots (fun entry => parentSlot entry.group entry.parent) entries, slots)⟩ :
-        (field : FieldId) × Thunk (Array (List (CachedParent checked field)) × Nat))), fieldSlots)
+      let columns := cachedColumns checked field (selected.val field) (by rw [selected.property])
+      let slots := columns.length + 1
+      (slotted slots (fun column => columnSlot column.group column.target) columns, slots)⟩ :
+        (field : FieldId) × Thunk (Array (List (CachedColumn checked field)) × Nat))), fieldSlots)
   { get := selected.val
     get_eq := selected.property
     getFields := checked.fieldsPreliminaries.val
