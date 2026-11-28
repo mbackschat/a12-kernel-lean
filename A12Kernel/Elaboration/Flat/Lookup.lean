@@ -156,7 +156,10 @@ def FlatModel.groupsWithIndexField (model : FlatModel) (field : FieldId) : List 
     (fun _ => model.repeatableGroups.filter (·.indexField == some field)) (by
       intro tables _ groups
       rw [tables.byIndexField_eq, slotted_filter _ _ field tables.slots_pos
-        (fun group same => by rw [beq_iff_eq.mp same]; rfl), groups])
+        (fun group same => by rw [beq_iff_eq.mp same]; rfl), List.filter_filter, groups]
+      apply List.filter_congr
+      intro group _
+      cases hit : group.indexField <;> simp [hit])
 
 theorem FlatModel.groupsWithIndexField_eq (model : FlatModel) (field : FieldId) :
     model.groupsWithIndexField field = model.repeatableGroups.filter (·.indexField == some field) :=

@@ -275,9 +275,11 @@ structure FlatLookup where
   byLevel : Array (List RepeatableGroupDecl)
   byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
   byIndexField : Array (List RepeatableGroupDecl)
-  byIndexField_eq : byIndexField = slotted slots (·.indexField.getD 0) repeatableGroups
+  /-- Only indexed groups are filed: unindexed ones would all share the slot of field 0. -/
+  byIndexField_eq : byIndexField = slotted slots (·.indexField.getD 0) (repeatableGroups.filter (·.indexField.isSome))
   byIndexFieldAt : Array (List (RepeatableGroupDecl × Nat))
-  byIndexFieldAt_eq : byIndexFieldAt = slotted slots (·.1.indexField.getD 0) repeatableGroups.zipIdx
+  byIndexFieldAt_eq : byIndexFieldAt =
+    slotted slots (·.1.indexField.getD 0) (repeatableGroups.zipIdx.filter (·.1.indexField.isSome))
   /-- Each repeatable group's level with its model depth, in declaration order; one list per model, so a
   table built from it can be recognised by a pointer test (`FilterDepthTable`). -/
   levelDepths : List (RepeatableLevel × Nat)

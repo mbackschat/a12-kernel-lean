@@ -100,16 +100,17 @@ def checkDocument (prepared : PreparedFlatStringContext model compilePattern)
     Except CheckedDocumentError (CheckedDocument model) :=
   checkDocumentWith prepared locale source source.instantiatedRows.contains
 
-/-- `checkDocument` testing row membership through a row table: each cell's and each row's ancestors were
-tested against every row, which cost cells × rows per document (scaling guard, 2026-11-16). -/
+/-- `checkDocument` testing row membership through the source's held row table (`Document.hasRow`): each
+cell's and each row's ancestors were tested against every row, which cost cells × rows per document (scaling
+guard, 2026-11-16), and a table of its own filed the rows a second time. -/
 def checkDocumentFast (prepared : PreparedFlatStringContext model compilePattern)
     (locale : String) (source : DocumentData) :
     Except CheckedDocumentError (CheckedDocument model) :=
-  checkDocumentWith prepared locale source (RowTable.of source.instantiatedRows).contains
+  checkDocumentWith prepared locale source source.toDocument.hasRow
 
 @[csimp] theorem checkDocument_eq_fast : @checkDocument = @checkDocumentFast := by
   funext model compilePattern prepared locale source
-  rw [checkDocument, checkDocumentFast, RowTable.contains_of]
+  rfl
 
 namespace CheckedDocument
 
