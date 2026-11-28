@@ -436,10 +436,10 @@ private def numericAggregateFields :
         (← numericAggregateFields remaining))
 
 /-- Validate the model once, require at least two direct fields, resolve every source in authored order, and certify the complete Number list. -/
-@[no_expose] def elaborateNumericAggregateFields (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateNumericAggregateFields (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (authored : SurfaceNumericAggregateFields) (writtenGroup : GroupPath) :
     Except NumericAggregateElabError (CheckedNumericAggregateFields model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () =>
       match authored.rest with
@@ -471,7 +471,7 @@ private def numericAggregateFields :
                     hasMultipleFields := rfl
                     uniqueFields := hUnique
                     modelWellFormed := by
-                      rw [hModel]
+                      rw [FlatModel.validate_of_validated hModelValidated]
                       rfl
                     fieldsWellFormed := hFields
                   }

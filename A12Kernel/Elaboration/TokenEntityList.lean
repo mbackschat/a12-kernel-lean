@@ -508,13 +508,13 @@ private def certifyProjectedTokenEntityOperand (model : FlatModel)
         (← certifyStarTokenOperand declaringGroup source having projectionRef (bindingGroup := bindingGroup)))
 
 /-- Resolve paths before exact-reference duplication and cardinality, then certify kind, category, and `Having` in authored order. This is the sole projection-bearing token entity-list authoring boundary. -/
-def elaborateProjectedTokenEntitySource (model : FlatModel)
+def elaborateProjectedTokenEntitySource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath)
     (authored : SurfaceProjectedTokenEntitySource)
     (arity : EntityListArity := .manyRequired) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :
     Except TokenEntityElabError (CheckedTokenEntitySource model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.shape (.resolve error))
   | .ok () => do
       let first ←
@@ -537,7 +537,7 @@ def elaborateProjectedTokenEntitySource (model : FlatModel)
               certifyProjectedTokenEntityOperand model declaringGroup bindingGroup first
             let checkedRest ← rest.mapM fun operand =>
               certifyProjectedTokenEntityOperand model declaringGroup bindingGroup operand
-            assembleTokenEntitySource (by rw [hModel]; rfl)
+            assembleTokenEntitySource (by rw [FlatModel.validate_of_validated hModelValidated]; rfl)
               checkedFirst checkedRest arity
           else
             throw (.shape .tooFewFields)

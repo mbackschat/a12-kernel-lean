@@ -21,7 +21,7 @@ namespace A12Kernel
 
 /-- The Enumeration target of a suppressed calculation, placed and refused as its ordinary carrier places it:
 a fixed target through the fixed target check, a repeatable one through the addressed one. -/
-def elaborateSuppressedEnumerationTarget (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId) :
+def elaborateSuppressedEnumerationTarget (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId) :
     Except AddressedEnumerationComputationElabError (FlatFieldDecl × CheckedEnumerationProjection) := do
   let declaration ← (model.lookupUniqueId targetField).mapError fun cause => .ordinary (.resolve cause)
   if declaration.repeatableScope.isEmpty then
@@ -44,7 +44,7 @@ structure CheckedSuppressedAddressedEnumerationCalculation (model : FlatModel) w
 domain check. The caller reaches this only after the ordinary elaboration refused the source with the
 calculation's own class, so every gate that answers ahead of it, the generated comparison's, the read's
 and the scope's included, has already passed. -/
-def elaborateSuppressedAddressedEnumerationCalculation (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateSuppressedAddressedEnumerationCalculation (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (authored : SurfaceTextFieldOperand) :
     Except AddressedEnumerationComputationElabError
       (CheckedSuppressedAddressedEnumerationCalculation model) := do

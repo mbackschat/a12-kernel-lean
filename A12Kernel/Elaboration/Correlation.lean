@@ -892,10 +892,10 @@ structure CheckedSingleCorrelatedRule (model : FlatModel) where
   wellFormed : core.WellFormed model
 
 /-- Checked lowering for the exact one-star correlated validation fragment. All-inner `Having` is rejected as a routing boundary to the earlier uncorrelated capsule; it is not classified as kernel-invalid here. -/
-@[no_expose] def elaborateSingleCorrelatedRule (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateSingleCorrelatedRule (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (rule : SurfaceSingleCorrelatedRule) :
     Except CorrelationElabError (CheckedSingleCorrelatedRule model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let groupReference ← rule.valueField.groupReference |>.mapError (.ofSingleGroup .inner)
@@ -922,7 +922,7 @@ structure CheckedSingleCorrelatedRule (model : FlatModel) where
         pure {
           core
           modelWellFormed := by
-            rw [hModel]
+            rw [FlatModel.validate_of_validated hModelValidated]
             rfl
           wellFormed := hCore
         }

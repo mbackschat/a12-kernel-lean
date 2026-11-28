@@ -45,7 +45,7 @@ structure CheckedAddressedEnumerationFirstFilledComputation
 
 /-- Check the target before the shared first-filled source, then retain whole-domain compatibility and target exclusion as certificates. -/
 def checkAddressedEnumerationFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceEnumerationFirstFilledSource) (arity : EntityListArity := .manyRequired) :
     Except AddressedEnumerationFirstFilledComputationElabError
       (CheckedAddressedEnumerationFirstFilledComputation model) := do

@@ -96,7 +96,7 @@ end CheckedFilteredShiftAmount
 
 /-- Elaborate at the rule or target group whose row the amount binds, as the ordinary numeric
 comparison does for the same carriers. -/
-def elaborateFilteredShiftAmount (model : FlatModel) (rowGroup bindingGroup : GroupPath) :
+def elaborateFilteredShiftAmount (model : FlatModel) [FlatModel.Validity model] (rowGroup bindingGroup : GroupPath) :
     SurfaceFilteredShiftAmount → Except FilteredShiftAmountElabError (CheckedFilteredShiftAmount model)
   | .aggregate .distinctCount source => do
       match ← (elaborateDistinctCountSource model rowGroup source (bindingGroup? := some bindingGroup)).mapError .number with

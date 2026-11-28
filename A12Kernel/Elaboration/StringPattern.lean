@@ -172,10 +172,10 @@ def prepareDeclaredStringPatterns (compilePattern : StringPatternCompiler) :
 
 /-- Validate one model once, then compile and accept all of its effective ordinary declared String patterns. -/
 def prepareFlatStringPatterns (compilePattern : StringPatternCompiler)
-    (model : FlatModel) :
+    (model : FlatModel) [FlatModel.Validity model] :
     Except DeclaredStringPatternElabError
       (PreparedFlatStringPatterns model compilePattern) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.model error)
   | .ok () =>
       match prepareDeclaredStringPatterns compilePattern model.fields with
@@ -184,7 +184,7 @@ def prepareFlatStringPatterns (compilePattern : StringPatternCompiler)
           .ok {
             fields
             modelWellFormed := by
-              rw [hModel]
+              rw [FlatModel.validate_of_validated hModelValidated]
               rfl
           }
 
@@ -259,11 +259,11 @@ structure CheckedStringPatternCondition (model : FlatModel)
 
 /-- Resolve and certify a checked pattern condition. The written field binds row reads while lexical resolution stays at the declaring group; source admission follows the field-value gates. -/
 def elaborateStringPatternCondition (compilePattern : StringPatternCompiler)
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceStringPatternCondition) (writtenGroup : GroupPath := rowGroup) :
     Except StringPatternConditionElabError
       (CheckedStringPatternCondition model compilePattern) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.model error)
   | .ok () => do
       -- The pattern's field is a field-value read, whose gates answer ahead of the kind gate below
@@ -289,7 +289,7 @@ def elaborateStringPatternCondition (compilePattern : StringPatternCompiler)
           field
           pattern
           modelWellFormed := by
-            rw [hModel]
+            rw [FlatModel.validate_of_validated hModelValidated]
             rfl
           fieldWellFormed := hField
         }

@@ -23,7 +23,7 @@ private def fixedStep : Option (CheckedDocumentComputationStep model) →
   | none => refuse "FirstFilledValue" "row target"
 
 /-- `FirstFilledValue` onto the step of the target's kind, a temporal target's chosen by its profile. -/
-private def firstFilledStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
+private def firstFilledStep (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl)
     (arguments : List Argument) (suppress : Bool) : Lowering (CheckedDocumentComputationStep model) := do
   let bindingGroup? := if arguments.any Argument.hasHaving then some target.groupPath else none
   -- The carrier's class instance must reach `elaborated`; without it the low-priority classless

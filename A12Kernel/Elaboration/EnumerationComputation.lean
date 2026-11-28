@@ -147,10 +147,10 @@ end CheckedEnumerationComputationTarget
 
 /-- Resolve and certify an ordinary nonrepeatable closed-Enumeration computation target once. -/
 def elaborateEnumerationComputationTarget
-    (model : FlatModel) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (targetField : FieldId) :
     Except EnumerationComputationElabError
       (CheckedEnumerationComputationTarget model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let targetDeclaration ←
@@ -174,7 +174,7 @@ def elaborateEnumerationComputationTarget
                 projection
                 targetOwned := hTargetOwned
                 modelWellFormed := by
-                  rw [hModel]
+                  rw [FlatModel.validate_of_validated hModelValidated]
                   rfl
               }
       | actual, _ =>
@@ -210,7 +210,7 @@ private def FlatModel.checkEnumerationCopyComparison (model : FlatModel)
 
 /-- Check one ordinary closed-Enumeration target together with a literal or direct stored/category source. General String expressions cannot inhabit this surface. -/
 def elaborateEnumerationComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceEnumerationComputationSource) :
     Except EnumerationComputationElabError
       (CheckedEnumerationComputationOperation model) :=

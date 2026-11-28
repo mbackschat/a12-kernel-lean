@@ -66,11 +66,11 @@ structure CheckedAddressedFieldValueAsString (model : FlatModel) where
 
 /-- Validate the exact repeatable placement without widening the existing nonrepeatable String-expression elaborator. -/
 def checkAddressedFieldValueAsString
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (sourceReference : SurfaceFieldPath) :
     Except AddressedFieldValueAsStringElabError
       (CheckedAddressedFieldValueAsString model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error cause => .error (.model cause)
   | .ok () =>
     match hTargetOwned : model.lookupUniqueId targetField with
@@ -119,7 +119,7 @@ def checkAddressedFieldValueAsString
                             targetDeclaration
                             sourceDeclaration
                             modelWellFormed := by
-                              rw [hModel]
+                              rw [FlatModel.validate_of_validated hModelValidated]
                               rfl
                             targetOwned := hTargetOwned
                             sourceResolved := hSourceResolved

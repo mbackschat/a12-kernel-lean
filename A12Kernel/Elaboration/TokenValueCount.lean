@@ -170,7 +170,7 @@ private def finishTokenValueCountSource (expected : String)
     | none => throw .incoherentCore
 
 /-- Resolve the projection-bearing entity-list shape, certify String/Enumeration membership, and reject the first selected-domain mismatch in authored order. -/
-@[no_expose] def elaborateTokenValueCountSource (model : FlatModel)
+@[no_expose] def elaborateTokenValueCountSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenValueCountSource) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :

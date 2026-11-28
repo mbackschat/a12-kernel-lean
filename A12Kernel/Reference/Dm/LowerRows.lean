@@ -92,7 +92,7 @@ private def drawsCalculationRefusal (result : Except ε α) (calculationRefusal 
   | .error error => calculationRefusal error == some .invalidEnumCalculation
   | .ok _ => false
 
-private def lowerEnumerationAlternative (model : FlatModel) (group : GroupPath)
+private def lowerEnumerationAlternative (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (target : FlatFieldDecl) (source : SurfaceEnumerationComputationSource) (suppressCalculation : Bool) :
     Lowering (CheckedRowComputationOperation model) := do
   -- A String source or out-of-domain Enumeration source is the calculation's own refusal on a fixed
@@ -119,7 +119,7 @@ private def lowerEnumerationAlternative (model : FlatModel) (group : GroupPath)
 /-- `arity := .soleAllowed` lowers a keyed column read, with or without a category, into an
 Enumeration target as the one-operand scan: the Kernel clears that target on a missing or duplicated
 key or a formally invalid selected cell exactly as the scan does ([checkpoint](../../../docs/sources/model-structure-and-declaration-probes.md#src-semantic-index-reads)). -/
-private def lowerFirstFilledAlternative (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
+private def lowerFirstFilledAlternative (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl)
     (arguments : List Argument) (arity : EntityListArity := .manyRequired) (suppress : Bool := false)
     (suppressCalculation : Bool := false) :
     Lowering (CheckedFirstFilledAlternative model) := do
@@ -169,7 +169,7 @@ private def lowerFirstFilledAlternative (model : FlatModel) (group : GroupPath) 
 /-- A String expression into an Enumeration target: the calculation's own refusal, unless a preamble naming
 it lifts the domain check and the target judges the expression's text (spec/09 §4.3). The expression's own
 resolution and self-read gates answer first. -/
-private def suppressedEnumerationText (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
+private def suppressedEnumerationText (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl)
     (surface : SurfaceSelectedStringExpression) (suppressCalculation : Bool) :
     Lowering (CheckedRowComputationOperation model) := do
   let operation ← elaborated "EnumerationComputation"
@@ -294,7 +294,7 @@ private def timeComponents (model : FlatModel) (group : GroupPath) :
 
 /-- `FirstFilledValue` onto the carrier of the target's kind: a String one over any entity list,
 the others over one sibling star. -/
-private def firstFilledRow (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl)
+private def firstFilledRow (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl)
     (arguments : List Argument) (suppress : Bool) : Lowering (RowStep model) := do
   let bindingGroup? := if arguments.any Argument.hasHaving then some target.groupPath else none
   if target.policy.kind == .string && target.customType.isNone then
@@ -328,7 +328,7 @@ private def firstFilledRow (model : FlatModel) (group : GroupPath) (target : Fla
   | none, _ => refuse "FirstFilledValue" "row target kind"
 
 /-- The row step one unguarded operation into a repeatable target names. -/
-@[no_expose] def lowerRowStep (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
+@[no_expose] def lowerRowStep (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl) (suppress : Bool := false) :
     Expr → Lowering (RowStep model)
   | .call "FieldValueAsString" [.mk source none] none none => do
       let some path := source.fieldEntity? | refuse "FieldValueAsString" "operand"

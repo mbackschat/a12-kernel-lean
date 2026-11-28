@@ -68,7 +68,7 @@ end CheckedSuppressedEnumerationCalculation
 check. The caller reaches this only after the ordinary elaboration refused the source with the calculation's
 own class, so every gate that answers ahead of it, the generated comparison's and self-reference
 included, has already passed. -/
-def elaborateSuppressedEnumerationCalculation (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateSuppressedEnumerationCalculation (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (authored : SurfaceTextFieldOperand) :
     Except EnumerationComputationElabError (CheckedSuppressedEnumerationCalculation model) := do
   let target ← elaborateEnumerationComputationTarget model targetField

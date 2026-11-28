@@ -424,7 +424,7 @@ private def Refusal.drawsCalculationClass (refusal : Refusal) : Bool :=
 key joins and guards carry over; the operation is checked against the instance view, where each joined
 group is a fixed group, so the ordinary row elaborators read a partner field as a fixed read
 (joined-carrier capture, rows `t01`–`t03`, 2026-10-14). -/
-private def lowerJoinedRows (language : Language) (model : FlatModel) (computation : DmComputation)
+private def lowerJoinedRows (language : Language) (model : FlatModel) [FlatModel.Validity model] (computation : DmComputation)
     (target : FlatFieldDecl) (operations : List Expr) (suppress : Bool) (suppressCalculation : Bool) :
     Lowering (CheckedParallelJoinedRowStep model) := do
   let group := computation.group

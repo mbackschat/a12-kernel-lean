@@ -27,11 +27,11 @@ structure CheckedCurrentRepetitionSource (model : FlatModel) where
 
 /-- Resolve one authored group path to its exact model-owned repeatable coordinate source. -/
 def checkCurrentRepetitionSource
-    (model : FlatModel) (declaringGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (reference : SurfaceGroupPath) :
     Except CurrentRepetitionSourceElabError
       (CheckedCurrentRepetitionSource model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error cause => .error (.model cause)
   | .ok () => do
       let path <- reference.resolveAgainst declaringGroup |>.mapError .reference
@@ -40,7 +40,7 @@ def checkCurrentRepetitionSource
       | .ok group => pure {
           path
           group
-          modelWellFormed := by rw [hModel]; rfl
+          modelWellFormed := by rw [FlatModel.validate_of_validated hModelValidated]; rfl
           groupOwned := hGroup
         }
 

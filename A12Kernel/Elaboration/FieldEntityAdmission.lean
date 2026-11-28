@@ -248,12 +248,12 @@ private def resolveHavingDirectFieldOperands (model : FlatModel)
 /-- Check model ownership, multiplicity and exact operand identity for a direct filter list.
 The default checks both scopes immediately; a complete filter defers candidate availability until
 its body gates finish, then certifies that availability through the shared filter predicate. -/
-@[no_expose] def elaborateHavingDirectFieldSource (model : FlatModel)
+@[no_expose] def elaborateHavingDirectFieldSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (candidateLevels capturedLevels : List RepeatableLevel)
     (authored : SurfaceHavingDirectFieldSource)
     (admission : HavingDirectScopeAdmission := .immediate) (requireStored : Bool := false) :
     Except FieldEntityShapeElabError (CheckedHavingDirectFieldSource model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let first ← resolveHavingDirectFieldOperand model declaringGroup candidateLevels
@@ -273,7 +273,7 @@ its body gates finish, then certifies that availability through the shared filte
               rest
               candidateLevels
               capturedLevels
-              modelWellFormed := by rw [hModel]; rfl
+              modelWellFormed := by rw [FlatModel.validate_of_validated hModelValidated]; rfl
               requiredMultiplicity := hMultiplicity
               uniqueExactOperands := hDuplicate }
           else

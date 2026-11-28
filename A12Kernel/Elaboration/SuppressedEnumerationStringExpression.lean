@@ -47,7 +47,7 @@ inductive SuppressedEnumerationStringExpressionElabError where
 /-- Admit a String expression into an Enumeration target without the domain check. Each target kind places its
 refusals as its ordinary Enumeration carrier does; the expression binds at the target's group as a String
 target's does. -/
-def elaborateSuppressedEnumerationStringExpression (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateSuppressedEnumerationStringExpression (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (surface : SurfaceSelectedStringExpression) :
     Except SuppressedEnumerationStringExpressionElabError
       (CheckedSuppressedEnumerationStringExpression model) := do

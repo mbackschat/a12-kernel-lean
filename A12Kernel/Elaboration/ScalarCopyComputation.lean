@@ -32,9 +32,9 @@ structure CheckedScalarCopyComputation (model : FlatModel) where
   distinct : source.id ≠ target.id
 
 /-- Resolve at the lexical group and bind source repetitions at the target, as other computation carriers do. -/
-def checkScalarCopyComputation (model : FlatModel) (group : GroupPath) (field : FieldId)
+def checkScalarCopyComputation (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (field : FieldId)
     (reference : SurfaceFieldPath) : Except ScalarCopyElabError (CheckedScalarCopyComputation model) := do
-  let _ ← model.validate |>.mapError .resolve
+  let _ ← model.validated |>.mapError .resolve
   let target ← model.lookupUniqueId field |>.mapError .resolve
   if !GroupPath.isValid group then throw (.resolve (.invalidRuleGroup group))
   if model.isIndexField field then throw .indexTarget

@@ -32,7 +32,7 @@ structure CheckedIndexedStringPatternLeaf (model : FlatModel) where
   sameTarget : selection.targetDeclaration.id = leaf.condition.field.id
 
 def elaborateIndexedStringPattern (compilePattern : StringPatternCompiler)
-    (model : FlatModel) (rowGroup : GroupPath) (surface : SurfaceIndexedStringPatternCondition)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath) (surface : SurfaceIndexedStringPatternCondition)
     (boundScope? : Option (List RepeatableLevel) := none) :
     Except IndexedStringPatternElabError (CheckedIndexedStringPatternLeaf model) := do
   let selection ← (elaborateSemanticIndexSource model rowGroup surface.field boundScope?).mapError .selection

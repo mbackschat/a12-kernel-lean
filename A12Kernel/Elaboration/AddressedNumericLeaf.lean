@@ -113,10 +113,10 @@ end CheckedAddressedNumericPlacement
 
 /-- Check only the target facts, which every addressed numeric operation needs whether or not it references a field. -/
 def checkAddressedNumericTarget
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId) :
     Except AddressedNumericPlacementElabError
       (CheckedAddressedNumericTarget model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error cause => .error (.model cause)
   | .ok () =>
     match hTargetOwned : model.lookupUniqueId targetField with
@@ -141,7 +141,7 @@ def checkAddressedNumericTarget
                   targetDeclaration
                   targetPolicy
                   modelWellFormed := by
-                    rw [hModel]
+                    rw [FlatModel.validate_of_validated hModelValidated]
                     rfl
                   targetOwned := hTargetOwned
                   declaringGroupValid := hValid

@@ -32,10 +32,10 @@ structure CheckedNumericStarSource (model : FlatModel) where
   repeatabilityValid : 0 < repeatability
 
 /-- Validate the model once, bind the exact starred group and direct-child Number field, and require its declared finite capacity. -/
-def elaborateNumericStarSource (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateNumericStarSource (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : SurfaceSingleStarFieldPath) :
     Except NumericStarElabError (CheckedNumericStarSource model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.star (.resolve error))
   | .ok () => do
       let groupReference ← source.groupReference |>.mapError .star
@@ -56,7 +56,7 @@ def elaborateNumericStarSource (model : FlatModel) (declaringGroup : GroupPath)
                   field
                   repeatability
                   modelWellFormed := by
-                    rw [hModel]
+                    rw [FlatModel.validate_of_validated hModelValidated]
                     rfl
                   groupOwned := hGroup
                   fieldOwned := hField

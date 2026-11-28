@@ -442,15 +442,15 @@ private def certifyRepetitionKeys (model : FlatModel)
         (← certifyRepetitionKeys model modelWellFormed referenceGroup remaining))
 
 /-- Resolve one typed-key branch, select its kernel-defined reference group, and derive the deepest-row topology whose bound prefix is supplied by the caller's selected outer scope. The Kernel's gates answer in their order: every key and the scope read, the key list's gates each over the whole list, then one branch ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-26f-gate-order)). `writtenGroup` is the rule's error field's group, which places every level a read leaves unbound; the rule group cannot stand in for it, since a rule at the root iterates the error field's repetition. -/
-@[no_expose] def elaborateRepetitionNotUniqueSource (model : FlatModel)
+@[no_expose] def elaborateRepetitionNotUniqueSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceRepetitionNotUniqueSource)
     (writtenGroup : GroupPath) :
     Except RepetitionNotUniqueElabError
       (CheckedRepetitionNotUniqueSource model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.model error)
   | .ok () => do
-      let modelWellFormed : model.validate.isOk = true := by rw [hModel]; rfl
+      let modelWellFormed : model.validate.isOk = true := by rw [FlatModel.validate_of_validated hModelValidated]; rfl
       let reads ← readRepetitionKeys model declaringGroup writtenGroup
         (authored.firstKey :: authored.restKeys)
       let scopeRead? ← match authored.scope with

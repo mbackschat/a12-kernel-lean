@@ -177,7 +177,7 @@ def fromStringPattern (model : FlatModel) [FlatModel.Validity model] (rowGroup :
       checkCore model writtenGroup (.leaf (.stringPattern { compilePattern, condition }))
         (by rw [FlatModel.validate_of_validated hModel]; rfl) rowGroup
 
-def fromIndexedStringPattern (model : FlatModel) (rowGroup : GroupPath)
+def fromIndexedStringPattern (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (compilePattern : StringPatternCompiler) (surface : SurfaceIndexedStringPatternCondition)
     (writtenGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError (CheckedValidationCondition model) := do
@@ -436,7 +436,7 @@ private def resolveIteratedFieldValueRead (model : FlatModel) (rowGroup : GroupP
     elaborateIteratedOverlap model rowGroup scope authored writtenGroup bindingGroup?
 
 /-- Resolve one checked RNU source and retain it as an ordinary leaf in the shared condition tree. -/
-def fromRepetitionNotUnique (model : FlatModel) (rowGroup : GroupPath)
+def fromRepetitionNotUnique (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (authored : SurfaceRepetitionNotUniqueSource) (writtenGroup : GroupPath)
     (bindingGroup : GroupPath := rowGroup) :
     Except ValidationConditionAssemblyError

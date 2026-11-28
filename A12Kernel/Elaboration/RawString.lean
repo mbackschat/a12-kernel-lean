@@ -107,10 +107,10 @@ private def elaborateRawStringMaximumLength (model : FlatModel)
         .ok none
 
 /-- Recognize raw max-length metadata before ordinary condition lowering. Strictness and operand order are exact; every other raw length occurrence reaches `elaborate` and is rejected. -/
-@[no_expose] def elaborateFlatRuleCondition (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateFlatRuleCondition (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (condition : SurfaceCondition) :
     Except ElabError (CheckedFlatRuleCondition model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () =>
       let candidate := match condition with
@@ -121,7 +121,7 @@ private def elaborateRawStringMaximumLength (model : FlatModel)
         | _ => none
       match candidate with
       | some (field, bound) => do
-          match ← elaborateRawStringMaximumLength model declaringGroup field bound hModel with
+          match ← elaborateRawStringMaximumLength model declaringGroup field bound (FlatModel.validate_of_validated hModelValidated) with
           | some metadata => pure (.rawStringMaximumLength metadata)
           | none => do
               let checked ← elaborate model declaringGroup condition

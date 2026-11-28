@@ -409,11 +409,11 @@ private def lowerLiteralNumberAlternatives (model : FlatModel)
       pure (firstMismatch, remainingMismatches)
 
 /-- Check the model, target, guard fields, and unsuppressed exact-comparison scales before assembling the generated ERROR rule at the target. This does not claim general computation-table, assignment, or runtime target legality. -/
-def assembleGeneratedLiteralNumberRule (model : FlatModel)
+def assembleGeneratedLiteralNumberRule (model : FlatModel) [FlatModel.Validity model]
     (computation : LiteralNumberComputation) :
     Except GeneratedComputationValidationError
       (CheckedResolvedFlatRule model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       if !computation.roundingAdmitted then throw .wrongRoundingMode
@@ -431,7 +431,7 @@ def assembleGeneratedLiteralNumberRule (model : FlatModel)
       let core := generatedNumberCondition target commonGuard
         firstMismatch remainingMismatches
       let checked ←
-        (core.checkAgainstValidatedModel model targetDeclaration.groupPath hModel).mapError
+        (core.checkAgainstValidatedModel model targetDeclaration.groupPath (FlatModel.validate_of_validated hModelValidated)).mapError
           GeneratedComputationValidationError.condition
       (assembleResolvedFlatRule model checked computation.targetField
         computation.name .error computation.messagePlan).mapError
@@ -735,13 +735,13 @@ structure AdmittedGeneratedNumericOperationTable (model : FlatModel)
     targetDeclaration.toNumericTargetPolicy? = some targetPolicy
 
 /-- Admit the complete generated validation twin and retain its resolved target policy. Named-type guards require an explicit world to resolve their validator registry; unrelated guards need no world. Computation selection remains the generic first-match scan; this route retains every guarded mismatch in declaration order under one optional common guard and target-filled gate. -/
-def admitGeneratedNumericOperationTable (model : FlatModel)
+def admitGeneratedNumericOperationTable (model : FlatModel) [FlatModel.Validity model]
     (computation : GeneratedComputationTable
       (CheckedNumericComputationOperation model) (CheckedComputationCondition model))
     (world? : Option World := none) :
     Except GeneratedComputationValidationError
       (AdmittedGeneratedNumericOperationTable model computation) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       if !computation.roundingAdmitted then throw .wrongRoundingMode
@@ -760,7 +760,7 @@ def admitGeneratedNumericOperationTable (model : FlatModel)
         (ValidationCondition.flat (.fieldFilled (.number target)))
         commonGuard alternatives
       let condition ← (CheckedValidationCondition.checkCore model
-        targetDeclaration.groupPath core (by rw [hModel]; rfl)).mapError
+        targetDeclaration.groupPath core (by rw [FlatModel.validate_of_validated hModelValidated]; rfl)).mapError
           GeneratedComputationValidationError.conditionAssembly
       let rule ← (assembleResolvedValidationRule model condition
         computation.targetField computation.name .error
@@ -769,7 +769,7 @@ def admitGeneratedNumericOperationTable (model : FlatModel)
         rule
         targetDeclaration
         targetPolicy := resolvedTarget.policy
-        modelWellFormed := by rw [hModel]; rfl
+        modelWellFormed := by rw [FlatModel.validate_of_validated hModelValidated]; rfl
         targetResolved := resolvedTarget.declarationResolved
         targetPolicyOwned := resolvedTarget.policyOwned }
 

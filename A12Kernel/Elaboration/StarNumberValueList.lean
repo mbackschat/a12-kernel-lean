@@ -104,12 +104,12 @@ private def certifyStarNumberValueFields (model : FlatModel) :
 
 /-- Validate the model once, resolve both sides, reject repeated direct value fields
 before kind certification, and retain the existing checked star and Number-field owners. -/
-@[no_expose] def elaborateStarNumberValueListSource (model : FlatModel)
+@[no_expose] def elaborateStarNumberValueListSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceStarNumberValueListSource)
     (writtenGroup : GroupPath := declaringGroup) :
     Except StarNumberValueListElabError
       (CheckedStarNumberValueListSource model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let fields ← elaborateStarNumberValueListFields model declaringGroup writtenGroup
@@ -132,7 +132,7 @@ before kind certification, and retain the existing checked star and Number-field
               fields
               firstValue
               restValues
-              modelWellFormed := by rw [hModel]; rfl
+              modelWellFormed := by rw [FlatModel.validate_of_validated hModelValidated]; rfl
               uniqueValueFields := hUnique }
 
 namespace CheckedStarNumberValueListFields

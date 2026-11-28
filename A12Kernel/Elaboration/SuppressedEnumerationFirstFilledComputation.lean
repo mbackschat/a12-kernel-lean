@@ -45,7 +45,7 @@ this only after the ordinary elaboration refused a member with the calculation's
 answers ahead of it has already passed. Each target kind places its refusals as its ordinary carrier does, and
 the members bind as a String target's do. -/
 def elaborateSuppressedEnumerationFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceTokenEntitySource) (arity : EntityListArity := .manyRequired) :
     Except SuppressedEnumerationFirstFilledElabError
       (CheckedSuppressedEnumerationFirstFilledComputation model) := do

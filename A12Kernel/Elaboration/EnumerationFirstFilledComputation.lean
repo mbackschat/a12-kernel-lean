@@ -414,7 +414,7 @@ structure CheckedEnumerationFirstFilledComputationOperation
 
 /-- Check shape and exact Enumeration/category compatibility before runtime. -/
 @[no_expose] def elaborateEnumerationFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceEnumerationFirstFilledSource) (arity : EntityListArity := .manyRequired) :
     Except EnumerationFirstFilledComputationElabError
       (CheckedEnumerationFirstFilledComputationOperation model) := do

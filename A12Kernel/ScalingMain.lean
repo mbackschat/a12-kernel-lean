@@ -12,8 +12,8 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, a Number and a Date root computation reading a keyed group's value, validation rules over a root field, a
-starred group list and a nonrepeatable group's presence, and two keyed sibling groups joined by one parallel rule. Only the size
+unfiltered and filtered, a root chain step reading the previous block's, a Number and a Date root computation reading a keyed group's value, a String row step, an Enumeration copy, validation rules over a root field, a
+starred group list, a nonrepeatable group's presence, a row's repetition and two fields' `Sum`, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
 and planning its computations and checking its rules; per document, the computations with their formal-error
@@ -77,7 +77,12 @@ private def block (i : Nat) : List Json :=
   [Json.mkObj [("type", "Group"), ("id", s!"/P/{r}"), ("name", r), ("Group", Json.mkObj [
       ("repeatability", (3 : Nat)), ("elements", Json.arr #[field s!"/P/{r}" "X" 99, field s!"/P/{r}" "K" 99,
         field s!"/P/{r}" "Z", computation s!"/P/{r}" "ZComp" "Z" [(none, "[X] + 1")],
-        typedField s!"/P/{r}" "W" dateType, computation s!"/P/{r}" "WComp" "W" [(none, s!"[../E{i}]")]])])],
+        typedField s!"/P/{r}" "W" dateType, computation s!"/P/{r}" "WComp" "W" [(none, s!"[../E{i}]")],
+        stringField s!"/P/{r}" "XS", computation s!"/P/{r}" "XSComp" "XS" [(none, "FieldValueAsString(X)")]])])],
+    rule "/P" s!"cr{i}" s!"{r}/X" s!"CurrentRepetition({r}) > 2 And FieldFilled({r}/X)",
+    rule "/P" s!"a{i}" s!"S{i}" s!"Sum(S{i}, M{i}) > 9000",
+    typedField "/P" s!"Ea{i}" enumerationType, typedField "/P" s!"Eb{i}" enumerationType,
+    computation "/P" s!"Eb{i}Comp" s!"Eb{i}" [(none, s!"[Ea{i}]")],
     field "/P" s!"S{i}", field "/P" s!"M{i}", field "/P" s!"C{i}",
     computation "/P" s!"S{i}Comp" s!"S{i}" [(none, s!"Sum({r}*/X)")],
     computation "/P" s!"M{i}Comp" s!"M{i}" [(some s!"NoFieldFilled({r}*/X)", "0"),

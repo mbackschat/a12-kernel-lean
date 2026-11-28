@@ -122,10 +122,10 @@ structure CheckedAddressedEnumerationComputation (model : FlatModel) where
   targetNotReferenced : source.referencesField target.field = false
 
 def checkAddressedEnumerationTarget
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId) :
     Except AddressedEnumerationComputationElabError
       (CheckedAddressedEnumerationTarget model) :=
-  match hModel : model.validate with
+  match hModelValidated : model.validated with
   | .error cause => .error (.ordinary (.resolve cause))
   | .ok () =>
     match hOwned : model.lookupUniqueId targetField with
@@ -152,7 +152,7 @@ def checkAddressedEnumerationTarget
                     enumeration := source
                     checked
                     projection
-                    modelWellFormed := by rw [hModel]; rfl
+                    modelWellFormed := by rw [FlatModel.validate_of_validated hModelValidated]; rfl
                     owned := hOwned
                     targetKind := hKind
                     enumerationOwned := hEnumeration
@@ -231,7 +231,7 @@ private def checkAddressedEnumerationSource
 
 /-- Check one repeatable Enumeration target with the complete ordinary literal/direct/category source surface. -/
 def checkAddressedEnumerationComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceEnumerationComputationSource) :
     Except AddressedEnumerationComputationElabError
       (CheckedAddressedEnumerationComputation model) := do
