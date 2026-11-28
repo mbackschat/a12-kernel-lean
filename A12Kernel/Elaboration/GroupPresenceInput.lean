@@ -97,34 +97,107 @@ grew with its size squared (scaling guard, 2026-11-16). A slice keeps a cell whe
 path starts with the queried group path and its address with the queried address prefix, so the cell's
 group path cut to the query's length, and its address cut likewise, equal the query. `GroupPresenceTables`
 files a document's cells and rows under those cuts, one table per pair of lengths built when first read,
-and `A12Kernel.FlatModel.groupPresenceInputFromTables_eq` relates a slot read back to the scan. -/
+and `A12Kernel.FlatModel.groupPresenceInputFromTables_eq` relates a read back to the scan.
+
+Each slot of a table holds its entries grouped under their exact cut, so a read returns its slice without
+filtering it. Filing only by slot, a read filtered the whole slot, which holds every cell below a group: rows
+reading their nonrepeatable parent's presence validated in 0.8, 8.5 and 129G instructions beyond the model's
+read at 256, 1024 and 4096 rows, and in 0.24, 0.73 and 2.8G filed by cut (a temporary scaling-guard phase,
+2026-11-28). -/
 
 /-- The slot key of a slice: a group path and an address prefix. -/
 def presenceKey (groupPath : GroupPath) (addressPrefix : List Nat) : Nat :=
   (hash (groupPath, addressPrefix)).toNat
 
-/-- A cell's key in the table of lengths `i` and `j`; a cell whose field the model lacks is in no slice. -/
-def FlatModel.presenceCellKey (model : FlatModel) (i j : Nat) (placement : CheckedCellPlacement) : Nat :=
-  match model.lookupUniqueId placement.address.field with
-  | .ok declaration => presenceKey (declaration.groupPath.take i) (placement.address.path.take j)
-  | .error _ => 0
+/-- `x` filed under `key` in `entries`, after the elements already filed there. -/
+def insertGrouped [BEq κ] (key : κ) (x : β) : List (κ × List β) → List (κ × List β)
+  | [] => [(key, [x])]
+  | entry :: rest => if entry.1 == key then (entry.1, x :: entry.2) :: rest else entry :: insertGrouped key x rest
 
-/-- A row's key in the table of lengths `i` and `j`; a row of no repeatable group is in no slice. -/
-def FlatModel.presenceRowKey (model : FlatModel) (i j : Nat) (row : RowAddr) : Nat :=
-  match model.repeatableGroupAtLevel? row.group with
-  | some group => presenceKey (group.path.take i) (row.path.take j)
-  | none => 0
+/-- The elements filed under `key`. -/
+def lookupGrouped [BEq κ] (key : κ) : List (κ × List β) → List β
+  | [] => []
+  | entry :: rest => if entry.1 == key then entry.2 else lookupGrouped key rest
 
-/-- `xs` filed per pair of lengths below `depth` and `width`, each table built when first read. -/
-def presenceTablesOf (depth width slots : Nat) (key : Nat → Nat → α → Nat) (xs : List α) :
-    Array (Array (Thunk (Array (List α)))) :=
-  Array.ofFn (n := depth) fun i => Array.ofFn (n := width) fun j => Thunk.mk fun _ => slotted slots (key i j) xs
+/-- `pairs`' second components filed under their first, each key's in the list's order. -/
+def groupedOf [BEq κ] (pairs : List (κ × β)) : List (κ × List β) :=
+  pairs.foldr (fun pair entries => insertGrouped pair.1 pair.2 entries) []
 
-theorem presenceTablesOf_get {depth width slots : Nat} {key : Nat → Nat → α → Nat} {xs : List α} {i j : Nat}
-    (inDepth : i < depth) (inWidth : j < width) :
-    (((presenceTablesOf depth width slots key xs).getD i #[]).getD j (Thunk.pure #[])).get =
-      slotted slots (key i j) xs := by
-  simp [presenceTablesOf, Array.getD, inDepth, inWidth, Thunk.get]
+theorem lookupGrouped_insertGrouped [BEq κ] [LawfulBEq κ] (key query : κ) (x : β) :
+    ∀ entries : List (κ × List β), lookupGrouped query (insertGrouped key x entries) =
+      if key == query then x :: lookupGrouped query entries else lookupGrouped query entries
+  | [] => by by_cases same : key = query <;> simp [insertGrouped, lookupGrouped, same]
+  | entry :: rest => by
+      by_cases filed : entry.1 = key
+      · by_cases same : key = query
+        · subst filed; subst same; simp [insertGrouped, lookupGrouped]
+        · simp [insertGrouped, lookupGrouped, filed, same]
+      · have rest' := lookupGrouped_insertGrouped key query x rest
+        by_cases same : key = query
+        · subst same; simp [insertGrouped, lookupGrouped, filed, rest']
+        · simp only [insertGrouped, lookupGrouped, beq_iff_eq, filed, ite_false, rest', same]
+
+theorem lookupGrouped_groupedOf [BEq κ] [LawfulBEq κ] (query : κ) :
+    ∀ pairs : List (κ × β), lookupGrouped query (groupedOf pairs) = (pairs.filter (·.1 == query)).map (·.2)
+  | [] => rfl
+  | pair :: rest => by
+      have rest' := lookupGrouped_groupedOf query rest
+      unfold groupedOf at rest' ⊢
+      rw [List.foldr_cons, lookupGrouped_insertGrouped, rest', List.filter_cons]
+      split <;> simp
+
+/-- The cut of a slice: a group path and an address prefix. -/
+abbrev PresenceCut := GroupPath × List Nat
+
+/-- The model-known, in-capacity cells, each under its cut at lengths `i` and `j`. -/
+def FlatModel.presenceCellPairs (model : FlatModel) (i j : Nat) (cells : List CheckedCellPlacement) :
+    List (PresenceCut × CheckedCell) :=
+  cells.filterMap fun placement =>
+    match model.lookupUniqueId placement.address.field with
+    | .ok declaration =>
+        if model.addressOverLimit? declaration.repeatableScope placement.address.path == some false then
+          some ((declaration.groupPath.take i, placement.address.path.take j), placement.cell)
+        else
+          none
+    | .error _ => none
+
+/-- The rows of repeatable groups, each under its cut at lengths `i` and `j`. -/
+def FlatModel.presenceRowPairs (model : FlatModel) (i j : Nat) (rows : List RowAddr) :
+    List (PresenceCut × RowAddr) :=
+  rows.filterMap fun row =>
+    match model.repeatableGroupAtLevel? row.group with
+    | some group => some ((group.path.take i, row.path.take j), row)
+    | none => none
+
+/-- `pairs i j` filed per pair of lengths below `depth` and `width`, each slot grouped by cut and each
+table built when first read. -/
+def presenceTablesOf (depth width slots : Nat) (pairs : Nat → Nat → List (PresenceCut × β)) :
+    Array (Array (Thunk (Array (List (PresenceCut × List β))))) :=
+  Array.ofFn (n := depth) fun i => Array.ofFn (n := width) fun j => Thunk.mk fun _ =>
+    (slotted slots (fun pair => presenceKey pair.1.1 pair.1.2) (pairs i j)).map groupedOf
+
+/-- The slice filed under `cut` in a table of `presenceTablesOf`. -/
+def presenceSliceOf (tables : Array (Array (Thunk (Array (List (PresenceCut × List β))))))
+    (slots : Nat) (cut : PresenceCut) : List β :=
+  lookupGrouped cut ((((tables.getD cut.1.length #[]).getD cut.2.length (Thunk.pure #[])).get).getD
+    (presenceKey cut.1 cut.2 % slots) [])
+
+theorem presenceSliceOf_eq {depth width slots : Nat} {pairs : Nat → Nat → List (PresenceCut × β)}
+    {cut : PresenceCut} (inDepth : cut.1.length < depth) (inWidth : cut.2.length < width) (positive : 0 < slots) :
+    presenceSliceOf (presenceTablesOf depth width slots pairs) slots cut =
+      ((pairs cut.1.length cut.2.length).filter (·.1 == cut)).map (·.2) := by
+  have mapped : ∀ (xs : Array (List (PresenceCut × β))) (k : Nat),
+      (xs.map groupedOf).getD k [] = groupedOf (xs.getD k []) := by
+    intro xs k
+    simp only [Array.getD, Array.size_map]
+    split <;> simp [groupedOf]
+  have got : (((presenceTablesOf depth width slots pairs).getD cut.1.length #[]).getD cut.2.length
+      (Thunk.pure #[])).get = (slotted slots (fun pair => presenceKey pair.1.1 pair.1.2)
+        (pairs cut.1.length cut.2.length)).map groupedOf := by
+    simp [presenceTablesOf, Array.getD, inDepth, inWidth, Thunk.get]
+  unfold presenceSliceOf
+  rw [got, mapped, lookupGrouped_groupedOf,
+    slotted_filter _ _ _ positive (fun pair same => by rw [beq_iff_eq.mp same])]
 
 /-- A document's cells and rows filed for group-presence slices. -/
 structure GroupPresenceTables (model : FlatModel) where
@@ -134,10 +207,10 @@ structure GroupPresenceTables (model : FlatModel) where
   width : Nat
   slots : Nat
   slots_pos : 0 < slots
-  cellTables : Array (Array (Thunk (Array (List CheckedCellPlacement))))
-  cellTables_eq : cellTables = presenceTablesOf depth width slots model.presenceCellKey cells
-  rowTables : Array (Array (Thunk (Array (List RowAddr))))
-  rowTables_eq : rowTables = presenceTablesOf depth width slots model.presenceRowKey rows
+  cellTables : Array (Array (Thunk (Array (List (PresenceCut × List CheckedCell)))))
+  cellTables_eq : cellTables = presenceTablesOf depth width slots fun i j => model.presenceCellPairs i j cells
+  rowTables : Array (Array (Thunk (Array (List (PresenceCut × List RowAddr)))))
+  rowTables_eq : rowTables = presenceTablesOf depth width slots fun i j => model.presenceRowPairs i j rows
 
 /-- The tables over `cells` and `rows`, sized by the model's deepest group path and the deeper of its
 deepest repeatable scope and the rows' deepest address; a slice beyond them is scanned. Sized by the rows
@@ -150,39 +223,12 @@ def GroupPresenceTables.of (model : FlatModel) (cells : List CheckedCellPlacemen
   let width := rows.foldl (fun deepest row => max deepest row.path.length) scopeWidth + 1
   let slots := cells.length + rows.length + 1
   { cells, rows, depth, width, slots, slots_pos := by omega
-    cellTables := presenceTablesOf depth width slots model.presenceCellKey cells, cellTables_eq := rfl
-    rowTables := presenceTablesOf depth width slots model.presenceRowKey rows, rowTables_eq := rfl }
+    cellTables := presenceTablesOf depth width slots fun i j => model.presenceCellPairs i j cells
+    cellTables_eq := rfl
+    rowTables := presenceTablesOf depth width slots fun i j => model.presenceRowPairs i j rows
+    rowTables_eq := rfl }
 
-private theorem filterMap_filter_of_imp {p : α → Bool} {f : α → Option β}
-    (keeps : ∀ x, (f x).isSome = true → p x = true) : ∀ xs : List α, (xs.filter p).filterMap f = xs.filterMap f
-  | [] => rfl
-  | x :: rest => by
-      by_cases kept : p x = true
-      · simp [kept, List.filterMap_cons, filterMap_filter_of_imp keeps rest]
-      · have none : f x = none := by
-          cases found : f x with
-          | none => rfl
-          | some _ => exact absurd (keeps x (by simp [found])) kept
-        simp [kept, none, filterMap_filter_of_imp keeps rest]
-
-private theorem any_filter_of_imp {p q : α → Bool} (keeps : ∀ x, q x = true → p x = true) (xs : List α) :
-    (xs.filter p).any q = xs.any q := by
-  rw [List.any_filter]
-  congr 1
-  funext x
-  cases holds : q x
-  · simp
-  · simp [keeps x holds]
-
-private theorem take_of_isPrefixOf {short long : List β} [BEq β] [LawfulBEq β]
-    (isPrefix : short.isPrefixOf long = true) : long.take short.length = short :=
-  ((List.prefix_iff_eq_take).mp (List.isPrefixOf_iff_prefix.mp isPrefix)).symm
-
-private theorem take_of_groupPrefix {short long : GroupPath}
-    (isPrefix : GroupPath.isPrefixOf short long = true) : long.take short.length = short :=
-  ((List.prefix_iff_eq_take).mp ((GroupPath.isPrefixOf_iff_prefix _ _).mp isPrefix)).symm
-
-/-- `groupPresenceInputFromSlice` over the tables' lists, its cells and rows read from the slot of the
+/-- `groupPresenceInputFromSlice` over the tables' lists, its cells and rows read from the entry of the
 queried group path and address prefix. -/
 def FlatModel.groupPresenceInputFromTables (model : FlatModel) (tables : GroupPresenceTables model)
     (groupPath : GroupPath) (environment : Env)
@@ -195,17 +241,44 @@ def FlatModel.groupPresenceInputFromTables (model : FlatModel) (tables : GroupPr
     match CheckedDocument.resolveGroupPresenceScope model groupPath environment released with
     | .error error => .error error
     | .ok addressPrefix =>
-        let inTables := decide (groupPath.length < tables.depth ∧ addressPrefix.length < tables.width)
-        let slot := presenceKey groupPath addressPrefix % tables.slots
-        let cells := if inTables then
-            (((tables.cellTables.getD groupPath.length #[]).getD addressPrefix.length (Thunk.pure #[])).get.getD
-              slot [])
-          else tables.cells
-        let rows := if inTables then
-            (((tables.rowTables.getD groupPath.length #[]).getD addressPrefix.length (Thunk.pure #[])).get.getD
-              slot [])
-          else tables.rows
-        let descendantCells := cells.filterMap fun placement =>
+        if groupPath.length < tables.depth ∧ addressPrefix.length < tables.width then
+          let silentError := silentErrorAddresses.any fun address =>
+            match model.lookupUniqueId address.field with
+            | .ok declaration =>
+                groupPath.isPrefixOf declaration.groupPath &&
+                  addressPrefix.isPrefixOf address.path &&
+                  model.addressOverLimit? declaration.repeatableScope address.path == some false
+            | .error _ => false
+          .ok {
+            descendantCells := presenceSliceOf tables.cellTables tables.slots (groupPath, addressPrefix)
+            hasInstantiatedRow := !(presenceSliceOf tables.rowTables tables.slots (groupPath, addressPrefix)).isEmpty
+            structuralError
+            silentError
+            relevance
+          }
+        else
+          model.groupPresenceInputFromSlice tables.rows tables.cells groupPath environment relevance structuralError
+            silentErrorAddresses released
+
+private theorem take_eq_iff_isPrefixOf (short long : GroupPath) :
+    (long.take short.length = short) ↔ GroupPath.isPrefixOf short long = true := by
+  rw [GroupPath.isPrefixOf_iff_prefix, List.prefix_iff_eq_take, eq_comm]
+
+private theorem take_eq_iff_listPrefix (short long : List Nat) :
+    (long.take short.length = short) ↔ short.isPrefixOf long = true := by
+  rw [List.isPrefixOf_iff_prefix, List.prefix_iff_eq_take, eq_comm]
+
+private theorem cut_beq (short long : GroupPath) (shortPrefix path : List Nat) :
+    ((long.take short.length, path.take shortPrefix.length) == (short, shortPrefix)) =
+      (GroupPath.isPrefixOf short long && shortPrefix.isPrefixOf path) := by
+  rw [Bool.eq_iff_iff]
+  simp only [beq_iff_eq, Prod.mk.injEq, Bool.and_eq_true, take_eq_iff_isPrefixOf, take_eq_iff_listPrefix]
+
+private theorem cellPairs_slice (model : FlatModel) (groupPath : GroupPath) (addressPrefix : List Nat) :
+    ∀ cells : List CheckedCellPlacement,
+      ((model.presenceCellPairs groupPath.length addressPrefix.length cells).filter
+          (·.1 == (groupPath, addressPrefix))).map (·.2) =
+        cells.filterMap fun placement =>
           match model.lookupUniqueId placement.address.field with
           | .ok declaration =>
               if groupPath.isPrefixOf declaration.groupPath &&
@@ -215,20 +288,41 @@ def FlatModel.groupPresenceInputFromTables (model : FlatModel) (tables : GroupPr
               else
                 none
           | .error _ => none
-        let silentError := silentErrorAddresses.any fun address =>
-          match model.lookupUniqueId address.field with
-          | .ok declaration =>
-              groupPath.isPrefixOf declaration.groupPath &&
-                addressPrefix.isPrefixOf address.path &&
-                model.addressOverLimit? declaration.repeatableScope address.path == some false
-          | .error _ => false
-        .ok {
-          descendantCells
-          hasInstantiatedRow := rows.any (CheckedDocument.rowWithinGroup model groupPath addressPrefix)
-          structuralError
-          silentError
-          relevance
-        }
+  | cells => by
+      unfold FlatModel.presenceCellPairs
+      rw [List.filter_filterMap, List.map_filterMap]
+      congr 1
+      funext placement
+      cases found : model.lookupUniqueId placement.address.field with
+      | error _ => simp
+      | ok declaration =>
+          by_cases inCapacity : (model.addressOverLimit? declaration.repeatableScope placement.address.path ==
+              some false) = true <;>
+            simp [inCapacity, Option.filter, cut_beq] <;> split <;> simp_all
+
+private theorem not_isEmpty_filterMap (select : α → Option β) (holds : α → Bool)
+    (agrees : ∀ x, (select x).isSome = holds x) :
+    ∀ xs : List α, (!(xs.filterMap select).isEmpty) = xs.any holds
+  | [] => rfl
+  | x :: rest => by
+      rw [List.filterMap_cons, List.any_cons, ← agrees x, ← not_isEmpty_filterMap select holds agrees rest]
+      cases select x <;> simp
+
+private theorem rowPairs_slice (model : FlatModel) (groupPath : GroupPath) (addressPrefix : List Nat) :
+    ∀ rows : List RowAddr,
+      (!(((model.presenceRowPairs groupPath.length addressPrefix.length rows).filter
+          (·.1 == (groupPath, addressPrefix))).map (·.2)).isEmpty) =
+        rows.any (CheckedDocument.rowWithinGroup model groupPath addressPrefix)
+  | rows => by
+      unfold FlatModel.presenceRowPairs
+      rw [List.filter_filterMap, List.map_filterMap]
+      apply not_isEmpty_filterMap
+      intro row
+      cases found : model.repeatableGroupAtLevel? row.group with
+      | none => simp [CheckedDocument.rowWithinGroup, found]
+      | some group =>
+          simp only [CheckedDocument.rowWithinGroup, found, Option.filter, cut_beq]
+          cases groupPath.isPrefixOf group.path <;> cases addressPrefix.isPrefixOf row.path <;> rfl
 
 theorem FlatModel.groupPresenceInputFromTables_eq (model : FlatModel) (tables : GroupPresenceTables model)
     (groupPath : GroupPath) (environment : Env) (relevance : GroupRelevance) (structuralError : Bool)
@@ -237,42 +331,29 @@ theorem FlatModel.groupPresenceInputFromTables_eq (model : FlatModel) (tables : 
         silentErrorAddresses released =
       model.groupPresenceInputFromSlice tables.rows tables.cells groupPath environment relevance structuralError
         silentErrorAddresses released := by
-  unfold groupPresenceInputFromTables groupPresenceInputFromSlice
+  unfold groupPresenceInputFromTables
   split
-  · rfl
+  · unfold groupPresenceInputFromSlice
+    rename_i unknown
+    simp only [unknown, ite_true]
   · cases scope : CheckedDocument.resolveGroupPresenceScope model groupPath environment released with
-    | error error => rfl
+    | error error =>
+      unfold groupPresenceInputFromSlice
+      rename_i known
+      simp only [known, scope, Bool.false_eq_true, ite_false]
     | ok addressPrefix =>
       dsimp only
       split
       · rename_i inTables
-        simp only [decide_eq_true_eq] at inTables
-        rw [tables.cellTables_eq, presenceTablesOf_get inTables.1 inTables.2,
-          tables.rowTables_eq, presenceTablesOf_get inTables.1 inTables.2,
-          getD_slotted _ _ tables.slots_pos, getD_slotted _ _ tables.slots_pos,
-          filterMap_filter_of_imp, any_filter_of_imp]
-        · rfl
-        · intro row within
-          unfold CheckedDocument.rowWithinGroup at within
-          unfold presenceRowKey
-          split at within
-          · contradiction
-          · rename_i group found
-            simp only [found]
-            simp only [Bool.and_eq_true] at within
-            rw [take_of_groupPrefix within.1, take_of_isPrefixOf within.2]
-            simp
-        · intro placement kept
-          unfold presenceCellKey
-          split at kept
-          · rename_i declaration found
-            split at kept
-            · rename_i holds
-              simp only [Bool.and_eq_true] at holds
-              rw [take_of_groupPrefix holds.1.1, take_of_isPrefixOf holds.1.2]
-              simp
-            · simp at kept
-          · simp at kept
+        unfold groupPresenceInputFromSlice
+        rename_i known
+        simp only [known, scope]
+        rw [tables.cellTables_eq, presenceSliceOf_eq inTables.1 inTables.2 tables.slots_pos,
+          tables.rowTables_eq, presenceSliceOf_eq inTables.1 inTables.2 tables.slots_pos]
+        simp only
+        rw [cellPairs_slice, rowPairs_slice]
+        simp only [Bool.false_eq_true, ite_false]
+        rfl
       · rfl
 
 end A12Kernel
