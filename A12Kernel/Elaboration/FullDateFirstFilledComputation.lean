@@ -40,7 +40,7 @@ structure CheckedFullDateFirstFilledComputation (model : FlatModel) where
 compatible directly or through a declared Base Year; target spelling and stored precision are
 independent of the exact source-list profile (spec/05, K11 target-profile capture). -/
 def checkFullDateFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except FullDateFirstFilledComputationElabError (CheckedFullDateFirstFilledComputation model) := do
   let shape ← (checkTemporalFirstFilledSite model declaringGroup targetField authored).mapError .shape

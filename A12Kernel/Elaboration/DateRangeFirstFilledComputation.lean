@@ -47,7 +47,7 @@ structure CheckedDateRangeFirstFilledComputation (model : FlatModel) where
 
 /-- Check a star or selected entity-list DateRange source through the shared placed carrier. -/
 def checkDateRangeFirstFilledSourceComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except DateRangeFirstFilledComputationElabError
       (CheckedDateRangeFirstFilledComputation model) := do
@@ -59,7 +59,7 @@ def checkDateRangeFirstFilledSourceComputation
 
 /-- Preserve the direct-star entry point used by existing callers. -/
 def checkDateRangeFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceStarFieldPath) :=
   checkDateRangeFirstFilledSourceComputation model declaringGroup targetField (.star authored)
 

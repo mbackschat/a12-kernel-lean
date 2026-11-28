@@ -34,7 +34,7 @@ structure CheckedTimeFirstFilledComputation (model : FlatModel) where
 Wider formats, policies, nesting, validation use, and materialized-document reconstruction remain
 outside. -/
 def checkTimeFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except TimeFirstFilledComputationElabError (CheckedTimeFirstFilledComputation model) := do
   let shape ← (checkTemporalFirstFilledSite model declaringGroup targetField authored).mapError .shape

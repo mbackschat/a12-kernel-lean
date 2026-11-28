@@ -47,7 +47,7 @@ structure CheckedCustomFirstFilledComputation (model : FlatModel) where
 /-- Check exact Custom declaration agreement after shared source admission. The validated model
 already guarantees that each Custom declaration is an evaluated String field. -/
 def checkCustomFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except CustomFirstFilledComputationElabError
       (CheckedCustomFirstFilledComputation model) := do

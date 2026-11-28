@@ -159,7 +159,7 @@ structure CheckedFirstFilledFieldList (model : FlatModel) (declaringGroup : Grou
 
 /-- Resolve against the computed target's binding scope. Spec/07 §5 and spec/08 §4 use the
 extent's declaration order; Having captures the target binding independently of lexical origin. -/
-def elaborateFirstFilledFieldList (model : FlatModel) (declaringGroup writtenGroup : GroupPath)
+def elaborateFirstFilledFieldList (model : FlatModel) [FlatModel.Validity model] (declaringGroup writtenGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) :
     Except FirstFilledListElabError (CheckedFirstFilledFieldList model declaringGroup) := do
   let shape ← (elaborateFieldEntityShapeIn model declaringGroup

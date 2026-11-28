@@ -35,7 +35,7 @@ structure CheckedDateTimeFirstFilledComputation (model : FlatModel) where
 Alternate formats and materialized-document reconstruction remain
 outside. -/
 def checkDateTimeFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except DateTimeFirstFilledComputationElabError (CheckedDateTimeFirstFilledComputation model) := do
   let shape ← (checkTemporalFirstFilledSite model declaringGroup targetField authored).mapError .shape

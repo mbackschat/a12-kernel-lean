@@ -162,7 +162,7 @@ def lowerEntitySource (model : FlatModel) [FlatModel.Validity model] (group : Gr
   let first :: rest ← arguments.mapM (fun argument => lowerEntityOperand model group argument bindingGroup? suppress) | refuse "EntityOperand" "empty"
   pure { first, rest }
 
-def lowerFirstFilledEntitySource (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+def lowerFirstFilledEntitySource (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceFieldEntitySource := do
   if let some bindingGroup := bindingGroup? then
     for argument in arguments do
@@ -172,7 +172,7 @@ def lowerFirstFilledEntitySource (model : FlatModel) (group : GroupPath) (argume
 
 /-- One operand of a String or Enumeration value count, which keeps its category projection on a
 starred read too. -/
-def lowerProjectedTokenOperand (model : FlatModel) (group : GroupPath) (argument : Argument)
+def lowerProjectedTokenOperand (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (argument : Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) :
     Lowering SurfaceProjectedTokenEntityOperand := do
   if let some bindingGroup := bindingGroup? then
@@ -198,7 +198,7 @@ def lowerProjectedTokenOperand (model : FlatModel) (group : GroupPath) (argument
 
 /-- An Enumeration `FirstFilledValue` source retains selected identity, direct/category projection,
 and each ordinary star’s own filter. -/
-def lowerEnumerationFirstFilledSource (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+def lowerEnumerationFirstFilledSource (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) :
     Lowering SurfaceEnumerationFirstFilledSource := do
   let operand (argument : Argument) : Lowering SurfaceEnumerationFirstFilledOperand := do
@@ -217,7 +217,7 @@ def lowerEnumerationFirstFilledSource (model : FlatModel) (group : GroupPath) (a
   pure { first, rest }
 
 /-- `SumOfProducts(left, right)` retains each starred field's key and optional filter for checked admission. -/
-@[no_expose] def lowerProductAggregate (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+@[no_expose] def lowerProductAggregate (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceNumericProductAggregate := do
   if let some bindingGroup := bindingGroup? then
     for argument in arguments do
@@ -237,7 +237,7 @@ def lowerEnumerationFirstFilledSource (model : FlatModel) (group : GroupPath) (a
 is modelled as a set expression over the filter body's atoms. The entity's own read finishes before
 the term is read, and the filter takes the deferred typed admission rather than the raw reference walk
 (`lowerAdmittedHaving` is field-bound). -/
-def lowerSumOfTerms (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+def lowerSumOfTerms (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceSumOfTerms := do
   let [.mk (.entity entity@{ path, index := none, category := none, filter }) none, .mk term none] := arguments
     | refuse "SumOfTerms" "operands"
@@ -272,7 +272,7 @@ at six row placements, selecting parent-major
 ([fixed](../../../docs/sources/computation-placement-and-constant-probes.md#src-typed-first-filled-nested-stars),
 [rows](../../../docs/sources/computation-placement-and-constant-probes.md#src-typed-first-filled-row-placements));
 deeper nesting is assumed to follow the same list order. -/
-def lowerFirstFilledSource (model : FlatModel) (group : GroupPath) (arguments : List Argument)
+def lowerFirstFilledSource (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (arguments : List Argument)
     (bindingGroup? : Option GroupPath := none) (suppress : Bool := false) : Lowering SurfaceFirstFilledSource :=
   (.list ·) <$> lowerFirstFilledEntitySource model group arguments bindingGroup? suppress
 

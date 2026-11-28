@@ -56,7 +56,7 @@ structure CheckedFirstFilledSite (model : FlatModel) where
 
 /-- Place the target, then elaborate the source against it: a star from the declaring group, a list
 at the target's group as on every measured computation carrier. -/
-def checkFirstFilledSite (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+def checkFirstFilledSite (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except FirstFilledPlacementElabError (CheckedFirstFilledSite model) := do
   match hOwned : model.lookupUniqueId targetField with

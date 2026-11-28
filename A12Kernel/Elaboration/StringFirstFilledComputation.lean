@@ -121,7 +121,7 @@ structure CheckedStringFirstFilledComputation (model : FlatModel) where
 
 /-- Check the target's placement and carrier, then the source against the target's group. -/
 def checkStringFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceTokenEntitySource) :
     Except StringFirstFilledComputationElabError (CheckedStringFirstFilledComputation model) := do
   match hOwned : model.lookupUniqueId targetField with

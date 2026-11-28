@@ -632,7 +632,7 @@ def elaborateStarFieldPath (model : FlatModel) [FlatModel.Validity model] (decla
 unrepresentable group, so the five fixed-target star families can state group validity in their own
 certificates without re-testing it. -/
 theorem elaborateStarFieldPath_declaringGroupValid
-    {model : FlatModel} {declaringGroup : GroupPath} {source : SurfaceStarFieldPath}
+    {model : FlatModel} [FlatModel.Validity model] {declaringGroup : GroupPath} {source : SurfaceStarFieldPath}
     {checked : CheckedStarFieldPath model}
     (elaborated : elaborateStarFieldPath model declaringGroup source = .ok checked) :
     GroupPath.isValid declaringGroup = true := by

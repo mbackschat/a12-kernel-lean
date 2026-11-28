@@ -34,7 +34,7 @@ structure CheckedBooleanFirstFilledComputation (model : FlatModel) where
 /-- Check Boolean payload agreement after the shared target-bound source admission, retaining
 selection dependencies separately from the Boolean declarations (`spec/08` §4). -/
 def checkBooleanFirstFilledComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFirstFilledSource) :
     Except BooleanFirstFilledComputationElabError
       (CheckedBooleanFirstFilledComputation model) := do

@@ -187,7 +187,7 @@ theorem referencesWith_eq_fieldIds {shape : CheckedTemporalFirstFilledSite model
 end CheckedTemporalFirstFilledSite
 
 /-- Place the target and source, then check both carriers against the target's own profile. -/
-def checkTemporalFirstFilledSite (model : FlatModel) (declaringGroup : GroupPath)
+def checkTemporalFirstFilledSite (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (authored : SurfaceFirstFilledSource) :
     Except TemporalFirstFilledSiteElabError (CheckedTemporalFirstFilledSite model) := do
   let site ← (checkFirstFilledSite model declaringGroup targetField authored).mapError .site

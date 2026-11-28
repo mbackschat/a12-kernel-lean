@@ -97,7 +97,7 @@ private def firstFilledMeasuredKindError? (model : FlatModel)
 
 /-- Resolve the common entity-list shape first, then project the measured `FirstFilledValue` kind
     classes before token certification would collapse them into a local kind mismatch. -/
-@[no_expose] def elaborateFirstFilledTokenSource (model : FlatModel)
+@[no_expose] def elaborateFirstFilledTokenSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceFirstFilledTokenSource)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :
     Except FirstFilledTokenElabError (CheckedFirstFilledTokenSource model) := do

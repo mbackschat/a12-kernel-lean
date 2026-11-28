@@ -96,7 +96,7 @@ structure CheckedTokenComparison (model : FlatModel) where
   operator : EqualityOp
   modelWellFormed : model.validate.isOk = true
 
-private def resolveTokenComparisonOperand (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
+private def resolveTokenComparisonOperand (model : FlatModel) [FlatModel.Validity model] (declaringGroup bindingGroup : GroupPath) :
     SurfaceTokenComparisonOperand → Except TokenComparisonElabError (CheckedTokenComparisonOperand model)
   | .literal value => pure (.literal value)
   | .field reference => do

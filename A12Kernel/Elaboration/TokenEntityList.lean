@@ -400,7 +400,7 @@ def certifyTokenEntityShape (model : FlatModel)
   assembleTokenEntitySource shape.modelWellFormed first rest shape.arity
 
 /-- Resolve duplicate/cardinality shape before certifying the complete list as String/stored-or-category Enumeration. -/
-def elaborateTokenEntitySource (model : FlatModel)
+def elaborateTokenEntitySource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceTokenEntitySource)
     (arity : EntityListArity := .manyRequired) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? bindingGroup? : Option GroupPath := none) (admitRaw : Bool := false) :

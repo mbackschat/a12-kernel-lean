@@ -183,7 +183,7 @@ private def finishTokenValueCountSource (expected : String)
 /-- Resolve a token count over the shared entity-list shape, the form whose slots include a group, so
     it meets every gate that shape asks, the group's own among them, before the String/Enumeration
     certification and literal check the projection-bearing form shares. -/
-@[no_expose] def elaborateTokenEntityValueCountSource (model : FlatModel)
+@[no_expose] def elaborateTokenEntityValueCountSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenEntitySource) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :
@@ -223,7 +223,7 @@ def elaborateTokenValueCountStarredGroupSource (model : FlatModel)
     which the Kernel admits here
     ([checkpoint](../../docs/sources/path-resolution-class-probes.md#src-starred-group-value-count-classes))
     as the computation carrier above does. -/
-@[no_expose] def elaborateTokenValueCountStarredGroupValidationSource (model : FlatModel)
+@[no_expose] def elaborateTokenValueCountStarredGroupValidationSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenValueCountStarredGroupValidationSource) (writtenGroup : GroupPath := declaringGroup) :
     Except TokenValueCountElabError (CheckedTokenValueCountSource model) := do
@@ -234,7 +234,7 @@ def elaborateTokenValueCountStarredGroupSource (model : FlatModel)
   finishTokenValueCountSource expected source
 
 /-- Resolve the measured full-validation-only form with one fixed nonrepeatable path group through the common token entity-list gates. -/
-@[no_expose] def elaborateTokenValueCountFixedGroupValidationSource (model : FlatModel)
+@[no_expose] def elaborateTokenValueCountFixedGroupValidationSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (expected : String)
     (authored : SurfaceTokenValueCountFixedGroupValidationSource) (writtenGroup : GroupPath := declaringGroup) :
     Except TokenValueCountElabError (CheckedTokenValueCountSource model) := do

@@ -55,9 +55,9 @@ def checkRawComputationTargetRead (model : FlatModel) (group : GroupPath) (targe
 
 /-- Finish one ordinary authored reference read before advancing to another operand. The original
 reference remains available to the caller's kind/shape and executable lowering stages (spec/07 §3). -/
-def checkReferenceRead (model : FlatModel) (group bindingGroup : GroupPath) (reference : Reference) :
+def checkReferenceRead (model : FlatModel) [FlatModel.Validity model] (group bindingGroup : GroupPath) (reference : Reference) :
     Lowering Unit := do
-  discard <| checkedHaving (model.validate.mapError .resolve)
+  discard <| checkedHaving (model.validated.mapError .resolve)
   discard <| (admitEntityRead model group bindingGroup reference false false {}).run' {}
 
 /-- Admit a parsed body at an already checked filtered field. This entry preserves the raw

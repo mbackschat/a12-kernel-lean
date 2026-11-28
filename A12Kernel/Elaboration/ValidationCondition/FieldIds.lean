@@ -6,6 +6,9 @@ public import A12Kernel.Semantics.FieldIdsOf
 public import A12Kernel.Elaboration.TemporalComparisonFieldIds
 import all A12Kernel.Elaboration.ValidationCondition.Core
 import all A12Kernel.Elaboration.StringExpression
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Elaboration.TokenEntityGroup
+import all A12Kernel.Elaboration.TokenComparison
 
 @[expose] public section
 
@@ -39,13 +42,101 @@ theorem OrderedNumericValidationAtom.fieldIds?_agree :
     exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
   case filledFieldCount source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
 
-/-- The fields an inferred-default `RepetitionNotUnique` source reads, its keys; `none` for an authored `@From`
-reference, which also reads every field under its group. -/
+/-- The fields a group reference reads, those of its subtree, found through the model's tables; a field whose
+id the model does not declare uniquely is no read (`referencesField`). -/
+def ResolvedGroupReference.fieldIds (reference : ResolvedGroupReference) (model : FlatModel) : List FieldId :=
+  ((model.subtreeFieldsAt reference.path).map (·.id)).filter (reference.referencesField model)
+
+private theorem lookupUniqueId_mem {model : FlatModel} {id : FieldId} {declaration : FlatFieldDecl}
+    (found : model.lookupUniqueId id = .ok declaration) : declaration ∈ model.fields ∧ declaration.id = id := by
+  unfold FlatModel.lookupUniqueId at found
+  split at found
+  · cases found
+  · next only =>
+      cases found
+      have member : declaration ∈ model.fields.filter (·.id == id) := by rw [only]; exact List.mem_singleton_self _
+      rw [List.mem_filter, beq_iff_eq] at member
+      exact member
+  · cases found
+
+theorem ResolvedGroupReference.referencesField_eq_fieldIds (reference : ResolvedGroupReference) (model : FlatModel)
+    (field : FieldId) : reference.referencesField model field = (reference.fieldIds model).contains field := by
+  unfold fieldIds
+  rw [Bool.eq_iff_iff, List.contains_iff_mem, List.mem_filter, List.mem_map, FlatModel.subtreeFieldsAt_eq]
+  constructor
+  · intro reads
+    refine ⟨?_, reads⟩
+    unfold referencesField at reads
+    split at reads
+    · next declaration found =>
+        obtain ⟨member, same⟩ := lookupUniqueId_mem found
+        exact ⟨declaration, List.mem_filter.mpr ⟨member, reads⟩, same⟩
+    · cases reads
+  · exact fun ⟨_, reads⟩ => reads
+
+/-- The fields a token slot reads, every filter read included; a keyed slot does not list them. -/
+def CheckedTokenEntityOperand.fieldIds? : CheckedTokenEntityOperand model → Option (List FieldId)
+  | .field source => some [source.operand.field.id]
+  | .selected _ => none
+  | .star source => some (source.operand.field.id :: (source.filter.map (·.condition.fieldIds)).getD [])
+  | .group source => some (source.slots.map (·.declaration.id))
+
+theorem CheckedTokenEntityOperand.fieldIds?_agree :
+    FieldIdsAgree (fun (operand : CheckedTokenEntityOperand model) field => operand.referencesField field)
+      CheckedTokenEntityOperand.fieldIds? := by
+  intro operand ids listed field
+  cases operand with
+  | field source =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField, List.contains_cons, List.contains_nil, Bool.or_false]
+      rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm
+  | star source =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      cases filtered : source.filter with
+      | none => simp [referencesField, filtered, FieldId.beq_eq_decide_symm]
+      | some having => simp [referencesField, filtered, CorrelatedHaving.referencesField, FieldId.beq_eq_decide_symm]
+  | group source =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField, CheckedTokenEntityGroup.referencesField]
+      exact any_beq_eq_contains_map _ _ field
+  | selected source => simp [fieldIds?] at listed
+
+/-- The fields a token list reads, when every slot lists its own. -/
+def CheckedTokenEntitySource.fieldIds? (source : CheckedTokenEntitySource model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedTokenEntityOperand.fieldIds? source.operands
+
+theorem CheckedTokenEntitySource.fieldIds?_agree :
+    FieldIdsAgree (fun (source : CheckedTokenEntitySource model) field => source.referencesField field)
+      CheckedTokenEntitySource.fieldIds? := fun _ _ listed field =>
+  any_eq_of_fieldIdsOfAll? CheckedTokenEntityOperand.fieldIds?_agree listed field
+
+/-- The fields a token comparison reads: its direct fields and its sources' reads. -/
+def CheckedTokenComparison.fieldIds? (comparison : CheckedTokenComparison model) : Option (List FieldId) :=
+  (((comparison.left.fields ++ comparison.right.fields).map (·.declaration.id)) ++ ·) <$>
+    fieldIdsOfAll? CheckedTokenEntitySource.fieldIds? comparison.sources
+
+theorem CheckedTokenComparison.fieldIds?_agree :
+    FieldIdsAgree (fun (comparison : CheckedTokenComparison model) field => comparison.referencesField field)
+      CheckedTokenComparison.fieldIds? := by
+  intro comparison ids listed field
+  unfold fieldIds? at listed
+  cases sourcesListed : fieldIdsOfAll? CheckedTokenEntitySource.fieldIds? comparison.sources with
+  | none => simp [sourcesListed] at listed
+  | some sourceIds =>
+      simp only [sourcesListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+      subst listed
+      simp only [referencesField, List.contains_append]
+      rw [any_beq_eq_contains_map _ (fun field : CheckedTokenField model => field.declaration.id) field,
+        any_eq_of_fieldIdsOfAll? CheckedTokenEntitySource.fieldIds?_agree sourcesListed field]
+
+/-- The fields a `RepetitionNotUnique` source reads: its keys, and for an authored `@From` reference every field
+under its group. -/
 def CheckedRepetitionNotUniqueSource.fieldIds? (source : CheckedRepetitionNotUniqueSource model) :
     Option (List FieldId) :=
   match source.referenceOrigin with
   | .inferredDefault => some (source.keys.map (·.fieldId))
-  | .authoredFrom => none
+  | .authoredFrom => some (source.keys.map (·.fieldId) ++
+      ({ path := source.referenceGroup.path, origin := .path } : ResolvedGroupReference).fieldIds model)
 
 theorem CheckedRepetitionNotUniqueSource.referencesField_eq_fieldIds
     {source : CheckedRepetitionNotUniqueSource model} {ids : List FieldId} (listed : source.fieldIds? = some ids)
@@ -58,7 +149,11 @@ theorem CheckedRepetitionNotUniqueSource.referencesField_eq_fieldIds
       subst listed
       simp only [origin, Bool.or_false]
       exact any_beq_eq_contains_map _ _ field
-  · simp only [reduceCtorEq] at listed
+  · next origin =>
+      simp only [Option.some.injEq] at listed
+      subst listed
+      simp only [origin, List.contains_append]
+      rw [any_beq_eq_contains_map _ _ field, ResolvedGroupReference.referencesField_eq_fieldIds]
 
 namespace ValidationConditionLeaf
 
@@ -82,6 +177,8 @@ def fieldIds? : ValidationConditionLeaf model → Option (List FieldId)
   | .indexedCustomFieldValidity leaf => some leaf.source.selection.fieldIds
   | .indexedStringPattern leaf => some leaf.selection.fieldIds
   | .repetitionNotUnique source => source.fieldIds?
+  | .groupPresence _ reference => some (reference.fieldIds model)
+  | .tokenComparison comparison => comparison.fieldIds?
   | _ => none
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := by
@@ -99,6 +196,8 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) field
     exact any_eq_of_fieldIdsOfAll? OrderedNumericValidationAtom.fieldIds?_agree listed field
   case scalarTemporal comparison => exact comparison.referencesField_eq_fieldIds listed field
   case repetitionNotUnique source => exact source.referencesField_eq_fieldIds listed field
+  case tokenComparison comparison => exact CheckedTokenComparison.fieldIds?_agree comparison ids listed field
+  case groupPresence reference => subst listed; exact reference.referencesField_eq_fieldIds model field
   all_goals subst listed
   case indexedCustomFieldValidity leaf => exact leaf.source.selection.referencesField_eq_fieldIds field
   case indexedStringPattern leaf => exact leaf.selection.referencesField_eq_fieldIds field
