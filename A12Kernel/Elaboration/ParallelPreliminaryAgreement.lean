@@ -233,6 +233,22 @@ theorem CheckedParallelJoinedRowStep.executeFrom_agree (step : CheckedParallelJo
   · simp only [CheckedParallelJoinedRowStep.executeFrom, Except.mapError, bind, Except.bind]
     exact step.executeWith_agree agree world matchers document
 
+/-- A step's guard reads keyed columns alike from any holder of its document's selected preliminaries. -/
+theorem CheckedParallelNumericStep.executeFrom_reader (step : CheckedParallelNumericStep model)
+    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) {document : CheckedDocument model}
+    (selected : SelectedIndexPreliminaries document) :
+    step.executeFrom derived document selected = step.executeFrom derived document := by
+  simp only [CheckedParallelNumericStep.executeFrom, CheckedParallelNumericStep.executeWith,
+    CheckedDocument.parallelGuardContextAtWith_eq]
+
+theorem CheckedParallelJoinedRowStep.executeFrom_reader (step : CheckedParallelJoinedRowStep model)
+    (world : World) (matchers : StringTargetMatchers)
+    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) {document : CheckedDocument model}
+    (selected : SelectedIndexPreliminaries document) :
+    step.executeFrom world matchers derived document selected = step.executeFrom world matchers derived document := by
+  simp only [CheckedParallelJoinedRowStep.executeFrom, CheckedParallelJoinedRowStep.executeWith,
+    CheckedDocument.parallelGuardContextAtWith_eq]
+
 /-- A step run over a held preliminary that agrees with its document's runs as one deriving its own. -/
 theorem CheckedParallelNumericStep.executeFrom_selected (step : CheckedParallelNumericStep model)
     {document : CheckedDocument model} (selected : SelectedIndexPreliminaries document) :

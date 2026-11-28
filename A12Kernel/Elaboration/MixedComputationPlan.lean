@@ -658,7 +658,7 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       let current := plan.documentFor state input
       let derived := (selected.agreeingFields step.selectedFields).getD
         (current.applySelectedFullIndexPreliminary step.selectedFields)
-      let results ← (step.executeFrom derived current).mapError (.parallel step.targetField)
+      let results ← (step.executeFrom derived current selected).mapError (.parallel step.targetField)
       let outcomes := results.map fun result =>
         ({ targetField := result.address, outcome := result.outcome
            source := input.numericTargetPlacementStateAt result.address } : SourcedNumericTargetOutcome CellAddr)
@@ -682,7 +682,7 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       let current := plan.documentFor state input
       let derived := (selected.agreeingFields step.selectedFields).getD
         (current.applySelectedFullIndexPreliminary step.selectedFields)
-      let results ← (step.executeFrom world patterns.targetMatcher? derived current).mapError
+      let results ← (step.executeFrom world patterns.targetMatcher? derived current selected).mapError
         (.joinedRows step.targetField)
       pure (state.withRowResults results)
 

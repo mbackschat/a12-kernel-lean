@@ -241,7 +241,8 @@ target over its group's capacity is a clean clear. Neither selects a guard or ob
 
 `preliminary` is the index preliminary of `selectedFields`; `document` supplies every other read. -/
 def executeWith (step : CheckedParallelNumericStep model) (preliminary : CheckedIndexPreliminary model)
-    (document : CheckedDocument model) : Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) := do
+    (document : CheckedDocument model) (selected : SelectedIndexPreliminaries document := .direct document) :
+    Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) := do
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage
     step.primary.join ((step.operandRoutes.drop 1).map (·.join)) preliminary).mapError .execution
   -- Every target row asks its join columns, which the rows under one parent share (2026-11-27).
@@ -257,19 +258,20 @@ def executeWith (step : CheckedParallelNumericStep model) (preliminary : Checked
     else
       match step with
       | .single operation =>
-          (operation.executeTargetWith preliminary document.read document.parallelGuardContextAt
+          (operation.executeTargetWith preliminary document.read (document.parallelGuardContextAtWith selected)
             target.environment target.address held).mapError .execution
       | .alternatives table =>
-          (table.executeTargetWith preliminary document.read document.parallelGuardContextAt target held).mapError
+          (table.executeTargetWith preliminary document.read (document.parallelGuardContextAtWith selected) target held).mapError
             .execution
       | .mixed table => (table.executeTarget preliminary document target held).mapError .execution
 
 /-- `executeWith` over a derived preliminary, whose failure is the step's. -/
 def executeFrom (step : CheckedParallelNumericStep model)
-    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) (document : CheckedDocument model) :
+    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) := do
   let preliminary ← derived.mapError .preliminary
-  step.executeWith preliminary document
+  step.executeWith preliminary document selected
 
 def execute (step : CheckedParallelNumericStep model) (document : CheckedDocument model) :
     Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) :=

@@ -340,7 +340,8 @@ def selectedFields (step : CheckedParallelJoinedRowStep model) : List FieldId :=
 /-- Run every target row the primary join enumerates over `preliminary`, the index preliminary of
 `selectedFields`, reading `document`, which carries the plan's completed targets. -/
 def executeWith (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
-    (preliminary : CheckedIndexPreliminary model) (document : CheckedDocument model) :
+    (preliminary : CheckedIndexPreliminary model) (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) := do
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage step.primary step.additional
     preliminary).mapError .execution
@@ -360,8 +361,8 @@ def executeWith (step : CheckedParallelJoinedRowStep model) (world : World) (mat
       target.environment key held).mapError .execution
     let context := step.instanceContext document world partners target.environment
     let guardContext : ParallelNumericGuardContext := {
-      joinedRead := context.read, ordinary := document.parallelGuardContextAt target.environment
-      partnerAt := fun group => (partners.lookup group).map document.parallelGuardContextAt }
+      joinedRead := context.read, ordinary := document.parallelGuardContextAtWith selected target.environment
+      partnerAt := fun group => (partners.lookup group).map (document.parallelGuardContextAtWith selected) }
     if step.leadsUnjoined then
       return (target.address, step.family.noValue, DocumentComputationReadBack.empty)
     match ComputationAlternative.selectFirstWith (·.eval guardContext) step.joinedAlternatives with
@@ -377,10 +378,11 @@ def executeWith (step : CheckedParallelJoinedRowStep model) (world : World) (mat
 
 /-- `executeWith` over a derived preliminary, whose failure is the step's. -/
 def executeFrom (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
-    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) (document : CheckedDocument model) :
+    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) := do
   let preliminary ← derived.mapError .preliminary
-  step.executeWith world matchers preliminary document
+  step.executeWith world matchers preliminary document selected
 
 def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
     (document : CheckedDocument model) :

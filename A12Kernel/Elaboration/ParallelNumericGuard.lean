@@ -78,6 +78,20 @@ def CheckedDocument.parallelGuardContextAt (document : CheckedDocument model) (e
     starRead := reads.read, starStoredText := reads.storedText
     indexColumn? := some (document.resolveSemanticIndexColumnWith document.read) }
 
+/-- `parallelGuardContextAt` with its keyed reads answered from `selected`'s column lookups per parent
+(`CheckedDocument.parallelGuardContextAtWith_eq`): built per target row over the default reader, a guard leaf's keyed read
+derived its index preliminary per read. -/
+def CheckedDocument.parallelGuardContextAtWith (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document) (environment : Env) : NumericComputationEvaluationContext :=
+  { document.parallelGuardContextAt environment with indexColumn? := some (document.heldColumnReader selected) }
+
+theorem CheckedDocument.parallelGuardContextAtWith_eq (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document) :
+    document.parallelGuardContextAtWith selected = document.parallelGuardContextAt := by
+  funext environment
+  simp only [parallelGuardContextAtWith, parallelGuardContextAt, heldColumnReader_eq,
+    resolveSemanticIndexColumnWith_selected]
+
 namespace ParallelNumericGuardPart
 
 def referencesField : ParallelNumericGuardPart model joined → FieldId → Bool
