@@ -372,7 +372,7 @@ private def joinedGuards (language : Language) (model : FlatModel) (computation 
 
 /-- Reuse the checked parallel carriers after ordinary scope binding refuses. The complete table owns
 its joined routes, including scalar fallbacks; bound fields retain the ordinary target environment. -/
-private def lowerParallelNumber (language : Language) (model : FlatModel) (computation : DmComputation)
+private def lowerParallelNumber (language : Language) (model : FlatModel) [FlatModel.Validity model] (computation : DmComputation)
     (target : FlatFieldDecl) (expressions : List (AuthoredNumericExpr SurfaceNumericComputationAtom))
     (suppress : Bool) (outputModes : List (Option ComputationRoundingMode)) :
     Lowering (CheckedParallelNumericStep model) := do
@@ -436,6 +436,10 @@ private def lowerJoinedRows (language : Language) (model : FlatModel) [FlatModel
     refuse "ParallelGuard" KernelStaticDiagnostic.errorReferenceToCalculatedField.kernelCode
   let joined := model.parallelJoinedGroups target
   let view := model.parallelInstanceView joined
+  -- The view is its own model, so its check runs once here rather than in every operation's lowering
+  -- ([LF229](../../../docs/LEAN-FINDINGS.md)).
+  let viewValidity := view.checkValidity
+  have : FlatModel.Validity view := ⟨viewValidity, rfl⟩
   let some viewTarget := (view.lookupUniqueId target.id).toOption | refuse "ParallelRows" "target"
   let operations ← operations.mapM fun expression => do
     match lowerRowAlternativeOperation view group viewTarget expression suppress with
@@ -456,8 +460,8 @@ private def lowerJoinedRows (language : Language) (model : FlatModel) [FlatModel
             (elaborateSuppressedEnumerationStringExpression view group viewTarget.id surface))
         throw refusal
   let alternatives := (guards.zip operations).map fun (precondition, operation) =>
-    ({ precondition, operation } : ParallelJoinedRowAlternative model joined)
-  elaborated "ParallelRows" (checkParallelJoinedRowStep model group target.id joined alternatives)
+    ({ precondition, operation } : ParallelJoinedRowAlternative model view)
+  elaborated "ParallelRows" (checkParallelJoinedRowStep model group target.id joined view rfl alternatives)
 
 inductive LoweredComputation (model : FlatModel)
   | number (table : CheckedNumericComputationTable model) (row : Bool)

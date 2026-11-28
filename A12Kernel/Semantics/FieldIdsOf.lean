@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Document
+public import A12Kernel.Semantics.Condition
 
 @[expose] public section
 
@@ -27,6 +28,18 @@ theorem any_beq_eq_contains_map (xs : List α) (id : α → FieldId) (field : Fi
   | cons x rest ih =>
       simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
       simp [FieldId.beq_eq_decide_symm, eq_comm]
+
+/-- A reference test over readers each naming two fields answers as the list of both fields of each. -/
+theorem any_pair_beq_eq_contains_flatMap (xs : List α) (first second : α → FieldId) (field : FieldId) :
+    xs.any (fun x => first x == field || second x == field) =
+      (xs.flatMap fun x => [first x, second x]).contains field := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih =>
+      rw [List.any_cons, List.flatMap_cons, List.contains_append, ← ih]
+      have flip : ∀ read : FieldId, (read == field) = (field == read) := fun read => by
+        rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm
+      simp only [List.contains_cons, List.contains_nil, Bool.or_false, flip]
 
 /-- An enumerator agrees with a reference test: every list it returns holds exactly the fields the test
 accepts. -/
@@ -59,6 +72,44 @@ theorem any_eq_of_fieldIdsOfAll?_at {references : α → Bool} {fieldIds? : α �
               rw [List.any_cons, agree x head first, List.contains_append,
                 any_eq_of_fieldIdsOfAll?_at field agree (xs := rest) (ids := tail.flatten)
                   (by simp [fieldIdsOfAll?, others])]
+
+/-- The fields a connective tree reads, when every leaf lists its own. -/
+def ConditionTree.fieldIdsWith? (leafIds? : Leaf → Option (List FieldId)) : ConditionTree Leaf → Option (List FieldId)
+  | .leaf value => leafIds? value
+  | .and left right | .or left right =>
+      match left.fieldIdsWith? leafIds?, right.fieldIdsWith? leafIds? with
+      | some leftIds, some rightIds => some (leftIds ++ rightIds)
+      | _, _ => none
+
+/-- At one field: a tree whose leaves each answer as their listed fields answers as the tree's listing. -/
+theorem ConditionTree.anyLeaf_eq_fieldIdsWith_at {references : Leaf → Bool} {leafIds? : Leaf → Option (List FieldId)}
+    (field : FieldId) (agree : ∀ leaf ids, leafIds? leaf = some ids → references leaf = ids.contains field) :
+    ∀ {tree : ConditionTree Leaf} {ids : List FieldId}, tree.fieldIdsWith? leafIds? = some ids →
+      tree.anyLeaf references = ids.contains field
+  | .leaf value, _, listed => agree value _ listed
+  | .and left right, ids, listed | .or left right, ids, listed => by
+      cases leftListed : left.fieldIdsWith? leafIds? <;> cases rightListed : right.fieldIdsWith? leafIds? <;>
+        simp only [fieldIdsWith?, leftListed, rightListed, reduceCtorEq, Option.some.injEq] at listed
+      subst listed
+      simp only [anyLeaf, List.contains_append, anyLeaf_eq_fieldIdsWith_at field agree leftListed,
+        anyLeaf_eq_fieldIdsWith_at field agree rightListed]
+
+theorem ConditionTree.fieldIdsWith?_agree {references : Leaf → FieldId → Bool} {leafIds? : Leaf → Option (List FieldId)}
+    (agree : FieldIdsAgree references leafIds?) :
+    FieldIdsAgree (fun (tree : ConditionTree Leaf) field => tree.anyLeaf (references · field))
+      (ConditionTree.fieldIdsWith? leafIds?) := fun _ _ listed field =>
+  anyLeaf_eq_fieldIdsWith_at field (fun leaf ids leafListed => agree leaf ids leafListed field) listed
+
+/-- The fields an optional reader reads, none when absent. -/
+def optionFieldIdsWith? (fieldIds? : α → Option (List FieldId)) : Option α → Option (List FieldId)
+  | none => some []
+  | some x => fieldIds? x
+
+theorem any_eq_optionFieldIdsWith_at {references : α → Bool} {fieldIds? : α → Option (List FieldId)}
+    (field : FieldId) (agree : ∀ x ids, fieldIds? x = some ids → references x = ids.contains field) :
+    ∀ {x : Option α} {ids : List FieldId}, optionFieldIdsWith? fieldIds? x = some ids → x.any references = ids.contains field
+  | none, ids, listed => by simp only [optionFieldIdsWith?, Option.some.injEq] at listed; subst listed; rfl
+  | some x, ids, listed => agree x ids listed
 
 theorem any_eq_of_fieldIdsOfAll? {references : α → FieldId → Bool} {fieldIds? : α → Option (List FieldId)}
     (agree : FieldIdsAgree references fieldIds?) {xs : List α} {ids : List FieldId}

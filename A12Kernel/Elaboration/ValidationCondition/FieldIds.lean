@@ -151,23 +151,14 @@ def FlatConditionLeaf.addressedReadsFast (model : FlatModel) (condition : FlatCo
 namespace ValidationCondition
 
 /-- The fields the condition reads, when every leaf lists its own. -/
-def fieldIds? : ValidationCondition model → Option (List FieldId)
-  | .leaf leaf => leaf.fieldIds?
-  | .and left right | .or left right =>
-      match fieldIds? left, fieldIds? right with
-      | some leftIds, some rightIds => some (leftIds ++ rightIds)
-      | _, _ => none
+def fieldIds? (condition : ValidationCondition model) : Option (List FieldId) :=
+  ConditionTree.fieldIdsWith? ValidationConditionLeaf.fieldIds? condition
 
-theorem referencesField_eq_of_fieldIds? (field : FieldId) :
-    ∀ {condition : ValidationCondition model} {ids : List FieldId}, fieldIds? condition = some ids →
-      condition.anyLeaf (·.referencesField field) = ids.contains field
-  | .leaf leaf, _, listed => ValidationConditionLeaf.fieldIds?_agree leaf _ listed field
-  | .and left right, ids, listed | .or left right, ids, listed => by
-      cases leftListed : fieldIds? left <;> cases rightListed : fieldIds? right <;>
-        simp only [fieldIds?, leftListed, rightListed, reduceCtorEq, Option.some.injEq] at listed
-      subst listed
-      simp only [ConditionTree.anyLeaf, List.contains_append, referencesField_eq_of_fieldIds? field leftListed,
-        referencesField_eq_of_fieldIds? field rightListed]
+theorem referencesField_eq_of_fieldIds? (field : FieldId) {condition : ValidationCondition model}
+    {ids : List FieldId} (listed : fieldIds? condition = some ids) :
+    condition.anyLeaf (·.referencesField field) = ids.contains field :=
+  ConditionTree.anyLeaf_eq_fieldIdsWith_at field
+    (fun leaf ids leafListed => ValidationConditionLeaf.fieldIds?_agree leaf ids leafListed field) listed
 
 /-- `referencedRoots` with a listing condition's fields read from the model's tables. -/
 def referencedRootsFast (condition : ValidationCondition model) : List String :=

@@ -94,6 +94,12 @@ def referencesField
   (checked.precondition.map (·.referencesField field)).getD false ||
     checked.expression.anyAtom (·.referencesField field)
 
+theorem referencesField_eq_any (checked : CheckedIsolatedParallelNumericDirectRun model) (field : FieldId) :
+    checked.referencesField field =
+      (checked.precondition.any (·.referencesField field) || checked.expression.anyAtom (·.referencesField field)) := by
+  unfold referencesField
+  cases checked.precondition <;> rfl
+
 /-- Whether the guard's target ban or the resolved expression reaches one exact field. A positive
 read of a group containing the field is no ban, as on the ordinary carrier (spec/09 §5). -/
 def forbidsField
@@ -357,7 +363,7 @@ private def appendParallelNumericRouteIfNew
 /-- Resolve typed atoms and construct one checked route for each unbound field. Evaluation still
 uses the authored tree, so route discovery never observes operand values. -/
 private def FlatModel.resolveParallelNumericDirectExpression
-    (model : FlatModel) (declaringGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (route : CheckedParallelNumericTargetRoute model)
     (expression : AuthoredNumericExpr (ParallelNumericOperationAtomOf SurfaceNumericAtom model)) :
     Except ParallelNumericDirectPlanError
@@ -376,7 +382,7 @@ private def FlatModel.resolveParallelNumericDirectExpression
 
 /-- Add one checked route for every guard field whose indexed group is not already represented. Guard evaluation remains lazy; this construction records only the groups whose index columns participate in the generated loop. -/
 private def FlatModel.resolveParallelNumericGuardRoutes
-    (model : FlatModel) (declaringGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (primary : CheckedParallelNumericTargetRoute model)
     (additionalRoutes : List (CheckedParallelNumericTargetRoute model))
     (precondition : Option (ParallelNumericGuard model)) :
@@ -441,7 +447,7 @@ private def checkParallelNumericTargetExclusion
     .error .expressionNotLimitedToOperand
 
 /-- Check one optionally guarded Number operation without reimplementing pairwise joins, numeric lowering, operation admission, authoring checks, or the scale gate. Each distinct indexed group referenced by the expression or guard receives one route to the same target. The supplied primary route belongs to the complete table and may be unused by this alternative. The scale-warning directive defaults to false; when true it selects both the shared suppressed static gate and the existing warning-suppressed target check, but never changes expression arithmetic. -/
-def checkParallelNumericTableOperationWithGuard (model : FlatModel)
+def checkParallelNumericTableOperationWithGuard (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (targetField : FieldId)
     (operandReference : SurfaceFieldPath)
     (expression : AuthoredNumericExpr (ParallelNumericOperationAtomOf SurfaceNumericAtom model))
@@ -521,7 +527,7 @@ def checkParallelNumericTableOperationWithGuard (model : FlatModel)
 
 /-- The isolated entry point keeps its own joined-operand requirement. Only a complete table
 may supply a primary route from another alternative (spec/09 §5). -/
-def checkIsolatedParallelNumericExpressionRunWithGuard (model : FlatModel)
+def checkIsolatedParallelNumericExpressionRunWithGuard (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (targetField : FieldId)
     (operandReference : SurfaceFieldPath) (expression : AuthoredNumericExpr SurfaceNumericAtom)
     (precondition : Option (ParallelNumericGuard model))

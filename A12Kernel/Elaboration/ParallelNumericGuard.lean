@@ -95,6 +95,31 @@ def requiresProducer (part : ParallelNumericGuardPart model joined) (consumer pr
   | .ordinary condition | .partner _ condition =>
       condition.requiresProducer consumer producer producerProtected
 
+/-- The fields the part reads, `referencesField`'s support, where its condition lists them. -/
+def fieldIds? : ParallelNumericGuardPart model joined → Option (List FieldId)
+  | .view condition => condition.fieldIds?
+  | .ordinary condition | .partner _ condition => condition.fieldIds?
+
+theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (joined := joined)) fieldIds? := by
+  intro part ids listed field
+  cases part with
+  | view condition => exact CheckedComputationCondition.fieldIds?_agree condition ids listed field
+  | ordinary condition | partner _ condition => exact CheckedComputationCondition.fieldIds?_agree condition ids listed field
+
+/-- The producers the part requires under every protection, where its condition lists them. -/
+def producerIds? : ParallelNumericGuardPart model joined → Option (List FieldId)
+  | .view condition => condition.producerIds?
+  | .ordinary condition | .partner _ condition => condition.producerIds?
+
+theorem requiresProducer_eq_producerIds {part : ParallelNumericGuardPart model joined} {ids : List FieldId}
+    (listed : part.producerIds? = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool) :
+    part.requiresProducer consumer producer producerProtected = ids.contains producer := by
+  cases part with
+  | view condition => exact condition.requiresProducer_eq_producerIds listed consumer producer producerProtected
+  | ordinary condition | partner _ condition =>
+      exact condition.requiresProducer_eq_producerIds listed consumer producer producerProtected
+
 def protectionView : ParallelNumericGuardPart model joined → ComputationProtectionView
   | .view condition => condition.protectionView
   | .ordinary condition | .partner _ condition => condition.protectionView
@@ -188,6 +213,24 @@ def forbidsTarget (guard : ParallelNumericGuard model) (field : FieldId) : Bool 
 def requiresProducer (guard : ParallelNumericGuard model) (consumer producer : FieldId)
     (producerProtected : ResolvedGroupReference → Bool) : Bool :=
   guard.condition.anyLeaf (·.requiresProducer consumer producer producerProtected)
+
+/-- The fields the guard reads, where every part lists its own. -/
+def fieldIds? (guard : ParallelNumericGuard model) : Option (List FieldId) :=
+  guard.condition.fieldIdsWith? ParallelNumericGuardPart.fieldIds?
+
+theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := fun guard =>
+  ConditionTree.fieldIdsWith?_agree ParallelNumericGuardPart.fieldIds?_agree guard.condition
+
+/-- The producers the guard requires under every protection, where every part lists them. -/
+def producerIds? (guard : ParallelNumericGuard model) : Option (List FieldId) :=
+  guard.condition.fieldIdsWith? ParallelNumericGuardPart.producerIds?
+
+theorem requiresProducer_eq_producerIds {guard : ParallelNumericGuard model} {ids : List FieldId}
+    (listed : guard.producerIds? = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool) :
+    guard.requiresProducer consumer producer producerProtected = ids.contains producer :=
+  ConditionTree.anyLeaf_eq_fieldIdsWith_at producer
+    (fun _ _ partListed => ParallelNumericGuardPart.requiresProducer_eq_producerIds partListed _ _ _) listed
 
 @[no_expose] def protectionView (guard : ParallelNumericGuard model) : ComputationProtectionView :=
   graftProtection guard.condition

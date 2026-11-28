@@ -16,6 +16,156 @@ inductive CheckedParallelNumericStep (model : FlatModel) where
   | alternatives (table : CheckedParallelNumericAlternativeTable model)
   | mixed (table : CheckedMixedParallelNumericTable model)
 
+namespace ParallelNumericOperationAtom
+
+/-- The fields the atom reads, `referencesField`'s support, where it lists them. -/
+def fieldIds? : ParallelNumericOperationAtom model → Option (List FieldId)
+  | .joined atom => atom.fieldIdsWith? fun source => some (source.fields.map (·.id))
+  | .ordinary atom => atom.fieldIds?
+
+theorem fieldIds?_agree :
+    FieldIdsAgree (fun (atom : ParallelNumericOperationAtom model) field => atom.referencesField field) fieldIds? := by
+  intro atom ids listed field
+  cases atom with
+  | joined atom =>
+      exact ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
+        (fun source _ sourceListed => by
+          cases sourceListed; exact any_beq_eq_contains_map source.fields (·.id) field) listed
+  | ordinary atom => exact CheckedNumericComputationAtom.fieldIds?_agree atom ids listed field
+
+/-- The producers the atom requires under every protection, where it lists them; a joined atom requires
+each field it reads. -/
+def producerIds? : ParallelNumericOperationAtom model → Option (List FieldId)
+  | .joined atom => atom.fieldIdsWith? fun source => some (source.fields.map (·.id))
+  | .ordinary atom => atom.producerIds?
+
+theorem requiresProducer_eq_producerIds {atom : ParallelNumericOperationAtom model} {ids : List FieldId}
+    (listed : atom.producerIds? = some ids) (consumer producer : FieldId)
+    (protectedGroup : ResolvedGroupReference → Bool) :
+    atom.requiresProducer consumer producer protectedGroup = ids.contains producer := by
+  cases atom with
+  | joined atom => exact fieldIds?_agree (.joined atom) ids (by simpa only [producerIds?, fieldIds?] using listed) producer
+  | ordinary atom => exact atom.requiresProducer_eq_producerIds listed consumer producer protectedGroup
+
+end ParallelNumericOperationAtom
+
+namespace CheckedIsolatedParallelNumericDirectRun
+
+/-- Both index columns of every operand route. -/
+def indexFieldIds (checked : CheckedIsolatedParallelNumericDirectRun model) : List FieldId :=
+  checked.operandRoutes.flatMap fun route => [route.groups.leftIndexDeclaration.id, route.groups.rightIndexDeclaration.id]
+
+theorem referencesIndexField_eq_indexFieldIds (checked : CheckedIsolatedParallelNumericDirectRun model)
+    (field : FieldId) : checked.referencesIndexField field = checked.indexFieldIds.contains field :=
+  any_pair_beq_eq_contains_flatMap ..
+
+/-- The fields the expression reads, atom by atom, with `atomIds?` listing each atom. -/
+def expressionIdsWith? (atomIds? : ParallelNumericOperationAtom model → Option (List FieldId))
+    (checked : CheckedIsolatedParallelNumericDirectRun model) : Option (List FieldId) :=
+  fieldIdsOfAll? atomIds? checked.expression.atoms
+
+end CheckedIsolatedParallelNumericDirectRun
+
+namespace CheckedParallelNumericMember
+
+/-- The fields `referencesField` reads, where the member's guard and operation list them. -/
+def fieldIds? : CheckedParallelNumericMember model target → Option (List FieldId)
+  | .joined alternative => do
+      let guarded ← optionFieldIdsWith? ParallelNumericGuard.fieldIds? alternative.operation.precondition
+      let read ← alternative.operation.expressionIdsWith? ParallelNumericOperationAtom.fieldIds?
+      pure (guarded ++ read ++ alternative.operation.indexFieldIds)
+  | .bound _ alternative => do
+      let guarded ← CheckedComputationCondition.optionalFieldIds? alternative.precondition
+      pure (guarded ++ (← alternative.operation.fieldIds?))
+
+theorem referencesField_eq_fieldIds {member : CheckedParallelNumericMember model target} {ids : List FieldId}
+    (listed : member.fieldIds? = some ids) (field : FieldId) : member.referencesField field = ids.contains field := by
+  cases member with
+  | joined alternative =>
+      unfold fieldIds? at listed
+      cases guarded : optionFieldIdsWith? ParallelNumericGuard.fieldIds? alternative.operation.precondition with
+      | none => simp [guarded, bind, Option.bind] at listed
+      | some guardIds =>
+          cases read : alternative.operation.expressionIdsWith? ParallelNumericOperationAtom.fieldIds? with
+          | none => simp [guarded, read, bind, Option.bind] at listed
+          | some readIds =>
+              simp [guarded, read, bind, Option.bind, pure] at listed
+              subst listed
+              simp only [referencesField, CheckedIsolatedParallelNumericDirectRun.referencesField_eq_any]
+              rw [List.contains_append, List.contains_append, ← Bool.or_assoc,
+                any_eq_optionFieldIdsWith_at field
+                  (fun guard ids guardListed => ParallelNumericGuard.fieldIds?_agree guard ids guardListed field) guarded,
+                AuthoredNumericExpr.anyAtom_eq_any_atoms,
+                any_eq_of_fieldIdsOfAll?_at field
+                  (fun atom ids atomListed => ParallelNumericOperationAtom.fieldIds?_agree atom ids atomListed field) read,
+                alternative.operation.referencesIndexField_eq_indexFieldIds]
+  | bound _ alternative =>
+      unfold fieldIds? at listed
+      cases guarded : CheckedComputationCondition.optionalFieldIds? alternative.precondition with
+      | none => simp [guarded, bind, Option.bind] at listed
+      | some guardIds =>
+          cases read : alternative.operation.fieldIds? with
+          | none => simp [guarded, read, bind, Option.bind] at listed
+          | some readIds =>
+              simp [guarded, read, bind, Option.bind, pure] at listed
+              subst listed
+              simp only [referencesField]
+              rw [List.contains_append,
+                CheckedComputationCondition.any_referencesField_eq_optionalFieldIds guarded field,
+                ← alternative.operation.referencesField_eq_fieldIds read field]
+              rfl
+
+/-- The producers `requiresProducer` requires under every protection, where the member's guard and
+operation list them. -/
+def producerIds? : CheckedParallelNumericMember model target → Option (List FieldId)
+  | .joined alternative => do
+      let read ← alternative.operation.expressionIdsWith? ParallelNumericOperationAtom.producerIds?
+      let guarded ← optionFieldIdsWith? ParallelNumericGuard.producerIds? alternative.precondition
+      pure (read ++ alternative.operation.indexFieldIds ++ guarded)
+  | .bound _ alternative => do
+      let read ← alternative.operation.producerIds?
+      pure (read ++ (← CheckedComputationCondition.optionalProducerIds? alternative.precondition))
+
+theorem requiresProducer_eq_producerIds {member : CheckedParallelNumericMember model target} {ids : List FieldId}
+    (listed : member.producerIds? = some ids) (producerProtected : ResolvedGroupReference → Bool) (field : FieldId) :
+    member.requiresProducer producerProtected field = ids.contains field := by
+  cases member with
+  | joined alternative =>
+      unfold producerIds? at listed
+      cases read : alternative.operation.expressionIdsWith? ParallelNumericOperationAtom.producerIds? with
+      | none => simp [read, bind, Option.bind] at listed
+      | some readIds =>
+          cases guarded : optionFieldIdsWith? ParallelNumericGuard.producerIds? alternative.precondition with
+          | none => simp [guarded, read, bind, Option.bind] at listed
+          | some guardIds =>
+              simp [guarded, read, bind, Option.bind, pure] at listed
+              subst listed
+              simp only [requiresProducer]
+              rw [List.contains_append, List.contains_append,
+                AuthoredNumericExpr.anyAtom_eq_any_atoms,
+                any_eq_of_fieldIdsOfAll?_at field (fun _ _ atomListed =>
+                  ParallelNumericOperationAtom.requiresProducer_eq_producerIds atomListed _ _ _) read,
+                alternative.operation.referencesIndexField_eq_indexFieldIds,
+                any_eq_optionFieldIdsWith_at field (fun _ _ guardListed =>
+                  ParallelNumericGuard.requiresProducer_eq_producerIds guardListed _ _ _) guarded, Bool.or_assoc]
+  | bound _ alternative =>
+      unfold producerIds? at listed
+      cases read : alternative.operation.producerIds? with
+      | none => simp [read, bind, Option.bind] at listed
+      | some readIds =>
+          cases guarded : CheckedComputationCondition.optionalProducerIds? alternative.precondition with
+          | none => simp [guarded, read, bind, Option.bind] at listed
+          | some guardIds =>
+              simp [guarded, read, bind, Option.bind, pure] at listed
+              subst listed
+              simp only [requiresProducer]
+              rw [List.contains_append,
+                CheckedComputationCondition.any_requiresProducer_eq_optionalProducerIds guarded _ _ _,
+                ← alternative.operation.requiresProducer_eq_producerIds read _ _ _]
+              rfl
+
+end CheckedParallelNumericMember
+
 inductive ParallelNumericStepFault where
   | preliminary (cause : CheckedIndexPreliminaryError)
   | execution (cause : CheckedIsolatedParallelNumericDirectRun.ExecutionError)
@@ -90,6 +240,25 @@ def referencesField (step : CheckedParallelNumericStep model) (field : FieldId) 
 def requiresProducer (step : CheckedParallelNumericStep model)
     (producerProtected : FieldId → ResolvedGroupReference → Bool) (field : FieldId) : Bool :=
   step.asMixedTable.members.any (·.requiresProducer (producerProtected field) field)
+
+/-- The fields `referencesField` reads, where every member lists its own. -/
+def fieldIds? (step : CheckedParallelNumericStep model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedParallelNumericMember.fieldIds? step.asMixedTable.members
+
+theorem referencesField_eq_fieldIds (step : CheckedParallelNumericStep model) {ids : List FieldId}
+    (listed : step.fieldIds? = some ids) (field : FieldId) : step.referencesField field = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field (fun _ _ memberListed =>
+    CheckedParallelNumericMember.referencesField_eq_fieldIds memberListed field) listed
+
+/-- The producers `requiresProducer` requires under every protection, where every member lists them. -/
+def producerIds? (step : CheckedParallelNumericStep model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedParallelNumericMember.producerIds? step.asMixedTable.members
+
+theorem requiresProducer_eq_producerIds (step : CheckedParallelNumericStep model) {ids : List FieldId}
+    (listed : step.producerIds? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) : step.requiresProducer producerProtected field = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field (fun _ _ memberListed =>
+    CheckedParallelNumericMember.requiresProducer_eq_producerIds memberListed _ field) listed
 
 /-- Select the same checked target coverage for execution and clearing. Reading an overlaid document
 keeps producer values fresh; source-relative change classification belongs to the caller's immutable

@@ -94,6 +94,34 @@ def requiresProducer (target field : FieldId) (producerProtected : FieldId → R
   | .bound _ _ reads => reads.requiresProducer producerProtected field
   | operation => operation.referencesWith field (·.requiresProducer target field (producerProtected field))
 
+/-- The fields `referencesWith` reads whatever the filters read; a bound declaration keeps only its tests. -/
+def fieldIds? : ParallelJoinedRowOperation view → Option (List FieldId)
+  | .string operation => some operation.expression.fieldIds
+  | .temporal operation => operation.expression.fieldIds?
+  | .enumeration operation => some operation.source.fieldIds
+  | .rowEnumeration operation => some operation.source.fieldIds
+  | .enumerationText operation => some operation.expression.fieldIds
+  | .bound .. => none
+
+theorem referencesWith_eq_fieldIds {operation : ParallelJoinedRowOperation view} {ids : List FieldId}
+    (listed : operation.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    operation.referencesWith field filterReads = ids.contains field := by
+  cases operation <;> simp only [fieldIds?, Option.some.injEq, reduceCtorEq] at listed
+  case temporal operation => exact operation.expression.referencesWith_eq_fieldIds listed field filterReads
+  all_goals subst listed
+  case string operation => exact operation.expression.referencesField_eq_fieldIds field
+  case enumeration operation => exact operation.source.referencesField_eq_fieldIds field
+  case rowEnumeration operation => exact operation.source.referencesField_eq_fieldIds field
+  case enumerationText operation => exact operation.referencesField_eq_fieldIds field
+
+theorem requiresProducer_eq_fieldIds {operation : ParallelJoinedRowOperation view} {ids : List FieldId}
+    (listed : operation.fieldIds? = some ids) (target field : FieldId)
+    (producerProtected : FieldId → ResolvedGroupReference → Bool) :
+    operation.requiresProducer target field producerProtected = ids.contains field := by
+  cases operation
+  case bound => simp [fieldIds?] at listed
+  all_goals exact referencesWith_eq_fieldIds listed field (·.requiresProducer target field (producerProtected field))
+
 def evaluateIn (matchers : StringTargetMatchers) (context : ScalarComputationContext) :
     ParallelJoinedRowOperation view → Except RowComputationTableFault (DocumentTargetOutcome × CheckedCell)
   | .string operation => do
@@ -115,18 +143,24 @@ def evaluateIn (matchers : StringTargetMatchers) (context : ScalarComputationCon
 
 end ParallelJoinedRowOperation
 
-abbrev ParallelJoinedRowAlternative (model : FlatModel) (joined : List GroupPath) :=
-  ComputationAlternative (ParallelJoinedRowOperation (model.parallelInstanceView joined)) (ParallelNumericGuard model)
+abbrev ParallelJoinedRowAlternative (model view : FlatModel) :=
+  ComputationAlternative (ParallelJoinedRowOperation view) (ParallelNumericGuard model)
 
 /-- A checked first-selected table of joined String or temporal alternatives into one target. Every
 read outside the target row has a key join to its group, the first of which owns the target rows. -/
 structure CheckedParallelJoinedRowStep (model : FlatModel) where
   private mk ::
   joined : List GroupPath
+  /-- The instance view the alternatives are certified against, held once. Typed by its definition, every
+  read of an alternative rebuilt the view, a copy of the model's fields, so each model field a plan or a
+  document tested against a joined step cost a model (a joined Number and Date copy per block planned in
+  50.4G instructions at 32 blocks and 513G at 64, 2026-11-28). -/
+  view : FlatModel
+  isView : view = model.parallelInstanceView joined
   primary : CheckedParallelTargetJoin model
   additional : List (CheckedParallelTargetJoin model)
   family : DocumentTargetFamily
-  alternatives : List (ParallelJoinedRowAlternative model joined)
+  alternatives : List (ParallelJoinedRowAlternative model view)
   sameTarget : alternatives.all (·.operation.target == primary.targetField) = true
   sameFamily : alternatives.all (·.operation.family == family) = true
   targetsCoherent : additional.all (·.targetDeclaration == primary.targetDeclaration) = true
@@ -169,7 +203,7 @@ def leadsUnjoined (step : CheckedParallelJoinedRowStep model) : Bool :=
   | _ => false
 
 /-- The joined alternatives in declaration order, the ones a scan behind a joined lead selects from. -/
-def joinedAlternatives (step : CheckedParallelJoinedRowStep model) : List (ParallelJoinedRowAlternative model step.joined) :=
+def joinedAlternatives (step : CheckedParallelJoinedRowStep model) : List (ParallelJoinedRowAlternative model step.view) :=
   step.alternatives.filter fun alternative => match alternative.operation with
     | .bound .. => false
     | _ => true
@@ -191,6 +225,83 @@ def requiresProducer (step : CheckedParallelJoinedRowStep model)
     alternative.precondition.any (·.requiresProducer step.targetField field (producerProtected field)) ||
       alternative.operation.requiresProducer step.targetField field producerProtected) ||
     step.referencesIndexField field
+
+/-- Both index columns of every key join. -/
+def indexFieldIds (step : CheckedParallelJoinedRowStep model) : List FieldId :=
+  step.joins.flatMap fun join => [join.groups.leftIndexDeclaration.id, join.groups.rightIndexDeclaration.id]
+
+theorem referencesIndexField_eq_indexFieldIds (step : CheckedParallelJoinedRowStep model) (field : FieldId) :
+    step.referencesIndexField field = step.indexFieldIds.contains field :=
+  any_pair_beq_eq_contains_flatMap ..
+
+/-- One alternative's reads: its guard's, then its operation's, each listing them with `listGuard`. -/
+private def alternativeIdsWith? {view : FlatModel} (listGuard : ParallelNumericGuard model → Option (List FieldId))
+    (alternative : ParallelJoinedRowAlternative model view) : Option (List FieldId) := do
+  let guarded ← optionFieldIdsWith? listGuard alternative.precondition
+  pure (guarded ++ (← alternative.operation.fieldIds?))
+
+private theorem alternative_eq_ids {view : FlatModel} {guardReads : ParallelNumericGuard model → Bool}
+    {operationReads : ParallelJoinedRowOperation view → Bool}
+    {listGuard : ParallelNumericGuard model → Option (List FieldId)} (field : FieldId)
+    (guardAgree : ∀ guard ids, listGuard guard = some ids → guardReads guard = ids.contains field)
+    (operationAgree : ∀ operation ids, operation.fieldIds? = some ids → operationReads operation = ids.contains field)
+    {alternative : ParallelJoinedRowAlternative model view} {ids : List FieldId}
+    (listed : alternativeIdsWith? listGuard alternative = some ids) :
+    (alternative.precondition.any guardReads || operationReads alternative.operation) = ids.contains field := by
+  unfold alternativeIdsWith? at listed
+  cases guarded : optionFieldIdsWith? listGuard alternative.precondition with
+  | none => simp [guarded, bind, Option.bind] at listed
+  | some guardIds =>
+      cases operation : alternative.operation.fieldIds? with
+      | none => simp [guarded, operation, bind, Option.bind] at listed
+      | some operationIds =>
+          simp [guarded, operation, bind, Option.bind, pure] at listed
+          subst listed
+          rw [List.contains_append, any_eq_optionFieldIdsWith_at field guardAgree guarded,
+            operationAgree _ _ operation]
+
+/-- The fields `referencesField` reads, where every guard and operation lists its own. -/
+def fieldIds? (step : CheckedParallelJoinedRowStep model) : Option (List FieldId) := do
+  let read ← fieldIdsOfAll? (alternativeIdsWith? ParallelNumericGuard.fieldIds?) step.alternatives
+  pure (read ++ step.indexFieldIds)
+
+theorem referencesField_eq_fieldIds (step : CheckedParallelJoinedRowStep model) {ids : List FieldId}
+    (listed : step.fieldIds? = some ids) (field : FieldId) : step.referencesField field = ids.contains field := by
+  unfold fieldIds? at listed
+  cases read : fieldIdsOfAll? (alternativeIdsWith? ParallelNumericGuard.fieldIds?) step.alternatives with
+  | none => simp [read, bind, Option.bind] at listed
+  | some readIds =>
+      simp [read, bind, Option.bind, pure] at listed
+      subst listed
+      unfold referencesField
+      rw [List.contains_append, step.referencesIndexField_eq_indexFieldIds,
+        any_eq_of_fieldIdsOfAll?_at field (fun _ _ alternativeListed =>
+          alternative_eq_ids field (fun guard ids guardListed => ParallelNumericGuard.fieldIds?_agree guard ids guardListed field)
+            (fun _ _ operationListed => ParallelJoinedRowOperation.referencesWith_eq_fieldIds operationListed field _)
+            alternativeListed) read]
+
+/-- The producers `requiresProducer` requires under every protection, where every guard and operation
+lists them. -/
+def producerIds? (step : CheckedParallelJoinedRowStep model) : Option (List FieldId) := do
+  let read ← fieldIdsOfAll? (alternativeIdsWith? ParallelNumericGuard.producerIds?) step.alternatives
+  pure (read ++ step.indexFieldIds)
+
+theorem requiresProducer_eq_producerIds (step : CheckedParallelJoinedRowStep model) {ids : List FieldId}
+    (listed : step.producerIds? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) : step.requiresProducer producerProtected field = ids.contains field := by
+  unfold producerIds? at listed
+  cases read : fieldIdsOfAll? (alternativeIdsWith? ParallelNumericGuard.producerIds?) step.alternatives with
+  | none => simp [read, bind, Option.bind] at listed
+  | some readIds =>
+      simp [read, bind, Option.bind, pure] at listed
+      subst listed
+      unfold requiresProducer
+      rw [List.contains_append, step.referencesIndexField_eq_indexFieldIds,
+        any_eq_of_fieldIdsOfAll?_at field (fun _ _ alternativeListed =>
+          alternative_eq_ids field
+            (fun _ _ guardListed => ParallelNumericGuard.requiresProducer_eq_producerIds guardListed _ _ _)
+            (fun _ _ operationListed => ParallelJoinedRowOperation.requiresProducer_eq_fieldIds operationListed _ _ _)
+            alternativeListed) read]
 
 def protectionConditions (step : CheckedParallelJoinedRowStep model) : List (Option ComputationProtectionView) :=
   step.alternatives.flatMap fun alternative => match alternative.operation with
@@ -225,8 +336,10 @@ completed targets. -/
 def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
     (document : CheckedDocument model) :
     Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) := do
-  let selected := model.fields.filterMap fun declaration =>
-    if step.referencesField declaration.id then some declaration.id else none
+  -- Only membership in `selected` matters; a listed step names its reads without testing every model field
+  -- per document.
+  let selected := step.fieldIds?.getD (model.fields.filterMap fun declaration =>
+    if step.referencesField declaration.id then some declaration.id else none)
   let preliminary ← (document.applySelectedFullIndexPreliminary selected).mapError .preliminary
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage step.primary step.additional
     preliminary).mapError .execution
@@ -262,9 +375,10 @@ def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matcher
         pure (target.address, outcome, cell)
 
 /-- Recheck every invariant of a recombined table; `none` when one fails. -/
-private def recertify? (joined : List GroupPath) (primary : CheckedParallelTargetJoin model)
-    (additional : List (CheckedParallelTargetJoin model)) (family : DocumentTargetFamily)
-    (alternatives : List (ParallelJoinedRowAlternative model joined)) : Option (CheckedParallelJoinedRowStep model) :=
+private def recertify? (joined : List GroupPath) (view : FlatModel) (isView : view = model.parallelInstanceView joined)
+    (primary : CheckedParallelTargetJoin model) (additional : List (CheckedParallelTargetJoin model))
+    (family : DocumentTargetFamily) (alternatives : List (ParallelJoinedRowAlternative model view)) :
+    Option (CheckedParallelJoinedRowStep model) :=
   if sameTarget : alternatives.all (·.operation.target == primary.targetField) = true then
   if sameFamily : alternatives.all (·.operation.family == family) = true then
   if targetsCoherent : additional.all (·.targetDeclaration == primary.targetDeclaration) = true then
@@ -274,7 +388,7 @@ private def recertify? (joined : List GroupPath) (primary : CheckedParallelTarge
   if guardsAdmitted : alternatives.all (fun alternative =>
       parallelNumericDirectGuardAdmitted (primary :: additional) alternative.precondition) = true then
   if scopesAvailable : (primary :: additional).all (·.scopeAvailable) = true then
-    some { joined, primary, additional, family, alternatives, sameTarget, sameFamily,
+    some { joined, view, isView, primary, additional, family, alternatives, sameTarget, sameFamily,
            targetsCoherent, excludesTarget, guardsAdmitted, scopesAvailable }
   else none else none else none else none else none else none
 
@@ -282,9 +396,9 @@ private def recertify? (joined : List GroupPath) (primary : CheckedParallelTarge
 alternatives: placed first it clears every row, placed later the scan passes over it. -/
 def withBound (step : CheckedParallelJoinedRowStep model) (reads : ComputationReadFootprint)
     (before : Bool) : Option (CheckedParallelJoinedRowStep model) :=
-  let alternative : ParallelJoinedRowAlternative model step.joined :=
+  let alternative : ParallelJoinedRowAlternative model step.view :=
     { precondition := none, operation := .bound step.targetField step.family reads }
-  recertify? step.joined step.primary step.additional step.family
+  recertify? step.joined step.view step.isView step.primary step.additional step.family
     (if before then alternative :: step.alternatives else step.alternatives ++ [alternative])
 
 /-- Concatenate a later joined declaration over the same joined groups; its key joins to groups
@@ -295,18 +409,22 @@ def appendSameTarget? (left right : CheckedParallelJoinedRowStep model) :
     let joins := right.joins.foldl (fun joins join =>
       if joins.any (·.groups.rightGroup.path == join.groups.rightGroup.path) then joins else joins ++ [join])
       left.joins
+    have sameView : right.view = left.view := by rw [right.isView, left.isView, same]
     match joins with
     | primary :: additional =>
-        recertify? left.joined primary additional left.family (left.alternatives ++ same ▸ right.alternatives)
+        recertify? left.joined left.view left.isView primary additional left.family
+          (left.alternatives ++ sameView ▸ right.alternatives)
     | [] => none
   else none
 
 end CheckedParallelJoinedRowStep
 
-/-- Certify joined alternatives into `targetField`. Each field an operation or a view guard part reads
-beyond the target row draws one key join to its group; a group already joined adds none. -/
+/-- Certify joined alternatives into `targetField`, certified against `view`, the instance view of `joined`.
+Each field an operation or a view guard part reads beyond the target row draws one key join to its group; a
+group already joined adds none. -/
 def checkParallelJoinedRowStep (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
-    (joined : List GroupPath) (alternatives : List (ParallelJoinedRowAlternative model joined)) :
+    (joined : List GroupPath) (view : FlatModel) (isView : view = model.parallelInstanceView joined)
+    (alternatives : List (ParallelJoinedRowAlternative model view)) :
     Except ParallelJoinedRowStepError (CheckedParallelJoinedRowStep model) := do
   let some first := alternatives.head? | throw .empty
   let family := first.operation.family
@@ -332,7 +450,7 @@ def checkParallelJoinedRowStep (model : FlatModel) [FlatModel.Validity model] (d
           if guardsAdmitted : alternatives.all (fun alternative =>
               parallelNumericDirectGuardAdmitted (primary :: additional) alternative.precondition) = true then
             if scopesAvailable : (primary :: additional).all (·.scopeAvailable) = true then
-              pure { joined, primary, additional, family, alternatives, sameTarget, sameFamily,
+              pure { joined, view, isView, primary, additional, family, alternatives, sameTarget, sameFamily,
                      targetsCoherent, excludesTarget, guardsAdmitted, scopesAvailable }
             else throw .operandFrameOutsideTarget
           else throw .guardNotJoined

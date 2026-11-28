@@ -76,13 +76,14 @@ def protectionConditions : MixedComputationStep model compilePattern → List (O
   | .rows step => step.protectionConditions.map (·.map (·.protectionView))
   | .joinedRows step => step.protectionConditions
 
-/-- The fields the step reads, `referencesField`'s support, for the families that list them. -/
+/-- The fields the step reads, `referencesField`'s support, where its family lists them. -/
 def fieldIds? : MixedComputationStep model compilePattern → Option (List FieldId)
   | .number table => table.fieldIds?
+  | .parallel step => step.fieldIds?
   | .document step => step.fieldIds?
   | .rows step => step.fieldIds?
   | .string table => table.fieldIds?
-  | _ => none
+  | .joinedRows step => step.fieldIds?
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (compilePattern := compilePattern)) fieldIds? := by
   intro step ids listed field
@@ -91,7 +92,8 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (compi
   | document step => exact step.referencesField_eq_fieldIds listed field
   | rows step => exact step.referencesField_eq_fieldIds listed field
   | string table => exact table.referencesField_eq_fieldIds listed field
-  | _ => simp [fieldIds?] at listed
+  | parallel step => exact step.referencesField_eq_fieldIds listed field
+  | joinedRows step => exact step.referencesField_eq_fieldIds listed field
 
 /-- Expanded operands are independent of the scheduler's conditional producer exemptions. -/
 def operandField (step : MixedComputationStep model compilePattern) (field : FieldId) : Bool :=
@@ -122,14 +124,15 @@ def mixedComputationDependencies (steps : List (MixedComputationStep model compi
     MixedComputationStep model compilePattern → FieldId → Bool :=
   MixedComputationStep.requiresProducer (mixedComputationProducerProtection steps)
 
-/-- The producers the step requires, `requiresProducer`'s support under every protection, for the
-families that list them. -/
+/-- The producers the step requires, `requiresProducer`'s support under every protection, where its
+family lists them. -/
 def MixedComputationStep.producerIds? : MixedComputationStep model compilePattern → Option (List FieldId)
   | .number table => table.producerIds?
+  | .parallel step => step.producerIds?
   | .document step => step.producerIds?
   | .rows step => step.producerIds?
   | .string table => table.producerIds?
-  | _ => none
+  | .joinedRows step => step.producerIds?
 
 theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComputationStep model compilePattern}
     {ids : List FieldId} (listed : step.producerIds? = some ids)
@@ -140,7 +143,8 @@ theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComput
   | document step => exact step.requiresProducer_eq_producerIds listed producerProtected field
   | rows step => exact step.requiresProducer_eq_producerIds listed producerProtected field
   | string table => exact table.requiresProducer_eq_producerIds listed producerProtected field
-  | _ => simp [producerIds?] at listed
+  | parallel step => exact step.requiresProducer_eq_producerIds listed producerProtected field
+  | joinedRows step => exact step.requiresProducer_eq_producerIds listed producerProtected field
 
 /-- A step with the producers it requires as a key set, where its family lists them. Ordering tests every
 pending step against every other's target, and walking a step's expressions for each test made planning

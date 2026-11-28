@@ -594,7 +594,7 @@ def checkParallelNumericTargetRoute (model : FlatModel) [FlatModel.Validity mode
     own keyed level as a legal parallel iteration, so that group and a fixed group inside it draw the
     group class, measured, while a repeatable group the join does not bind keeps the walk's class.
     The kind-neutral route stays ungated, since a presence guard's operand is not a value read. -/
-def checkParallelNumericComputationClearingPlan (model : FlatModel)
+def checkParallelNumericComputationClearingPlan (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (targetField : FieldId)
     (operandReference : SurfaceFieldPath) :
     Except ParallelComputationPlanError
