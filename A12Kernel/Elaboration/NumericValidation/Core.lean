@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Semantics.NumericExpression
+public import A12Kernel.Semantics.FieldIdsOf
 public import A12Kernel.Elaboration.DateRangeBoundComponent
 public import A12Kernel.Elaboration.NumericAggregate
 public import A12Kernel.Elaboration.FirstFilledValue
@@ -521,6 +522,28 @@ def NumericValidationAtom.referencesField (model : FlatModel) :
   | .aggregate _ source, field => source.referencesField field
   | .filledGroupCount groups, field =>
       groups.any fun group => group.referencesField model field
+
+/-- The fields a numeric validation atom reads, for the atoms that name theirs; `none` for date
+differences and group counts. -/
+def NumericValidationAtom.fieldIds? : NumericValidationAtom → Option (List FieldId)
+  | .field source => some [source.id]
+  | .temporalFieldPart source _ _ => some [source.id]
+  | .dateRangeBoundPart source _ _ => some [source.id]
+  | .stringLength source => some [source.id]
+  | .stringRange source _ _ => some [source.id]
+  | .fieldValueAsNumber source => some [source.fieldId]
+  | .fixedCurrentRepetition _ | .boundCurrentRepetition _ | .baseYear _ | .baseYearDatePart _ _ _ => some []
+  | .aggregate _ source => some (source.fields.map (·.id))
+  | _ => none
+
+theorem NumericValidationAtom.fieldIds?_agree (model : FlatModel) :
+    FieldIdsAgree (NumericValidationAtom.referencesField model) NumericValidationAtom.fieldIds? := by
+  intro atom ids listed field
+  cases atom <;> simp only [fieldIds?, Option.some.injEq, reduceCtorEq] at listed <;> subst listed <;>
+    simp only [referencesField, ResolvedNumericAggregateFields.referencesField] <;> rw [Bool.eq_iff_iff] <;>
+    simp only [beq_iff_eq, List.contains_cons, List.contains_nil, Bool.or_false, Bool.false_eq_true,
+      List.any_eq_true, List.contains_iff_mem, List.mem_map]
+  all_goals first | exact eq_comm | exact Iff.rfl
 
 /-- Whether a `CurrentRepetition(G)` atom names a group `G` whose subtree holds `field`. It reads no
 field, so `referencesField` and the message pointers omit it, but the Kernel's error-field reference

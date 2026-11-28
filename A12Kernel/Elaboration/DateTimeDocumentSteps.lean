@@ -25,6 +25,14 @@ def ofDateTimeDayShift (operation : CheckedDateTimeDayShiftComputation model) :
     operation.shift.source.id == field || operation.shift.amount.referencesField field
   excludesTarget := by
     simp [operation.sourceDistinct, operation.amountExcludesTarget]
+  operationFieldIds? := (operation.shift.source.id :: ·) <$> operation.shift.amount.fieldIds?
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases amount : operation.shift.amount.fieldIds? with
+    | none => simp [amount] at listed
+    | some amountIds =>
+        simp only [amount, Option.map_eq_map, Option.map_some, Option.some.injEq, Functor.map] at listed
+        subst listed
+        simp [CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field, FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .dateTimeDayShift
     let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
@@ -39,6 +47,14 @@ def ofDateTimeSubdayShift (operation : CheckedDateTimeSubdayShiftComputation mod
     operation.shift.source.id == field || operation.shift.amount.referencesField field
   excludesTarget := by
     simp [operation.sourceDistinct, operation.amountExcludesTarget]
+  operationFieldIds? := (operation.shift.source.id :: ·) <$> operation.shift.amount.fieldIds?
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases amount : operation.shift.amount.fieldIds? with
+    | none => simp [amount] at listed
+    | some amountIds =>
+        simp only [amount, Option.map_eq_map, Option.map_some, Option.some.injEq, Functor.map] at listed
+        subst listed
+        simp [CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field, FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .dateTimeSubdayShift
     let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
@@ -51,6 +67,8 @@ def ofTimeFromDateTime (operation : CheckedTimeFromDateTimeComputation model) :
   family := .time
   operationReferencesWith field _ := operation.source.source.id == field
   excludesTarget := by simp [operation.sourceDistinct]
+  operationFieldIds? := some [operation.source.source.id]
+  operationFieldIds?_agree := fun _ listed field _ => by cases listed; simp [FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .timeFromDateTime
     let cell ← DocumentComputationReadBack.time model operation.target.checked.target.id outcome
@@ -63,6 +81,8 @@ def ofDateFromDateTime (operation : CheckedDateFromDateTimeComputation model) :
   family := .fullDate
   operationReferencesWith field _ := operation.source.source.id == field
   excludesTarget := by simp [operation.sourceDistinct]
+  operationFieldIds? := some [operation.source.source.id]
+  operationFieldIds?_agree := fun _ listed field _ => by cases listed; simp [FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .dateFromDateTime
     let cell ← DocumentComputationReadBack.fullDate model operation.target.checked.target.id outcome
@@ -79,6 +99,20 @@ def ofDateTimeDayThenSubdayShift (operation : CheckedDateTimeDayThenSubdayShiftC
     have amounts := operation.amountsExcludeTarget
     simp only [Bool.or_eq_false_iff] at amounts
     simp [operation.sourceDistinct, amounts.1, amounts.2]
+  operationFieldIds? := do
+    pure (operation.shift.source.id :: (← operation.shift.amount.fieldIds?) ++ (← operation.nextAmount.fieldIds?))
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases first : operation.shift.amount.fieldIds? with
+    | none => simp [first, bind, Option.bind] at listed
+    | some firstIds =>
+        cases next : operation.nextAmount.fieldIds? with
+        | none => simp [first, next, bind, Option.bind] at listed
+        | some nextIds =>
+            simp [first, next, bind, Option.bind, pure] at listed
+            subst listed
+            simp [CheckedTemporalShiftAmount.referencesField_eq_fieldIds first field,
+              CheckedTemporalShiftAmount.referencesField_eq_fieldIds next field, FieldId.beq_eq_decide_symm,
+              Bool.or_assoc]
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .dateTimeDayThenSubdayShift
     let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
@@ -95,6 +129,20 @@ def ofDateTimeSubdayThenDayShift (operation : CheckedDateTimeSubdayThenDayShiftC
     have amounts := operation.amountsExcludeTarget
     simp only [Bool.or_eq_false_iff] at amounts
     simp [operation.sourceDistinct, amounts.1, amounts.2]
+  operationFieldIds? := do
+    pure (operation.shift.source.id :: (← operation.shift.amount.fieldIds?) ++ (← operation.nextAmount.fieldIds?))
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases first : operation.shift.amount.fieldIds? with
+    | none => simp [first, bind, Option.bind] at listed
+    | some firstIds =>
+        cases next : operation.nextAmount.fieldIds? with
+        | none => simp [first, next, bind, Option.bind] at listed
+        | some nextIds =>
+            simp [first, next, bind, Option.bind, pure] at listed
+            subst listed
+            simp [CheckedTemporalShiftAmount.referencesField_eq_fieldIds first field,
+              CheckedTemporalShiftAmount.referencesField_eq_fieldIds next field, FieldId.beq_eq_decide_symm,
+              Bool.or_assoc]
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .dateTimeSubdayThenDayShift
     let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome

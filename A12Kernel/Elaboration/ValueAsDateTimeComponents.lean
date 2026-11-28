@@ -336,6 +336,28 @@ def referencesField (checked : CheckedTimeComponent model)
       checked.source.source.id == field ||
         checked.source.amount.referencesField field
 
+/-- The fields `referencesField` reads, where a shifted extractor's amount lists its own. -/
+def fieldIds? : CheckedTimeComponent model → Option (List FieldId)
+  | .number checked | .string checked | .extractor checked => some [checked.source.id]
+  | .constant _ => some []
+  | .shiftedExtractor checked => (checked.source.source.id :: ·) <$> checked.source.amount.fieldIds?
+
+theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := by
+  intro component ids listed field
+  cases component with
+  | shiftedExtractor checked =>
+      cases amount : checked.source.amount.fieldIds? with
+      | none => simp [fieldIds?, amount] at listed
+      | some amountIds =>
+          simp only [fieldIds?, amount, Option.map_eq_map, Option.map_some, Option.some.injEq,
+            Functor.map] at listed
+          subst listed
+          simp [referencesField, CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field,
+            FieldId.beq_eq_decide_symm]
+  | _ =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      simp [referencesField, FieldId.beq_eq_decide_symm]
+
 /-- Exact authored-order field dependencies of one checked component. -/
 def fieldDependencies : CheckedTimeComponent model → List FieldId
   | .number checked => [checked.source.id]
@@ -366,6 +388,17 @@ namespace CheckedTimeComponents
 def referencesField (checked : CheckedTimeComponents model)
     (field : FieldId) : Bool :=
   checked.referencesFieldWith CheckedTimeComponent.referencesField field
+
+/-- The fields `referencesField` reads, where every supplied component lists its own. -/
+def fieldIds? (checked : CheckedTimeComponents model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedTimeComponent.fieldIds? checked.sources
+
+theorem referencesField_eq_fieldIds {checked : CheckedTimeComponents model} {ids : List FieldId}
+    (listed : checked.fieldIds? = some ids) (field : FieldId) :
+    checked.referencesField field = ids.contains field := by
+  rw [← any_eq_of_fieldIdsOfAll? CheckedTimeComponent.fieldIds?_agree listed field]
+  cases checked <;>
+    simp [referencesField, TimeComponentPrefix.referencesFieldWith, TimeComponentPrefix.sources, Bool.or_assoc]
 
 /-- Evaluate one document-only checked prefix. -/
 def evaluate (checked : CheckedTimeComponents model)

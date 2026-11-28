@@ -20,28 +20,6 @@ fast form the compiled one while proofs keep the scan ([LF228](../../../docs/LEA
 
 namespace A12Kernel
 
-/-- The fields a numeric validation atom reads, for the atoms that name theirs; `none` for date
-differences and group counts. -/
-def NumericValidationAtom.fieldIds? : NumericValidationAtom → Option (List FieldId)
-  | .field source => some [source.id]
-  | .temporalFieldPart source _ _ => some [source.id]
-  | .dateRangeBoundPart source _ _ => some [source.id]
-  | .stringLength source => some [source.id]
-  | .stringRange source _ _ => some [source.id]
-  | .fieldValueAsNumber source => some [source.fieldId]
-  | .fixedCurrentRepetition _ | .boundCurrentRepetition _ | .baseYear _ | .baseYearDatePart _ _ _ => some []
-  | .aggregate _ source => some (source.fields.map (·.id))
-  | _ => none
-
-theorem NumericValidationAtom.fieldIds?_agree (model : FlatModel) :
-    FieldIdsAgree (NumericValidationAtom.referencesField model) NumericValidationAtom.fieldIds? := by
-  intro atom ids listed field
-  cases atom <;> simp only [fieldIds?, Option.some.injEq, reduceCtorEq] at listed <;> subst listed <;>
-    simp only [referencesField, ResolvedNumericAggregateFields.referencesField] <;> rw [Bool.eq_iff_iff] <;>
-    simp only [beq_iff_eq, List.contains_cons, List.contains_nil, Bool.or_false, Bool.false_eq_true,
-      List.any_eq_true, List.contains_iff_mem, List.mem_map]
-  all_goals first | exact eq_comm | exact Iff.rfl
-
 /-- The fields an ordered numeric validation atom reads, for ordinary atoms that list theirs and the
 entity-list sources; `none` for the rest. -/
 def OrderedNumericValidationAtom.fieldIds? : OrderedNumericValidationAtom model → Option (List FieldId)

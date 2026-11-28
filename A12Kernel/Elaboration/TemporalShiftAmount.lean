@@ -64,6 +64,26 @@ def referencesField (amount : CheckedTemporalShiftAmount model)
   | .expression checked _ =>
       checked.core.anyAtom (·.referencesField model field)
 
+/-- The fields `referencesField` reads, where every expression atom lists its own. -/
+def fieldIds? : CheckedTemporalShiftAmount model → Option (List FieldId)
+  | .literal _ => some []
+  | .field source _ => some [source.id]
+  | .expression checked _ => fieldIdsOfAll? NumericValidationAtom.fieldIds? checked.core.atoms
+
+theorem referencesField_eq_fieldIds {amount : CheckedTemporalShiftAmount model} {ids : List FieldId}
+    (listed : amount.fieldIds? = some ids) (field : FieldId) :
+    amount.referencesField field = ids.contains field := by
+  cases amount with
+  | literal => simp only [fieldIds?, Option.some.injEq] at listed; subst listed; rfl
+  | field source _ =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      simp [referencesField, FieldId.beq_eq_decide_symm]
+  | expression checked _ =>
+      simp only [fieldIds?] at listed
+      simp only [referencesField]
+      rw [AuthoredNumericExpr.anyAtom_eq_any_atoms]
+      exact any_eq_of_fieldIdsOfAll? (NumericValidationAtom.fieldIds?_agree model) listed field
+
 /-- Retain every direct Number atom in exact authored tree order, including duplicates. -/
 private def directNumberFieldDependencies :
     NumericValidationExpression → List FieldId

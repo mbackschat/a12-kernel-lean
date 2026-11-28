@@ -530,6 +530,8 @@ def ofBooleanConstant (operation : CheckedBooleanConstantComputation model) :
   family := .boolean
   operationReferencesWith _ _ := false
   excludesTarget := rfl
+  operationFieldIds? := some []
+  operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
   runSelected _ _ _ _ :=
     let outcome := operation.execute
     pure (.boolean outcome, DocumentComputationReadBack.booleanConstant operation.operation.operation outcome)
@@ -544,6 +546,8 @@ def ofDateLiteral? (operation : CheckedDateLiteralComputation model) :
       family := .fullDate
       operationReferencesWith _ _ := false
       excludesTarget := rfl
+      operationFieldIds? := some []
+      operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
       runSelected _ _ _ _ := do
         match operation.outcome? with
         | none => pure (.valueError .fullDate, DocumentComputationReadBack.poison)
@@ -566,6 +570,11 @@ def ofFullDate (operation : CheckedFullDateComputation model) :
     revert admitted
     cases operation.operand <;>
       simp [FlatModel.admitsFullDateComputationOperand]
+  operationFieldIds? := some (match operation.operand with
+    | .fieldValue source => [source.id]
+    | _ => [])
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases listed; cases operation.operand <;> simp [FieldId.beq_eq_decide_symm]
   runSelected world _ document _ := do
     let outcome ← (operation.evaluateOutcome world document).mapError .fullDate
     let cell ← DocumentComputationReadBack.fullDate model operation.target.checked.target.id outcome
@@ -578,6 +587,8 @@ def ofTimeConstruction (operation : CheckedTimeConstructionComputation model) :
   family := .time
   operationReferencesWith field _ := operation.components.referencesField field
   excludesTarget := operation.targetNotReferenced
+  operationFieldIds? := operation.components.fieldIds?
+  operationFieldIds?_agree := fun _ listed field _ => operation.components.referencesField_eq_fieldIds listed field
   runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .timeConstruction
     let cell ← DocumentComputationReadBack.time model operation.target.checked.target.id outcome
@@ -590,6 +601,9 @@ def ofEnumeration (operation : CheckedEnumerationComputationOperation model) :
   family := .enumeration
   operationReferencesWith field _ := operation.source.referencesField field
   excludesTarget := operation.targetNotReferenced
+  operationFieldIds? := some operation.source.fieldIds
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases listed; exact operation.source.referencesField_eq_fieldIds field
   runSelected _ _ document _ :=
     let outcome := (operation.source.evaluate document.flatContext).asExactStringTargetOutcome
     pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
@@ -601,6 +615,8 @@ def ofSuppressedEnumeration (operation : CheckedSuppressedEnumerationCalculation
   family := .enumeration
   operationReferencesWith field _ := operation.source.field.id == field
   excludesTarget := operation.targetNotReferenced
+  operationFieldIds? := some [operation.source.field.id]
+  operationFieldIds?_agree := fun _ listed field _ => by cases listed; simp [FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ :=
     let outcome := operation.evaluate document.flatContext
     pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
@@ -615,6 +631,9 @@ def ofDateRangeConstruction (operation : CheckedDateRangeConstructionComputation
       operation.construction.finish.checked.target.id == field
   excludesTarget := by
     simp [operation.startNotTarget, operation.finishNotTarget]
+  operationFieldIds? := some [operation.construction.start.checked.target.id,
+    operation.construction.finish.checked.target.id]
+  operationFieldIds?_agree := fun _ listed field _ => by cases listed; simp [FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do
     let result ← (operation.execute document).mapError .dateRangeConstruction
     let cell ← DocumentComputationReadBack.dateRange model operation.target.policy result.outcome
@@ -627,6 +646,8 @@ private def ofBooleanFirstFilledAtRoot (operation : CheckedBooleanFirstFilledCom
   family := .boolean
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
+  operationFieldIds? := operation.fieldIds?
+  operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
@@ -639,6 +660,8 @@ private def ofTimeFirstFilledAtRoot (operation : CheckedTimeFirstFilledComputati
   family := .time
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
+  operationFieldIds? := operation.fieldIds?
+  operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
@@ -652,6 +675,8 @@ private def ofDateTimeFirstFilledAtRoot (operation : CheckedDateTimeFirstFilledC
   family := .dateTime
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
+  operationFieldIds? := operation.fieldIds?
+  operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .dateTimeFirstFilled
@@ -665,6 +690,8 @@ private def ofFullDateFirstFilledAtRoot (operation : CheckedFullDateFirstFilledC
   family := .fullDate
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
+  operationFieldIds? := operation.fieldIds?
+  operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .fullDateFirstFilled
@@ -679,6 +706,8 @@ private def ofDateRangeFirstFilledAtRoot (operation : CheckedDateRangeFirstFille
   family := .dateRange
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
+  operationFieldIds? := operation.fieldIds?
+  operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .dateRangeFirstFilled
@@ -695,6 +724,15 @@ def ofDateRangeFirstFilledDirect (operation : CheckedDateRangeFirstFilledDirectC
   excludesTarget := by
     simp only [List.any_eq_false, beq_iff_eq]
     exact fun source _ => source.excludesTarget
+  operationFieldIds? := some (operation.sources.map (·.direct.source.id))
+  operationFieldIds?_agree := fun _ listed field _ => by
+    cases listed
+    generalize operation.sources = sources
+    induction sources with
+    | nil => rfl
+    | cons source rest ih =>
+        simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
+        simp [FieldId.beq_eq_decide_symm, eq_comm]
   runSelected _ _ document _ := do
     let outcome ← (operation.execute document).mapError .dateRangeFirstFilled
     let cell ← DocumentComputationReadBack.dateRange model operation.target.policy outcome
@@ -735,6 +773,8 @@ private def ofCustomFirstFilledAtRoot (operation : CheckedCustomFirstFilledCompu
   family := .string
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
+  operationFieldIds? := operation.fieldIds?
+  operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite

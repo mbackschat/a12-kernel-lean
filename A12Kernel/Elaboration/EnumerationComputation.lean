@@ -45,6 +45,15 @@ def referencesField (source : CheckedEnumerationComputationSource model)
   | .literal _ => false
   | .field _ operand _ _ => operand.field.id == field
 
+/-- The fields `referencesField` reads. -/
+def fieldIds : CheckedEnumerationComputationSource model → List FieldId
+  | .literal _ => []
+  | .field _ operand _ _ => [operand.field.id]
+
+theorem referencesField_eq_fieldIds (source : CheckedEnumerationComputationSource model) (field : FieldId) :
+    source.referencesField field = source.fieldIds.contains field := by
+  cases source <;> simp [referencesField, fieldIds, FieldId.beq_eq_decide_symm]
+
 def allowedFor (target : CheckedEnumerationProjection) :
     CheckedEnumerationComputationSource model → Bool
   | .literal token => target.declaration.literalAllowed target.projection token

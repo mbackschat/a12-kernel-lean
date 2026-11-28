@@ -5,6 +5,7 @@ public import A12Kernel.Elaboration.CheckedStarShape
 public import A12Kernel.Elaboration.FieldEntityList
 public import A12Kernel.Elaboration.FilledFieldGroupCount
 public import A12Kernel.Elaboration.FilledFieldStarCount
+public import A12Kernel.Semantics.FieldIdsOf
 
 @[expose] public section
 
@@ -70,6 +71,37 @@ def referencesWith (operand : FirstFilledFieldOperand model) (field : FieldId)
 def referencesField (operand : FirstFilledFieldOperand model) (field : FieldId) : Bool :=
   operand.referencesWith field (·.referencesField field)
 
+private theorem any_id_eq_contains_map (declarations : List FlatFieldDecl) (field : FieldId) :
+    declarations.any (·.id == field) = (declarations.map (·.id)).contains field := by
+  induction declarations with
+  | nil => rfl
+  | cons declaration rest ih =>
+      simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
+      simp [FieldId.beq_eq_decide_symm, eq_comm]
+
+/-- The fields `referencesWith` reads whatever the filters read, `none` for a filtered star. -/
+def fieldIds? : FirstFilledFieldOperand model → Option (List FieldId)
+  | .field declaration => some [declaration.id]
+  | .indexed source => some source.fieldIds
+  | .keyed source => some source.fieldIds
+  | .star source => if source.filter.isNone then some [source.source.declaration.id] else none
+  | .group source => some (source.declarations.map (·.id))
+
+theorem referencesWith_eq_fieldIds {operand : FirstFilledFieldOperand model} {ids : List FieldId}
+    (listed : operand.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    operand.referencesWith field filterReads = ids.contains field := by
+  cases operand with
+  | field declaration => cases listed; simp [referencesWith, FieldId.beq_eq_decide_symm]
+  | indexed source => cases listed; exact source.referencesField_eq_fieldIds field
+  | keyed source => cases listed; exact source.referencesField_eq_fieldIds field
+  | star source =>
+      cases filter : source.filter with
+      | none =>
+          simp [fieldIds?, filter] at listed; subst listed
+          simp [referencesWith, filter, FieldId.beq_eq_decide_symm]
+      | some _ => simp [fieldIds?, filter] at listed
+  | group source => cases listed; exact any_id_eq_contains_map _ field
+
 end FirstFilledFieldOperand
 
 /-- Legacy star/direct lists and target-bound mixed lists share carrier-specific scans. -/
@@ -94,6 +126,30 @@ def referencesWith (source : FirstFilledFieldSource model) (field : FieldId)
 
 def referencesField (source : FirstFilledFieldSource model) (field : FieldId) : Bool :=
   source.referencesWith field (·.referencesField field)
+
+/-- The fields `referencesWith` reads whatever the filters read, where every operand lists its own. -/
+def fieldIds? : FirstFilledFieldSource model → Option (List FieldId)
+  | .selected operands => fieldIdsOfAll? FirstFilledFieldOperand.fieldIds? operands
+  | .star source => some [source.declaration.id]
+  | .list fields => some (fields.map (·.id))
+
+theorem referencesWith_eq_fieldIds {source : FirstFilledFieldSource model} {ids : List FieldId}
+    (listed : source.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    source.referencesWith field filterReads = ids.contains field := by
+  cases source with
+  | selected operands =>
+      exact any_eq_of_fieldIdsOfAll?_at field
+        (fun _ _ operandListed => FirstFilledFieldOperand.referencesWith_eq_fieldIds operandListed field filterReads)
+        listed
+  | star source => cases listed; simp [referencesWith, declarations, FieldId.beq_eq_decide_symm]
+  | list fields =>
+      cases listed
+      simp only [referencesWith, declarations]
+      induction fields with
+      | nil => rfl
+      | cons declaration rest ih =>
+          simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
+          simp [FieldId.beq_eq_decide_symm, eq_comm]
 
 /-- Selected lists have already passed the shared authored arity and binding gates. -/
 def admittedShape : FirstFilledFieldSource model → Bool

@@ -176,6 +176,14 @@ def referencesWith (shape : CheckedTemporalFirstFilledSite model) (field : Field
 def referencesField (shape : CheckedTemporalFirstFilledSite model) (field : FieldId) : Bool :=
   shape.referencesWith field (·.referencesField field)
 
+/-- The fields `referencesWith` reads whatever the filters read, where the site lists them. -/
+def fieldIds? (shape : CheckedTemporalFirstFilledSite model) : Option (List FieldId) := shape.site.fieldIds?
+
+theorem referencesWith_eq_fieldIds {shape : CheckedTemporalFirstFilledSite model} {ids : List FieldId}
+    (listed : shape.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    shape.referencesWith field filterReads = ids.contains field :=
+  CheckedFirstFilledSite.referencesWith_eq_fieldIds listed field filterReads
+
 end CheckedTemporalFirstFilledSite
 
 /-- Place the target and source, then check both carriers against the target's own profile. -/

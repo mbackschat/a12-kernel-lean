@@ -114,6 +114,14 @@ def referencesWith (operation : CheckedFullDateFirstFilledComputation model) (fi
     (filterReads : CorrelatedHaving → Bool) : Bool :=
   operation.shape.referencesWith field filterReads
 
+/-- The fields `referencesWith` reads whatever the filters read, where the source lists them. -/
+def fieldIds? (operation : CheckedFullDateFirstFilledComputation model) : Option (List FieldId) := operation.shape.fieldIds?
+
+theorem referencesWith_eq_fieldIds {operation : CheckedFullDateFirstFilledComputation model} {ids : List FieldId}
+    (listed : operation.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    operation.referencesWith field filterReads = ids.contains field :=
+  CheckedTemporalFirstFilledSite.referencesWith_eq_fieldIds listed field filterReads
+
 def referencesField (operation : CheckedFullDateFirstFilledComputation model) : FieldId → Bool :=
   fun field => operation.referencesWith field (·.referencesField field)
 

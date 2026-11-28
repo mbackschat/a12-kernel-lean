@@ -269,6 +269,14 @@ def referencesWith (site : CheckedFirstFilledSite model) (field : FieldId)
 def referencesField (site : CheckedFirstFilledSite model) (field : FieldId) : Bool :=
   site.referencesWith field (·.referencesField field)
 
+/-- The fields `referencesWith` reads whatever the filters read, where the source lists them. -/
+def fieldIds? (site : CheckedFirstFilledSite model) : Option (List FieldId) := site.source.fieldIds?
+
+theorem referencesWith_eq_fieldIds {site : CheckedFirstFilledSite model} {ids : List FieldId}
+    (listed : site.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    site.referencesWith field filterReads = ids.contains field :=
+  FirstFilledFieldSource.referencesWith_eq_fieldIds listed field filterReads
+
 /-- Run `produce` at every target instance through the shared instance runner, each at its exact
 target address. -/
 def instances {Outcome Fault : Type} (site : CheckedFirstFilledSite model)

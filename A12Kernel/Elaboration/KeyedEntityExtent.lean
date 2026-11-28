@@ -80,6 +80,21 @@ def capacity? (source : CheckedKeyedEntityExtent model) : Option Nat :=
 def referencesField (source : CheckedKeyedEntityExtent model) (field : FieldId) : Bool :=
   source.declarations.any (·.id == field) || source.selection.indexSource.referencesField field
 
+/-- The fields `referencesField` reads: the payload declarations, then the selection's. -/
+def fieldIds (source : CheckedKeyedEntityExtent model) : List FieldId :=
+  source.declarations.map (·.id) ++ source.selection.indexSource.fieldIds
+
+theorem referencesField_eq_fieldIds (source : CheckedKeyedEntityExtent model) (field : FieldId) :
+    source.referencesField field = source.fieldIds.contains field := by
+  unfold referencesField fieldIds
+  rw [List.contains_append, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
+  congr 1
+  induction source.declarations with
+  | nil => rfl
+  | cons declaration rest ih =>
+      simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
+      simp [FieldId.beq_eq_decide_symm, eq_comm]
+
 /-- A selected row whose group lacks a rule-bound lower row selects as empty, as a clean no-match
 does ([below-key routes](../../docs/sources/model-structure-and-declaration-probes.md#src-below-key-routes)).
 The index column cannot see that row, because the selection reads it at the index field. -/
