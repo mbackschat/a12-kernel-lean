@@ -65,7 +65,7 @@ inductive DateRangePredicateElabError where
 
 /-- The caller supplies its existing entity/value-read gates; certified endpoint and comparison
 admission then remain common to ordinary validation and computation (spec/05 §8). -/
-def elaborateDateRangePredicate (model : FlatModel) (group : GroupPath) (scope : List RepeatableLevel)
+def elaborateDateRangePredicate (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (scope : List RepeatableLevel)
     (entityRead valueRead : SurfaceFieldPath → Except ResolveError FlatFieldDecl)
     (operator : EqualityOp) (source : SurfaceDateRangeComparison) :
     Except DateRangePredicateElabError (CheckedDateRangePredicate model) := do

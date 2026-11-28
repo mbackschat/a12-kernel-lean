@@ -102,7 +102,7 @@ def plain (declaringGroup : GroupPath) (source : CheckedStarFieldPath model) :
 
 /-- Certify a filter against a resolved star without resolving its path a second time. The lexical
 origin and the available captured binding remain distinct, as on the Number entity-list route. -/
-def withHaving (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
+def withHaving (model : FlatModel) [FlatModel.Validity model] (declaringGroup bindingGroup : GroupPath)
     (source : CheckedStarFieldPath model) (having : SurfaceCorrelatedHaving)
     (writtenGroup : GroupPath := bindingGroup) :
     Except CorrelationElabError (CheckedFilledFieldStarSource model) := do

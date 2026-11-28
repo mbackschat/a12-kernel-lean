@@ -51,7 +51,7 @@ structure CheckedTokenValuesNotUniqueSource (model : FlatModel) where
 
 /-- Admit one token operand list in Kernel order: common shape, whole-list kind refusal, one String
     or Enumeration category, then the existing token certificate. -/
-def elaborateTokenValuesNotUniqueSource (model : FlatModel)
+def elaborateTokenValuesNotUniqueSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceTokenValuesNotUniqueSource)
     (writtenGroup : GroupPath := declaringGroup) (targetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :

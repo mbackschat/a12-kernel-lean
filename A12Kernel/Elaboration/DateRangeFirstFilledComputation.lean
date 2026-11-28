@@ -191,7 +191,7 @@ private def certifyDirectSourceProfiles (targetPath : List String)
 
 /-- Check a finite direct-field list through the shared entity-list and direct DateRange owners. External authorability is calibrated at lengths two and three. -/
 def checkDateRangeFirstFilledDirectComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceFieldEntitySource) :
     Except DateRangeFirstFilledDirectComputationElabError
       (CheckedDateRangeFirstFilledDirectComputation model) :=

@@ -152,7 +152,7 @@ private def certifyMembershipSlots (kind : SurfaceScalarKind)
 
 /-- Resolve both sides before the staged list gates; cross-side repeats follow subject value
 validation and member base types, as in spec/06 §B.3. Scalar forms retain field-read admission. -/
-@[no_expose] def elaborateHavingFieldValueList (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingFieldValueList (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (operator : ComputationValueListOperator)
     (subjects members : SurfaceHavingEntitySource)
     (readEntity readValue : SurfaceHavingDirectFieldOperand → Except CorrelationElabError FlatFieldDecl) :
@@ -184,7 +184,7 @@ validation and member base types, as in spec/06 §B.3. Scalar forms retain field
 
 /-- Literal domains use the union of all projected declarations, while authored slots retain
 scope and expansion boundaries (spec/06 §B.3). -/
-@[no_expose] def elaborateHavingTokenLiteralList (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingTokenLiteralList (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (subjects : SurfaceHavingEntitySource)
     (values : List String) : Except CorrelationElabError HavingFieldValueList := do
   let operands ← resolveHavingEntityListOperands model declaringGroup candidateLevels outerLevels subjects

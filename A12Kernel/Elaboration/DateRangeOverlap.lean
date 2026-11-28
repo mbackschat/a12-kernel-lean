@@ -314,7 +314,7 @@ def certifyDirectDateRangeOverlapFragmentField (model : FlatModel)
         source.policy.format source.policy.separator)
 
 /-- Certify one canonical direct, plain-star, or filter-bearing star DateRange operand. Shared with the plural operator, which applies the same canonical policy to its list side. -/
-def certifyDateRangesOverlapOperand (model : FlatModel)
+def certifyDateRangesOverlapOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operand : ResolvedFieldEntityOperand model)
     (bindingGroup : GroupPath := declaringGroup) :
       Except DateRangesOverlapElabError
@@ -342,7 +342,7 @@ def certifyDateRangesOverlapOperand (model : FlatModel)
 
 /-- Certify direct and selected fields through the same declaration profile; starred operands keep
 their canonical profile. The plural list reuses this contract (spec/07 §3). -/
-def certifySingularDateRangesOverlapOperand (model : FlatModel)
+def certifySingularDateRangesOverlapOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operand : ResolvedFieldEntityOperand model)
     (bindingGroup : GroupPath := declaringGroup) :
       Except DateRangesOverlapElabError
@@ -364,7 +364,7 @@ def certifySingularDateRangesOverlapOperand (model : FlatModel)
   | operand =>
       .canonical <$> certifyDateRangesOverlapOperand model declaringGroup operand bindingGroup
 
-private def certifySingularDateRangesOverlapOperands (model : FlatModel)
+private def certifySingularDateRangesOverlapOperands (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operands : List (ResolvedFieldEntityOperand model))
     (bindingGroup : GroupPath := declaringGroup) :
       Except DateRangesOverlapElabError
@@ -391,7 +391,7 @@ def dateRangeOverlapFormatAgreement (model : FlatModel)
     unstarred operand inside a level the rule iterates is admitted. Every other gate — arity,
     duplicates, overlap, the group refusal, the field walk, the format/year agreement rule, and per-operand
     policy — is unchanged and unaware of the scope. -/
-def elaborateDateRangesOverlapSourceIn (model : FlatModel)
+def elaborateDateRangesOverlapSourceIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :

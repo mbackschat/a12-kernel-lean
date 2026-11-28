@@ -274,7 +274,7 @@ def certifyYearlessDateRangeEntityGroup (model : FlatModel)
     throw (.groupNotYearless source.groupPath)
 
 /-- Certify one authored operand for the unconfigured yearless route. Non-stored read forms are refused here rather than guessed, and a group carrier is certified by its whole expansion. -/
-def certifyYearlessDateRangeOverlapOperand (model : FlatModel)
+def certifyYearlessDateRangeOverlapOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operand : ResolvedFieldEntityOperand model)
     (bindingGroup : GroupPath := declaringGroup) :
       Except YearlessDateRangesOverlapElabError
@@ -332,7 +332,7 @@ walk, then certify every operand as unconfigured yearless. `scope` is the readin
 scope, so an unstarred operand inside a level the rule iterates is admitted; every other gate is the
 shared checker's and is unaware of the scope. The agreement gate remains necessary before yearless certification: one expanded
 reference can contain different spellings even when all of them omit the year. -/
-def elaborateYearlessDateRangesOverlapSourceIn (model : FlatModel)
+def elaborateYearlessDateRangesOverlapSourceIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :

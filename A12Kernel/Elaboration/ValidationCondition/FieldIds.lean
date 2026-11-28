@@ -9,6 +9,12 @@ import all A12Kernel.Elaboration.StringExpression
 import all A12Kernel.Elaboration.TokenEntityList
 import all A12Kernel.Elaboration.TokenEntityGroup
 import all A12Kernel.Elaboration.TokenComparison
+import all A12Kernel.Elaboration.FirstFilledComparison
+import all A12Kernel.Elaboration.SelectedTokenEntity
+import all A12Kernel.Elaboration.TemporalValuesNotUnique
+import all A12Kernel.Elaboration.ValuesNotUniqueCondition
+import all A12Kernel.Elaboration.ValueListCondition
+import all A12Kernel.Elaboration.IteratedDateRangeCondition
 
 @[expose] public section
 
@@ -23,24 +29,6 @@ fields from the model's tables, falling back to the scan only on `none`; each `@
 fast form the compiled one while proofs keep the scan ([LF228](../../../docs/LEAN-FINDINGS.md)). -/
 
 namespace A12Kernel
-
-/-- The fields an ordered numeric validation atom reads, for ordinary atoms that list theirs and the
-entity-list sources; `none` for the rest. -/
-def OrderedNumericValidationAtom.fieldIds? : OrderedNumericValidationAtom model → Option (List FieldId)
-  | .ordinary source => source.fieldIds?
-  | .firstFilled source | .valueCount _ source | .aggregate _ source => source.fieldIds?
-  | .filledFieldCount source => source.fieldIds?
-  | _ => none
-
-theorem OrderedNumericValidationAtom.fieldIds?_agree :
-    FieldIdsAgree (OrderedNumericValidationAtom.referencesField (model := model))
-      OrderedNumericValidationAtom.fieldIds? := by
-  intro atom ids listed field
-  cases atom <;> simp only [fieldIds?, reduceCtorEq] at listed <;> simp only [referencesField]
-  case ordinary source => exact NumericValidationAtom.fieldIds?_agree model source ids listed field
-  case firstFilled source | valueCount source | aggregate source =>
-    exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
-  case filledFieldCount source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
 
 /-- The fields a group reference reads, those of its subtree, found through the model's tables; a field whose
 id the model does not declare uniquely is no read (`referencesField`). -/
@@ -74,10 +62,26 @@ theorem ResolvedGroupReference.referencesField_eq_fieldIds (reference : Resolved
     · cases reads
   · exact fun ⟨_, reads⟩ => reads
 
-/-- The fields a token slot reads, every filter read included; a keyed slot does not list them. -/
+/-- The fields a numeric validation atom reads, a group count's subtrees listed through the model's tables. -/
+def NumericValidationAtom.fieldIdsIn? (model : FlatModel) : NumericValidationAtom → Option (List FieldId)
+  | .filledGroupCount groups => some (groups.flatMap (·.fieldIds model))
+  | atom => atom.fieldIds?
+
+theorem NumericValidationAtom.fieldIdsIn?_agree (model : FlatModel) :
+    FieldIdsAgree (NumericValidationAtom.referencesField model) (NumericValidationAtom.fieldIdsIn? model) := by
+  intro atom ids listed field
+  cases atom
+  case filledGroupCount groups =>
+    simp only [fieldIdsIn?, Option.some.injEq] at listed; subst listed
+    simp only [referencesField, ResolvedGroupReference.referencesField_eq_fieldIds]
+    rw [Bool.eq_iff_iff]
+    simp only [List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
+  all_goals simp only [fieldIdsIn?] at listed; exact NumericValidationAtom.fieldIds?_agree model _ ids listed field
+
+/-- The fields a token slot reads, every filter read included. -/
 def CheckedTokenEntityOperand.fieldIds? : CheckedTokenEntityOperand model → Option (List FieldId)
   | .field source => some [source.operand.field.id]
-  | .selected _ => none
+  | .selected source => some (selectionFieldIds source.source)
   | .star source => some (source.operand.field.id :: (source.filter.map (·.condition.fieldIds)).getD [])
   | .group source => some (source.slots.map (·.declaration.id))
 
@@ -99,7 +103,9 @@ theorem CheckedTokenEntityOperand.fieldIds?_agree :
       simp only [fieldIds?, Option.some.injEq] at listed; subst listed
       simp only [referencesField, CheckedTokenEntityGroup.referencesField]
       exact any_beq_eq_contains_map _ _ field
-  | selected source => simp [fieldIds?] at listed
+  | selected source =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      exact referencesField_eq_selectionFieldIds source.source field
 
 /-- The fields a token list reads, when every slot lists its own. -/
 def CheckedTokenEntitySource.fieldIds? (source : CheckedTokenEntitySource model) : Option (List FieldId) :=
@@ -109,6 +115,11 @@ theorem CheckedTokenEntitySource.fieldIds?_agree :
     FieldIdsAgree (fun (source : CheckedTokenEntitySource model) field => source.referencesField field)
       CheckedTokenEntitySource.fieldIds? := fun _ _ listed field =>
   any_eq_of_fieldIdsOfAll? CheckedTokenEntityOperand.fieldIds?_agree listed field
+
+theorem CheckedTokenEntitySource.referencesField_eq_fieldIds {source : CheckedTokenEntitySource model}
+    {ids : List FieldId} (listed : source.fieldIds? = some ids) (field : FieldId) :
+    source.referencesField field = ids.contains field :=
+  CheckedTokenEntitySource.fieldIds?_agree source ids listed field
 
 /-- The fields a token comparison reads: its direct fields and its sources' reads. -/
 def CheckedTokenComparison.fieldIds? (comparison : CheckedTokenComparison model) : Option (List FieldId) :=
@@ -128,6 +139,220 @@ theorem CheckedTokenComparison.fieldIds?_agree :
       simp only [referencesField, List.contains_append]
       rw [any_beq_eq_contains_map _ (fun field : CheckedTokenField model => field.declaration.id) field,
         any_eq_of_fieldIdsOfAll? CheckedTokenEntitySource.fieldIds?_agree sourcesListed field]
+
+/-- The fields a group-list operand reads: a group's or starred group's whole subtree, a field or keyed read's own. -/
+def ResolvedGroupListOperand.fieldIds (operand : ResolvedGroupListOperand model) : List FieldId :=
+  match operand with
+  | .indexed source => source.fieldIds
+  | .keyed source => source.fieldIds
+  | .field declaration => [declaration.id]
+  | .group reference => reference.fieldIds model
+  | .starredGroup source => ({ path := source.group.path, origin := .path } : ResolvedGroupReference).fieldIds model
+  | .starredGroupPresence source => ({ path := source.groupPath, origin := .path } : ResolvedGroupReference).fieldIds model
+
+theorem ResolvedGroupListOperand.referencesField_eq_fieldIds (operand : ResolvedGroupListOperand model)
+    (field : FieldId) : operand.referencesField field = operand.fieldIds.contains field := by
+  cases operand with
+  | indexed source => exact source.referencesField_eq_fieldIds field
+  | keyed source => exact source.referencesField_eq_fieldIds field
+  | field declaration =>
+      simp only [referencesField, fieldIds, List.contains_cons, List.contains_nil, Bool.or_false]
+      rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm
+  | group reference => exact reference.referencesField_eq_fieldIds model field
+  | starredGroup source =>
+      exact ResolvedGroupReference.referencesField_eq_fieldIds { path := source.group.path, origin := .path } model field
+  | starredGroupPresence source =>
+      exact ResolvedGroupReference.referencesField_eq_fieldIds { path := source.groupPath, origin := .path } model field
+
+namespace CheckedFirstFilledComparison
+
+/-- The fields a first-filled comparison operand reads, when its first-filled and temporal sources list theirs. -/
+def operandFieldIds? : CheckedFirstFilledComparisonOperand model → Option (List FieldId)
+  | .firstFilled source => source.source.fieldIds?
+  | .field declaration _ => some [declaration.id]
+  | .indexed source _ => some source.fieldIds
+  | .boolean _ => some []
+  | .temporal expression => expression.fieldIds?
+  | .extremum _ members _ => fieldIdsOfAll? (fun
+      | .firstFilled source => source.source.fieldIds?
+      | .temporal expression => expression.fieldIds?) members
+
+theorem operandFieldIds?_agree :
+    FieldIdsAgree (fun (operand : CheckedFirstFilledComparisonOperand model) field =>
+      operand.referencesField field CorrelatedHaving.referencesField) operandFieldIds? := by
+  intro operand ids listed field
+  cases operand with
+  | firstFilled source => exact source.source.referencesField_eq_fieldIds listed field _ fun _ => rfl
+  | field declaration _ =>
+      simp only [operandFieldIds?, Option.some.injEq] at listed; subst listed; rfl
+  | indexed source _ =>
+      simp only [operandFieldIds?, Option.some.injEq] at listed; subst listed
+      exact source.referencesField_eq_fieldIds field
+  | boolean _ => simp only [operandFieldIds?, Option.some.injEq] at listed; subst listed; rfl
+  | temporal expression => exact expression.referencesWith_eq_fieldIds listed field _
+  | extremum _ members _ =>
+      refine any_eq_of_fieldIdsOfAll?_at field (fun member memberIds memberListed => ?_) listed
+      cases member with
+      | firstFilled source => exact source.source.referencesField_eq_fieldIds memberListed field _ fun _ => rfl
+      | temporal expression => exact expression.referencesWith_eq_fieldIds memberListed field _
+
+/-- The fields a first-filled comparison reads, when both operands list theirs. -/
+def fieldIds? (comparison : CheckedFirstFilledComparison model) : Option (List FieldId) := do
+  pure ((← operandFieldIds? comparison.left) ++ (← operandFieldIds? comparison.right))
+
+theorem fieldIds?_agree :
+    FieldIdsAgree (fun (comparison : CheckedFirstFilledComparison model) field => comparison.referencesField field)
+      CheckedFirstFilledComparison.fieldIds? := by
+  intro comparison ids listed field
+  unfold fieldIds? at listed
+  cases left : operandFieldIds? comparison.left with
+  | none => simp [left] at listed
+  | some leftIds =>
+      cases right : operandFieldIds? comparison.right with
+      | none => simp [left, right] at listed
+      | some rightIds =>
+          simp only [left, right, Option.bind_eq_bind, Option.bind_some, Option.pure_def, Option.some.injEq] at listed
+          subst listed
+          simp only [referencesField, List.contains_append]
+          have leftAgree : comparison.left.referencesField field CorrelatedHaving.referencesField = leftIds.contains field :=
+            operandFieldIds?_agree _ _ left field
+          have rightAgree : comparison.right.referencesField field CorrelatedHaving.referencesField = rightIds.contains field :=
+            operandFieldIds?_agree _ _ right field
+          rw [leftAgree, rightAgree]
+
+end CheckedFirstFilledComparison
+
+/-- The fields a temporal uniqueness slot reads, every filter read included. -/
+def CheckedTemporalUniquenessOperand.fieldIds : CheckedTemporalUniquenessOperand model → List FieldId
+  | .field source => [source.declaration.id]
+  | .star _ source filter => source.declaration.id :: (filter.map (·.fieldIds)).getD []
+  | .group source => source.declarations.map (·.id)
+  | .selected source _ => selectionFieldIds source.source
+
+namespace CheckedValuesNotUniqueCondition
+
+/-- The fields a uniqueness condition reads, when its slots list theirs. -/
+def fieldIds? : CheckedValuesNotUniqueCondition model → Option (List FieldId)
+  | .number source => source.fieldIds?
+  | .token source => source.source.fieldIds?
+  | .temporal source => some (source.operands.flatMap (·.fieldIds))
+
+theorem fieldIds?_agree :
+    FieldIdsAgree (fun (source : CheckedValuesNotUniqueCondition model) field => source.referencesField field) fieldIds? := by
+  intro source ids listed field
+  cases source with
+  | number source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
+  | token source => exact CheckedTokenEntitySource.fieldIds?_agree source.source ids listed field
+  | temporal source =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField]
+      rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
+      refine exists_congr fun operand => and_congr_right fun _ => ?_
+      rw [← List.contains_iff_mem]
+      cases operand with
+      | field source =>
+          simp only [CheckedTemporalUniquenessOperand.fieldIds, List.contains_cons, List.contains_nil, Bool.or_false]
+          rw [Bool.beq_comm]
+      | star _ source filter =>
+          cases filter <;>
+            simp [CheckedTemporalUniquenessOperand.fieldIds, CorrelatedHaving.referencesField,
+              FieldId.beq_eq_decide_symm]
+      | group source =>
+          simp only [CheckedTemporalUniquenessOperand.fieldIds]
+          rw [any_beq_eq_contains_map]
+      | selected source _ =>
+          simp only [CheckedTemporalUniquenessOperand.fieldIds]
+          rw [← referencesField_eq_selectionFieldIds]; rfl
+
+end CheckedValuesNotUniqueCondition
+
+namespace CheckedValueListCondition
+
+/-- The fields a value-list condition reads, when both its sides list theirs. -/
+def fieldIds? : CheckedValueListCondition model → Option (List FieldId)
+  | .number source => do pure ((← source.fields.fieldIds?) ++ (← source.values.fieldIds?))
+  | .token source => do pure ((← source.fields.fieldIds?) ++ (← source.values.fieldIds?))
+  | .literals source => source.fields.fieldIds?
+
+theorem fieldIds?_agree :
+    FieldIdsAgree (fun (source : CheckedValueListCondition model) field => source.referencesField field) fieldIds? := by
+  intro source ids listed field
+  cases source with
+  | literals source => exact CheckedTokenEntitySource.fieldIds?_agree source.fields ids listed field
+  | number source =>
+      cases fieldsListed : source.fields.fieldIds? <;> cases valuesListed : source.values.fieldIds? <;>
+        simp only [fieldIds?, fieldsListed, valuesListed, Option.bind_eq_bind, Option.bind_some, Option.bind_none,
+          Option.pure_def, Option.some.injEq, reduceCtorEq] at listed
+      subst listed
+      simp only [referencesField, List.contains_append]
+      rw [source.fields.referencesField_eq_fieldIds fieldsListed field _ fun _ => rfl,
+        source.values.referencesField_eq_fieldIds valuesListed field _ fun _ => rfl]
+  | token source =>
+      cases fieldsListed : source.fields.fieldIds? <;> cases valuesListed : source.values.fieldIds? <;>
+        simp only [fieldIds?, fieldsListed, valuesListed, Option.bind_eq_bind, Option.bind_some, Option.bind_none,
+          Option.pure_def, Option.some.injEq, reduceCtorEq] at listed
+      subst listed
+      simp only [referencesField, List.contains_append]
+      rw [CheckedTokenEntitySource.referencesField_eq_fieldIds fieldsListed field,
+        CheckedTokenEntitySource.referencesField_eq_fieldIds valuesListed field]
+
+end CheckedValueListCondition
+
+/-- The fields an ordered numeric validation atom reads, for ordinary atoms that list theirs, an index read
+and the entity-list sources; `none` for the rest. -/
+def OrderedNumericValidationAtom.fieldIds? : OrderedNumericValidationAtom model → Option (List FieldId)
+  | .ordinary source => source.fieldIdsIn? model
+  | .indexed source => some source.toCheckedSemanticIndexSource.fieldIds
+  | .firstFilled source | .valueCount _ source | .aggregate _ source => source.fieldIds?
+  | .filledFieldCount source => source.fieldIds?
+  | .tokenDistinctCount source => source.fieldIds?
+  | _ => none
+
+theorem OrderedNumericValidationAtom.fieldIds?_agree :
+    FieldIdsAgree (OrderedNumericValidationAtom.referencesField (model := model))
+      OrderedNumericValidationAtom.fieldIds? := by
+  intro atom ids listed field
+  cases atom <;> simp only [fieldIds?, reduceCtorEq] at listed <;> simp only [referencesField]
+  case ordinary source => exact NumericValidationAtom.fieldIdsIn?_agree model source ids listed field
+  case indexed source =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact source.toCheckedSemanticIndexSource.referencesField_eq_fieldIds field
+  case tokenDistinctCount source => exact CheckedTokenEntitySource.referencesField_eq_fieldIds listed field
+  case firstFilled source | valueCount source | aggregate source =>
+    exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
+  case filledFieldCount source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
+
+/-- The fields an iterated date-range condition reads: its operands', an overlap's expansions included, its
+filters' and its constructed endpoints'. -/
+def IteratedDateRangeCondition.fieldIds (condition : IteratedDateRangeCondition model) : List FieldId :=
+  (match condition.overlapShape? with
+    | some shape => shape.operands.flatMap fun
+        | .indexed source _ => source.fieldIds
+        | .keyed source _ => source.fieldIds
+        | operand => operand.expansionDeclarations.map (·.id)
+    | none => condition.operandDeclarations.map (·.id)) ++
+    condition.filters.flatMap (·.fieldIds) ++ condition.constructionEndpoints.flatMap (·.fieldIds)
+
+private theorem any_contains_eq_flatMap (xs : List α) (ids : α → List FieldId) (field : FieldId) :
+    xs.any (fun x => (ids x).contains field) = (xs.flatMap ids).contains field := by
+  rw [Bool.eq_iff_iff]; simp only [List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
+
+theorem IteratedDateRangeCondition.referencesField_eq_fieldIds (condition : IteratedDateRangeCondition model)
+    (field : FieldId) : condition.referencesField field = condition.fieldIds.contains field := by
+  unfold referencesField fieldIds
+  simp only [List.contains_append, CorrelatedHaving.referencesField, CheckedDateRangeEndpoint.referencesField_eq_fieldIds,
+    any_contains_eq_flatMap]
+  congr 2
+  cases condition.overlapShape? with
+  | none => exact any_beq_eq_contains_map _ _ field
+  | some shape =>
+      simp only
+      rw [← any_contains_eq_flatMap]
+      congr 1; funext operand
+      cases operand with
+      | indexed source _ => exact source.referencesField_eq_fieldIds field
+      | keyed source _ => exact source.referencesField_eq_fieldIds field
+      | _ => exact any_beq_eq_contains_map _ _ field
 
 /-- The fields a `RepetitionNotUnique` source reads: its keys, and for an authored `@From` reference every field
 under its group. -/
@@ -157,7 +382,7 @@ theorem CheckedRepetitionNotUniqueSource.referencesField_eq_fieldIds
 
 namespace ValidationConditionLeaf
 
-/-- The fields the leaf reads, for the families that list them; `none` for the rest. -/
+/-- The fields the leaf reads, when its family's sources list theirs. -/
 def fieldIds? : ValidationConditionLeaf model → Option (List FieldId)
   | .customCondition _ => some []
   | .constructedDateValidity _ source => some source.scalarFieldIds
@@ -170,7 +395,7 @@ def fieldIds? : ValidationConditionLeaf model → Option (List FieldId)
   | .stringPattern leaf => some [leaf.condition.field.id]
   | .fieldFill _ source => source.fieldIds?
   | .numeric _ comparison =>
-      fieldIdsOfAll? NumericValidationAtom.fieldIds? (comparison.left.atoms ++ comparison.right.atoms)
+      fieldIdsOfAll? (NumericValidationAtom.fieldIdsIn? model) (comparison.left.atoms ++ comparison.right.atoms)
   | .orderedNumeric _ comparison =>
       fieldIdsOfAll? OrderedNumericValidationAtom.fieldIds? (comparison.left.atoms ++ comparison.right.atoms)
   | .scalarTemporal comparison => comparison.fieldIds?
@@ -179,17 +404,23 @@ def fieldIds? : ValidationConditionLeaf model → Option (List FieldId)
   | .repetitionNotUnique source => source.fieldIds?
   | .groupPresence _ reference => some (reference.fieldIds model)
   | .tokenComparison comparison => comparison.fieldIds?
-  | _ => none
+  | .firstFilledComparison comparison => comparison.fieldIds?
+  | .groupList _ operands => some (operands.flatMap (·.fieldIds))
+  | .keyedGroupPresence _ source => some source.fieldIds
+  | .indexedFieldPresence _ source => some source.fieldIds
+  | .valuesNotUnique source => source.fieldIds?
+  | .valueList source => source.fieldIds?
+  | .iteratedDateRange condition => some condition.fieldIds
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := by
   intro leaf ids listed field
-  cases leaf <;> simp only [fieldIds?, Option.some.injEq, reduceCtorEq] at listed
+  cases leaf <;> simp only [fieldIds?, Option.some.injEq] at listed
   case fieldFill source =>
     exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
   case numeric comparison =>
     simp only [referencesField, NumericComparison.referencesField, AuthoredNumericExpr.anyAtom_eq_any_atoms,
       ← List.any_append]
-    exact any_eq_of_fieldIdsOfAll? (NumericValidationAtom.fieldIds?_agree model) listed field
+    exact any_eq_of_fieldIdsOfAll? (NumericValidationAtom.fieldIdsIn?_agree model) listed field
   case orderedNumeric comparison =>
     simp only [referencesField, OrderedNumericComparison.referencesField,
       AuthoredNumericExpr.anyAtom_eq_any_atoms, ← List.any_append]
@@ -198,6 +429,18 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) field
   case repetitionNotUnique source => exact source.referencesField_eq_fieldIds listed field
   case tokenComparison comparison => exact CheckedTokenComparison.fieldIds?_agree comparison ids listed field
   case groupPresence reference => subst listed; exact reference.referencesField_eq_fieldIds model field
+  case firstFilledComparison comparison =>
+    exact CheckedFirstFilledComparison.fieldIds?_agree comparison ids listed field
+  case groupList operands =>
+    subst listed
+    simp only [referencesField, ResolvedGroupListOperand.referencesField_eq_fieldIds]
+    rw [Bool.eq_iff_iff]
+    simp only [List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
+  case keyedGroupPresence source => subst listed; exact source.referencesField_eq_fieldIds field
+  case indexedFieldPresence source => subst listed; exact source.referencesField_eq_fieldIds field
+  case valuesNotUnique source => exact CheckedValuesNotUniqueCondition.fieldIds?_agree source ids listed field
+  case valueList source => exact CheckedValueListCondition.fieldIds?_agree source ids listed field
+  case iteratedDateRange condition => subst listed; exact condition.referencesField_eq_fieldIds field
   all_goals subst listed
   case indexedCustomFieldValidity leaf => exact leaf.source.selection.referencesField_eq_fieldIds field
   case indexedStringPattern leaf => exact leaf.selection.referencesField_eq_fieldIds field

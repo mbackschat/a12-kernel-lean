@@ -293,7 +293,7 @@ theorem flatRuleAssemblyError_unboundLevel_precedes {model : FlatModel} {ruleGro
 reference-binding or reference gate (spec/07 §1). Legality is judged at the levels the rule
 iterates, so a level the error field's key selection fixes is left out. -/
 theorem assembleResolvedValidationRule_rejects_negativeIteration
-    (model : FlatModel) (condition : CheckedValidationCondition model)
+    (model : FlatModel) [FlatModel.Validity model] (condition : CheckedValidationCondition model)
     (errorEntity : RuleErrorEntity) (errorCode : String)
     (severity : ValidationSeverity) (messagePlan : MessageRenderPlan)
     (level : RepeatableLevel)

@@ -14,7 +14,7 @@ private def hasStar : ResolvedFieldEntityOperand model → Bool
 /-- Check a forbidden repetition condition's own admission before its enclosing filter checks.
 Only reference scope is retained: no duplicate evaluator is constructed (spec/07 §3 and §6).
 The rule's declaration group selects the default branch independently of candidate/captured reads. -/
-@[no_expose] def elaborateHavingRepetitionAdmission (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingRepetitionAdmission (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels reopenedLevels : List RepeatableLevel)
     (keys : SurfaceHavingEntitySource) (scope : Option SurfaceHavingEntityOperand) :
     Except CorrelationElabError Bool := do

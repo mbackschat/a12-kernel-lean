@@ -62,7 +62,7 @@ where
 
 /-- Temporal target profiles select expression projection; other kinds retain their established
 carrier choice. FirstFilledValue and bare Date literals keep their entity-stream and year-presence gates. -/
-def isRowAlternativeOperation (model : FlatModel) (group : GroupPath) (target : FlatFieldDecl) (expression : Expr) : Bool :=
+def isRowAlternativeOperation (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (target : FlatFieldDecl) (expression : Expr) : Bool :=
   if let .call "FirstFilledValue" _ none none := expression then
     target.customType.isNone && (target.policy.kind == .string || target.policy.kind == .enumeration ||
       target.policy.kind == .boolean || target.policy.kind == .dateRange ||

@@ -72,7 +72,7 @@ structure CheckedTemporalNumericExpression (model : FlatModel) where
   profile : ModelZone.ConcreteProfile
   admitted : core.admitted model scope = true
 
-def elaborateTemporalNumericOperation (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateTemporalNumericOperation (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (surface : SurfaceTemporalNumericExpression) (targetGroup? : Option GroupPath := none) :
     Except TemporalNumericExpressionError (CheckedTemporalNumericExpression model) := do
   let scope := model.repeatableScopeForGroupPath (targetGroup?.getD declaringGroup)

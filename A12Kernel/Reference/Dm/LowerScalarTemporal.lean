@@ -13,7 +13,7 @@ public import A12Kernel.Reference.Dm.RefusalClass
 
 namespace A12Kernel.Dm
 
-def lowerDateRangeEndpoint (model : FlatModel) (group : GroupPath)
+def lowerDateRangeEndpoint (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (expression : Expr) : Lowering SurfaceDateRangeEndpoint := do
   match expression with
   | .entity { path, index := some key, category := none, filter := none } =>

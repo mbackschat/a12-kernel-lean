@@ -135,7 +135,7 @@ private def SurfaceCorrelatedHaving.readsGroupNumber (model : FlatModel) (declar
     outside the group draws the missing-iteration class only when no leaf reads one of the group's
     Number fields; beside such a leaf the Kernel admits it as a constant
     ([checkpoint](../../docs/sources/field-value-read-probes.md#src-field-value-read-predictions)). -/
-private def elaborateHavingCore (model : FlatModel) (declaringGroup : GroupPath)
+private def elaborateHavingCore (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (group : RepeatableGroupDecl) (authored : SurfaceCorrelatedHaving) :
     Except CorrelationElabError CorrelatedHaving := do
   discard <| elaborateHavingCoreWith {
@@ -590,7 +590,7 @@ def CheckedPathHaving.condition (checked : CheckedPathHaving model path bindingG
 
 /-- Resolve the shared numeric leaves at explicit candidate and captured scopes. Ordinary
 consumers use one scope and reject capture origins before accepting the resulting atom. -/
-@[no_expose] def FlatModel.havingNumericResolvers (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def FlatModel.havingNumericResolvers (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) : HavingNumericResolvers :=
   let resolveTemporal (admitted : TemporalComponents → Bool)
       (reference : SurfaceHavingTemporalRef) : Except CorrelationElabError HavingTemporalRef := do
@@ -687,7 +687,7 @@ consumers use one scope and reject capture origins before accepting the resultin
 
 /-- The reference resolvers of one candidate/captured environment pair, shared by a filter body and
 by any other expression the Kernel reads with the same set-expression parser (`SumOfTerms`' term). -/
-@[no_expose] def havingLeafResolversAtLevels (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def havingLeafResolversAtLevels (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels reopenedLevels : List RepeatableLevel)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) : HavingLeafResolvers :=
@@ -754,7 +754,7 @@ by any other expression the Kernel reads with the same set-expression parser (`S
 
 /-- Resolve and check every body leaf before the enclosing filter walk and construct gates.
 The staged result retains forbidden constructs without manufacturing an executable body (spec/07 §3). -/
-def elaborateHavingBodyAtLevels (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateHavingBodyAtLevels (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels reopenedLevels : List RepeatableLevel) (authored : SurfaceCorrelatedHaving)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) :
@@ -791,7 +791,7 @@ def finishStarHavingBody (model : FlatModel) (declaringGroup : GroupPath)
   finishPathHavingBody model source.path body bindingGroup
 
 /-- Lower the supported filter tree against one validated star path, a field's or a group's. The result retains the authored connectives and exact candidate/captured environment split established by the checked references. -/
-def elaboratePathHavingCore (model : FlatModel) (declaringGroup : GroupPath)
+def elaboratePathHavingCore (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (path : StarPath) (authored : SurfaceCorrelatedHaving)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) :
@@ -803,7 +803,7 @@ def elaboratePathHavingCore (model : FlatModel) (declaringGroup : GroupPath)
     throw refusal
   finishPathHavingBody model path body bindingGroup
 
-def elaborateStarHavingCore (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateStarHavingCore (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : CheckedStarFieldPath model) (authored : SurfaceCorrelatedHaving)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) :

@@ -160,6 +160,19 @@ def computationSlotsIn (source : CheckedKeyedEntityExtent model) (context : Scal
 
 end CheckedKeyedEntityExtent
 
+/-- The fields an index or keyed selection reads, whichever of the two it is. -/
+def selectionFieldIds : Sum (CheckedSemanticIndexSource model) (CheckedKeyedEntityExtent model) → List FieldId
+  | .inl source => source.fieldIds
+  | .inr source => source.fieldIds
+
+theorem referencesField_eq_selectionFieldIds (source : Sum (CheckedSemanticIndexSource model) (CheckedKeyedEntityExtent model))
+    (field : FieldId) :
+    (match source with | .inl source => source.referencesField field | .inr source => source.referencesField field) =
+      (selectionFieldIds source).contains field := by
+  cases source with
+  | inl source => exact source.referencesField_eq_fieldIds field
+  | inr source => exact CheckedKeyedEntityExtent.referencesField_eq_fieldIds source field
+
 /-- A selected side with the declaration behind each cell and each omitted tail, for consumers
 whose result depends on the declaration a missing value belongs to, such as `Sum`'s signedness
 (spec/10 §4). `declarations` is aligned with `side.cells`. -/
@@ -223,7 +236,7 @@ rule's row, as `Sum(Cells*/Q For "b")` and `GroupFilled(/Depot/Bins/Slots For "b
 [below-key routes](../../docs/sources/model-structure-and-declaration-probes.md#src-below-key-routes)).
 An unbound lower level draws the walk's `MVK_NO_WILDCARD` before this elaborator runs, in rules and
 computations alike (`q1`, `q3`, `s1`–`s3` of the routes capture). -/
-def elaborateKeyedEntityExtent (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateKeyedEntityExtent (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (authored : SurfaceKeyedEntityExtent) (boundScope? : Option (List RepeatableLevel) := none) : Except KeyedEntityExtentError (CheckedKeyedEntityExtent model) := do
   if !GroupPath.isValid declaringGroup then
     throw (.group (.resolve (.invalidRuleGroup declaringGroup)))

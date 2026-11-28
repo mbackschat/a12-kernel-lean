@@ -543,10 +543,10 @@ def CheckedNumericComputationOperation.generatedMismatchComparison
 
 /-- Certify the retained star plan at the generated rule's anchor without re-resolving names or
 collapsing a fixed terminal below a star into structural row presence (spec/02 §2). -/
-private def generatedGroupStarOperand (model : FlatModel) (rowGroup : GroupPath)
+private def generatedGroupStarOperand (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (source : ComputationGroupOperand) (path : StarPath) :
     Except GeneratedComputationValidationError (ResolvedGroupListOperand model) := do
-  if hModel : model.validate.isOk = true then
+  if hModel : model.validated.isOk = true then
     if hOwned : model.hasGroupPath source.reference.path = true then
       if hAncestry : path.axes.map (·.level) = model.repeatableScopeForGroupPath source.reference.path then
         if hFirst : path.firstStar < path.axes.length then
@@ -554,7 +554,7 @@ private def generatedGroupStarOperand (model : FlatModel) (rowGroup : GroupPath)
             if hTerminal : model.isRepeatableGroupPath source.reference.path = false then
               return .starredGroupPresence {
                 declaringGroup := rowGroup, groupPath := source.reference.path, path
-                modelWellFormed := hModel, groupOwned := hOwned, terminalNonrepeatable := hTerminal
+                modelWellFormed := model.isOk_of_validated hModel, groupOwned := hOwned, terminalNonrepeatable := hTerminal
                 ancestryOwned := hAncestry, firstStarWithin := hFirst, pathValid := hPath }
             else
               let group ← (model.lookupUniqueRepeatablePath source.reference.path).mapError
@@ -563,12 +563,12 @@ private def generatedGroupStarOperand (model : FlatModel) (rowGroup : GroupPath)
                 if hPopulated : model.groupContributesField group.path = true then
                   if hGroupAncestry : path.axes.map (·.level) = model.repeatableScopeForGroupPath group.path then
                     return .starredGroup {
-                      declaringGroup := rowGroup, group, path, modelWellFormed := hModel
+                      declaringGroup := rowGroup, group, path, modelWellFormed := model.isOk_of_validated hModel
                       groupOwned := hGroup, groupPopulated := hPopulated, ancestryOwned := hGroupAncestry
                       firstStarWithin := hFirst, pathValid := hPath }
   throw (.conditionAssembly .incoherentCore)
 
-private def generatedGuardCondition (model : FlatModel) (world? : Option World) (target : FieldId)
+private def generatedGuardCondition (model : FlatModel) [FlatModel.Validity model] (world? : Option World) (target : FieldId)
     (position : GeneratedComputationGuardPosition)
     (condition : CheckedComputationCondition model) :
     Except GeneratedComputationValidationError (ValidationCondition model) := do

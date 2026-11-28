@@ -13,7 +13,7 @@ finishes.
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
 unfiltered and filtered, a root chain step reading the previous block's, a Number and a Date root computation reading a keyed group's value, a String row step, an Enumeration copy, validation rules over a root field, a
-starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token and an `@From` uniqueness, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
+starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness and a value uniqueness, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
 and planning its computations and checking its rules; per document, the computations with their formal-error
@@ -84,6 +84,7 @@ private def block (i : Nat) : List Json :=
     rule "/P" s!"p{i}" s!"{r}/X" s!"GroupFilled(F{i}) And [{r}/X] > 1000",
     rule "/P" s!"t{i}" s!"{r}/X" s!"FirstFilledValue({r}/XS, O{i}) == \"x\" And [{r}/X] > 1000",
     rule "/P" s!"q{i}" s!"{r}/K" s!"RepetitionNotUnique({r}/K, {r}/X @From {r})",
+    rule "/P" s!"w{i}" s!"{r}/X" s!"FieldValuesNotUnique({r}/X, {r}/K)",
     rule "/P" s!"a{i}" s!"S{i}" s!"Sum(S{i}, M{i}) > 9000",
     typedField "/P" s!"Ea{i}" enumerationType, typedField "/P" s!"Eb{i}" enumerationType,
     computation "/P" s!"Eb{i}Comp" s!"Eb{i}" [(none, s!"[Ea{i}]")],
@@ -313,7 +314,7 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let .ok dm := (parseModelJson text).bind (readModel ·) | throw (IO.userError "the model does not read")
   let plan ← fastest repeats dm fun dm => pure (planned? dm fixedWorld).isSome
   let some planned := planned? dm fixedWorld | throw (IO.userError "the model does not plan")
-  let check ← fastest repeats dm fun dm => pure (prepareAcceptance fixedWorld dm).isSome
+  let check ← fastest repeats dm fun dm => pure ((prepareAcceptance fixedWorld dm).bind (·.rules)).isSome
   let some acceptance := prepareAcceptance fixedWorld dm | throw (IO.userError "the rules do not check")
   let compute ← fastest repeats doc fun doc => pure (leanOutcomesPlanned dm planned doc).isSome
   let validate ← fastest repeats doc fun doc => pure (acceptance.full doc).isSome
@@ -361,7 +362,8 @@ def phaseOnce (phase : String) (size : Nat) : Option Bool :=
   | .ok dm => match phase with
     | "read" => some true
     | "plan" => some (planned? dm fixedWorld).isSome
-    | "check" => some (prepareAcceptance fixedWorld dm).isSome
+    -- A refused rule leaves the preparation's rules `none` and ends checking at it, so the phase demands them.
+    | "check" => some ((prepareAcceptance fixedWorld dm).bind (·.rules)).isSome
     | "compute" => some ((planned? dm fixedWorld).bind fun planned => leanOutcomesPlanned dm planned (document size)).isSome
     | "validate" => some ((prepareAcceptance fixedWorld dm).bind fun acceptance =>
         acceptance.full (document size)).isSome

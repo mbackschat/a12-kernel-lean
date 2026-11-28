@@ -73,7 +73,7 @@ private def overlapProfilesAdmitted (model : FlatModel)
 
 /-- Endpoint format/profile certification is shared with ordinary construction. Each authored
 reference resolves in its own environment before the cross-operand component gate (spec/05 §8). -/
-@[no_expose] def elaborateHavingDateRange (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingDateRange (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel)
     (resolve : SurfaceHavingPresenceRef → Except CorrelationElabError FlatFieldDecl)
     (source : SurfaceHavingDateRangePredicate) : Except CorrelationElabError HavingDateRangePredicate := do

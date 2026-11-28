@@ -259,15 +259,14 @@ def referencesField (field : FieldId)
   | .group source => source.referencesField field
   | .selected source => source.referencesField field
 
-/-- The fields this slot reads, `referencesField`'s support, a filter's reads listed by `havingIds?`; a
-selected slot does not list them. -/
+/-- The fields this slot reads, `referencesField`'s support, a filter's reads listed by `havingIds?`. -/
 def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
     CheckedNumberEntityOperand model → Option (List FieldId)
   | .field source => some [source.field.id]
   | .star source => some [source.field.id]
   | .starHaving source => (source.source.field.id :: ·) <$> havingIds? source.having
   | .group source => some (source.fields.map (·.id))
-  | .selected _ => none
+  | .selected source => some (selectionFieldIds source.source)
 
 /-- `fieldIdsWith?` lists the slot's reads under a filter test `havingIds?` agrees with at `field`. -/
 theorem referencesField_eq_fieldIdsWith (operand : CheckedNumberEntityOperand model)
@@ -294,7 +293,9 @@ theorem referencesField_eq_fieldIdsWith (operand : CheckedNumberEntityOperand mo
       simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
       simp only [referencesField, CheckedNumberEntityGroup.referencesField]
       rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]; simp only [beq_iff_eq]
-  | selected source => simp [fieldIdsWith?] at listed
+  | selected source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact referencesField_eq_selectionFieldIds source.source field
 
 /-- The fields this slot reads, every filter read included. -/
 def fieldIds? (operand : CheckedNumberEntityOperand model) : Option (List FieldId) :=
@@ -592,7 +593,7 @@ private def certifySelectedNumberEntity (model : FlatModel)
         (declarations.filterMap fun d => if d.toNumberField?.isSome then none else some d.policy.kind.surfaceKind)
         ((declarations.head?).bind FlatFieldDecl.toNumberField?).isSome)
 
-private def certifyNumberEntityOperand (model : FlatModel)
+private def certifyNumberEntityOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup bindingGroup : GroupPath) : ResolvedFieldEntityOperand model →
       Except NumberEntityElabError (CheckedNumberEntityOperand model)
   | .indexed source _ => certifySelectedNumberEntity model (.inl source)
@@ -642,7 +643,7 @@ private def certifyNumberEntityOperands (model : FlatModel)
 /-- Certify an already checked entity-list shape as Number-valued without resolving its authored
     references a second time. Consumer-specific whole-list gates run between shape and kind
     certification through this boundary. -/
-def certifyNumberEntityShape (model : FlatModel)
+def certifyNumberEntityShape (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (shape : CheckedFieldEntityShape model)
     (bindingGroup : GroupPath := declaringGroup) :
     Except NumberEntityElabError (CheckedNumberEntitySource model) := do

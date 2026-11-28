@@ -106,12 +106,11 @@ def referencesField (operand : CheckedFieldFillOperand model) (field : FieldId)
     | .star source => source.filter.any fun filter => havingReads filter.condition field
     | _ => false
 
-/-- The fields the operand reads, `referencesField`'s support, its filter's reads listed by `havingIds?`;
-a keyed operand does not list them. -/
+/-- The fields the operand reads, `referencesField`'s support, its filter's reads listed by `havingIds?`. -/
 def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) (operand : CheckedFieldFillOperand model) :
     Option (List FieldId) :=
   (fun extra => operand.declarations.map (·.id) ++ extra) <$> match operand with
-    | .keyed _ => none
+    | .keyed source => some source.fieldIds
     | .indexed source => some (source.indexDeclaration.id :: match source.key with
         | .field declaration => [declaration.id]
         | .literal _ _ => [])
@@ -129,7 +128,9 @@ theorem referencesField_eq_fieldIdsWith (operand : CheckedFieldFillOperand model
       (operand.declarations.map (·.id)).contains field := by
     rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_map]; simp only [beq_iff_eq]
   cases operand with
-  | keyed source => simp [fieldIdsWith?] at listed
+  | keyed source =>
+      simp only [fieldIdsWith?, Functor.map, Option.map_some, Option.some.injEq] at listed; subst listed
+      rw [referencesField, declared, List.contains_append, source.referencesField_eq_fieldIds]
   | indexed source =>
       simp only [fieldIdsWith?, Functor.map, Option.map_some, Option.some.injEq] at listed; subst listed
       rw [referencesField, declared, List.contains_append]

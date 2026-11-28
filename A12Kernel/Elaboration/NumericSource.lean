@@ -135,6 +135,15 @@ def references (field : FieldId) : ResolvedDateDifferenceOperand FlatTemporalFie
   | .field source => source.id == field
   | .baseYear _ _ | .today _ | .now _ _ => false
 
+/-- The field `references` reads, if any. -/
+def fieldIds : ResolvedDateDifferenceOperand FlatTemporalField clock → List FieldId
+  | .field source => [source.id]
+  | .literal _ _ _ | .baseYear _ _ | .today _ | .now _ _ => []
+
+theorem references_eq_fieldIds (operand : ResolvedDateDifferenceOperand FlatTemporalField clock) (field : FieldId) :
+    operand.references field = operand.fieldIds.contains field := by
+  cases operand <;> simp [references, fieldIds, FieldId.beq_eq_decide_symm]
+
 def validationOperand (profile : ModelZone.ConcreteProfile) (context : FlatContext) :
     ResolvedDateDifferenceOperand → DateDifferenceOperand
   | .literal source year sourceProfile => DateDifferenceOperand.ofConstant sourceProfile (source.parts year) source.year.isSome

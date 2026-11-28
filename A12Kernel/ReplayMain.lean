@@ -251,7 +251,7 @@ private def prepareComputationReplay (clocked : Bool) (model : DmModel) (languag
     ComputationReplay model :=
   -- The model's check is bound before its instance so that the compiler cannot copy it into a loop (LF229).
   let validity := model.flat.checkValidity
-  have : FlatModel.Validity model.flat := ⟨validity, rfl⟩
+  have : FlatModel.Validity model.flat := ⟨.pure validity, rfl⟩
   let names := Dm.NameSet.of (model.computations.map (·.name))
   let nameOf (computation : DmComputation) := replayNameIn names computation.group computation.name
   let attempts := model.computations.map fun computation =>

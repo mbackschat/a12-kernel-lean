@@ -174,7 +174,7 @@ structure CheckedBoundDateRangeConstructionComputation (model : FlatModel) where
     construction.start.format target.format = some format
 
 /-- Resolve authored endpoints at the lexical group and bind their reads at the target (spec/05, spec/09). -/
-def checkBoundDateRangeConstructionSources (model : FlatModel) (group : GroupPath)
+def checkBoundDateRangeConstructionSources (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (targetField : FieldId) (start finish : SurfaceDateRangeEndpoint) :
     Except BoundDateRangeConstructionElabError (CheckedBoundDateRangeConstructionComputation model) := do
   let declaration ← (model.lookupUniqueId targetField).mapError .resolve

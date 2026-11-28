@@ -106,7 +106,7 @@ private def ordersAgree (name : String) : Option Bool := do
   let (modelText, _, _) ← files name
   let dm ← ((parseModelJson modelText).bind (readModel ·)).toOption
   let validity := dm.flat.checkValidity
-  have : FlatModel.Validity dm.flat := ⟨validity, rfl⟩
+  have : FlatModel.Validity dm.flat := ⟨.pure validity, rfl⟩
   let lowered ← lowered? dm
   let steps := lowered.map (·.toMixedStep builtinStringPatternCompiler)
   let key := fun (step : MixedComputationStep dm.flat builtinStringPatternCompiler) =>

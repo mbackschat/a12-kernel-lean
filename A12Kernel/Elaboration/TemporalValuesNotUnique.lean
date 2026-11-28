@@ -342,7 +342,7 @@ private def certifySelectedUniqueness
 
 /-- Certify uniqueness operands with exact format agreement. Distinct count reuses the scalar
 certificates, but certifies group and selected expansions against its own component-set gate. -/
-def certifyTemporalUniquenessOperand (model : FlatModel)
+def certifyTemporalUniquenessOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operand : ResolvedFieldEntityOperand model)
     (bindingGroup : GroupPath := declaringGroup) :
       Except TemporalValuesNotUniqueElabError
@@ -367,7 +367,7 @@ def certifyTemporalUniquenessOperand (model : FlatModel)
   | .starredGroupPresence source =>
       certifyTemporalUniquenessGroup model (.starredPresence source)
 
-def certifyTemporalUniquenessOperands (model : FlatModel)
+def certifyTemporalUniquenessOperands (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operands : List (ResolvedFieldEntityOperand model))
     (bindingGroup : GroupPath := declaringGroup) :
     Except TemporalValuesNotUniqueElabError (List (CheckedTemporalUniquenessOperand model)) :=
@@ -384,7 +384,7 @@ def firstKindGateRefusal? :
       | none => none
 
 /-- Admit one temporal operand list in the Kernel's gate order: the shared entity shape, then the kind gate over every operand, then the single-declared-format rule that shares the kind gate's code, and only then the category-mixing gate that certification reports. -/
-def elaborateTemporalValuesNotUniqueSource (model : FlatModel)
+def elaborateTemporalValuesNotUniqueSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceFieldEntitySource)
     (writtenGroup : GroupPath := declaringGroup) (targetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :

@@ -368,7 +368,7 @@ private def resolveIteratedFieldValueRead (model : FlatModel) (rowGroup : GroupP
       rightDeclaration.id rightBound comparison
 
 /-- One unconfigured yearless plural DateRange overlap predicate read at the rule's own row. -/
-@[no_expose] def fromIteratedYearlessDateRangePluralOverlap (model : FlatModel)
+@[no_expose] def fromIteratedYearlessDateRangePluralOverlap (model : FlatModel) [FlatModel.Validity model]
     (rowGroup : GroupPath)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
@@ -378,7 +378,7 @@ private def resolveIteratedFieldValueRead (model : FlatModel) (rowGroup : GroupP
     elaborateIteratedYearlessPluralOverlap model rowGroup scope authored writtenGroup bindingGroup?
 
 /-- One unconfigured yearless DateRange overlap predicate read at the rule's own row. -/
-@[no_expose] def fromIteratedYearlessDateRangeOverlap (model : FlatModel)
+@[no_expose] def fromIteratedYearlessDateRangeOverlap (model : FlatModel) [FlatModel.Validity model]
     (rowGroup : GroupPath) (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
     Except ValidationConditionAssemblyError
@@ -387,7 +387,7 @@ private def resolveIteratedFieldValueRead (model : FlatModel) (rowGroup : GroupP
     elaborateIteratedYearlessOverlap model rowGroup scope authored writtenGroup bindingGroup?
 
 /-- One plural DateRange overlap predicate read at the rule's own row. -/
-@[no_expose] def fromIteratedDateRangePluralOverlap (model : FlatModel)
+@[no_expose] def fromIteratedDateRangePluralOverlap (model : FlatModel) [FlatModel.Validity model]
     (rowGroup : GroupPath)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
@@ -427,7 +427,7 @@ private def resolveIteratedFieldValueRead (model : FlatModel) (rowGroup : GroupP
       comparison
 
 /-- One singular DateRange overlap predicate read at the rule's own row. -/
-@[no_expose] def fromIteratedDateRangeOverlap (model : FlatModel) (rowGroup : GroupPath)
+@[no_expose] def fromIteratedDateRangeOverlap (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := rowGroup)
     (bindingGroup? : Option GroupPath := none) :
     Except ValidationConditionAssemblyError

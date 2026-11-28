@@ -567,7 +567,7 @@ def elaborateFieldEntityShapeIn (model : FlatModel) [FlatModel.Validity model]
                     throw .tooFewFields
 
 /-- The scalar instance of the shared shape gates. -/
-def elaborateFieldEntityShape (model : FlatModel)
+def elaborateFieldEntityShape (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceFieldEntitySource)
     (arity : EntityListArity := .manyRequired) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath) (categoryGate : EntityListCategoryGate := .absent) :
@@ -582,7 +582,7 @@ def elaborateFieldEntityShape (model : FlatModel)
     rather than restating any. A family building a certificate over this shape can therefore carry
     `declaringGroup` with its validity attached instead of leaving it uncertified. -/
 theorem resolveFieldEntityOperandIn_declaringGroupValid
-    {model : FlatModel} {declaringGroup : GroupPath} {scope : List RepeatableLevel}
+    {model : FlatModel} [FlatModel.Validity model] {declaringGroup : GroupPath} {scope : List RepeatableLevel}
     {authored : SurfaceFieldEntityOperand} {fixedTargetGroup? : Option GroupPath}
     {writtenGroup : GroupPath} {groupReadScope : FixedGroupReadScope}
     {resolved : ResolvedFieldEntityOperand model}
@@ -651,7 +651,7 @@ theorem resolveFieldEntityOperandIn_declaringGroupValid
 /-- A checked entity-list shape therefore certifies its declaring group: the list is nonempty by
     construction, so its first operand always reaches one of those guards. -/
 theorem elaborateFieldEntityShapeIn_declaringGroupValid
-    {model : FlatModel} {declaringGroup : GroupPath} {scope : List RepeatableLevel}
+    {model : FlatModel} [FlatModel.Validity model] {declaringGroup : GroupPath} {scope : List RepeatableLevel}
     {authored : SurfaceFieldEntitySource} {arity : EntityListArity}
     {fixedTargetGroup? : Option GroupPath} {writtenGroup : GroupPath}
     {groupReadScope : FixedGroupReadScope}
@@ -672,7 +672,7 @@ theorem elaborateFieldEntityShapeIn_declaringGroupValid
 
 /-- The scalar specialization inherits it unchanged. -/
 theorem elaborateFieldEntityShape_declaringGroupValid
-    {model : FlatModel} {declaringGroup : GroupPath}
+    {model : FlatModel} [FlatModel.Validity model] {declaringGroup : GroupPath}
     {authored : SurfaceFieldEntitySource} {arity : EntityListArity}
     {fixedTargetGroup? : Option GroupPath} {writtenGroup : GroupPath}
     {checked : CheckedFieldEntityShape model}

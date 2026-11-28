@@ -16,7 +16,7 @@ def lowerStringExpr : Expr → Lowering (StringExpr SurfaceFieldPath String) :=
     let some path := reference.path.toFieldPath? | refuse "StringOperand" "path"
     pure path) (fun _ => refuse "StringOperand" "selection")
 
-def lowerSelectedStringExpr (model : FlatModel) (group : GroupPath) : Expr → Lowering SurfaceSelectedStringExpression :=
+def lowerSelectedStringExpr (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) : Expr → Lowering SurfaceSelectedStringExpression :=
   lowerStringExprWith (fun reference => match reference.index with
     | some key => Sum.inr <$> lowerIndexedSource model group reference.path key
     | none => do

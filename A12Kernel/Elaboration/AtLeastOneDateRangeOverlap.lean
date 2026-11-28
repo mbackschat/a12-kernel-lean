@@ -237,7 +237,7 @@ private def certifyDateRangeEntityGroup (model : FlatModel)
   else
     throw (.groupExpansionNotDateRange source.groupPath)
 
-private def certifyAtLeastOneDateRangeOverlapsListOperand (model : FlatModel)
+private def certifyAtLeastOneDateRangeOverlapsListOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operand : ResolvedFieldEntityOperand model)
     (bindingGroup : GroupPath := declaringGroup) :
       Except AtLeastOneDateRangeOverlapsElabError
@@ -257,7 +257,7 @@ private def certifyAtLeastOneDateRangeOverlapsListOperand (model : FlatModel)
       .field <$> (certifySingularDateRangesOverlapOperand model declaringGroup operand bindingGroup
         |>.mapError (pluralOperandError .list))
 
-private def certifyAtLeastOneDateRangeOverlapsListOperands (model : FlatModel)
+private def certifyAtLeastOneDateRangeOverlapsListOperands (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (operands : List (ResolvedFieldEntityOperand model))
     (bindingGroup : GroupPath := declaringGroup) :
       Except AtLeastOneDateRangeOverlapsElabError
@@ -280,7 +280,7 @@ base-type class ahead of the scalar's duplicate. That is the order the value-lis
 ([§6](../../spec/06-strings-and-enumerations.md), [inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-25g-value-list-order)),
 measured on this operator
 ([checkpoint](../../docs/sources/group-list-and-capacity-probes.md#src-count-placement-overlap-list-grid)). -/
-private def checkAtLeastOneDateRangeOverlapValueList (model : FlatModel)
+private def checkAtLeastOneDateRangeOverlapValueList (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel) (list : SurfaceFieldEntitySource)
     (writtenGroup : GroupPath) (fixedTargetGroup? : Option GroupPath) :
     Except FieldEntityShapeElabError (List (ResolvedFieldEntityOperand model)) := do
@@ -290,13 +290,13 @@ private def checkAtLeastOneDateRangeOverlapValueList (model : FlatModel)
   pure (shape.first :: shape.rest)
 
 /-- Read every operand, then ask the scalar's root, base-type and slot gates, then resolve both sides as one nonempty entity sequence so cross-side duplicate and overlap checks remain shared. Then walk every field for its kind and year interpretation, ask the format/year agreement gate, and finally certify the supported DateRange policies. -/
-def elaborateAtLeastOneDateRangeOverlapsSourceIn (model : FlatModel)
+def elaborateAtLeastOneDateRangeOverlapsSourceIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :
     Except AtLeastOneDateRangeOverlapsElabError
       (CheckedAtLeastOneDateRangeOverlapsSource model) :=
-  match model.validate with
+  match model.validated with
   | .error error => .error (.shape (.resolve error))
   | .ok () => do
       -- Every operand is read before the scalar slot's gate: the Kernel's read of a later
@@ -388,7 +388,7 @@ end CheckedYearlessAtLeastOneDateRangeOverlapsSource
 one entity sequence so the shared duplicate and overlap checks stay cross-side, then walk every field
 for its kind and year interpretation, then certify every operand as unconfigured yearless. `scope` is the reading rule's iteration scope, so an unstarred operand on either side may
 sit inside a level the rule iterates. -/
-def elaborateYearlessAtLeastOneDateRangeOverlapsSourceIn (model : FlatModel)
+def elaborateYearlessAtLeastOneDateRangeOverlapsSourceIn (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :

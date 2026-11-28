@@ -642,7 +642,7 @@ with its reason, which is how this reader reports a model the Kernel does not bu
 model the flat validation refuses is not judged (spec/03 §B4). -/
 private def nominationRefusals (flat : FlatModel) (state : ReadState) : List (List String × String) :=
   let validity := flat.checkValidity
-  have : FlatModel.Validity flat := ⟨validity, rfl⟩
+  have : FlatModel.Validity flat := ⟨.pure validity, rfl⟩
   let groupAtPath := FirstTable.of state.groups.toList (·.path)
   let groupAtLevel := FirstTable.of state.groups.toList (·.level)
   let indexAtLevel := FirstTable.of state.indexFields.toList (·.1)

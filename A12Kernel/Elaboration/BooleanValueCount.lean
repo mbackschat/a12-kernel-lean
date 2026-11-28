@@ -224,7 +224,7 @@ private def certifyBooleanValueCountGroup (model : FlatModel)
       else
         throw .incoherentCore
 
-private def certifyBooleanValueCountOperand (model : FlatModel)
+private def certifyBooleanValueCountOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup bindingGroup : GroupPath) (expected : Bool) :
     ResolvedFieldEntityOperand model →
       Except BooleanValueCountElabError
@@ -383,7 +383,7 @@ def hasHaving (checked : CheckedBooleanValueCountSource model) : Bool :=
 end CheckedBooleanValueCountSource
 
 /-- Resolve the common direct/star/group entity-list shape and certify its constant-specific Boolean/Confirm family. -/
-def elaborateBooleanValueCountSource (model : FlatModel)
+def elaborateBooleanValueCountSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (expected : Bool)
     (authored : SurfaceBooleanValueCountSource) (fixedTargetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :

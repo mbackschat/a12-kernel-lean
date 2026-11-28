@@ -63,7 +63,7 @@ def checkReferenceRead (model : FlatModel) [FlatModel.Validity model] (group bin
 /-- Admit a parsed body at an already checked filtered field. This entry preserves the raw
 reference walk after ordered own-leaf checks, then certifies the executable body. Parser exit
 state is carried independently of executable-body availability (spec/07 §3). -/
-private def admitRawStarHaving (model : FlatModel) (declaringGroup : GroupPath)
+private def admitRawStarHaving (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : CheckedStarFieldPath model) (expression : Expr)
     (bindingGroup : GroupPath := declaringGroup)
     (compilePattern : StringPatternCompiler := builtinStringPatternCompiler) (suppress : Bool := false) :

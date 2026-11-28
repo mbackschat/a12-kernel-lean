@@ -44,7 +44,7 @@ def planned? (dm : DmModel) (world : World) : Option (PlannedComputations dm) :=
   -- Check the model once for everything elaborated below (`FlatModel.Validity`). The outcome is bound
   -- before the instance so that the compiler cannot copy the check into a loop (LF229).
   let validity := dm.flat.checkValidity
-  have : FlatModel.Validity dm.flat := ⟨validity, rfl⟩
+  have : FlatModel.Validity dm.flat := ⟨.pure validity, rfl⟩
   let lowered ← lowered? dm
   let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
   let plan ← if lowered.isEmpty then pure none else some <$> (planLoweredComputations lowered).toOption

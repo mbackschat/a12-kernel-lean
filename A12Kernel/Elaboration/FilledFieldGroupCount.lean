@@ -111,13 +111,13 @@ def CheckedFilledFieldCountGroupSource.ofResolved (model : FlatModel)
 /-- Admit one measured fixed nonrepeatable ordinary path group. This carrier opts into the exact
 rule-bound scope directly; the shared entity-list resolver stays scalar for its unmeasured token,
 Boolean, temporal, and aggregate consumers. -/
-def elaborateFilledFieldCountFixedGroupValidationSource (model : FlatModel)
+def elaborateFilledFieldCountFixedGroupValidationSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath)
     (authored : SurfaceFilledFieldCountFixedGroupValidationSource)
     (writtenGroup : GroupPath := declaringGroup) :
     Except FilledFieldCountGroupElabError
       (CheckedFilledFieldCountGroupSource model) := do
-  match model.validate with
+  match model.validated with
   | .error error => throw (.shape (.resolve error))
   | .ok () =>
       let reference ← model.resolveFieldFillRowGroupReference declaringGroup
@@ -130,7 +130,7 @@ def elaborateFilledFieldCountFixedGroupValidationSource (model : FlatModel)
     ([checkpoint](../../docs/sources/path-resolution-class-probes.md#src-starred-group-value-count-classes)).
     Either way the operand expands to every field below its terminal with the star carried down, so
     the declared extent below a nonrepeatable terminal is the reopened rows' capacity. -/
-def elaborateFilledFieldCountStarredGroupValidationSource (model : FlatModel)
+def elaborateFilledFieldCountStarredGroupValidationSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath)
     (authored : SurfaceFilledFieldCountStarredGroupValidationSource)
     (writtenGroup : GroupPath := declaringGroup) :

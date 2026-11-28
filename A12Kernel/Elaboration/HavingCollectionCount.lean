@@ -70,7 +70,7 @@ private def tokenSlots (checked : List (HavingFieldListSlot (ResolvedHavingDirec
   pure slots
 
 
-@[no_expose] def elaborateHavingCollectionCount (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingCollectionCount (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) :
     SurfaceHavingCollectionCount → Except CorrelationElabError HavingCollectionCount
   | .numberValue expected source =>
@@ -89,7 +89,7 @@ private def tokenSlots (checked : List (HavingFieldListSlot (ResolvedHavingDirec
       let slots := checked.map (·.map fun ref => ({ origin := ref.origin, field := ref.declaration.id } : HavingPresenceRef))
       pure (.filledFields slots (HavingCollectionCount.capacity? model slots))
 
-@[no_expose] def elaborateHavingDistinctCount (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingDistinctCount (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (HavingNumericAtomOf Empty) := do
   let checked ← elaborateHavingEntityList model declaringGroup candidateLevels outerLevels source

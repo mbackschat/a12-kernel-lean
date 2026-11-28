@@ -71,7 +71,7 @@ def prepareAcceptance (world : World) (dm : DmModel) (locale : String := "en_US"
   -- Check the model once for everything elaborated below (`FlatModel.Validity`). The outcome is bound
   -- before the instance so that the compiler cannot copy the check into a loop (LF229).
   let validity := dm.flat.checkValidity
-  have : FlatModel.Validity dm.flat := ⟨validity, rfl⟩
+  have : FlatModel.Validity dm.flat := ⟨.pure validity, rfl⟩
   let prepared ← (prepareFlatStringContext standIn builtinStringPatternCompiler dm.flat).toOption
   let rules := do
     let generated ← dm.computations.mapM (·.generatedRule? language)

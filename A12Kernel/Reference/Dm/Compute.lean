@@ -329,7 +329,7 @@ private def guards (language : Language) (model : FlatModel) [FlatModel.Validity
 
 /-- Every alternative's guard, with the common precondition distributed, checked against the
 instance view of the target's joined groups. -/
-private def joinedGuards (language : Language) (model : FlatModel) (computation : DmComputation)
+private def joinedGuards (language : Language) (model : FlatModel) [FlatModel.Validity model] (computation : DmComputation)
     (target : FlatFieldDecl) (suppress : Bool) : Lowering (List (Option (ParallelNumericGuard model))) := do
   let joined := model.parallelJoinedGroups target
   let view := model.parallelInstanceView joined
@@ -439,7 +439,7 @@ private def lowerJoinedRows (language : Language) (model : FlatModel) [FlatModel
   -- The view is its own model, so its check runs once here rather than in every operation's lowering
   -- ([LF229](../../../docs/LEAN-FINDINGS.md)).
   let viewValidity := view.checkValidity
-  have : FlatModel.Validity view := ⟨viewValidity, rfl⟩
+  have : FlatModel.Validity view := ⟨.pure viewValidity, rfl⟩
   let some viewTarget := (view.lookupUniqueId target.id).toOption | refuse "ParallelRows" "target"
   let operations ← operations.mapM fun expression => do
     match lowerRowAlternativeOperation view group viewTarget expression suppress with

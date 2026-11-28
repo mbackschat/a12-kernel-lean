@@ -86,7 +86,7 @@ private def distinctPositionalError? (operands : List (ResolvedFieldEntityOperan
 
 /-- Resolve the shared shape, class this operator's positional refusals from the authored order, and
     otherwise certify through the common token list unchanged. -/
-@[no_expose] def elaborateTokenDistinctCountSource (model : FlatModel)
+@[no_expose] def elaborateTokenDistinctCountSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceTokenDistinctCountSource)
     (writtenGroup : GroupPath := declaringGroup) (fixedTargetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :

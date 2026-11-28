@@ -75,7 +75,7 @@ def resolveHavingSelectedReference (reference : ResolvedHavingDirectFieldOperand
   let some operand := profile | throw .numericExpressionUnsupported
   pure (.text { origin := reference.origin, operand })
 
-@[no_expose] def elaborateHavingSelectedComparison (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingSelectedComparison (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel)
     (resolve : SurfaceHavingStringRef → Except CorrelationElabError FlatFieldDecl)
     (operator : SurfaceComparisonOp) (left right : SurfaceHavingSelectedOperand) :

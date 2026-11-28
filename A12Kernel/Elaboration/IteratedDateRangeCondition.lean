@@ -489,7 +489,7 @@ def elaborateIteratedConstructionPair (model : FlatModel)
 
 /-- Resolve one unconfigured yearless plural overlap predicate. Both sides may hold an operand the
 rule's own iteration crosses, and every gate is the yearless owner's. -/
-def elaborateIteratedYearlessPluralOverlap (model : FlatModel)
+def elaborateIteratedYearlessPluralOverlap (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :
@@ -502,7 +502,7 @@ def elaborateIteratedYearlessPluralOverlap (model : FlatModel)
 /-- Resolve one unconfigured yearless overlap predicate whose unstarred operands the rule's own
 iteration may cross. Every gate is the yearless owner's, including its per-operand yearless
 certification and the shared shape rules; only the operand locus widens. -/
-def elaborateIteratedYearlessOverlap (model : FlatModel)
+def elaborateIteratedYearlessOverlap (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :
@@ -516,7 +516,7 @@ def elaborateIteratedYearlessOverlap (model : FlatModel)
 cross, on either side. The distinguished scalar and the list share the reading scope, and every other
 gate — the scalar's own shape rule, the cross-side duplicate and overlap checks, the uniform-year
 rule, and the measured Number-pair refusal — is the scalar operator's, unchanged. -/
-def elaborateIteratedPluralOverlap (model : FlatModel)
+def elaborateIteratedPluralOverlap (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (scope : List RepeatableLevel)
     (authored : SurfaceAtLeastOneDateRangeOverlapsSource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :
@@ -531,7 +531,7 @@ cross. Every gate is the scalar operator's, including the group refusal and the 
 only the operand-locus admission widens. A starred operand keeps its own topology, so a list mixing
 a starred and an unstarred occurrence of one field is admitted here exactly as the Kernel admits it,
 with the star reopening the level the bare operand reads at the current row. -/
-def elaborateIteratedOverlap (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateIteratedOverlap (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (scope : List RepeatableLevel) (authored : SurfaceFieldEntitySource) (writtenGroup : GroupPath := declaringGroup)
     (fixedTargetGroup? : Option GroupPath := none) :
     Except IteratedDateRangeConditionElabError

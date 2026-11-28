@@ -27,7 +27,7 @@ inductive NumberValuesNotUniqueElabError where
 
 /-- Admit one Number `FieldValuesNotUnique` list in Kernel order: common shape, whole-list kind
     refusal, Number-category homogeneity, then the existing Number certificate. -/
-def elaborateNumberValuesNotUniqueSource (model : FlatModel)
+def elaborateNumberValuesNotUniqueSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceNumberValuesNotUniqueSource)
     (writtenGroup : GroupPath := declaringGroup) (targetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :

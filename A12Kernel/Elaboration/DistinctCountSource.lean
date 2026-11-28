@@ -16,7 +16,7 @@ inductive CheckedDistinctCountSource (model : FlatModel) where
 
 /-- Select the existing typed carrier without erasing its identity projection. Preserve the
     validation expression carrier's Number refusal when no represented overload accepts. -/
-def elaborateDistinctCountSource (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateDistinctCountSource (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (source : SurfaceFieldEntitySource) (fixedTargetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :
     Except NumberEntityElabError (CheckedDistinctCountSource model) :=

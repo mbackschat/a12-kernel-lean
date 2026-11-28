@@ -441,7 +441,7 @@ private def bindingScope :
 
 end ResolvedProjectedTokenEntityOperand
 
-private def resolveProjectedTokenEntityOperand (model : FlatModel)
+private def resolveProjectedTokenEntityOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (fixedTargetGroup? : Option GroupPath) (writtenGroup : GroupPath)
     (bindingGroup? : Option GroupPath) :
     SurfaceProjectedTokenEntityOperand →

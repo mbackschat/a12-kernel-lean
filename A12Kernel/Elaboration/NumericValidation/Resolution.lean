@@ -45,7 +45,7 @@ def elaborateRepeatableNumericComparison
 /-- The checked operands of a filled-group count whose list carries at least one star, in authored
 order. A fixed-only list keeps the scalar atom and is refused here; arity, overlap and rootness are
 judged as `elaborateMixedFilledGroupCountComparison` states. -/
-def checkMixedFilledGroupCountOperands (model : FlatModel) (rowGroup : GroupPath)
+def checkMixedFilledGroupCountOperands (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (operands : List SurfaceGroupCountOperand) (writtenGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError (List (CheckedGroupCountOperand model)) := do
   if (SurfaceGroupCountOperand.fixedOnly? operands).isSome then
@@ -95,7 +95,7 @@ and counts once per position. `writtenGroup` is the error field's group, default
 group; it places a walk refusal, a star's unstarred level below its first star included, as on the
 other validation carriers. -/
 def elaborateMixedFilledGroupCountComparison
-    (model : FlatModel) (rowGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (operands : List SurfaceGroupCountOperand)
     (op : NumericComparisonOp) (threshold : Int) (writtenGroup : GroupPath := rowGroup) :
     Except NumericValidationElabError

@@ -577,7 +577,7 @@ parent scope and any key field; selection supplies only the indexed coordinate (
         throw .incoherentCore
 
 theorem elaborateSemanticIndexSource_declaringGroupValid
-    {model : FlatModel} {declaringGroup : GroupPath} {authored : SurfaceSemanticIndex}
+    {model : FlatModel} [FlatModel.Validity model] {declaringGroup : GroupPath} {authored : SurfaceSemanticIndex}
     {checked : CheckedSemanticIndexSource model} {boundScope? : Option (List RepeatableLevel)}
     (ok : elaborateSemanticIndexSource model declaringGroup authored boundScope? = .ok checked) :
     GroupPath.isValid declaringGroup = true := by

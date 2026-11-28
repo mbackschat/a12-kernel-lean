@@ -127,7 +127,7 @@ def RuleErrorEntity.selectionBound (condition : ValidationCondition model) :
   | .group _, _ => false
 
 /-- Assemble the existing message/error-entity boundary around a checked mixed condition. -/
-@[no_expose] def assembleResolvedValidationRuleFor (model : FlatModel)
+@[no_expose] def assembleResolvedValidationRuleFor (model : FlatModel) [FlatModel.Validity model]
     (condition : CheckedValidationCondition model)
     (errorEntity : RuleErrorEntity) (errorCode : String)
     (severity : ValidationSeverity)
@@ -225,7 +225,7 @@ where
               | none => .ok rule
 
 /-- Assemble a rule reporting on a field. -/
-def assembleResolvedValidationRule (model : FlatModel)
+def assembleResolvedValidationRule (model : FlatModel) [FlatModel.Validity model]
     (condition : CheckedValidationCondition model)
     (errorField : FieldId) (errorCode : String)
     (severity : ValidationSeverity)

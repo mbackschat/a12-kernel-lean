@@ -151,7 +151,7 @@ structure CheckedSemanticIndexDateRangeBoundPart (model : FlatModel) where
   componentExposed : part.admittedBy model.hasBaseYear (source.policy.endpointComponents source.format) = true
 
 /-- Certify a keyed DateRange source: the shared semantic-index certificate plus this target's kind. -/
-def elaborateDateRangeSemanticIndexSource (model : FlatModel)
+def elaborateDateRangeSemanticIndexSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceSemanticIndex)
     (readingScope? : Option (List RepeatableLevel) := none) :
     Except SemanticIndexDateRangeElabError

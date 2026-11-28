@@ -142,10 +142,10 @@ private def requireReadInsideRuleGroup (model : FlatModel)
   | .outside, some unbound => throw (.levelOutsideRuleGroup path unbound)
   | _, _ => pure ()
 
-private def readNumericProductOperand (model : FlatModel)
+private def readNumericProductOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup writtenGroup : GroupPath) (authored : SurfaceStarFieldPath) :
     Except NumericProductAggregateElabError (NumericProductOperandRead model declaringGroup) := do
-  let declaration ← model.resolveFieldDeclaration declaringGroup authored.toFieldPath
+  let declaration ← (do model.validated; model.resolveFieldDeclarationUnchecked declaringGroup authored.toFieldPath)
     |>.mapError fun error => .source (.path (.resolve error))
   let read : Except StarPathElabError (CheckedStarFieldPath model) :=
     (elaborateStarFieldPath model declaringGroup authored).mapError
@@ -222,7 +222,7 @@ the filter and before the repeatable level are measured separately
 ([inbound](../../../docs/sources/inbound-handbacks.md#inbound-2026-09-21-corrections)). Where the filter stands against
 the repeatable-level gate is not measured, since only a filtered operand on no repeatable level would
 separate them. -/
-@[no_expose] def elaborateRowNumericProductAggregate (model : FlatModel)
+@[no_expose] def elaborateRowNumericProductAggregate (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceNumericProductAggregate)
     (writtenGroup : GroupPath := declaringGroup) :
     Except NumericProductAggregateElabError

@@ -36,10 +36,10 @@ end ResolvedHavingEntityOperand
 
 /-- Ordinary entity-list shape and category gates are applied before the enclosing filter's
 candidate-scope gate. Captured references retain their immediate host-scope check (spec/07 §3). -/
-@[no_expose] def resolveHavingEntityListOperands (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def resolveHavingEntityListOperands (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (_candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List (ResolvedHavingEntityOperand model)) := do
-  model.validate |>.mapError .resolve
+  model.validated |>.mapError .resolve
   (source.first :: source.rest).mapM fun authored => do
     let operand ← resolveFieldEntityOperandIn model declaringGroup []
       (ordinaryOperand model declaringGroup authored) (some declaringGroup) declaringGroup
@@ -94,7 +94,7 @@ def checkHavingEntityRoots (operands : List (ResolvedHavingEntityOperand model))
   if let some path := operands.findSome? (fun read => read.operand.rootGroupPath?) then
     throw (.fieldFill (.rootGroupOperand path))
 
-def elaborateHavingEntityList (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateHavingEntityList (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List (HavingFieldListSlot (ResolvedHavingDirectFieldOperand model))) := do
   let operands ← resolveHavingEntityListOperands model declaringGroup candidateLevels outerLevels source
@@ -108,7 +108,7 @@ def elaborateHavingEntityList (model : FlatModel) (declaringGroup : GroupPath)
 
 /-- Text-valued selectors retain category selection on direct and starred fields; group expansions
 remain stored reads, as in the ordinary projected token count (spec/06 §B.3). -/
-def resolveHavingProjectedEntityList (model : FlatModel) (declaringGroup : GroupPath)
+def resolveHavingProjectedEntityList (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List (HavingFieldListSlot (ResolvedHavingDirectFieldOperand model))) := do
   let operands ← resolveHavingEntityListOperands model declaringGroup candidateLevels outerLevels source

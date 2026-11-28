@@ -523,8 +523,8 @@ def NumericValidationAtom.referencesField (model : FlatModel) :
   | .filledGroupCount groups, field =>
       groups.any fun group => group.referencesField model field
 
-/-- The fields a numeric validation atom reads, for the atoms that name theirs; `none` for date
-differences and group counts. -/
+/-- The fields a numeric validation atom reads, for the atoms that name theirs; `none` for group counts,
+whose group subtrees only the model lists. -/
 def NumericValidationAtom.fieldIds? : NumericValidationAtom → Option (List FieldId)
   | .field source => some [source.id]
   | .temporalFieldPart source _ _ => some [source.id]
@@ -534,12 +534,23 @@ def NumericValidationAtom.fieldIds? : NumericValidationAtom → Option (List Fie
   | .fieldValueAsNumber source => some [source.fieldId]
   | .fixedCurrentRepetition _ | .boundCurrentRepetition _ | .baseYear _ | .baseYearDatePart _ _ _ => some []
   | .aggregate _ source => some (source.fields.map (·.id))
-  | _ => none
+  | .dateDifference _ _ left right => some (left.fieldIds ++ right.fieldIds)
+  | .dayDifference _ left right => some (left.fieldIds ++ right.fieldIds)
+  | .dateTimeDifference _ left right => some ((left.fields ++ right.fields).map (·.id))
+  | .filledGroupCount _ => none
 
 theorem NumericValidationAtom.fieldIds?_agree (model : FlatModel) :
     FieldIdsAgree (NumericValidationAtom.referencesField model) NumericValidationAtom.fieldIds? := by
   intro atom ids listed field
-  cases atom <;> simp only [fieldIds?, Option.some.injEq, reduceCtorEq] at listed <;> subst listed <;>
+  cases atom
+  case dateDifference left right | dayDifference left right =>
+    simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+    simp only [referencesField, List.contains_append, ResolvedDateDifferenceOperand.references_eq_fieldIds]
+  case dateTimeDifference left right =>
+    simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+    simp only [referencesField, FlatTemporalOperand.dateTimeDifferenceReferences, List.map_append,
+      List.contains_append, any_beq_eq_contains_map]
+  all_goals simp only [fieldIds?, Option.some.injEq, reduceCtorEq] at listed <;> subst listed <;>
     simp only [referencesField, ResolvedNumericAggregateFields.referencesField] <;> rw [Bool.eq_iff_iff] <;>
     simp only [beq_iff_eq, List.contains_cons, List.contains_nil, Bool.or_false, Bool.false_eq_true,
       List.any_eq_true, List.contains_iff_mem, List.mem_map]

@@ -190,7 +190,7 @@ structure CheckedFirstFilledComparison (model : FlatModel) where
   operator : TemporalComparisonOp
   modelWellFormed : model.validate.isOk = true
 
-private def checkTypedFirstFilledSource (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
+private def checkTypedFirstFilledSource (model : FlatModel) [FlatModel.Validity model] (declaringGroup bindingGroup : GroupPath)
     (authored : SurfaceFieldEntitySource) :
     Except FirstFilledComparisonElabError (CheckedTypedFirstFilledSource model) := do
   let _ ← (elaborateFieldEntityShapeIn model declaringGroup

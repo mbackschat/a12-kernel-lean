@@ -224,7 +224,7 @@ private def pairInstanceGroupPaths (model : FlatModel) (left right : FieldId) (p
 field on that side's row (joined-carrier capture, rows `k03b` and `k08`, and its limits capture,
 row `p01`, 2026-10-14). The
 ordinary reader binds the declaring group only, which refuses such a key for a rule without a join. -/
-private def sideKeyedPresence (model : FlatModel) (group bound : GroupPath) :
+private def sideKeyedPresence (model : FlatModel) [FlatModel.Validity model] (group bound : GroupPath) :
     Expr → Option (Lowering (ValidationConditionLeaf model))
   | .call "FieldFilled" [.mk (.entity { path, index := some key, category := none, filter := none }) none] none none =>
       some (indexed .filled path key)
@@ -256,11 +256,11 @@ private abbrev CheckedView := (view : FlatModel) × FlatModel.Validity view
 /-- The pair's instance view, built and checked only when a leaf first lowers against it: building the
 view copies the model, so a rule's ordinary leaves each built and checked it, which made checking a model
 with such a rule per block grow with its size squared (scaling guard, 2026-11-16). -/
-private def pairView (model : FlatModel) (left right : FieldId) (partners : List GroupPath) : Thunk CheckedView :=
+private def pairView (model : FlatModel) [FlatModel.Validity model] (left right : FieldId) (partners : List GroupPath) : Thunk CheckedView :=
   Thunk.mk fun _ =>
     let view := model.parallelInstanceView (pairInstanceGroupPaths model left right partners)
     let validity := view.checkValidity
-    ⟨view, ⟨validity, rfl⟩⟩
+    ⟨view, ⟨.pure validity, rfl⟩⟩
 
 private def bindPairLeaf (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
     (left right : FieldId) (partners : List GroupPath) (checkedView : Thunk CheckedView) :
@@ -530,7 +530,7 @@ private def namesBelowRuleElement (path : String) : Bool :=
 empty path, a path of names only, a `..` path whose lexical reading names neither a field nor a group, or
 a path whose field resolution misses with nothing else named. A path naming a rule or a computation names
 nothing (peer KF674). -/
-@[no_expose] def errorTargetAbsent (language : Language) (model : FlatModel) (rule : DmRule) : Bool :=
+@[no_expose] def errorTargetAbsent (language : Language) (model : FlatModel) [FlatModel.Validity model] (rule : DmRule) : Bool :=
   namesBelowRuleElement rule.errorEntityRelPath ||
   match errorEntityOf language model rule with
   | .ok _ => false

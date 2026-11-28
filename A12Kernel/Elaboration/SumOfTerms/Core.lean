@@ -86,7 +86,7 @@ structure CheckedSumOfTerms (model : FlatModel) where
 its reads, its operation shape, a `$`-marked read and finally the read of the lowest starred level.
 The relative order of the entity and term gates against each other is this project's choice where no
 row measures a call failing both. -/
-def elaborateSumOfTerms (model : FlatModel) (declaringGroup : GroupPath) (surface : SurfaceSumOfTerms)
+def elaborateSumOfTerms (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (surface : SurfaceSumOfTerms)
     (bindingGroup : GroupPath := declaringGroup) :
     Except SumOfTermsElabError (CheckedSumOfTerms model) := do
   let source ← (elaborateStarredGroupSource model declaringGroup surface.group).mapError fun error =>

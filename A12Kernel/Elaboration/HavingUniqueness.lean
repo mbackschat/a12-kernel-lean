@@ -28,7 +28,7 @@ def checkHavingUniquenessDeclarations (declarations : List FlatFieldDecl) :
 
 /-- The ordinary category and exact-format gates inspect the complete declaration expansion;
 runtime keeps the authored slots for ordered extent acquisition (spec/07 §5). -/
-def elaborateHavingUniqueness (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateHavingUniqueness (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError HavingUniqueness := do
   let checked ← elaborateHavingEntityList model declaringGroup candidateLevels outerLevels source

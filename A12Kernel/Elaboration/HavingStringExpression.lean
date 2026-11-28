@@ -78,7 +78,7 @@ private def stringComparisonEntry : StringExpr HavingStringSource → Comparison
 
 /-- Reuse the ordinary declaration gates; source resolution keeps each authored occurrence's
 candidate/captured environment and the operator's field-value versus entity read class. -/
-@[no_expose] def elaborateHavingStringComparison (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingStringComparison (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (candidateLevels outerLevels : List RepeatableLevel)
     (resolve : SurfaceHavingStringRef → Bool → Except CorrelationElabError FlatFieldDecl)
     (operator : SurfaceComparisonOp) (left right : StringExpr SurfaceHavingSelectedOperand String) :

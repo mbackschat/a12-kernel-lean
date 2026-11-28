@@ -79,7 +79,7 @@ private def lowerIndexKey (model : FlatModel) (group : GroupPath) (index : FlatF
   let index ← elaborated "SemanticIndex" (model.lookupUniqueId indexId)
   pure { target, key := ← lowerIndexKey model group index key }
 
-private def lowerKeyedExtent (model : FlatModel) (group : GroupPath)
+private def lowerKeyedExtent (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (path : Path) (key : IndexKey) : Lowering SurfaceKeyedEntityExtent := do
   if path.correlated then refuse "SemanticIndex" "correlated extent"
   let (target, targetGroup) ← if path.segments.any (·.star) then do

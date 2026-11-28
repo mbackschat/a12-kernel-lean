@@ -24,7 +24,7 @@ structure CheckedComputationStringPattern (model : FlatModel) where
   pattern : AdmittedStringPattern compilePattern
 
 def elaborateComputationStringPattern (compilePattern : StringPatternCompiler)
-    (model : FlatModel) (declaringGroup targetGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath)
     (surface : SurfaceStringPatternCondition) :
     Except ComputationStringPatternElabError (CheckedComputationStringPattern model) := do
   let source ← (elaborateBoundStringExpression model declaringGroup targetGroup

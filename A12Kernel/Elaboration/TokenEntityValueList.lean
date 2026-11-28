@@ -260,7 +260,7 @@ private def numberListPath? :
 /-- Check the measured plural String-literal form in operator order: the base-type gate, then the
     kind-set gate, then the literal comparison. Both gates are projected before token certification
     erases the rejected expansion's kind; no shared group error is reclassified. -/
-@[no_expose] def elaborateTokenEntityStringLiteralValueListSource (model : FlatModel)
+@[no_expose] def elaborateTokenEntityStringLiteralValueListSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath)
     (authored : SurfaceTokenEntityStringLiteralValueListSource) (writtenGroup : GroupPath := declaringGroup)
     (targetGroup? : Option GroupPath := none) (bindingGroup? : Option GroupPath := none) :
@@ -415,7 +415,7 @@ private def FieldEntityShapeElabError.isOperandRead : FieldEntityShapeElabError 
 
     Each side admits a sole field: the construct does not share the entity-list arity gate
     ([checkpoint](../../docs/sources/static-admission-and-class-probes.md#src-entity-list-sole-operand-arity)). -/
-@[no_expose] def elaborateTokenEntityValueListSource (model : FlatModel)
+@[no_expose] def elaborateTokenEntityValueListSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath)
     (authored : SurfaceTokenEntityValueListSource) (writtenGroup : GroupPath := declaringGroup)
     (targetGroup? : Option GroupPath := none) (bindingGroup? : Option GroupPath := none) :

@@ -58,7 +58,7 @@ private def groupOperand (model : FlatModel) (origin : HavingOrigin)
       starPath, dependencyKind := .ordinaryList } }
   { operand with capacity := operand.expectedCapacity? model }
 
-private def resolveCountedGroup (model : FlatModel) (declaringGroup : GroupPath) :
+private def resolveCountedGroup (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) :
     SurfaceHavingEntityOperand → Except CorrelationElabError HavingGroupCountOperand
   | .entity reference => do
       if reference.form != .stored then throw .numericExpressionUnsupported
@@ -79,10 +79,10 @@ private def resolveCountedGroup (model : FlatModel) (declaringGroup : GroupPath)
       | .terminalPresence source => pure (groupOperand model origin
           { path := source.groupPath, origin := .path } (some source.path) .content)
 
-@[no_expose] def elaborateHavingGroupCount (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateHavingGroupCount (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (_candidateLevels outerLevels : List RepeatableLevel) (source : SurfaceHavingEntitySource) :
     Except CorrelationElabError (List HavingGroupCountOperand) := do
-  model.validate |>.mapError .resolve
+  model.validated |>.mapError .resolve
   let operands ← (source.first :: source.rest).mapM (resolveCountedGroup model declaringGroup)
   for operand in operands do
     if operand.origin == .outer && !operand.bindingScope.isPrefixOf outerLevels then

@@ -177,7 +177,7 @@ model again and compared its code and error field with every other rule's (2026-
     List (DmRule × Lowering (CheckedDmValidationRule model.flat)) :=
   -- The model's check is bound before its instance so that the compiler cannot copy it into the loop (LF229).
   let validity := model.flat.checkValidity
-  have : FlatModel.Validity model.flat := ⟨validity, rfl⟩
+  have : FlatModel.Validity model.flat := ⟨.pure validity, rfl⟩
   let keyed := (validationRules model language).map fun rule => (rule, (rule.errorCode, errorFieldPath rule))
   let slots := keyed.length + 1
   let byKey := slotted slots (fun (_, key) => (hash key).toNat) keyed

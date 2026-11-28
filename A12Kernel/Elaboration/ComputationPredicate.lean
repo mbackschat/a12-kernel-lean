@@ -732,7 +732,7 @@ private def scalarMemberReads (model : FlatModel) (declaringGroup targetGroup : 
   (checkScalarMembershipReads (scalarRead model declaringGroup targetGroup false)
     (scalarRead model declaringGroup targetGroup true) subject members).mapError .read
 
-private def elaborateEntityMembership (model : FlatModel) (declaringGroup targetGroup : GroupPath)
+private def elaborateEntityMembership (model : FlatModel) [FlatModel.Validity model] (declaringGroup targetGroup : GroupPath)
     (source : SurfaceNumberEntityValueListSource) :
     Except ComputationPredicateElabError (CheckedValueListCondition model) :=
   match elaborateNumberEntityValueListSource model declaringGroup source (some targetGroup) with

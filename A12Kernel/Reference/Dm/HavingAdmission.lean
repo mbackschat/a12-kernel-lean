@@ -47,7 +47,7 @@ abbrev RawAdmissionM := StateT FilterRuleFacts Lowering
 /-- Read and check one ordinary filter leaf under the text's scale-warning suppression. The authored
 leaf is returned unscoped: the filter's root carries the suppression once
 (`docs/sources/having-filter-probes.md#src-having-scale-warning-suppression`). -/
-def admitFilterLeaf (model : FlatModel) (group bindingGroup : GroupPath)
+def admitFilterLeaf (model : FlatModel) [FlatModel.Validity model] (group bindingGroup : GroupPath)
     (candidateLevels reopenedLevels : List RepeatableLevel) (admission : RawAdmissionContext)
     (insideSemanticIndexKey : Bool) (expression : Expr) :
     Lowering (SurfaceCorrelatedHaving × HavingBodyAdmission) := do

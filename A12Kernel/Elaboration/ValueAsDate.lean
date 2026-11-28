@@ -188,7 +188,7 @@ one and this signature cannot express it.
 Only the direct-comparison carrier was measured. The shift and difference carriers below keep the
 nonrepeatable locus deliberately: in this family a locus verdict does not transfer between carriers. -/
 def elaborateValueAsDateSourceIn
-    (model : FlatModel) (scope : List RepeatableLevel) (sourceField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel) (sourceField : FieldId)
     (endpoint : ValueAsDateEndpoint) :
     Except ValueAsDateElabError (CheckedValueAsDateSource model) := do
   let source ←
@@ -497,7 +497,7 @@ structure CheckedZonedValueAsDateSource (model : FlatModel)
 
 /-- Resolve one partial-Date endpoint and its model-owned concrete profile. -/
 def elaborateZonedValueAsDateSource
-    (model : FlatModel) (sourceField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (sourceField : FieldId)
     (endpoint : ValueAsDateEndpoint) (scope : List RepeatableLevel := []) :
     Except ValueAsDateZonedElabError
       (CheckedZonedValueAsDateSource model) := do

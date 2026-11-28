@@ -322,7 +322,7 @@ private def certifyDistinctCountSelected
 
 /-- Certify one slot: the scalar forms through the shared certifier, a group through this
     operator's own. -/
-private def certifyDistinctCountOperand (model : FlatModel)
+private def certifyDistinctCountOperand (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup bindingGroup : GroupPath) (operand : ResolvedFieldEntityOperand model) :
     Except TemporalDistinctCountElabError
       (CheckedTemporalDistinctCountOperand model) :=
@@ -375,7 +375,7 @@ def firstPartialTemporalOperand? :
     carries the neighbouring operator's format-equality gate and would refuse an expansion this
     operator admits — one component set in two spellings
     ([checkpoint](../../docs/sources/static-admission-and-class-probes.md#src-temporal-group-operand-follows-its-own-operator)). -/
-def elaborateTemporalDistinctCountSource (model : FlatModel)
+def elaborateTemporalDistinctCountSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath) (authored : SurfaceFieldEntitySource)
     (writtenGroup : GroupPath := declaringGroup) (fixedTargetGroup? : Option GroupPath := none)
     (bindingGroup? : Option GroupPath := none) :

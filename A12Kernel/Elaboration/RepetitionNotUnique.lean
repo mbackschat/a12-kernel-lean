@@ -430,7 +430,7 @@ private def certifyRepetitionKey (model : FlatModel)
   else
     throw .incoherentCore
 
-private def certifyRepetitionKeys (model : FlatModel)
+private def certifyRepetitionKeys (model : FlatModel) [FlatModel.Validity model]
     (modelWellFormed : model.validate.isOk = true)
     (referenceGroup : GroupPath) : List FlatFieldDecl →
       Except RepetitionNotUniqueElabError

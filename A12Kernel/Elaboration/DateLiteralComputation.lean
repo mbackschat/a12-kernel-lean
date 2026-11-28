@@ -33,7 +33,7 @@ structure CheckedDateLiteralComputation (model : FlatModel) where
 
 /-- Classify source validity before completing its absent year, and retain the existing fixed/row
 placement and declaration-owned format gates. Runtime target policy runs only after rendering. -/
-def checkDateLiteralComputation (model : FlatModel) (declaringGroup : GroupPath)
+def checkDateLiteralComputation (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (source : AuthoredDateLiteral) :
     Except DateLiteralComputationElabError (CheckedDateLiteralComputation model) := do
   if !GroupPath.isValid declaringGroup then throw (.target (.invalidRuleGroup declaringGroup))

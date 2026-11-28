@@ -36,7 +36,7 @@ inductive NumberEntityValueListElabError where
 
 /-- Check both nonempty, sole-allowed entity-list sides before the combined duplicate/ancestor
 gate. Each side keeps its original shape and Number-certification order. -/
-def elaborateNumberEntityValueListSource (model : FlatModel)
+def elaborateNumberEntityValueListSource (model : FlatModel) [FlatModel.Validity model]
     (declaringGroup : GroupPath)
     (authored : SurfaceNumberEntityValueListSource) (targetGroup? : Option GroupPath := none)
     (writtenGroup : GroupPath := declaringGroup) (bindingGroup? : Option GroupPath := none) :

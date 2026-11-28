@@ -22,7 +22,7 @@ def FlatModel.resolveHavingGroupPresence (model : FlatModel) (declaringGroup : G
     members := (model.groupSubtreeFields reference.path).map (·.id) }
 
 /-- Group-list filters preserve authored entity identity, origin and order. Duplicate/overlap and arity gates precede the final whole-filter candidate gate, as for the existing field-list route. -/
-def FlatModel.resolveHavingGroupFill (model : FlatModel) (declaringGroup : GroupPath)
+def FlatModel.resolveHavingGroupFill (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (outerLevels : List RepeatableLevel) (operator : GroupFillQuantifier)
     (first : SurfaceHavingEntityOperand) (rest : List SurfaceHavingEntityOperand) :
     Except CorrelationElabError (HavingGroupOperand × List HavingGroupOperand) := do

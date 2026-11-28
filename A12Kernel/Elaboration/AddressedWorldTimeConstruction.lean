@@ -262,7 +262,7 @@ structure CheckedAddressedWorldTimeConstructionComputation
 
 /-- Check repeatable target placement and a mixed addressed/world component prefix without sampling the world. -/
 def checkAddressedWorldTimeConstructionComputation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (authored : SurfaceAddressedWorldTimeComponents) :
     Except AddressedWorldTimeConstructionElabError
       (CheckedAddressedWorldTimeConstructionComputation model) := do

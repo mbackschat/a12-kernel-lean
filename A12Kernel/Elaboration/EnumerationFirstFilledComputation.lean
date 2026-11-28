@@ -377,7 +377,7 @@ private def certifyEnumerationFirstFilledOperands
 /-- `targetGroup` places source refusals; `bindingGroup` supplies captured filter rows.
 The addressed carrier keeps its diagnostic-placement boundary separate from actual target scope (spec/07 §3). -/
 @[no_expose] def elaborateEnumerationFirstFilledSource
-    (model : FlatModel) (declaringGroup : GroupPath)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (scope : List RepeatableLevel)
     (authored : SurfaceEnumerationFirstFilledSource) (targetGroup : GroupPath)
     (bindingGroup : GroupPath := targetGroup) (arity : EntityListArity := .manyRequired) :

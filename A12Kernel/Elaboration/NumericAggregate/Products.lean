@@ -69,7 +69,7 @@ private def certifyKeyedProductOperand (source : CheckedKeyedEntityExtent model)
       else throw (.wildcardOnlyAtLowestLevel star.declaration.path)
   | _ => throw .incompatibleTopology
 
-def elaborateNumericProductAggregate (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateNumericProductAggregate (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (authored : SurfaceNumericProductAggregate) (writtenGroup : GroupPath := declaringGroup) :
     Except NumericProductAggregateElabError (CheckedNumericProductAggregate model) := do
   match authored.leftKey, authored.rightKey with

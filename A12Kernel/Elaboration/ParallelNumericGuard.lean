@@ -261,7 +261,7 @@ def FlatModel.parallelJoinedGroups (model : FlatModel) (target : FlatFieldDecl) 
 
 /-- Check one guard leaf against the instance view of `joined`. A group strictly containing a
 joined group regains the model's content and members, which the view would have narrowed to one row. -/
-def FlatModel.elaborateParallelNumericGuardLeaf (model : FlatModel) (joined : List GroupPath)
+def FlatModel.elaborateParallelNumericGuardLeaf (model : FlatModel) [FlatModel.Validity model] (joined : List GroupPath)
     (declaringGroup targetGroup : GroupPath)
     (surface : SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) :
     Except CheckedComputationConditionElabError (CheckedComputationCondition (model.parallelInstanceView joined)) := do

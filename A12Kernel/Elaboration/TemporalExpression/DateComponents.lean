@@ -35,7 +35,7 @@ def CheckedConstructedDateComponents.directComponents?
         pure (.centuryAndShortYear (← direct century) (← direct shortYear))
   pure { day, month, year, profile := components.profile, profileSelected := components.profileSelected }
 
-def elaborateScalarDateLeaf (model : FlatModel) (rowGroup : GroupPath)
+def elaborateScalarDateLeaf (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (scope : List RepeatableLevel) (position : ConstructedDateComponentPosition)
     (surface : Sum SurfaceConstructedDateSource SurfaceSemanticIndex) :
     Except ScalarTemporalExpressionError (Sum (CheckedConstructedDateSource model) (CheckedIndexedDateComponent model)) := do

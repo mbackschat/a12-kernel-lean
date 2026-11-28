@@ -70,7 +70,7 @@ def diagnostic? : DateRangeEndpointElabError → Option KernelStaticDiagnostic
 end DateRangeEndpointElabError
 
 /-- Resolve one exact-or-yearless nonrepeatable endpoint profile without widening the scalar Date target owner. -/
-def elaborateDateRangeEndpointIn (model : FlatModel)
+def elaborateDateRangeEndpointIn (model : FlatModel) [FlatModel.Validity model]
     (scope : List RepeatableLevel) (field : FieldId) :
     Except DateRangeEndpointElabError (CheckedDateRangeEndpoint model) := do
   let checked ← elaborateTemporalTargetPolicyIn model scope field
@@ -98,7 +98,7 @@ inductive SurfaceDateRangeEndpoint where
 
 /-- Selection establishes the endpoint row before its declaration supplies precision and zone
 (spec/05 §8; spec/08 §4.2). The selected payload does not bind the caller to that row. -/
-def elaborateDateRangeEndpointSource (model : FlatModel) (group : GroupPath)
+def elaborateDateRangeEndpointSource (model : FlatModel) [FlatModel.Validity model] (group : GroupPath)
     (scope : List RepeatableLevel) (source : SurfaceDateRangeEndpoint) :
     Except DateRangeEndpointElabError (CheckedDateRangeEndpoint model) := do
   match source with
