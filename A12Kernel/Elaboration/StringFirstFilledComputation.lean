@@ -182,7 +182,7 @@ members: a String first-filled target and a suppressed Enumeration one select al
 their target judges the token. -/
 def CheckedTokenEntitySource.computationFirstFilledToken (source : CheckedTokenEntitySource model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (environment : Env) (world : Option World := none) :
+    (environment : Env) (world : Option World := none) (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except StringFirstFilledComputationFault FirstFilledTokenResult := do
   let selected ← scanComputationFirstFilledSelections environment
     (fun
@@ -196,7 +196,7 @@ def CheckedTokenEntitySource.computationFirstFilledToken (source : CheckedTokenE
       (·.computationSelection (world := world) (filterStoredText := input.storedTextWithRead read) input.readDocument environment (input.computationCellAt read)
         (selectedRead := fun source => source.sideWith .computation input.readDocument environment
           (input.computationCellAt read environment) (input.storedTextWithRead read environment) (input.computationCellAt read)
-          (input.resolveSemanticIndexColumnWith read) |>.mapError (fun _ => .unsupportedGroupOperand source.path)))
+          columns |>.mapError (fun _ => .unsupportedGroupOperand source.path)))
       source.operands {}
     |>.mapError .source
   pure (match selected with
@@ -217,11 +217,11 @@ String target policy and the target's prepared matcher. -/
 def evaluateAt (operation : CheckedStringFirstFilledComputation model)
     (matcher : Option (String → Bool)) (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (environment : Env)
-    (world : Option World := none) :
+    (world : Option World := none) (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except StringFirstFilledComputationFault StringFirstFilledComputationOutcome := do
   let targetPath ← environment.pathForScope operation.target.repeatableScope
     |>.mapError .targetEnvironment
-  let result ← operation.source.computationFirstFilledToken input read environment world
+  let result ← operation.source.computationFirstFilledToken input read environment world columns
   pure {
     targetField := { field := operation.targetField, path := targetPath }
     outcome := operation.target.stringPolicy.checkTargetWithPattern matcher

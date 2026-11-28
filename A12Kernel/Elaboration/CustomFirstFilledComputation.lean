@@ -108,9 +108,10 @@ def referencesField (operation : CheckedCustomFirstFilledComputation model) : Fi
 validator. -/
 def evaluateAt (operation : CheckedCustomFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (target : CellAddr) (environment : Env) (world : Option World := none) :
+    (target : CellAddr) (environment : Env) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except FirstFilledSiteFault (SourcedStringTargetOutcome CellAddr) := do
-  let resolved ← (operation.site.source.resolveAt input read environment world).mapError .source
+  let resolved ← (operation.site.source.resolveAt input read environment world columns).mapError .source
   let result := evaluateFirstFilledSource resolved TokenComputationResult.poison fun resolved =>
     let side : ResolvedValueListSide .token := {
       cells := resolved.cells.map fun cell => customFirstFilledCellAt cell.cell

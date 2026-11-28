@@ -69,9 +69,9 @@ def referencesWith (operation : CheckedSuppressedEnumerationFirstFilledComputati
 then judge the one token it selects. Filter failures stay with the caller's handler. -/
 def evaluateAtWithRead (operation : CheckedSuppressedEnumerationFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (environment : Env) (world : Option World := none) :
+    (environment : Env) (world : Option World := none) (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except StringFirstFilledComputationFault StringTargetOutcome := do
-  let selected ← operation.source.computationFirstFilledToken input read environment world
+  let selected ← operation.source.computationFirstFilledToken input read environment world columns
   pure (selected.asComputationResult.judgedBy operation.projection)
 
 end CheckedSuppressedEnumerationFirstFilledComputation

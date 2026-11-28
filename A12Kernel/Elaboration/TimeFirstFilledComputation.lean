@@ -98,9 +98,10 @@ theorem excludesTarget (operation : CheckedTimeFirstFilledComputation model) :
 /-- Scan the source at one target instance's environment, then render the selected clock. -/
 def evaluateAt (operation : CheckedTimeFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (target : CellAddr) (environment : Env) (world : Option World := none) :
+    (target : CellAddr) (environment : Env) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except FirstFilledSiteFault TimeFirstFilledComputationOutcome := do
-  let resolved ← (operation.shape.site.source.resolveAt input read environment world).mapError .source
+  let resolved ← (operation.shape.site.source.resolveAt input read environment world columns).mapError .source
   pure { targetField := target
          outcome := operation.targetPolicy.evaluate (evaluateFirstFilledSource resolved .poison (fun resolved => evalTimeFirstFilledCells resolved.cells)) }
 

@@ -380,8 +380,14 @@ theorem indexedComputationContextAt_selected (checked : CheckedDocument model) (
     checked.indexedComputationContextAt environment selected = checked.indexedComputationContextAt environment := by
   simp only [indexedComputationContextAt, indexedComputationFillContext_selected]
 
-def indexedScalarComputationContext (checked : CheckedDocument model) (world : World) : ScalarComputationContext :=
-  { checked.scalarComputationContext world with addressed := some checked.indexedComputationFillContext }
+def indexedScalarComputationContext (checked : CheckedDocument model) (world : World)
+    (selected : SelectedIndexPreliminaries checked := .direct checked) : ScalarComputationContext :=
+  { checked.scalarComputationContext world with addressed := some (checked.indexedComputationFillContext selected) }
+
+theorem indexedScalarComputationContext_selected (checked : CheckedDocument model) (world : World)
+    (selected : SelectedIndexPreliminaries checked) :
+    checked.indexedScalarComputationContext world selected = checked.indexedScalarComputationContext world := by
+  simp only [indexedScalarComputationContext, indexedComputationFillContext_selected]
 
 /-- One field's checked cell at an environment through a caller-supplied exact-address view, the
 computation scans' read. An address the environment cannot form reads as malformed: each scanning

@@ -145,6 +145,20 @@ def CheckedSemanticIndexSource.observeColumnWith (source : CheckedSemanticIndexS
   let key ← source.observeCurrentKey phase read stored |>.mapError .semanticIndex
   pure (column.observe phase source.numericIndex key)
 
+/-- `selectEnvironmentWith` from a column lookup already made, for a caller that must make it before reading
+the key's own cell. -/
+def CheckedSemanticIndexSource.selectEnvironmentIn (source : CheckedSemanticIndexSource model)
+    (phase : Phase) (column : SemanticIndexEntryLookup)
+    (read : FieldId → CheckedCell) (stored : FieldId → Option String) :
+    Except CheckedAddressingError (CellObservation Env) := do
+  let key ← source.observeCurrentKey phase read stored |>.mapError .semanticIndex
+  match column.lookupEnvironment phase source.numericIndex key with
+  | .value (some environment) => pure (.value environment)
+  | .value none => throw (.checkedDocumentRequired source.group.path)
+  | .empty => pure .empty
+  | .unknown cause => pure (.unknown cause)
+  | .poison cause => pure (.poison cause)
+
 /-- Select a concrete row through the phase-aware index column without reading its target.
 A scalar-only column cannot supply a row and is a structural failure, not an absent key. The column
 is resolved for the target, so a selected row lacking the target's lower row selects as empty. -/
@@ -153,13 +167,7 @@ def CheckedSemanticIndexSource.selectEnvironmentWith (source : CheckedSemanticIn
     (read : FieldId → CheckedCell) (stored : FieldId → Option String) :
     Except CheckedAddressingError (CellObservation Env) := do
   let column ← readColumn.lookup source.group source.targetDeclaration.id outer
-  let key ← source.observeCurrentKey phase read stored |>.mapError .semanticIndex
-  match column.lookupEnvironment phase source.numericIndex key with
-  | .value (some environment) => pure (.value environment)
-  | .value none => throw (.checkedDocumentRequired source.group.path)
-  | .empty => pure .empty
-  | .unknown cause => pure (.unknown cause)
-  | .poison cause => pure (.poison cause)
+  source.selectEnvironmentIn phase column read stored
 
 /-- Compatibility name for the original one-star projection API. -/
 abbrev CheckedStarDocumentError := CheckedAddressingError

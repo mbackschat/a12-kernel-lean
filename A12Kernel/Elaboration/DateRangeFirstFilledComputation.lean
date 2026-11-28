@@ -317,9 +317,10 @@ theorem excludesTarget (operation : CheckedDateRangeFirstFilledComputation model
 yearless cell through the target's format. -/
 def evaluateAt (operation : CheckedDateRangeFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (target : CellAddr) (environment : Env) (world : Option World := none) :
+    (target : CellAddr) (environment : Env) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except DateRangeFirstFilledComputationFault DateRangeFirstFilledComputationOutcome := do
-  let resolved ← (operation.shape.site.source.resolveAt input read environment world).mapError
+  let resolved ← (operation.shape.site.source.resolveAt input read environment world columns).mapError
     (.site ∘ .source)
   let outcome ← (model.evaluateDateRangeTarget operation.targetField
       (evaluateFirstFilledSource resolved .poison (fun resolved => evalDateRangeFirstFilledCells resolved.cells))).mapError fun

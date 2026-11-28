@@ -4,6 +4,7 @@ public import A12Kernel.Semantics.CalendarExpression
 public import A12Kernel.Elaboration.DateTimeInput
 public import A12Kernel.Elaboration.OmittingDateInput
 public import A12Kernel.Elaboration.Flat.Model
+public import A12Kernel.Elaboration.Flat.Validity
 public import A12Kernel.Elaboration.StaticDiagnostic
 public import A12Kernel.Semantics.TemporalTarget
 
@@ -51,9 +52,9 @@ end CheckedTemporalTargetPolicy
 
 /-- Resolve one complete nonrepeatable temporal target policy. A temporal declaration without retained exact policy is explicit insufficient information. -/
 def elaborateTemporalTargetPolicyIn
-    (model : FlatModel) (scope : List RepeatableLevel) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel) (targetField : FieldId) :
     Except TemporalTargetElabError (CheckedTemporalTargetPolicy model) := do
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => throw (.resolve error)
   | .ok () =>
       let resolved ← model.lookupUniqueId targetField |>.mapError .resolve
@@ -75,7 +76,7 @@ def elaborateTemporalTargetPolicyIn
               target
               policy
               modelWellFormed := by
-                rw [hModel]
+                rw [FlatModel.validate_of_validated hModel]
                 rfl
               targetOwned := hTarget
               policyAdmitted := hPolicy }
@@ -84,7 +85,7 @@ def elaborateTemporalTargetPolicyIn
 
 /-- The scalar instance: a target read where the reading rule iterates no level. -/
 def elaborateTemporalTargetPolicy
-    (model : FlatModel) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (targetField : FieldId) :
     Except TemporalTargetElabError (CheckedTemporalTargetPolicy model) :=
   elaborateTemporalTargetPolicyIn model [] targetField
 
@@ -140,7 +141,7 @@ end CheckedTemporalTargetPolicy
 
 /-- Resolve and refine one model-owned clock target by its declared format alone, with the repetition scope bound by the caller. This is the Kernel's own admission, and `elaborateTimeTargetIn` is now an alias of it rather than a narrowing. -/
 def elaborateClockFormatTargetIn
-    (model : FlatModel) (scope : List RepeatableLevel)
+    (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel)
     (targetField : FieldId) :
     Except TimeTargetElabError (CheckedClockFormatTarget model) := do
   let checked ←
@@ -151,7 +152,7 @@ def elaborateClockFormatTargetIn
 /-- Resolve and refine one model-owned nonrepeatable renderable complete-clock target, reading the
 declared format and not the declared kind. -/
 def elaborateClockFormatTarget
-    (model : FlatModel) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (targetField : FieldId) :
     Except TimeTargetElabError (CheckedClockFormatTarget model) :=
   elaborateClockFormatTargetIn model [] targetField
 
@@ -234,7 +235,7 @@ end CheckedTemporalTargetPolicy
 
 /-- Resolve and refine one model-owned complete-Date target by its declared format alone, with the repetition scope bound by the caller. This is the Kernel's own admission, and `elaborateFullDateTargetIn` is now an alias of it rather than a narrowing. -/
 def elaborateDateFormatTargetIn
-    (model : FlatModel) (scope : List RepeatableLevel)
+    (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel)
     (targetField : FieldId) :
     Except FullDateTargetElabError (CheckedDateFormatTarget model) := do
   let checked ←
@@ -248,7 +249,7 @@ abbrev elaborateFullDateTargetIn := @elaborateDateFormatTargetIn
 
 /-- Resolve and refine one model-owned nonrepeatable full-Date target. -/
 def elaborateFullDateTarget
-    (model : FlatModel) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (targetField : FieldId) :
     Except FullDateTargetElabError (CheckedDateFormatTarget model) :=
   elaborateDateFormatTargetIn model [] targetField
 
@@ -359,7 +360,7 @@ end CheckedTemporalTargetPolicy
 /-- Resolve and refine one model-owned component-omitting Date target whose repetition scope is bound
 by the caller. -/
 def elaborateOmittedComponentDateTargetIn
-    (model : FlatModel) (scope : List RepeatableLevel) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel) (targetField : FieldId)
     (sourceCarriesYear : Bool := true) :
     Except OmittedComponentDateTargetElabError
       (CheckedOmittedComponentDateTarget model sourceCarriesYear) := do
@@ -450,7 +451,7 @@ end CheckedTemporalTargetPolicy
 
 /-- Resolve and refine one model-owned complete DateTime target by its declared format alone, with the repetition scope bound by the caller. This is the Kernel's own admission, and `elaborateDateTimeTargetIn` is now an alias of it rather than a narrowing. -/
 def elaborateDateTimeFormatTargetIn
-    (model : FlatModel) (scope : List RepeatableLevel)
+    (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel)
     (targetField : FieldId) :
     Except DateTimeTargetElabError (CheckedDateTimeFormatTarget model) := do
   let checked ←
@@ -464,7 +465,7 @@ abbrev elaborateDateTimeTargetIn := @elaborateDateTimeFormatTargetIn
 
 /-- Resolve and refine one model-owned nonrepeatable complete DateTime target. -/
 def elaborateDateTimeTarget
-    (model : FlatModel) (targetField : FieldId) :
+    (model : FlatModel) [FlatModel.Validity model] (targetField : FieldId) :
     Except DateTimeTargetElabError (CheckedDateTimeFormatTarget model) :=
   elaborateDateTimeFormatTargetIn model [] targetField
 

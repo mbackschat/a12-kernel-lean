@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.TokenFirstFilledValue
+public import A12Kernel.Elaboration.Flat.Validity
 
 public section
 
@@ -110,17 +111,17 @@ private def resolveTokenComparisonOperand (model : FlatModel) (declaringGroup bi
       .indexed <$> (elaborateTokenEntitySource model declaringGroup { first := .indexed authored .stored, rest := [] }
         (arity := .soleAllowed) (bindingGroup? := some bindingGroup)).mapError fun cause => .source (.source cause)
 
-def elaborateTokenComparison (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateTokenComparison (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (operator : EqualityOp) (left right : SurfaceTokenComparisonOperand)
     (bindingGroup : GroupPath := declaringGroup) :
     Except TokenComparisonElabError (CheckedTokenComparison model) := do
-  match h : model.validate with
+  match h : model.validated with
   | .error error => throw (.model error)
   | .ok () =>
       let left ← resolveTokenComparisonOperand model declaringGroup bindingGroup left
       let right ← resolveTokenComparisonOperand model declaringGroup bindingGroup right
       if (left.sources ++ right.sources).isEmpty then throw .noFieldSource
-      pure { left, right, operator, modelWellFormed := by rw [h]; rfl }
+      pure { left, right, operator, modelWellFormed := by rw [FlatModel.validate_of_validated h]; rfl }
 
 namespace CheckedTokenComparison
 

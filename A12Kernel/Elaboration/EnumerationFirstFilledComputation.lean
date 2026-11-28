@@ -554,14 +554,14 @@ private def scanCheckedDocumentOperand
     (document : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env)
     (state : FirstFilledScanState)
-    (world : Option World := none) :
+    (world : Option World := none) (columns : SemanticIndexColumnReader) :
     CheckedEnumerationFirstFilledOperand model scope →
       Except CheckedAddressingError
         (FirstFilledScanState ⊕ FirstFilledTokenResult)
   | .selected source .. => do
       let side ← source.sideWith .computation document.readDocument outer
         (document.computationCellAt read outer) (document.storedTextWithRead read outer)
-        (document.computationCellAt read) (document.resolveSemanticIndexColumnWith read)
+        (document.computationCellAt read) columns
       match scanFirstFilledItems id side.cells
           (state.enterSelection side.cells.isEmpty side.hasUninstantiatedTail side.hasHaving) with
       | .inl next => pure (.inl next)
@@ -596,14 +596,14 @@ private def scanCheckedDocumentOperand
 private def scanCheckedDocumentOperands
     (document : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none) (columns : SemanticIndexColumnReader) :
     List (CheckedEnumerationFirstFilledOperand model scope) → FirstFilledScanState →
       Except CheckedAddressingError FirstFilledTokenResult
   | [], _ => pure .noValue
   | operand :: remaining, state => do
-      match ← scanCheckedDocumentOperand (world := world) document read outer state operand with
+      match ← scanCheckedDocumentOperand (world := world) document read outer state columns operand with
       | .inl next =>
-          scanCheckedDocumentOperands (world := world) document read outer remaining next
+          scanCheckedDocumentOperands (world := world) document read outer columns remaining next
       | .inr result => pure result
 
 /-- Evaluate the checked Enumeration/category source through one exact-address read view. Exact reads and resolving filters share the view while topology remains owned by the immutable checked document. -/
@@ -611,9 +611,9 @@ private def scanCheckedDocumentOperands
     (source : CheckedEnumerationFirstFilledSource model scope)
     (document : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env)
-    (world : Option World := none) :
+    (world : Option World := none) (columns : SemanticIndexColumnReader := document.resolveSemanticIndexColumnWith read) :
     Except CheckedAddressingError FirstFilledTokenResult :=
-  scanCheckedDocumentOperands (world := world) document read outer source.operands {}
+  scanCheckedDocumentOperands (world := world) document read outer columns source.operands {}
 
 /-- Evaluate the checked Enumeration/category source against one immutable checked document. -/
 def evaluateCheckedDocument

@@ -210,7 +210,7 @@ private def checkTypedFirstFilledSource (model : FlatModel) (declaringGroup bind
 shared temporal `Min` and `Max` do; the call spends at most one constant (spec/04). A partially known
 Date member is refused: the extrema accept only full precision, and its reading here is unmeasured. A
 list without a selection is the shared temporal tree's. -/
-private def checkFirstFilledExtremumMembers (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
+private def checkFirstFilledExtremumMembers (model : FlatModel) [FlatModel.Validity model] (declaringGroup bindingGroup : GroupPath)
     (members : List SurfaceFirstFilledExtremumMember) :
     Except FirstFilledComparisonElabError (List (CheckedFirstFilledExtremumMember model) × TemporalComponents) := do
   if (members.filter fun | .temporal expression => temporalConstant expression | .firstFilled _ => false).length > 1 then
@@ -232,7 +232,7 @@ private def checkFirstFilledExtremumMembers (model : FlatModel) (declaringGroup 
   if checked.any (·.2 != components) then throw (.temporal .incompatibleFormats)
   pure (checked.map (·.1), components)
 
-private def checkFirstFilledComparisonOperand (model : FlatModel) (declaringGroup bindingGroup : GroupPath) :
+private def checkFirstFilledComparisonOperand (model : FlatModel) [FlatModel.Validity model] (declaringGroup bindingGroup : GroupPath) :
     SurfaceFirstFilledComparisonOperand → Except FirstFilledComparisonElabError (CheckedFirstFilledComparisonOperand model)
   | .boolean value => pure (.boolean value)
   | .field reference => do
@@ -253,10 +253,10 @@ private def checkFirstFilledComparisonOperand (model : FlatModel) (declaringGrou
       let (members, components) ← checkFirstFilledExtremumMembers model declaringGroup bindingGroup members
       pure (.extremum operator members components)
 
-def elaborateFirstFilledComparison (model : FlatModel) (declaringGroup bindingGroup : GroupPath)
+def elaborateFirstFilledComparison (model : FlatModel) [FlatModel.Validity model] (declaringGroup bindingGroup : GroupPath)
     (operator : TemporalComparisonOp) (left right : SurfaceFirstFilledComparisonOperand) :
     Except FirstFilledComparisonElabError (CheckedFirstFilledComparison model) := do
-  match h : model.validate with
+  match h : model.validated with
   | .error error => throw (.model error)
   | .ok () =>
       let left ← checkFirstFilledComparisonOperand model declaringGroup bindingGroup left
@@ -287,7 +287,7 @@ def elaborateFirstFilledComparison (model : FlatModel) (declaringGroup bindingGr
           let components := if components.hasDate then components.withBaseYear model.hasBaseYear else components
           if components.hasTime && components != TemporalComponents.now && components != TemporalComponents.time then
             throw .unsupportedSource
-      pure { left, right, operator, modelWellFormed := by rw [h]; rfl }
+      pure { left, right, operator, modelWellFormed := by rw [FlatModel.validate_of_validated h]; rfl }
 
 private def scanTypedFirstFilled (document : CheckedDocument model) (outer : Env)
     (selected : SelectedIndexPreliminaries document) (world : Option World := none) :

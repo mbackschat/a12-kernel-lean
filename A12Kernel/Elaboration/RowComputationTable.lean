@@ -217,7 +217,7 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
     (environment : Env) (selected : SelectedIndexPreliminaries document := .direct document) :
     Except RowComputationTableFault (DocumentTargetOutcome × CheckedCell) := do
   match operation with
-  | .document operation => (operation.runSelected world patterns.targetMatcher? document).mapError .readBack
+  | .document operation => (operation.runSelected world patterns.targetMatcher? document selected).mapError .readBack
   | .fixedString table alternative => do
       let some matcher := patterns.targetMatcher? table.targetField
         | throw (.targetPatternUnavailable table.targetField)
@@ -226,7 +226,8 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
       let outcome ← ((table.toResolved .empty).targetRegime.check table.targetPolicy matcher store context).mapError .stringExpression
       pure (.string outcome, ← (DocumentComputationReadBack.string outcome).mapError .readBack)
   | .scalarCopy operation => (operation.evaluateAt document environment).mapError .scalarCopy
-  | .firstFilled operation => (operation.evaluateAt world patterns document environment).mapError .firstFilled
+  | .firstFilled operation =>
+      (operation.evaluateAt world patterns document environment (document.heldColumnReader selected)).mapError .firstFilled
   | .stringExpression operation =>
       let field := operation.targetField
       let some matcher := patterns.targetMatcher? field | throw (.targetPatternUnavailable field)
@@ -259,11 +260,11 @@ private def booleanOutcome (operation : BooleanConstantOperation) : DocumentTarg
       let outcome ← (operation.evaluateAtWithRead document.read environment).mapError .enumeration
       pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
   | .suppressedEnumerationText operation =>
-      let outcome ← (operation.evaluateIn ((document.indexedComputationContextAt environment).withWorld world)).mapError
+      let outcome ← (operation.evaluateIn ((document.indexedComputationContextAt environment selected).withWorld world)).mapError
         .stringExpression
       pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.projection outcome)
   | .fixedEnumeration operation =>
-      let context := document.indexedComputationContextAt environment
+      let context := document.indexedComputationContextAt environment selected
       let outcome := (operation.source.evaluate { read := context.read }).asExactStringTargetOutcome
       pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
 
@@ -272,7 +273,8 @@ theorem evaluateAt_selected (operation : CheckedRowComputationOperation model) (
     (environment : Env) (selected : SelectedIndexPreliminaries document) :
     operation.evaluateAt world patterns document environment selected =
       operation.evaluateAt world patterns document environment := by
-  simp only [evaluateAt, CheckedDocument.indexedComputationContextAt_selected]
+  simp only [evaluateAt, CheckedDocument.indexedComputationContextAt_selected, CheckedDocument.heldColumnReader_eq,
+    CheckedDocument.resolveSemanticIndexColumnWith_selected, CheckedDocumentComputationStep.runSelected_selected]
 
 end CheckedRowComputationOperation
 

@@ -71,7 +71,7 @@ inductive DateConstantTargetElabError where
 
 /-- Select the declaration-owned renderer, preserving authored year presence separately from the
     civil date used at runtime. The Base Year admission rule is symmetric over the pair. -/
-def elaborateDateConstantTargetIn (model : FlatModel) (scope : List RepeatableLevel)
+def elaborateDateConstantTargetIn (model : FlatModel) [FlatModel.Validity model] (scope : List RepeatableLevel)
     (targetField : FieldId) (sourceCarriesYear : Bool := true) :
     Except DateConstantTargetElabError (CheckedDateConstantTarget model sourceCarriesYear) := do
   match elaborateDateFormatTargetIn model scope targetField with

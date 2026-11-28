@@ -42,7 +42,7 @@ the target's outcome together with the cell a later computation reads for it. Da
 DateTime shifts, a full-Date computation, `TimeFromDateTime` and `DateFromDateTime`, a Time construction,
 a Boolean/Confirm constant, an Enumeration copy, a DateRange construction and the fixed-target `FirstFilledValue` over a Boolean,
 String, Custom, DateFragment, Time, DateTime, full Date, DateRange or Enumeration are its instances; each is one
-constructor here, and the plan's laws are stated once over the step rather than once per family. A
+constructor here or, for the DateTime shifts and conversions, in [`DateTimeDocumentSteps`](DateTimeDocumentSteps.lean), and the plan's laws are stated once over the step rather than once per family. A
 String target is checked against its prepared pattern, which the plan hands every step as the lookup
 `StringTargetMatchers`.
 
@@ -342,7 +342,7 @@ structure CheckedTemporalExpressionComputation (model : FlatModel) where
   run : ScalarComputationContext → Except DocumentComputationStepFault (DocumentTargetOutcome × CheckedCell)
 
 /-- Bind every dependency to the target scope before projecting through its existing store policy. -/
-def checkTemporalExpressionComputation? (expression : CheckedScalarTemporalExpression model)
+def checkTemporalExpressionComputation? [FlatModel.Validity model] (expression : CheckedScalarTemporalExpression model)
     (targetField : FieldId) : Option (CheckedTemporalExpressionComputation model) := do
   let declaration ← (model.lookupUniqueId targetField).toOption
   let scope := declaration.repeatableScope
@@ -439,27 +439,40 @@ structure CheckedDocumentComputationStep (model : FlatModel) where
   excludesTarget : operationReferencesWith target (·.forbidsTarget target) = false
   precondition : Option { guard : CheckedComputationCondition model //
     guard.wellFormedBool = true ∧ guard.forbidsTarget target = false } := none
-  runSelected : World → StringTargetMatchers → CheckedDocument model →
-    Except DocumentComputationStepFault (DocumentTargetOutcome × CheckedCell)
+  /-- The step's evaluation, its keyed reads taking `selected`: derived per read, a root computation's keyed
+  read cost the whole document, so a model's computations times a keyed group's rows (2026-11-27). -/
+  runSelected : World → StringTargetMatchers → (document : CheckedDocument model) →
+    SelectedIndexPreliminaries document → Except DocumentComputationStepFault (DocumentTargetOutcome × CheckedCell)
+  runSelected_selected : ∀ world matchers document selected,
+      runSelected world matchers document selected = runSelected world matchers document (.direct document) := by
+    intros; first | rfl | simp only [CheckedDocument.heldColumnReader_eq,
+      CheckedDocument.resolveSemanticIndexColumnWith_selected, CheckedDocument.indexedScalarComputationContext_selected]
 
 namespace CheckedDocumentComputationStep
 
 /-- Selection is separate from the checked operation so same-target declarations can share the
 first-selected scan without interpreting a clear as fallthrough (spec/09 §2). -/
 def run (step : CheckedDocumentComputationStep model) (world : World)
-    (matchers : StringTargetMatchers) (document : CheckedDocument model) :
+    (matchers : StringTargetMatchers) (document : CheckedDocument model)
+    (selected : SelectedIndexPreliminaries document := .direct document) :
     Except DocumentComputationStepFault (DocumentTargetOutcome × CheckedCell) := do
   match step.precondition with
-  | none => step.runSelected world matchers document
+  | none => step.runSelected world matchers document selected
   | some guard =>
-      match guard.val.evalChecked (document.indexedScalarComputationContext world)
-          (some (document.resolveSemanticIndexColumnWith document.read)) with
+      match guard.val.evalChecked (document.indexedScalarComputationContext world selected)
+          (some (document.heldColumnReader selected)) with
       | .error error =>
           if error.isValueFailure then pure (.valueError step.family, DocumentComputationReadBack.poison)
           else throw (.guardBinding error)
-      | .ok .holds => step.runSelected world matchers document
+      | .ok .holds => step.runSelected world matchers document selected
       | .ok .notTrue => pure (step.family.noValue, DocumentComputationReadBack.empty)
       | .ok (.poison cause) => pure (step.family.poison cause, DocumentComputationReadBack.poison)
+
+theorem run_selected (step : CheckedDocumentComputationStep model) (world : World) (matchers : StringTargetMatchers)
+    (document : CheckedDocument model) (selected : SelectedIndexPreliminaries document) :
+    step.run world matchers document selected = step.run world matchers document := by
+  simp only [run, step.runSelected_selected, CheckedDocument.indexedScalarComputationContext_selected,
+    CheckedDocument.heldColumnReader_eq, CheckedDocument.resolveSemanticIndexColumnWith_selected]
 
 
 def operationReferencesField (step : CheckedDocumentComputationStep model) (field : FieldId) : Bool :=
@@ -476,7 +489,7 @@ private def filterValueResult (family : DocumentTargetFamily)
   | .ok value => .ok value
 
 /-- The fixed adapter uses the same operation as the addressed table, at the empty environment. -/
-def ofScalarTemporalExpression? (expression : CheckedScalarTemporalExpression model)
+def ofScalarTemporalExpression? [FlatModel.Validity model] (expression : CheckedScalarTemporalExpression model)
     (targetField : FieldId) : Option (CheckedDocumentComputationStep model) := do
   let operation ← checkTemporalExpressionComputation? expression targetField
   if !operation.scope.isEmpty then none else
@@ -484,7 +497,7 @@ def ofScalarTemporalExpression? (expression : CheckedScalarTemporalExpression mo
       target := operation.target, family := operation.family
       operationReferencesWith := operation.expression.referencesWith
       excludesTarget := operation.excludesTarget
-      runSelected world _ document := operation.run (document.indexedScalarComputationContext world) }
+      runSelected world _ document selected := operation.run (document.indexedScalarComputationContext world selected) }
 
 def referencesField (step : CheckedDocumentComputationStep model) (field : FieldId) : Bool :=
   step.precondition.any (·.val.referencesField field) || step.operationReferencesField field
@@ -507,37 +520,9 @@ def ofBooleanConstant (operation : CheckedBooleanConstantComputation model) :
   family := .boolean
   operationReferencesWith _ _ := false
   excludesTarget := rfl
-  runSelected _ _ _ :=
+  runSelected _ _ _ _ :=
     let outcome := operation.execute
     pure (.boolean outcome, DocumentComputationReadBack.booleanConstant operation.operation.operation outcome)
-
-/-- A field-backed DateTime day shift. -/
-def ofDateTimeDayShift (operation : CheckedDateTimeDayShiftComputation model) :
-    CheckedDocumentComputationStep model where
-  target := operation.target.checked.target.id
-  family := .dateTime
-  operationReferencesWith field _ :=
-    operation.shift.source.id == field || operation.shift.amount.referencesField field
-  excludesTarget := by
-    simp [operation.sourceDistinct, operation.amountExcludesTarget]
-  runSelected _ _ document := do
-    let outcome ← (operation.evaluateOutcome document).mapError .dateTimeDayShift
-    let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
-    pure (.dateTime outcome, cell)
-
-/-- A field-backed DateTime sub-day shift. -/
-def ofDateTimeSubdayShift (operation : CheckedDateTimeSubdayShiftComputation model) :
-    CheckedDocumentComputationStep model where
-  target := operation.target.checked.target.id
-  family := .dateTime
-  operationReferencesWith field _ :=
-    operation.shift.source.id == field || operation.shift.amount.referencesField field
-  excludesTarget := by
-    simp [operation.sourceDistinct, operation.amountExcludesTarget]
-  runSelected _ _ document := do
-    let outcome ← (operation.evaluateOutcome document).mapError .dateTimeSubdayShift
-    let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
-    pure (.dateTime outcome, cell)
 
 /-- A literal has no field reads. Fixed placement is required because a whole-document step writes
 one address; repeatable literals use the row step and its shared capacity traversal. -/
@@ -549,7 +534,7 @@ def ofDateLiteral? (operation : CheckedDateLiteralComputation model) :
       family := .fullDate
       operationReferencesWith _ _ := false
       excludesTarget := rfl
-      runSelected _ _ _ := do
+      runSelected _ _ _ _ := do
         match operation.outcome? with
         | none => pure (.valueError .fullDate, DocumentComputationReadBack.poison)
         | some outcome =>
@@ -571,7 +556,7 @@ def ofFullDate (operation : CheckedFullDateComputation model) :
     revert admitted
     cases operation.operand <;>
       simp [FlatModel.admitsFullDateComputationOperand]
-  runSelected world _ document := do
+  runSelected world _ document _ := do
     let outcome ← (operation.evaluateOutcome world document).mapError .fullDate
     let cell ← DocumentComputationReadBack.fullDate model operation.target.checked.target.id outcome
     pure (.fullDate outcome, cell)
@@ -583,7 +568,7 @@ def ofTimeConstruction (operation : CheckedTimeConstructionComputation model) :
   family := .time
   operationReferencesWith field _ := operation.components.referencesField field
   excludesTarget := operation.targetNotReferenced
-  runSelected _ _ document := do
+  runSelected _ _ document _ := do
     let outcome ← (operation.evaluateOutcome document).mapError .timeConstruction
     let cell ← DocumentComputationReadBack.time model operation.target.checked.target.id outcome
     pure (.time outcome, cell)
@@ -595,7 +580,7 @@ def ofEnumeration (operation : CheckedEnumerationComputationOperation model) :
   family := .enumeration
   operationReferencesWith field _ := operation.source.referencesField field
   excludesTarget := operation.targetNotReferenced
-  runSelected _ _ document :=
+  runSelected _ _ document _ :=
     let outcome := (operation.source.evaluate document.flatContext).asExactStringTargetOutcome
     pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
 
@@ -606,7 +591,7 @@ def ofSuppressedEnumeration (operation : CheckedSuppressedEnumerationCalculation
   family := .enumeration
   operationReferencesWith field _ := operation.source.field.id == field
   excludesTarget := operation.targetNotReferenced
-  runSelected _ _ document :=
+  runSelected _ _ document _ :=
     let outcome := operation.evaluate document.flatContext
     pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
 
@@ -620,7 +605,7 @@ def ofDateRangeConstruction (operation : CheckedDateRangeConstructionComputation
       operation.construction.finish.checked.target.id == field
   excludesTarget := by
     simp [operation.startNotTarget, operation.finishNotTarget]
-  runSelected _ _ document := do
+  runSelected _ _ document _ := do
     let result ← (operation.execute document).mapError .dateRangeConstruction
     let cell ← DocumentComputationReadBack.dateRange model operation.target.policy result.outcome
     pure (.dateRange result.outcome, cell)
@@ -632,9 +617,9 @@ private def ofBooleanFirstFilledAtRoot (operation : CheckedBooleanFirstFilledCom
   family := .boolean
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world _ document := do
+  runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
-      { field := operation.targetField, path := [] } []).mapError .firstFilledSite
+      { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
     pure (.boolean entry.result, DocumentComputationReadBack.boolean entry.result)
 
 /-- A fixed-target Time `FirstFilledValue` at its single instance. -/
@@ -644,9 +629,9 @@ private def ofTimeFirstFilledAtRoot (operation : CheckedTimeFirstFilledComputati
   family := .time
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world _ document := do
+  runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
-      { field := operation.targetField, path := [] } []).mapError .firstFilledSite
+      { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
     let cell ← DocumentComputationReadBack.time model operation.targetField entry.outcome
     pure (.time entry.outcome, cell)
 
@@ -657,9 +642,9 @@ private def ofDateTimeFirstFilledAtRoot (operation : CheckedDateTimeFirstFilledC
   family := .dateTime
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world _ document := do
+  runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
-      { field := operation.targetField, path := [] } []).mapError .dateTimeFirstFilled
+      { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .dateTimeFirstFilled
     let cell ← DocumentComputationReadBack.dateTime model operation.targetField entry.outcome
     pure (.dateTime entry.outcome, cell)
 
@@ -670,9 +655,9 @@ private def ofFullDateFirstFilledAtRoot (operation : CheckedFullDateFirstFilledC
   family := .fullDate
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world _ document := do
+  runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
-      { field := operation.targetField, path := [] } []).mapError .fullDateFirstFilled
+      { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .fullDateFirstFilled
     let cell ← DocumentComputationReadBack.dateConstant operation.targetPolicy entry.outcome
     pure (.fullDate entry.outcome, cell)
 
@@ -684,9 +669,9 @@ private def ofDateRangeFirstFilledAtRoot (operation : CheckedDateRangeFirstFille
   family := .dateRange
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world _ document := do
+  runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
-      { field := operation.targetField, path := [] } []).mapError .dateRangeFirstFilled
+      { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .dateRangeFirstFilled
     let policy ← operation.target.toDateRangeDeclarationPolicy?.getDM (throw .targetNotReadable)
     let cell ← DocumentComputationReadBack.dateRange model policy entry.outcome
     pure (.dateRange entry.outcome, cell)
@@ -700,7 +685,7 @@ def ofDateRangeFirstFilledDirect (operation : CheckedDateRangeFirstFilledDirectC
   excludesTarget := by
     simp only [List.any_eq_false, beq_iff_eq]
     exact fun source _ => source.excludesTarget
-  runSelected _ _ document := do
+  runSelected _ _ document _ := do
     let outcome ← (operation.execute document).mapError .dateRangeFirstFilled
     let cell ← DocumentComputationReadBack.dateRange model operation.target.policy outcome
     pure (.dateRange outcome, cell)
@@ -712,9 +697,9 @@ def ofEnumerationFirstFilled (operation : CheckedEnumerationFirstFilledComputati
   family := .enumeration
   operationReferencesWith := operation.source.referencesWith
   excludesTarget := operation.targetNotReferenced
-  runSelected world _ document := filterValueResult .enumeration do
-    let selected ← (operation.source.evaluateCheckedDocument (world := some world) document []).mapError
-      .enumerationFirstFilled
+  runSelected world _ document held := filterValueResult .enumeration do
+    let selected ← (operation.source.evaluateCheckedDocumentWithRead (world := some world) document document.read []
+      (document.heldColumnReader held)).mapError .enumerationFirstFilled
     let outcome := selected.asComputationResult.asExactStringTargetOutcome
     pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
 
@@ -726,10 +711,10 @@ private def ofStringFirstFilledAtRoot (operation : CheckedStringFirstFilledCompu
   family := .string
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world matchers document := do
+  runSelected world matchers document selected := do
     let matcher ← (matchers operation.targetField).getDM
       (throw (.stringFirstFilled (.targetPatternUnavailable operation.targetField)))
-    let entry ← (operation.evaluateAt (world := some world) matcher document document.read []).mapError .stringFirstFilled
+    let entry ← (operation.evaluateAt (world := some world) matcher document document.read [] (document.heldColumnReader selected)).mapError .stringFirstFilled
     let cell ← DocumentComputationReadBack.string entry.outcome
     pure (.string entry.outcome, cell)
 
@@ -740,9 +725,9 @@ private def ofCustomFirstFilledAtRoot (operation : CheckedCustomFirstFilledCompu
   family := .string
   operationReferencesWith := operation.referencesWith
   excludesTarget := operation.excludesTarget
-  runSelected world _ document := do
+  runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
-      { field := operation.targetField, path := [] } []).mapError .firstFilledSite
+      { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
     let cell ← DocumentComputationReadBack.string entry.outcome
     pure (.string entry.outcome, cell)
 
@@ -754,7 +739,9 @@ evaluation, by `firstFilledSite_instances_fixed` on the shared site and by the f
 private def fixedTargetOnly (target : FlatFieldDecl) (step : CheckedDocumentComputationStep model) :
     Option (CheckedDocumentComputationStep model) :=
   if target.repeatableScope.isEmpty then some { step with
-    runSelected := fun world matchers document => filterValueResult step.family (step.runSelected world matchers document) } else none
+    runSelected := fun world matchers document selected =>
+      filterValueResult step.family (step.runSelected world matchers document selected)
+    runSelected_selected := fun world matchers document selected => by rw [step.runSelected_selected] } else none
 
 def ofBooleanFirstFilled? (operation : CheckedBooleanFirstFilledComputation model) :
     Option (CheckedDocumentComputationStep model) :=
@@ -784,62 +771,6 @@ def ofCustomFirstFilled? (operation : CheckedCustomFirstFilledComputation model)
     Option (CheckedDocumentComputationStep model) :=
   fixedTargetOnly operation.target (ofCustomFirstFilledAtRoot operation)
 
-/-- `TimeFromDateTime` over a field. -/
-def ofTimeFromDateTime (operation : CheckedTimeFromDateTimeComputation model) :
-    CheckedDocumentComputationStep model where
-  target := operation.target.checked.target.id
-  family := .time
-  operationReferencesWith field _ := operation.source.source.id == field
-  excludesTarget := by simp [operation.sourceDistinct]
-  runSelected _ _ document := do
-    let outcome ← (operation.evaluateOutcome document).mapError .timeFromDateTime
-    let cell ← DocumentComputationReadBack.time model operation.target.checked.target.id outcome
-    pure (.time outcome, cell)
-
-/-- `DateFromDateTime` over a field. -/
-def ofDateFromDateTime (operation : CheckedDateFromDateTimeComputation model) :
-    CheckedDocumentComputationStep model where
-  target := operation.target.checked.target.id
-  family := .fullDate
-  operationReferencesWith field _ := operation.source.source.id == field
-  excludesTarget := by simp [operation.sourceDistinct]
-  runSelected _ _ document := do
-    let outcome ← (operation.evaluateOutcome document).mapError .dateFromDateTime
-    let cell ← DocumentComputationReadBack.fullDate model operation.target.checked.target.id outcome
-    pure (.fullDate outcome, cell)
-
-/-- A field-backed calendar-day shift followed by a sub-day shift. -/
-def ofDateTimeDayThenSubdayShift (operation : CheckedDateTimeDayThenSubdayShiftComputation model) :
-    CheckedDocumentComputationStep model where
-  target := operation.target.checked.target.id
-  family := .dateTime
-  operationReferencesWith field _ := operation.shift.source.id == field ||
-    operation.shift.amount.referencesField field || operation.nextAmount.referencesField field
-  excludesTarget := by
-    have amounts := operation.amountsExcludeTarget
-    simp only [Bool.or_eq_false_iff] at amounts
-    simp [operation.sourceDistinct, amounts.1, amounts.2]
-  runSelected _ _ document := do
-    let outcome ← (operation.evaluateOutcome document).mapError .dateTimeDayThenSubdayShift
-    let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
-    pure (.dateTime outcome, cell)
-
-/-- A field-backed sub-day shift followed by a calendar-day shift. -/
-def ofDateTimeSubdayThenDayShift (operation : CheckedDateTimeSubdayThenDayShiftComputation model) :
-    CheckedDocumentComputationStep model where
-  target := operation.target.checked.target.id
-  family := .dateTime
-  operationReferencesWith field _ := operation.shift.source.id == field ||
-    operation.shift.amount.referencesField field || operation.nextAmount.referencesField field
-  excludesTarget := by
-    have amounts := operation.amountsExcludeTarget
-    simp only [Bool.or_eq_false_iff] at amounts
-    simp [operation.sourceDistinct, amounts.1, amounts.2]
-  runSelected _ _ document := do
-    let outcome ← (operation.evaluateOutcome document).mapError .dateTimeSubdayThenDayShift
-    let cell ← DocumentComputationReadBack.dateTime model operation.target.checked.target.id outcome
-    pure (.dateTime outcome, cell)
-
 /-- A step under a presence guard read through the same overlaid document the step reads: a guard that
 holds runs the step, one that does not clears the target, read as empty, and one that reads poison
 poisons it, read as poison, both without running the step. The Kernel guards a DateTime shift, a
@@ -865,6 +796,7 @@ def guarded (guard : CheckedComputationCondition model) (step : CheckedDocumentC
           rw [guardWellFormed, guardExcludesTarget, previousGuard.property.1, previousGuard.property.2]
           decide⟩
   runSelected := step.runSelected
+  runSelected_selected := step.runSelected_selected
 
 /-- Guard a step, refusing a guard that names a field the model does not own, as a Number table's
 certifier does, or that violates the target-read ban. Positive containing-group guards retain the

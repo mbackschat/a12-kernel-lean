@@ -101,9 +101,10 @@ theorem excludesTarget (operation : CheckedDateTimeFirstFilledComputation model)
 /-- Scan the source at one target instance's environment, then render the selected instant. -/
 def evaluateAt (operation : CheckedDateTimeFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (target : CellAddr) (environment : Env) (world : Option World := none) :
+    (target : CellAddr) (environment : Env) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except DateTimeFirstFilledComputationFault DateTimeFirstFilledComputationOutcome := do
-  let resolved ← (operation.shape.site.source.resolveAt input read environment world).mapError
+  let resolved ← (operation.shape.site.source.resolveAt input read environment world columns).mapError
     (.site ∘ .source)
   let outcome ← (operation.targetPolicy.evaluate (evaluateFirstFilledSource resolved .poison (fun resolved => evalDateTimeFirstFilledCells resolved.cells))).mapError
     .target

@@ -97,14 +97,15 @@ def evaluateAtWithRead
     (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell)
     (environment : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except AddressedEnumerationFirstFilledComputationFault
       AddressedEnumerationComputationOutcome := do
   let targetPath ←
     environment.pathForScope operation.target.declaration.repeatableScope
       |>.mapError .targetEnvironment
   let selected ←
-    operation.source.evaluateCheckedDocumentWithRead (world := world) input read environment
+    operation.source.evaluateCheckedDocumentWithRead (world := world) input read environment columns
     |>.mapError .source
   pure {
     targetField := { field := operation.target.field, path := targetPath }

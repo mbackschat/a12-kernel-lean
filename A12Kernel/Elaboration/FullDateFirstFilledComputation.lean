@@ -124,9 +124,10 @@ theorem excludesTarget (operation : CheckedFullDateFirstFilledComputation model)
 /-- Scan the source at one target instance's environment, then render the selected Date. -/
 def evaluateAt (operation : CheckedFullDateFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (target : CellAddr) (environment : Env) (world : Option World := none) :
+    (target : CellAddr) (environment : Env) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except FullDateFirstFilledComputationFault FullDateFirstFilledComputationOutcome := do
-  let resolved ← (operation.shape.site.source.resolveAt input read environment world).mapError
+  let resolved ← (operation.shape.site.source.resolveAt input read environment world columns).mapError
     (.site ∘ .source)
   let outcome ← (operation.targetPolicy.evaluate operation.profile (evaluateFirstFilledSource resolved .poison (fun resolved =>
     evalFullDateFirstFilledCells (match operation.shape.sourceProfile with

@@ -91,46 +91,47 @@ private def isFilterValueFailure : FirstFilledAlternativeFault → Bool
 /-- A selected operation uses the current overlay and preserves target-local filter failure (spec/09). -/
 @[no_expose] def evaluateAt (operation : CheckedFirstFilledAlternative model) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (document : CheckedDocument model)
-    (environment : Env) : Except FirstFilledAlternativeFault (DocumentTargetOutcome × CheckedCell) := do
+    (environment : Env) (columns : SemanticIndexColumnReader := document.resolveSemanticIndexColumnWith document.read) :
+    Except FirstFilledAlternativeFault (DocumentTargetOutcome × CheckedCell) := do
   let result : Except FirstFilledAlternativeFault (DocumentTargetOutcome × CheckedCell) := do
     match operation with
     | .string operation =>
         let some matcher := patterns.targetMatcher? operation.targetField
           | throw (.string (.targetPatternUnavailable operation.targetField))
-        let entry ← (operation.evaluateAt (world := some world) matcher document document.read environment).mapError .string
+        let entry ← (operation.evaluateAt (world := some world) matcher document document.read environment columns).mapError .string
         pure (.string entry.outcome, ← (DocumentComputationReadBack.string entry.outcome).mapError .readBack)
     | .fixedEnumeration operation _ _ _ =>
         let selected ← (operation.source.evaluateCheckedDocumentWithRead (world := some world)
-          document document.read environment).mapError .fixedEnumeration
+          document document.read environment columns).mapError .fixedEnumeration
         let outcome := selected.asComputationResult.asExactStringTargetOutcome
         pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
     | .addressedEnumeration operation =>
-        let entry ← (operation.evaluateAtWithRead (world := some world) document document.read environment).mapError .enumeration
+        let entry ← (operation.evaluateAtWithRead (world := some world) document document.read environment columns).mapError .enumeration
         let outcome := entry.result.asExactStringTargetOutcome
         pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.target.projection outcome)
     | .suppressedEnumeration operation =>
         let outcome ← (operation.evaluateAtWithRead (world := some world) document document.read
-          environment).mapError .string
+          environment columns).mapError .string
         pure (.enumeration outcome, DocumentComputationReadBack.enumeration operation.projection outcome)
     | .boolean operation =>
         let address ← targetAddress operation.target environment (.site ∘ .targetEnvironment)
-        let entry ← (operation.evaluateAt (world := some world) document document.read address environment).mapError .site
+        let entry ← (operation.evaluateAt (world := some world) document document.read address environment columns).mapError .site
         pure (.boolean entry.result, DocumentComputationReadBack.boolean entry.result)
     | .time operation =>
         let address ← targetAddress operation.target environment (.site ∘ .targetEnvironment)
-        let entry ← (operation.evaluateAt (world := some world) document document.read address environment).mapError .site
+        let entry ← (operation.evaluateAt (world := some world) document document.read address environment columns).mapError .site
         pure (.time entry.outcome, ← (DocumentComputationReadBack.time model operation.targetField entry.outcome).mapError .readBack)
     | .dateTime operation =>
         let address ← targetAddress operation.target environment (.dateTime ∘ .site ∘ .targetEnvironment)
-        let entry ← (operation.evaluateAt (world := some world) document document.read address environment).mapError .dateTime
+        let entry ← (operation.evaluateAt (world := some world) document document.read address environment columns).mapError .dateTime
         pure (.dateTime entry.outcome, ← (DocumentComputationReadBack.dateTime model operation.targetField entry.outcome).mapError .readBack)
     | .fullDate operation =>
         let address ← targetAddress operation.target environment (.fullDate ∘ .site ∘ .targetEnvironment)
-        let entry ← (operation.evaluateAt (world := some world) document document.read address environment).mapError .fullDate
+        let entry ← (operation.evaluateAt (world := some world) document document.read address environment columns).mapError .fullDate
         pure (.fullDate entry.outcome, ← (DocumentComputationReadBack.dateConstant operation.targetPolicy entry.outcome).mapError .readBack)
     | .dateRange operation =>
         let address ← targetAddress operation.target environment (.dateRange ∘ .site ∘ .targetEnvironment)
-        let entry ← (operation.evaluateAt (world := some world) document document.read address environment).mapError .dateRange
+        let entry ← (operation.evaluateAt (world := some world) document document.read address environment columns).mapError .dateRange
         let some policy := operation.target.toDateRangeDeclarationPolicy? | throw (.readBack .targetNotReadable)
         pure (.dateRange entry.outcome, ← (DocumentComputationReadBack.dateRange model policy entry.outcome).mapError .readBack)
     | .directDateRange operation =>

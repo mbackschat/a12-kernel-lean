@@ -43,7 +43,7 @@ def temporalConstant : SurfaceScalarTemporalExpression → Bool
   | _ => false
 
 mutual
-private def resolveScalarTemporalExpression (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarTemporalExpression (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath) (surface : SurfaceScalarTemporalExpression) :
     Except ScalarTemporalExpressionError (ScalarTemporalExpression model × TemporalComponents) :=
   match surface with
@@ -167,7 +167,7 @@ private def resolveScalarTemporalExpression (model : FlatModel) (rowGroup : Grou
 
 termination_by (sizeOf surface, 0)
 
-private def resolveScalarTemporalProjection (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarTemporalProjection (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath) (surface : SurfaceScalarTemporalExpression) (part : TemporalNumericPart) :
     Except ScalarTemporalExpressionError (ScalarTemporalNumericAtom model) := do
   match surface with
@@ -203,7 +203,7 @@ private def resolveScalarTemporalProjection (model : FlatModel) (rowGroup : Grou
   pure (.projection part (← scalarProfile model) source)
 termination_by (sizeOf surface, 1)
 
-private def resolveScalarTemporalAmount (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarTemporalAmount (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath)
     (surface : AuthoredNumericExpr (Sum (SurfaceHavingNumericAtomOf SurfaceScalarTemporalExpression) SurfaceFilteredShiftAmount)) :
     Except ScalarTemporalExpressionError (AuthoredNumericExpr (ScalarTemporalNumericAtom model)) := do
@@ -254,7 +254,7 @@ termination_by (sizeOf surface, 0)
 decreasing_by
   all_goals first | decreasing_tactic | (apply Prod.Lex.left; simp_all +arith <;> omega)
 
-private def resolveScalarDateComponent (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarDateComponent (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath) (position : ConstructedDateComponentPosition)
     (surface : Sum (Sum SurfaceConstructedDateSource SurfaceSemanticIndex) (DateNumericPart × SurfaceScalarTemporalExpression)) :
     Except ScalarTemporalExpressionError (ScalarDateComponent model) := do
@@ -276,7 +276,7 @@ private def resolveScalarDateComponent (model : FlatModel) (rowGroup : GroupPath
       .inr <$> resolveScalarTemporalProjection model rowGroup targetGroup? source (.date part)
 termination_by (sizeOf surface, 0)
 
-private def resolveScalarDateComponents (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarDateComponents (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath)
     (surface : SurfaceConstructedDateComponents
       (Sum (Sum SurfaceConstructedDateSource SurfaceSemanticIndex) (DateNumericPart × SurfaceScalarTemporalExpression))) :
@@ -301,7 +301,7 @@ termination_by (sizeOf surface, 0)
 decreasing_by
   all_goals first | decreasing_tactic | (apply Prod.Lex.left; cases surface; simp_all +arith <;> omega)
 
-private def resolveScalarTimeComponent (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarTimeComponent (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath) (position : TimeComponentPosition)
     (surface : SurfaceScalarTimeComponent) :
     Except ScalarTemporalExpressionError (ScalarTimeComponent model) := do
@@ -327,7 +327,7 @@ private def resolveScalarTimeComponent (model : FlatModel) (rowGroup : GroupPath
       .inr <$> resolveScalarTemporalProjection model rowGroup targetGroup? source (.time part)
 termination_by (sizeOf surface, 0)
 
-private def resolveScalarTimeComponents (model : FlatModel) (rowGroup : GroupPath)
+private def resolveScalarTimeComponents (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (targetGroup? : Option GroupPath)
     (surface : TimeComponentPrefix (SurfaceScalarTimeComponent)) :
     Except ScalarTemporalExpressionError (TimeComponentPrefix (ScalarTimeComponent model)) :=
@@ -344,24 +344,24 @@ private def resolveScalarTimeComponents (model : FlatModel) (rowGroup : GroupPat
 termination_by (sizeOf surface, 0)
 end
 
-def elaborateScalarTemporalProjection (model : FlatModel) (rowGroup : GroupPath)
+def elaborateScalarTemporalProjection (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceScalarTemporalExpression) (part : TemporalNumericPart)
     (targetGroup? : Option GroupPath := none) :
     Except ScalarTemporalExpressionError (ScalarTemporalNumericAtom model) := do
-  discard <| model.validate.mapError .model
+  discard <| model.validated.mapError .model
   resolveScalarTemporalProjection model rowGroup targetGroup? surface part
 
-def elaborateScalarTemporalExpression (model : FlatModel) (rowGroup : GroupPath)
+def elaborateScalarTemporalExpression (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceScalarTemporalExpression) (targetGroup? : Option GroupPath := none) :
     Except ScalarTemporalExpressionError (CheckedScalarTemporalExpression model) := do
-  match h : model.validate with
+  match h : model.validated with
   | .error error => throw (.model error)
   | .ok () =>
       let (core, components) ← resolveScalarTemporalExpression model rowGroup targetGroup? surface
-      pure { core, components, modelWellFormed := by rw [h]; rfl }
+      pure { core, components, modelWellFormed := by rw [FlatModel.validate_of_validated h]; rfl }
 
 
-def elaborateScalarDateValidityComponents (model : FlatModel) (rowGroup : GroupPath)
+def elaborateScalarDateValidityComponents (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (surface : SurfaceConstructedDateComponents SurfaceScalarDateComponent)
     (targetGroup : GroupPath := rowGroup) :
     Except ScalarTemporalExpressionError (CheckedConstructedDateComponents model (ScalarDateComponent model)) := do
@@ -379,7 +379,7 @@ private def nowOperand : SurfaceScalarTemporalExpression → Bool
   | _ => false
 
 /-- Typed component admission is shared by scalar validation and target-bound computation guards. -/
-def elaborateScalarTemporalComparison (model : FlatModel) (rowGroup : GroupPath)
+def elaborateScalarTemporalComparison (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (operator : TemporalComparisonOp) (left right : SurfaceScalarTemporalExpression)
     (targetGroup? : Option GroupPath := none) :
     Except ScalarTemporalExpressionError (CheckedScalarTemporalComparison model) := do

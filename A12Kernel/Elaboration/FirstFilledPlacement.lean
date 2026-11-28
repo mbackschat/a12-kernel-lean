@@ -133,16 +133,16 @@ pure key-classification callback must not collapse it to a malformed cell. The c
 for the target, so a selected row lacking the target's lower row selects as empty. -/
 private def selectedEnvironment (source : CheckedSemanticIndexSource model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (outer : Env) : Except CheckedAddressingError (CellObservation Env) := do
-  let column ← input.semanticIndexColumnWith read (.direct input) source.group source.targetDeclaration.id outer
+    (outer : Env) (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
+    Except CheckedAddressingError (CellObservation Env) := do
+  let column ← columns.lookup source.group source.targetDeclaration.id outer
   let (cell, stored) ← match source.key with
     | .literal _ _ => pure (malformedCheckedCell, none)
     | .field declaration => do
         let address ← input.cellAddress outer declaration.id
         let cell ← (read address).mapError .document
         pure (cell, input.storedTextForCell address cell)
-  source.selectEnvironmentWith .computation { column := fun _ _ _ => pure column } outer
-    (fun _ => cell) (fun _ => stored)
+  source.selectEnvironmentIn .computation column (fun _ => cell) (fun _ => stored)
 
 private def scanFieldRows (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) :
@@ -155,7 +155,8 @@ private def scanFieldRows (input : CheckedDocument model)
 
 def resolveOperandAt (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env)
-    (operand : FirstFilledFieldOperand model) (world : Option World := none) :
+    (operand : FirstFilledFieldOperand model) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
       Except CheckedAddressingError (Except FormalCause (Option CheckedAddressedCell)) :=
   match operand with
   | .field declaration => Except.ok <$> scanCells input read declaration.id [outer]
@@ -181,14 +182,14 @@ def resolveOperandAt (input : CheckedDocument model)
         source.source.boundLevelCount source.declarations (·.repeatableScope)).mapError .addressing
       Except.ok <$> scanFieldRows input read rows
   | .indexed source => do
-      let selected ← selectedEnvironment source input read outer
+      let selected ← selectedEnvironment source input read outer columns
       match selected with
       | .empty => pure (.ok none)
       | .unknown cause | .poison cause => pure (.error cause)
       | .value environment => Except.ok <$> scanCells input read source.targetDeclaration.id [environment]
   | .keyed source => do
       let selected ← source.presentSelection input.source.toDocument
-        (← selectedEnvironment source.selection.indexSource input read outer)
+        (← selectedEnvironment source.selection.indexSource input read outer columns)
       match selected with
       | .empty => pure (.ok none)
       | .unknown cause | .poison cause => pure (.error cause)
@@ -198,21 +199,23 @@ def resolveOperandAt (input : CheckedDocument model)
           (rows.flatMap fun (declaration, environments, _) => environments.map (declaration, ·))
 
 private def selectedOperands (input : CheckedDocument model)
-    (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env) (world : Option World) :
+    (read : CellAddr → Except CheckedDocumentError CheckedCell) (outer : Env) (world : Option World)
+    (columns : SemanticIndexColumnReader) :
     List (FirstFilledFieldOperand model) →
       Except CheckedAddressingError (Except FormalCause ResolvedFirstFilledSource)
   | [] => pure (.ok { cells := [], hasOpenTail := false })
   | operand :: rest => do
-      match ← resolveOperandAt input read outer operand world with
+      match ← resolveOperandAt input read outer operand world columns with
       | .error cause => pure (.error cause)
       | .ok (some cell) => pure (.ok { cells := [cell], hasOpenTail := false })
-      | .ok none => selectedOperands input read outer world rest
+      | .ok none => selectedOperands input read outer world columns rest
 
 /-- Keep structural addressing faults separate from semantic selection poison. Legacy sources
 retain their read boundary; selected operands resolve only while the first-filled result is open. -/
 def resolveAt (source : FirstFilledFieldSource model) (input : CheckedDocument model)
     (read : CellAddr → Except CheckedDocumentError CheckedCell) (environment : Env)
-    (world : Option World := none) :
+    (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except CheckedStarDocumentError (Except FormalCause ResolvedFirstFilledSource) :=
   match source with
   | .star path => do
@@ -222,7 +225,7 @@ def resolveAt (source : FirstFilledFieldSource model) (input : CheckedDocument m
       let cells ← fields.mapM fun declaration =>
         input.addressedCellWithRead read environment declaration.id
       pure (.ok { cells, hasOpenTail := false })
-  | .selected operands => selectedOperands input read environment world operands
+  | .selected operands => selectedOperands input read environment world columns operands
 
 /-- Once one reached operand returns a cell, later operands cannot change the result or raise a
 structural fault. The carrier subsequently distinguishes the cell's value from formal poison. -/

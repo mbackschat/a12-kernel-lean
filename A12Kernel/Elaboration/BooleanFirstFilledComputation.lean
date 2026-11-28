@@ -135,9 +135,10 @@ def referencesField (operation : CheckedBooleanFirstFilledComputation model) : F
 the semantic no-value/poison result. -/
 def evaluateAt (operation : CheckedBooleanFirstFilledComputation model)
     (input : CheckedDocument model) (read : CellAddr → Except CheckedDocumentError CheckedCell)
-    (target : CellAddr) (environment : Env) (world : Option World := none) :
+    (target : CellAddr) (environment : Env) (world : Option World := none)
+    (columns : SemanticIndexColumnReader := input.resolveSemanticIndexColumnWith read) :
     Except FirstFilledSiteFault BooleanFirstFilledComputationOutcome := do
-  let resolved ← (operation.site.source.resolveAt input read environment world).mapError .source
+  let resolved ← (operation.site.source.resolveAt input read environment world columns).mapError .source
   pure { targetField := target
          result := evaluateFirstFilledSource resolved .poison (fun resolved => evalFirstFilledBoolean
            (resolved.cells.map fun cell => booleanFirstFilledCellAt cell.cell)) }
