@@ -208,5 +208,69 @@ def repetitionKeyRowEnvironments (checked : CheckedDocument model)
   let inPhysical := SlotSet.of physical
   pure (physical.filter inDomain.contains ++ environments.filter (!inPhysical.contains ·))
 
+/-- `repetitionKeyRowEnvironments` with each axis's depth-wide bound given by `highest` and occupancy as a
+test for an occupied prefix, so a caller can read both from the document's occupancy. -/
+def repetitionKeyRowEnvironmentsWith (checked : CheckedDocument model) (highest : Nat → Nat)
+    (occupiedPrefix : List Nat → Bool) (scope : List RepeatableLevel) (bound : Env) :
+    Except ActualRowEnvironmentError (List Env) := do
+  let deepest ← match scope.reverse with
+    | [] => throw .missingScope
+    | level :: _ => pure level
+  let group ← match model.repeatableGroupAtLevel? deepest with
+    | none => throw (.unknownLevel deepest)
+    | some group => pure group
+  let expected := model.repeatableScopeForGroupPath group.path
+  if scope != expected then throw (.incoherentScope scope expected)
+  let firstOpen := scope[bound.length]?
+  let firstDepth := firstOpen.bind (model.repeatableGroupAtLevel? ·) |>.map (·.path.length - 1)
+  let depth := firstDepth.getD group.path.length
+  let stem := model.groupCoordinates (group.path.take depth) bound
+  let bounds := (List.range (group.path.length - depth)).map fun offset =>
+    let index := depth + offset
+    if model.isRepeatableGroupPath (group.path.take (index + 1)) then highest index else 1
+  let environments := (RuleIterationDomain.descendWith true occupiedPrefix stem bounds).map fun path =>
+    scope.map fun level =>
+      let index := (model.repeatableGroupAtLevel? level).map (·.path.length - 1) |>.getD 0
+      (level, path[index]?.getD 1)
+  let physical ← checked.actualRowEnvironments scope
+  let inDomain := SlotSet.of environments
+  let inPhysical := SlotSet.of physical
+  pure (physical.filter inDomain.contains ++ environments.filter (!inPhysical.contains ·))
+
+theorem repetitionKeyRowEnvironments_eq_with (checked : CheckedDocument model) (scope : List RepeatableLevel)
+    (bound : Env) :
+    checked.repetitionKeyRowEnvironments scope bound =
+      checked.repetitionKeyRowEnvironmentsWith (FullValidationOccupancy.highestOf checked.validationOccupiedCoordinates)
+        (fun path => checked.validationOccupiedCoordinates.any (path.isPrefixOf ·)) scope bound := by
+  simp only [repetitionKeyRowEnvironments, repetitionKeyRowEnvironmentsWith, RuleIterationDomain.descend_eq_with,
+    FullValidationOccupancy.highestOf]
+
+/-- `repetitionKeyRowEnvironments` reading the bounds and occupied prefixes from the occupancy the document
+carries: per rule, the relation folded and searched every occupied coordinate of the document (scaling guard,
+a uniqueness rule per block validated in 4.47 to 26.0G instructions at 512 to 2048 blocks, then 3.85 to 15.42G, 2026-11-28). -/
+def repetitionKeyRowEnvironmentsFast (checked : CheckedDocument model) (scope : List RepeatableLevel)
+    (bound : Env) : Except ActualRowEnvironmentError (List Env) :=
+  match checked.occupancy? with
+  | some occupancy =>
+      checked.repetitionKeyRowEnvironmentsWith occupancy.get.val.highestAt
+        (FullValidationOccupancy.prefixIn occupancy.get.val.prefixes occupancy.get.val.prefixSlots) scope bound
+  | none =>
+      checked.repetitionKeyRowEnvironmentsWith (FullValidationOccupancy.highestOf checked.validationOccupiedCoordinates)
+        (fun path => checked.validationOccupiedCoordinates.any (path.isPrefixOf ·)) scope bound
+
+@[csimp] theorem repetitionKeyRowEnvironments_eq_fast :
+    @repetitionKeyRowEnvironments = @repetitionKeyRowEnvironmentsFast := by
+  funext model checked scope bound
+  rw [repetitionKeyRowEnvironments_eq_with]
+  unfold repetitionKeyRowEnvironmentsFast
+  split
+  · next occupancy _ =>
+      congr 1
+      · funext index
+        rw [occupancy.get.property, FullValidationOccupancy.of_highestAt, validationOccupiedCoordinates_eq]
+      · funext path
+        rw [occupancy.get.property, FullValidationOccupancy.of_prefixIn, validationOccupiedCoordinates_eq]
+  · rfl
+
 end CheckedDocument
 end A12Kernel

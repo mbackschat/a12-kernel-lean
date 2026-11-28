@@ -43,6 +43,10 @@ structure FullValidationOccupancy where
   for its level's domain, which costs the document's rows and occupancy whenever it is computed. -/
   levelSlots : Nat
   levels : Array (List FullValidationLevelRows)
+  /-- The highest occupied coordinate at each index up to the model's deepest group, at least 1: the
+  uniqueness relation bounds each axis by it, and folding the whole occupancy per rule grew validation with
+  the rules times the document (`repetitionKeyRowEnvironments`). -/
+  highest : List Nat
 
 namespace FullValidationOccupancy
 
@@ -81,6 +85,10 @@ def dispatchedOf (model : FlatModel) (rows : List RowAddr) (cells : List Checked
 /-- The roots a rule's row domain dispatches from: the first group of every repeatable group. -/
 def roots (model : FlatModel) : List GroupPath :=
   (model.repeatableGroups.map (·.path.take 1)).eraseDups
+
+/-- The highest coordinate at `index` among `occupied`, at least 1. -/
+@[expose] def highestOf (occupied : List (List Nat)) (index : Nat) : Nat :=
+  occupied.foldl (fun upper path => max upper (path[index]?.getD 1)) 1
 
 /-- Every prefix of every occupied coordinate, the empty one included. -/
 def prefixesOf (occupied : List (List Nat)) : List (List Nat) :=
@@ -139,12 +147,40 @@ def levelRowsOf (model : FlatModel) (rows : List RowAddr) (cells : List CheckedC
   let rowsByLevel := slotted rowSlots (·.group) rows
   let rootSets := dispatched.map fun entry => (entry.1, KeySet.of entry.2)
   let levels := levelRowsOf model rows cells prefixes prefixSlots rowsByLevel rowSlots rootSets
+  let depth := model.repeatableGroups.foldl (fun deepest group => max deepest group.path.length) 0
   { occupied, dispatched, prefixSlots, prefixes, rowSlots, rowsByLevel, rootSets
     levelSlots := levels.length + 1
-    levels := slotted (levels.length + 1) (·.level) levels }
+    levels := slotted (levels.length + 1) (·.level) levels
+    highest := (List.range depth).map (highestOf occupied) }
 
 theorem of_occupied (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement) :
     (of model rows cells).occupied = occupiedOf model rows cells := rfl
+
+/-- `highestOf` the occupancy's coordinates at `index`, read from `highest` where it reaches. -/
+def highestAt (occupancy : FullValidationOccupancy) (index : Nat) : Nat :=
+  match occupancy.highest[index]? with
+  | some found => found
+  | none => highestOf occupancy.occupied index
+
+theorem of_highestAt (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement)
+    (index : Nat) : (of model rows cells).highestAt index = highestOf (occupiedOf model rows cells) index := by
+  unfold highestAt
+  split
+  · next found lookup =>
+      simp only [of, List.getElem?_map, Option.map_eq_some_iff] at lookup
+      obtain ⟨position, ranged, rfl⟩ := lookup
+      obtain ⟨_, same⟩ := List.getElem?_eq_some_iff.mp ranged
+      rw [List.getElem_range] at same
+      rw [same]
+  · rfl
+
+/-- Whether `path` is an occupied prefix of the occupancy's coordinates, read from its slot. -/
+theorem of_prefixIn (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement)
+    (path : List Nat) :
+    prefixIn (of model rows cells).prefixes (of model rows cells).prefixSlots path =
+      (occupiedOf model rows cells).any (path.isPrefixOf ·) := by
+  rw [any_isPrefixOf_eq]
+  exact slotted_contains _ (Nat.succ_pos _) _ path
 
 private theorem lookup_map_pair {candidates : List GroupPath} {value : GroupPath → β} {root : GroupPath}
     {found : β} (lookup : (candidates.map fun root => (root, value root)).lookup root = some found) :
