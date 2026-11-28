@@ -117,6 +117,12 @@ theorem FlatModel.indexFields_eq (model : FlatModel) :
     model.indexFields = model.repeatableGroups.filterMap (·.indexField) :=
   viaLookup_eq ..
 
+/-- Each repeatable group's level with its nearest repeatable ancestor's. -/
+def FlatModel.levelParents (model : FlatModel) : List (RepeatableLevel × RepeatableLevel) :=
+  model.viaLookup (·.levelParents) (fun _ => repeatableParentPairs model.repeatableGroups) (by
+    intro tables _ groups
+    rw [tables.levelParents_eq, groups])
+
 /-- The fields declaring `id`, in declaration order. -/
 def FlatModel.fieldsWithId (model : FlatModel) (id : FieldId) : List FlatFieldDecl :=
   model.viaLookup (fun tables => (tables.byId.getD (id % tables.slots) []).filter (·.id == id))

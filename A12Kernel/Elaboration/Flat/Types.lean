@@ -255,6 +255,16 @@ filed by the prefix, the entries answer which elements lie under a path by one s
 def prefixEntriesBy (pathOf : α → GroupPath) (xs : List α) : List (GroupPath × α) :=
   xs.flatMap fun x => (List.range ((pathOf x).length + 1)).map fun k => ((pathOf x).take k, x)
 
+/-- Each repeatable group's level paired with its nearest repeatable ancestor's, in declaration order. -/
+def repeatableParentPairs (groups : List RepeatableGroupDecl) : List (RepeatableLevel × RepeatableLevel) :=
+  let slots := groups.length + 1
+  let byPath := slotted slots (fun group => (hash group.path).toNat) groups
+  groups.filterMap fun group =>
+    ((List.range group.path.length).reverse.findSome? fun length =>
+      let path := group.path.take length
+      (byPath.getD ((hash path).toNat % slots) []).find? (·.path == path)).map fun parent =>
+        (group.level, parent.level)
+
 /-- Tables over a model's field and repeatable-group lists, so a lookup by field id or by path reads one
 slot instead of scanning a list. Each table's equation ties it to the lists it was built from, which is
 what lets a lookup through it be proved equal to the list scan it replaces; an `At` table files each entry with its position in its list. -/
@@ -295,6 +305,8 @@ structure FlatLookup where
   /-- The repeatable groups' index fields, in declaration order. -/
   indexFields : List FieldId
   indexFields_eq : indexFields = repeatableGroups.filterMap (·.indexField)
+  levelParents : List (RepeatableLevel × RepeatableLevel)
+  levelParents_eq : levelParents = repeatableParentPairs repeatableGroups
 
 def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup where
   fields
@@ -325,6 +337,8 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   deepestScope_eq := rfl
   indexFields := _
   indexFields_eq := rfl
+  levelParents := _
+  levelParents_eq := rfl
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)

@@ -365,7 +365,7 @@ of the document per axis, and a computation run resolves operands per step (scal
 private theorem validateAxisRows_of_shape (document : Document) (axis : StarAxis) (depth : Nat)
     (parentLevel : Option RepeatableLevel) {rows : List RowAddr} (built : rows = document.instantiatedRows)
     (shape : LevelShape rows) (level : shape.level = axis.level) (atDepth : shape.depth = some depth)
-    (parented : (parentLevel.all fun parent => shape.parents.contains parent) = true) :
+    (parented : ∀ parent, parentLevel = some parent → RowsParented rows axis.level parent) :
     validateAxisRows document axis depth parentLevel = pure () := by
   subst built
   have deep : ∀ row ∈ document.instantiatedRows, row.group = axis.level → row.path.length = depth :=
@@ -380,19 +380,31 @@ private theorem validateAxisRows_of_shape (document : Document) (axis : StarAxis
   cases parentLevel with
   | none => rfl
   | some parent =>
-      have chosen : parent ∈ shape.parents := by simpa using parented
       have orphan : document.orphanRow? axis parent depth = none := by
         unfold Document.orphanRow?
         rw [List.find?_eq_none]
         intro row member
         by_cases grouped : row.group = axis.level
-        · have parentRow := shape.parents_sound parent chosen row member (level ▸ grouped)
+        · have parentRow := parented parent rfl row member grouped
           rw [List.dropLast_eq_take, deep row member grouped] at parentRow
           simpa [grouped] using parentRow
         · simp [grouped]
       simp only [orphan]
 
-/-- `validateAxisRows` answered by the axis level's shape where it settles both checks. -/
+private theorem parented_of_settled (table : RowTable) (axis : StarAxis) (shape : LevelShape table.rows)
+    (level : shape.level = axis.level) (parentLevel : Option RepeatableLevel)
+    (settled : (parentLevel.all fun parent =>
+      (table.parentTested axis.level parent).val || shape.parents.get.contains parent) = true) :
+    ∀ parent, parentLevel = some parent → RowsParented table.rows axis.level parent := by
+  intro parent same row member grouped
+  subst same
+  simp only [Option.all_some, Bool.or_eq_true] at settled
+  rcases settled with tested | listed
+  · exact (table.parentTested axis.level parent).property tested row member grouped
+  · exact shape.parents_sound parent (by simpa using listed) row member (level ▸ grouped)
+
+/-- `validateAxisRows` answered by the axis level's shape where it settles both checks, a parent first by the
+table's test of the pair and only then by the shape's candidates. -/
 @[no_expose] def validateAxisRowsFast (document : Document) (axis : StarAxis) (depth : Nat)
     (parentLevel : Option RepeatableLevel) : Except StarAddressingError Unit :=
   document.rowTable.read
@@ -401,7 +413,8 @@ private theorem validateAxisRows_of_shape (document : Document) (axis : StarAxis
         match (table.get.shapes.get.getD (axis.level % table.get.slots) []).find? (·.level == axis.level) with
         | some shape =>
             if settled : shape.level = axis.level ∧ shape.depth = some depth ∧
-                (parentLevel.all fun parent => shape.parents.contains parent) = true then
+                (parentLevel.all fun parent =>
+                  (table.get.parentTested axis.level parent).val || shape.parents.get.contains parent) = true then
               pure ()
             else validateAxisRows document axis depth parentLevel
         | none => validateAxisRows document axis depth parentLevel
@@ -415,7 +428,7 @@ private theorem validateAxisRows_of_shape (document : Document) (axis : StarAxis
               split
               · next settled =>
                   exact (validateAxisRows_of_shape document axis depth parentLevel built shape settled.1
-                    settled.2.1 settled.2.2).symm
+                    settled.2.1 (parented_of_settled table.get axis shape settled.1 parentLevel settled.2.2)).symm
               · rfl
           · rfl
       · rfl)

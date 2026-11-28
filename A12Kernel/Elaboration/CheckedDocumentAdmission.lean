@@ -49,9 +49,12 @@ structure DocumentData where
   cells : List ClassifiedCellInput
   /-- Written nonrepeatable group instances. Only structural findings read them; presence semantics derive from rows and admitted content. -/
   groupOccurrences : List GroupOccurrence := []
+  /-- The model's repeatable levels, each with its nearest repeatable ancestor's, which the row table tests
+  once each for star addressing; empty, star addressing tests a level's every candidate parent. -/
+  levelParents : List (RepeatableLevel × RepeatableLevel) := []
   /-- The rows filed by level and by address, built when first read and shared by every document read from
   this data (`Document.rowTable`). -/
-  rowTable : Cache (Thunk RowTable) := .of (Thunk.mk fun _ => .of instantiatedRows)
+  rowTable : Cache (Thunk RowTable) := .of (Thunk.mk fun _ => .of instantiatedRows levelParents)
   deriving Repr, DecidableEq
 
 namespace DocumentData

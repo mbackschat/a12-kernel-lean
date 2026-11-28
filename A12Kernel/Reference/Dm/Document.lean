@@ -319,7 +319,7 @@ private partial def arrayDefect? (model : DmModel) (group : GroupPath) (members 
     throw "document id of a Boolean or null kind"
   let ((), state) := (readInstance model [] [] roots.toList).run {}
   pure { data := { instantiatedRows := state.rows.toList, cells := state.cells.toList,
-                    groupOccurrences := state.groups.toList }
+                    groupOccurrences := state.groups.toList, levelParents := model.flat.levelParents }
          refusals := state.refusals.toList }
 
 end A12Kernel.Dm

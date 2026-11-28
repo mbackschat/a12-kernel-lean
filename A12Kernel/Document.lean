@@ -79,13 +79,14 @@ structure LevelShape (rows : List RowAddr) where
   level : RepeatableLevel
   depth : Option Nat
   depth_sound : ∀ length, depth = some length → ∀ row ∈ rows, row.group = level → row.path.length = length
-  parents : List RepeatableLevel
-  parents_sound : ∀ parent ∈ parents, ∀ row ∈ rows, row.group = level →
+  /-- Tested when first read: a level's parent is usually answered by its `ParentTest`. -/
+  parents : Thunk (List RepeatableLevel)
+  parents_sound : ∀ parent ∈ parents.get, ∀ row ∈ rows, row.group = level →
     rows.contains { group := parent, path := row.path.dropLast } = true
 
 /-- The shape of `level` from its rows `atLevel`, testing as its parents the levels `candidates` lists. -/
 def LevelShape.of (rows : List RowAddr) (level : RepeatableLevel) (atLevel : List RowAddr)
-    (atLevel_eq : atLevel = rows.filter (·.group == level)) (candidates : List RepeatableLevel)
+    (atLevel_eq : atLevel = rows.filter (·.group == level)) (candidates : Unit → List RepeatableLevel)
     (contains : RowAddr → Bool) (contains_eq : ∀ row, contains row = rows.contains row) : LevelShape rows :=
   have member : ∀ row ∈ rows, row.group = level → row ∈ atLevel := fun row inRows grouped => by
     rw [atLevel_eq]; exact List.mem_filter.mpr ⟨inRows, by simp [grouped]⟩
@@ -101,12 +102,22 @@ def LevelShape.of (rows : List RowAddr) (level : RepeatableLevel) (atLevel : Lis
             simpa using List.all_eq_true.mp uniform row (member row inRows grouped)⟩
         else ⟨none, by intro _ none; cases none⟩
   { level, depth := depth.val, depth_sound := depth.property
-    parents := candidates.filter fun parent =>
+    parents := Thunk.mk fun _ => (candidates ()).filter fun parent =>
       atLevel.all fun row => contains { group := parent, path := row.path.dropLast }
     parents_sound := by
       intro parent chosen row inRows grouped
       have held := List.all_eq_true.mp (List.mem_filter.mp chosen).2 row (member row inRows grouped)
       rwa [contains_eq] at held }
+
+/-- Every row of `level` has its row at `parent`, one path step up. -/
+def RowsParented (rows : List RowAddr) (level parent : RepeatableLevel) : Prop :=
+  ∀ row ∈ rows, row.group = level → rows.contains { group := parent, path := row.path.dropLast } = true
+
+/-- Whether the rows of `level` all have their row at `parent`, tested when first read. -/
+structure ParentTest (rows : List RowAddr) where
+  level : RepeatableLevel
+  parent : RepeatableLevel
+  answer : Thunk {holds : Bool // holds = true → RowsParented rows level parent}
 
 /-- A document's instantiated rows filed by level and by address, so a question about one level or one row
 reads one slot instead of scanning every row: star addressing asked both for every resolved operand, which
@@ -125,6 +136,10 @@ structure RowTable where
   byParent_eq : byParent.get = slotted slots RowAddr.parentKey rows
   /-- Each level's shape, built when first read. -/
   shapes : Thunk (Array (List (LevelShape rows)))
+  /-- A test per level-and-parent pair the table was given, filed by level: a shape knows no parent level, so
+  it tests every level holding a row at its first row's parent path, and G sibling groups holding nested
+  groups cost G² tests per row (scaling probe, 2026-11-28). -/
+  parentTests : Thunk (Array (List (ParentTest rows)))
   /-- Each level-and-prefix pair the rows' paths hold, for whether a level has a row below one address;
   built when first read. -/
   byPrefix : Thunk (Array (List (RepeatableLevel × List Nat)))
@@ -132,7 +147,8 @@ structure RowTable where
 
 namespace RowTable
 
-def of (rows : List RowAddr) : RowTable :=
+/-- The rows' table, with a parent test for each of `parents`' level-and-parent pairs. -/
+def of (rows : List RowAddr) (parents : List (RepeatableLevel × RepeatableLevel) := []) : RowTable :=
   let slots := rows.length + 1
   let byLevel := slotted slots (·.group) rows
   let byAddress := slotted slots RowAddr.slotKey rows
@@ -147,7 +163,7 @@ def of (rows : List RowAddr) : RowTable :=
       let levels := byLevel.toList.flatMap fun slot => (slot.map (·.group)).eraseDups
       let shapeOf (level : RepeatableLevel) : LevelShape rows :=
         let atLevel := (byLevel.getD (level % slots) []).filter (·.group == level)
-        let candidates := match atLevel.head? with
+        let candidates := fun _ => match atLevel.head? with
           | none => []
           | some first =>
               ((byPath.getD ((hash first.path.dropLast).toNat % slots) []).filter
@@ -156,7 +172,19 @@ def of (rows : List RowAddr) : RowTable :=
           (slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows) candidates
           (fun row => (byAddress.getD (row.slotKey % slots) []).contains row)
           (fun row => slotted_contains _ (Nat.succ_pos _) rows row)
-      slotted slots (·.level) (levels.map shapeOf) }
+      slotted slots (·.level) (levels.map shapeOf)
+    parentTests := Thunk.mk fun _ => slotted slots (·.level) (parents.map fun (level, parent) =>
+      { level, parent, answer := Thunk.mk fun _ =>
+          let atLevel := (byLevel.getD (level % slots) []).filter (·.group == level)
+          let parentRow (row : RowAddr) : RowAddr := { group := parent, path := row.path.dropLast }
+          ⟨atLevel.all fun row => (byAddress.getD ((parentRow row).slotKey % slots) []).contains (parentRow row), by
+            intro holds row inRows grouped
+            have atLevel_eq : atLevel = rows.filter (·.group == level) :=
+              slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows
+            have member : row ∈ atLevel := by
+              rw [atLevel_eq]; exact List.mem_filter.mpr ⟨inRows, by simp [grouped]⟩
+            have held := List.all_eq_true.mp holds row member
+            rwa [slotted_contains _ (Nat.succ_pos _) rows] at held⟩ }) }
 
 /-- Whether `row` is among the table's rows, read from its slot. -/
 def contains (table : RowTable) (row : RowAddr) : Bool :=
@@ -167,6 +195,17 @@ theorem contains_eq (table : RowTable) (row : RowAddr) : table.contains row = ta
 
 theorem contains_of (rows : List RowAddr) : (RowTable.of rows).contains = rows.contains :=
   funext fun row => contains_eq _ row
+
+/-- The table's test of `level` under `parent`, `false` where it holds none. -/
+def parentTested (table : RowTable) (level parent : RepeatableLevel) :
+    {holds : Bool // holds = true → RowsParented table.rows level parent} :=
+  match (table.parentTests.get.getD (level % table.slots) []).find?
+      (fun test => test.level == level && test.parent == parent) with
+  | some test =>
+      if same : test.level = level ∧ test.parent = parent then
+        ⟨test.answer.get.val, fun holds => same.1 ▸ same.2 ▸ test.answer.get.property holds⟩
+      else ⟨false, fun holds => by cases holds⟩
+  | none => ⟨false, fun holds => by cases holds⟩
 
 /-- The table was built from `rows`. -/
 def BuiltFrom (table : RowTable) (rows : List RowAddr) : Prop := table.rows = rows
