@@ -124,36 +124,46 @@ private theorem clean_next (plan : CheckedMixedComputationPlan model compilePatt
   · exact clean _ (List.mem_append_right _ old)
 
 /-- `executeSteps` with each step's keyed reads answered from the input's selected preliminaries `held`
-while every completed step has placed only targets, and derived per step after one has not. -/
+while every completed step has placed only targets, and derived per step after one has not. The state's
+placement counts arrive as arguments, so that nothing reads the state after its step: kept alive to count
+what the step added, it shared its placement tables with the step, and each placement then copied a table's
+slots (`PlacementTable.push`), which grew a document's computations with the model's size squared (the
+scaling guard's computations ran in 1.24 to 7.06G instructions at 256 to 1024 blocks, then 1.25 to 5.32G, 2026-11-28). -/
 private def runShared (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model)
     (sharing : plan.sharesIndexColumns = true)
     (held : SelectedIndexPreliminaries (plan.filterInput input)) :
     (steps : List (MixedComputationStep model compilePattern)) → (state : MixedComputationState) →
+      (fixedCount rowsCount : Nat) → fixedCount = state.fixedTable.count → rowsCount = state.rowsTable.count →
       (∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true) →
       Except MixedComputationPlanFault MixedComputationState
-  | [], state, _ => pure state
-  | step :: remaining, state, clean =>
+  | [], state, _, _, _, _, _ => pure state
+  | step :: remaining, state, fixedCount, rowsCount, fixedAt, rowsAt, clean =>
       let selected := SelectedIndexPreliminaries.sharing (plan.documentFor state input) (plan.filterInput input)
         (agreeOn_documentFor plan input state sharing clean) (nominated_of plan sharing) plan.indexFields held
         (fun field => !plan.targetSet.contains field) (agreeOn_untargeted plan input state clean)
       match ran : plan.executeStep world patterns input state selected step with
       | .error fault => .error fault
       | .ok next =>
-          if fresh : (added state next).all (fun placement => plan.targetSet.contains placement.address.field) then
-            runShared plan world patterns input sharing held remaining next
+          if fresh : (next.fixedRev.take (next.fixedTable.count - fixedCount) ++
+              next.rowsRev.take (next.rowsTable.count - rowsCount)).all
+              (fun placement => plan.targetSet.contains placement.address.field) then
+            runShared plan world patterns input sharing held remaining next next.fixedTable.count
+              next.rowsTable.count rfl rfl
               (clean_next plan world patterns input state next step
-                (by rw [← executeStep_selected plan world patterns input state selected step]; exact ran) clean fresh)
+                (by rw [← executeStep_selected plan world patterns input state selected step]; exact ran) clean
+                (by subst fixedAt rowsAt; exact fresh))
           else plan.executeSteps world patterns input remaining next
 
 private theorem runShared_eq (plan : CheckedMixedComputationPlan model compilePattern) (world : World)
     (patterns : PreparedFlatStringPatterns model compilePattern) (input : CheckedDocument model)
     (sharing : plan.sharesIndexColumns = true)
     (held : SelectedIndexPreliminaries (plan.filterInput input)) :
-    ∀ steps state clean, runShared plan world patterns input sharing held steps state clean =
-      plan.executeSteps world patterns input steps state
-  | [], _, _ => rfl
-  | step :: remaining, state, clean => by
+    ∀ steps state fixedCount rowsCount fixedAt rowsAt clean,
+      runShared plan world patterns input sharing held steps state fixedCount rowsCount fixedAt rowsAt clean =
+        plan.executeSteps world patterns input steps state
+  | [], _, _, _, _, _, _ => rfl
+  | step :: remaining, state, fixedCount, rowsCount, fixedAt, rowsAt, clean => by
       unfold runShared
       simp only [executeSteps]
       split
@@ -164,7 +174,7 @@ private theorem runShared_eq (plan : CheckedMixedComputationPlan model compilePa
         rw [executeStep_selected] at ran
         simp only [ran, bind, Except.bind]
         split
-        · exact runShared_eq plan world patterns input sharing held remaining next _
+        · exact runShared_eq plan world patterns input sharing held remaining next _ _ _ _ _
         · rfl
 
 /-- `executeSteps` through `runShared` where the plan allows it. -/
@@ -176,6 +186,7 @@ def executeStepsFast (plan : CheckedMixedComputationPlan model compilePattern) (
     if clean : (state.fixedRev ++ state.rowsRev).all
         (fun placement => plan.targetSet.contains placement.address.field) then
       runShared plan world patterns input sharing (.of (plan.filterInput input)) steps state
+        state.fixedTable.count state.rowsTable.count rfl rfl
         (fun placement member => List.all_eq_true.mp clean placement member)
     else plan.executeSteps world patterns input steps state
   else plan.executeSteps world patterns input steps state
@@ -185,7 +196,7 @@ def executeStepsFast (plan : CheckedMixedComputationPlan model compilePattern) (
   unfold executeStepsFast
   split
   · split
-    · exact (runShared_eq plan world patterns input _ _ steps state _).symm
+    · exact (runShared_eq plan world patterns input _ _ steps state _ _ _ _ _).symm
     · rfl
   · rfl
 
