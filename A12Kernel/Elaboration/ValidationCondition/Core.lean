@@ -483,6 +483,39 @@ def ResolvedGroupListOperands.evalAddressedTally
       pure ((← operand.evalAddressedTally context).add
         (← evalAddressedTally context remaining))
 
+/-- Whether `admitted` holds of every model field `leaf` reads, as a scan of the model's fields, which proofs
+and kernel-reduced cases reduce; `@[csimp]` compiles it as a lookup of each field the leaf lists. Static
+admission tests it once per leaf, so the scan grew rule checking with the model's size squared (the scaling
+guard's rules checked in 1.5 to 8.1G instructions at 64 to 256 blocks, then 1.2 to 5.4G, 2026-11-28). -/
+def FlatConditionLeaf.readsAdmitted (model : FlatModel) (leaf : FlatConditionLeaf)
+    (admitted : FlatFieldDecl → Bool) : Bool :=
+  model.fields.all fun field => !leaf.referencesField field.id || admitted field
+
+/-- `FlatConditionLeaf.readsAdmitted` through the model's id table. -/
+def FlatConditionLeaf.readsAdmittedFast (model : FlatModel) (leaf : FlatConditionLeaf)
+    (admitted : FlatFieldDecl → Bool) : Bool :=
+  leaf.referencedFields.all fun id => (model.fieldsWithId id).all admitted
+
+@[csimp] theorem FlatConditionLeaf.readsAdmitted_eq_fast :
+    @FlatConditionLeaf.readsAdmitted = @FlatConditionLeaf.readsAdmittedFast := by
+  funext model leaf admitted
+  unfold readsAdmitted readsAdmittedFast
+  rw [Bool.eq_iff_iff]
+  simp only [List.all_eq_true]
+  constructor
+  · intro all id member field listed
+    rw [FlatModel.fieldsWithId_eq, List.mem_filter, beq_iff_eq] at listed
+    have read := all field listed.1
+    rw [referencesField_eq, listed.2, List.contains_iff_mem.mpr member] at read
+    simpa using read
+  · intro all field inModel
+    rw [referencesField_eq]
+    cases listed : leaf.referencedFields.contains field.id
+    · rfl
+    · simp only [Bool.not_true, Bool.false_or]
+      exact all field.id (List.contains_iff_mem.mp listed) field
+        (by rw [FlatModel.fieldsWithId_eq, List.mem_filter, beq_iff_eq]; exact ⟨inModel, rfl⟩)
+
 namespace ValidationConditionLeaf
 
 /-- Whether a count stands on the comparison's small side, the operand its error condition needs to
@@ -688,9 +721,8 @@ def wellFormedBool (rowGroup : GroupPath) (declaringGroup : GroupPath := rowGrou
           | .compare (.boolean ..) | .compare (.confirm ..) | .compare (.booleanFields ..) => true
           | _ => false) then
         let scope := model.repeatableScopeForGroupPath rowGroup
-        condition.wellFormedInBool model scope && model.fields.all (fun field =>
-          !condition.referencesField field.id ||
-            (model.unboundReadLevel? declaringGroup rowGroup field.repeatableScope scope).isNone)
+        condition.wellFormedInBool model scope && condition.readsAdmitted model (fun field =>
+          (model.unboundReadLevel? declaringGroup rowGroup field.repeatableScope scope).isNone)
       else condition.wellFormedBool model
   | .numeric scope comparison =>
       comparison.wellFormedInBool model rowGroup scope
