@@ -261,9 +261,8 @@ scope and the rows' deepest address; a slice beyond them is scanned. Sized by th
 below every instantiated row, such as at an implicit row, scanned the whole document (cold review of P4,
 2026-11-17). -/
 def GroupRowTables.of (model : FlatModel) (rows : List RowAddr) : GroupRowTables model :=
-  let depth := model.fields.foldl (fun deepest field => max deepest field.groupPath.length) 0 + 1
-  let scopeWidth := model.fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0
-  let width := rows.foldl (fun deepest row => max deepest row.path.length) scopeWidth + 1
+  let depth := model.deepestGroupPath + 1
+  let width := rows.foldl (fun deepest row => max deepest row.path.length) model.deepestScope + 1
   let slots := rows.length + 1
   { rows, depth, width, slots, slots_pos := by omega
     rowTables := presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows) fun rows => rows

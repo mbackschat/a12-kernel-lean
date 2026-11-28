@@ -11,6 +11,7 @@ public import A12Kernel.Semantics.StringFieldPolicy
 public import A12Kernel.Semantics.NumericTarget
 public import A12Kernel.Elaboration.NumericScale
 public import A12Kernel.FieldBuckets
+public import A12Kernel.Elaboration.Flat.SurfaceSyntax
 
 @[expose] public section
 
@@ -19,7 +20,7 @@ public import A12Kernel.FieldBuckets
 This capsule starts from structured, parser-independent surface paths and conditions. It resolves absolute, parent-relative including explicit turning-point labels, and bare field references against an expanded flat model, rejects unsupported or ambiguous input, and lowers accepted conditions into the existing typed non-repeatable core. A quote-aware structured adapter retains whether each field/group name was single-quoted, validates collisions against an injected exact-language keyword profile, erases only the accepted quote syntax, and then delegates to the same resolver. Concrete EN/DE text parsing, stars, semantic indices, and repeatable evaluation remain outside this fragment.
 -/
 
-/-! This focused module owns the parser-independent surface syntax, checked model declarations, and diagnostic types. -/
+/-! This focused module owns the checked model declarations and diagnostic types; the surface syntax they resolve is in `A12Kernel.Elaboration.Flat.SurfaceSyntax`. -/
 
 namespace A12Kernel
 
@@ -41,205 +42,6 @@ theorem fieldId_firstDuplicate_none_iff_nodup (fields : List FieldId) :
   | cons field remaining inductionHypothesis =>
       by_cases member : field ∈ remaining <;>
         simp [FieldId.firstDuplicate?, member, inductionHypothesis]
-
-inductive PathBase where
-  | absolute
-  | relative (parents : Nat)
-  deriving Repr, DecidableEq
-
-/-- A turning-point label belongs only to a positive relative parent walk. -/
-def PathBase.allowsTurningPoint : PathBase → Option String → Bool
-  | .absolute, turningPoint => turningPoint.isNone
-  | .relative parents, turningPoint => parents > 0 || turningPoint.isNone
-
-/-- A field path after concrete syntax has decoded quoting and path separators. For a
-    relative path, `parents = 0`, `groups = []` is the bare-name form and therefore uses
-    the documented declaring-group → flag-gated model-wide lookup order. There is no
-    implicit ancestor walk; parent lookup requires an explicit `parents > 0`. -/
-structure SurfaceFieldPath where
-  base : PathBase
-  /-- Optional authored name of the group reached by a positive parent count. It validates that turning point but never changes how many levels are crossed. -/
-  turningPoint : Option String := none
-  groups : List String
-  field : String
-  deriving Repr, DecidableEq
-
-/-- The exact selected condition language's terminal spellings. Membership is deliberately case-sensitive; callers derive this finite profile from the language version they support. -/
-structure PathKeywordProfile where
-  reserved : List String
-  deriving Repr, DecidableEq
-
-/-- One already-tokenized entity name, retaining whether the author used the grammar's single-quote escape. -/
-structure AuthoredPathName where
-  text : String
-  quoted : Bool := false
-  deriving Repr, DecidableEq
-
-/-- A structured field path before keyword-quote validation. Path separators and parent counts have already been decoded, but quote provenance remains available to the checked boundary. -/
-structure AuthoredFieldPath where
-  base : PathBase
-  turningPoint : Option AuthoredPathName := none
-  groups : List AuthoredPathName
-  field : AuthoredPathName
-  deriving Repr, DecidableEq
-
-inductive PathSyntaxError where
-  | unquotedKeyword (name : String)
-  deriving Repr, DecidableEq
-
-/-- A direct textual field operand or one exact Enumeration category access after concrete syntax has decoded `->`. -/
-inductive SurfaceTextFieldOperand where
-  | direct (field : SurfaceFieldPath)
-  | category (field : SurfaceFieldPath) (name : String)
-  deriving Repr, DecidableEq
-
-namespace SurfaceTextFieldOperand
-
-def reference : SurfaceTextFieldOperand → SurfaceFieldPath
-  | .direct field | .category field _ => field
-
-def projectionRef : SurfaceTextFieldOperand → EnumerationProjectionRef
-  | .direct _ => .stored
-  | .category _ name => .category name
-
-end SurfaceTextFieldOperand
-
-inductive SurfaceComparisonOp where
-  | equal
-  | notEqual
-  | less
-  | lessEqual
-  | greater
-  | greaterEqual
-  deriving Repr, DecidableEq
-
-/-- Authored operand position of a point-in-time source. `Today` and `Now` comparison syntax permit either side. -/
-inductive SurfacePointInTimePosition where
-  | left
-  | right
-  deriving Repr, DecidableEq
-
-inductive SurfaceLiteral where
-  | number (value : Rat)
-  | boolean (value : Bool)
-  | string (value : String)
-  | date (components : TemporalComponents) (instant : Instant)
-  deriving Repr, DecidableEq
-
-inductive SurfaceScalarKind where
-  | number
-  | boolean
-  | confirm
-  | string
-  | enumeration
-  | temporal (kind : TemporalKind)
-  | dateRange
-  deriving Repr, DecidableEq
-
-/-- Drop a declaration kind's per-kind configuration, keeping only the surface kind. Several static
-gates are decided by the kind alone, so they share this projection rather than each matching the
-configured form. -/
-def FieldKind.surfaceKind : FieldKind → SurfaceScalarKind
-  | .number _ => .number
-  | .boolean => .boolean
-  | .confirm => .confirm
-  | .string => .string
-  | .enumeration => .enumeration
-  | .temporal kind _ => .temporal kind
-  | .dateRange => .dateRange
-
-/-- Whether two declared kinds share the base type the Kernel's field-list checker compares before
-    any kind gate, on the value-list quantifiers and on the plural DateRange overlap's scalar slot.
-
-    The four temporal kinds share one base type, and every other kind is its own. A custom
-    declaration shares String's, because it carries the String kind (`customTypeRequiresString`).
-    Measured: a Date beside a date fragment, a Time beside a DateTime and a String beside a custom
-    declaration share one ([inbound](../../../docs/sources/inbound-handbacks.md#inbound-2026-09-25e-value-list-base-type)).
-    Every cross pair measured differs. On the field list, an Enumeration beside a String and a
-    Boolean beside a Confirm in both orders, and a Number beside a Date, a Number before a String, a
-    date range beside a String and a Boolean beside a Date in the order measured
-    ([checkpoint](../../../docs/sources/static-admission-and-class-probes.md#src-value-list-base-type-cross-pairs)); a String beside a
-    Number (the inbound above) and beside a Date
-    ([checkpoint](../../../docs/sources/static-admission-and-class-probes.md#src-value-list-quantifier-kind-gate-partitions-three-ways)).
-    Opposite a field value list, a String and an Enumeration in either direction, an Enumeration
-    opposite a Number and a Number opposite a String (the cross-pair checkpoint), and a String
-    opposite a Number or a Time (the inbound). The pairs no row reaches follow the Kernel's per-type
-    base-type match, read rather than measured. -/
-def SurfaceScalarKind.sharesValueListBaseType :
-    SurfaceScalarKind → SurfaceScalarKind → Bool
-  | .temporal _, .temporal _ => true
-  | left, right => left == right
-
-/-- Whether a String declaration exposes an evaluation value. Raw Strings retain storage presence but close every checked value-reading route. -/
-inductive StringValueMode where
-  | evaluated
-  | raw
-  deriving Repr, DecidableEq
-
-/-- The two model-owned requiredness policies. The first is absolute only without a repeatable ancestor; otherwise it is gated by the nearest repeatable ancestor. -/
-inductive RequirednessMode where
-  | absoluteOrNearestRepeatableAncestor
-  | relativeToParent
-  deriving Repr, DecidableEq
-
-namespace SurfaceLiteral
-
-def kind : SurfaceLiteral → SurfaceScalarKind
-  | .number _ => .number
-  | .boolean _ => .boolean
-  | .string _ => .string
-  | .date _ _ => .temporal .date
-
-end SurfaceLiteral
-
-inductive SurfaceCondition where
-  | compare (op : SurfaceComparisonOp) (field : SurfaceFieldPath)
-      (literal : SurfaceLiteral)
-  | compareFields (op : SurfaceComparisonOp) (left right : SurfaceFieldPath)
-  | compareTextFields (op : SurfaceComparisonOp)
-      (left right : SurfaceTextFieldOperand)
-  | compareToday (op : SurfaceComparisonOp) (position : SurfacePointInTimePosition)
-      (field : SurfaceFieldPath)
-  | compareBaseYear (op : SurfaceComparisonOp) (position : SurfacePointInTimePosition)
-      (field : SurfaceFieldPath)
-  | compareBaseYearRange (op : SurfaceComparisonOp)
-      (position : SurfacePointInTimePosition) (endpoint : BaseYearRangeEndpoint)
-      (field : SurfaceFieldPath)
-  | compareNow (op : SurfaceComparisonOp) (position : SurfacePointInTimePosition)
-      (field : SurfaceFieldPath)
-  | compareEnumeration (op : SurfaceComparisonOp) (field : SurfaceFieldPath)
-      (projection : EnumerationProjectionRef) (literal : String)
-  | enumerationValueList (quantifier : ValueListQuantifier)
-      (fields : List SurfaceTextFieldOperand) (values : List String)
-  | enumerationFieldValueList (quantifier : ValueListQuantifier)
-      (fields values : List SurfaceTextFieldOperand)
-  | stringValueList (quantifier : ValueListQuantifier)
-      (fields : List SurfaceFieldPath) (values : List String)
-  | stringFieldValueList (quantifier : ValueListQuantifier)
-      (fields values : List SurfaceFieldPath)
-  | stringValueMembership (op : ValueListMembershipOp)
-      (field : SurfaceFieldPath) (values : List String)
-  | stringFieldValueMembership (op : ValueListMembershipOp)
-      (field : SurfaceFieldPath) (values : List SurfaceFieldPath)
-  | numberValueMembership (op : ValueListMembershipOp)
-      (field : SurfaceFieldPath) (values : List Int)
-  | numberFieldValueMembership (op : ValueListMembershipOp)
-      (field : SurfaceFieldPath) (values : List SurfaceFieldPath)
-  | numberFieldValueList (quantifier : ValueListQuantifier)
-      (fields values : List SurfaceFieldPath)
-  | enumerationValueMembership (op : ValueListMembershipOp)
-      (field : SurfaceTextFieldOperand) (values : List String)
-  | enumerationFieldValueMembership (op : ValueListMembershipOp)
-      (field : SurfaceTextFieldOperand) (values : List SurfaceTextFieldOperand)
-  | lengthCompare (op : SurfaceComparisonOp) (field : SurfaceFieldPath)
-      (literal : DecodedNumericLiteral)
-  | literalCompareLength (literal : DecodedNumericLiteral)
-      (op : SurfaceComparisonOp) (field : SurfaceFieldPath)
-  | fieldFilled (field : SurfaceFieldPath)
-  | fieldNotFilled (field : SurfaceFieldPath)
-  | and (left right : SurfaceCondition)
-  | or (left right : SurfaceCondition)
-  deriving Repr, DecidableEq
 
 /-- One expanded field declaration. `repeatableScope` lists every repeatable ancestor. -/
 structure FlatFieldDecl where
@@ -483,6 +285,14 @@ structure FlatLookup where
   /-- Every field under each prefix of its group path, so a group's subtree reads one slot. -/
   subtreeFields : Array (List (GroupPath × FlatFieldDecl))
   subtreeFields_eq : subtreeFields = slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.groupPath) fields)
+  /-- The longest group path and repeatable scope a field declares, which size a document's presence tables. -/
+  deepestGroupPath : Nat
+  deepestGroupPath_eq : deepestGroupPath = fields.foldl (fun deepest field => max deepest field.groupPath.length) 0
+  deepestScope : Nat
+  deepestScope_eq : deepestScope = fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0
+  /-- The repeatable groups' index fields, in declaration order. -/
+  indexFields : List FieldId
+  indexFields_eq : indexFields = repeatableGroups.filterMap (·.indexField)
 
 def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup where
   fields
@@ -507,6 +317,12 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   levelDepths_eq := rfl
   subtreeFields := _
   subtreeFields_eq := rfl
+  deepestGroupPath := _
+  deepestGroupPath_eq := rfl
+  deepestScope := _
+  deepestScope_eq := rfl
+  indexFields := _
+  indexFields_eq := rfl
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)

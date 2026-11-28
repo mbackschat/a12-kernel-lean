@@ -508,14 +508,14 @@ private def readSelection (table : Array (List (CachedParent checked field))) (s
 lookups of its keyed reads, built per group, parent row and target on first use. -/
 def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIndexPreliminaries checked :=
   let selected := checked.selectedIndexPreliminaries
-  let fields := model.repeatableGroups.filterMap (·.indexField)
-  let fieldSlots := fields.length + 1
-  let tables := slotted fieldSlots (·.1) (fields.map fun field =>
+  -- Filed on the first keyed read: a document with none pays nothing for the model's index fields.
+  let tables := Thunk.mk fun _ => let fieldSlots := model.indexFields.length + 1
+    (slotted fieldSlots (·.1) (model.indexFields.map fun field =>
     (⟨field, Thunk.mk fun _ =>
       let entries := cachedParents checked field (selected.val field) (by rw [selected.property])
       let slots := entries.length + 1
       (slotted slots (fun entry => parentSlot entry.group entry.parent) entries, slots)⟩ :
-        (field : FieldId) × Thunk (Array (List (CachedParent checked field)) × Nat)))
+        (field : FieldId) × Thunk (Array (List (CachedParent checked field)) × Nat))), fieldSlots)
   { get := selected.val
     get_eq := selected.property
     getFields := checked.fieldsPreliminaries.val
@@ -527,7 +527,7 @@ def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIn
           match outer.pathForScope (model.repeatableScopeForGroupPath group.path).dropLast with
           | .error _ => none
           | .ok parent =>
-              match (tables.getD (source.indexDeclaration.id % fieldSlots) []).find?
+              match (tables.get.1.getD (source.indexDeclaration.id % tables.get.2) []).find?
                   (·.1 == source.indexDeclaration.id) with
               | none => none
               | some ⟨_, table⟩ =>
@@ -561,7 +561,7 @@ def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIn
               match group.indexField with
               | none => none
               | some field =>
-                  match (tables.getD (field % fieldSlots) []).find? (·.1 == field) with
+                  match (tables.get.1.getD (field % tables.get.2) []).find? (·.1 == field) with
                   | none => none
                   | some ⟨_, table⟩ =>
                       ((readSelection table.get.1 table.get.2 target group parent).bind (·.val)).map

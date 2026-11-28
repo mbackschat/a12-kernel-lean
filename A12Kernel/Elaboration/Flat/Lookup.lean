@@ -85,6 +85,38 @@ theorem FlatModel.levelDepths_eq (model : FlatModel) :
     model.levelDepths = model.repeatableGroups.map fun group => (group.level, group.path.length) :=
   viaLookup_eq ..
 
+/-- The longest group path a field declares. -/
+def FlatModel.deepestGroupPath (model : FlatModel) : Nat :=
+  model.viaLookup (·.deepestGroupPath)
+    (fun _ => model.fields.foldl (fun deepest field => max deepest field.groupPath.length) 0) (by
+      intro tables fields _
+      rw [tables.deepestGroupPath_eq, fields])
+
+theorem FlatModel.deepestGroupPath_eq (model : FlatModel) :
+    model.deepestGroupPath = model.fields.foldl (fun deepest field => max deepest field.groupPath.length) 0 :=
+  viaLookup_eq ..
+
+/-- The longest repeatable scope a field declares. -/
+def FlatModel.deepestScope (model : FlatModel) : Nat :=
+  model.viaLookup (·.deepestScope)
+    (fun _ => model.fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0) (by
+      intro tables fields _
+      rw [tables.deepestScope_eq, fields])
+
+theorem FlatModel.deepestScope_eq (model : FlatModel) :
+    model.deepestScope = model.fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0 :=
+  viaLookup_eq ..
+
+/-- The repeatable groups' index fields, in declaration order. -/
+def FlatModel.indexFields (model : FlatModel) : List FieldId :=
+  model.viaLookup (·.indexFields) (fun _ => model.repeatableGroups.filterMap (·.indexField)) (by
+    intro tables _ groups
+    rw [tables.indexFields_eq, groups])
+
+theorem FlatModel.indexFields_eq (model : FlatModel) :
+    model.indexFields = model.repeatableGroups.filterMap (·.indexField) :=
+  viaLookup_eq ..
+
 /-- The fields declaring `id`, in declaration order. -/
 def FlatModel.fieldsWithId (model : FlatModel) (id : FieldId) : List FlatFieldDecl :=
   model.viaLookup (fun tables => (tables.byId.getD (id % tables.slots) []).filter (·.id == id))
