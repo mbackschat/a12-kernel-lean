@@ -765,6 +765,15 @@ def referencesWith (expression : CheckedScalarTemporalExpression model) (field :
 def referencesField (expression : CheckedScalarTemporalExpression model) (field : FieldId) : Bool :=
   expression.referencesWith field (·.referencesField field)
 
+/-- The fields `referencesField` reads, where every source lists its own. -/
+def fieldIds? (expression : CheckedScalarTemporalExpression model) : Option (List FieldId) :=
+  expression.core.fieldIds?
+
+theorem referencesWith_eq_fieldIds {expression : CheckedScalarTemporalExpression model} {ids : List FieldId}
+    (listed : expression.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    expression.referencesWith field filterReads = ids.contains field :=
+  ScalarTemporalExpression.referencesWith_eq_fieldIds listed field filterReads
+
 /-- Model-zone literal resolution belongs to execution, retaining value failure separately from
 missingness and operand poison (the DateTime constant zone-split checkpoint, spec/09). -/
 def evalResult (expression : CheckedScalarTemporalExpression model) (phase : Phase) (context : FlatContext)

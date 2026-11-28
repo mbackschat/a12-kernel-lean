@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ScalarComputationRun
+public import A12Kernel.Elaboration.DocumentStepFieldIds
 public import A12Kernel.Elaboration.RepeatableNumberPlan
 public import A12Kernel.Elaboration.RowComputationStep
 public import A12Kernel.Elaboration.ParallelNumericStep
@@ -78,12 +79,14 @@ def protectionConditions : MixedComputationStep model compilePattern → List (O
 /-- The fields the step reads, `referencesField`'s support, for the families that list them. -/
 def fieldIds? : MixedComputationStep model compilePattern → Option (List FieldId)
   | .number table => table.fieldIds?
+  | .document step => step.fieldIds?
   | _ => none
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (compilePattern := compilePattern)) fieldIds? := by
   intro step ids listed field
   cases step with
   | number table => exact table.referencesField_eq_fieldIds listed field
+  | document step => exact step.referencesField_eq_fieldIds listed field
   | _ => simp [fieldIds?] at listed
 
 /-- Expanded operands are independent of the scheduler's conditional producer exemptions. -/
@@ -119,6 +122,7 @@ def mixedComputationDependencies (steps : List (MixedComputationStep model compi
 families that list them. -/
 def MixedComputationStep.producerIds? : MixedComputationStep model compilePattern → Option (List FieldId)
   | .number table => table.producerIds?
+  | .document step => step.producerIds?
   | _ => none
 
 theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComputationStep model compilePattern}
@@ -127,6 +131,7 @@ theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComput
     MixedComputationStep.requiresProducer producerProtected step field = ids.contains field := by
   cases step with
   | number table => exact table.requiresProducer_eq_producerIds listed producerProtected field
+  | document step => exact step.requiresProducer_eq_producerIds listed producerProtected field
   | _ => simp [producerIds?] at listed
 
 /-- A step with the producers it requires as a key set, where its family lists them. Ordering tests every

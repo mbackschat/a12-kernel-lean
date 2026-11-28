@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.TemporalExpression.DateComponents
 public import A12Kernel.Elaboration.TemporalExpression.EntityList
+public import A12Kernel.Semantics.FieldIdsOf
 
 @[expose] public section
 
@@ -115,6 +116,232 @@ private def scalarTemporalComponentDependencies (storedOnly : Bool)
 termination_by sizeOf components
 end
 
+/-- One source the dependency traversal hands a consumer's projection. -/
+inductive ScalarTemporalDependency (model : FlatModel) where
+  | field (id : FieldId)
+  | entity (source : CheckedTemporalExtremumOperands model)
+  | indexed (source : CheckedSemanticIndexSource model)
+  | numeric (atom : HavingNumericAtomOf (ScalarTemporalExpression model))
+  | filtered (source : CheckedFilteredShiftAmount model)
+
+/-- A consumer's projections, applied to one source. -/
+def ScalarTemporalDependency.project (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) : ScalarTemporalDependency model → List α
+  | .field id => field id
+  | .entity source => entity source
+  | .indexed source => indexed source
+  | .numeric atom => numeric atom
+  | .filtered source => filtered source
+
+private theorem resolvedAtoms_flatten {A α : Type} [SizeOf A] (amount : AuthoredNumericExpr A) (resolve : A → List α) :
+    (match amount.mapMSubterm (fun atom _ => (Except.ok (resolve atom) : Except Empty (List α))) with
+      | .ok result => result.atoms.flatten
+      | .error error => nomatch error) = amount.atoms.flatMap resolve := by
+  induction amount with
+  | atom source => simp [AuthoredNumericExpr.mapMSubterm, AuthoredNumericExpr.atoms, Except.map]
+  | literal => simp [AuthoredNumericExpr.mapMSubterm, AuthoredNumericExpr.atoms, pure, Except.pure]
+  | group body ih | abs body ih | extremumCall _ body ih | round _ _ body ih =>
+      simp only [AuthoredNumericExpr.mapMSubterm, AuthoredNumericExpr.atoms]
+      revert ih
+      cases body.mapMSubterm (fun atom _ => (Except.ok (resolve atom) : Except Empty (List α))) with
+      | error error => exact nomatch error
+      | ok result => intro ih; simpa [Except.map, AuthoredNumericExpr.atoms] using ih
+  | binary _ left right leftIh rightIh | power left right leftIh rightIh
+  | extremum _ left right leftIh rightIh =>
+      simp only [AuthoredNumericExpr.mapMSubterm, AuthoredNumericExpr.atoms, List.flatMap_append]
+      revert leftIh rightIh
+      cases left.mapMSubterm (fun atom _ => (Except.ok (resolve atom) : Except Empty (List α))) with
+      | error error => exact nomatch error
+      | ok leftResult =>
+          cases right.mapMSubterm (fun atom _ => (Except.ok (resolve atom) : Except Empty (List α))) with
+          | error error => exact nomatch error
+          | ok rightResult =>
+              intro leftIh rightIh
+              simp only at leftIh rightIh
+              simp [bind, Except.bind, pure, Except.pure, AuthoredNumericExpr.atoms, leftIh, rightIh]
+
+private theorem sizeOf_lt_of_mem_atoms {A : Type} [SizeOf A] {atom : A} :
+    (amount : AuthoredNumericExpr A) → atom ∈ amount.atoms → sizeOf atom < sizeOf amount
+  | .atom source, member => by simp [AuthoredNumericExpr.atoms] at member; subst member; simp
+  | .literal _, member => by simp [AuthoredNumericExpr.atoms] at member
+  | .group body, member | .abs body, member | .extremumCall _ body, member | .round _ _ body, member => by
+      have := sizeOf_lt_of_mem_atoms body (by simpa [AuthoredNumericExpr.atoms] using member)
+      simp; omega
+  | .binary _ left right, member | .power left right, member | .extremum _ left right, member => by
+      simp only [AuthoredNumericExpr.atoms, List.mem_append] at member
+      rcases member with member | member
+      · have := sizeOf_lt_of_mem_atoms left member; simp; omega
+      · have := sizeOf_lt_of_mem_atoms right member; simp; omega
+
+private theorem flatMap_congr_of_mem {l : List β} {f g : β → List γ} :
+    (∀ x ∈ l, f x = g x) → l.flatMap f = l.flatMap g := by
+  induction l with
+  | nil => intro; rfl
+  | cons x rest ih =>
+      intro same
+      simp only [List.flatMap_cons]
+      rw [same x (by simp), ih fun y member => same y (by simp [member])]
+
+-- Every projection reads the traversal's own sources: the traversal under any projections is its
+-- traversal into sources, each projected, so a consumer listing what a projection reads per source
+-- lists what the whole traversal reads.
+mutual
+private theorem scalarTemporalDependencies_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (expression : ScalarTemporalExpression model) :
+    scalarTemporalDependencies storedOnly field entity indexed numeric filtered expression =
+      (scalarTemporalDependencies storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) expression).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  match expression with
+  | .atom source =>
+      simp only [scalarTemporalDependencies]
+      exact scalarTemporalAtomDependencies_project storedOnly field entity indexed numeric filtered source
+  | .apply operation first rest =>
+      simp only [scalarTemporalDependencies, List.flatMap_append, List.flatMap_assoc]
+      rw [scalarTemporalDependencies_project storedOnly field entity indexed numeric filtered first,
+        scalarTemporalOperationDependencies_project storedOnly field entity indexed numeric filtered operation]
+      congr 2
+      congr 1
+      funext member
+      obtain ⟨source, _⟩ := member
+      exact scalarTemporalDependencies_project storedOnly field entity indexed numeric filtered source
+termination_by sizeOf expression
+
+private theorem scalarTemporalAtomDependencies_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (atom : ScalarTemporalAtom model) :
+    scalarTemporalAtomDependencies storedOnly field entity indexed numeric filtered atom =
+      (scalarTemporalAtomDependencies storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) atom).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  cases atom
+  case dateConstruction components =>
+    simp only [scalarTemporalAtomDependencies, List.flatMap_assoc]
+    congr 1
+    funext member
+    obtain ⟨component, _⟩ := member
+    exact scalarDateComponentDependencies_project storedOnly field entity indexed numeric filtered component
+  case timeConstruction components =>
+    simp only [scalarTemporalAtomDependencies]
+    exact scalarTemporalComponentDependencies_project storedOnly field entity indexed numeric filtered components
+  all_goals first
+    | (cases storedOnly <;> simp [scalarTemporalAtomDependencies, ScalarTemporalDependency.project])
+    | (rename_i bound; cases bound <;> cases storedOnly <;>
+        simp [scalarTemporalAtomDependencies, ScalarTemporalDependency.project])
+termination_by sizeOf atom
+
+private theorem scalarDateComponentDependencies_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (component : ScalarDateComponent model) :
+    scalarDateComponentDependencies storedOnly field entity indexed numeric filtered component =
+      (scalarDateComponentDependencies storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) component).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  match component with
+  | .inl (.inl source) =>
+      cases storedOnly <;> cases source <;>
+        simp [scalarDateComponentDependencies, ScalarTemporalDependency.project, List.flatMap_assoc]
+  | .inl (.inr source) =>
+      cases storedOnly <;> simp [scalarDateComponentDependencies, ScalarTemporalDependency.project]
+  | .inr source =>
+      simp only [scalarDateComponentDependencies]
+      exact scalarTemporalNumericDependencies_project storedOnly field entity indexed numeric filtered source
+termination_by sizeOf component
+
+private theorem scalarTemporalOperationDependencies_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (operation : ScalarTemporalTransform model) :
+    scalarTemporalOperationDependencies storedOnly field entity indexed numeric filtered operation =
+      (scalarTemporalOperationDependencies storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) operation).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  cases operation
+  case subdayShift _ _ amount =>
+    simp only [scalarTemporalOperationDependencies]
+    rw [resolvedAtoms_flatten, resolvedAtoms_flatten, List.flatMap_assoc]
+    apply flatMap_congr_of_mem
+    intro atom member
+    have := sizeOf_lt_of_mem_atoms amount member
+    exact scalarTemporalNumericDependencies_project storedOnly field entity indexed numeric filtered atom
+  case calendarShift _ _ amount =>
+    simp only [scalarTemporalOperationDependencies]
+    rw [resolvedAtoms_flatten, resolvedAtoms_flatten, List.flatMap_assoc]
+    apply flatMap_congr_of_mem
+    intro atom member
+    have := sizeOf_lt_of_mem_atoms amount member
+    exact scalarTemporalNumericDependencies_project storedOnly field entity indexed numeric filtered atom
+  all_goals simp [scalarTemporalOperationDependencies]
+termination_by sizeOf operation
+decreasing_by all_goals (simp_wf; omega)
+
+private theorem scalarTemporalNumericDependencies_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (atom : ScalarTemporalNumericAtom model) :
+    scalarTemporalNumericDependencies storedOnly field entity indexed numeric filtered atom =
+      (scalarTemporalNumericDependencies storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) atom).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  match atom with
+  | .numeric source =>
+      simp only [scalarTemporalNumericDependencies, List.flatMap_append]
+      congr 1
+      · simp [ScalarTemporalDependency.project]
+      · cases source <;> simp only [HavingNumericAtomOf.flatMapTemporalSubterm, List.flatMap_append, List.flatMap_nil]
+        all_goals first
+          | rfl
+          | (rw [scalarTemporalDependencies_project storedOnly field entity indexed numeric filtered, scalarTemporalDependencies_project storedOnly field entity indexed numeric filtered])
+          | (rw [scalarTemporalDependencies_project storedOnly field entity indexed numeric filtered])
+  | .indexedPart selection _ _ => simp [scalarTemporalNumericDependencies, ScalarTemporalDependency.project]
+  | .ordinary source =>
+      cases storedOnly <;> simp [scalarTemporalNumericDependencies, ScalarTemporalDependency.project, List.flatMap_assoc]
+  | .filtered source => cases storedOnly <;> simp [scalarTemporalNumericDependencies, ScalarTemporalDependency.project]
+  | .projection _ _ source =>
+      simp only [scalarTemporalNumericDependencies]
+      exact scalarTemporalDependencies_project storedOnly field entity indexed numeric filtered source
+termination_by sizeOf atom
+decreasing_by all_goals first | decreasing_tactic | (simp_all +arith; omega)
+
+private theorem scalarTemporalComponentDependency_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (component : ScalarTimeComponent model) :
+    scalarTemporalComponentDependency storedOnly field entity indexed numeric filtered component =
+      (scalarTemporalComponentDependency storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) component).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  match component with
+  | .inl (.inl source) =>
+      cases storedOnly <;> simp [scalarTemporalComponentDependency, ScalarTemporalDependency.project, List.flatMap_assoc]
+  | .inl (.inr source) => simp [scalarTemporalComponentDependency, ScalarTemporalDependency.project]
+  | .inr source =>
+      simp only [scalarTemporalComponentDependency]
+      exact scalarTemporalNumericDependencies_project storedOnly field entity indexed numeric filtered source
+termination_by sizeOf component
+
+private theorem scalarTemporalComponentDependencies_project (storedOnly : Bool)
+    (field : FieldId → List α) (entity : CheckedTemporalExtremumOperands model → List α)
+    (indexed : CheckedSemanticIndexSource model → List α)
+    (numeric : HavingNumericAtomOf (ScalarTemporalExpression model) → List α)
+    (filtered : CheckedFilteredShiftAmount model → List α) (components : TimeComponentPrefix (ScalarTimeComponent model)) :
+    scalarTemporalComponentDependencies storedOnly field entity indexed numeric filtered components =
+      (scalarTemporalComponentDependencies storedOnly (fun id => [ScalarTemporalDependency.field id]) (fun source => [.entity source]) (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) components).flatMap (ScalarTemporalDependency.project field entity indexed numeric filtered) := by
+  match components with
+  | .empty => simp [scalarTemporalComponentDependencies]
+  | .hour hour =>
+      simp only [scalarTemporalComponentDependencies]
+      exact scalarTemporalComponentDependency_project storedOnly field entity indexed numeric filtered hour
+  | .minute hour minute =>
+      simp only [scalarTemporalComponentDependencies, List.flatMap_append]
+      rw [scalarTemporalComponentDependency_project storedOnly field entity indexed numeric filtered hour, scalarTemporalComponentDependency_project storedOnly field entity indexed numeric filtered minute]
+  | .second hour minute second =>
+      simp only [scalarTemporalComponentDependencies, List.flatMap_append]
+      rw [scalarTemporalComponentDependency_project storedOnly field entity indexed numeric filtered hour, scalarTemporalComponentDependency_project storedOnly field entity indexed numeric filtered minute,
+        scalarTemporalComponentDependency_project storedOnly field entity indexed numeric filtered second]
+termination_by sizeOf components
+end
+
 /-- A shift amount over a star, a group or a group count walks a declared extent rather than one bound cell. -/
 def numericAtomExpands (atom : HavingNumericAtomOf (ScalarTemporalExpression model)) : Bool :=
   (match atom with | .groupCount _ => true | _ => false) ||
@@ -143,6 +370,22 @@ private def numericAtomBoundFields (atom : HavingNumericAtomOf (ScalarTemporalEx
       | .direct reference => [reference.field]
       | .extent _ _ => []
   else atom.fieldOriginsWith (fun _ => []) |>.map Prod.snd
+
+/-- A source's reads, every filter read included, where they list without scanning the model's fields: an
+extremum's operands and a filtered amount list theirs only by testing every model field. -/
+def ScalarTemporalDependency.fieldIds? : ScalarTemporalDependency model → Option (List FieldId)
+  | .field id => some [id]
+  | .indexed source => some source.fieldIds
+  | .numeric atom => some ((atom.fieldOriginsWith fun _ => []).map Prod.snd)
+  | .entity _ | .filtered _ => none
+
+private theorem any_flatMap_snd (origins : List (HavingOrigin × FieldId)) (field : FieldId) :
+    (origins.flatMap fun origin => [origin.2 == field]).any id = (origins.map Prod.snd).contains field := by
+  induction origins with
+  | nil => rfl
+  | cons origin rest ih =>
+      simp only [List.flatMap_cons, List.any_append, List.map_cons, List.contains_cons, ih]
+      simp [FieldId.beq_eq_decide_symm, eq_comm]
 
 namespace ScalarTemporalExpression
 
@@ -199,6 +442,33 @@ def referencesWith (expression : ScalarTemporalExpression model) (field : FieldI
 
 def referencesField (expression : ScalarTemporalExpression model) (field : FieldId) : Bool :=
   expression.referencesWith field (·.referencesField field)
+
+/-- The fields `referencesField` reads, every filter read included, where each source lists its own: a plan
+asking which fields its steps read tested every model field against each step otherwise, so planning grew
+with the steps times the fields (scaling guard, 2026-11-28). -/
+@[no_expose] def fieldIds? (expression : ScalarTemporalExpression model) : Option (List FieldId) :=
+  fieldIdsOfAll? ScalarTemporalDependency.fieldIds?
+    (scalarTemporalDependencies false (fun id => [.field id]) (fun source => [.entity source])
+      (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) expression)
+
+/-- A listed expression has no source reading a filter, so the list answers whatever the filters read. -/
+theorem referencesWith_eq_fieldIds {expression : ScalarTemporalExpression model} {ids : List FieldId}
+    (listed : expression.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    expression.referencesWith field filterReads = ids.contains field := by
+  unfold referencesWith dependenciesWith
+  rw [scalarTemporalDependencies_project, List.any_flatMap]
+  refine any_eq_of_fieldIdsOfAll?_at field (fun source sourceIds sourceListed => ?_) listed
+  cases source <;> simp only [ScalarTemporalDependency.fieldIds?, Option.some.injEq, reduceCtorEq] at sourceListed <;>
+    subst sourceListed
+  · simp [ScalarTemporalDependency.project, FieldId.beq_eq_decide_symm]
+  · simp [ScalarTemporalDependency.project, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
+  · simp only [ScalarTemporalDependency.project, Function.comp_def]
+    exact any_flatMap_snd _ field
+
+theorem referencesField_eq_fieldIds {expression : ScalarTemporalExpression model} {ids : List FieldId}
+    (listed : expression.fieldIds? = some ids) (field : FieldId) :
+    expression.referencesField field = ids.contains field :=
+  referencesWith_eq_fieldIds listed field _
 
 end ScalarTemporalExpression
 

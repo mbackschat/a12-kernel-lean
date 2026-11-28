@@ -33,6 +33,7 @@ public import A12Kernel.Semantics.ConstructedDateDay
 public import A12Kernel.Semantics.TimeConstruction
 public import A12Kernel.Elaboration.DocumentComputationStep
 public import A12Kernel.Elaboration.DateTimeDocumentSteps
+public import A12Kernel.Elaboration.DocumentStepFieldIds
 public import A12Kernel.Elaboration.TimeLiteral
 public import A12Kernel.Elaboration.TimeInput
 public import A12Kernel.Elaboration.DateTimeInput

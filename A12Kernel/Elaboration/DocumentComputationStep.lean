@@ -439,6 +439,14 @@ structure CheckedDocumentComputationStep (model : FlatModel) where
   excludesTarget : operationReferencesWith target (·.forbidsTarget target) = false
   precondition : Option { guard : CheckedComputationCondition model //
     guard.wellFormedBool = true ∧ guard.forbidsTarget target = false } := none
+  /-- The fields `operationReferencesWith` reads, where the operation lists them whatever its filters read,
+  so one list answers both the plan's read test and its producer test: the plan otherwise tested every
+  model field and every producer against the step, so planning grew with the steps times the fields
+  (scaling guard, 2026-11-28). -/
+  operationFieldIds? : Option (List FieldId) := none
+  operationFieldIds?_agree : ∀ ids, operationFieldIds? = some ids → ∀ field filterReads,
+      operationReferencesWith field filterReads = ids.contains field := by
+    intro _ listed; cases listed
   /-- The step's evaluation, its keyed reads taking `selected`: derived per read, a root computation's keyed
   read cost the whole document, so a model's computations times a keyed group's rows (2026-11-27). -/
   runSelected : World → StringTargetMatchers → (document : CheckedDocument model) →
@@ -497,6 +505,8 @@ def ofScalarTemporalExpression? [FlatModel.Validity model] (expression : Checked
       target := operation.target, family := operation.family
       operationReferencesWith := operation.expression.referencesWith
       excludesTarget := operation.excludesTarget
+      operationFieldIds? := operation.expression.fieldIds?
+      operationFieldIds?_agree := fun _ listed => operation.expression.referencesWith_eq_fieldIds listed
       runSelected world _ document selected := operation.run (document.indexedScalarComputationContext world selected) }
 
 def referencesField (step : CheckedDocumentComputationStep model) (field : FieldId) : Bool :=
@@ -785,6 +795,8 @@ def guarded (guard : CheckedComputationCondition model) (step : CheckedDocumentC
   family := step.family
   operationReferencesWith := step.operationReferencesWith
   excludesTarget := step.excludesTarget
+  operationFieldIds? := step.operationFieldIds?
+  operationFieldIds?_agree := step.operationFieldIds?_agree
   precondition := some ⟨match step.precondition with
     | none => guard
     | some previous => .and guard previous.val, by
