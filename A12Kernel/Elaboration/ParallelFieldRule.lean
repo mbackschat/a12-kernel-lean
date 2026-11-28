@@ -556,7 +556,8 @@ def evalPartialOrdinary (view : CheckedPartialPreliminary model) (environment : 
 def eval (pair : CheckedParallelFieldPair model) (row : ResolvedParallelIndexRow)
     (preliminary : CheckedIndexPreliminary model) (outer : Env)
     (custom : String → Except CustomConditionLookupError Bool) (world : Option World := none)
-    (fullView : FullScopePartialView preliminary.base := .of preliminary.base) : ParallelFieldLeaf model →
+    (fullView : FullScopePartialView preliminary.base := .of preliminary.base)
+    (selected : SelectedIndexPreliminaries preliminary.base := .direct preliminary.base) : ParallelFieldLeaf model →
     Except ParallelPresenceRuleEvaluationError Verdict :=
   fun leaf => evalWith pair
     (fun field => do
@@ -592,7 +593,7 @@ def eval (pair : CheckedParallelFieldPair model) (row : ResolvedParallelIndexRow
 where
   addressedAt (environment : Env) : AddressedValidationEvaluationContext model := {
     scalar := { fields := { preliminary.base.flatContext with world }, groups := GroupPresenceContext.unavailable }
-    outer := environment, input := .checked preliminary.base }
+    outer := environment, input := .checked preliminary.base selected }
 
 end ParallelFieldLeaf
 
@@ -801,12 +802,13 @@ def CheckedParallelFieldRule.evalFull (rule : CheckedParallelFieldRule model)
     (preliminary : CheckedIndexPreliminary model) (outer : Env := [])
     (messageCache : Option MessageIndexContext := none)
     (registry : CustomValidationRegistry model := {}) (world : Option World := none)
-    (fullView : FullScopePartialView preliminary.base := .of preliminary.base) :
+    (fullView : FullScopePartialView preliminary.base := .of preliminary.base)
+    (selected : SelectedIndexPreliminaries preliminary.base := .of preliminary.base) :
     Except ParallelPresenceRuleEvaluationError (List ParallelRuleRowOutcome) :=
   rule.pair.evalWith rule.condition
     (fun outer row _ => rule.condition.evalReached
       (ParallelFieldLeaf.eval rule.pair row preliminary outer
-        (rule.pair.customConditions registry preliminary.base .all [] row outer) world fullView))
+        (rule.pair.customConditions registry preliminary.base .all [] row outer) world fullView selected))
     preliminary outer messageCache (caught := ParallelPresenceRuleEvaluationError.caughtByRule)
 
 /-- Parallel unions are local to each in-capacity common outer row. An implicit outer row has no child index entries, hence no parallel evaluation to fabricate. -/
@@ -814,13 +816,15 @@ def CheckedParallelFieldRule.evalDocument (rule : CheckedParallelFieldRule model
     (preliminary : CheckedIndexPreliminary model)
     (messageCache : Option MessageIndexContext := none)
     (registry : CustomValidationRegistry model := {}) (world : Option World := none)
-    (fullView : FullScopePartialView preliminary.base := .of preliminary.base) :
+    (fullView : FullScopePartialView preliminary.base := .of preliminary.base)
+    (selected : SelectedIndexPreliminaries preliminary.base := .of preliminary.base) :
     Except ParallelPresenceRuleEvaluationError (List ParallelRuleRowOutcome) := do
   let scope := match rule.pair.groups.outerScopePlan with
     | .common shared | .framed _ shared _ => shared
   let environments ← if scope.isEmpty then pure [[]]
     else preliminary.base.inCapacityRowEnvironments scope |>.mapError .rows
-  ParallelRuleRowOutcome.untilCaught (fun outer => rule.evalFull preliminary outer messageCache registry world fullView)
+  ParallelRuleRowOutcome.untilCaught
+    (fun outer => rule.evalFull preliminary outer messageCache registry world fullView selected)
     environments
 
 end A12Kernel

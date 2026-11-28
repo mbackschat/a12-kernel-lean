@@ -582,12 +582,13 @@ def runValidationRule (world : World) (document : CheckedDocument model)
   | .parallel rule => do
       let preliminary ← document.applyFullIndexPreliminary |>.mapError (fun error => (repr error).pretty)
       let fullView := FullScopePartialView.of preliminary.base
+      let selected := SelectedIndexPreliminaries.of preliminary.base
       let initial := rule.evalDocument preliminary (messageCache.map MessageIndexContext.known) registry (some world)
-        fullView
+        fullView selected
       let evaluated := match messageCache, initial with
         | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
             match preliminary.messageCacheContext with
-            | .ok cache => rule.evalDocument preliminary (some cache) registry (some world) fullView
+            | .ok cache => rule.evalDocument preliminary (some cache) registry (some world) fullView selected
             | .error _ => initial
         | _, _ => initial
       let rows ← evaluated.mapError (fun error => (repr error).pretty)
@@ -603,11 +604,12 @@ def runValidationRuleWith (world : World) (input : FullValidationInput model)
   | .parallel rule => do
       let preliminary := input.preliminary
       let initial := rule.evalDocument preliminary (messageCache.map MessageIndexContext.known) registry (some world)
-        input.fullView
+        input.fullView input.baseSelected
       let evaluated := match messageCache, initial with
         | none, .error (.join (.unresolvedDuplicatePointer _ _)) =>
             match input.references.get with
             | .ok inputs => rule.evalDocument preliminary (some inputs.cache) registry (some world) input.fullView
+              input.baseSelected
             | .error _ => initial
         | _, _ => initial
       let rows ← evaluated.mapError (fun error => (repr error).pretty)
@@ -636,7 +638,7 @@ def runParallelRuleReferencesWith (input : FullValidationInput model) (rule : Ch
   let preliminary := input.preliminary
   let inputs := input.references.get.toOption
   let cache := inputs.map (·.cache)
-  let rows ← rule.evalDocument preliminary cache registry world input.fullView
+  let rows ← rule.evalDocument preliminary cache registry world input.fullView input.baseSelected
     |>.mapError (fun error => (repr error).pretty)
   pure (rows.filterMap fun row => row.outcome.message?.map fun message =>
     (message, rule.condition.messageReferences rule.pair preliminary.base row.row row.outerEnvironment cache message inputs))

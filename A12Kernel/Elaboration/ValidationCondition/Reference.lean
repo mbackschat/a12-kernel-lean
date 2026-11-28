@@ -56,6 +56,9 @@ structure FullValidationInput (model : FlatModel) where
   selected : SelectedIndexPreliminaries document
   /-- The full-relevance partial view parallel rules read key-only rows through. -/
   fullView : FullScopePartialView preliminary.base := .of preliminary.base
+  /-- The selected index preliminaries of the base document a parallel rule's ordinary leaves read keys
+  through: derived per read, a keyed leaf cost a parallel rule its joined rows times the document. -/
+  baseSelected : SelectedIndexPreliminaries preliminary.base := .of preliminary.base
 
 /-- Full validation's inputs over a staged full preliminary. -/
 def FullValidationInput.ofPreliminary (preliminary : CheckedIndexPreliminary model) :
