@@ -111,6 +111,51 @@ def referencesWith (operation : CheckedRowComputationOperation model) (field : F
   | .temporalExpression operation => operation.expression.referencesWith field filterReads
   | operation => operation.referencesField field
 
+/-- The fields `referencesWith` reads whatever the filters read, for the operations that list them. -/
+def fieldIds? : CheckedRowComputationOperation model → Option (List FieldId)
+  | .document operation => operation.operationFieldIds?
+  | .scalarCopy operation => some [operation.source.id]
+  | .firstFilled operation => operation.fieldIds?
+  | .stringConstant _ | .booleanConstant _ | .fixedBooleanConstant _ | .dateLiteral _ => some []
+  | .fixedEnumeration operation => some operation.source.fieldIds
+  | .suppressedEnumeration operation => some [operation.sourceDeclaration.id]
+  | .temporalExpression operation => operation.expression.fieldIds?
+  | .fixedString _ alternative => some alternative.expression.core.fields
+  | .stringExpression operation => some operation.expression.fieldIds
+  | .enumeration operation => some operation.source.fieldIds
+  | .suppressedEnumerationText operation => some operation.expression.fieldIds
+  | .dateRangeConstruction operation => some operation.fieldIds
+
+theorem referencesWith_eq_fieldIds {operation : CheckedRowComputationOperation model} {ids : List FieldId}
+    (listed : operation.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    operation.referencesWith field filterReads = ids.contains field := by
+  cases operation <;> simp only [fieldIds?, reduceCtorEq] at listed
+  case document operation => exact operation.operationFieldIds?_agree ids listed field filterReads
+  case firstFilled operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case temporalExpression operation => exact operation.expression.referencesWith_eq_fieldIds listed field filterReads
+  case fixedEnumeration operation =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact operation.source.referencesField_eq_fieldIds field
+  case fixedString alternative =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact StringExpr.referencesField_eq_fields field _
+  case stringExpression operation =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact operation.expression.referencesField_eq_fieldIds field
+  case enumeration operation =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact operation.source.referencesField_eq_fieldIds field
+  case suppressedEnumerationText operation =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact operation.referencesField_eq_fieldIds field
+  case dateRangeConstruction operation =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact operation.referencesField_eq_fieldIds field
+  all_goals
+    simp only [Option.some.injEq] at listed; subst listed
+    simp [referencesWith, referencesField, CheckedSuppressedAddressedEnumerationCalculation.referencesField,
+      FieldId.beq_eq_decide_symm]
+
 end CheckedRowComputationOperation
 
 inductive RowComputationTableError where
@@ -321,6 +366,19 @@ def operationReferencesWith (table : CheckedRowComputationTable model) (field : 
 
 def operationReferencesField (table : CheckedRowComputationTable model) (field : FieldId) : Bool :=
   table.operationReferencesWith field (·.referencesField field)
+
+/-- The fields `operationReferencesWith` reads whatever the filters read, where every alternative lists
+its own. -/
+def operationFieldIds? (table : CheckedRowComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (·.operation.fieldIds?) table.alternatives
+
+theorem operationReferencesWith_eq_fieldIds {table : CheckedRowComputationTable model} {ids : List FieldId}
+    (listed : table.operationFieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    table.operationReferencesWith field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ alternativeListed =>
+      CheckedRowComputationOperation.referencesWith_eq_fieldIds alternativeListed field filterReads)
+    listed
 
 def protectionConditions (table : CheckedRowComputationTable model) : List (Option (CheckedComputationCondition model)) :=
   table.alternatives.map (·.precondition)

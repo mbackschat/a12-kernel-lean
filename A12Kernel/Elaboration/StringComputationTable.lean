@@ -187,7 +187,7 @@ def certifyStringComputationTableFromAttempts {OperationError : Type} (model : F
 
 /-- Elaborate String expressions into per-row operation attempts, then apply the shared admission
 walk before assembling the checked table. -/
-def elaborateStringComputationTable (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateStringComputationTable (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (target : FieldId)
     (alternatives : List (Option (CheckedComputationCondition model) × StringExpr SurfaceFieldPath String))
     (commonPrecondition : Option (CheckedComputationCondition model) := none) :

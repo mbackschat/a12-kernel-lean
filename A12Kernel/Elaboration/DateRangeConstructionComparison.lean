@@ -120,6 +120,19 @@ def CheckedDateRangeEndpoint.referencesField (source : CheckedDateRangeEndpoint 
   | none => source.checked.target.id == field
   | some selection => selection.val.referencesField field
 
+/-- The fields `referencesField` reads. -/
+def CheckedDateRangeEndpoint.fieldIds (source : CheckedDateRangeEndpoint model) : List FieldId :=
+  match source.selection? with
+  | none => [source.checked.target.id]
+  | some selection => selection.val.fieldIds
+
+theorem CheckedDateRangeEndpoint.referencesField_eq_fieldIds (source : CheckedDateRangeEndpoint model)
+    (field : FieldId) : source.referencesField field = source.fieldIds.contains field := by
+  unfold referencesField fieldIds
+  cases source.selection? with
+  | none => simp [FieldId.beq_eq_decide_symm]
+  | some selection => exact selection.val.referencesField_eq_fieldIds field
+
 def CheckedDateRangeEndpoint.referencesErrorField (source : CheckedDateRangeEndpoint model)
     (field : FieldId) : Bool :=
   source.checked.target.id == field || source.selection?.any fun selection =>

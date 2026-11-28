@@ -36,10 +36,10 @@ def CheckedBoundStringExpression.bindingScopes (source : CheckedBoundStringExpre
     | .inl _ => []
     | .inr selection => selection.bindingScopes
 
-private def certifyBoundStringExpression (model : FlatModel) (rowGroup : GroupPath)
+private def certifyBoundStringExpression (model : FlatModel) [FlatModel.Validity model] (rowGroup : GroupPath)
     (core : StringExpr (ResolvedStringSource model)) :
     Except StringComputationElabError (CheckedBoundStringExpression model) := do
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => throw (.resolve error)
   | .ok () =>
       let fields := core.fields.flatMap fun
@@ -50,11 +50,12 @@ private def certifyBoundStringExpression (model : FlatModel) (rowGroup : GroupPa
         (model.lookupUniqueId field).mapError .resolve
       let scope := model.repeatableScopeForGroupPath rowGroup
       let checked : CheckedBoundStringExpression model :=
-        { core, declarations, boundDeclarations, scope, modelWellFormed := by rw [hModel]; rfl }
+        { core, declarations, boundDeclarations, scope,
+          modelWellFormed := by rw [FlatModel.validate_of_validated hModel]; rfl }
       if !checked.bindingScopes.all (·.isPrefixOf scope) then throw .incoherentCore
       pure checked
 
-private def elaborateSelectedStringCore (model : FlatModel) (declaringGroup rowGroup : GroupPath)
+private def elaborateSelectedStringCore (model : FlatModel) [FlatModel.Validity model] (declaringGroup rowGroup : GroupPath)
     (expression : SurfaceSelectedStringExpression) :
     Except StringComputationElabError (StringExpr (ResolvedStringSource model)) := do
   let direct (source : StringExpr SurfaceFieldPath String) :=
@@ -93,13 +94,13 @@ private def elaborateSelectedStringCore (model : FlatModel) (declaringGroup rowG
       (← elaborateSelectedStringCore model declaringGroup rowGroup right))
 
 /-- Ordinary and selected leaves share the target's free row scope; the selector owns its target row. -/
-def elaborateSelectedBoundStringExpression (model : FlatModel) (declaringGroup rowGroup : GroupPath)
+def elaborateSelectedBoundStringExpression (model : FlatModel) [FlatModel.Validity model] (declaringGroup rowGroup : GroupPath)
     (expression : SurfaceSelectedStringExpression) :
     Except StringComputationElabError (CheckedBoundStringExpression model) := do
-  discard <| model.validate.mapError StringComputationElabError.resolve
+  discard <| model.validated.mapError StringComputationElabError.resolve
   certifyBoundStringExpression model rowGroup (← elaborateSelectedStringCore model declaringGroup rowGroup expression)
 
-def elaborateBoundStringExpression (model : FlatModel) (declaringGroup rowGroup : GroupPath)
+def elaborateBoundStringExpression (model : FlatModel) [FlatModel.Validity model] (declaringGroup rowGroup : GroupPath)
     (expression : StringExpr SurfaceFieldPath String) :
     Except StringComputationElabError (CheckedBoundStringExpression model) :=
   elaborateSelectedBoundStringExpression model declaringGroup rowGroup (expression.mapSources Sum.inl)
@@ -108,6 +109,14 @@ namespace CheckedBoundStringExpression
 
 def referencesField (expression : CheckedBoundStringExpression model) (field : FieldId) : Bool :=
   expression.declarations.any (·.id == field)
+
+/-- The fields `referencesField` reads. -/
+def fieldIds (expression : CheckedBoundStringExpression model) : List FieldId :=
+  expression.declarations.map (·.id)
+
+theorem referencesField_eq_fieldIds (expression : CheckedBoundStringExpression model) (field : FieldId) :
+    expression.referencesField field = expression.fieldIds.contains field :=
+  any_beq_eq_contains_map expression.declarations (·.id) field
 
 def hasIndexed (expression : CheckedBoundStringExpression model) : Bool :=
   expression.core.fields.any fun | .inr _ => true | .inl _ => false
@@ -162,17 +171,17 @@ structure CheckedStringExpressionComparison (model : FlatModel) where
   right : CheckedBoundStringExpression model
   operator : EqualityOp
 
-def elaborateStringExpressionComparison (model : FlatModel) (declaringGroup rowGroup : GroupPath)
+def elaborateStringExpressionComparison (model : FlatModel) [FlatModel.Validity model] (declaringGroup rowGroup : GroupPath)
     (operator : EqualityOp) (left right : StringExpr SurfaceFieldPath String) :
     Except StringComputationElabError (CheckedStringExpressionComparison model) := do
   pure { left := ← elaborateBoundStringExpression model declaringGroup rowGroup left
          right := ← elaborateBoundStringExpression model declaringGroup rowGroup right
          operator }
 
-def elaborateSelectedStringExpressionComparison (model : FlatModel) (declaringGroup rowGroup : GroupPath)
+def elaborateSelectedStringExpressionComparison (model : FlatModel) [FlatModel.Validity model] (declaringGroup rowGroup : GroupPath)
     (operator : EqualityOp) (left right : SurfaceSelectedStringExpression) :
     Except StringComputationElabError (CheckedStringExpressionComparison model) := do
-  discard <| model.validate.mapError StringComputationElabError.resolve
+  discard <| model.validated.mapError StringComputationElabError.resolve
   let resolvedLeft ← elaborateSelectedStringCore model declaringGroup rowGroup left
   let resolvedRight ← elaborateSelectedStringCore model declaringGroup rowGroup right
   let validLiteral : StringExpr (ResolvedStringSource model) → StringExpr (ResolvedStringSource model) → Bool
@@ -238,7 +247,7 @@ inductive RowStringExpressionElabError where
   | selfReference
   deriving Repr, DecidableEq
 
-def elaborateSelectedRowStringExpression (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateSelectedRowStringExpression (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (surface : SurfaceSelectedStringExpression) :
     Except RowStringExpressionElabError (CheckedRowStringExpression model) := do
   match owned : model.lookupUniqueId targetField with
@@ -252,7 +261,7 @@ def elaborateSelectedRowStringExpression (model : FlatModel) (declaringGroup : G
       if expression.referencesField targetField then throw .selfReference
       pure { targetField, target, targetOwned := owned, expression }
 
-def elaborateRowStringExpression (model : FlatModel) (declaringGroup : GroupPath)
+def elaborateRowStringExpression (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (targetField : FieldId) (surface : StringExpr SurfaceFieldPath String) :
     Except RowStringExpressionElabError (CheckedRowStringExpression model) :=
   elaborateSelectedRowStringExpression model declaringGroup targetField (surface.mapSources Sum.inl)

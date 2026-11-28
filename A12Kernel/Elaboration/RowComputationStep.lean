@@ -59,6 +59,12 @@ structure CheckedRowComputationStep (model : FlatModel) (compilePattern : String
   operationReferencesWith : FieldId → (CorrelatedHaving → Bool) → Bool
   excludesTarget : operationReferencesWith target (·.forbidsTarget target) = false
   protectionConditions : List (Option (CheckedComputationCondition model)) := [none]
+  /-- The fields `operationReferencesWith` reads whatever the filters read, where the operation lists them:
+  a plan otherwise tests every model field and producer against the step (scaling guard, 2026-11-28). -/
+  operationFieldIds? : Option (List FieldId) := none
+  operationFieldIds?_agree : ∀ ids, operationFieldIds? = some ids → ∀ field filterReads,
+      operationReferencesWith field filterReads = ids.contains field := by
+    intro _ listed; cases listed
   sourceTable? : Option (CheckedRowComputationTable model) := none
   run : World → PreparedFlatStringPatterns model compilePattern → CheckedDocument model →
     Except RowComputationStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell))
@@ -85,6 +91,52 @@ def requiresProducer (step : CheckedRowComputationStep model compilePattern)
     guard.any (·.requiresProducer step.target field (producerProtected field))) ||
       step.operationReferencesWith field (fun having => having.requiresProducer step.target field (producerProtected field))
 
+/-- The fields `referencesField` reads, where every guard and the operation list theirs. -/
+def fieldIds? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) := do
+  let guarded ← fieldIdsOfAll? CheckedComputationCondition.optionalFieldIds? step.protectionConditions
+  pure (guarded ++ (← step.operationFieldIds?))
+
+theorem referencesField_eq_fieldIds (step : CheckedRowComputationStep model compilePattern) {ids : List FieldId}
+    (listed : step.fieldIds? = some ids) (field : FieldId) :
+    step.referencesField field = ids.contains field := by
+  unfold fieldIds? at listed
+  unfold referencesField operationReferencesField
+  cases guarded : fieldIdsOfAll? CheckedComputationCondition.optionalFieldIds? step.protectionConditions with
+  | none => simp [guarded, bind, Option.bind] at listed
+  | some guardIds =>
+      cases operation : step.operationFieldIds? with
+      | none => simp [guarded, operation, bind, Option.bind] at listed
+      | some operationIds =>
+          simp [guarded, operation, bind, Option.bind, pure] at listed
+          subst listed
+          rw [List.contains_append, step.operationFieldIds?_agree operationIds operation field _,
+            any_eq_of_fieldIdsOfAll?_at field (fun _ _ guardListed =>
+              CheckedComputationCondition.any_referencesField_eq_optionalFieldIds guardListed field) guarded]
+
+/-- The producers `requiresProducer` requires under every protection, where every guard and the
+operation list them. -/
+def producerIds? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) := do
+  let guarded ← fieldIdsOfAll? CheckedComputationCondition.optionalProducerIds? step.protectionConditions
+  pure (guarded ++ (← step.operationFieldIds?))
+
+theorem requiresProducer_eq_producerIds (step : CheckedRowComputationStep model compilePattern)
+    {ids : List FieldId} (listed : step.producerIds? = some ids)
+    (producerProtected : FieldId → ResolvedGroupReference → Bool) (field : FieldId) :
+    step.requiresProducer producerProtected field = ids.contains field := by
+  unfold producerIds? at listed
+  unfold requiresProducer
+  cases guarded : fieldIdsOfAll? CheckedComputationCondition.optionalProducerIds? step.protectionConditions with
+  | none => simp [guarded, bind, Option.bind] at listed
+  | some guardIds =>
+      cases operation : step.operationFieldIds? with
+      | none => simp [guarded, operation, bind, Option.bind] at listed
+      | some operationIds =>
+          simp [guarded, operation, bind, Option.bind, pure] at listed
+          subst listed
+          rw [List.contains_append, step.operationFieldIds?_agree operationIds operation field _,
+            any_eq_of_fieldIdsOfAll?_at field (fun _ _ guardListed =>
+              CheckedComputationCondition.any_requiresProducer_eq_optionalProducerIds guardListed _ _ _) guarded]
+
 /-- Certify the operation's target-read restriction while retaining complete inventory and conditional producer queries for the scheduler (spec/09 §5). -/
 private def checked? (target : FieldId) (family : DocumentTargetFamily) (reads : FieldId → (CorrelatedHaving → Bool) → Bool)
     (run : ∀ compilePattern, World → PreparedFlatStringPatterns model compilePattern →
@@ -98,12 +150,16 @@ private def checked? (target : FieldId) (family : DocumentTargetFamily) (reads :
         fun compilePattern world patterns document _ => run compilePattern world patterns document)
     (runHeld_eq : ∀ compilePattern world patterns document selected,
       runHeld compilePattern world patterns document selected = run compilePattern world patterns document := by
-        intros; rfl) :
+        intros; rfl)
+    (readIds? : Option (List FieldId) := none)
+    (readIds?_agree : ∀ ids, readIds? = some ids → ∀ field filterReads, reads field filterReads = ids.contains field := by
+      intro _ listed; cases listed) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
   if h : reads target (·.forbidsTarget target) = false then
     some fun compilePattern =>
       { target, family, operationReferencesWith := reads, excludesTarget := h,
-        protectionConditions := guards, sourceTable?, run := run compilePattern,
+        protectionConditions := guards, operationFieldIds? := readIds?, operationFieldIds?_agree := readIds?_agree,
+        sourceTable?, run := run compilePattern,
         runHeld := runHeld compilePattern, runHeld_eq := runHeld_eq compilePattern }
   else none
 
@@ -115,6 +171,7 @@ def ofTable? (table : CheckedRowComputationTable model) :
     table.protectionConditions (some table)
     (fun _ world patterns document selected => (table.execute world patterns document selected).mapError .table)
     (fun _ world patterns document selected => by simp only [CheckedRowComputationTable.execute_selected])
+    table.operationFieldIds? (fun _ listed => CheckedRowComputationTable.operationReferencesWith_eq_fieldIds listed)
 
 /-- Consolidation reuses the retained table so a selected empty/poisoned operation cannot fall
 through to another declaration merely because its public outcome has no value (spec/09 §2). -/
@@ -131,6 +188,8 @@ def ofRepeatableStringConstant (operation : CheckedRepeatableStringConstantCompu
   family := .string
   operationReferencesWith _ _ := false
   excludesTarget := rfl
+  operationFieldIds? := some []
+  operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
   run _ patterns document := do
     let outcomes ← (operation.execute patterns document).mapError .stringConstant
     outcomes.mapM fun entry => do
@@ -144,6 +203,8 @@ def ofRepeatableDateConstant (operation : CheckedRepeatableDateConstantComputati
   family := .fullDate
   operationReferencesWith _ _ := false
   excludesTarget := rfl
+  operationFieldIds? := some []
+  operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
   run _ _ document := do
     let outcomes ← (operation.execute document).mapError .dateConstant
     outcomes.mapM fun entry => do
@@ -160,6 +221,8 @@ def ofDateLiteral? (operation : CheckedDateLiteralComputation model) :
       family := .fullDate
       operationReferencesWith _ _ := false
       excludesTarget := rfl
+      operationFieldIds? := some []
+      operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
       run _ _ document := do
         let scope := operation.target.repeatableScope
         let atRow := fun (outcome : Option FullDateTargetOutcome) environment => do
@@ -184,6 +247,8 @@ def ofRepeatableTimeConstant (operation : CheckedRepeatableTimeConstantComputati
   family := .time
   operationReferencesWith _ _ := false
   excludesTarget := rfl
+  operationFieldIds? := some []
+  operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
   run _ _ document := do
     let outcomes ← (operation.execute document).mapError .timeConstant
     outcomes.mapM fun entry => do
@@ -198,6 +263,8 @@ def ofRepeatableDateTimeConstant (operation : CheckedRepeatableDateTimeConstantC
   family := .dateTime
   operationReferencesWith _ _ := false
   excludesTarget := rfl
+  operationFieldIds? := some []
+  operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
   run _ _ document := do
     let result ← (operation.execute document).mapError .dateTimeConstant
     let stored ← result.outcomes.mapM fun entry => do
@@ -216,6 +283,8 @@ def ofRepeatableBooleanConstant (operation : CheckedRepeatableBooleanConstantCom
   family := .boolean
   operationReferencesWith _ _ := false
   excludesTarget := rfl
+  operationFieldIds? := some []
+  operationFieldIds?_agree := fun _ listed _ _ => by cases listed; rfl
   run _ _ document := do
     let outcomes ← (operation.execute document).mapError .booleanConstant
     pure (outcomes.map fun entry =>
@@ -261,7 +330,9 @@ private def firstFilledRows (target : FlatFieldDecl) (family : DocumentTargetFam
 /-- A per-row `FieldValueAsString` of a Number source. -/
 def ofAddressedFieldValueAsString? (operation : CheckedAddressedFieldValueAsString model) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
-  checked? operation.targetField .string (fun field _ => field == operation.sourceDeclaration.id) fun _ _ patterns document => do
+  checked? operation.targetField .string (fun field _ => field == operation.sourceDeclaration.id)
+    (readIds? := some [operation.sourceDeclaration.id]) (readIds?_agree := fun _ listed field _ => by cases listed; simp [FieldId.beq_eq_decide_symm, eq_comm])
+    fun _ _ patterns document => do
     let outcomes ← (operation.execute patterns document).mapError .fieldValueAsString
     readBack (outcomes.map fun entry => (entry.targetField, entry.outcome)) .string
       fun _ => DocumentComputationReadBack.string
@@ -280,7 +351,8 @@ private def firstFilledStep? (operation : CheckedFirstFilledAlternative model)
     (rowError : ActualRowEnvironmentError → RowComputationStepFault)
     (environmentError : EnvBindingError → RowComputationStepFault) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
-  checked? operation.target.id operation.family operation.referencesWith fun _ world patterns document =>
+  checked? operation.target.id operation.family operation.referencesWith (readIds? := operation.fieldIds?)
+    (readIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed) fun _ world patterns document =>
     firstFilledRows operation.target operation.family document rowError environmentError fun _ environment =>
       (operation.evaluateAt world patterns document environment).mapError firstFilledAlternativeFault
 
@@ -300,7 +372,8 @@ def ofStringFirstFilled? (operation : CheckedStringFirstFilledComputation model)
 /-- A per-row Custom `FirstFilledValue` over its checked source, read back as a String completion is. -/
 def ofCustomFirstFilled? (operation : CheckedCustomFirstFilledComputation model) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
-  checked? operation.targetField .string operation.referencesWith fun _ world _ document =>
+  checked? operation.targetField .string operation.referencesWith (readIds? := operation.fieldIds?)
+    (readIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed) fun _ world _ document =>
     firstFilledRows operation.target .string document
       (.firstFilledSite ∘ .targetRows) (.firstFilledSite ∘ .targetEnvironment) fun target environment => do
         let entry ← (operation.evaluateAt (world := some world) document document.read target environment).mapError .firstFilledSite
@@ -342,6 +415,7 @@ def ofDateRangeFirstFilled? (operation : CheckedDateRangeFirstFilledComputation 
 def ofAddressedDateFromDateTime? (operation : CheckedAddressedDateFromDateTime model) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
   checked? operation.target.checked.target.id .fullDate (fun field _ => field == operation.sourceBinding.source.id)
+    (readIds? := some [operation.sourceBinding.source.id]) (readIds?_agree := fun _ listed field _ => by cases listed; simp [FieldId.beq_eq_decide_symm, eq_comm])
     fun _ _ _ document => do
       let outcomes ← (operation.execute document).mapError .dateFromDateTime
       readBack (outcomes.map fun entry => (entry.targetField, entry.outcome)) .fullDate

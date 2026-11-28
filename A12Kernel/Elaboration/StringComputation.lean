@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.SemanticIndex
 public import A12Kernel.Elaboration.CheckedDocument
 public import A12Kernel.Elaboration.LiteralComparisonDiagnostic
+public import A12Kernel.Elaboration.Flat.Validity
 public import A12Kernel.Semantics.StringComputation
 
 @[expose] public section
@@ -183,6 +184,13 @@ def referencesField (field : FieldId) : StringExpr FieldId → Bool
   | .concat left right => left.referencesField field || right.referencesField field
   | .group body => body.referencesField field
 
+theorem referencesField_eq_fields (field : FieldId) (expression : StringExpr FieldId) :
+    expression.referencesField field = expression.fields.contains field := by
+  induction expression with
+  | concat left right leftIh rightIh => simp [referencesField, fields, leftIh, rightIh]
+  | group body ih => simp [referencesField, fields, ih]
+  | _ => simp [referencesField, fields, FieldId.beq_eq_decide_symm]
+
 end StringExpr
 
 /-- A lowered String expression certified against the same model used to resolve all of its leaves. -/
@@ -260,16 +268,16 @@ private def certifyStringExpr (model : FlatModel)
     throw .incoherentCore
 
 /-- Validate the flat model once, preserve the authored expression tree exactly, and certify every resolved runtime leaf before returning it to computation evaluation. Without a target the expression is judged as if its target lay in the declaring group, where an undeclared declaring group defaults. A repeating target group is refused first: the computation binding would bind its levels, which this carrier's fixed-target evaluator cannot read. -/
-@[no_expose] def elaborateStringExpr (model : FlatModel) (declaringGroup : GroupPath)
+@[no_expose] def elaborateStringExpr (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath)
     (expression : StringExpr SurfaceFieldPath String) (targetGroup : GroupPath := declaringGroup) :
     Except StringComputationElabError (CheckedStringExpr model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       if !(model.repeatableScopeForGroupPath targetGroup).isEmpty then
         throw (.repeatableTargetGroup targetGroup)
       let core ← elaborateStringExprCore model declaringGroup targetGroup expression
-      certifyStringExpr model hModel core
+      certifyStringExpr model (FlatModel.validate_of_validated hModel) core
 
 /-- The comparison the computation generates between its target and a **directly copied** field,
 asked after the target's read and then the copied field's read, as the Kernel asks them
@@ -299,10 +307,10 @@ private def certifyStringComputationDeclaringGroup (declaringGroup : GroupPath) 
 
 /-- Resolve one ordinary-or-Custom nonrepeatable String target and expression together. The declaration supplies the complete basic target policy, and direct self-reference is rejected before a runtime operation exists. -/
 @[no_expose] def elaborateStringComputationOperation
-    (model : FlatModel) (declaringGroup : GroupPath) (targetField : FieldId)
+    (model : FlatModel) [FlatModel.Validity model] (declaringGroup : GroupPath) (targetField : FieldId)
     (expression : StringExpr SurfaceFieldPath String) :
     Except StringComputationElabError (CheckedStringComputationOperation model) :=
-  match hModel : model.validate with
+  match hModel : model.validated with
   | .error error => .error (.resolve error)
   | .ok () => do
       let checkedDeclaringGroup ←
@@ -319,7 +327,7 @@ private def certifyStringComputationDeclaringGroup (declaringGroup : GroupPath) 
       model.checkStringCopyComparison checkedDeclaringGroup.val declaration expression
       let core ←
         elaborateStringExprCore model checkedDeclaringGroup.val declaration.groupPath expression
-      let checked ← certifyStringExpr model hModel core
+      let checked ← certifyStringExpr model (FlatModel.validate_of_validated hModel) core
       if hReference : checked.core.referencesField targetField = true then
         throw (.targetSelfReference targetField)
       else

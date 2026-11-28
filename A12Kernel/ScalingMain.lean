@@ -76,7 +76,8 @@ private def block (i : Nat) : List Json :=
   let previous := if i == 1 then "[A]" else s!"[C{i - 1}]"
   [Json.mkObj [("type", "Group"), ("id", s!"/P/{r}"), ("name", r), ("Group", Json.mkObj [
       ("repeatability", (3 : Nat)), ("elements", Json.arr #[field s!"/P/{r}" "X" 99, field s!"/P/{r}" "K" 99,
-        field s!"/P/{r}" "Z", computation s!"/P/{r}" "ZComp" "Z" [(none, "[X] + 1")]])])],
+        field s!"/P/{r}" "Z", computation s!"/P/{r}" "ZComp" "Z" [(none, "[X] + 1")],
+        typedField s!"/P/{r}" "W" dateType, computation s!"/P/{r}" "WComp" "W" [(none, s!"[../E{i}]")]])])],
     field "/P" s!"S{i}", field "/P" s!"M{i}", field "/P" s!"C{i}",
     computation "/P" s!"S{i}Comp" s!"S{i}" [(none, s!"Sum({r}*/X)")],
     computation "/P" s!"M{i}Comp" s!"M{i}" [(some s!"NoFieldFilled({r}*/X)", "0"),
@@ -84,6 +85,8 @@ private def block (i : Nat) : List Json :=
     computation "/P" s!"C{i}Comp" s!"C{i}" [(none, s!"{previous} + 1")],
     field "/P" s!"T{i}", computation "/P" s!"T{i}Comp" s!"T{i}" [(none, s!"[L{i}/V For A] + 1")],
     typedField "/P" s!"E{i}" dateType, computation "/P" s!"E{i}Comp" s!"E{i}" [(none, s!"[L{i}/D For A]")],
+    stringField "/P" s!"O{i}", stringField "/P" s!"N{i}",
+    computation "/P" s!"N{i}Comp" s!"N{i}" [(none, s!"[O{i}] + [O{i}]")],
     rule "/P" s!"v{i}" s!"S{i}" s!"FieldFilled(S{i}) And [S{i}] > 250",
     rule "/P" s!"g{i}" s!"S{i}" s!"AtLeastOneGroupFilled({r}*) And [S{i}] > 250",
     Json.mkObj [("type", "Group"), ("id", s!"/P/F{i}"), ("name", s!"F{i}"), ("Group", Json.mkObj [

@@ -77,6 +77,29 @@ def referencesWith : CheckedFirstFilledAlternative model → FieldId → (Correl
   | .dateRange operation => operation.referencesWith
   | .directDateRange operation => fun field _ => operation.sources.any (·.direct.source.id == field)
 
+/-- The fields `referencesWith` reads whatever the filters read, for the alternatives that list them. -/
+def fieldIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
+  | .boolean operation => operation.fieldIds?
+  | .time operation => operation.fieldIds?
+  | .dateTime operation => operation.fieldIds?
+  | .fullDate operation => operation.fieldIds?
+  | .dateRange operation => operation.fieldIds?
+  | .directDateRange operation => some (operation.sources.map (·.direct.source.id))
+  | _ => none
+
+theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
+    (listed : alternative.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    alternative.referencesWith field filterReads = ids.contains field := by
+  cases alternative <;> simp only [fieldIds?, reduceCtorEq] at listed
+  case boolean operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case time operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case dateTime operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case fullDate operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case dateRange operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case directDateRange operation =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact any_beq_eq_contains_map operation.sources (·.direct.source.id) field
+
 private def targetAddress (target : FlatFieldDecl) (environment : Env)
     (fault : EnvBindingError → FirstFilledAlternativeFault) : Except FirstFilledAlternativeFault CellAddr := do
   let path ← (environment.pathForScope target.repeatableScope).mapError fault

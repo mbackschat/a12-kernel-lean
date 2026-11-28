@@ -71,14 +71,6 @@ def referencesWith (operand : FirstFilledFieldOperand model) (field : FieldId)
 def referencesField (operand : FirstFilledFieldOperand model) (field : FieldId) : Bool :=
   operand.referencesWith field (·.referencesField field)
 
-private theorem any_id_eq_contains_map (declarations : List FlatFieldDecl) (field : FieldId) :
-    declarations.any (·.id == field) = (declarations.map (·.id)).contains field := by
-  induction declarations with
-  | nil => rfl
-  | cons declaration rest ih =>
-      simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
-      simp [FieldId.beq_eq_decide_symm, eq_comm]
-
 /-- The fields `referencesWith` reads whatever the filters read, `none` for a filtered star. -/
 def fieldIds? : FirstFilledFieldOperand model → Option (List FieldId)
   | .field declaration => some [declaration.id]
@@ -100,7 +92,7 @@ theorem referencesWith_eq_fieldIds {operand : FirstFilledFieldOperand model} {id
           simp [fieldIds?, filter] at listed; subst listed
           simp [referencesWith, filter, FieldId.beq_eq_decide_symm]
       | some _ => simp [fieldIds?, filter] at listed
-  | group source => cases listed; exact any_id_eq_contains_map _ field
+  | group source => cases listed; exact any_beq_eq_contains_map source.declarations (·.id) field
 
 end FirstFilledFieldOperand
 
@@ -144,12 +136,7 @@ theorem referencesWith_eq_fieldIds {source : FirstFilledFieldSource model} {ids 
   | star source => cases listed; simp [referencesWith, declarations, FieldId.beq_eq_decide_symm]
   | list fields =>
       cases listed
-      simp only [referencesWith, declarations]
-      induction fields with
-      | nil => rfl
-      | cons declaration rest ih =>
-          simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
-          simp [FieldId.beq_eq_decide_symm, eq_comm]
+      exact any_beq_eq_contains_map fields (·.id) field
 
 /-- Selected lists have already passed the shared authored arity and binding gates. -/
 def admittedShape : FirstFilledFieldSource model → Bool

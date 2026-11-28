@@ -20,6 +20,26 @@ def referencesField (alternative : CheckedStringComputationAlternative model tar
   alternative.precondition.any (·.referencesField field) ||
     alternative.expression.core.referencesField field
 
+/-- The fields the row reads, where its guard lists its own. -/
+def fieldIds? (alternative : CheckedStringComputationAlternative model target) : Option (List FieldId) :=
+  (· ++ alternative.expression.core.fields) <$> CheckedComputationCondition.optionalFieldIds? alternative.precondition
+
+theorem referencesField_eq_fieldIds {alternative : CheckedStringComputationAlternative model target}
+    {ids : List FieldId} (listed : alternative.fieldIds? = some ids) (field : FieldId) :
+    alternative.referencesField field = ids.contains field := by
+  unfold fieldIds? at listed
+  cases guarded : CheckedComputationCondition.optionalFieldIds? alternative.precondition with
+  | none => simp [guarded] at listed
+  | some guardIds =>
+      simp only [guarded, Functor.map, Option.map_some, Option.some.injEq] at listed
+      subst listed
+      rw [referencesField, List.contains_append, StringExpr.referencesField_eq_fields,
+        CheckedComputationCondition.any_referencesField_eq_optionalFieldIds guarded field]
+
+/-- The producers the row requires, where its guard lists its own: the expression requires each field it reads. -/
+def producerIds? (alternative : CheckedStringComputationAlternative model target) : Option (List FieldId) :=
+  (· ++ alternative.expression.core.fields) <$> CheckedComputationCondition.optionalProducerIds? alternative.precondition
+
 end CheckedStringComputationAlternative
 
 namespace CheckedStringComputationTable
@@ -42,6 +62,36 @@ def requiresProducer (table : CheckedStringComputationTable model)
   table.selectableAlternatives.any fun alternative =>
     alternative.precondition.any (·.requiresProducer table.targetField field (producerProtected field)) ||
       alternative.expression.core.referencesField field
+
+/-- The fields the table reads, where every guard lists its own. -/
+def fieldIds? (table : CheckedStringComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (·.fieldIds?) table.selectableAlternatives
+
+theorem referencesField_eq_fieldIds (table : CheckedStringComputationTable model) {ids : List FieldId}
+    (listed : table.fieldIds? = some ids) (field : FieldId) :
+    table.referencesField field = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ alternativeListed => CheckedStringComputationAlternative.referencesField_eq_fieldIds alternativeListed field)
+    listed
+
+/-- The producers the table requires under every protection, where every guard lists its own. -/
+def producerIds? (table : CheckedStringComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (·.producerIds?) table.selectableAlternatives
+
+theorem requiresProducer_eq_producerIds (table : CheckedStringComputationTable model) {ids : List FieldId}
+    (listed : table.producerIds? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) :
+    table.requiresProducer producerProtected field = ids.contains field := by
+  unfold requiresProducer
+  refine any_eq_of_fieldIdsOfAll?_at field (fun alternative _ alternativeListed => ?_) listed
+  unfold CheckedStringComputationAlternative.producerIds? at alternativeListed
+  cases guarded : CheckedComputationCondition.optionalProducerIds? alternative.precondition with
+  | none => simp [guarded] at alternativeListed
+  | some guardIds =>
+      simp only [guarded, Functor.map, Option.map_some, Option.some.injEq] at alternativeListed
+      subst alternativeListed
+      rw [List.contains_append, StringExpr.referencesField_eq_fields,
+        CheckedComputationCondition.any_requiresProducer_eq_optionalProducerIds guarded]
 
 end CheckedStringComputationTable
 

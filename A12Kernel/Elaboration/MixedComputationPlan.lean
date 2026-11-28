@@ -80,6 +80,8 @@ def protectionConditions : MixedComputationStep model compilePattern → List (O
 def fieldIds? : MixedComputationStep model compilePattern → Option (List FieldId)
   | .number table => table.fieldIds?
   | .document step => step.fieldIds?
+  | .rows step => step.fieldIds?
+  | .string table => table.fieldIds?
   | _ => none
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (compilePattern := compilePattern)) fieldIds? := by
@@ -87,6 +89,8 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model) (compi
   cases step with
   | number table => exact table.referencesField_eq_fieldIds listed field
   | document step => exact step.referencesField_eq_fieldIds listed field
+  | rows step => exact step.referencesField_eq_fieldIds listed field
+  | string table => exact table.referencesField_eq_fieldIds listed field
   | _ => simp [fieldIds?] at listed
 
 /-- Expanded operands are independent of the scheduler's conditional producer exemptions. -/
@@ -123,6 +127,8 @@ families that list them. -/
 def MixedComputationStep.producerIds? : MixedComputationStep model compilePattern → Option (List FieldId)
   | .number table => table.producerIds?
   | .document step => step.producerIds?
+  | .rows step => step.producerIds?
+  | .string table => table.producerIds?
   | _ => none
 
 theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComputationStep model compilePattern}
@@ -132,6 +138,8 @@ theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComput
   cases step with
   | number table => exact table.requiresProducer_eq_producerIds listed producerProtected field
   | document step => exact step.requiresProducer_eq_producerIds listed producerProtected field
+  | rows step => exact step.requiresProducer_eq_producerIds listed producerProtected field
+  | string table => exact table.requiresProducer_eq_producerIds listed producerProtected field
   | _ => simp [producerIds?] at listed
 
 /-- A step with the producers it requires as a key set, where its family lists them. Ordering tests every

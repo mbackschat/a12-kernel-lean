@@ -64,6 +64,10 @@ namespace CheckedSuppressedEnumerationStringExpression
 def referencesField (operation : CheckedSuppressedEnumerationStringExpression model) (field : FieldId) : Bool :=
   operation.expression.referencesField field
 
+theorem referencesField_eq_fieldIds (operation : CheckedSuppressedEnumerationStringExpression model)
+    (field : FieldId) : operation.referencesField field = operation.expression.fieldIds.contains field :=
+  operation.expression.referencesField_eq_fieldIds field
+
 /-- Evaluate the expression over `context`, as a String target would, then judge its text. The context alone
 decides which cells the expression reads, so a key-joined caller supplies its own row binding. -/
 def evaluateIn (operation : CheckedSuppressedEnumerationStringExpression model)

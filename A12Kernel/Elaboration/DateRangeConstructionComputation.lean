@@ -201,6 +201,15 @@ namespace CheckedBoundDateRangeConstructionComputation
 def referencesField (operation : CheckedBoundDateRangeConstructionComputation model) (field : FieldId) : Bool :=
   operation.construction.start.referencesField field || operation.construction.finish.referencesField field
 
+/-- The fields `referencesField` reads. -/
+def fieldIds (operation : CheckedBoundDateRangeConstructionComputation model) : List FieldId :=
+  operation.construction.start.fieldIds ++ operation.construction.finish.fieldIds
+
+theorem referencesField_eq_fieldIds (operation : CheckedBoundDateRangeConstructionComputation model)
+    (field : FieldId) : operation.referencesField field = operation.fieldIds.contains field := by
+  rw [referencesField, fieldIds, List.contains_append, CheckedDateRangeEndpoint.referencesField_eq_fieldIds,
+    CheckedDateRangeEndpoint.referencesField_eq_fieldIds]
+
 /-- Computation observes endpoint poison before empty suppression and renders through the target's own profile. -/
 def evaluateWith (operation : CheckedBoundDateRangeConstructionComputation model)
     (context : ScalarComputationContext) : Except DateRangeConstructionComputationFault DateRangeTargetOutcome := do

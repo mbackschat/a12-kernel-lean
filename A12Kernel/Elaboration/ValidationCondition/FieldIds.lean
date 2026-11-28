@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.ValidationCondition.Core
 public import A12Kernel.Elaboration.Flat.FieldsAmong
 public import A12Kernel.Semantics.FieldIdsOf
+public import A12Kernel.Elaboration.TemporalComparisonFieldIds
 import all A12Kernel.Elaboration.ValidationCondition.Core
 import all A12Kernel.Elaboration.StringExpression
 
@@ -56,6 +57,9 @@ def fieldIds? : ValidationConditionLeaf model → Option (List FieldId)
       fieldIdsOfAll? NumericValidationAtom.fieldIds? (comparison.left.atoms ++ comparison.right.atoms)
   | .orderedNumeric _ comparison =>
       fieldIdsOfAll? OrderedNumericValidationAtom.fieldIds? (comparison.left.atoms ++ comparison.right.atoms)
+  | .scalarTemporal comparison => comparison.fieldIds?
+  | .indexedCustomFieldValidity leaf => some leaf.source.selection.fieldIds
+  | .indexedStringPattern leaf => some leaf.selection.fieldIds
   | _ => none
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := by
@@ -71,7 +75,10 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) field
     simp only [referencesField, OrderedNumericComparison.referencesField,
       AuthoredNumericExpr.anyAtom_eq_any_atoms, ← List.any_append]
     exact any_eq_of_fieldIdsOfAll? OrderedNumericValidationAtom.fieldIds?_agree listed field
+  case scalarTemporal comparison => exact comparison.referencesField_eq_fieldIds listed field
   all_goals subst listed
+  case indexedCustomFieldValidity leaf => exact leaf.source.selection.referencesField_eq_fieldIds field
+  case indexedStringPattern leaf => exact leaf.selection.referencesField_eq_fieldIds field
   case flat condition => exact FlatConditionLeaf.referencesField_eq condition field
   case constructedDateValidity => rfl
   case customCondition => rfl

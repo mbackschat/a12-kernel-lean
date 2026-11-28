@@ -87,13 +87,8 @@ def fieldIds (source : CheckedKeyedEntityExtent model) : List FieldId :=
 theorem referencesField_eq_fieldIds (source : CheckedKeyedEntityExtent model) (field : FieldId) :
     source.referencesField field = source.fieldIds.contains field := by
   unfold referencesField fieldIds
-  rw [List.contains_append, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
-  congr 1
-  induction source.declarations with
-  | nil => rfl
-  | cons declaration rest ih =>
-      simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
-      simp [FieldId.beq_eq_decide_symm, eq_comm]
+  rw [List.contains_append, CheckedSemanticIndexSource.referencesField_eq_fieldIds,
+    any_beq_eq_contains_map source.declarations (·.id)]
 
 /-- A selected row whose group lacks a rule-bound lower row selects as empty, as a clean no-match
 does ([below-key routes](../../docs/sources/model-structure-and-declaration-probes.md#src-below-key-routes)).

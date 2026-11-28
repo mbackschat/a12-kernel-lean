@@ -89,6 +89,15 @@ def referencesField (source : CheckedAddressedEnumerationSource model scope)
   | .literal _ => false
   | .field _ _ _ operand _ _ _ _ _ _ _ _ _ => operand.field.id == field
 
+/-- The fields `referencesField` reads. -/
+def fieldIds : CheckedAddressedEnumerationSource model scope → List FieldId
+  | .literal _ => []
+  | .field _ _ _ operand _ _ _ _ _ _ _ _ _ => [operand.field.id]
+
+theorem referencesField_eq_fieldIds (source : CheckedAddressedEnumerationSource model scope) (field : FieldId) :
+    source.referencesField field = source.fieldIds.contains field := by
+  cases source <;> simp [referencesField, fieldIds, FieldId.beq_eq_decide_symm]
+
 /-- The complete field inventory of this literal-or-single-field source. -/
 def fieldDependencies :
     CheckedAddressedEnumerationSource model scope → List FieldId

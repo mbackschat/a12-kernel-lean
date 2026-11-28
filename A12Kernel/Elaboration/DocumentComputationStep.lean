@@ -726,13 +726,7 @@ def ofDateRangeFirstFilledDirect (operation : CheckedDateRangeFirstFilledDirectC
     exact fun source _ => source.excludesTarget
   operationFieldIds? := some (operation.sources.map (·.direct.source.id))
   operationFieldIds?_agree := fun _ listed field _ => by
-    cases listed
-    generalize operation.sources = sources
-    induction sources with
-    | nil => rfl
-    | cons source rest ih =>
-        simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
-        simp [FieldId.beq_eq_decide_symm, eq_comm]
+    cases listed; exact any_beq_eq_contains_map operation.sources (·.direct.source.id) field
   runSelected _ _ document _ := do
     let outcome ← (operation.execute document).mapError .dateRangeFirstFilled
     let cell ← DocumentComputationReadBack.dateRange model operation.target.policy outcome

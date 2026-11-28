@@ -19,6 +19,15 @@ each listed field: this turns the first orientation into the second. -/
 theorem FieldId.beq_eq_decide_symm (read asked : FieldId) : (read == asked) = decide (asked = read) := by
   rw [Bool.eq_iff_iff, beq_iff_eq, decide_eq_true_iff]; exact eq_comm
 
+/-- A reference test over readers each naming one field answers as the list of their fields. -/
+theorem any_beq_eq_contains_map (xs : List α) (id : α → FieldId) (field : FieldId) :
+    xs.any (fun x => id x == field) = (xs.map id).contains field := by
+  induction xs with
+  | nil => rfl
+  | cons x rest ih =>
+      simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
+      simp [FieldId.beq_eq_decide_symm, eq_comm]
+
 /-- An enumerator agrees with a reference test: every list it returns holds exactly the fields the test
 accepts. -/
 def FieldIdsAgree (references : α → FieldId → Bool) (fieldIds? : α → Option (List FieldId)) : Prop :=
