@@ -4,14 +4,15 @@ public import A12Kernel.Elaboration.Flat.Lookup
 
 @[expose] public section
 
-/-! # The fields declaring one of a few ids, in declaration order
+/-! # The fields or groups keyed by one of a few ids, in declaration order
 
 A flat condition's iteration scope merges the scopes of the fields it reads in the model's declaration
 order, and found them by testing every field of the model against the condition: a model whose every rule
 did so grew its rule check with its size squared (scaling guard, 2026-11-16). `FlatModel.fieldsAmong` reads
 each id's fields from the model's tables with their positions and orders them by position, and
 `FlatModel.fieldsAmong_eq` makes it the filter it replaces, the merge's order and so its error payload included
-([LF228](../../../docs/LEAN-FINDINGS.md)). -/
+([LF228](../../../docs/LEAN-FINDINGS.md)). `FlatModel.groupsIndexedAmong` selects the repeatable groups indexed by a
+few fields the same way, for a step's index preliminary; both are `amongAt` over a positioned table. -/
 
 namespace A12Kernel
 
@@ -56,10 +57,10 @@ theorem nodup_distinctIds : ∀ {ids : List FieldId}, (distinctIds ids).Nodup
         rw [List.nodup_cons, mem_distinctIds]
         exact ⟨fun member => repeated (List.contains_iff_mem.mpr member), nodup_distinctIds⟩
 
-/-- The fields declaring one of `ids`, in declaration order: each id's fields read from the tables with
-their positions, ordered by position. -/
-def FlatModel.fieldsAmong (model : FlatModel) (ids : List FieldId) : List FlatFieldDecl :=
-  (((distinctIds ids).flatMap model.fieldsWithIdAt).mergeSort fun first second => first.2 ≤ second.2).map (·.1)
+/-- The elements whose key is one of `ids`, in list order, from `entriesAt`, which reads each id's elements with
+their positions: ordered by position. -/
+def amongAt (entriesAt : FieldId → List (α × Nat)) (ids : List FieldId) : List α :=
+  (((distinctIds ids).flatMap entriesAt).mergeSort fun first second => first.2 ≤ second.2).map (·.1)
 
 /-- Two lists strictly increasing in a key and holding the same elements are equal. -/
 theorem eq_of_pairwise_lt (key : α → Nat) : ∀ {first second : List α},
@@ -97,30 +98,32 @@ private theorem pairwise_zipIdx : ∀ (xs : List α) (start : Nat), (xs.zipIdx s
       exact ⟨fun later member => by have := List.le_snd_of_mem_zipIdx member; simp only; omega,
         pairwise_zipIdx rest (start + 1)⟩
 
-theorem FlatModel.fieldsAmong_eq (model : FlatModel) (ids : List FieldId) :
-    model.fieldsAmong ids = model.fields.filter (ids.contains ·.id) := by
-  unfold fieldsAmong
-  rw [show model.fieldsWithIdAt = fun id => model.fields.zipIdx.filter (·.1.id == id) from
-    funext model.fieldsWithIdAt_eq]
-  have increasing := pairwise_zipIdx model.fields 0
-  have positioned : ∀ {a b : FlatFieldDecl × Nat}, a ∈ model.fields.zipIdx → b ∈ model.fields.zipIdx →
-      a.2 = b.2 → a = b := by
+/-- `amongAt` over a table answering as a filter of `xs` by `key` selects `xs`'s elements keyed by one of
+`ids`, in `xs`'s order. -/
+theorem amongAt_eq (xs : List α) (key : α → Option FieldId) {entriesAt : FieldId → List (α × Nat)}
+    (atEq : ∀ id, entriesAt id = xs.zipIdx.filter (key ·.1 == some id)) (ids : List FieldId) :
+    amongAt entriesAt ids = xs.filter fun x => (key x).any ids.contains := by
+  unfold amongAt
+  rw [show entriesAt = fun id => xs.zipIdx.filter (key ·.1 == some id) from funext atEq]
+  have increasing := pairwise_zipIdx xs 0
+  have samePosition : ∀ {a b : α × Nat}, a ∈ xs.zipIdx → b ∈ xs.zipIdx → a.2 = b.2 → a = b := by
     intro a b memberA memberB same
     rw [List.mem_zipIdx_iff_getElem?] at memberA memberB
     rw [same, memberB] at memberA
     exact Prod.ext (Option.some.inj memberA).symm same
-  have filtered : (model.fields.zipIdx.filter fun entry => ids.contains entry.1.id).map (·.1) =
-      model.fields.filter (ids.contains ·.id) := by
-    conv => rhs; rw [← List.zipIdx_map_fst 0 model.fields]
+  have filtered : (xs.zipIdx.filter fun entry => (key entry.1).any ids.contains).map (·.1) =
+      xs.filter fun x => (key x).any ids.contains := by
+    conv => rhs; rw [← List.zipIdx_map_fst 0 xs]
     rw [List.filter_map]; rfl
   rw [← filtered]
   congr 1
-  have distinct : ((distinctIds ids).flatMap fun id => model.fields.zipIdx.filter (·.1.id == id)).Nodup := by
+  have distinct : ((distinctIds ids).flatMap fun id => xs.zipIdx.filter (key ·.1 == some id)).Nodup := by
     rw [List.nodup_iff_pairwise_ne, List.pairwise_flatMap]
     refine ⟨fun _ _ => (increasing.imp fun less same => Nat.ne_of_lt less (congrArg Prod.snd same)).filter _, ?_⟩
     refine nodup_distinctIds.imp fun apart x memberX y memberY same => apart ?_
     rw [List.mem_filter, beq_iff_eq] at memberX memberY
-    rw [← memberX.2, ← memberY.2, same]
+    rw [same, memberY.2] at memberX
+    exact (Option.some.inj memberX.2).symm
   apply eq_of_pairwise_lt (·.2)
   · refine ((List.pairwise_mergeSort (fun _ _ _ => by simp only [decide_eq_true_eq]; omega)
       (fun _ _ => by simp only [Bool.or_eq_true, decide_eq_true_eq]; omega) _).and
@@ -131,13 +134,50 @@ theorem FlatModel.fieldsAmong_eq (model : FlatModel) (ids : List FieldId) :
     obtain ⟨_, _, memberB⟩ := memberB
     simp only [decide_eq_true_eq] at ordered
     exact Nat.lt_of_le_of_ne ordered fun same =>
-      apart (positioned (List.mem_filter.mp memberA).1 (List.mem_filter.mp memberB).1 same)
+      apart (samePosition (List.mem_filter.mp memberA).1 (List.mem_filter.mp memberB).1 same)
   · exact increasing.filter _
   · intro entry
-    simp only [List.mem_mergeSort, List.mem_flatMap, List.mem_filter, beq_iff_eq, mem_distinctIds,
-      List.contains_iff_mem]
+    simp only [List.mem_mergeSort, List.mem_flatMap, List.mem_filter, beq_iff_eq, mem_distinctIds]
     constructor
-    · rintro ⟨id, member, inside, same⟩; exact ⟨inside, same ▸ member⟩
-    · rintro ⟨inside, member⟩; exact ⟨_, member, inside, rfl⟩
+    · rintro ⟨id, member, inside, same⟩
+      exact ⟨inside, by rw [same]; exact List.contains_iff_mem.mpr member⟩
+    · rintro ⟨inside, member⟩
+      cases keyed : key entry.1 with
+      | none => rw [keyed] at member; cases member
+      | some id =>
+          rw [keyed] at member
+          exact ⟨id, List.contains_iff_mem.mp member, inside, rfl⟩
+
+/-- The fields declaring one of `ids`, in declaration order: each id's fields read from the tables with
+their positions, ordered by position. -/
+def FlatModel.fieldsAmong (model : FlatModel) (ids : List FieldId) : List FlatFieldDecl :=
+  amongAt model.fieldsWithIdAt ids
+
+theorem FlatModel.fieldsAmong_eq (model : FlatModel) (ids : List FieldId) :
+    model.fieldsAmong ids = model.fields.filter (ids.contains ·.id) :=
+  amongAt_eq model.fields (some ·.id) (fun id => by
+    rw [model.fieldsWithIdAt_eq]
+    congr 1) ids
+
+/-- The repeatable groups indexed by `field`, each with its position in the model's groups, in declaration order. -/
+def FlatModel.groupsWithIndexFieldAt (model : FlatModel) (field : FieldId) : List (RepeatableGroupDecl × Nat) :=
+  model.viaLookup
+    (fun tables => (tables.byIndexFieldAt.getD (field % tables.slots) []).filter (·.1.indexField == some field))
+    (fun _ => model.repeatableGroups.zipIdx.filter (·.1.indexField == some field)) (by
+      intro tables _ groups
+      rw [tables.byIndexFieldAt_eq, slotted_filter _ _ field tables.slots_pos
+        (fun entry same => by rw [beq_iff_eq.mp same]; rfl), groups])
+
+theorem FlatModel.groupsWithIndexFieldAt_eq (model : FlatModel) (field : FieldId) :
+    model.groupsWithIndexFieldAt field = model.repeatableGroups.zipIdx.filter (·.1.indexField == some field) :=
+  model.viaLookup_eq _ _ _
+
+/-- The repeatable groups indexed by one of `fields`, in declaration order, read from the model's tables. -/
+def FlatModel.groupsIndexedAmong (model : FlatModel) (fields : List FieldId) : List RepeatableGroupDecl :=
+  amongAt model.groupsWithIndexFieldAt fields
+
+theorem FlatModel.groupsIndexedAmong_eq (model : FlatModel) (fields : List FieldId) :
+    model.groupsIndexedAmong fields = model.repeatableGroups.filter fun group => group.indexField.any fields.contains :=
+  amongAt_eq model.repeatableGroups (·.indexField) model.groupsWithIndexFieldAt_eq fields
 
 end A12Kernel

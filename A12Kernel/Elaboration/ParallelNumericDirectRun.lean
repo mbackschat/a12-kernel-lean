@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.ParallelNumericOperand
 public import A12Kernel.Elaboration.HeldIndexColumns
+public import A12Kernel.Elaboration.Flat.FieldsAmong
 
 public section
 
@@ -232,6 +233,76 @@ def operandCellsWith
       (route.admitsExpressionDeclaration declaration || route.join.admitsGuardField declaration.id)
     operandCellsForRoute route owned preliminary read targetEnvironment key held
   pure (boundCells ++ nested.flatten)
+
+/-- The fields the expression's joined atoms read, where each lists them. -/
+def joinedFieldIds? (checked : CheckedIsolatedParallelNumericDirectRun model) : Option (List FieldId) :=
+  fieldIdsOfAll? (fun atom : ParallelNumericOperationAtom model => match atom.joined? with
+    | some atom => atom.fieldIds?
+    | none => some []) checked.expression.atoms
+
+theorem anyJoined_eq_joinedFieldIds (checked : CheckedIsolatedParallelNumericDirectRun model) {ids : List FieldId}
+    (listed : checked.joinedFieldIds? = some ids) (field : FieldId) :
+    checked.expression.anyAtom (fun atom => atom.joined?.any (NumericComputationAtom.referencesField model field)) =
+      ids.contains field := by
+  rw [AuthoredNumericExpr.anyAtom_eq_any_atoms]
+  refine any_eq_of_fieldIdsOfAll?_at field (fun atom atomIds atomListed => ?_) listed
+  cases atom with
+  | joined atom => exact NumericComputationAtom.fieldIds?_agree atom atomIds atomListed field
+  | ordinary atom =>
+      simp only [ParallelNumericOperationAtomOf.joined?, Option.some.injEq] at atomListed
+      subst atomListed; rfl
+
+/-- `operandCellsWith` taking the joined atoms' fields from their listing: testing every model field against
+the expression per target row made a parallel step per group compute in its groups squared (scaling guard,
+2026-11-28). -/
+def operandCellsWithFast
+    (checked : CheckedIsolatedParallelNumericDirectRun model)
+    (preliminary : CheckedIndexPreliminary model)
+    (read : CellAddr → Except CheckedDocumentError CheckedCell)
+    (targetEnvironment : Env) (key : SemanticIndexKey)
+    (held : HeldIndexColumns preliminary := .direct preliminary) :
+    Except ExecutionError (List (FieldId × CheckedCell)) := do
+  let guardDeclarations :=
+    (parallelNumericGuardFields checked.precondition).filterMap fun field =>
+      match model.lookupUniqueId field with
+      | .ok declaration => some declaration
+      | .error _ => none
+  let joined := match checked.joinedFieldIds? with
+    | some ids => model.fieldsAmong ids
+    | none => model.fields.filter fun declaration =>
+        checked.expression.anyAtom fun atom =>
+          atom.joined?.any (NumericComputationAtom.referencesField model declaration.id)
+  let declarations := (checked.route.sourceDeclaration :: joined ++ guardDeclarations).eraseDups
+  let bound := checked.route.join.admitsBoundDeclaration
+  let boundCells ← (declarations.filter bound).mapM fun declaration => do
+    let path ← targetEnvironment.pathForScope declaration.repeatableScope |>.mapError .environment
+    let cell ← read { field := declaration.id, path } |>.mapError .document
+    pure (declaration.id, cell)
+  let nested ← checked.operandRoutes.mapM fun route => do
+    let owned := declarations.filter fun declaration => !bound declaration &&
+      (route.admitsExpressionDeclaration declaration || route.join.admitsGuardField declaration.id)
+    operandCellsForRoute route owned preliminary read targetEnvironment key held
+  pure (boundCells ++ nested.flatten)
+
+@[csimp] theorem operandCellsWith_eq_fast : @operandCellsWith = @operandCellsWithFast := by
+  funext model checked preliminary read targetEnvironment key held
+  have joined : (match checked.joinedFieldIds? with
+      | some ids => model.fieldsAmong ids
+      | none => model.fields.filter fun declaration =>
+          checked.expression.anyAtom fun atom =>
+            atom.joined?.any (NumericComputationAtom.referencesField model declaration.id)) =
+      model.fields.filter fun declaration =>
+        checked.expression.anyAtom fun atom =>
+          atom.joined?.any (NumericComputationAtom.referencesField model declaration.id) := by
+    split
+    · next ids listed =>
+        rw [FlatModel.fieldsAmong_eq]
+        congr 1
+        funext declaration
+        exact (checked.anyJoined_eq_joinedFieldIds listed declaration.id).symm
+    · rfl
+  simp only [operandCellsWithFast, joined]
+  rfl
 
 /-- Preserve the isolated-run entry point by reading carriers from the immutable preliminary document. -/
 def operandCells

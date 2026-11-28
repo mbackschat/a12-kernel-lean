@@ -29,7 +29,8 @@ private theorem executeStep_selected (plan : CheckedMixedComputationPlan model c
       plan.executeStep world patterns input state (.direct _) step := by
   cases step <;> simp only [executeStep, CheckedDocument.heldColumnReader_eq,
     CheckedDocument.resolveSemanticIndexColumnWith_selected, CheckedRowComputationStep.runHeld_eq,
-    CheckedDocumentComputationStep.run_selected]
+    CheckedDocumentComputationStep.run_selected, CheckedParallelNumericStep.executeFrom_selected,
+    CheckedParallelJoinedRowStep.executeFrom_selected]
 
 /-- A step only adds placements: each completed placement stays. -/
 private theorem executeStep_extends (plan : CheckedMixedComputationPlan model compilePattern) (world : World)

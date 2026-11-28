@@ -5,7 +5,7 @@ public import A12Kernel.Elaboration.DocumentStepFieldIds
 public import A12Kernel.Elaboration.RepeatableNumberPlan
 public import A12Kernel.Elaboration.RowComputationStep
 public import A12Kernel.Elaboration.ParallelNumericStep
-public import A12Kernel.Elaboration.ParallelJoinedRowStep
+public import A12Kernel.Elaboration.ParallelPreliminaryAgreement
 public import A12Kernel.Elaboration.ComputationFormalInput
 
 public section
@@ -653,7 +653,12 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
           { outcome with source := input.numericTargetPlacementStateAt outcome.targetField }
         pure ((state.addRows (outcomes.map numberPlacement)).record (outcomes.map .number))
   | .parallel step => do
-      let results ← (step.execute (plan.documentFor state input)).mapError (.parallel step.targetField)
+      -- The input's held preliminary, where it agrees with this step's view: derived per step over the whole
+      -- view, a model with a parallel step per group computed in its groups squared (2026-11-28).
+      let current := plan.documentFor state input
+      let derived := (selected.agreeingFields step.selectedFields).getD
+        (current.applySelectedFullIndexPreliminary step.selectedFields)
+      let results ← (step.executeFrom derived current).mapError (.parallel step.targetField)
       let outcomes := results.map fun result =>
         ({ targetField := result.address, outcome := result.outcome
            source := input.numericTargetPlacementStateAt result.address } : SourcedNumericTargetOutcome CellAddr)
@@ -674,7 +679,10 @@ def executeStep (plan : CheckedMixedComputationPlan model compilePattern) (world
       let results ← (step.runHeld world patterns (plan.documentFor state input) selected).mapError (.rows step.target)
       pure (state.withRowResults results)
   | .joinedRows step => do
-      let results ← (step.execute world patterns.targetMatcher? (plan.documentFor state input)).mapError
+      let current := plan.documentFor state input
+      let derived := (selected.agreeingFields step.selectedFields).getD
+        (current.applySelectedFullIndexPreliminary step.selectedFields)
+      let results ← (step.executeFrom world patterns.targetMatcher? derived current).mapError
         (.joinedRows step.targetField)
       pure (state.withRowResults results)
 

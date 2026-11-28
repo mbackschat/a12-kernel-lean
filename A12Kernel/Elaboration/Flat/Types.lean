@@ -455,7 +455,7 @@ def prefixEntriesBy (pathOf : α → GroupPath) (xs : List α) : List (GroupPath
 
 /-- Tables over a model's field and repeatable-group lists, so a lookup by field id or by path reads one
 slot instead of scanning a list. Each table's equation ties it to the lists it was built from, which is
-what lets a lookup through it be proved equal to the list scan it replaces. -/
+what lets a lookup through it be proved equal to the list scan it replaces; an `At` table files each entry with its position in its list. -/
 structure FlatLookup where
   fields : List FlatFieldDecl
   repeatableGroups : List RepeatableGroupDecl
@@ -474,6 +474,8 @@ structure FlatLookup where
   byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
   byIndexField : Array (List RepeatableGroupDecl)
   byIndexField_eq : byIndexField = slotted slots (·.indexField.getD 0) repeatableGroups
+  byIndexFieldAt : Array (List (RepeatableGroupDecl × Nat))
+  byIndexFieldAt_eq : byIndexFieldAt = slotted slots (·.1.indexField.getD 0) repeatableGroups.zipIdx
   /-- Each repeatable group's level with its model depth, in declaration order; one list per model, so a
   table built from it can be recognised by a pointer test (`FilterDepthTable`). -/
   levelDepths : List (RepeatableLevel × Nat)
@@ -499,6 +501,8 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
   byLevel_eq := rfl
   byIndexField := _
   byIndexField_eq := rfl
+  byIndexFieldAt := _
+  byIndexFieldAt_eq := rfl
   levelDepths := _
   levelDepths_eq := rfl
   subtreeFields := _

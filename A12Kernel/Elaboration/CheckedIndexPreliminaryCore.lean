@@ -4,6 +4,7 @@ public import A12Kernel.Elaboration.CheckedGroupPresence
 public import A12Kernel.Elaboration.CheckedRequired
 public import A12Kernel.Elaboration.StarPath
 public import A12Kernel.Semantics.RepetitionNotUnique
+public import A12Kernel.Elaboration.Flat.FieldsAmong
 
 public section
 
@@ -717,5 +718,19 @@ def CheckedDocument.selectedIndexPreliminaries (checked : CheckedDocument model)
     rw [← List.head?_filter, slotted_filter _ _ _ (Nat.succ_pos _)
       (fun _ same => by rw [beq_iff_eq.mp same]), List.head?_filter]
     exact selectedAnswer_find checked field _⟩
+
+/-- The selected preliminary of any list of fields, each finished over one stage derived on first use: a
+computation run's parallel and joined-row steps each derived theirs over the whole document, so a model with
+one such step per group computed in its groups squared (scaling guard, 2026-11-28). -/
+def CheckedDocument.fieldsPreliminaries (checked : CheckedDocument model) :
+    {get : List FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) //
+      get = fun fields => checked.applySelectedFullIndexPreliminary fields} :=
+  let stage := Thunk.mk fun _ => checked.indexPreliminaryStage false
+  -- Each step's groups read from the model's tables: filtering the model's groups per step grew a run with
+  -- its steps times the groups.
+  ⟨fun fields => stage.get >>= fun stage => stage.finish fields.contains (model.groupsIndexedAmong fields), by
+    funext fields
+    rw [FlatModel.groupsIndexedAmong_eq]
+    rfl⟩
 
 end A12Kernel

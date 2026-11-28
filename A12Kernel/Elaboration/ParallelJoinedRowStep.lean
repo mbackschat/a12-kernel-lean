@@ -331,16 +331,17 @@ def instanceContext (step : CheckedParallelJoinedRowStep model) (document : Chec
       | some none => none
       | none => base.numberText field }
 
-/-- Run every target row the primary join enumerates, reading `document`, which carries the plan's
-completed targets. -/
-def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
-    (document : CheckedDocument model) :
-    Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) := do
-  -- Only membership in `selected` matters; a listed step names its reads without testing every model field
-  -- per document.
-  let selected := step.fieldIds?.getD (model.fields.filterMap fun declaration =>
+/-- The fields whose index preliminary the step derives; only membership matters, so a listed step names
+its reads without testing every model field per document. -/
+def selectedFields (step : CheckedParallelJoinedRowStep model) : List FieldId :=
+  step.fieldIds?.getD (model.fields.filterMap fun declaration =>
     if step.referencesField declaration.id then some declaration.id else none)
-  let preliminary ← (document.applySelectedFullIndexPreliminary selected).mapError .preliminary
+
+/-- Run every target row the primary join enumerates over `preliminary`, the index preliminary of
+`selectedFields`, reading `document`, which carries the plan's completed targets. -/
+def executeWith (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
+    (preliminary : CheckedIndexPreliminary model) (document : CheckedDocument model) :
+    Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) := do
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage step.primary step.additional
     preliminary).mapError .execution
   -- Every target row asks its join columns, which the rows under one parent share (2026-11-27).
@@ -373,6 +374,18 @@ def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matcher
     | .ok (.selected operation) => do
         let (outcome, cell) ← (operation.evaluateIn matchers context).mapError .operation
         pure (target.address, outcome, cell)
+
+/-- `executeWith` over a derived preliminary, whose failure is the step's. -/
+def executeFrom (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
+    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) (document : CheckedDocument model) :
+    Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) := do
+  let preliminary ← derived.mapError .preliminary
+  step.executeWith world matchers preliminary document
+
+def execute (step : CheckedParallelJoinedRowStep model) (world : World) (matchers : StringTargetMatchers)
+    (document : CheckedDocument model) :
+    Except ParallelJoinedRowStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell)) :=
+  step.executeFrom world matchers (document.applySelectedFullIndexPreliminary step.selectedFields) document
 
 /-- Recheck every invariant of a recombined table; `none` when one fails. -/
 private def recertify? (joined : List GroupPath) (view : FlatModel) (isView : view = model.parallelInstanceView joined)

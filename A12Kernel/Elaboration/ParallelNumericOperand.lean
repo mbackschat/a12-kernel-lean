@@ -139,6 +139,46 @@ def read (context : ParallelNumericGuardContext) : ParallelNumericOperationAtom 
 
 end ParallelNumericOperationAtom
 
+/-- The fields a joined atom reads, `referencesField`'s support, where it lists them. -/
+def NumericComputationAtom.fieldIds? (atom : NumericComputationAtom) : Option (List FieldId) :=
+  atom.fieldIdsWith? fun source => some (source.fields.map (·.id))
+
+theorem NumericComputationAtom.fieldIds?_agree :
+    FieldIdsAgree (fun (atom : NumericComputationAtom) field => atom.referencesField model field)
+      NumericComputationAtom.fieldIds? := fun _ _ listed field =>
+  ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
+    (fun source _ sourceListed => by cases sourceListed; exact any_beq_eq_contains_map source.fields (·.id) field) listed
+
+namespace ParallelNumericOperationAtom
+
+/-- The fields the atom reads, `referencesField`'s support, where it lists them. -/
+def fieldIds? : ParallelNumericOperationAtom model → Option (List FieldId)
+  | .joined atom => atom.fieldIds?
+  | .ordinary atom => atom.fieldIds?
+
+theorem fieldIds?_agree :
+    FieldIdsAgree (fun (atom : ParallelNumericOperationAtom model) field => atom.referencesField field) fieldIds? := by
+  intro atom ids listed field
+  cases atom with
+  | joined atom => exact NumericComputationAtom.fieldIds?_agree atom ids listed field
+  | ordinary atom => exact CheckedNumericComputationAtom.fieldIds?_agree atom ids listed field
+
+/-- The producers the atom requires under every protection, where it lists them; a joined atom requires
+each field it reads. -/
+def producerIds? : ParallelNumericOperationAtom model → Option (List FieldId)
+  | .joined atom => atom.fieldIds?
+  | .ordinary atom => atom.producerIds?
+
+theorem requiresProducer_eq_producerIds {atom : ParallelNumericOperationAtom model} {ids : List FieldId}
+    (listed : atom.producerIds? = some ids) (consumer producer : FieldId)
+    (protectedGroup : ResolvedGroupReference → Bool) :
+    atom.requiresProducer consumer producer protectedGroup = ids.contains producer := by
+  cases atom with
+  | joined atom => exact NumericComputationAtom.fieldIds?_agree atom ids listed producer
+  | ordinary atom => exact atom.requiresProducer_eq_producerIds listed consumer producer protectedGroup
+
+end ParallelNumericOperationAtom
+
 /-- A joined atom meets the route admission; an ordinary one was checked against the model at the
 target row and needs no route. -/
 def parallelNumericOperationAtomAdmitted (routes : List (CheckedParallelNumericTargetRoute model)) :

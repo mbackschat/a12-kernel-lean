@@ -16,39 +16,6 @@ inductive CheckedParallelNumericStep (model : FlatModel) where
   | alternatives (table : CheckedParallelNumericAlternativeTable model)
   | mixed (table : CheckedMixedParallelNumericTable model)
 
-namespace ParallelNumericOperationAtom
-
-/-- The fields the atom reads, `referencesField`'s support, where it lists them. -/
-def fieldIds? : ParallelNumericOperationAtom model → Option (List FieldId)
-  | .joined atom => atom.fieldIdsWith? fun source => some (source.fields.map (·.id))
-  | .ordinary atom => atom.fieldIds?
-
-theorem fieldIds?_agree :
-    FieldIdsAgree (fun (atom : ParallelNumericOperationAtom model) field => atom.referencesField field) fieldIds? := by
-  intro atom ids listed field
-  cases atom with
-  | joined atom =>
-      exact ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
-        (fun source _ sourceListed => by
-          cases sourceListed; exact any_beq_eq_contains_map source.fields (·.id) field) listed
-  | ordinary atom => exact CheckedNumericComputationAtom.fieldIds?_agree atom ids listed field
-
-/-- The producers the atom requires under every protection, where it lists them; a joined atom requires
-each field it reads. -/
-def producerIds? : ParallelNumericOperationAtom model → Option (List FieldId)
-  | .joined atom => atom.fieldIdsWith? fun source => some (source.fields.map (·.id))
-  | .ordinary atom => atom.producerIds?
-
-theorem requiresProducer_eq_producerIds {atom : ParallelNumericOperationAtom model} {ids : List FieldId}
-    (listed : atom.producerIds? = some ids) (consumer producer : FieldId)
-    (protectedGroup : ResolvedGroupReference → Bool) :
-    atom.requiresProducer consumer producer protectedGroup = ids.contains producer := by
-  cases atom with
-  | joined atom => exact fieldIds?_agree (.joined atom) ids (by simpa only [producerIds?, fieldIds?] using listed) producer
-  | ordinary atom => exact atom.requiresProducer_eq_producerIds listed consumer producer protectedGroup
-
-end ParallelNumericOperationAtom
-
 namespace CheckedIsolatedParallelNumericDirectRun
 
 /-- Both index columns of every operand route. -/
@@ -260,16 +227,21 @@ theorem requiresProducer_eq_producerIds (step : CheckedParallelNumericStep model
   any_eq_of_fieldIdsOfAll?_at field (fun _ _ memberListed =>
     CheckedParallelNumericMember.requiresProducer_eq_producerIds memberListed _ field) listed
 
+/-- The fields whose index preliminary the step derives; only membership matters, so a listed step names
+its reads without testing every model field per document. -/
+def selectedFields (step : CheckedParallelNumericStep model) : List FieldId :=
+  step.fieldIds?.getD (model.fields.filterMap fun declaration =>
+    if step.referencesField declaration.id then some declaration.id else none)
+
 /-- Select the same checked target coverage for execution and clearing. Reading an overlaid document
 keeps producer values fresh; source-relative change classification belongs to the caller's immutable
 input. A target skipped because an index column it reads is invalid is cleared and poisoned, so a later
 computation that reads it is cleared too (a12-dmkits `fecf8552`, `JoinedInstanceSkipDependentDiffTest`); a
-target over its group's capacity is a clean clear. Neither selects a guard or observes an operand. -/
-def execute (step : CheckedParallelNumericStep model) (document : CheckedDocument model) :
-    Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) := do
-  let selected := model.fields.filterMap fun declaration =>
-    if step.referencesField declaration.id then some declaration.id else none
-  let preliminary ← (document.applySelectedFullIndexPreliminary selected).mapError .preliminary
+target over its group's capacity is a clean clear. Neither selects a guard or observes an operand.
+
+`preliminary` is the index preliminary of `selectedFields`; `document` supplies every other read. -/
+def executeWith (step : CheckedParallelNumericStep model) (preliminary : CheckedIndexPreliminary model)
+    (document : CheckedDocument model) : Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) := do
   let targets ← (CheckedIsolatedParallelNumericDirectRun.targetCoverage
     step.primary.join ((step.operandRoutes.drop 1).map (·.join)) preliminary).mapError .execution
   -- Every target row asks its join columns, which the rows under one parent share (2026-11-27).
@@ -291,6 +263,17 @@ def execute (step : CheckedParallelNumericStep model) (document : CheckedDocumen
           (table.executeTargetWith preliminary document.read document.parallelGuardContextAt target held).mapError
             .execution
       | .mixed table => (table.executeTarget preliminary document target held).mapError .execution
+
+/-- `executeWith` over a derived preliminary, whose failure is the step's. -/
+def executeFrom (step : CheckedParallelNumericStep model)
+    (derived : Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) (document : CheckedDocument model) :
+    Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) := do
+  let preliminary ← derived.mapError .preliminary
+  step.executeWith preliminary document
+
+def execute (step : CheckedParallelNumericStep model) (document : CheckedDocument model) :
+    Except ParallelNumericStepFault (List ParallelNumericDirectOutcome) :=
+  step.executeFrom (document.applySelectedFullIndexPreliminary step.selectedFields) document
 
 end CheckedParallelNumericStep
 end A12Kernel

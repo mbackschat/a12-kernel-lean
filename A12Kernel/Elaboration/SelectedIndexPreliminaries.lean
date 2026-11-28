@@ -67,6 +67,19 @@ structure SelectedIndexPreliminaries (checked : CheckedDocument model) where
             (if group.indexField == some target then preliminary.readComputation else checked.read)
             target outer).map ResolvedSemanticIndexColumn.entryLookup := by
     intro _ _ _ _ answered; cases answered
+  /-- The selected preliminary of a list of fields, derived over one stage held for the document. -/
+  getFields : List FieldId → Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model) :=
+    fun fields => checked.applySelectedFullIndexPreliminary fields
+  getFields_eq : getFields = fun fields => checked.applySelectedFullIndexPreliminary fields := by rfl
+  /-- A list of fields' selected preliminary derived once from a document agreeing with this one on every
+  repeatable index field, as `agreeing` holds one field's: a parallel or joined-row step reads its index
+  preliminary only for those fields' columns and the rows (`ParallelPreliminaryAgreement`). -/
+  agreeingFields : List FieldId → Option (Except CheckedIndexPreliminaryError (CheckedIndexPreliminary model)) :=
+    fun _ => none
+  agreeingFields_sound : ∀ fields result, agreeingFields fields = some result →
+      CheckedIndexPreliminary.ResultAgree model.repeatableIndexField result
+        (checked.applySelectedFullIndexPreliminary fields) := by
+    intro _ _ answered; cases answered
 
 /-- Whether `field`'s preliminary derives, answered from the agreeing preliminary where one is held, since
 agreeing derivations fail alike: asking `get` derived the whole preliminary per keyed read of a computation
@@ -505,6 +518,8 @@ def SelectedIndexPreliminaries.of (checked : CheckedDocument model) : SelectedIn
         (field : FieldId) × Thunk (Array (List (CachedParent checked field)) × Nat)))
   { get := selected.val
     get_eq := selected.property
+    getFields := checked.fieldsPreliminaries.val
+    getFields_eq := checked.fieldsPreliminaries.property
     keyed := fun source outer =>
       match source.group with
       | .single _ _ => none
@@ -602,6 +617,12 @@ def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
     SelectedIndexPreliminaries checked :=
   { get := fun field => checked.applySelectedFullIndexPreliminary [field]
     get_eq := rfl
+    agreeingFields := fun fields => some (held.getFields fields)
+    agreeingFields_sound := by
+      intro fields result answered
+      cases answered
+      rw [held.getFields_eq]
+      exact agree.applySelectedFullIndexPreliminary nominated fields
     agreeing := fun field => if indexFields.val.contains field then some (held.get field) else none
     agreeing_sound := by
       intro field result answered
