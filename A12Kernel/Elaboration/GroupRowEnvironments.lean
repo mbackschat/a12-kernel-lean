@@ -12,10 +12,10 @@ scope under the group's address prefix. Computed from the document's rows, that 
 row of the field's level per read, so a filter testing each row of a group cost the rows squared:
 `Sum(R*/X Having GroupFilled(R/S))` validated in 0.38, 5.53 and 20.8G instructions beyond one row's at 256,
 1024 and 2048 rows (a temporary scaling-guard phase, 2026-11-28), and in 0.72, 1.64 and 3.68G at 1024 to 4096
-rows read from the tables, the rest of its growth `FilterOccupancy.allowsAfter`'s. `GroupRowTables.environmentsUnder`
-reads the list from the rows the tables file under the cut of the level's group and the prefix, and the
-level's refusal from the rows they file by level, and `GroupRowTables.environmentsUnder_eq` relates it
-to the scan. -/
+rows read from the tables, the rest of its growth `FilterOccupancy.allowsAfter`'s until that read a held
+prefix table. `GroupRowTables.environmentsUnder` reads the list from the rows the tables file under the cut
+of the level's group and the prefix, and the level's refusal from the rows they file by level, and
+`GroupRowTables.environmentsUnder_eq` relates it to the scan. -/
 
 namespace A12Kernel
 

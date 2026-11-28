@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Semantics.Iteration
 public import A12Kernel.Semantics.StarCompleteness
+public import A12Kernel.FieldBuckets
 
 @[expose] public section
 
@@ -79,11 +80,36 @@ def StarAddressingError.isFilterValueFailure : StarAddressingError → Bool
   | .temporalValueFailure | .typeValidityValueFailure => true
   | _ => false
 
+/-- Every prefix of a list of occupied coordinates, filed by its hash. -/
+structure OccupiedPrefixes where
+  occupied : List (List Nat)
+  slots : Nat
+  slots_pos : 0 < slots
+  table : Array (List (List Nat))
+  table_eq : table = slotted slots (fun stem => (hash stem).toNat)
+    (occupied.flatMap fun path => (List.range (path.length + 1)).map path.take)
+
+def OccupiedPrefixes.of (occupied : List (List Nat)) : OccupiedPrefixes :=
+  let prefixes := occupied.flatMap fun path => (List.range (path.length + 1)).map path.take
+  { occupied, slots := prefixes.length + 1, slots_pos := by omega
+    table := slotted (prefixes.length + 1) (fun stem => (hash stem).toNat) prefixes, table_eq := rfl }
+
+def OccupiedPrefixes.BuiltFrom (prefixes : OccupiedPrefixes) (occupied : List (List Nat)) : Prop :=
+  prefixes.occupied = occupied
+
+/-- The pointer test answers at once for the table built from the occupancy's own list. -/
+instance OccupiedPrefixes.decidableBuiltFrom (prefixes : OccupiedPrefixes) (occupied : List (List Nat)) :
+    Decidable (prefixes.BuiltFrom occupied) :=
+  withPtrEqDecEq _ _ fun _ => inferInstance
+
 /-- Coordinate-prefix occupancy for a sparse filtered walk. Fixed model groups occupy a
 coordinate slot too; names do not partition occupancy (Kernel EbenenIterator / KF528). -/
 structure FilterOccupancy where
   levels : List (Option RepeatableLevel)
   occupied : List (List Nat)
+  /-- `occupied`'s prefixes, built when first read: testing a candidate against every occupied path made a
+  filtered star over the rows of one group cost the rows squared (scaling guard, 2026-11-28). -/
+  prefixes : Cache (Thunk OccupiedPrefixes) := .of (Thunk.mk fun _ => .of occupied)
   deriving Repr, DecidableEq
 
 /-- The changed axis controls occupancy; lower axes restart a dense search until a filter holds. -/
@@ -104,6 +130,44 @@ def FilterOccupancy.allowsAfter (occupancy : FilterOccupancy)
   | some previous =>
       let stem := changedPrefix (occupancy.coordinates previous) (occupancy.coordinates candidate)
       occupancy.occupied.any (stem.isPrefixOf ·)
+
+private theorem contains_prefixes (occupied : List (List Nat)) (stem : List Nat) :
+    (occupied.flatMap fun path => (List.range (path.length + 1)).map path.take).contains stem =
+      occupied.any (stem.isPrefixOf ·) := by
+  rw [Bool.eq_iff_iff, List.contains_iff_mem, List.any_eq_true]
+  simp only [List.mem_flatMap, List.mem_map, List.mem_range, List.isPrefixOf_iff_prefix]
+  constructor
+  · rintro ⟨path, member, length, _, taken⟩
+    exact ⟨path, member, taken ▸ List.take_prefix length path⟩
+  · rintro ⟨path, member, isPrefix⟩
+    exact ⟨path, member, stem.length, Nat.lt_succ_of_le isPrefix.length_le,
+      (List.prefix_iff_eq_take.mp isPrefix).symm⟩
+
+/-- `allowsAfter`, the occupied prefixes read from the occupancy's table. -/
+def FilterOccupancy.allowsAfterFast (occupancy : FilterOccupancy)
+    (previous : Option Env) (candidate : Env) : Bool :=
+  match previous with
+  | none => true
+  | some previous =>
+      let stem := changedPrefix (occupancy.coordinates previous) (occupancy.coordinates candidate)
+      occupancy.prefixes.read
+        (fun prefixes =>
+          if prefixes.get.BuiltFrom occupancy.occupied then
+            (prefixes.get.table.getD ((hash stem).toNat % prefixes.get.slots) []).contains stem
+          else occupancy.occupied.any (stem.isPrefixOf ·))
+        (fun _ => occupancy.occupied.any (stem.isPrefixOf ·)) (by
+          intro prefixes
+          split
+          · next built =>
+              rw [prefixes.get.table_eq, slotted_contains _ prefixes.get.slots_pos, built, contains_prefixes]
+          · rfl)
+
+@[csimp] theorem FilterOccupancy.allowsAfter_eq_fast : @allowsAfter = @allowsAfterFast := by
+  funext occupancy previous candidate
+  unfold allowsAfter allowsAfterFast
+  cases previous with
+  | none => rfl
+  | some previous => dsimp only; rw [Cache.read_eq]
 
 /-- Consumer-selected traversal. `requireSmall` preserves the bounded API's refusal when its
 caller has not supplied a large-domain policy; it never guesses sparse behavior. -/
