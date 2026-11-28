@@ -39,6 +39,27 @@ theorem OrderedNumericValidationAtom.fieldIds?_agree :
     exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
   case filledFieldCount source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
 
+/-- The fields an inferred-default `RepetitionNotUnique` source reads, its keys; `none` for an authored `@From`
+reference, which also reads every field under its group. -/
+def CheckedRepetitionNotUniqueSource.fieldIds? (source : CheckedRepetitionNotUniqueSource model) :
+    Option (List FieldId) :=
+  match source.referenceOrigin with
+  | .inferredDefault => some (source.keys.map (·.fieldId))
+  | .authoredFrom => none
+
+theorem CheckedRepetitionNotUniqueSource.referencesField_eq_fieldIds
+    {source : CheckedRepetitionNotUniqueSource model} {ids : List FieldId} (listed : source.fieldIds? = some ids)
+    (field : FieldId) : source.referencesField field = ids.contains field := by
+  unfold fieldIds? at listed
+  unfold referencesField
+  split at listed
+  · next origin =>
+      simp only [Option.some.injEq] at listed
+      subst listed
+      simp only [origin, Bool.or_false]
+      exact any_beq_eq_contains_map _ _ field
+  · simp only [reduceCtorEq] at listed
+
 namespace ValidationConditionLeaf
 
 /-- The fields the leaf reads, for the families that list them; `none` for the rest. -/
@@ -60,6 +81,7 @@ def fieldIds? : ValidationConditionLeaf model → Option (List FieldId)
   | .scalarTemporal comparison => comparison.fieldIds?
   | .indexedCustomFieldValidity leaf => some leaf.source.selection.fieldIds
   | .indexedStringPattern leaf => some leaf.selection.fieldIds
+  | .repetitionNotUnique source => source.fieldIds?
   | _ => none
 
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := by
@@ -76,6 +98,7 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) field
       AuthoredNumericExpr.anyAtom_eq_any_atoms, ← List.any_append]
     exact any_eq_of_fieldIdsOfAll? OrderedNumericValidationAtom.fieldIds?_agree listed field
   case scalarTemporal comparison => exact comparison.referencesField_eq_fieldIds listed field
+  case repetitionNotUnique source => exact source.referencesField_eq_fieldIds listed field
   all_goals subst listed
   case indexedCustomFieldValidity leaf => exact leaf.source.selection.referencesField_eq_fieldIds field
   case indexedStringPattern leaf => exact leaf.selection.referencesField_eq_fieldIds field
