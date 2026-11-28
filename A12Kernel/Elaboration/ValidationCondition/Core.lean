@@ -448,10 +448,10 @@ def ResolvedGroupListOperand.evalAddressedTally
             | some state => state.asGroupListPresence
             | none => .unavailable])
       | .checked document _ => do
-          let input ←
-            (document.groupPresenceInput reference.path context.outer
+          let state ←
+            (document.groupPresenceState reference.path context.outer
               .fullyRelevant false).mapError .group
-          pure (GroupListPresenceTally.ofStates [input.derive.asGroupListPresence])
+          pure (GroupListPresenceTally.ofStates [state.asGroupListPresence])
   | .starredGroup source => do
       let document := match context.input with
         | .legacy document _ => document
@@ -468,10 +468,10 @@ def ResolvedGroupListOperand.evalAddressedTally
             (source.inCapacityEnvironments document.source.toDocument context.outer)
               |>.mapError .addressing
           let states ← environments.mapM fun environment => do
-            let input ←
-              (document.groupPresenceInput source.groupPath environment
+            let state ←
+              (document.groupPresenceState source.groupPath environment
                 .fullyRelevant false).mapError .group
-            pure input.derive.asGroupListPresence
+            pure state.asGroupListPresence
           pure (GroupListPresenceTally.ofStates states)
 
 def ResolvedGroupListOperands.evalAddressedTally

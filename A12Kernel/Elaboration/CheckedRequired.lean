@@ -58,12 +58,11 @@ private def fieldNotFilledVerdict (cell : CheckedCell) : Verdict :=
   | .unknown _ | .poison _ => .unknown
 
 /-- The generated mandatory evaluations of one declaration under its requirement, one per instantiated
-in-capacity row of its own repeatable scope that the call's relevance covers. `rows` and `cells` are
-the call's group-presence slice. A requirement relative to a group gates the evaluation on that group's
-admitted content, as `GroupFilled(G) And FieldNotFilled(F)` does. -/
-@[no_expose] def requiredEvaluationsFor (checked : CheckedDocument model)
-    (relevance : ValidationRelevanceScope) (rows : List RowAddr)
-    (cells : List CheckedCellPlacement) (declaration : FlatFieldDecl)
+in-capacity row of its own repeatable scope that the call's relevance covers, a requirement relative to a
+group gated on the state `gate` reads for that group, as `GroupFilled(G) And FieldNotFilled(F)` does. -/
+@[no_expose] def requiredEvaluationsWith (checked : CheckedDocument model)
+    (relevance : ValidationRelevanceScope)
+    (gate : GroupPath → Env → Except CheckedGroupPresenceError GroupPresenceState) (declaration : FlatFieldDecl)
     (requirement : RequirednessScope) :
     Except CheckedRequiredError (List RequiredEvaluation) := do
   let environments ← if declaration.repeatableScope.isEmpty then pure [[]]
@@ -79,9 +78,40 @@ admitted content, as `GroupFilled(G) And FieldNotFilled(F)` does. -/
     match requirement with
     | .absolute => pure { address, verdict := target }
     | .relativeTo groupPath =>
-        let input ← model.groupPresenceInputFromSlice rows cells groupPath environment
-          (relevance.groupRelevance model groupPath environment) false |>.mapError .group
-        pure { address, verdict := input.derive.groupFilled.conj target }
+        let state ← gate groupPath environment |>.mapError .group
+        pure { address, verdict := state.groupFilled.conj target }
+
+/-- The group gate of a call whose group-presence slice is `rows` and `cells`. -/
+def requiredGate (model : FlatModel) (relevance : ValidationRelevanceScope) (rows : List RowAddr)
+    (cells : List CheckedCellPlacement) (groupPath : GroupPath) (environment : Env) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  (model.groupPresenceInputFromSlice rows cells groupPath environment
+    (relevance.groupRelevance model groupPath environment) false).map (·.derive)
+
+/-- `requiredGate` read from the slice summaries of `tables`: scanning the slice per evaluated row made a
+requirement relative to a group cost its rows times the group's cells. -/
+def requiredGateTabled (model : FlatModel) (relevance : ValidationRelevanceScope)
+    (tables : GroupPresenceTables model)
+    (groupPath : GroupPath) (environment : Env) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  model.groupPresenceStateFromTables tables groupPath environment
+    (relevance.groupRelevance model groupPath environment) false
+
+theorem requiredGateTabled_eq (model : FlatModel) (relevance : ValidationRelevanceScope)
+    (tables : GroupPresenceTables model) :
+    requiredGateTabled model relevance tables = requiredGate model relevance tables.rows tables.cells := by
+  funext groupPath environment
+  rw [requiredGateTabled, FlatModel.groupPresenceStateFromTables_eq, FlatModel.groupPresenceInputFromTables_eq]
+  rfl
+
+/-- The generated mandatory evaluations of one declaration under its requirement. `rows` and `cells` are
+the call's group-presence slice. -/
+def requiredEvaluationsFor (checked : CheckedDocument model)
+    (relevance : ValidationRelevanceScope) (rows : List RowAddr)
+    (cells : List CheckedCellPlacement) (declaration : FlatFieldDecl)
+    (requirement : RequirednessScope) :
+    Except CheckedRequiredError (List RequiredEvaluation) :=
+  checked.requiredEvaluationsWith relevance (requiredGate model relevance rows cells) declaration requirement
 
 /-- Every generated mandatory evaluation of one validation call, over the base checked cells.
 `rows` and `cells` are the call's group-presence slice: the whole document for full validation, the
@@ -96,6 +126,24 @@ def requiredEvaluations (checked : CheckedDocument model)
     | none => pure []
     | some requirement =>
         checked.requiredEvaluationsFor relevance rows cells declaration requirement
+
+/-- `requiredEvaluations` gated from the slice summaries of one set of tables over `rows` and `cells`. -/
+def requiredEvaluationsTabled (checked : CheckedDocument model)
+    (relevance : ValidationRelevanceScope) (rows : List RowAddr)
+    (cells : List CheckedCellPlacement) :
+    Except CheckedRequiredError (List RequiredEvaluation) :=
+  let gate := requiredGateTabled model relevance (.of model cells rows)
+  model.fields.flatMapM fun declaration => do
+    let scope ← model.requirednessScopeFor declaration |>.mapError .model
+    match scope with
+    | none => pure []
+    | some requirement => checked.requiredEvaluationsWith relevance gate declaration requirement
+
+@[csimp] theorem requiredEvaluations_eq_tabled : @requiredEvaluations = @requiredEvaluationsTabled := by
+  funext model checked relevance rows cells
+  unfold requiredEvaluations requiredEvaluationsTabled requiredEvaluationsFor
+  rw [requiredGateTabled_eq]
+  rfl
 
 /-- Full validation's generated mandatory evaluations. -/
 def fullRequiredEvaluations (checked : CheckedDocument model) :

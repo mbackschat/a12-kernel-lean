@@ -103,11 +103,11 @@ private def parallelGroupState (view : CheckedPartialPreliminary model)
     (row : ResolvedParallelIndexRow) (outer : Env) (reference : ResolvedGroupReference) :
     Except ParallelPresenceRuleEvaluationError GroupPresenceState := do
   match row.sideFor? reference.path with
-  | none => pure (← view.groupPresenceInput reference.path outer false |>.mapError .group).derive
+  | none => view.groupPresenceState reference.path outer false |>.mapError .group
   | some selected =>
       match selected.environment with
       | some environment =>
-          pure (← view.groupPresenceInput reference.path environment false |>.mapError .group).derive
+          view.groupPresenceState reference.path environment false |>.mapError .group
       | none =>
           let unavailable := selected.unavailableKey.isSome ||
             !view.missingParallelAvailable selected outer

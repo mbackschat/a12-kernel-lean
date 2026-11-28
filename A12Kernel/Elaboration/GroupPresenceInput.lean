@@ -103,7 +103,9 @@ Each slot of a table holds its entries grouped under their exact cut, so a read 
 filtering it. Filing only by slot, a read filtered the whole slot, which holds every cell below a group: rows
 reading their nonrepeatable parent's presence validated in 0.8, 8.5 and 129G instructions beyond the model's
 read at 256, 1024 and 4096 rows, and in 0.24, 0.73 and 2.8G filed by cut (a temporary scaling-guard phase,
-2026-11-28). -/
+2026-11-28). Each cut also holds the facts `ResolvedGroupPresenceInput.derive` reads from its cells, which
+`groupPresenceStateFromTables` returns: deriving the returned input still scanned the cells per read, and the
+same rows, measured alone, then cost 2.19 and 4.45G at 4096 and 8192 rows. -/
 
 /-- The slot key of a slice: a group path and an address prefix. -/
 def presenceKey (groupPath : GroupPath) (addressPrefix : List Nat) : Nat :=
@@ -169,35 +171,65 @@ def FlatModel.presenceRowPairs (model : FlatModel) (i j : Nat) (rows : List RowA
     | some group => some ((group.path.take i, row.path.take j), row)
     | none => none
 
-/-- `pairs i j` filed per pair of lengths below `depth` and `width`, each slot grouped by cut and each
-table built when first read. -/
-def presenceTablesOf (depth width slots : Nat) (pairs : Nat → Nat → List (PresenceCut × β)) :
-    Array (Array (Thunk (Array (List (PresenceCut × List β))))) :=
+/-- `pairs i j` filed per pair of lengths below `depth` and `width`, each slot grouped by cut, each cut's
+elements summarized once, and each table built when first read. -/
+def presenceTablesOf (depth width slots : Nat) (pairs : Nat → Nat → List (PresenceCut × β))
+    (summarize : List β → γ) : Array (Array (Thunk (Array (List (PresenceCut × γ))))) :=
   Array.ofFn (n := depth) fun i => Array.ofFn (n := width) fun j => Thunk.mk fun _ =>
-    (slotted slots (fun pair => presenceKey pair.1.1 pair.1.2) (pairs i j)).map groupedOf
+    (slotted slots (fun pair => presenceKey pair.1.1 pair.1.2) (pairs i j)).map fun slot =>
+      (groupedOf slot).map fun entry => (entry.1, summarize entry.2)
 
-/-- The slice filed under `cut` in a table of `presenceTablesOf`. -/
-def presenceSliceOf (tables : Array (Array (Thunk (Array (List (PresenceCut × List β))))))
-    (slots : Nat) (cut : PresenceCut) : List β :=
-  lookupGrouped cut ((((tables.getD cut.1.length #[]).getD cut.2.length (Thunk.pure #[])).get).getD
+/-- The summary filed under `key`, or `absent`. -/
+def lookupSummary [BEq κ] (key : κ) (absent : γ) : List (κ × γ) → γ
+  | [] => absent
+  | entry :: rest => if entry.1 == key then entry.2 else lookupSummary key absent rest
+
+theorem lookupSummary_map [BEq κ] (summarize : List β → γ) (key : κ) :
+    ∀ entries : List (κ × List β),
+      lookupSummary key (summarize []) (entries.map fun entry => (entry.1, summarize entry.2)) =
+        summarize (lookupGrouped key entries)
+  | [] => rfl
+  | entry :: rest => by
+      simp only [List.map_cons, lookupSummary, lookupGrouped]
+      split
+      · rfl
+      · exact lookupSummary_map summarize key rest
+
+/-- The summary filed under `cut` in a table of `presenceTablesOf`, or `absent`. -/
+def presenceSliceOf (tables : Array (Array (Thunk (Array (List (PresenceCut × γ))))))
+    (slots : Nat) (absent : γ) (cut : PresenceCut) : γ :=
+  lookupSummary cut absent ((((tables.getD cut.1.length #[]).getD cut.2.length (Thunk.pure #[])).get).getD
     (presenceKey cut.1 cut.2 % slots) [])
 
 theorem presenceSliceOf_eq {depth width slots : Nat} {pairs : Nat → Nat → List (PresenceCut × β)}
-    {cut : PresenceCut} (inDepth : cut.1.length < depth) (inWidth : cut.2.length < width) (positive : 0 < slots) :
-    presenceSliceOf (presenceTablesOf depth width slots pairs) slots cut =
-      ((pairs cut.1.length cut.2.length).filter (·.1 == cut)).map (·.2) := by
+    {summarize : List β → γ} {absent : γ} {cut : PresenceCut} (empty : absent = summarize [])
+    (inDepth : cut.1.length < depth) (inWidth : cut.2.length < width) (positive : 0 < slots) :
+    presenceSliceOf (presenceTablesOf depth width slots pairs summarize) slots absent cut =
+      summarize (((pairs cut.1.length cut.2.length).filter (·.1 == cut)).map (·.2)) := by
+  let summarized := fun (slot : List (PresenceCut × β)) =>
+    (groupedOf slot).map fun entry => (entry.1, summarize entry.2)
   have mapped : ∀ (xs : Array (List (PresenceCut × β))) (k : Nat),
-      (xs.map groupedOf).getD k [] = groupedOf (xs.getD k []) := by
+      (xs.map summarized).getD k [] = summarized (xs.getD k []) := by
     intro xs k
     simp only [Array.getD, Array.size_map]
-    split <;> simp [groupedOf]
-  have got : (((presenceTablesOf depth width slots pairs).getD cut.1.length #[]).getD cut.2.length
+    split <;> simp [summarized, groupedOf]
+  have got : (((presenceTablesOf depth width slots pairs summarize).getD cut.1.length #[]).getD cut.2.length
       (Thunk.pure #[])).get = (slotted slots (fun pair => presenceKey pair.1.1 pair.1.2)
-        (pairs cut.1.length cut.2.length)).map groupedOf := by
-    simp [presenceTablesOf, Array.getD, inDepth, inWidth, Thunk.get]
+        (pairs cut.1.length cut.2.length)).map summarized := by
+    simp [presenceTablesOf, Array.getD, inDepth, inWidth, Thunk.get, summarized]
   unfold presenceSliceOf
-  rw [got, mapped, lookupGrouped_groupedOf,
+  rw [got, mapped, empty, lookupSummary_map, lookupGrouped_groupedOf,
     slotted_filter _ _ _ positive (fun pair same => by rw [beq_iff_eq.mp same])]
+
+/-- A slice's cells with the two facts `ResolvedGroupPresenceInput.derive` reads from them, computed once. -/
+structure PresenceCells where
+  cells : List CheckedCell
+  admitsContent : Bool
+  hasError : Bool
+
+/-- `cells` summarized. -/
+def PresenceCells.of (cells : List CheckedCell) : PresenceCells :=
+  ⟨cells, cells.any CheckedCell.admitsGroupContent, cells.any CheckedCell.hasGroupError⟩
 
 /-- A document's cells and rows filed for group-presence slices. -/
 structure GroupPresenceTables (model : FlatModel) where
@@ -207,10 +239,13 @@ structure GroupPresenceTables (model : FlatModel) where
   width : Nat
   slots : Nat
   slots_pos : 0 < slots
-  cellTables : Array (Array (Thunk (Array (List (PresenceCut × List CheckedCell)))))
-  cellTables_eq : cellTables = presenceTablesOf depth width slots fun i j => model.presenceCellPairs i j cells
-  rowTables : Array (Array (Thunk (Array (List (PresenceCut × List RowAddr)))))
-  rowTables_eq : rowTables = presenceTablesOf depth width slots fun i j => model.presenceRowPairs i j rows
+  cellTables : Array (Array (Thunk (Array (List (PresenceCut × PresenceCells)))))
+  cellTables_eq : cellTables =
+    presenceTablesOf depth width slots (fun i j => model.presenceCellPairs i j cells) PresenceCells.of
+  /-- Whether a cut holds a row. -/
+  rowTables : Array (Array (Thunk (Array (List (PresenceCut × Bool)))))
+  rowTables_eq : rowTables =
+    presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows) fun rows => !rows.isEmpty
 
 /-- The tables over `cells` and `rows`, sized by the model's deepest group path and the deeper of its
 deepest repeatable scope and the rows' deepest address; a slice beyond them is scanned. Sized by the rows
@@ -223,10 +258,23 @@ def GroupPresenceTables.of (model : FlatModel) (cells : List CheckedCellPlacemen
   let width := rows.foldl (fun deepest row => max deepest row.path.length) scopeWidth + 1
   let slots := cells.length + rows.length + 1
   { cells, rows, depth, width, slots, slots_pos := by omega
-    cellTables := presenceTablesOf depth width slots fun i j => model.presenceCellPairs i j cells
+    cellTables := presenceTablesOf depth width slots (fun i j => model.presenceCellPairs i j cells) PresenceCells.of
     cellTables_eq := rfl
-    rowTables := presenceTablesOf depth width slots fun i j => model.presenceRowPairs i j rows
+    rowTables := presenceTablesOf depth width slots (fun i j => model.presenceRowPairs i j rows)
+      fun rows => !rows.isEmpty
     rowTables_eq := rfl }
+
+/-- Whether an address in `addresses` lies in the slice of `groupPath` at `addressPrefix`, as
+`groupPresenceInputFromSlice` decides it. -/
+def FlatModel.presenceSilentError (model : FlatModel) (groupPath : GroupPath) (addressPrefix : List Nat)
+    (addresses : List CellAddr) : Bool :=
+  addresses.any fun address =>
+    match model.lookupUniqueId address.field with
+    | .ok declaration =>
+        groupPath.isPrefixOf declaration.groupPath &&
+          addressPrefix.isPrefixOf address.path &&
+          model.addressOverLimit? declaration.repeatableScope address.path == some false
+    | .error _ => false
 
 /-- `groupPresenceInputFromSlice` over the tables' lists, its cells and rows read from the entry of the
 queried group path and address prefix. -/
@@ -242,18 +290,12 @@ def FlatModel.groupPresenceInputFromTables (model : FlatModel) (tables : GroupPr
     | .error error => .error error
     | .ok addressPrefix =>
         if groupPath.length < tables.depth ∧ addressPrefix.length < tables.width then
-          let silentError := silentErrorAddresses.any fun address =>
-            match model.lookupUniqueId address.field with
-            | .ok declaration =>
-                groupPath.isPrefixOf declaration.groupPath &&
-                  addressPrefix.isPrefixOf address.path &&
-                  model.addressOverLimit? declaration.repeatableScope address.path == some false
-            | .error _ => false
           .ok {
-            descendantCells := presenceSliceOf tables.cellTables tables.slots (groupPath, addressPrefix)
-            hasInstantiatedRow := !(presenceSliceOf tables.rowTables tables.slots (groupPath, addressPrefix)).isEmpty
+            descendantCells :=
+              (presenceSliceOf tables.cellTables tables.slots (PresenceCells.of []) (groupPath, addressPrefix)).cells
+            hasInstantiatedRow := presenceSliceOf tables.rowTables tables.slots false (groupPath, addressPrefix)
             structuralError
-            silentError
+            silentError := model.presenceSilentError groupPath addressPrefix silentErrorAddresses
             relevance
           }
         else
@@ -348,11 +390,58 @@ theorem FlatModel.groupPresenceInputFromTables_eq (model : FlatModel) (tables : 
         unfold groupPresenceInputFromSlice
         rename_i known
         simp only [known, scope]
-        rw [tables.cellTables_eq, presenceSliceOf_eq inTables.1 inTables.2 tables.slots_pos,
-          tables.rowTables_eq, presenceSliceOf_eq inTables.1 inTables.2 tables.slots_pos]
-        simp only
+        rw [tables.cellTables_eq, presenceSliceOf_eq rfl inTables.1 inTables.2 tables.slots_pos,
+          tables.rowTables_eq, presenceSliceOf_eq (absent := false)
+            (summarize := fun rows : List RowAddr => !rows.isEmpty) rfl inTables.1 inTables.2 tables.slots_pos]
+        simp only [PresenceCells.of]
         rw [cellPairs_slice, rowPairs_slice]
         simp only [Bool.false_eq_true, ite_false]
+        rfl
+      · rfl
+
+/-- `groupPresenceInputFromTables`' derived state, its cells' facts read from the slice's summary: deriving
+the input scanned the slice's cells once per read. -/
+def FlatModel.groupPresenceStateFromTables (model : FlatModel) (tables : GroupPresenceTables model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool)
+    (silentErrorAddresses : List CellAddr := []) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  if !model.hasGroupPath groupPath then
+    .error (.unknownGroup groupPath)
+  else
+    match CheckedDocument.resolveGroupPresenceScope model groupPath environment released with
+    | .error error => .error error
+    | .ok addressPrefix =>
+        if groupPath.length < tables.depth ∧ addressPrefix.length < tables.width then
+          let found := presenceSliceOf tables.cellTables tables.slots (PresenceCells.of []) (groupPath, addressPrefix)
+          .ok {
+            content := presenceSliceOf tables.rowTables tables.slots false (groupPath, addressPrefix) ||
+              found.admitsContent
+            erroneous := structuralError || model.presenceSilentError groupPath addressPrefix silentErrorAddresses ||
+              found.hasError
+            relevance
+          }
+        else
+          (model.groupPresenceInputFromSlice tables.rows tables.cells groupPath environment relevance structuralError
+            silentErrorAddresses released).map (·.derive)
+
+theorem FlatModel.groupPresenceStateFromTables_eq (model : FlatModel) (tables : GroupPresenceTables model)
+    (groupPath : GroupPath) (environment : Env) (relevance : GroupRelevance) (structuralError : Bool)
+    (silentErrorAddresses : List CellAddr) (released : List RepeatableLevel) :
+    model.groupPresenceStateFromTables tables groupPath environment relevance structuralError
+        silentErrorAddresses released =
+      (model.groupPresenceInputFromTables tables groupPath environment relevance structuralError
+        silentErrorAddresses released).map (·.derive) := by
+  unfold groupPresenceStateFromTables groupPresenceInputFromTables
+  split
+  · rfl
+  · cases CheckedDocument.resolveGroupPresenceScope model groupPath environment released with
+    | error error => rfl
+    | ok addressPrefix =>
+      dsimp only
+      split
+      · rename_i inTables
+        rw [tables.cellTables_eq, presenceSliceOf_eq rfl inTables.1 inTables.2 tables.slots_pos]
         rfl
       · rfl
 

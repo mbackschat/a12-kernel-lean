@@ -235,6 +235,24 @@ def groupPresenceInputTabled (view : CheckedPartialPreliminary model)
     view.presence.get.property.2]
   rfl
 
+/-- `groupPresenceInput`'s derived state: what every presence operator reads. -/
+def groupPresenceState (view : CheckedPartialPreliminary model)
+    (groupPath : GroupPath) (environment : Env) (structuralError : Bool) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  (view.groupPresenceInput groupPath environment structuralError).map (·.derive)
+
+/-- `groupPresenceState` read from the slice summaries of the view's tables. -/
+def groupPresenceStateTabled (view : CheckedPartialPreliminary model)
+    (groupPath : GroupPath) (environment : Env) (structuralError : Bool) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  model.groupPresenceStateFromTables view.presence.get.val groupPath environment
+    (view.relevance.groupRelevance model groupPath environment) structuralError view.silentlyUnavailable
+
+@[csimp] theorem groupPresenceState_eq_tabled : @groupPresenceState = @groupPresenceStateTabled := by
+  funext model view groupPath environment structuralError
+  unfold groupPresenceState groupPresenceStateTabled
+  rw [groupPresenceInput_eq_tabled, groupPresenceInputTabled, FlatModel.groupPresenceStateFromTables_eq]
+
 end CheckedPartialPreliminary
 
 namespace CheckedDocument

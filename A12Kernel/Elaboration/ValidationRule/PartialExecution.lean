@@ -52,7 +52,7 @@ def _root_.A12Kernel.ValidationCondition.evalPartialAddressedResult (condition :
   let isRelevant : FlatRelevance := fun field =>
     scope.coversField model field environment
   let resolveGroup (groupPath : GroupPath) (current : Env) :=
-    (preliminary.groupPresenceInput groupPath current false).mapError .group
+    (preliminary.groupPresenceState groupPath current false).mapError .group
   let liftLeafError : Sum CheckedAddressingError ScalarTemporalEvaluationFault →
       Sum (Sum OrdinaryRepeatableRuleEvaluationError ScalarTemporalEvaluationFault)
         ScalarTemporalEvaluationFault := fun

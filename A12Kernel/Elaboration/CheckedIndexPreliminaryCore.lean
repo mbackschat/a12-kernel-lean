@@ -354,7 +354,7 @@ passes only the cells of referenced fields here (fc1b-table-admission-2026-11-15
 `.indexRequired` cell annotation is the repeatable index
 arm's, applied here unchanged. `rows` and `cells` are the call's group-presence slice, as
 `requiredEvaluations` takes them; `selected` names the index fields the call checks. -/
-private def CheckedDocument.nonrepeatableIndexFindings (checked : CheckedDocument model)
+def CheckedDocument.nonrepeatableIndexFindings (checked : CheckedDocument model)
     (relevance : ValidationRelevanceScope) (rows : List RowAddr)
     (cells : List CheckedCellPlacement) (selected : FieldId → Bool := fun _ => true) :
     Except CheckedIndexPreliminaryError (List IndexPreliminaryFinding) :=
@@ -364,6 +364,28 @@ private def CheckedDocument.nonrepeatableIndexFindings (checked : CheckedDocumen
       (.relativeTo groupPath) |>.mapError .required
     pure ((RequiredEvaluation.mandatoryAddresses evaluations).map fun address =>
       { address, kind := .mandatory })
+
+/-- `nonrepeatableIndexFindings` gated from the slice summaries of one set of tables over `rows` and
+`cells`. -/
+def CheckedDocument.nonrepeatableIndexFindingsTabled (checked : CheckedDocument model)
+    (relevance : ValidationRelevanceScope) (rows : List RowAddr)
+    (cells : List CheckedCellPlacement) (selected : FieldId → Bool := fun _ => true) :
+    Except CheckedIndexPreliminaryError (List IndexPreliminaryFinding) :=
+  let gate := CheckedDocument.requiredGateTabled model relevance (.of model cells rows)
+  (model.nonrepeatableIndexFields.filter (selected ·.2)).flatMapM fun (groupPath, field) => do
+    let declaration ← model.lookupUniqueId field |>.mapError .model
+    let evaluations ← checked.requiredEvaluationsWith relevance gate declaration
+      (.relativeTo groupPath) |>.mapError .required
+    pure ((RequiredEvaluation.mandatoryAddresses evaluations).map fun address =>
+      { address, kind := .mandatory })
+
+@[csimp] theorem CheckedDocument.nonrepeatableIndexFindings_eq_tabled :
+    @CheckedDocument.nonrepeatableIndexFindings = @CheckedDocument.nonrepeatableIndexFindingsTabled := by
+  funext model checked relevance rows cells selected
+  unfold CheckedDocument.nonrepeatableIndexFindings CheckedDocument.nonrepeatableIndexFindingsTabled
+    CheckedDocument.requiredEvaluationsFor
+  rw [CheckedDocument.requiredGateTabled_eq]
+  rfl
 
 namespace CheckedIndexPreliminary
 
@@ -494,6 +516,26 @@ def groupPresenceInputTabled (preliminary : CheckedIndexPreliminary model)
   rw [groupPresenceInputTabled, FlatModel.groupPresenceInputFromTables_eq, preliminary.presence.get.property.1,
     preliminary.presence.get.property.2]
   rfl
+
+/-- `groupPresenceInput`'s derived state: what every presence operator reads. -/
+def groupPresenceState (preliminary : CheckedIndexPreliminary model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  (preliminary.groupPresenceInput groupPath environment relevance structuralError released).map (·.derive)
+
+/-- `groupPresenceState` read from the slice summaries of the preliminary's tables. -/
+def groupPresenceStateTabled (preliminary : CheckedIndexPreliminary model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  model.groupPresenceStateFromTables preliminary.presence.get.val groupPath environment relevance
+    structuralError (released := released)
+
+@[csimp] theorem groupPresenceState_eq_tabled : @groupPresenceState = @groupPresenceStateTabled := by
+  funext model preliminary groupPath environment relevance structuralError released
+  unfold groupPresenceState groupPresenceStateTabled
+  rw [groupPresenceInput_eq_tabled, groupPresenceInputTabled, FlatModel.groupPresenceStateFromTables_eq]
 
 end CheckedIndexPreliminary
 

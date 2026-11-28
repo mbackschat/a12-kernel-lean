@@ -51,7 +51,7 @@ private def declaredCoordinates : List StarAxis → Option (List Env)
 
 /-- The group-presence query a partial walk reads, answered by the call's relevance-selected slice. -/
 abbrev PartialGroupResolver :=
-  GroupPath → Env → Except CheckedAddressingError ResolvedGroupPresenceInput
+  GroupPath → Env → Except CheckedAddressingError GroupPresenceState
 
 /-- Run the walk over one counted group. `bound` fixes the levels the enclosing evaluation binds,
     `reopened` lists the levels the operand walks, and `held` the instantiated in-capacity instances.
@@ -69,7 +69,7 @@ private def walkGroupCount (model : FlatModel) (scope : ValidationRelevanceScope
     | coordinate :: remaining => do
         let environment := bound ++ coordinate
         if held.contains environment then
-          let state := (← resolveGroup groupPath environment).derive
+          let state ← resolveGroup groupPath environment
           if isFirst && !state.decidesPartialCount then return none
           match state.asGroupListPresence with
           | .unavailable => return none
@@ -125,7 +125,7 @@ def evaluatePartial (operands : List (CheckedGroupCountOperand model))
     Except CheckedAddressingError PartialValidationFilledGroupCountResult :=
   evaluatePartialWith operands preliminary.relevance
     (fun groupPath environment =>
-      (preliminary.groupPresenceInput groupPath environment false).mapError .group)
+      (preliminary.groupPresenceState groupPath environment false).mapError .group)
     preliminary.index.base.source.toDocument outer
 
 end CheckedGroupCountOperand

@@ -43,8 +43,7 @@ def validationGroupStates (source : CheckedKeyedEntityExtent model) (document : 
   | .value environment =>
       let rows ← source.groupEnvironments document.source.toDocument environment
       some <$> rows.mapM fun row => do
-        let input ← document.groupPresenceInput source.groupPath row .fullyRelevant false |>.mapError .group
-        pure input.derive
+        document.groupPresenceState source.groupPath row .fullyRelevant false |>.mapError .group
 
 def validationGroupPresence (source : CheckedKeyedEntityExtent model) (operator : GroupPresenceOperator)
     (document : CheckedDocument model) (outer : Env)
@@ -73,8 +72,7 @@ def partialGroupState (source : CheckedKeyedEntityExtent model)
         content := false, erroneous := false
         relevance := if complete then .fullyRelevant else .partlyRelevant })
   | some (.value environment) =>
-      let input ← view.groupPresenceInput source.groupPath environment false |>.mapError .group
-      pure (some input.derive)
+      some <$> (view.groupPresenceState source.groupPath environment false |>.mapError .group)
 
 /-- Key-only coverage can establish filledness but cannot establish empty descendants. -/
 def partialGroupPresence (source : CheckedKeyedEntityExtent model) (operator : GroupPresenceOperator)

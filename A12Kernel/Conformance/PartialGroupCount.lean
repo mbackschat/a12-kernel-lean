@@ -115,7 +115,7 @@ private def sealRule (capacity : Nat) (fault : Fault) (entities : List RelevantE
   let result ← comparison.core.evalAddressedPartial? context preliminary.relevance
     (fun field => preliminary.relevance.coversField (model capacity) field [])
     fun groupPath environment =>
-      (preliminary.groupPresenceInput groupPath environment false).mapError .group
+      (preliminary.groupPresenceState groupPath environment false).mapError .group
   match ← result.toOption with
   | .fired _ => pure (some true)
   | .notFired => pure (some false)

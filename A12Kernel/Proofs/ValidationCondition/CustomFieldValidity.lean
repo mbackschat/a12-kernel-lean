@@ -77,7 +77,7 @@ theorem validationConditionLeaf_customFieldValidity_partialUncovered
     (scope : ValidationRelevanceScope) (isRelevant : FlatRelevance)
     (resolveGroup :
       GroupPath → Env →
-        Except CheckedAddressingError ResolvedGroupPresenceInput)
+        Except CheckedAddressingError GroupPresenceState)
     (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult)
     (relevant : isRelevant leaf.operand.source = true)
     (uncovered :
@@ -96,7 +96,7 @@ theorem validationConditionLeaf_customFieldValidity_partialCoveredAgrees
     (scope : ValidationRelevanceScope) (isRelevant : FlatRelevance)
     (resolveGroup :
       GroupPath → Env →
-        Except CheckedAddressingError ResolvedGroupPresenceInput)
+        Except CheckedAddressingError GroupPresenceState)
     (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult)
     (cell : CheckedCell)
     (relevant : isRelevant leaf.operand.source = true)

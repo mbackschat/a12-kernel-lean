@@ -62,10 +62,10 @@ theorem resolvedGroupListOperand_starredGroupPresence_checked
           (source.inCapacityEnvironments document.source.toDocument outer)
             |>.mapError CheckedAddressingError.addressing
         let states ← environments.mapM fun environment => do
-          let input ←
-            (document.groupPresenceInput source.groupPath environment
+          let state ←
+            (document.groupPresenceState source.groupPath environment
               .fullyRelevant false).mapError CheckedAddressingError.group
-          pure input.derive.asGroupListPresence
+          pure state.asGroupListPresence
         pure (GroupListPresenceTally.ofStates states)) := by
   rfl
 

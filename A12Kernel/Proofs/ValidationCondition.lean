@@ -323,7 +323,7 @@ theorem validationCondition_groupPresence_evalAddressed_checked
     simp [ValidationCondition.groupPresence, ValidationCondition.evalAddressed,
       ValidationCondition.evalWithTemporalResult, ValidationCondition.addressedValueFailure?,
       ValidationConditionLeaf.evalAddressed, AddressedValidationEvaluationContext.groupPresenceReleased,
-      h, Except.mapError, Except.map, bind, Except.bind, pure, Except.pure]
+      CheckedDocument.groupPresenceState, h, Except.mapError, Except.map, bind, Except.bind, pure, Except.pure]
 
 
 /-- A structural group-slice failure remains in the addressed error channel and cannot become semantic UNKNOWN. -/
@@ -361,14 +361,14 @@ theorem validationConditionLeaf_groupPresence_partialDelegates
     (scope : ValidationRelevanceScope) (isRelevant : FlatRelevance)
     (resolveGroup :
       GroupPath → Env →
-        Except CheckedAddressingError ResolvedGroupPresenceInput)
+        Except CheckedAddressingError GroupPresenceState)
     (result? : Option RepetitionNotUniqueResult) :
     (ValidationConditionLeaf.groupPresence (model := model)
       operator reference).evalAddressedPartial?
         context scope isRelevant resolveGroup result? =
       some (do
-        let input ← resolveGroup reference.path context.outer
-        pure (operator.eval input.derive)) := by
+        let state ← resolveGroup reference.path context.outer
+        pure (operator.eval state)) := by
   rfl
 
 /-- An ordinary repeatable presence leaf always requires the addressed evaluator; selecting the scalar entry point cannot silently substitute UNKNOWN. -/
@@ -496,7 +496,7 @@ theorem validationConditionLeaf_repetitionNotUnique_partialResult
     (isRelevant : FlatRelevance)
     (resolveGroup :
       GroupPath → Env →
-        Except CheckedAddressingError ResolvedGroupPresenceInput)
+        Except CheckedAddressingError GroupPresenceState)
     (result? : Option RepetitionNotUniqueResult) :
     (ValidationConditionLeaf.repetitionNotUnique source).evalAddressedPartial?
         context scope isRelevant resolveGroup result? =

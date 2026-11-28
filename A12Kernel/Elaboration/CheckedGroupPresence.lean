@@ -81,6 +81,33 @@ def groupPresenceInputTabled (checked : CheckedDocument model)
     rfl
   · rfl
 
+/-- `groupPresenceInput`'s derived state: what every presence operator reads. -/
+def groupPresenceState (checked : CheckedDocument model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  (checked.groupPresenceInput groupPath environment relevance structuralError released).map (·.derive)
+
+/-- `groupPresenceState` read from the slice summaries of the document's tables when it holds them. -/
+def groupPresenceStateTabled (checked : CheckedDocument model)
+    (groupPath : GroupPath) (environment : Env)
+    (relevance : GroupRelevance) (structuralError : Bool) (released : List RepeatableLevel := []) :
+    Except CheckedGroupPresenceError GroupPresenceState :=
+  match checked.presence with
+  | some tables => model.groupPresenceStateFromTables tables.get.val groupPath environment relevance
+      structuralError (released := released)
+  | none => (checked.groupPresenceInputFromCells checked.checkedCells groupPath environment
+      relevance structuralError released).map (·.derive)
+
+@[csimp] theorem groupPresenceState_eq_tabled : @groupPresenceState = @groupPresenceStateTabled := by
+  funext model checked groupPath environment relevance structuralError released
+  unfold groupPresenceState groupPresenceStateTabled
+  rw [groupPresenceInput_eq_tabled]
+  unfold groupPresenceInputTabled
+  split
+  · rw [FlatModel.groupPresenceStateFromTables_eq]
+  · rfl
+
 end CheckedDocument
 
 end A12Kernel

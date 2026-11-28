@@ -244,7 +244,7 @@ private def partialStarredGroupStates (operator : StarredGroupFillQuantifier)
   if operator == .atLeastOneGroupFilled then
     let held ← path.inCapacityEnvironments document outer |>.mapError .addressing
     for environment in held do
-      if (← resolveGroup groupPath environment).derive.asGroupListPresence == .filled then
+      if (← resolveGroup groupPath environment).asGroupListPresence == .filled then
         return [.filled]
     return []
   let bound ← path.boundEnvironment outer |>.mapError .addressing
@@ -252,7 +252,7 @@ private def partialStarredGroupStates (operator : StarredGroupFillQuantifier)
   let rec allEmpty (axes : List StarAxis) (environment : Env) :
       Except CheckedAddressingError Bool := do
     match axes with
-    | [] => pure ((← resolveGroup groupPath environment).derive.asGroupListPresence == .empty)
+    | [] => pure ((← resolveGroup groupPath environment).asGroupListPresence == .empty)
     | axis :: remaining =>
         let some capacity := axis.repeatability | return false
         for coordinate in [:capacity] do
@@ -320,7 +320,7 @@ groups share the scalar state query; selected stars retain the lower declared ex
             let state ← source.partialGroupState checked scope context.outer context.readPartialCell
             pure [state.map GroupPresenceState.asGroupListPresence |>.getD .unavailable]
   | .group reference => some fun () => do
-      pure [(← resolveGroup reference.path context.outer).derive.asGroupListPresence]
+      pure [(← resolveGroup reference.path context.outer).asGroupListPresence]
   | .starredGroup source => do
       let selected ← operator.toStarredGroupFillQuantifier?
       pure fun () => partialStarredGroupStates selected source.path source.group.path document context.outer resolveGroup
@@ -364,7 +364,7 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
     (isRelevant : FlatRelevance)
     (resolveGroup :
       GroupPath → Env →
-        Except CheckedAddressingError ResolvedGroupPresenceInput)
+        Except CheckedAddressingError GroupPresenceState)
     (repetitionNotUniqueResult? : Option RepetitionNotUniqueResult) :
     ValidationConditionLeaf model →
       Option (Except CheckedAddressingError Verdict)
@@ -471,8 +471,8 @@ spec/10 §5). The two passes retain the Kernel's reached-read order. -/
       comparison.toOrdered.evalAddressedPartial? context scope isRelevant resolveGroup
   | .groupPresence operator reference =>
       some do
-        let input ← resolveGroup reference.path context.outer
-        pure (operator.eval input.derive)
+        let state ← resolveGroup reference.path context.outer
+        pure (operator.eval state)
   | .groupList operator operands =>
       do
         let readers ← operands.mapM (partialGroupOperandStates? operator context scope isRelevant resolveGroup)
@@ -575,10 +575,10 @@ def evalFirstFilledComparisonAddressedResult (context : AddressedValidationEvalu
             .groupPresence operator reference
           pure (leaf.evalSelected context.scalar context.directRelevant)
       | .checked document _ | .partialView document _ => do
-          let input ←
-            (document.groupPresenceInput reference.path context.outer
+          let state ←
+            (document.groupPresenceState reference.path context.outer
               .fullyRelevant false (context.groupPresenceReleased reference.path)).mapError .group
-          pure (operator.eval input.derive)
+          pure (operator.eval state)
   | .keyedGroupPresence operator source => do
       let checked : (document : CheckedDocument model) × SelectedIndexPreliminaries document ←
         match context.input with

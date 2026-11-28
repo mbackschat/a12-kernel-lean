@@ -139,7 +139,7 @@ private def partialOutcomeOf (operator : GroupFillQuantifier)
       input := .legacy (document rows) (fun _ field => scalar.read field)
     } scope (fun _ => true)
       (fun path environment =>
-        (preliminary.groupPresenceInput path environment false).mapError .group) none
+        (preliminary.groupPresenceState path environment false).mapError .group) none
   result.toOption
 
 private def countResultOf (source : SurfaceStarGroupPath) (rows : List RowAddr)

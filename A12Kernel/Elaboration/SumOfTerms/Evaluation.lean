@@ -148,7 +148,7 @@ leaves unavailable surfaces as `partialUnavailable`. The caller has applied the 
         checked.source.path.reopenedScope outer || !outside.all isRelevant then
     return none
   let first ← checked.firstInstance outer
-  if (← resolveGroup checked.source.group.path first).derive.erroneous then return none
+  if (← resolveGroup checked.source.group.path first).erroneous then return none
   let topology ← (checked.source.path.resolveInCapacity document.source.toDocument outer).mapError
     .addressing
   let context := { document.resolvingCorrelationContextWithRead document.readDeclared world with read }

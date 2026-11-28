@@ -455,9 +455,8 @@ private def groupState (pair : CheckedParallelFieldPair model) (row : ResolvedPa
       if pair.errorGroup == some reference.path && pair.placeholderLevel?.isSome then
         return { content := false, erroneous := false, relevance := .fullyRelevant }
       let released := if pair.errorGroup == some reference.path then pair.pinnedLevel?.toList else []
-      let input ← preliminary.groupPresenceInput reference.path environment .fullyRelevant false released
+      preliminary.groupPresenceState reference.path environment .fullyRelevant false released
         |>.mapError .group
-      pure input.derive
   | none =>
       pure {
         content := false

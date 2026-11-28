@@ -301,9 +301,9 @@ private def readValidationGroupCountOperands
         | .fixed reference =>
             match context.input with
             | .checked checked _ => do
-                let state ← (checked.groupPresenceInput reference.path context.outer
+                let state ← (checked.groupPresenceState reference.path context.outer
                   .fullyRelevant false).mapError .group
-                pure (some [.fixed state.derive])
+                pure (some [.fixed state])
             | .legacy _ _ | .partialView _ _ =>
                 pure ((context.scalar.groups reference.path).map ([.fixed ·]))
         | .starred source =>
@@ -317,10 +317,10 @@ private def readValidationGroupCountOperands
                   (source.inCapacityEnvironments document context.outer).mapError
                     CheckedAddressingError.addressing
                 let states ← environments.mapM fun environment => do
-                  let input ←
-                    (checked.groupPresenceInput source.groupPath environment
+                  let state ←
+                    (checked.groupPresenceState source.groupPath environment
                       .fullyRelevant false).mapError .group
-                  pure (ValidationGroupCountOperand.fixed input.derive)
+                  pure (ValidationGroupCountOperand.fixed state)
                 pure (some states)
             | .legacy _ _ | .partialView _ _ =>
                 .error (.checkedDocumentRequired source.groupPath)
@@ -364,11 +364,11 @@ private def resolveAddressedWith (filtered : FilteredShiftAmountReader model)
         match source, context.input with
         | .filledGroupCount groups, .checked document _ => do
             let states ← groups.mapM fun reference =>
-              (document.groupPresenceInput reference.path context.outer
+              (document.groupPresenceState reference.path context.outer
                 .fullyRelevant false).mapError .group
             let resolvedGroups : GroupPresenceContext := fun path =>
               (groups.zip states).find? (fun entry => entry.1.path == path)
-                |>.map (fun entry => entry.2.derive)
+                |>.map (fun entry => entry.2)
             pure ({ context.scalar with groups := resolvedGroups }
               |>.resolveNumericValidationAtom source)
         | _, _ => resolveAddressedOrdinary source context
