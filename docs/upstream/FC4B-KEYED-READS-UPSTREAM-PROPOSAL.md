@@ -21,7 +21,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the pointers deciding where this is shorter:
 - `FieldFilled(/P/R/I/F For k)` and `FieldNotFilled(/P/R/I/F For k)`, declared in `R` with `I` nominated, select among the rows of `I` below the firing row of `R` only; no such row keyed `k` is a clean no-match.
 - `NumberOfFilledFields(/P/R/I*/F For k)` compared by `<` or `>` with a Number literal, declared in `P` with `R` nominated, counts the rows of `I` below the row of `R` keyed `k` only.
-- Any other keyed read in a nested model, a second nomination beside one, and every shape `nominations` keeps refused keep `nestedRepetition`.
+- Any other keyed read in a nested model, a keyed read beside a second nomination or over a spelled one, and every other shape `nominations` keeps refused keep `nestedRepetition`.
 - Measured: only `NKRead`, its removals and `NKOuter`, Enumeration keys and literal keys, as the contract's `measured` states; every other new model is assumed alike, **unverified**; a fillability call over a new model keeps `nestedRepetition`.
 
 ## Responsibilities
@@ -67,11 +67,11 @@ In short, the pointers deciding where this is shorter:
    - Encoding: `inner presence` selecting among the rows of `I` below every row of `R`: killed by `NKRead`, whose `O` row holding `M` then reads the other row's `A`.
    - Encoding: `inner presence` selecting among the rows of `I` below the first row of `R`: killed by `NKRead`, the first `O` row holding `A` and the second `M`.
    - Encoding: `outer count` counting the rows of `I` below every row of `R`, the key ignored: killed by `NKOuter`, whose `NoB` then counts the rows below the row keyed `A`.
+   - Explanation's constraint classification: `NKRead`'s index declaration classified as removable: killed by `NKRead`'s explanation, which lists it as fixed by admission.
 
    No gate-1 answer need separate these generator seams, and gate 2 catches a generator mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - `outer count` selecting a row of `R` by position rather than key, which a witness ordering the keys as the position expects satisfies;
    - a String or Number key, a Number field `F`, `FieldFilled` in `inner presence`, a count whose key matches no row, and a new model of an arrangement FC4's `fragment` refuses;
-   - `NKRead`'s index declaration classified as removable;
    - every shape the contract's `refused` keeps, the fillability call over a new model, the partial refusal a new model now draws, a later refusal now answering one, and Q3 over one.
 
 ## Handback
@@ -87,10 +87,10 @@ The handback names the committed a12-dmkits revision and the one command that ru
   - a `--field` call and a `--group` call over a new model, each drawing `nestedRepetition` for its original answer and every goal answer;
   - a partial call over a new model, drawing `partialOutsideFragment` where no earlier refusal precedes it;
   - Q3 over a new model, still refused;
-- whether the 31.3.1 model check refuses the removal of `NKRead`'s and `NKOuter`'s index declarations with `MVK_NO_INDEX_FIELD`, as Lean's does;
+- whether the 31.3.1 model check refuses the removal of `NKRead`'s and `NKOuter`'s index declarations with `MVK_NO_INDEX_FIELD`, as Lean's model check reads, **unverified**;
 - a public API change as an observation;
 - any semantic disagreement as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
 
 ## Excluded
 
-Everything the contract's `refused` keeps: keyed reads outside its two positions, field keys, a second nomination beside a keyed read, touching rules beside a nomination, and every construct FC4b's `computations` and `filters` own; fillability calls over a new model, which FC4b's `goals` owns; Q3 over a nested model; certified UNSAT.
+Everything the contract's `refused` keeps: keyed reads outside its two positions, field keys, a second nomination or a spelled one beside a keyed read, touching rules beside a nomination, and every construct FC4b's `computations` and `filters` own; fillability calls over a new model, which FC4b's `goals` owns; Q3 over a nested model; certified UNSAT.
