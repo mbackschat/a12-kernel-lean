@@ -19,8 +19,10 @@ code the computation's name:
 | `NCBind` | `CComp` computes the inner `C` as `[/P/O/K]`, reading its own `O` row's `K`; `Match` asks `C` equal the inner `X`, which only holds 1, `KUniq` distinct `K`s, `HaveC` a filled `C` under each `O` row with `T`, `Two` two such rows | none; an account reading the first `O` row's `K` accepts `firstK` |
 | `NCSum` | `SComp` computes the outer `S` as `Sum(/P/O/I*/N)` over its own `O` row's inner rows; `Eq3` asks `S` 3 at each `O` row with `T`, `Two` two such rows, `Total` a document sum of at most 5 | none; an account summing the whole document accepts `split` |
 
-Each single-removal model, the computation's included, accepts a listed document, so each model's members
-form an irreducible explanation with the computation among them. Every row agrees with the Kernel on its
+Each single-removal model, the computation's included, accepts a listed document. `NCBind` also rests on
+two Number bounds, `X`'s `maxValue` and `K`'s `minValue`: the [bounds capture](../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/MANIFEST.sha256) shows each
+removal accepting a document `NCBind` rejects, `xTwo` an `X` of 2 and `kZero` a `K` of 0 beside an empty `X`,
+so `NCBind`'s irreducible explanation holds its five elements and those two bounds, and `NCSum`'s its four. Every row agrees with the Kernel on its
 codes through the Lean document route, both strategies agreeing. -/
 
 namespace A12Kernel.Dm.NestedComputationSampleControlLocks
@@ -99,6 +101,30 @@ example : accepted = some [
     ("NCSum-noEq3", ["sUnfilled"]),
     ("NCSum-noTwo", ["oneO"]),
     ("NCSum-noTotal", ["each3"])] := by
+  native_decide
+
+private def bounds : List (String × Capture) := [
+  ("NCBind",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/NCBind.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/request-NCBind.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/artifact-NCBind.json" }),
+  ("NCBind-noXmax",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/NCBind-noXmax.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/request-NCBind-noXmax.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/artifact-NCBind-noXmax.json" }),
+  ("NCBind-noKmin",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/NCBind-noKmin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/request-NCBind-noKmin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/artifact-NCBind-noKmin.json" })]
+
+/-- The bound removals: every row agrees with the Kernel, `NCBind` rejects both documents and each removal
+accepts its own. -/
+example : (bounds.mapM fun (name, capture) => (codeRows capture).map fun rs =>
+    (name, rs.all (fun (_, k, l) => k == l), rs.filterMap fun (row, codes, _) =>
+      if codes.isEmpty then some row else none)) = some [
+    ("NCBind", true, []),
+    ("NCBind-noXmax", true, ["xTwo"]),
+    ("NCBind-noKmin", true, ["kZero"])] := by
   native_decide
 
 end A12Kernel.Dm.NestedComputationSampleControlLocks
