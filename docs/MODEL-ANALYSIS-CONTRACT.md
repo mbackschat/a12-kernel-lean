@@ -29,6 +29,12 @@
   - `test-data-v17`: [FC3c second index nominations](#fc3c-index-second).
   - `test-data-v18`: [FC3c keyed joins](#fc3c-index-joins).
   - `test-data-v19`: [FC3c index on a repeatable root](#fc3c-index-root).
+  - `test-data-v20`: [FC3c nominations at any depth](#fc3c-index-depth).
+  - `test-data-v21`: [FC3c index key kinds](#fc3c-index-kinds).
+  - `test-data-v22`: [FC3c keyed joins over comparisons and further key kinds](#fc3c-index-joins-wide).
+  - `test-data-v23`: [FC3c keyed reads over further key kinds](#fc3c-keyed-kinds).
+  - `test-data-v24`: [FC3c keyed value comparisons and group presences over further key kinds](#fc3c-keyed-kind-leaves).
+  - `test-data-v25`: [FC3c keyed reads by a coinciding Date key](#fc3c-keyed-coinciding).
 
 <a id="q2-generate-test-data"></a>
 ## Q2 accepted samples: `model generate-test-data`
