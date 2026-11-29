@@ -12,7 +12,7 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a root Date copy guarded by a Date comparison, one by a String first filled value's and one by a keyed group's presence, a filtered root Date maximum, Number first filled value plus one, a day difference plus one, a filtered shift's year plus one, a filtered `SumOfTerms`, a `SumOfProducts` and a starred group count each plus one, one filtered by a keyed group's subgroup presence, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count, Boolean count or distinct Date count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
+unfiltered and filtered, a root chain step reading the previous block's, a root chain authored backwards, a root computation guarded by a group's presence, a root Date copy guarded by a Date comparison, one by a String first filled value's and one by a keyed group's presence, a filtered root Date maximum, Number first filled value plus one, a day difference plus one, a filtered shift's year plus one, a filtered `SumOfTerms`, a `SumOfProducts` and a starred group count each plus one, one filtered by a keyed group's subgroup presence, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count, Boolean count or distinct Date count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
 starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness, a value uniqueness, a filtered `SumOfTerms`, a starred group count and a filtered Date maximum, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -156,9 +156,16 @@ private def modelOf (elements : List Json) : String :=
         ("name", "P"), ("Group", Json.mkObj [("repeatability", (1 : Nat)),
           ("elements", Json.arr elements.toArray)])]])])])]).compress
 
+/-- A root chain authored backwards, each step before the step it reads: an order-dependent pass would take
+one round per step. -/
+private def backwardChain (size : Nat) : List Json :=
+  (List.range size).reverse.flatMap fun i =>
+    let previous := if i == 0 then "[A]" else s!"[D{i}]"
+    [field "/P" s!"D{i + 1}", computation "/P" s!"D{i + 1}Comp" s!"D{i + 1}" [(none, s!"{previous} + 1")]]
+
 /-- The model of `size` blocks, as model JSON text. -/
 def modelText (size : Nat) : String :=
-  modelOf (field "/P" "A" :: (List.range size).flatMap (block ·.succ))
+  modelOf (field "/P" "A" :: (List.range size).flatMap (block ·.succ) ++ backwardChain size)
 
 /-- A document filling every block's repeatable groups with two rows: the filter keeps one of the first group's,
 and the parallel rule fires on one of the keyed pairs. -/
