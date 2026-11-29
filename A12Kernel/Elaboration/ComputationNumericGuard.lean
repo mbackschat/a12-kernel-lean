@@ -128,7 +128,7 @@ theorem any_requiresProducer_eq_optionalProducerIds {guard : Option (CheckedComp
 among them (`ComputationConditionOf.producerCandidatesWith?`). -/
 def producerCandidates? (condition : CheckedComputationCondition model) : Option (List FieldId) :=
   ComputationConditionOf.producerCandidatesWith? CheckedNumericComputationAtom.producerIds?
-    CheckedComputationPredicate.producerIds? condition
+    CheckedComputationPredicate.producerCandidates? condition
 
 /-- The producer candidates of an optional guard, none when absent. -/
 def optionalProducerCandidates? : Option (CheckedComputationCondition model) → Option (List FieldId)
@@ -147,7 +147,7 @@ theorem contains_of_any_requiresProducer {guard : Option (CheckedComputationCond
         (fun _ _ atomListed field =>
           CheckedNumericComputationAtom.requiresProducer_eq_producerIds atomListed consumer field producerProtected)
         (fun _ _ predicateListed field =>
-          CheckedComputationPredicate.requiresProducer_eq_producerIds predicateListed consumer field producerProtected)
+          CheckedComputationPredicate.contains_of_requiresProducer predicateListed consumer field producerProtected)
         condition listed consumer producer producerProtected required
 
 def rowBoundBool (condition : CheckedComputationCondition model) (scope : List RepeatableLevel) : Bool :=

@@ -299,7 +299,7 @@ theorem requiresProducerWith_eq_producerIds {references : Atom → FieldId → B
       rw [requiresProducerWith, leftIH leftListed, rightIH rightListed, List.contains_append]
 
 /-- Fields that include every producer `requiresProducerWith` requires under any protection: a presence
-test's members, whether its protection then requires them or not. A plan that tested every target against
+test's members, whether its protection then requires them or not, and each predicate's bound. A plan that tested every target against
 a step guarded by such a test grew with the model's size cubed (scaling guard, 2026-11-29). -/
 def producerCandidatesWith? (atomIds? : Atom → Option (List FieldId)) (predicateIds? : Predicate → Option (List FieldId)) :
     ComputationConditionOf Atom Predicate → Option (List FieldId)
@@ -311,7 +311,9 @@ def producerCandidatesWith? (atomIds? : Atom → Option (List FieldId)) (predica
 theorem contains_of_requiresProducerWith {references : Atom → FieldId → Bool}
     {atomIds? : Atom → Option (List FieldId)} {predicateReferences : Predicate → FieldId → Bool}
     {predicateIds? : Predicate → Option (List FieldId)}
-    (atomAgree : FieldIdsAgree references atomIds?) (predicateAgree : FieldIdsAgree predicateReferences predicateIds?)
+    (atomAgree : FieldIdsAgree references atomIds?)
+    (predicateBound : ∀ predicate ids, predicateIds? predicate = some ids →
+      ∀ field, predicateReferences predicate field = true → ids.contains field = true)
     (condition : ComputationConditionOf Atom Predicate) {ids : List FieldId}
     (listed : condition.producerCandidatesWith? atomIds? predicateIds? = some ids) (consumer producer : FieldId)
     (producerProtected : ResolvedGroupReference → Bool)
@@ -327,9 +329,18 @@ theorem contains_of_requiresProducerWith {references : Atom → FieldId → Bool
             Bool.false_or] at required
           exact required
         · rfl
+      case predicate source => exact predicateBound source ids listed producer required
+      -- No other leaf lists through `predicateIds?`, so a predicate list listing none agrees vacuously.
       all_goals
-        rw [← fieldIdsWith?_agree atomAgree predicateAgree (.leaf _) ids listed producer]
-        exact required
+        have agree := fieldIdsWith?_agree (predicateReferences := predicateReferences) (predicateIds? := fun _ => none)
+          atomAgree (fun _ _ unlisted => by cases unlisted)
+      case fieldFilled field => exact (agree (.leaf (.fieldFilled field)) ids listed producer).symm.trans required
+      case fieldNotFilled field => exact (agree (.leaf (.fieldNotFilled field)) ids listed producer).symm.trans required
+      case fieldFill operator sources =>
+        exact (agree (.leaf (.fieldFill operator sources)) ids listed producer).symm.trans required
+      case text comparison => exact (agree (.leaf (.text comparison)) ids listed producer).symm.trans required
+      case scalar comparison => exact (agree (.leaf (.scalar comparison)) ids listed producer).symm.trans required
+      case numeric comparison => exact (agree (.leaf (.numeric comparison)) ids listed producer).symm.trans required
   | and left right leftIH rightIH | or left right leftIH rightIH =>
       cases leftListed : producerCandidatesWith? atomIds? predicateIds? left with
       | none => simp [producerCandidatesWith?, leftListed] at listed

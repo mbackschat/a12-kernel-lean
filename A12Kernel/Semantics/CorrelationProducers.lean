@@ -55,11 +55,11 @@ theorem contains_of_requiresProducer {condition : CorrelatedHaving} {ids : List 
   | leaf leaf =>
       cases leaf
       case groupPresence operator _ source =>
-        exact ComputationConditionOf.contains_of_requiresProducerWith (emptyAgree _) (emptyAgree _) _ listed consumer
+        exact ComputationConditionOf.contains_of_requiresProducerWith (emptyAgree _) (fun atom => nomatch atom) _ listed consumer
           producer producerProtected required
       case groupFill operator first rest =>
         rw [requiresProducer] at required
-        exact ComputationConditionOf.contains_of_requiresProducerWith (emptyAgree _) (emptyAgree _) _ listed consumer
+        exact ComputationConditionOf.contains_of_requiresProducerWith (emptyAgree _) (fun atom => nomatch atom) _ listed consumer
           producer producerProtected required
       all_goals
         simp only [producerCandidates?, Option.some.injEq] at listed; subst listed

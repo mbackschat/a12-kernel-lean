@@ -8,6 +8,7 @@ import all A12Kernel.Elaboration.ComputationPredicate
 import all A12Kernel.Elaboration.ComputationOverlap
 import all A12Kernel.Elaboration.ScalarFieldComparison
 import all A12Kernel.Elaboration.DateRangePredicate
+import all A12Kernel.Elaboration.KeyedEntityExtent
 
 @[expose] public section
 
@@ -72,7 +73,7 @@ def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
   | .overlap source => source.fieldIdsWith? havingIds?
   | .fieldComparison source => some (source.fields.map (·.id))
   | .dateRangeComparison source => some source.toValidation.fieldIds
-  | _ => none
+  | .keyedGroupPresence _ source _ => some source.fieldIds
 
 theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
     {predicate : CheckedComputationPredicate model} {ids : List FieldId}
@@ -121,7 +122,9 @@ theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option
   | dateRangeComparison source =>
       simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
       exact source.toValidation.referencesField_eq_fieldIds field
-  | _ => simp [fieldIdsWith?] at listed
+  | keyedGroupPresence _ source _ =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact source.referencesField_eq_fieldIds field
 
 /-- The fields the predicate reads, `referencesField`'s support, every filter read included. -/
 def fieldIds? : CheckedComputationPredicate model → Option (List FieldId) :=
@@ -130,20 +133,50 @@ def fieldIds? : CheckedComputationPredicate model → Option (List FieldId) :=
 theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) fieldIds? := fun _ _ listed field =>
   referencesWith_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by cases filterListed; rfl
 
-/-- The producers the predicate requires, `requiresProducer`'s support, where its filters read no group. -/
-def producerIds? : CheckedComputationPredicate model → Option (List FieldId) :=
-  fieldIdsWith? CorrelatedHaving.producerIds?
+/-- The producers the predicate requires, `requiresProducer`'s support, where its filters read no group; a
+keyed group presence requires its members as their protection decides, so it lists none. -/
+def producerIds? : CheckedComputationPredicate model → Option (List FieldId)
+  | .keyedGroupPresence .. => none
+  | predicate => predicate.fieldIdsWith? CorrelatedHaving.producerIds?
 
 theorem requiresProducer_eq_producerIds {predicate : CheckedComputationPredicate model} {ids : List FieldId}
     (listed : predicate.producerIds? = some ids) (consumer producer : FieldId)
     (protectedGroup : ResolvedGroupReference → Bool) :
     predicate.requiresProducer consumer producer protectedGroup = ids.contains producer := by
-  have general := referencesWith_eq_fieldIdsWith _ listed producer
-    (fun having => having.requiresProducer consumer producer protectedGroup)
-    fun having _ filterListed => having.requiresProducer_eq_producerIds filterListed consumer producer protectedGroup
   cases predicate
-  case keyedGroupPresence => simp [producerIds?, fieldIdsWith?] at listed
-  all_goals exact general
+  case keyedGroupPresence => simp [producerIds?] at listed
+  all_goals
+    simp only [producerIds?] at listed
+    exact referencesWith_eq_fieldIdsWith _ listed producer
+      (fun having => having.requiresProducer consumer producer protectedGroup)
+      fun having _ filterListed => having.requiresProducer_eq_producerIds filterListed consumer producer protectedGroup
+
+/-- Fields that include every producer the predicate requires under any protection: a keyed group presence's
+group members and index reads, the fields it reads, whether its protection requires them or not. -/
+def producerCandidates? : CheckedComputationPredicate model → Option (List FieldId)
+  | .keyedGroupPresence _ source _ => some source.fieldIds
+  | predicate => predicate.producerIds?
+
+theorem contains_of_requiresProducer {predicate : CheckedComputationPredicate model} {ids : List FieldId}
+    (listed : predicate.producerCandidates? = some ids) (consumer producer : FieldId)
+    (protectedGroup : ResolvedGroupReference → Bool)
+    (required : predicate.requiresProducer consumer producer protectedGroup = true) : ids.contains producer = true := by
+  cases predicate
+  case keyedGroupPresence operator source kind =>
+    simp only [producerCandidates?, Option.some.injEq] at listed; subst listed
+    rw [← source.referencesField_eq_fieldIds]
+    unfold CheckedKeyedEntityExtent.referencesField
+    simp only [requiresProducer, Bool.or_eq_true] at required
+    rw [Bool.or_eq_true]
+    refine required.elim Or.inr fun grouped => Or.inl ?_
+    have member := ComputationConditionOf.contains_of_requiresProducerWith (atomIds? := fun _ => none)
+      (predicateIds? := fun _ => none) (fun _ _ unlisted => by cases unlisted) (fun source => nomatch source)
+      (keyedGroupDependencyCondition operator source kind) rfl consumer producer protectedGroup grouped
+    rw [← any_beq_eq_contains_map] at member
+    exact member
+  all_goals
+    simp only [producerCandidates?] at listed
+    exact (requiresProducer_eq_producerIds listed consumer producer protectedGroup).symm.trans required
 
 end CheckedComputationPredicate
 
