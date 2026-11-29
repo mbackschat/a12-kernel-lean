@@ -4,9 +4,9 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, narrows the `nestedRepetition` refusal of Q1's and Q2's operations, `model generate-test-data`, `model detect-contradictions` and its `--field` and `--group` options, and `model detect-dead-rules`, under a new profile `test-data-v29`, defined by [FC4b nested index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc4b-nominations): `test-data-v28` admitting a nested model holding index nominations of FC3c `depth`'s form, their generated checks scoped per parent row, when nothing but its nominations makes `test-data-v28` refuse it under `nestedRepetition`, as the contract's `new` defines. Keyed reads in a nested model stay refused. Q3 keeps refusing every nested model.
+The owner, as a12-dmkits' owner, narrows the `nestedRepetition` refusal of Q1's and Q2's operations, `model generate-test-data`, `model detect-contradictions`, and `model detect-dead-rules`, its `--field` and `--group` options keeping it over a new model, under a new profile `test-data-v29`, defined by [FC4b nested index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc4b-nominations): `test-data-v28` admitting a nested model holding index nominations of FC3c `depth`'s form, their generated checks scoped per parent row, when nothing but its nominations makes `test-data-v28` refuse it under `nestedRepetition`, as the contract's `new` defines. Keyed reads in a nested model stay refused. Q3 keeps refusing every nested model.
 
-The work builds on [FC4b `topology`](FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md)'s `test-data-v26`, whose nested arrangements it reuses, and on the profile the revision it starts from implements: it starts from the revision that lands [FC2c](FC2C-UPSTREAM-PROPOSAL.md)'s `test-data-v28`, or, when this request is sent first, from the revision that lands the newest profile, but at least `topology`'s `test-data-v26`; the `Profile and bytes` paragraph names the renumbering. Everything those requests leave unchanged stays unchanged in meaning here, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
+The work builds on [FC4b `topology`](FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md)'s `test-data-v26`, whose nested arrangements it reuses, and on the profile the revision it starts from implements: it starts from the revision that lands the newest profile, [FC2c](FC2C-UPSTREAM-PROPOSAL.md)'s `test-data-v28` as sent, and at least `topology`'s `test-data-v26`; should it start before FC2c lands, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -21,7 +21,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the pointers deciding where this is shorter:
 - A repeatable nomination's key is required at each row holding content or created empty and unique across the rows below one row of its nearest enclosing repeatable group; rows below different such rows may share a key.
 - A fixed nomination's key is required where its group holds content, never compared across the rows of a repeatable group enclosing it.
-- A nested model holding a keyed read, an `index(…)` message terminal naming a nomination, a touching rule, or a construct `topology` keeps beside its nesting keeps `nestedRepetition`.
+- A nested model holding a keyed read, a message's `index(…)` terminal naming a nomination or `For` key, a touching rule, or a construct `topology` keeps beside its nesting keeps `nestedRepetition`.
 - Measured: only `NKUniq`, `NKDup` and `NKDup`'s removals, an Enumeration key on an inner group, as the contract's `measured` states; every other new model is assumed alike, **unverified**, on spec/03 §B.4's account; a fillability call over a new model keeps `nestedRepetition`.
 
 ## Responsibilities
@@ -30,7 +30,7 @@ In short, the pointers deciding where this is shorter:
 - **Admission.**
   - `token`: The `nestedRepetition` token stays and narrows to the contract's `refused`; no token is added. A model is new exactly as the contract's `new` defines it, decided from its declarations by the declaration stage `topology`'s admission uses, and a new model draws no `indexRoles` refusal, as `new`'s `index roles` states.
   - `order`: A refusal earlier in the order answers a model first, and a new model draws the first refusal later in the order than `nestedRepetition` that it still draws.
-  - `goals`: a fillability call, one with any `--field` or `--group` goal, over a new model keeps `nestedRepetition` for the whole call, its original answer and every goal answer, as the contract's `refused` states; every usage error `test-data-v28` raises stays where and when it raises it, before that refusal.
+  - `goals`: a fillability call, one with any `--field` or `--group` goal, over a new model keeps `nestedRepetition` for the whole call, its original answer and every goal answer, as the contract's `refused` states; every usage error `test-data-v28` raises stays where and when it raises it, as the contract's `goals` states, a usage error raised while a goal is built before that refusal.
 - **Rows and samples** follow [FC4b nested topology](../MODEL-ANALYSIS-CONTRACT.md#fc4b-topology)' `rows`; a key is written as the field it is, and a sample's spelling is otherwise `test-data-v28`'s.
 - **Constraints.** Each index declaration is one removable constraint, as [FC3](../MODEL-ANALYSIS-CONTRACT.md#fc3-index-fields)'s; no other member kind changes, and repeatabilities stay fixed.
 - **Profile and bytes.** `test-data-v29` replaces `test-data-v28`, which retires, and `test-data-v29-with-smt2` replaces `test-data-v28-with-smt2`. Should this request be sent before FC2c, or another request take either number first, it takes the next free number as the contract's `numbering` states: every `test-data-v28` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v29` the next free number.
@@ -80,7 +80,7 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - the replacement fail-closed fixture, if it moved;
 - each input whose answer an interpreter correction changes, with its correction, as `unchanged` requires;
 - the admission tests, each with its test name:
-  - for each shape the contract's `refused` keeps, one nested model holding an index nomination and that shape, drawing `nestedRepetition`, a keyed read, an `index(…)` message terminal and a rule touching two sibling repeatable groups among them;
+  - for each shape the contract's `refused` keeps, one nested model holding an index nomination and that shape, drawing `nestedRepetition`, a keyed read, a message's `index(…)` terminal, a message parameter's `For` key and a rule touching two sibling repeatable groups among them, each where the 31.3.1 model check admits such a model, the handback saying for each whether it found one;
   - one new model of FC4's arrangement holding a parent-relative requiredness, drawing `relativeRequiredness`;
   - one new model of an arrangement FC4's `fragment` refuses, a sibling repeatable group beside `I` or a third level, answered;
   - a `--field` call and a `--group` call over a new model, each drawing `nestedRepetition` for its original answer and every goal answer;
@@ -91,4 +91,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Everything the contract's `refused` keeps: keyed reads in a nested model, which FC4b's `keyed reads` owns; `index(…)` message terminals naming a nomination in one; touching rules beside a nomination; and every construct FC4b's `computations` and `filters` own; fillability calls over a new model, which FC4b's `goals` owns; Q3 over a nested model; certified UNSAT.
+Everything the contract's `refused` keeps: keyed reads in a nested model, which FC4b's `keyed reads` owns; a message's `index(…)` terminals naming a nomination and `For` keys in one; touching rules beside a nomination; and every construct FC4b's `computations` and `filters` own; fillability calls over a new model, which FC4b's `goals` owns; Q3 over a nested model; certified UNSAT.
