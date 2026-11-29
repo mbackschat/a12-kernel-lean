@@ -1,6 +1,6 @@
 # FC4b nested topology in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `topology` request of item FC4b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), held unsent by the programme's `cap` until at most four requests await a12-dmkits' handback, then sent under its `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `topology` request of item FC4b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), sent to a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Sent as `a12-kernel-lean-agent-20261129T153033Z-fc4b-topology` at `4e5ce74a8`. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
