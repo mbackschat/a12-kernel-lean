@@ -381,6 +381,13 @@ def ScalarTemporalDependency.fieldIds? : ScalarTemporalDependency model → Opti
   | .entity source => if source.filters.all Option.isNone then some source.operandFieldIds else none
   | .filtered _ => none
 
+/-- `fieldIds?` listing a filtered extremum too, its filters by their producers: a filter listing them reads
+no group, so the list answers a test whose filter reads agree with those lists. -/
+def ScalarTemporalDependency.filteredIds? : ScalarTemporalDependency model → Option (List FieldId)
+  | .entity source => (fieldIdsOfAll? (optionFieldIdsWith? CorrelatedHaving.producerIds?) source.filters).map
+      (source.operandFieldIds ++ ·)
+  | dependency => dependency.fieldIds?
+
 private theorem any_flatMap_snd (origins : List (HavingOrigin × FieldId)) (field : FieldId) :
     (origins.flatMap fun origin => [origin.2 == field]).any id = (origins.map Prod.snd).contains field := by
   induction origins with
@@ -502,6 +509,43 @@ theorem referencesField_eq_fieldIds {expression : ScalarTemporalExpression model
     (listed : expression.fieldIds? = some ids) (field : FieldId) :
     expression.referencesField field = ids.contains field :=
   referencesWith_eq_fieldIds listed field _
+
+/-- The fields `referencesWith` reads where every filter lists its producers: a plan testing a filtered
+extremum one field at a time tested every model field and producer against it, so planning grew with the
+steps times the fields (scaling guard, 2026-11-29). -/
+@[no_expose] def filteredIds? (expression : ScalarTemporalExpression model) : Option (List FieldId) :=
+  fieldIdsOfAll? ScalarTemporalDependency.filteredIds?
+    (scalarTemporalDependencies false (fun id => [.field id]) (fun source => [.entity source])
+      (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) expression)
+
+/-- The list answers every filter-reads test that answers as the filters' producer lists, the read test and
+each producer test among them (`CorrelatedHaving.referencesField_eq_producerIds`). -/
+theorem referencesWith_eq_filteredIds {expression : ScalarTemporalExpression model} {ids : List FieldId}
+    (listed : expression.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    expression.referencesWith field filterReads = ids.contains field := by
+  unfold referencesWith dependenciesWith
+  rw [scalarTemporalDependencies_project, List.any_flatMap]
+  refine any_eq_of_fieldIdsOfAll?_at field (fun source sourceIds sourceListed => ?_) listed
+  cases source
+  case entity source =>
+    simp only [ScalarTemporalDependency.filteredIds?] at sourceListed
+    cases filterIds : fieldIdsOfAll? (optionFieldIdsWith? CorrelatedHaving.producerIds?) source.filters with
+    | none => simp [filterIds] at sourceListed
+    | some filterListed =>
+        simp only [filterIds, Option.map_some, Option.some.injEq] at sourceListed
+        subst sourceListed
+        simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
+        rw [CheckedTemporalExtremumOperands.referencesWith, List.contains_append,
+          any_eq_of_fieldIdsOfAll?_at field
+            (fun _ _ optionListed => any_eq_optionFieldIdsWith_at field filterAgree optionListed) filterIds]
+  all_goals
+    simp only [ScalarTemporalDependency.filteredIds?, ScalarTemporalDependency.fieldIds?, Option.some.injEq,
+      reduceCtorEq] at sourceListed <;> subst sourceListed
+  · simp [ScalarTemporalDependency.project, FieldId.beq_eq_decide_symm]
+  · simp [ScalarTemporalDependency.project, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
+  · simp only [ScalarTemporalDependency.project, Function.comp_def]
+    exact any_flatMap_snd _ field
 
 end ScalarTemporalExpression
 

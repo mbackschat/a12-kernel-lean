@@ -249,6 +249,28 @@ theorem requiresProducer_eq_producerIds (condition : CorrelatedHaving) {ids : Li
       subst listed
       rw [requiresProducer, leftIH leftListed, rightIH rightListed, List.contains_append]
 
+/-- A filter listing its producers reads no group, so it reads exactly the producers it requires. -/
+theorem referencesField_eq_producerIds {condition : CorrelatedHaving} {ids : List FieldId}
+    (listed : condition.producerIds? = some ids) (field : FieldId) :
+    condition.referencesField field = ids.contains field := by
+  induction condition generalizing ids with
+  | leaf leaf =>
+      cases leaf <;> simp only [producerIds?, Option.some.injEq, reduceCtorEq] at listed <;> subst listed <;> rfl
+  | and left right leftIH rightIH | or left right leftIH rightIH =>
+      cases leftListed : producerIds? left with
+      | none => simp [producerIds?, leftListed] at listed
+      | some leftIds =>
+      cases rightListed : producerIds? right with
+      | none => simp [producerIds?, leftListed, rightListed] at listed
+      | some rightIds =>
+      simp [producerIds?, leftListed, rightListed] at listed
+      subst listed
+      have leftReads := leftIH leftListed
+      have rightReads := rightIH rightListed
+      simp only [referencesField, List.contains_iff_mem, List.elem_eq_mem] at leftReads rightReads ⊢
+      simp only [decide_eq_decide] at leftReads rightReads
+      simp only [fieldIds, List.elem_eq_mem, List.mem_eraseDups, List.mem_append, decide_eq_decide, leftReads, rightReads]
+
 end CorrelatedHaving
 
 private def HavingOrigin.isInner : HavingOrigin → Bool

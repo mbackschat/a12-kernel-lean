@@ -31,6 +31,7 @@ import all A12Kernel.Elaboration.StringFirstFilledComputation
 import all A12Kernel.Elaboration.CustomFirstFilledComputation
 import all A12Kernel.Elaboration.TokenEntityList
 import all A12Kernel.Elaboration.FirstFilledPlacement
+import all A12Kernel.Elaboration.TemporalExpression
 
 public section
 
@@ -447,6 +448,14 @@ structure CheckedDocumentComputationStep (model : FlatModel) where
   operationFieldIds?_agree : ∀ ids, operationFieldIds? = some ids → ∀ field filterReads,
       operationReferencesWith field filterReads = ids.contains field := by
     intro _ listed; cases listed
+  /-- `operationFieldIds?` widened to an operation whose filters list their producers, consulted first: such a filter reads
+  no group, so the list answers every filter-reads test answering as those lists, the plan's read and producer
+  tests among them (`CorrelatedHaving.referencesField_eq_producerIds`). -/
+  operationFilteredIds? : Option (List FieldId) := none
+  operationFilteredIds?_agree : ∀ ids, operationFilteredIds? = some ids → ∀ field filterReads,
+      (∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) →
+      operationReferencesWith field filterReads = ids.contains field := by
+    intro _ listed; cases listed
   /-- The step's evaluation, its keyed reads taking `selected`: derived per read, a root computation's keyed
   read cost the whole document, so a model's computations times a keyed group's rows (2026-11-27). -/
   runSelected : World → StringTargetMatchers → (document : CheckedDocument model) →
@@ -507,6 +516,10 @@ def ofScalarTemporalExpression? [FlatModel.Validity model] (expression : Checked
       excludesTarget := operation.excludesTarget
       operationFieldIds? := operation.expression.fieldIds?
       operationFieldIds?_agree := fun _ listed => operation.expression.referencesWith_eq_fieldIds listed
+      operationFilteredIds? := operation.expression.core.filteredIds?
+      operationFilteredIds?_agree := fun _ listed => by
+        unfold CheckedScalarTemporalExpression.referencesWith
+        exact operation.expression.core.referencesWith_eq_filteredIds listed
       runSelected world _ document selected := operation.run (document.indexedScalarComputationContext world selected) }
 
 def referencesField (step : CheckedDocumentComputationStep model) (field : FieldId) : Bool :=
@@ -831,6 +844,8 @@ def guarded (guard : CheckedComputationCondition model) (step : CheckedDocumentC
   excludesTarget := step.excludesTarget
   operationFieldIds? := step.operationFieldIds?
   operationFieldIds?_agree := step.operationFieldIds?_agree
+  operationFilteredIds? := step.operationFilteredIds?
+  operationFilteredIds?_agree := step.operationFilteredIds?_agree
   precondition := some ⟨match step.precondition with
     | none => guard
     | some previous => .and guard previous.val, by

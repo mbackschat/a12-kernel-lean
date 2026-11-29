@@ -12,7 +12,7 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, an Enumeration copy, validation rules over a root field, a
+unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a filtered root Date maximum and Number sum, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, an Enumeration copy, validation rules over a root field, a
 starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness and a value uniqueness, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -98,6 +98,8 @@ private def block (i : Nat) : List Json :=
       (some s!"MaxValue({r}*/X Having [{r}/K] > 4) > 4", "1")],
     computation "/P" s!"C{i}Comp" s!"C{i}" [(none, s!"{previous} + 1")],
     field "/P" s!"G{i}", computation "/P" s!"G{i}Comp" s!"G{i}" [(some s!"GroupFilled(F{i})", s!"[S{i}] + 1")],
+    typedField "/P" s!"Fx{i}" dateType, computation "/P" s!"Fx{i}Comp" s!"Fx{i}" [(none, s!"MaxValue({r}*/W Having [{r}/K] > 4)")],
+    field "/P" s!"Fs{i}", computation "/P" s!"Fs{i}Comp" s!"Fs{i}" [(none, s!"Sum({r}*/X Having [{r}/K] > 4)")],
     field "/P" s!"T{i}", computation "/P" s!"T{i}Comp" s!"T{i}" [(none, s!"[L{i}/V For A] + 1")],
     typedField "/P" s!"E{i}" dateType, computation "/P" s!"E{i}Comp" s!"E{i}" [(none, s!"[L{i}/D For A]")],
     stringField "/P" s!"O{i}", stringField "/P" s!"N{i}",
