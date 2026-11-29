@@ -3,6 +3,7 @@ module
 public import A12Kernel.Elaboration.ParallelNumericGuard
 public import A12Kernel.Elaboration.NumericComputation.AtomFieldIds
 public import A12Kernel.Elaboration.ParallelComputationClearing
+public import A12Kernel.Elaboration.Flat.FieldsAmong
 
 @[expose] public section
 
@@ -51,6 +52,37 @@ def CheckedParallelNumericClearingPlan.admitsGuardField
 def parallelNumericGuardFields (condition : Option (ParallelNumericGuard model)) : List FieldId :=
   model.fields.filterMap fun declaration =>
     if condition.any (·.readsField declaration.id) then some declaration.id else none
+
+/-- `parallelNumericGuardFields` from the guard's listed reads: testing every model field against a joined
+guard per target row made a joined computation per block compute in its blocks squared (scaling guard,
+2026-11-29). -/
+def parallelNumericGuardFieldsFast (condition : Option (ParallelNumericGuard model)) : List FieldId :=
+  match condition with
+  | none => []
+  | some guard => match guard.joinedReadIds? with
+    | some ids => (model.fieldsAmong ids).map (·.id)
+    | none => model.fields.filterMap fun declaration =>
+        if guard.readsField declaration.id then some declaration.id else none
+
+private theorem filterMap_ite_eq_map_filter (p : α → Bool) (f : α → β) :
+    ∀ xs : List α, xs.filterMap (fun x => if p x then some (f x) else none) = (xs.filter p).map f
+  | [] => rfl
+  | x :: rest => by
+      by_cases hit : p x <;> simp [hit, filterMap_ite_eq_map_filter p f rest]
+
+@[csimp] theorem parallelNumericGuardFields_eq_fast :
+    @parallelNumericGuardFields = @parallelNumericGuardFieldsFast := by
+  funext model condition
+  cases condition with
+  | none => simp [parallelNumericGuardFields, parallelNumericGuardFieldsFast]
+  | some guard =>
+      simp only [parallelNumericGuardFields, parallelNumericGuardFieldsFast, Option.any_some]
+      split
+      · next ids listed =>
+          rw [FlatModel.fieldsAmong_eq, filterMap_ite_eq_map_filter]
+          congr 1
+          exact List.filter_congr fun declaration _ => guard.readsField_eq_joinedReadIds listed declaration.id
+      · rfl
 
 /-- Admit one expression field exactly when it is a model-owned Number declaration addressable from the route's observed-group environment. Nested nonrepeatable groups remain legal; another repeatable or indexed scope does not. -/
 def CheckedParallelNumericTargetRoute.admitsExpressionDeclaration

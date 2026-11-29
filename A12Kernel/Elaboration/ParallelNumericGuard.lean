@@ -147,6 +147,25 @@ def readsJoinedField : ParallelNumericGuardPart model joined → FieldId → Boo
       | leaf => CheckedComputationCondition.referencesField (.leaf leaf) field
   | .ordinary _, _ | .partner .., _ => false
 
+/-- The fields `readsJoinedField` accepts, where the part lists them. -/
+def joinedFieldIds? : ParallelNumericGuardPart model joined → Option (List FieldId)
+  | .view condition => ConditionTree.fieldIdsWith? (fun
+      | .groupPresence _ source => some source.content.fields
+      | leaf => CheckedComputationCondition.fieldIds? (.leaf leaf)) condition
+  | .ordinary _ | .partner .. => some []
+
+theorem readsJoinedField_eq_joinedFieldIds {part : ParallelNumericGuardPart model joined} {ids : List FieldId}
+    (listed : part.joinedFieldIds? = some ids) (field : FieldId) : part.readsJoinedField field = ids.contains field := by
+  cases part with
+  | view condition =>
+      refine ConditionTree.anyLeaf_eq_fieldIdsWith_at field (fun leaf leafIds leafListed => ?_) listed
+      cases leaf
+      case groupPresence =>
+        simp only [Option.some.injEq] at leafListed; subst leafListed; rfl
+      all_goals exact CheckedComputationCondition.fieldIds?_agree _ _ leafListed field
+  | ordinary _ | partner _ _ =>
+      simp only [joinedFieldIds?, Option.some.injEq] at listed; subst listed; rfl
+
 /-- Whether a field of `group` itself is admitted. -/
 def partnerAdmitted (model : FlatModel) (group : GroupPath) (admits : FieldId → Bool) : Bool :=
   model.fields.any fun declaration => declaration.groupPath == group && admits declaration.id
@@ -297,6 +316,15 @@ theorem requiresProducer_eq_producerIds {guard : ParallelNumericGuard model} {id
 
 def readsField (guard : ParallelNumericGuard model) (field : FieldId) : Bool :=
   guard.condition.anyLeaf (·.readsJoinedField field)
+
+/-- The fields `readsField` accepts, where every part lists them. -/
+def joinedReadIds? (guard : ParallelNumericGuard model) : Option (List FieldId) :=
+  guard.condition.fieldIdsWith? ParallelNumericGuardPart.joinedFieldIds?
+
+theorem readsField_eq_joinedReadIds {guard : ParallelNumericGuard model} {ids : List FieldId}
+    (listed : guard.joinedReadIds? = some ids) (field : FieldId) : guard.readsField field = ids.contains field :=
+  ConditionTree.anyLeaf_eq_fieldIdsWith_at field
+    (fun _ _ partListed => ParallelNumericGuardPart.readsJoinedField_eq_joinedFieldIds partListed field) listed
 
 /-- Whether a leaf is certified at a row of the joined partner `group`, keyed by a partner field. -/
 def keysPartner (guard : ParallelNumericGuard model) (group : GroupPath) : Bool :=
