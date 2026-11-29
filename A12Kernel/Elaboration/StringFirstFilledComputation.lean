@@ -7,6 +7,9 @@ public import A12Kernel.Elaboration.StringComputation
 public import A12Kernel.Elaboration.StringComputationRunApplication
 public import A12Kernel.Elaboration.TokenEntityList
 public import A12Kernel.Semantics.FirstFilledValue
+public import A12Kernel.Semantics.FieldIdsOf
+import all A12Kernel.Elaboration.TokenEntityList
+import all A12Kernel.Elaboration.SelectedTokenEntity
 
 public section
 
@@ -203,6 +206,46 @@ def CheckedTokenEntitySource.computationFirstFilledToken (source : CheckedTokenE
     | .inl _ => .noValue
     | .inr result => result.asToken)
 
+/-- The fields a token slot reads whatever its filter reads, unless it is a filtered star. -/
+def CheckedTokenEntityOperand.unfilteredFieldIds? : CheckedTokenEntityOperand model → Option (List FieldId)
+  | .field source => some [source.operand.field.id]
+  | .selected source => some (selectionFieldIds source.source)
+  | .star source => if source.filter.isNone then some [source.operand.field.id] else none
+  | .group source => some (source.slots.map (·.declaration.id))
+
+theorem CheckedTokenEntityOperand.referencesField_eq_unfilteredFieldIds {operand : CheckedTokenEntityOperand model}
+    {ids : List FieldId} (listed : operand.unfilteredFieldIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool) : operand.referencesField field filterReads = ids.contains field := by
+  cases operand with
+  | field source =>
+      simp only [unfilteredFieldIds?, Option.some.injEq] at listed; subst listed
+      simp [referencesField, FieldId.beq_eq_decide_symm]
+  | selected source =>
+      simp only [unfilteredFieldIds?, Option.some.injEq] at listed; subst listed
+      exact referencesField_eq_selectionFieldIds source.source field
+  | star source =>
+      simp only [unfilteredFieldIds?] at listed
+      cases filtered : source.filter with
+      | none =>
+          simp only [filtered, Option.isNone_none, ↓reduceIte, Option.some.injEq] at listed; subst listed
+          simp [referencesField, filtered, FieldId.beq_eq_decide_symm]
+      | some _ => simp [filtered] at listed
+  | group source =>
+      simp only [unfilteredFieldIds?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField, CheckedTokenEntityGroup.referencesField]
+      exact any_beq_eq_contains_map _ _ field
+
+/-- The fields a token list reads whatever its filters read, where no slot is a filtered star. -/
+def CheckedTokenEntitySource.unfilteredFieldIds? (source : CheckedTokenEntitySource model) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedTokenEntityOperand.unfilteredFieldIds? source.operands
+
+theorem CheckedTokenEntitySource.referencesField_eq_unfilteredFieldIds {source : CheckedTokenEntitySource model}
+    {ids : List FieldId} (listed : source.unfilteredFieldIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool) : source.referencesField field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ operandListed => CheckedTokenEntityOperand.referencesField_eq_unfilteredFieldIds operandListed field
+      filterReads) listed
+
 namespace CheckedStringFirstFilledComputation
 
 def referencesWith (operation : CheckedStringFirstFilledComputation model) (field : FieldId)
@@ -211,6 +254,15 @@ def referencesWith (operation : CheckedStringFirstFilledComputation model) (fiel
 
 def referencesField (operation : CheckedStringFirstFilledComputation model) (field : FieldId) : Bool :=
   operation.referencesWith field (·.referencesField field)
+
+/-- The fields `referencesWith` reads whatever the filters read, where its source lists them. -/
+def fieldIds? (operation : CheckedStringFirstFilledComputation model) : Option (List FieldId) :=
+  operation.source.unfilteredFieldIds?
+
+theorem referencesWith_eq_fieldIds {operation : CheckedStringFirstFilledComputation model} {ids : List FieldId}
+    (listed : operation.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    operation.referencesWith field filterReads = ids.contains field :=
+  operation.source.referencesField_eq_unfilteredFieldIds listed field _
 
 /-- Scan the source at one target instance's environment, then run the exact declaration-owned
 String target policy and the target's prepared matcher. -/

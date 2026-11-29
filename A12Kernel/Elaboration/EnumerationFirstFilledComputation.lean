@@ -6,6 +6,9 @@ public import A12Kernel.Elaboration.SelectedTokenEntity
 public import A12Kernel.Elaboration.StaticDiagnostic
 public import A12Kernel.Elaboration.StarEnumerationValueList
 public import A12Kernel.Semantics.FirstFilledValue
+public import A12Kernel.Elaboration.Flat.FieldsAmong
+public import A12Kernel.Semantics.FieldIdsOf
+import all A12Kernel.Elaboration.SelectedTokenEntity
 
 @[expose] public section
 
@@ -122,6 +125,22 @@ def fieldDependencies : CheckedEnumerationFirstFilledOperand model scope →
       source.source.declaration.id ::
         (source.filter.map (fun having => having.condition.fieldIds)).getD []
 
+/-- `fieldDependencies` reading a selected operand's fields from the model's tables in declaration order
+(`FlatModel.fieldsAmong`): testing every model field per operand made planning a model with an Enumeration
+`FirstFilledValue` per block grow with its size squared (scaling guard, 2026-11-29). -/
+def fieldDependenciesFast : CheckedEnumerationFirstFilledOperand model scope → List FieldId
+  | .selected source .. => (model.fieldsAmong (selectionFieldIds source.source)).map (·.id)
+  | operand => operand.fieldDependencies
+
+@[csimp] theorem fieldDependencies_eq_fast : @fieldDependencies = @fieldDependenciesFast := by
+  funext model scope operand
+  cases operand with
+  | selected source _ _ =>
+      show _ = (model.fieldsAmong (selectionFieldIds source.source)).map (·.id)
+      rw [model.fieldsAmong_eq]
+      exact congrArg _ (List.filter_congr fun field _ => referencesField_eq_selectionFieldIds source.source field.id)
+  | _ => rfl
+
 def referencesWith (operand : CheckedEnumerationFirstFilledOperand model scope)
     (field : FieldId) (filterReads : CorrelatedHaving → Bool) : Bool :=
   match operand with
@@ -129,6 +148,28 @@ def referencesWith (operand : CheckedEnumerationFirstFilledOperand model scope)
   | .selected .. => operand.fieldDependencies.contains field
   | .star source => source.source.declaration.id == field ||
       source.filter.any (fun having => filterReads having.condition)
+
+/-- The fields `referencesWith` reads whatever the filters read, unless a star's filter reads some. -/
+def fieldIds? : CheckedEnumerationFirstFilledOperand model scope → Option (List FieldId)
+  | .star source => if source.filter.isNone then some [source.source.declaration.id] else none
+  | operand => some operand.fieldDependencies
+
+theorem referencesWith_eq_fieldIds {operand : CheckedEnumerationFirstFilledOperand model scope}
+    {ids : List FieldId} (listed : operand.fieldIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → Bool) : operand.referencesWith field filterReads = ids.contains field := by
+  cases operand with
+  | field _ source _ _ =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
+      simp [referencesWith, fieldDependencies, FieldId.beq_eq_decide_symm]
+  | selected source _ _ =>
+      simp only [fieldIds?, Option.some.injEq] at listed; subst listed; rfl
+  | star source =>
+      simp only [fieldIds?] at listed
+      cases filtered : source.filter with
+      | none =>
+          simp only [filtered, Option.isNone_none, ↓reduceIte, Option.some.injEq] at listed; subst listed
+          simp [referencesWith, filtered, FieldId.beq_eq_decide_symm]
+      | some _ => simp [filtered] at listed
 
 def referencesField (operand : CheckedEnumerationFirstFilledOperand model scope)
     (field : FieldId) : Bool :=
@@ -207,6 +248,17 @@ def fieldDependencies (source : CheckedEnumerationFirstFilledSource model scope)
 def referencesWith (source : CheckedEnumerationFirstFilledSource model scope)
     (field : FieldId) (filterReads : CorrelatedHaving → Bool) : Bool :=
   source.operands.any (·.referencesWith field filterReads)
+
+/-- The fields `referencesWith` reads whatever the filters read, where every operand lists its own. -/
+def fieldIds? (source : CheckedEnumerationFirstFilledSource model scope) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedEnumerationFirstFilledOperand.fieldIds? source.operands
+
+theorem referencesWith_eq_fieldIds {source : CheckedEnumerationFirstFilledSource model scope}
+    {ids : List FieldId} (listed : source.fieldIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → Bool) : source.referencesWith field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ operandListed => CheckedEnumerationFirstFilledOperand.referencesWith_eq_fieldIds operandListed field
+      filterReads) listed
 
 def referencesField (source : CheckedEnumerationFirstFilledSource model scope)
     (field : FieldId) : Bool :=

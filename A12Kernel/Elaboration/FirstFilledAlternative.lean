@@ -4,6 +4,8 @@ public import A12Kernel.Elaboration.DocumentComputationStep
 public import A12Kernel.Elaboration.StringFirstFilledComputation
 public import A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
 public import A12Kernel.Elaboration.SuppressedEnumerationFirstFilledComputation
+import all A12Kernel.Elaboration.SuppressedEnumerationFirstFilledComputation
+import all A12Kernel.Elaboration.AddressedEnumerationFirstFilledComputation
 
 @[expose] public section
 
@@ -77,20 +79,29 @@ def referencesWith : CheckedFirstFilledAlternative model → FieldId → (Correl
   | .dateRange operation => operation.referencesWith
   | .directDateRange operation => fun field _ => operation.sources.any (·.direct.source.id == field)
 
-/-- The fields `referencesWith` reads whatever the filters read, for the alternatives that list them. -/
+/-- The fields `referencesWith` reads whatever the filters read, for the alternatives that list them: an
+unlisted String or Enumeration alternative made planning test every model field per step (scaling guard,
+2026-11-29). -/
 def fieldIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
+  | .string operation => operation.fieldIds?
+  | .fixedEnumeration operation _ _ _ => operation.source.fieldIds?
+  | .addressedEnumeration operation => operation.source.fieldIds?
+  | .suppressedEnumeration operation => operation.source.unfilteredFieldIds?
   | .boolean operation => operation.fieldIds?
   | .time operation => operation.fieldIds?
   | .dateTime operation => operation.fieldIds?
   | .fullDate operation => operation.fieldIds?
   | .dateRange operation => operation.fieldIds?
   | .directDateRange operation => some (operation.sources.map (·.direct.source.id))
-  | _ => none
 
 theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
     (listed : alternative.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
     alternative.referencesWith field filterReads = ids.contains field := by
   cases alternative <;> simp only [fieldIds?, reduceCtorEq] at listed
+  case string operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
+  case fixedEnumeration operation _ _ _ => exact operation.source.referencesWith_eq_fieldIds listed field filterReads
+  case addressedEnumeration operation => exact operation.source.referencesWith_eq_fieldIds listed field filterReads
+  case suppressedEnumeration operation => exact operation.source.referencesField_eq_unfilteredFieldIds listed field _
   case boolean operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
   case time operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
   case dateTime operation => exact operation.referencesWith_eq_fieldIds listed field filterReads

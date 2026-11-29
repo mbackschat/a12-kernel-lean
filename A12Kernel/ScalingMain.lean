@@ -108,7 +108,9 @@ private def block (i : Nat) : List Json :=
     rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)",
     rule "/P" s!"n{i}" s!"S{i}" s!"[L{i}/V For A] > 2 And [S{i}] > 250",
     typedField "/P" s!"H{i}" dateType, computation "/P" s!"H{i}Comp" s!"H{i}" [(none, s!"MinValue(L{i}/D For A, Q{i}/D For A)")],
-    rule "/P" s!"x{i}" s!"E{i}" s!"MinValue(L{i}/D For A, Q{i}/D For A) == [E{i}]"]
+    rule "/P" s!"x{i}" s!"E{i}" s!"MinValue(L{i}/D For A, Q{i}/D For A) == [E{i}]",
+    stringField "/P" s!"FF{i}", computation "/P" s!"FF{i}Comp" s!"FF{i}" [(none, s!"FirstFilledValue(O{i}, N{i})")],
+    typedField "/P" s!"Ec{i}" enumerationType, computation "/P" s!"Ec{i}Comp" s!"Ec{i}" [(none, s!"FirstFilledValue(Ea{i}, Eb{i})")]]
 
 /-- A model whose root group `/P` holds `elements`, as model JSON text. -/
 private def modelOf (elements : List Json) : String :=
