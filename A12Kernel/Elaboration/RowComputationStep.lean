@@ -449,7 +449,9 @@ def ofAddressedDateFromDateTime? (operation : CheckedAddressedDateFromDateTime m
 /-- A per-row `Time(...)` construction over addressed and world components. -/
 def ofAddressedTimeConstruction? (operation : CheckedAddressedWorldTimeConstructionComputation model) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
-  checked? operation.checkedTarget.targetField .time (fun field _ => operation.referencesField field) fun _ world _ document => do
+  checked? operation.checkedTarget.targetField .time (fun field _ => operation.referencesField field)
+    (readIds? := operation.fieldIds?) (readIds?_agree := fun _ listed field _ => operation.referencesField_eq_fieldIds listed field)
+    fun _ world _ document => do
     let outcomes ← (operation.execute world document).mapError .timeConstruction
     readBack (outcomes.map fun entry => (entry.targetField, entry.outcome)) .time
       (DocumentComputationReadBack.time model)

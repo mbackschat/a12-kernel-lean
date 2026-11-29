@@ -1,6 +1,10 @@
 module
 
 public import A12Kernel.Elaboration.TimeComputation
+public import A12Kernel.Semantics.FieldIdsOf
+import all A12Kernel.Elaboration.TimeComputation
+import all A12Kernel.Elaboration.ValueAsDateTimeExtraction
+import all A12Kernel.Elaboration.ValueAsDateTimeWorldComponents
 
 public section
 
@@ -75,6 +79,41 @@ def fieldDependencies :
   | .rowWorld checked => checked.source.amount.fieldDependencies
   | .shiftedField checked => checked.shift.fieldDependencies
 
+/-- The fields `referencesField` reads, where each shift amount lists its own: a row step that listed none was
+tested against every target when a plan ordered its steps (scaling guard, 2026-11-29). -/
+def fieldIds? : CheckedAddressedWorldTimeComponent model targetScope → Option (List FieldId)
+  | .addressed (.constant _) => some []
+  | .addressed (.number checked) => some [checked.source.id]
+  | .addressed (.string checked) => some [checked.source.id]
+  | .addressed (.extractor checked) => some [checked.source.id]
+  | .world (.static component) => component.fieldIds?
+  | .world (.shiftedNowExtractor source) => source.source.amount.fieldIds?
+  | .rowWorld checked => checked.source.amount.fieldIds?
+  | .shiftedField checked => (checked.shift.source.source.id :: ·) <$> checked.shift.amount.fieldIds?
+
+theorem fieldIds?_agree :
+    FieldIdsAgree (referencesField (model := model) (targetScope := targetScope)) fieldIds? := by
+  intro component ids listed field
+  cases component with
+  | addressed checked =>
+      cases checked <;> simp only [fieldIds?, Option.some.injEq] at listed <;> subst listed <;>
+        simp [referencesField, CheckedAddressedTimeComponent.referencesField, FieldId.beq_eq_decide_symm]
+  | world checked =>
+      cases checked with
+      | static component =>
+          exact CheckedTimeComponent.fieldIds?_agree component ids listed field
+      | shiftedNowExtractor source =>
+          exact CheckedTemporalShiftAmount.referencesField_eq_fieldIds listed field
+  | rowWorld checked => exact CheckedTemporalShiftAmount.referencesField_eq_fieldIds listed field
+  | shiftedField checked =>
+      cases amount : checked.shift.amount.fieldIds? with
+      | none => simp [fieldIds?, amount] at listed
+      | some amountIds =>
+          simp only [fieldIds?, amount, Option.map_eq_map, Option.map_some, Option.some.injEq, Functor.map] at listed
+          subst listed
+          simp [referencesField, CheckedAddressedDateTimeShift.referencesField,
+            CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field, FieldId.beq_eq_decide_symm]
+
 private def readAddressedNowShifted
     (checked : CheckedNowShiftedTimeExtractor model)
     (world : World) (input : CheckedDocument model) (environment : Env) :
@@ -135,6 +174,17 @@ def fieldDependencies :
   | .minute hour minute => hour.fieldDependencies ++ minute.fieldDependencies
   | .second hour minute second =>
       hour.fieldDependencies ++ minute.fieldDependencies ++ second.fieldDependencies
+
+/-- The fields `referencesField` reads, where every supplied component lists its own. -/
+def fieldIds? (components : CheckedAddressedWorldTimeComponents model targetScope) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedAddressedWorldTimeComponent.fieldIds? components.sources
+
+theorem referencesField_eq_fieldIds {components : CheckedAddressedWorldTimeComponents model targetScope}
+    {ids : List FieldId} (listed : components.fieldIds? = some ids) (field : FieldId) :
+    components.referencesField field = ids.contains field := by
+  rw [← any_eq_of_fieldIdsOfAll? CheckedAddressedWorldTimeComponent.fieldIds?_agree listed field]
+  cases components <;>
+    simp [referencesField, TimeComponentPrefix.referencesFieldWith, TimeComponentPrefix.sources, Bool.or_assoc]
 
 def evaluate (checked : CheckedAddressedWorldTimeComponents model targetScope)
     (world : World) (input : CheckedDocument model) (environment : Env) :
@@ -302,6 +352,15 @@ def referencesField
     (operation : CheckedAddressedWorldTimeConstructionComputation model)
     (field : FieldId) : Bool :=
   operation.components.referencesField field
+
+/-- The fields `referencesField` reads, where every component lists its own. -/
+def fieldIds? (operation : CheckedAddressedWorldTimeConstructionComputation model) : Option (List FieldId) :=
+  operation.components.fieldIds?
+
+theorem referencesField_eq_fieldIds {operation : CheckedAddressedWorldTimeConstructionComputation model}
+    {ids : List FieldId} (listed : operation.fieldIds? = some ids) (field : FieldId) :
+    operation.referencesField field = ids.contains field :=
+  CheckedAddressedWorldTimeComponents.referencesField_eq_fieldIds listed field
 
 def evaluateOutcome
     (operation : CheckedAddressedWorldTimeConstructionComputation model)

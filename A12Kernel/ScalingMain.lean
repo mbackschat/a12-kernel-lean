@@ -12,7 +12,7 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a Number and a Date root computation reading a keyed group's value, a String row step, an Enumeration copy, validation rules over a root field, a
+unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, an Enumeration copy, validation rules over a root field, a
 starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness and a value uniqueness, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -79,7 +79,10 @@ private def block (i : Nat) : List Json :=
       ("repeatability", (3 : Nat)), ("elements", Json.arr #[field s!"/P/{r}" "X" 99, field s!"/P/{r}" "K" 99,
         field s!"/P/{r}" "Z", computation s!"/P/{r}" "ZComp" "Z" [(none, "[X] + 1")],
         typedField s!"/P/{r}" "W" dateType, computation s!"/P/{r}" "WComp" "W" [(none, s!"[../E{i}]")],
-        stringField s!"/P/{r}" "XS", computation s!"/P/{r}" "XSComp" "XS" [(none, "FieldValueAsString(X)")]])])],
+        stringField s!"/P/{r}" "XS", computation s!"/P/{r}" "XSComp" "XS" [(none, "FieldValueAsString(X)")],
+        typedField s!"/P/{r}" "Hr" (Json.mkObj [("type", "StringType"), ("StringType", Json.mkObj [("maxLength", (2 : Nat)), ("pattern", "[0-9]+")])]),
+        typedField s!"/P/{r}" "Tm" (Json.mkObj [("type", "TimeType"), ("TimeType", Json.mkObj [("format", "HH:mm:ss")])]),
+        computation s!"/P/{r}" "TmComp" "Tm" [(none, "Time(Hr,Hr)")]])])],
     rule "/P" s!"cr{i}" s!"{r}/X" s!"CurrentRepetition({r}) > 2 And FieldFilled({r}/X)",
     rule "/P" s!"u{i}" s!"{r}/K" s!"RepetitionNotUnique({r}/K)",
     rule "/P" s!"p{i}" s!"{r}/X" s!"GroupFilled(F{i}) And [{r}/X] > 1000",
