@@ -383,10 +383,11 @@ def ScalarTemporalDependency.fieldIds? : ScalarTemporalDependency model → Opti
 
 /-- `fieldIds?` listing a filtered extremum and amount too, their filters by their producers: a filter listing them reads
 no group, so the list answers a test whose filter reads agree with those lists. -/
-def ScalarTemporalDependency.filteredIds? : ScalarTemporalDependency model → Option (List FieldId)
-  | .entity source => (fieldIdsOfAll? (optionFieldIdsWith? CorrelatedHaving.producerIds?) source.filters).map
+def ScalarTemporalDependency.filteredIds? (havingIds? : CorrelatedHaving → Option (List FieldId))
+    : ScalarTemporalDependency model → Option (List FieldId)
+  | .entity source => (fieldIdsOfAll? (optionFieldIdsWith? havingIds?) source.filters).map
       (source.operandFieldIds ++ ·)
-  | .filtered source => source.fieldIdsWith? CorrelatedHaving.producerIds?
+  | .filtered source => source.fieldIdsWith? havingIds?
   | dependency => dependency.fieldIds?
 
 private theorem any_flatMap_snd (origins : List (HavingOrigin × FieldId)) (field : FieldId) :
@@ -514,16 +515,18 @@ theorem referencesField_eq_fieldIds {expression : ScalarTemporalExpression model
 /-- The fields `referencesWith` reads where every filter lists its producers: a plan testing a filtered
 extremum one field at a time tested every model field and producer against it, so planning grew with the
 steps times the fields (scaling guard, 2026-11-29). -/
-@[no_expose] def filteredIds? (expression : ScalarTemporalExpression model) : Option (List FieldId) :=
-  fieldIdsOfAll? ScalarTemporalDependency.filteredIds?
+@[no_expose] def filteredIds? (havingIds? : CorrelatedHaving → Option (List FieldId))
+    (expression : ScalarTemporalExpression model) : Option (List FieldId) :=
+  fieldIdsOfAll? (ScalarTemporalDependency.filteredIds? havingIds?)
     (scalarTemporalDependencies false (fun id => [.field id]) (fun source => [.entity source])
       (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) expression)
 
 /-- The list answers every filter-reads test that answers as the filters' producer lists, the read test and
 each producer test among them (`CorrelatedHaving.referencesField_eq_producerIds`). -/
-theorem referencesWith_eq_filteredIds {expression : ScalarTemporalExpression model} {ids : List FieldId}
-    (listed : expression.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
-    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+theorem referencesWith_eq_filteredIds {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {expression : ScalarTemporalExpression model} {ids : List FieldId}
+    (listed : expression.filteredIds? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
     expression.referencesWith field filterReads = ids.contains field := by
   unfold referencesWith dependenciesWith
   rw [scalarTemporalDependencies_project, List.any_flatMap]
@@ -531,7 +534,7 @@ theorem referencesWith_eq_filteredIds {expression : ScalarTemporalExpression mod
   cases source
   case entity source =>
     simp only [ScalarTemporalDependency.filteredIds?] at sourceListed
-    cases filterIds : fieldIdsOfAll? (optionFieldIdsWith? CorrelatedHaving.producerIds?) source.filters with
+    cases filterIds : fieldIdsOfAll? (optionFieldIdsWith? havingIds?) source.filters with
     | none => simp [filterIds] at sourceListed
     | some filterListed =>
         simp only [filterIds, Option.map_some, Option.some.injEq] at sourceListed

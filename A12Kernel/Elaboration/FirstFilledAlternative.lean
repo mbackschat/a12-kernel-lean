@@ -112,20 +112,22 @@ theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative 
     exact any_beq_eq_contains_map operation.sources (·.direct.source.id) field
 
 /-- `fieldIds?` widened to an alternative whose filtered stars' filters list their producers. -/
-def filteredIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
-  | .string operation => operation.filteredIds?
-  | .fixedEnumeration operation _ _ _ => operation.source.filteredIds?
-  | .addressedEnumeration operation => operation.source.filteredIds?
-  | .boolean operation => operation.filteredIds?
-  | .time operation => operation.filteredIds?
-  | .dateTime operation => operation.filteredIds?
-  | .fullDate operation => operation.filteredIds?
-  | .dateRange operation => operation.filteredIds?
+def filteredIds? (havingIds? : CorrelatedHaving → Option (List FieldId))
+    : CheckedFirstFilledAlternative model → Option (List FieldId)
+  | .string operation => operation.filteredIds? havingIds?
+  | .fixedEnumeration operation _ _ _ => operation.source.filteredIds? havingIds?
+  | .addressedEnumeration operation => operation.source.filteredIds? havingIds?
+  | .boolean operation => operation.filteredIds? havingIds?
+  | .time operation => operation.filteredIds? havingIds?
+  | .dateTime operation => operation.filteredIds? havingIds?
+  | .fullDate operation => operation.filteredIds? havingIds?
+  | .dateRange operation => operation.filteredIds? havingIds?
   | alternative => alternative.fieldIds?
 
-theorem referencesWith_eq_filteredIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
-    (listed : alternative.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
-    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+theorem referencesWith_eq_filteredIds {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
+    (listed : alternative.filteredIds? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
     alternative.referencesWith field filterReads = ids.contains field := by
   cases alternative
   case string operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree

@@ -227,12 +227,14 @@ theorem referencesWith_eq_fieldIds {operation : CheckedStringFirstFilledComputat
 
 /-- `fieldIds?` widened to filtered stars whose filters list their producers: the list answers every
 filter-reads test answering as those lists, the plan's read and producer tests among them. -/
-def filteredIds? (operation : CheckedStringFirstFilledComputation model) : Option (List FieldId) :=
-  operation.source.fieldIdsWith? CorrelatedHaving.producerIds?
+def filteredIds? (havingIds? : CorrelatedHaving → Option (List FieldId))
+    (operation : CheckedStringFirstFilledComputation model) : Option (List FieldId) :=
+  operation.source.fieldIdsWith? havingIds?
 
-theorem referencesWith_eq_filteredIds {operation : CheckedStringFirstFilledComputation model} {ids : List FieldId}
-    (listed : operation.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
-    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+theorem referencesWith_eq_filteredIds {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {operation : CheckedStringFirstFilledComputation model} {ids : List FieldId}
+    (listed : operation.filteredIds? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
     operation.referencesWith field filterReads = ids.contains field :=
   operation.source.referencesField_eq_fieldIdsWith _ listed field _ filterAgree
 

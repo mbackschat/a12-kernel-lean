@@ -195,13 +195,30 @@ theorem MixedComputationStep.contains_of_requiresProducer {step : MixedComputati
       rw [← MixedComputationStep.requiresProducer_eq_producerIds (step := .joinedRows step) listed producerProtected field]
       exact required
 
-/-- The producers the step requires under one protection: its listed producers, else its candidates that
-protection requires. -/
+/-- The producers a document or row step requires under one protection, its filters reading groups among
+them. -/
+def MixedComputationStep.protectedProducers? (producerProtected : FieldId → ResolvedGroupReference → Bool) :
+    MixedComputationStep model compilePattern → Option (List FieldId)
+  | .document step => step.producersUnder? producerProtected
+  | .rows step => step.producersUnder? producerProtected
+  | _ => none
+
+theorem MixedComputationStep.requiresProducer_eq_protectedProducers
+    {producerProtected : FieldId → ResolvedGroupReference → Bool} {step : MixedComputationStep model compilePattern}
+    {ids : List FieldId} (listed : step.protectedProducers? producerProtected = some ids) (field : FieldId) :
+    MixedComputationStep.requiresProducer producerProtected step field = ids.contains field := by
+  cases step <;> simp only [protectedProducers?, reduceCtorEq] at listed
+  · exact CheckedDocumentComputationStep.requiresProducer_eq_producersUnder _ listed field
+  · exact CheckedRowComputationStep.requiresProducer_eq_producersUnder _ listed field
+
+/-- The producers the step requires under one protection: its listed producers, else those it lists under
+that protection, else its candidates that protection requires. -/
 def MixedComputationStep.producersUnder? (producerProtected : FieldId → ResolvedGroupReference → Bool)
     (step : MixedComputationStep model compilePattern) : Option (List FieldId) :=
   match step.producerIds? with
   | some ids => some ids
-  | none => step.producerCandidates?.map (·.filter (MixedComputationStep.requiresProducer producerProtected step ·))
+  | none => (step.protectedProducers? producerProtected).or
+      (step.producerCandidates?.map (·.filter (MixedComputationStep.requiresProducer producerProtected step ·)))
 
 theorem MixedComputationStep.requiresProducer_eq_producersUnder {step : MixedComputationStep model compilePattern}
     {producerProtected : FieldId → ResolvedGroupReference → Bool} {ids : List FieldId}
@@ -214,10 +231,16 @@ theorem MixedComputationStep.requiresProducer_eq_producersUnder {step : MixedCom
       simp only [exact, Option.some.injEq] at listed; subst listed
       exact step.requiresProducer_eq_producerIds exact producerProtected field
   | none =>
+      cases underProtection : step.protectedProducers? producerProtected with
+      | some protectedIds =>
+          simp only [exact, underProtection, Option.some_or, Option.some.injEq] at listed; subst listed
+          exact step.requiresProducer_eq_protectedProducers underProtection field
+      | none =>
       cases candidates : step.producerCandidates? with
-      | none => simp [exact, candidates] at listed
+      | none => simp [exact, underProtection, candidates] at listed
       | some candidateIds =>
-          simp only [exact, candidates, Option.map_some, Option.some.injEq] at listed; subst listed
+          simp only [exact, underProtection, candidates, Option.none_or, Option.map_some, Option.some.injEq] at listed
+          subst listed
           cases required : MixedComputationStep.requiresProducer producerProtected step field
           · symm
             rw [List.contains_eq_any_beq, List.any_eq_false]
@@ -236,9 +259,13 @@ theorem MixedComputationStep.requiresProducer_eq_producersUnder {step : MixedCom
 /-- A step with the producers it requires as a key set, where its family lists them. Ordering tests every
 pending step against every other's target, and walking a step's expressions for each test made planning
 grow with the model's size squared (scaling guard, 2026-11-16); a memo built once per step answers each
-test by one slot read and keeps the walk for the steps that do not list their producers. -/
+test by one slot read and keeps the walk for the steps that do not list their producers. That walk asks a
+group read's protection under the plan's filed table (`fallback`): asking the unfiled protection filtered every
+step per test, so planning grew with the model's size cubed (scaling guard, 2026-11-29). -/
 structure MixedProducerMemo (dependencies : MixedComputationStep model compilePattern → FieldId → Bool) where
   step : MixedComputationStep model compilePattern
+  fallback : FieldId → Bool
+  fallbackAgree : fallback = dependencies step
   producers : Option KeySet
   agree : ∀ set, producers = some set → dependencies step = set.contains
   producerIds : Option (List FieldId)
@@ -249,13 +276,13 @@ namespace MixedProducerMemo
 def requires (memo : MixedProducerMemo dependencies) (field : FieldId) : Bool :=
   match memo.producers with
   | some set => set.contains field
-  | none => dependencies memo.step field
+  | none => memo.fallback field
 
 theorem requires_eq (memo : MixedProducerMemo dependencies) : memo.requires = dependencies memo.step := by
   funext field
   unfold requires
   cases listed : memo.producers with
-  | none => rfl
+  | none => rw [memo.fallbackAgree]
   | some set => rw [memo.agree set listed]
 
 /-- A step's memo, its producers taken under `protection`, the plan's own (`mixedProtectionIn_slotted`). -/
@@ -265,7 +292,9 @@ def of (steps : List (MixedComputationStep model compilePattern))
     MixedProducerMemo (mixedComputationDependencies steps) :=
   match listed : step.producersUnder? protection with
   | some ids =>
-      { step, producers := some (KeySet.of ids), producerIds := some ids
+      { step, fallback := MixedComputationStep.requiresProducer protection step
+        fallbackAgree := by cases filed; rfl
+        producers := some (KeySet.of ids), producerIds := some ids
         agree := fun set same => by
           cases same; cases filed; funext field
           rw [KeySet.contains_of]
@@ -273,7 +302,9 @@ def of (steps : List (MixedComputationStep model compilePattern))
         idsAgree := fun ids' same => by
           cases same; cases filed
           exact MixedComputationStep.requiresProducer_eq_producersUnder listed }
-  | none => { step, producers := none, agree := fun _ same => by cases same
+  | none => { step, fallback := MixedComputationStep.requiresProducer protection step
+              fallbackAgree := by cases filed; rfl
+              producers := none, agree := fun _ same => by cases same
               producerIds := none, idsAgree := fun _ same => by cases same }
 
 theorem requires_listed (memo : MixedProducerMemo dependencies) (ids : List FieldId)

@@ -278,11 +278,13 @@ theorem referencesWith_eq_fieldIds {site : CheckedFirstFilledSite model} {ids : 
   FirstFilledFieldSource.referencesWith_eq_fieldIds listed field filterReads
 
 /-- `fieldIds?` widened to filtered stars whose filters list their producers. -/
-def filteredIds? (site : CheckedFirstFilledSite model) : Option (List FieldId) := site.source.filteredIds?
+def filteredIds? (havingIds? : CorrelatedHaving → Option (List FieldId))
+    (site : CheckedFirstFilledSite model) : Option (List FieldId) := site.source.filteredIds? havingIds?
 
-theorem referencesWith_eq_filteredIds {site : CheckedFirstFilledSite model} {ids : List FieldId}
-    (listed : site.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
-    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+theorem referencesWith_eq_filteredIds {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {site : CheckedFirstFilledSite model} {ids : List FieldId}
+    (listed : site.filteredIds? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
     site.referencesWith field filterReads = ids.contains field :=
   FirstFilledFieldSource.referencesWith_eq_filteredIds listed field filterReads filterAgree
 

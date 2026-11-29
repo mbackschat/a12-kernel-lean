@@ -448,14 +448,14 @@ structure CheckedDocumentComputationStep (model : FlatModel) where
   operationFieldIds?_agree : ∀ ids, operationFieldIds? = some ids → ∀ field filterReads,
       operationReferencesWith field filterReads = ids.contains field := by
     intro _ listed; cases listed
-  /-- `operationFieldIds?` widened to an operation whose filters list their producers, consulted first: such a filter reads
-  no group, so the list answers every filter-reads test answering as those lists, the plan's read and producer
-  tests among them (`CorrelatedHaving.referencesField_eq_producerIds`). -/
-  operationFilteredIds? : Option (List FieldId) := none
-  operationFilteredIds?_agree : ∀ ids, operationFilteredIds? = some ids → ∀ field filterReads,
-      (∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) →
+  /-- `operationFieldIds?` widened to an operation with filters, consulted first, each filter's reads listed by
+  `havingIds?`: the list answers every filter-reads test answering as those lists, so a filter's reads list
+  the plan's read test and its producers under a protection the plan's producer test. -/
+  operationFilteredIds? : (CorrelatedHaving → Option (List FieldId)) → Option (List FieldId) := fun _ => none
+  operationFilteredIds?_agree : ∀ havingIds? ids, operationFilteredIds? havingIds? = some ids → ∀ field filterReads,
+      (∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) →
       operationReferencesWith field filterReads = ids.contains field := by
-    intro _ listed; cases listed
+    intro _ _ listed; cases listed
   /-- The step's evaluation, its keyed reads taking `selected`: derived per read, a root computation's keyed
   read cost the whole document, so a model's computations times a keyed group's rows (2026-11-27). -/
   runSelected : World → StringTargetMatchers → (document : CheckedDocument model) →
@@ -517,7 +517,7 @@ def ofScalarTemporalExpression? [FlatModel.Validity model] (expression : Checked
       operationFieldIds? := operation.expression.fieldIds?
       operationFieldIds?_agree := fun _ listed => operation.expression.referencesWith_eq_fieldIds listed
       operationFilteredIds? := operation.expression.core.filteredIds?
-      operationFilteredIds?_agree := fun _ listed => by
+      operationFilteredIds?_agree := fun _ _ listed => by
         unfold CheckedScalarTemporalExpression.referencesWith
         exact operation.expression.core.referencesWith_eq_filteredIds listed
       runSelected world _ document selected := operation.run (document.indexedScalarComputationContext world selected) }
@@ -662,7 +662,7 @@ private def ofBooleanFirstFilledAtRoot (operation : CheckedBooleanFirstFilledCom
   operationFieldIds? := operation.fieldIds?
   operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   operationFilteredIds? := operation.filteredIds?
-  operationFilteredIds?_agree := fun _ listed => operation.referencesWith_eq_filteredIds listed
+  operationFilteredIds?_agree := fun _ _ listed => operation.referencesWith_eq_filteredIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
@@ -678,7 +678,7 @@ private def ofTimeFirstFilledAtRoot (operation : CheckedTimeFirstFilledComputati
   operationFieldIds? := operation.fieldIds?
   operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   operationFilteredIds? := operation.filteredIds?
-  operationFilteredIds?_agree := fun _ listed => operation.referencesWith_eq_filteredIds listed
+  operationFilteredIds?_agree := fun _ _ listed => operation.referencesWith_eq_filteredIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite
@@ -695,7 +695,7 @@ private def ofDateTimeFirstFilledAtRoot (operation : CheckedDateTimeFirstFilledC
   operationFieldIds? := operation.fieldIds?
   operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   operationFilteredIds? := operation.filteredIds?
-  operationFilteredIds?_agree := fun _ listed => operation.referencesWith_eq_filteredIds listed
+  operationFilteredIds?_agree := fun _ _ listed => operation.referencesWith_eq_filteredIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .dateTimeFirstFilled
@@ -712,7 +712,7 @@ private def ofFullDateFirstFilledAtRoot (operation : CheckedFullDateFirstFilledC
   operationFieldIds? := operation.fieldIds?
   operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   operationFilteredIds? := operation.filteredIds?
-  operationFilteredIds?_agree := fun _ listed => operation.referencesWith_eq_filteredIds listed
+  operationFilteredIds?_agree := fun _ _ listed => operation.referencesWith_eq_filteredIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .fullDateFirstFilled
@@ -730,7 +730,7 @@ private def ofDateRangeFirstFilledAtRoot (operation : CheckedDateRangeFirstFille
   operationFieldIds? := operation.fieldIds?
   operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   operationFilteredIds? := operation.filteredIds?
-  operationFilteredIds?_agree := fun _ listed => operation.referencesWith_eq_filteredIds listed
+  operationFilteredIds?_agree := fun _ _ listed => operation.referencesWith_eq_filteredIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .dateRangeFirstFilled
@@ -793,7 +793,7 @@ private def ofCustomFirstFilledAtRoot (operation : CheckedCustomFirstFilledCompu
   operationFieldIds? := operation.fieldIds?
   operationFieldIds?_agree := fun _ listed => operation.referencesWith_eq_fieldIds listed
   operationFilteredIds? := operation.filteredIds?
-  operationFilteredIds?_agree := fun _ listed => operation.referencesWith_eq_filteredIds listed
+  operationFilteredIds?_agree := fun _ _ listed => operation.referencesWith_eq_filteredIds listed
   runSelected world _ document selected := do
     let entry ← (operation.evaluateAt (world := some world) document document.read
       { field := operation.targetField, path := [] } [] (document.heldColumnReader selected)).mapError .firstFilledSite

@@ -22,17 +22,17 @@ variable {model : FlatModel}
 besides their values. A side listing none made full validation scan every field per block's rule again
 (scaling guard, 2026-11-29). -/
 def fieldIds? (comparison : CheckedScalarTemporalComparison model) : Option (List FieldId) := do
-  pure ((← comparison.left.core.filteredIds?) ++ (← comparison.right.core.filteredIds?))
+  pure ((← comparison.left.core.filteredIds? CorrelatedHaving.producerIds?) ++ (← comparison.right.core.filteredIds? CorrelatedHaving.producerIds?))
 
 theorem referencesWith_eq_fieldIds {comparison : CheckedScalarTemporalComparison model} {ids : List FieldId}
     (listed : comparison.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
     (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
     comparison.referencesWith field filterReads = ids.contains field := by
   unfold fieldIds? at listed
-  cases left : comparison.left.core.filteredIds? with
+  cases left : comparison.left.core.filteredIds? CorrelatedHaving.producerIds? with
   | none => simp [left, bind, Option.bind] at listed
   | some leftIds =>
-      cases right : comparison.right.core.filteredIds? with
+      cases right : comparison.right.core.filteredIds? CorrelatedHaving.producerIds? with
       | none => simp [left, right, bind, Option.bind] at listed
       | some rightIds =>
           simp [left, right, bind, Option.bind, pure] at listed
