@@ -267,9 +267,9 @@ theorem referencesField_eq_producerIds {condition : CorrelatedHaving} {ids : Lis
       subst listed
       have leftReads := leftIH leftListed
       have rightReads := rightIH rightListed
-      simp only [referencesField, List.contains_iff_mem, List.elem_eq_mem] at leftReads rightReads ⊢
+      simp only [referencesField, List.elem_eq_mem] at leftReads rightReads ⊢
       simp only [decide_eq_decide] at leftReads rightReads
-      simp only [fieldIds, List.elem_eq_mem, List.mem_eraseDups, List.mem_append, decide_eq_decide, leftReads, rightReads]
+      simp only [fieldIds, List.mem_eraseDups, List.mem_append, leftReads, rightReads]
 
 end CorrelatedHaving
 

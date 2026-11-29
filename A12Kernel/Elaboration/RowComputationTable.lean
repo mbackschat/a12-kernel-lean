@@ -130,7 +130,7 @@ def fieldIds? : CheckedRowComputationOperation model → Option (List FieldId)
 theorem referencesWith_eq_fieldIds {operation : CheckedRowComputationOperation model} {ids : List FieldId}
     (listed : operation.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
     operation.referencesWith field filterReads = ids.contains field := by
-  cases operation <;> simp only [fieldIds?, reduceCtorEq] at listed
+  cases operation <;> simp only [fieldIds?] at listed
   case document operation => exact operation.operationFieldIds?_agree ids listed field filterReads
   case firstFilled operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
   case temporalExpression operation => exact operation.expression.referencesWith_eq_fieldIds listed field filterReads

@@ -223,7 +223,7 @@ theorem ResolvedNumericAtom.referencesFieldWith_eq_fieldIds {Aggregate : Type} (
     {atom : ResolvedNumericAtom FlatFieldDecl Aggregate} {ids : List FieldId}
     (listed : atom.fieldIdsWith? groupIds aggregateIds? = some ids) :
     atom.referencesFieldWith model field referencesAggregate = ids.contains field := by
-  cases atom <;> simp only [fieldIdsWith?, Option.some.injEq, reduceCtorEq] at listed
+  cases atom <;> simp only [fieldIdsWith?, Option.some.injEq] at listed
   all_goals first
     | exact aggregateAgree _ _ listed
     | (subst listed; rfl)

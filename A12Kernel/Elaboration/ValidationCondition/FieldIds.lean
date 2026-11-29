@@ -253,7 +253,7 @@ theorem OrderedNumericValidationAtom.fieldIds?_agree :
     FieldIdsAgree (OrderedNumericValidationAtom.referencesField (model := model))
       OrderedNumericValidationAtom.fieldIds? := by
   intro atom ids listed field
-  cases atom <;> simp only [fieldIds?, reduceCtorEq] at listed <;> simp only [referencesField]
+  cases atom <;> simp only [fieldIds?] at listed <;> simp only [referencesField]
   case ordinary source => exact NumericValidationAtom.fieldIdsIn?_agree model source ids listed field
   case indexed source =>
     simp only [Option.some.injEq] at listed; subst listed

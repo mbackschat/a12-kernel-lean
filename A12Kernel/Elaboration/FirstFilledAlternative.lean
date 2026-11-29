@@ -97,7 +97,7 @@ def fieldIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
 theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
     (listed : alternative.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
     alternative.referencesWith field filterReads = ids.contains field := by
-  cases alternative <;> simp only [fieldIds?, reduceCtorEq] at listed
+  cases alternative <;> simp only [fieldIds?] at listed
   case string operation => exact operation.referencesWith_eq_fieldIds listed field filterReads
   case fixedEnumeration operation _ _ _ => exact operation.source.referencesWith_eq_fieldIds listed field filterReads
   case addressedEnumeration operation => exact operation.source.referencesWith_eq_fieldIds listed field filterReads

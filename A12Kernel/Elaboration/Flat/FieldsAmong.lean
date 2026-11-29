@@ -169,7 +169,7 @@ def FlatModel.groupsWithIndexFieldAt (model : FlatModel) (field : FieldId) : Lis
         (fun entry same => by rw [beq_iff_eq.mp same]; rfl), List.filter_filter, groups]
       apply List.filter_congr
       intro entry _
-      cases hit : entry.1.indexField <;> simp [hit])
+      cases hit : entry.1.indexField <;> simp)
 
 theorem FlatModel.groupsWithIndexFieldAt_eq (model : FlatModel) (field : FieldId) :
     model.groupsWithIndexFieldAt field = model.repeatableGroups.zipIdx.filter (·.1.indexField == some field) :=

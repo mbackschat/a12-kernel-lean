@@ -298,7 +298,7 @@ def FlatModel.groupsWithIndexField (model : FlatModel) (field : FieldId) : List 
         (fun group same => by rw [beq_iff_eq.mp same]; rfl), List.filter_filter, groups]
       apply List.filter_congr
       intro group _
-      cases hit : group.indexField <;> simp [hit])
+      cases hit : group.indexField <;> simp)
 
 theorem FlatModel.groupsWithIndexField_eq (model : FlatModel) (field : FieldId) :
     model.groupsWithIndexField field = model.repeatableGroups.filter (·.indexField == some field) :=

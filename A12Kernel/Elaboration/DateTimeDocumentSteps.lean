@@ -30,7 +30,7 @@ def ofDateTimeDayShift (operation : CheckedDateTimeDayShiftComputation model) :
     cases amount : operation.shift.amount.fieldIds? with
     | none => simp [amount] at listed
     | some amountIds =>
-        simp only [amount, Option.map_eq_map, Option.map_some, Option.some.injEq, Functor.map] at listed
+        simp only [amount, Option.map_some, Option.some.injEq, Functor.map] at listed
         subst listed
         simp [CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field, FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do
@@ -52,7 +52,7 @@ def ofDateTimeSubdayShift (operation : CheckedDateTimeSubdayShiftComputation mod
     cases amount : operation.shift.amount.fieldIds? with
     | none => simp [amount] at listed
     | some amountIds =>
-        simp only [amount, Option.map_eq_map, Option.map_some, Option.some.injEq, Functor.map] at listed
+        simp only [amount, Option.map_some, Option.some.injEq, Functor.map] at listed
         subst listed
         simp [CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field, FieldId.beq_eq_decide_symm]
   runSelected _ _ document _ := do

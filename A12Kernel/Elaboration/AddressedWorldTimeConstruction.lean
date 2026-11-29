@@ -109,7 +109,7 @@ theorem fieldIds?_agree :
       cases amount : checked.shift.amount.fieldIds? with
       | none => simp [fieldIds?, amount] at listed
       | some amountIds =>
-          simp only [fieldIds?, amount, Option.map_eq_map, Option.map_some, Option.some.injEq, Functor.map] at listed
+          simp only [fieldIds?, amount, Option.map_some, Option.some.injEq, Functor.map] at listed
           subst listed
           simp [referencesField, CheckedAddressedDateTimeShift.referencesField,
             CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field, FieldId.beq_eq_decide_symm]

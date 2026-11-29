@@ -349,7 +349,7 @@ theorem fieldIds?_agree : FieldIdsAgree (referencesField (model := model)) field
       cases amount : checked.source.amount.fieldIds? with
       | none => simp [fieldIds?, amount] at listed
       | some amountIds =>
-          simp only [fieldIds?, amount, Option.map_eq_map, Option.map_some, Option.some.injEq,
+          simp only [fieldIds?, amount, Option.map_some, Option.some.injEq,
             Functor.map] at listed
           subst listed
           simp [referencesField, CheckedTemporalShiftAmount.referencesField_eq_fieldIds amount field,

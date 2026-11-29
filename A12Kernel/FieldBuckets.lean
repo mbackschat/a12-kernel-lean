@@ -238,8 +238,8 @@ theorem ShortSet.contains_of [BEq α] [LawfulBEq α] [Hashable α] (xs : List α
   funext x
   unfold ShortSet.of ShortSet.contains
   by_cases short : xs.length ≤ 8
-  · simp only [short, if_true]
-  · simp only [short, if_false, SlotSet.contains_of]
+  · simp only [short, ite_true]
+  · simp only [short, ite_false, SlotSet.contains_of]
 
 /-- `xs` without repeats, first occurrences kept, skipping what `seen` marks; each key marks its slot as it
 is kept, so the pass reads one slot per key rather than scanning the keys kept before it. -/
