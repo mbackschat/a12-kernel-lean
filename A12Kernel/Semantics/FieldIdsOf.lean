@@ -29,6 +29,11 @@ theorem any_beq_eq_contains_map (xs : List α) (id : α → FieldId) (field : Fi
       simp only [List.any_cons, List.map_cons, List.contains_cons, ih]
       simp [FieldId.beq_eq_decide_symm, eq_comm]
 
+/-- A reference test over readers each listing its fields answers as the readers' lists joined. -/
+theorem any_contains_eq_flatMap (xs : List α) (ids : α → List FieldId) (field : FieldId) :
+    xs.any (fun x => (ids x).contains field) = (xs.flatMap ids).contains field := by
+  rw [Bool.eq_iff_iff]; simp only [List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
+
 /-- A reference test over readers each naming two fields answers as the list of both fields of each. -/
 theorem any_pair_beq_eq_contains_flatMap (xs : List α) (first second : α → FieldId) (field : FieldId) :
     xs.any (fun x => first x == field || second x == field) =

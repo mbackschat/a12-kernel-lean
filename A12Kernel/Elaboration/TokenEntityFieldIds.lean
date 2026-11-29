@@ -1,9 +1,11 @@
 module
 
 public import A12Kernel.Elaboration.TokenEntityList
+public import A12Kernel.Elaboration.TokenComparison
 public import A12Kernel.Semantics.FieldIdsOf
 import all A12Kernel.Elaboration.TokenEntityList
 import all A12Kernel.Elaboration.SelectedTokenEntity
+import all A12Kernel.Elaboration.TokenComparison
 
 public section
 
@@ -101,5 +103,29 @@ theorem CheckedTokenEntitySource.referencesField_eq_fieldIdsWith (havingIds? : C
   any_eq_of_fieldIdsOfAll?_at field
     (fun _ _ operandListed => CheckedTokenEntityOperand.referencesField_eq_fieldIdsWith havingIds? operandListed field
       filterReads havingAgree) listed
+
+/-- The fields a token comparison reads: its direct fields and its sources' reads, each filter's reads listed by
+`havingIds?`. -/
+def CheckedTokenComparison.fieldIdsWith? (comparison : CheckedTokenComparison model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  (((comparison.left.fields ++ comparison.right.fields).map (·.declaration.id)) ++ ·) <$>
+    fieldIdsOfAll? (CheckedTokenEntitySource.fieldIdsWith? · havingIds?) comparison.sources
+
+theorem CheckedTokenComparison.referencesField_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {comparison : CheckedTokenComparison model} {ids : List FieldId}
+    (listed : comparison.fieldIdsWith? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    comparison.referencesField field filterReads = ids.contains field := by
+  unfold fieldIdsWith? at listed
+  cases sourcesListed : fieldIdsOfAll? (CheckedTokenEntitySource.fieldIdsWith? · havingIds?) comparison.sources with
+  | none => simp [sourcesListed] at listed
+  | some sourceIds =>
+      simp only [sourcesListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+      subst listed
+      simp only [CheckedTokenComparison.referencesField, List.contains_append]
+      rw [any_beq_eq_contains_map _ (fun field : CheckedTokenField model => field.declaration.id) field,
+        any_eq_of_fieldIdsOfAll?_at field (fun _ _ sourceListed =>
+          CheckedTokenEntitySource.referencesField_eq_fieldIdsWith havingIds? sourceListed field filterReads havingAgree)
+          sourcesListed]
 
 end A12Kernel

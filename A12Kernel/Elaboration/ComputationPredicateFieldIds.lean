@@ -2,7 +2,12 @@ module
 
 public import A12Kernel.Elaboration.ComputationPredicate
 public import A12Kernel.Elaboration.TemporalComparisonFieldIds
+public import A12Kernel.Elaboration.TokenEntityFieldIds
+public import A12Kernel.Elaboration.ValidationCondition.FieldIds
 import all A12Kernel.Elaboration.ComputationPredicate
+import all A12Kernel.Elaboration.ComputationOverlap
+import all A12Kernel.Elaboration.ScalarFieldComparison
+import all A12Kernel.Elaboration.DateRangePredicate
 
 @[expose] public section
 
@@ -13,6 +18,36 @@ planning grew with the steps times the fields (scaling guard, 2026-11-29). A pre
 its sources list theirs, each filter's reads by the caller's per-filter list. -/
 
 namespace A12Kernel
+
+/-- The fields an overlap reads: its operands' and its filters', each filter's reads listed by `havingIds?`. -/
+def CheckedComputationOverlap.fieldIdsWith? (source : CheckedComputationOverlap model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  (source.shape.operands.flatMap (fun operand => match operand with
+    | .indexed selected _ => selected.fieldIds
+    | .keyed selected _ => selected.fieldIds
+    | operand => operand.expansionDeclarations.map (·.id)) ++ ·) <$>
+    fieldIdsOfAll? havingIds? source.toValidation.filters
+
+theorem CheckedComputationOverlap.referencesField_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {source : CheckedComputationOverlap model} {ids : List FieldId}
+    (listed : source.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    source.referencesField field filterReads = ids.contains field := by
+  unfold fieldIdsWith? at listed
+  cases filtersListed : fieldIdsOfAll? havingIds? source.toValidation.filters with
+  | none => simp [filtersListed] at listed
+  | some filterIds =>
+      simp only [filtersListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+      subst listed
+      rw [referencesField, List.contains_append, any_eq_of_fieldIdsOfAll?_at field havingAgree filtersListed,
+        ← any_contains_eq_flatMap]
+      congr 1
+      congr 1; funext operand
+      cases operand with
+      | indexed selected _ => exact selected.referencesField_eq_fieldIds field
+      | keyed selected _ => exact selected.referencesField_eq_fieldIds field
+      | _ => exact any_beq_eq_contains_map _ _ field
 
 namespace CheckedComputationPredicate
 
@@ -30,6 +65,13 @@ def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
   | .stringExpression source => some (source.left.fieldIds ++ source.right.fieldIds)
   | .dateValidity _ source => source.scalarCore.filteredIds? havingIds?
   | .temporal source => source.fieldIdsWith? havingIds?
+  | .tokenComparison source => source.fieldIdsWith? havingIds?
+  | .selectedComparison source => source.fieldIdsWith? havingIds?
+  | .valueList source | .scalarValueList _ source => source.fieldIdsWith? havingIds?
+  | .uniqueness source => source.fieldIdsWith? havingIds?
+  | .overlap source => source.fieldIdsWith? havingIds?
+  | .fieldComparison source => some (source.fields.map (·.id))
+  | .dateRangeComparison source => some source.toValidation.fieldIds
   | _ => none
 
 theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
@@ -62,6 +104,23 @@ theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option
       exact ScalarTemporalExpression.referencesWith_eq_filteredIds listed field filterReads havingAgree
   | temporal source =>
       exact CheckedScalarTemporalComparison.referencesWith_eq_fieldIdsWith listed field filterReads havingAgree
+  | tokenComparison source =>
+      exact CheckedTokenComparison.referencesField_eq_fieldIdsWith havingIds? listed field _ havingAgree
+  | selectedComparison source =>
+      exact CheckedFirstFilledComparison.referencesField_eq_fieldIdsWith havingIds? listed field _ havingAgree
+  | valueList source | scalarValueList _ source =>
+      exact CheckedValueListCondition.referencesField_eq_fieldIdsWith listed field _ havingAgree
+  | uniqueness source =>
+      exact CheckedValuesNotUniqueCondition.referencesField_eq_fieldIdsWith listed field _ havingAgree
+  | overlap source =>
+      exact CheckedComputationOverlap.referencesField_eq_fieldIdsWith havingIds? listed field
+        (fun having _ => filterReads having) havingAgree
+  | fieldComparison source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact any_beq_eq_contains_map _ _ field
+  | dateRangeComparison source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact source.toValidation.referencesField_eq_fieldIds field
   | _ => simp [fieldIdsWith?] at listed
 
 /-- The fields the predicate reads, `referencesField`'s support, every filter read included. -/

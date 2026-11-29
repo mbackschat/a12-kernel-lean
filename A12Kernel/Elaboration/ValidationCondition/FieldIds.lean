@@ -4,6 +4,8 @@ public import A12Kernel.Elaboration.ValidationCondition.Core
 public import A12Kernel.Elaboration.Flat.FieldsAmong
 public import A12Kernel.Semantics.FieldIdsOf
 public import A12Kernel.Elaboration.TemporalComparisonFieldIds
+public import A12Kernel.Elaboration.TokenEntityFieldIds
+public import A12Kernel.Elaboration.ValidationCondition.FilteredFieldIds
 import all A12Kernel.Elaboration.ValidationCondition.Core
 import all A12Kernel.Elaboration.StringExpression
 import all A12Kernel.Elaboration.TokenEntityList
@@ -79,42 +81,24 @@ theorem NumericValidationAtom.fieldIdsIn?_agree (model : FlatModel) :
   all_goals simp only [fieldIdsIn?] at listed; exact NumericValidationAtom.fieldIds?_agree model _ ids listed field
 
 /-- The fields a token slot reads, every filter read included. -/
-def CheckedTokenEntityOperand.fieldIds? : CheckedTokenEntityOperand model → Option (List FieldId)
-  | .field source => some [source.operand.field.id]
-  | .selected source => some (selectionFieldIds source.source)
-  | .star source => some (source.operand.field.id :: (source.filter.map (·.condition.fieldIds)).getD [])
-  | .group source => some (source.slots.map (·.declaration.id))
+def CheckedTokenEntityOperand.fieldIds? : CheckedTokenEntityOperand model → Option (List FieldId) :=
+  CheckedTokenEntityOperand.fieldIdsWith? fun having => some having.fieldIds
 
 theorem CheckedTokenEntityOperand.fieldIds?_agree :
     FieldIdsAgree (fun (operand : CheckedTokenEntityOperand model) field => operand.referencesField field)
-      CheckedTokenEntityOperand.fieldIds? := by
-  intro operand ids listed field
-  cases operand with
-  | field source =>
-      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
-      simp only [referencesField, List.contains_cons, List.contains_nil, Bool.or_false]
-      rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm
-  | star source =>
-      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
-      cases filtered : source.filter with
-      | none => simp [referencesField, filtered, FieldId.beq_eq_decide_symm]
-      | some having => simp [referencesField, filtered, CorrelatedHaving.referencesField, FieldId.beq_eq_decide_symm]
-  | group source =>
-      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
-      simp only [referencesField, CheckedTokenEntityGroup.referencesField]
-      exact any_beq_eq_contains_map _ _ field
-  | selected source =>
-      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
-      exact referencesField_eq_selectionFieldIds source.source field
+      CheckedTokenEntityOperand.fieldIds? := fun _ _ listed field =>
+  CheckedTokenEntityOperand.referencesField_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by
+    cases filterListed; rfl
 
 /-- The fields a token list reads, when every slot lists its own. -/
 def CheckedTokenEntitySource.fieldIds? (source : CheckedTokenEntitySource model) : Option (List FieldId) :=
-  fieldIdsOfAll? CheckedTokenEntityOperand.fieldIds? source.operands
+  source.fieldIdsWith? fun having => some having.fieldIds
 
 theorem CheckedTokenEntitySource.fieldIds?_agree :
     FieldIdsAgree (fun (source : CheckedTokenEntitySource model) field => source.referencesField field)
       CheckedTokenEntitySource.fieldIds? := fun _ _ listed field =>
-  any_eq_of_fieldIdsOfAll? CheckedTokenEntityOperand.fieldIds?_agree listed field
+  CheckedTokenEntitySource.referencesField_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by
+    cases filterListed; rfl
 
 theorem CheckedTokenEntitySource.referencesField_eq_fieldIds {source : CheckedTokenEntitySource model}
     {ids : List FieldId} (listed : source.fieldIds? = some ids) (field : FieldId) :
@@ -123,22 +107,13 @@ theorem CheckedTokenEntitySource.referencesField_eq_fieldIds {source : CheckedTo
 
 /-- The fields a token comparison reads: its direct fields and its sources' reads. -/
 def CheckedTokenComparison.fieldIds? (comparison : CheckedTokenComparison model) : Option (List FieldId) :=
-  (((comparison.left.fields ++ comparison.right.fields).map (·.declaration.id)) ++ ·) <$>
-    fieldIdsOfAll? CheckedTokenEntitySource.fieldIds? comparison.sources
+  comparison.fieldIdsWith? fun having => some having.fieldIds
 
 theorem CheckedTokenComparison.fieldIds?_agree :
     FieldIdsAgree (fun (comparison : CheckedTokenComparison model) field => comparison.referencesField field)
-      CheckedTokenComparison.fieldIds? := by
-  intro comparison ids listed field
-  unfold fieldIds? at listed
-  cases sourcesListed : fieldIdsOfAll? CheckedTokenEntitySource.fieldIds? comparison.sources with
-  | none => simp [sourcesListed] at listed
-  | some sourceIds =>
-      simp only [sourcesListed, Functor.map, Option.map_some, Option.some.injEq] at listed
-      subst listed
-      simp only [referencesField, List.contains_append]
-      rw [any_beq_eq_contains_map _ (fun field : CheckedTokenField model => field.declaration.id) field,
-        any_eq_of_fieldIdsOfAll? CheckedTokenEntitySource.fieldIds?_agree sourcesListed field]
+      CheckedTokenComparison.fieldIds? := fun _ _ listed field =>
+  CheckedTokenComparison.referencesField_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by
+    cases filterListed; rfl
 
 /-- The fields a group-list operand reads: a group's or starred group's whole subtree, a field or keyed read's own. -/
 def ResolvedGroupListOperand.fieldIds (operand : ResolvedGroupListOperand model) : List FieldId :=
@@ -166,135 +141,38 @@ theorem ResolvedGroupListOperand.referencesField_eq_fieldIds (operand : Resolved
 
 namespace CheckedFirstFilledComparison
 
-/-- The fields a first-filled comparison operand reads, when its first-filled and temporal sources list theirs. -/
-def operandFieldIds? : CheckedFirstFilledComparisonOperand model → Option (List FieldId)
-  | .firstFilled source => source.source.fieldIds?
-  | .field declaration _ => some [declaration.id]
-  | .indexed source _ => some source.fieldIds
-  | .boolean _ => some []
-  | .temporal expression => expression.fieldIds?
-  | .extremum _ members _ => fieldIdsOfAll? (fun
-      | .firstFilled source => source.source.fieldIds?
-      | .temporal expression => expression.fieldIds?) members
-
-theorem operandFieldIds?_agree :
-    FieldIdsAgree (fun (operand : CheckedFirstFilledComparisonOperand model) field =>
-      operand.referencesField field CorrelatedHaving.referencesField) operandFieldIds? := by
-  intro operand ids listed field
-  cases operand with
-  | firstFilled source => exact source.source.referencesField_eq_fieldIds listed field _ fun _ => rfl
-  | field declaration _ =>
-      simp only [operandFieldIds?, Option.some.injEq] at listed; subst listed; rfl
-  | indexed source _ =>
-      simp only [operandFieldIds?, Option.some.injEq] at listed; subst listed
-      exact source.referencesField_eq_fieldIds field
-  | boolean _ => simp only [operandFieldIds?, Option.some.injEq] at listed; subst listed; rfl
-  | temporal expression => exact expression.referencesWith_eq_fieldIds listed field _
-  | extremum _ members _ =>
-      refine any_eq_of_fieldIdsOfAll?_at field (fun member memberIds memberListed => ?_) listed
-      cases member with
-      | firstFilled source => exact source.source.referencesField_eq_fieldIds memberListed field _ fun _ => rfl
-      | temporal expression => exact expression.referencesWith_eq_fieldIds memberListed field _
-
-/-- The fields a first-filled comparison reads, when both operands list theirs. -/
-def fieldIds? (comparison : CheckedFirstFilledComparison model) : Option (List FieldId) := do
-  pure ((← operandFieldIds? comparison.left) ++ (← operandFieldIds? comparison.right))
+/-- The fields a first-filled comparison reads, every filter read included. -/
+def fieldIds? (comparison : CheckedFirstFilledComparison model) : Option (List FieldId) :=
+  comparison.fieldIdsWith? fun having => some having.fieldIds
 
 theorem fieldIds?_agree :
     FieldIdsAgree (fun (comparison : CheckedFirstFilledComparison model) field => comparison.referencesField field)
-      CheckedFirstFilledComparison.fieldIds? := by
-  intro comparison ids listed field
-  unfold fieldIds? at listed
-  cases left : operandFieldIds? comparison.left with
-  | none => simp [left] at listed
-  | some leftIds =>
-      cases right : operandFieldIds? comparison.right with
-      | none => simp [left, right] at listed
-      | some rightIds =>
-          simp only [left, right, Option.bind_eq_bind, Option.bind_some, Option.pure_def, Option.some.injEq] at listed
-          subst listed
-          simp only [referencesField, List.contains_append]
-          have leftAgree : comparison.left.referencesField field CorrelatedHaving.referencesField = leftIds.contains field :=
-            operandFieldIds?_agree _ _ left field
-          have rightAgree : comparison.right.referencesField field CorrelatedHaving.referencesField = rightIds.contains field :=
-            operandFieldIds?_agree _ _ right field
-          rw [leftAgree, rightAgree]
+      CheckedFirstFilledComparison.fieldIds? := fun _ _ listed field =>
+  referencesField_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by cases filterListed; rfl
 
 end CheckedFirstFilledComparison
 
-/-- The fields a temporal uniqueness slot reads, every filter read included. -/
-def CheckedTemporalUniquenessOperand.fieldIds : CheckedTemporalUniquenessOperand model → List FieldId
-  | .field source => [source.declaration.id]
-  | .star _ source filter => source.declaration.id :: (filter.map (·.fieldIds)).getD []
-  | .group source => source.declarations.map (·.id)
-  | .selected source _ => selectionFieldIds source.source
-
 namespace CheckedValuesNotUniqueCondition
 
-/-- The fields a uniqueness condition reads, when its slots list theirs. -/
-def fieldIds? : CheckedValuesNotUniqueCondition model → Option (List FieldId)
-  | .number source => source.fieldIds?
-  | .token source => source.source.fieldIds?
-  | .temporal source => some (source.operands.flatMap (·.fieldIds))
+/-- The fields a uniqueness condition reads, every filter read included. -/
+def fieldIds? (source : CheckedValuesNotUniqueCondition model) : Option (List FieldId) :=
+  source.fieldIdsWith? fun having => some having.fieldIds
 
 theorem fieldIds?_agree :
-    FieldIdsAgree (fun (source : CheckedValuesNotUniqueCondition model) field => source.referencesField field) fieldIds? := by
-  intro source ids listed field
-  cases source with
-  | number source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
-  | token source => exact CheckedTokenEntitySource.fieldIds?_agree source.source ids listed field
-  | temporal source =>
-      simp only [fieldIds?, Option.some.injEq] at listed; subst listed
-      simp only [referencesField]
-      rw [Bool.eq_iff_iff, List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
-      refine exists_congr fun operand => and_congr_right fun _ => ?_
-      rw [← List.contains_iff_mem]
-      cases operand with
-      | field source =>
-          simp only [CheckedTemporalUniquenessOperand.fieldIds, List.contains_cons, List.contains_nil, Bool.or_false]
-          rw [Bool.beq_comm]
-      | star _ source filter =>
-          cases filter <;>
-            simp [CheckedTemporalUniquenessOperand.fieldIds, CorrelatedHaving.referencesField,
-              FieldId.beq_eq_decide_symm]
-      | group source =>
-          simp only [CheckedTemporalUniquenessOperand.fieldIds]
-          rw [any_beq_eq_contains_map]
-      | selected source _ =>
-          simp only [CheckedTemporalUniquenessOperand.fieldIds]
-          rw [← referencesField_eq_selectionFieldIds]; rfl
+    FieldIdsAgree (fun (source : CheckedValuesNotUniqueCondition model) field => source.referencesField field) fieldIds? :=
+  fun _ _ listed field => referencesField_eq_fieldIdsWith listed field _ fun _ _ filterListed => by cases filterListed; rfl
 
 end CheckedValuesNotUniqueCondition
 
 namespace CheckedValueListCondition
 
-/-- The fields a value-list condition reads, when both its sides list theirs. -/
-def fieldIds? : CheckedValueListCondition model → Option (List FieldId)
-  | .number source => do pure ((← source.fields.fieldIds?) ++ (← source.values.fieldIds?))
-  | .token source => do pure ((← source.fields.fieldIds?) ++ (← source.values.fieldIds?))
-  | .literals source => source.fields.fieldIds?
+/-- The fields a value-list condition reads, every filter read included. -/
+def fieldIds? (source : CheckedValueListCondition model) : Option (List FieldId) :=
+  source.fieldIdsWith? fun having => some having.fieldIds
 
 theorem fieldIds?_agree :
-    FieldIdsAgree (fun (source : CheckedValueListCondition model) field => source.referencesField field) fieldIds? := by
-  intro source ids listed field
-  cases source with
-  | literals source => exact CheckedTokenEntitySource.fieldIds?_agree source.fields ids listed field
-  | number source =>
-      cases fieldsListed : source.fields.fieldIds? <;> cases valuesListed : source.values.fieldIds? <;>
-        simp only [fieldIds?, fieldsListed, valuesListed, Option.bind_eq_bind, Option.bind_some, Option.bind_none,
-          Option.pure_def, Option.some.injEq, reduceCtorEq] at listed
-      subst listed
-      simp only [referencesField, List.contains_append]
-      rw [source.fields.referencesField_eq_fieldIds fieldsListed field _ fun _ => rfl,
-        source.values.referencesField_eq_fieldIds valuesListed field _ fun _ => rfl]
-  | token source =>
-      cases fieldsListed : source.fields.fieldIds? <;> cases valuesListed : source.values.fieldIds? <;>
-        simp only [fieldIds?, fieldsListed, valuesListed, Option.bind_eq_bind, Option.bind_some, Option.bind_none,
-          Option.pure_def, Option.some.injEq, reduceCtorEq] at listed
-      subst listed
-      simp only [referencesField, List.contains_append]
-      rw [CheckedTokenEntitySource.referencesField_eq_fieldIds fieldsListed field,
-        CheckedTokenEntitySource.referencesField_eq_fieldIds valuesListed field]
+    FieldIdsAgree (fun (source : CheckedValueListCondition model) field => source.referencesField field) fieldIds? :=
+  fun _ _ listed field => referencesField_eq_fieldIdsWith listed field _ fun _ _ filterListed => by cases filterListed; rfl
 
 end CheckedValueListCondition
 
@@ -332,10 +210,6 @@ def IteratedDateRangeCondition.fieldIds (condition : IteratedDateRangeCondition 
         | operand => operand.expansionDeclarations.map (·.id)
     | none => condition.operandDeclarations.map (·.id)) ++
     condition.filters.flatMap (·.fieldIds) ++ condition.constructionEndpoints.flatMap (·.fieldIds)
-
-private theorem any_contains_eq_flatMap (xs : List α) (ids : α → List FieldId) (field : FieldId) :
-    xs.any (fun x => (ids x).contains field) = (xs.flatMap ids).contains field := by
-  rw [Bool.eq_iff_iff]; simp only [List.any_eq_true, List.contains_iff_mem, List.mem_flatMap]
 
 theorem IteratedDateRangeCondition.referencesField_eq_fieldIds (condition : IteratedDateRangeCondition model)
     (field : FieldId) : condition.referencesField field = condition.fieldIds.contains field := by

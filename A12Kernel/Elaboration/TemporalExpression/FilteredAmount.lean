@@ -116,12 +116,8 @@ theorem CheckedBooleanValueCountSource.referencesField_eq_fieldIdsWith
 /-- The fields a temporal distinct-count slot reads, a filtered star's filter reads listed by `havingIds?`. -/
 def CheckedTemporalDistinctCountOperand.fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
     CheckedTemporalDistinctCountOperand model → Option (List FieldId)
-  | .slot (.field source) => some [source.declaration.id]
-  | .slot (.star _ source filter) => match filter with
-    | none => some [source.declaration.id]
-    | some having => (source.declaration.id :: ·) <$> havingIds? having
-  | .slot (.group source) => some (source.declarations.map (·.id))
-  | .slot (.selected source _) | .selected source _ => some (selectionFieldIds source.source)
+  | .slot operand => operand.fieldIdsWith? havingIds?
+  | .selected source _ => some (selectionFieldIds source.source)
   | .group source => some (source.declarations.map (·.id))
 
 theorem CheckedTemporalDistinctCountOperand.referencesField_eq_fieldIdsWith
@@ -130,32 +126,17 @@ theorem CheckedTemporalDistinctCountOperand.referencesField_eq_fieldIdsWith
     (filterReads : CorrelatedHaving → FieldId → Bool)
     (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
     operand.referencesField field filterReads = ids.contains field := by
-  rcases operand with ((source | ⟨_, source, filter⟩ | source | ⟨source, _⟩) | source | ⟨source, _⟩)
-  · simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
-    simp [referencesField, FieldId.beq_eq_decide_symm]
-  · simp only [fieldIdsWith?] at listed
-    cases filter with
-    | none =>
-        simp only [Option.some.injEq] at listed; subst listed
-        simp [referencesField, FieldId.beq_eq_decide_symm]
-    | some having =>
-        cases filterIds : havingIds? having with
-        | none => simp [filterIds] at listed
-        | some filterListed =>
-            simp only [filterIds, Option.map_some, Option.some.injEq, Functor.map] at listed
-            subst listed
-            simp only [referencesField, Option.any_some, havingAgree _ _ filterIds, List.contains_cons]
-            simp [FieldId.beq_eq_decide_symm, eq_comm]
-  · simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
-    simp only [referencesField]
-    exact any_beq_eq_contains_map _ _ field
-  · simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
-    exact referencesField_eq_selectionFieldIds source.source field
-  · simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
-    simp only [referencesField]
-    exact any_beq_eq_contains_map _ _ field
-  · simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
-    exact referencesField_eq_selectionFieldIds source.source field
+  cases operand with
+  | slot operand =>
+      rw [← CheckedTemporalUniquenessOperand.referencesField_eq_fieldIdsWith listed field filterReads havingAgree]
+      cases operand <;> rfl
+  | selected source _ =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact referencesField_eq_selectionFieldIds source.source field
+  | group source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField]
+      exact any_beq_eq_contains_map _ _ field
 
 /-- The fields a temporal distinct count reads, its filters' reads listed by `havingIds?`. -/
 def CheckedTemporalDistinctCountSource.fieldIdsWith? (source : CheckedTemporalDistinctCountSource model)

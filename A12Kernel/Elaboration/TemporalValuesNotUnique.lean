@@ -265,6 +265,51 @@ def resolveValidationCore (operand : CheckedTemporalUniquenessOperand model)
       document.resolveCheckedGroupEntityOperandCore outer
         source.source.boundLevelCount source.declarations
 
+/-- The fields a temporal slot reads, a filtered star's filter reads listed by `havingIds?`; a uniqueness test
+and a distinct count read a slot alike. -/
+def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedTemporalUniquenessOperand model → Option (List FieldId)
+  | .field source => some [source.declaration.id]
+  | .star _ source filter => match filter with
+    | none => some [source.declaration.id]
+    | some having => (source.declaration.id :: ·) <$> havingIds? having
+  | .group source => some (source.declarations.map (·.id))
+  | .selected source _ => some (selectionFieldIds source.source)
+
+theorem referencesField_eq_fieldIdsWith {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {operand : CheckedTemporalUniquenessOperand model} {ids : List FieldId}
+    (listed : operand.fieldIdsWith? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    (match operand with
+      | .field source => source.declaration.id == field
+      | .star _ source filter => source.declaration.id == field || filter.any (filterReads · field)
+      | .group source => source.declarations.any (·.id == field)
+      | .selected source _ => source.referencesField field) = ids.contains field := by
+  cases operand with
+  | field source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp [FieldId.beq_eq_decide_symm]
+  | star _ source filter =>
+      simp only [fieldIdsWith?] at listed
+      cases filter with
+      | none =>
+          simp only [Option.some.injEq] at listed; subst listed
+          simp [FieldId.beq_eq_decide_symm]
+      | some having =>
+          cases filterIds : havingIds? having with
+          | none => simp [filterIds] at listed
+          | some filterListed =>
+              simp only [filterIds, Option.map_some, Option.some.injEq, Functor.map] at listed
+              subst listed
+              simp only [Option.any_some, havingAgree _ _ filterIds, List.contains_cons]
+              simp [FieldId.beq_eq_decide_symm, eq_comm]
+  | group source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact any_beq_eq_contains_map _ _ field
+  | selected source _ =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact referencesField_eq_selectionFieldIds source.source field
+
 end CheckedTemporalUniquenessOperand
 
 /-- Find the first operand whose declared format differs from the list's, reporting its path and both formats. Public because the certificate below states its gate in terms of this scan, so an external law has to speak about it. -/
