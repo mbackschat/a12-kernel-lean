@@ -200,8 +200,9 @@ def ResolvedNumericAtom.referencesFieldWith {Aggregate : Type}
   | .filledGroupCount groups => groups.any fun group => group.referencesField model field
 
 /-- The fields one resolved atom reads, `referencesFieldWith`'s support, its aggregate's listed by
-`aggregateIds?`; a group count does not list its groups' members here. -/
-def ResolvedNumericAtom.fieldIdsWith? {Aggregate : Type} (aggregateIds? : Aggregate → Option (List FieldId)) :
+`aggregateIds?` and a group count's groups by `groupIds`. -/
+def ResolvedNumericAtom.fieldIdsWith? {Aggregate : Type} (groupIds : ResolvedGroupReference → List FieldId)
+    (aggregateIds? : Aggregate → Option (List FieldId)) :
     ResolvedNumericAtom FlatFieldDecl Aggregate → Option (List FieldId)
   | .field declaration => some [declaration.id]
   | .baseYear _ | .fixedCurrentRepetition _ | .boundCurrentRepetition _ | .baseYearDatePart _ _ _ => some []
@@ -212,12 +213,15 @@ def ResolvedNumericAtom.fieldIdsWith? {Aggregate : Type} (aggregateIds? : Aggreg
   | .aggregate _ source => aggregateIds? source
   | .dateDifference _ _ left right | .dayDifference _ left right => some (left.fieldIds ++ right.fieldIds)
   | .dateTimeDifference _ left right => some ((left.fields ++ right.fields).map (·.id))
-  | .filledGroupCount _ => none
+  | .filledGroupCount groups => some (groups.flatMap groupIds)
 
 theorem ResolvedNumericAtom.referencesFieldWith_eq_fieldIds {Aggregate : Type} (model : FlatModel)
     (field : FieldId) (referencesAggregate : Aggregate → Bool) (aggregateIds? : Aggregate → Option (List FieldId))
     (aggregateAgree : ∀ source ids, aggregateIds? source = some ids → referencesAggregate source = ids.contains field)
-    {atom : ResolvedNumericAtom FlatFieldDecl Aggregate} {ids : List FieldId} (listed : atom.fieldIdsWith? aggregateIds? = some ids) :
+    {groupIds : ResolvedGroupReference → List FieldId}
+    (groupAgree : ∀ group, group.referencesField model field = (groupIds group).contains field)
+    {atom : ResolvedNumericAtom FlatFieldDecl Aggregate} {ids : List FieldId}
+    (listed : atom.fieldIdsWith? groupIds aggregateIds? = some ids) :
     atom.referencesFieldWith model field referencesAggregate = ids.contains field := by
   cases atom <;> simp only [fieldIdsWith?, Option.some.injEq, reduceCtorEq] at listed
   all_goals first
@@ -231,7 +235,11 @@ theorem ResolvedNumericAtom.referencesFieldWith_eq_fieldIds {Aggregate : Type} (
        done)
     | (subst listed
        simp only [referencesFieldWith, FlatTemporalOperand.dateTimeDifferenceReferences, List.map_append,
-         List.contains_append, any_beq_eq_contains_map])
+         List.contains_append, any_beq_eq_contains_map]
+       done)
+    | (subst listed
+       simp only [referencesFieldWith, groupAgree]
+       exact any_contains_eq_flatMap _ _ field)
 
 /-- The ordinary computation atom's instance of that walk, resolving its aggregate through the
     checked entity-list source. -/

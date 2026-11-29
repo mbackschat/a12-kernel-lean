@@ -237,7 +237,7 @@ def operandCellsWith
 /-- The fields the expression's joined atoms read, where each lists them. -/
 def joinedFieldIds? (checked : CheckedIsolatedParallelNumericDirectRun model) : Option (List FieldId) :=
   fieldIdsOfAll? (fun atom : ParallelNumericOperationAtom model => match atom.joined? with
-    | some atom => atom.fieldIds?
+    | some atom => atom.fieldIds? model
     | none => some []) checked.expression.atoms
 
 theorem anyJoined_eq_joinedFieldIds (checked : CheckedIsolatedParallelNumericDirectRun model) {ids : List FieldId}

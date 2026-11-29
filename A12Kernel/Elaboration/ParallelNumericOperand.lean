@@ -141,20 +141,21 @@ def read (context : ParallelNumericGuardContext) : ParallelNumericOperationAtom 
 end ParallelNumericOperationAtom
 
 /-- The fields a joined atom reads, `referencesField`'s support, where it lists them. -/
-def NumericComputationAtom.fieldIds? (atom : NumericComputationAtom) : Option (List FieldId) :=
-  atom.fieldIdsWith? fun source => some (source.fields.map (·.id))
+def NumericComputationAtom.fieldIds? (model : FlatModel) (atom : NumericComputationAtom) : Option (List FieldId) :=
+  atom.fieldIdsWith? (·.fieldIds model) fun source => some (source.fields.map (·.id))
 
 theorem NumericComputationAtom.fieldIds?_agree :
     FieldIdsAgree (fun (atom : NumericComputationAtom) field => atom.referencesField model field)
-      NumericComputationAtom.fieldIds? := fun _ _ listed field =>
+      (NumericComputationAtom.fieldIds? model) := fun _ _ listed field =>
   ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
-    (fun source _ sourceListed => by cases sourceListed; exact any_beq_eq_contains_map source.fields (·.id) field) listed
+    (fun source _ sourceListed => by cases sourceListed; exact any_beq_eq_contains_map source.fields (·.id) field)
+    (fun group => group.referencesField_eq_fieldIds model field) listed
 
 namespace ParallelNumericOperationAtom
 
 /-- The fields the atom reads, `referencesField`'s support, where it lists them. -/
 def fieldIds? : ParallelNumericOperationAtom model → Option (List FieldId)
-  | .joined atom => atom.fieldIds?
+  | .joined atom => atom.fieldIds? model
   | .ordinary atom => atom.fieldIds?
 
 theorem fieldIds?_agree :
@@ -167,7 +168,7 @@ theorem fieldIds?_agree :
 /-- The producers the atom requires under every protection, where it lists them; a joined atom requires
 each field it reads. -/
 def producerIds? : ParallelNumericOperationAtom model → Option (List FieldId)
-  | .joined atom => atom.fieldIds?
+  | .joined atom => atom.fieldIds? model
   | .ordinary atom => atom.producerIds?
 
 theorem requiresProducer_eq_producerIds {atom : ParallelNumericOperationAtom model} {ids : List FieldId}
