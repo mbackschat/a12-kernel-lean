@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.TemporalExpression.ReadContext
 public import A12Kernel.Semantics.ComputationCondition
+public import A12Kernel.Elaboration.Flat.FieldsAmong
 
 @[expose] public section
 
@@ -23,6 +24,31 @@ def operandFieldIds (source : CheckedTemporalExtremumOperands model) : List Fiel
     | .indexed selected _ => (model.fields.filter (fun field => selected.referencesField field.id)).map (·.id)
     | .keyed selected _ => (model.fields.filter (fun field => selected.referencesField field.id)).map (·.id)
     | operand => operand.expansionDeclarations.map (·.id))
+
+/-- `operandFieldIds` reading an index or keyed operand's fields from the model's tables in declaration order
+(`FlatModel.fieldsAmong`): testing every model field per operand made a plan, or a validation, with a keyed
+extremum per block grow with the model's size squared or cubed (scaling guard, 2026-11-29). -/
+def operandFieldIdsFast (source : CheckedTemporalExtremumOperands model) : List FieldId :=
+  source.shape.operands.flatMap (fun operand => match operand with
+    | .indexed selected _ => (model.fieldsAmong selected.fieldIds).map (·.id)
+    | .keyed selected _ => (model.fieldsAmong selected.fieldIds).map (·.id)
+    | operand => operand.expansionDeclarations.map (·.id))
+
+@[csimp] theorem operandFieldIds_eq_fast : @operandFieldIds = @operandFieldIdsFast := by
+  funext model source
+  unfold operandFieldIds operandFieldIdsFast
+  congr 1
+  funext operand
+  cases operand with
+  | indexed selected _ =>
+      show _ = (model.fieldsAmong selected.fieldIds).map (·.id)
+      rw [model.fieldsAmong_eq]
+      exact congrArg _ (List.filter_congr fun field _ => selected.referencesField_eq_fieldIds field.id)
+  | keyed selected _ =>
+      show _ = (model.fieldsAmong selected.fieldIds).map (·.id)
+      rw [model.fieldsAmong_eq]
+      exact congrArg _ (List.filter_congr fun field _ => selected.referencesField_eq_fieldIds field.id)
+  | _ => rfl
 
 /-- Complete references retain filter members even when a dependency query exempts them. -/
 def fieldIds (source : CheckedTemporalExtremumOperands model) : List FieldId :=

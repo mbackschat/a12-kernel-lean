@@ -62,7 +62,8 @@ private def rule (group name target condition : String) : Json :=
     ("severity", "ERROR"), ("errorMessage", Json.arr #[Json.mkObj [("locale", "en_US"), ("text", name)]])])]
 
 /-- A repeatable group `/P/{name}` indexed by its field `K`, which a parallel rule joins on, holding a Date a
-root computation copies and a nonrepeatable group `G` whose presence a parallel rule reads. -/
+root computation copies and a root extremum and rule read by key, and a nonrepeatable group `G` whose presence a
+parallel rule reads. -/
 private def keyed (name : String) : Json :=
   Json.mkObj [("type", "Group"), ("id", s!"/P/{name}"), ("name", name), ("Group", Json.mkObj [
     ("repeatability", (3 : Nat)), ("indexFieldName", "K"),
@@ -105,7 +106,9 @@ private def block (i : Nat) : List Json :=
     keyed s!"L{i}", keyed s!"Q{i}",
     rule "/P" s!"j{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And FieldNotFilled(Q{i}/V)",
     rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)",
-    rule "/P" s!"n{i}" s!"S{i}" s!"[L{i}/V For A] > 2 And [S{i}] > 250"]
+    rule "/P" s!"n{i}" s!"S{i}" s!"[L{i}/V For A] > 2 And [S{i}] > 250",
+    typedField "/P" s!"H{i}" dateType, computation "/P" s!"H{i}Comp" s!"H{i}" [(none, s!"MinValue(L{i}/D For A, Q{i}/D For A)")],
+    rule "/P" s!"x{i}" s!"E{i}" s!"MinValue(L{i}/D For A, Q{i}/D For A) == [E{i}]"]
 
 /-- A model whose root group `/P` holds `elements`, as model JSON text. -/
 private def modelOf (elements : List Json) : String :=

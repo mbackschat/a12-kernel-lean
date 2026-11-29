@@ -371,13 +371,15 @@ private def numericAtomBoundFields (atom : HavingNumericAtomOf (ScalarTemporalEx
       | .extent _ _ => []
   else atom.fieldOriginsWith (fun _ => []) |>.map Prod.snd
 
-/-- A source's reads, every filter read included, where they list without scanning the model's fields: an
-extremum's operands and a filtered amount list theirs only by testing every model field. -/
+/-- A source's reads, every filter read included, where they list without scanning the model's fields: a
+filtered amount lists its own only by testing every model field, and an extremum with a filter reads what
+its caller's filter test reads. -/
 def ScalarTemporalDependency.fieldIds? : ScalarTemporalDependency model → Option (List FieldId)
   | .field id => some [id]
   | .indexed source => some source.fieldIds
   | .numeric atom => some ((atom.fieldOriginsWith fun _ => []).map Prod.snd)
-  | .entity _ | .filtered _ => none
+  | .entity source => if source.filters.all Option.isNone then some source.operandFieldIds else none
+  | .filtered _ => none
 
 private theorem any_flatMap_snd (origins : List (HavingOrigin × FieldId)) (field : FieldId) :
     (origins.flatMap fun origin => [origin.2 == field]).any id = (origins.map Prod.snd).contains field := by
@@ -412,6 +414,22 @@ namespace ScalarTemporalExpression
   scalarTemporalDependencies false (fun field => [field]) (·.fieldIds)
     (fun source => (model.fields.filter fun field => source.referencesField field.id).map (·.id))
     (fun atom => atom.fieldOriginsWith (fun _ => []) |>.map Prod.snd) (·.fieldIds) expression
+
+/-- `fieldIds` reading an index source's fields from the model's tables in declaration order
+(`FlatModel.fieldsAmong`): full validation lists a temporal comparison's fields per document and row, and
+testing every model field there grew it with the rules times the fields (scaling guard, 2026-11-29). -/
+@[no_expose] def fieldIdsFast (expression : ScalarTemporalExpression model) : List FieldId :=
+  scalarTemporalDependencies false (fun field => [field]) (·.fieldIds)
+    (fun source => (model.fieldsAmong source.fieldIds).map (·.id))
+    (fun atom => atom.fieldOriginsWith (fun _ => []) |>.map Prod.snd) (·.fieldIds) expression
+
+@[csimp] theorem fieldIds_eq_fast : @fieldIds = @fieldIdsFast := by
+  funext model expression
+  unfold fieldIds fieldIdsFast
+  congr 1
+  funext source
+  rw [model.fieldsAmong_eq]
+  exact congrArg _ (List.filter_congr fun field _ => source.referencesField_eq_fieldIds field.id)
 
 /-- Selected targets remain scheduler inputs while index and star selection bind their own rows (spec/08 §4). -/
 @[no_expose] def bindingScopes (expression : ScalarTemporalExpression model) : List (List RepeatableLevel) :=
@@ -458,8 +476,23 @@ theorem referencesWith_eq_fieldIds {expression : ScalarTemporalExpression model}
   unfold referencesWith dependenciesWith
   rw [scalarTemporalDependencies_project, List.any_flatMap]
   refine any_eq_of_fieldIdsOfAll?_at field (fun source sourceIds sourceListed => ?_) listed
-  cases source <;> simp only [ScalarTemporalDependency.fieldIds?, Option.some.injEq, reduceCtorEq] at sourceListed <;>
-    subst sourceListed
+  cases source
+  case entity source =>
+    simp only [ScalarTemporalDependency.fieldIds?] at sourceListed
+    split at sourceListed
+    · next unfiltered =>
+        cases sourceListed
+        have unread : source.filters.any (·.any filterReads) = false := by
+          rw [List.any_eq_false]
+          intro filter member
+          have := List.all_eq_true.mp unfiltered filter member
+          cases filter <;> simp_all
+        simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
+        rw [CheckedTemporalExtremumOperands.referencesWith, unread, Bool.or_false]
+    · cases sourceListed
+  all_goals
+    simp only [ScalarTemporalDependency.fieldIds?, Option.some.injEq, reduceCtorEq] at sourceListed <;>
+      subst sourceListed
   · simp [ScalarTemporalDependency.project, FieldId.beq_eq_decide_symm]
   · simp [ScalarTemporalDependency.project, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
   · simp only [ScalarTemporalDependency.project, Function.comp_def]
