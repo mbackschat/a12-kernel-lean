@@ -373,19 +373,22 @@ its reading at the first partner group's row that certifies it; failing all, the
 stands, so its refusal or its later route refusal is reported. -/
 def ParallelNumericGuardPart.choose
     (view : Except ε (CheckedComputationCondition (model.parallelInstanceView joined)))
-    (ordinary : Except ε (CheckedComputationCondition model))
-    (partners : List (GroupPath × Except ε (CheckedComputationCondition model))) :
+    (ordinary : Unit → Except ε (CheckedComputationCondition model))
+    (partners : List (GroupPath × (Unit → Except ε (CheckedComputationCondition model)))) :
     Except ε (ParallelNumericGuardPart model joined) :=
-  let fallback : Option (ParallelNumericGuardPart model joined) := match ordinary with
+  -- The fallbacks are thunks: checked eagerly, every leaf was checked at every partner group, which a joined
+  -- computation's guard lists as every other indexed group, so a guarded joined computation per block planned
+  -- in its blocks squared (scaling guard, 2026-11-29).
+  let fallback (_ : Unit) : Option (ParallelNumericGuardPart model joined) := match ordinary () with
     | .ok checked => some (.ordinary checked)
-    | .error _ => partners.findSome? fun
-        | (group, .ok checked) => some (.partner group checked)
-        | (_, .error _) => none
+    | .error _ => partners.findSome? fun (group, check) => match check () with
+        | .ok checked => some (.partner group checked)
+        | .error _ => none
   match view with
   | .ok condition =>
       if (ParallelNumericGuardPart.view condition).admitted (fun _ => true) then .ok (.view condition)
-      else .ok (fallback.getD (.view condition))
-  | .error refusal => match fallback with
+      else .ok ((fallback ()).getD (.view condition))
+  | .error refusal => match fallback () with
       | some part => .ok part
       | none => .error refusal
 

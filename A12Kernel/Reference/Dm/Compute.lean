@@ -351,10 +351,10 @@ private def joinedGuards (language : Language) (model : FlatModel) [FlatModel.Va
         (do
           let surface ← lowerGuard view computation.group suppress leaf (some target.groupPath)
           (model.elaborateParallelNumericGuardLeaf joined computation.group target.groupPath surface).mapError guardRefusal)
-        (do
+        (fun _ => do
           let surface ← lowerGuard model computation.group suppress leaf (some target.groupPath)
           (model.elaborateCheckedComputationCondition computation.group target.groupPath surface).mapError guardRefusal)
-        (partners.map fun group => (group, do
+        (partners.map fun group => (group, fun _ => do
           let surface ← lowerGuard model computation.group suppress leaf (some group)
           (model.elaborateCheckedComputationCondition computation.group group surface).mapError guardRefusal))
       |>.map .leaf
