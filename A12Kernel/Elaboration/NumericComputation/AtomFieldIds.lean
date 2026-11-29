@@ -32,6 +32,7 @@ def CheckedNumericComputationAtom.fieldIdsWith? (havingIds? : CorrelatedHaving â
   | .temporalDistinctCount run => run.source.fieldIdsWith? havingIds?
   | .tokenValueCount source => source.source.fieldIdsWith? havingIds?
   | .booleanValueCount source => source.fieldIdsWith? havingIds?
+  | .temporalExpression source => source.fieldIdsWith? havingIds?
   | _ => none
 
 theorem CheckedNumericComputationAtom.referencesWith_eq_fieldIdsWith
@@ -65,6 +66,8 @@ theorem CheckedNumericComputationAtom.referencesWith_eq_fieldIdsWith
       exact CheckedTokenEntitySource.referencesField_eq_fieldIdsWith havingIds? listed field _ havingAgree
   | booleanValueCount source =>
       exact CheckedBooleanValueCountSource.referencesField_eq_fieldIdsWith havingIds? listed field _ havingAgree
+  | temporalExpression source =>
+      exact source.referencesWith_eq_fieldIdsWith havingIds? listed field _ havingAgree
   | _ => simp [fieldIdsWith?] at listed
 
 /-- The fields one atom reads, `references`' support, every filter read included. -/

@@ -398,6 +398,41 @@ private theorem any_flatMap_snd (origins : List (HavingOrigin × FieldId)) (fiel
       simp only [List.flatMap_cons, List.any_append, List.map_cons, List.contains_cons, ih]
       simp [FieldId.beq_eq_decide_symm, eq_comm]
 
+/-- One source's projected reads answer as its filtered list, under a filter test agreeing with the filters'
+lists: the step every traversal's filtered listing shares. -/
+theorem ScalarTemporalDependency.project_any_eq_filteredIds {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {source : ScalarTemporalDependency model} {ids : List FieldId}
+    (listed : source.filteredIds? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    (source.project (fun source => [source == field]) (fun source => [source.referencesWith field filterReads])
+      (fun source => [source.referencesField field])
+      (fun atom => (atom.fieldOriginsWith (fun _ => [])).flatMap ((fun source => [source == field]) ∘ Prod.snd))
+      (fun source => [source.referencesWith field (fun condition _ => filterReads condition)])).any id =
+      ids.contains field := by
+  cases source
+  case entity source =>
+    simp only [ScalarTemporalDependency.filteredIds?] at listed
+    cases filterIds : fieldIdsOfAll? (optionFieldIdsWith? havingIds?) source.filters with
+    | none => simp [filterIds] at listed
+    | some filterListed =>
+        simp only [filterIds, Option.map_some, Option.some.injEq] at listed
+        subst listed
+        simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
+        rw [CheckedTemporalExtremumOperands.referencesWith, List.contains_append,
+          any_eq_of_fieldIdsOfAll?_at field
+            (fun _ _ optionListed => any_eq_optionFieldIdsWith_at field filterAgree optionListed) filterIds]
+  case filtered source =>
+    simp only [ScalarTemporalDependency.filteredIds?] at listed
+    simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
+    exact CheckedFilteredShiftAmount.referencesWith_eq_fieldIdsWith _ listed field _ filterAgree
+  all_goals
+    simp only [ScalarTemporalDependency.filteredIds?, ScalarTemporalDependency.fieldIds?, Option.some.injEq]
+      at listed <;> subst listed
+  · simp [ScalarTemporalDependency.project, FieldId.beq_eq_decide_symm]
+  · simp [ScalarTemporalDependency.project, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
+  · simp only [ScalarTemporalDependency.project, Function.comp_def]
+    exact any_flatMap_snd _ field
+
 namespace ScalarTemporalExpression
 
 /-- Reuse the complete recursive dependency traversal with consumer-owned projections of each retained source shape. -/
@@ -530,30 +565,9 @@ theorem referencesWith_eq_filteredIds {havingIds? : CorrelatedHaving → Option 
     expression.referencesWith field filterReads = ids.contains field := by
   unfold referencesWith dependenciesWith
   rw [scalarTemporalDependencies_project, List.any_flatMap]
-  refine any_eq_of_fieldIdsOfAll?_at field (fun source sourceIds sourceListed => ?_) listed
-  cases source
-  case entity source =>
-    simp only [ScalarTemporalDependency.filteredIds?] at sourceListed
-    cases filterIds : fieldIdsOfAll? (optionFieldIdsWith? havingIds?) source.filters with
-    | none => simp [filterIds] at sourceListed
-    | some filterListed =>
-        simp only [filterIds, Option.map_some, Option.some.injEq] at sourceListed
-        subst sourceListed
-        simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
-        rw [CheckedTemporalExtremumOperands.referencesWith, List.contains_append,
-          any_eq_of_fieldIdsOfAll?_at field
-            (fun _ _ optionListed => any_eq_optionFieldIdsWith_at field filterAgree optionListed) filterIds]
-  case filtered source =>
-    simp only [ScalarTemporalDependency.filteredIds?] at sourceListed
-    simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
-    exact CheckedFilteredShiftAmount.referencesWith_eq_fieldIdsWith _ sourceListed field _ filterAgree
-  all_goals
-    simp only [ScalarTemporalDependency.filteredIds?, ScalarTemporalDependency.fieldIds?, Option.some.injEq]
-      at sourceListed <;> subst sourceListed
-  · simp [ScalarTemporalDependency.project, FieldId.beq_eq_decide_symm]
-  · simp [ScalarTemporalDependency.project, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
-  · simp only [ScalarTemporalDependency.project, Function.comp_def]
-    exact any_flatMap_snd _ field
+  exact any_eq_of_fieldIdsOfAll?_at field
+    (fun source _ sourceListed => ScalarTemporalDependency.project_any_eq_filteredIds sourceListed field _ filterAgree)
+    listed
 
 end ScalarTemporalExpression
 
@@ -612,6 +626,24 @@ def referencesWith (expression : ScalarTemporalNumericAtom model) (field : Field
 
 def referencesField (expression : ScalarTemporalNumericAtom model) (field : FieldId) : Bool :=
   expression.referencesWith field (·.referencesField field)
+
+/-- The fields `referencesWith` reads, each filter's reads listed by `havingIds?`. -/
+@[no_expose] def filteredIds? (havingIds? : CorrelatedHaving → Option (List FieldId))
+    (expression : ScalarTemporalNumericAtom model) : Option (List FieldId) :=
+  fieldIdsOfAll? (ScalarTemporalDependency.filteredIds? havingIds?)
+    (scalarTemporalNumericDependencies false (fun id => [.field id]) (fun source => [.entity source])
+      (fun source => [.indexed source]) (fun atom => [.numeric atom]) (fun source => [.filtered source]) expression)
+
+theorem referencesWith_eq_filteredIds {havingIds? : CorrelatedHaving → Option (List FieldId)}
+    {expression : ScalarTemporalNumericAtom model} {ids : List FieldId}
+    (listed : expression.filteredIds? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    expression.referencesWith field filterReads = ids.contains field := by
+  unfold referencesWith dependenciesWith
+  rw [scalarTemporalNumericDependencies_project, List.any_flatMap]
+  exact any_eq_of_fieldIdsOfAll?_at field
+    (fun source _ sourceListed => ScalarTemporalDependency.project_any_eq_filteredIds sourceListed field _ filterAgree)
+    listed
 
 end ScalarTemporalNumericAtom
 

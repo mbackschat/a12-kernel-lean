@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.TemporalExpression
 public import A12Kernel.Semantics.ScalarTemporalDifference
+import all A12Kernel.Elaboration.TemporalExpression
 
 public section
 
@@ -144,6 +145,26 @@ def referencesWith (expression : CheckedTemporalNumericExpression model) (field 
 
 def referencesField (expression : CheckedTemporalNumericExpression model) (field : FieldId) : Bool :=
   expression.referencesWith field (·.referencesField field)
+
+/-- The fields `referencesWith` reads, each filter's reads listed by `havingIds?`. -/
+def fieldIdsWith? (expression : CheckedTemporalNumericExpression model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  match expression.core with
+  | .temporal operation => fieldIdsOfAll? (·.core.filteredIds? havingIds?) operation.sources
+  | .storedProjection source => source.filteredIds? havingIds?
+
+theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {expression : CheckedTemporalNumericExpression model} {ids : List FieldId}
+    (listed : expression.fieldIdsWith? havingIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    expression.referencesWith field filterReads = ids.contains field := by
+  unfold fieldIdsWith? at listed
+  unfold referencesWith
+  split at listed
+  · simp only [CheckedScalarTemporalExpression.referencesWith]
+    exact any_eq_of_fieldIdsOfAll?_at field (fun source _ sourceListed =>
+      ScalarTemporalExpression.referencesWith_eq_filteredIds sourceListed field _ filterAgree) listed
+  · exact ScalarTemporalNumericAtom.referencesWith_eq_filteredIds listed field _ filterAgree
 
 /-- Project the common temporal result while retaining its independent missingness and failure. -/
 def evalResult (expression : CheckedTemporalNumericExpression model) (phase : Phase)
