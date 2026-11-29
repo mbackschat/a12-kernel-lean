@@ -171,6 +171,36 @@ theorem referencesWith_eq_fieldIds {operand : CheckedEnumerationFirstFilledOpera
           simp [referencesWith, filtered, FieldId.beq_eq_decide_symm]
       | some _ => simp [filtered] at listed
 
+/-- `fieldIds?` widened to a filtered star whose filter lists its producers. -/
+def filteredIds? : CheckedEnumerationFirstFilledOperand model scope → Option (List FieldId)
+  | .star source => match source.filter with
+    | none => some [source.source.declaration.id]
+    | some having => (source.source.declaration.id :: ·) <$> having.condition.producerIds?
+  | operand => operand.fieldIds?
+
+theorem referencesWith_eq_filteredIds {operand : CheckedEnumerationFirstFilledOperand model scope}
+    {ids : List FieldId} (listed : operand.filteredIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    operand.referencesWith field filterReads = ids.contains field := by
+  cases operand
+  case star source =>
+    simp only [filteredIds?] at listed
+    cases filtered : source.filter with
+    | none =>
+        simp only [filtered, Option.some.injEq] at listed; subst listed
+        simp [referencesWith, filtered, FieldId.beq_eq_decide_symm]
+    | some having =>
+        simp only [filtered] at listed
+        cases filterIds : having.condition.producerIds? with
+        | none => simp [filterIds] at listed
+        | some filterListed =>
+            simp only [filterIds, Option.map_some, Option.some.injEq, Functor.map] at listed
+            subst listed
+            simp only [referencesWith, filtered, Option.any_some, filterAgree _ _ filterIds, List.contains_cons]
+            simp [FieldId.beq_eq_decide_symm, eq_comm]
+  all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
+
 def referencesField (operand : CheckedEnumerationFirstFilledOperand model scope)
     (field : FieldId) : Bool :=
   operand.referencesWith field (·.referencesField field)
@@ -259,6 +289,20 @@ theorem referencesWith_eq_fieldIds {source : CheckedEnumerationFirstFilledSource
   any_eq_of_fieldIdsOfAll?_at field
     (fun _ _ operandListed => CheckedEnumerationFirstFilledOperand.referencesWith_eq_fieldIds operandListed field
       filterReads) listed
+
+/-- `fieldIds?` widened to filtered stars whose filters list their producers: the list answers every
+filter-reads test answering as those lists, the plan's read and producer tests among them. -/
+def filteredIds? (source : CheckedEnumerationFirstFilledSource model scope) : Option (List FieldId) :=
+  fieldIdsOfAll? CheckedEnumerationFirstFilledOperand.filteredIds? source.operands
+
+theorem referencesWith_eq_filteredIds {source : CheckedEnumerationFirstFilledSource model scope}
+    {ids : List FieldId} (listed : source.filteredIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    source.referencesWith field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ operandListed => CheckedEnumerationFirstFilledOperand.referencesWith_eq_filteredIds operandListed field
+      filterReads filterAgree) listed
 
 def referencesField (source : CheckedEnumerationFirstFilledSource model scope)
     (field : FieldId) : Bool :=

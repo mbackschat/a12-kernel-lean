@@ -111,9 +111,11 @@ theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative 
     simp only [Option.some.injEq] at listed; subst listed
     exact any_beq_eq_contains_map operation.sources (·.direct.source.id) field
 
-/-- `fieldIds?` widened to a String alternative whose filtered stars' filters list their producers. -/
+/-- `fieldIds?` widened to a String or Enumeration alternative whose filtered stars' filters list their producers. -/
 def filteredIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
   | .string operation => operation.filteredIds?
+  | .fixedEnumeration operation _ _ _ => operation.source.filteredIds?
+  | .addressedEnumeration operation => operation.source.filteredIds?
   | alternative => alternative.fieldIds?
 
 theorem referencesWith_eq_filteredIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
@@ -122,6 +124,10 @@ theorem referencesWith_eq_filteredIds {alternative : CheckedFirstFilledAlternati
     alternative.referencesWith field filterReads = ids.contains field := by
   cases alternative
   case string operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case fixedEnumeration operation _ _ _ =>
+    exact operation.source.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case addressedEnumeration operation =>
+    exact operation.source.referencesWith_eq_filteredIds listed field filterReads filterAgree
   all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
 
 private def targetAddress (target : FlatFieldDecl) (environment : Env)
