@@ -28,7 +28,9 @@ String with no line-break permission) is a limit of that reader and not asserted
 the last cluster's.
 
 Locked: the four a12-dmkits tests each cluster names, at 1124b523f, kernel 31.1.1, and the KF680 rows of
-`GroupIndexAndSortReferenceLawsTest` and `SortOrderBindingTest`, kernel 31.3.1.
+`GroupIndexAndSortReferenceLawsTest` and `SortOrderBindingTest`, kernel 31.3.1, and the blank kept sort names and the
+namesake empty index of a12-dmkits' model checks at `4d0353b62`, kernel 31.3.1
+([record](../../../docs/sources/inbound-test-data-generator.md#src-inbound-2026-11-29e)).
 -/
 
 namespace A12Kernel.Dm.OrderingMemberLocks
@@ -193,7 +195,10 @@ private def indexRows : List (String × Json × Verdict) :=
    ("a child group of the named group", index "Items" "Order", cls [indexMissing]),
    ("a descending path that does resolve", index "Items/Sku" "Order", cls [indexMissing]),
    ("an absolute path to the group's own field", index "/Order/Items/Sku", .noModel),
-   ("the number 5", (written "Items" "indexFieldName" (some (toJson (5 : Nat)))).json, cls [indexMissing])]
+   ("the number 5", (written "Items" "indexFieldName" (some (toJson (5 : Nat)))).json, cls [indexMissing]),
+   ("empty, beside a field named like the group",
+    ({ written "Items" "indexFieldName" (some (.str "")) with itemExtras := [fieldIn "/Order/Items" "Items" string] }
+      : Carrier).json, admitted)]
 
 example : failures indexRows = [] := by native_decide
 
@@ -212,6 +217,8 @@ private def sortRows : List (String × Json × Verdict) :=
    ("a field outside the group that resolves", sorted "../CustomerName", cls [sortMissing]),
    ("a child group of the named group", sorted "Items" "Order", cls [sortMissing, "MVK_INVALID_SORTINFO"]),
    ("a blank name", sorted "   ", cls [sortMissing, sortInfoMissing]),
+   ("a spelling keeping an empty name", sorted "Sku///..", cls [sortMissing, sortInfoMissing]),
+   ("a spelling keeping a blank name", sorted "Missing/ ", cls [sortMissing, sortInfoMissing]),
    ("a rule of the group", ({ written "Items" "sortFields" (some (sortList ["ItemCheck"])) with rule := true } : Carrier).json,
     cls [sortMissing]),
    ("a .. that climbs to the root", sorted "../../Sku", admitted)]

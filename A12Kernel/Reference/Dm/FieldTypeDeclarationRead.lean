@@ -293,7 +293,8 @@ private def rowKeyReports (environment : WalkEnvironment) (path : List String) (
     else [(if shapes.any (hasSupplementaryScalar ∘ shortName) then ElementNameKind.supplementaryCharacter
       else .fieldNameShape).label]
   let neutral : RowFieldDeclarations :=
-    { sort := sorts.map fun name => (name, NominatedTarget.field false false)
+    { group := path
+      sort := sorts.map fun name => (name, NominatedTarget.field false false)
       refusedNames := sorts.filter sentenceRefused }
   pure ((perName ++ (rowFieldDeclarationRefusals neutral).map (path, ·)).map
       (fun (at_, refusal) => { path := at_, labels := [refusal.label], orderingGate := refusal.isOrderingGate }) ++

@@ -667,6 +667,7 @@ private def nominationRefusals (flat : FlatModel) (state : ReadState) : List (Li
       match judged role written with | .error reason => some (path, reason) | .ok _ => none
     if !failures.isEmpty then failures else
     let declarations : RowFieldDeclarations := {
+      group := path
       index := (indexOf path).bind fun written => (judged .indexField written).toOption
       sort := sorts.filterMap fun written => ((judged .sortField written).toOption.map (written, ·)) }
     (rowFieldDeclarationRefusals declarations).map fun refusal =>

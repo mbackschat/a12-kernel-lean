@@ -55,9 +55,9 @@ example :
    A consumer reporting only the first refusal hides the sort defect entirely. -/
 example :
     rowFieldDeclarationRefusals
-        { index := some (.field true false), sort := [("NVV", .field true false), ("K", .field false false)] } =
+        { group := ["Order", "Items"], index := some (.field true false), sort := [("NVV", .field true false), ("K", .field false false)] } =
       [.valueValidationOff .indexField, .valueValidationOff .sortField] ∧
-      rowFieldDeclarationRefusals { index := some (.field false false), sort := [] } = [] := by
+      rowFieldDeclarationRefusals { group := ["Order", "Items"], index := some (.field false false), sort := [] } = [] := by
   native_decide
 
 /- Every sort row of the [declaration-report](../../docs/sources/model-structure-and-declaration-probes.md#src-declaration-report-withholding-k14)
@@ -93,7 +93,7 @@ private def sortRows : List (String × Option String × List String × List (Opt
 
 example : sortRows.all (fun (_, index, sort, expected) =>
     let actual := (rowFieldDeclarationRefusals
-      { index := index.map nominated, sort := sort.map fun name => (name, nominated name) }).map (·.kernelCode?)
+      { group := ["Order", "Items"], index := index.map nominated, sort := sort.map fun name => (name, nominated name) }).map (·.kernelCode?)
     actual.length == expected.length && expected.all fun code => actual.count code == expected.count code) = true := by
   native_decide
 
@@ -102,7 +102,7 @@ example : sortRows.all (fun (_, index, sort, expected) =>
    classes (`CheckerDeclarationWithholdingAgreementTest`, a12-dmkits `6bdfe70f4`). Four entries, where
    "once" and "per entry" agree, cannot separate the two accounts. -/
 example :
-    (rowFieldDeclarationRefusals { index := none, sort :=
+    (rowFieldDeclarationRefusals { group := ["Order", "Items"], index := none, sort :=
         ["K", "V", "NVV", "NVV2", "K"].map fun name => (name, nominated name) }).map (·.kernelCode?) =
       [some "MVK_SORT_FIELD_NO_VALUE_VALIDATION", some "MVK_SORT_FIELD_NO_VALUE_VALIDATION", none, none] := by
   native_decide
@@ -221,8 +221,19 @@ example :
 
 /- An empty sort name adds the codeless unset-name notification to the list's judgements. -/
 example :
-    (rowFieldDeclarationRefusals { sort := [("", .unresolved), ("K", .field false false)] }).map (·.label) =
+    (rowFieldDeclarationRefusals { group := ["Order", "Items"], sort := [("", .unresolved), ("K", .field false false)] }).map (·.label) =
       ["MVK_INVALID_SORT_FIELD", "codeless:sort-name-unset"] := by
+  native_decide
+
+/- The unfilled-entry class reads the kept short name, not the spelling: `Code///..` keeps an empty name and
+   `Absent/` followed by a space a blank one, and each draws it beside the unresolved class, while a spelling
+   keeping a filled name does not (a12-dmkits `4d0353b62`, kernel 31.3.1,
+   [record](../../docs/sources/inbound-test-data-generator.md#src-inbound-2026-11-29e)). -/
+example :
+    unfilledSortName ["Order", "Items"] "Code///.." = true ∧ unfilledSortName ["Order", "Items"] "Absent/ " = true ∧
+    unfilledSortName ["Order", "Items"] "Code//.." = false ∧
+    (rowFieldDeclarationRefusals { group := ["Order", "Items"], sort := [("Code///..", .unresolved)] }).map
+        (·.kernelCode?) = [some "MVK_INVALID_SORT_FIELD", some "MVK_SORT_INFO_MISSING"] := by
   native_decide
 
 /- The list's unfilled-entry class is drawn once however many of the first three names are blank but not
@@ -230,10 +241,11 @@ example :
    blank name at the fourth entry draws only its own class and the capacity notification, which is a12-dmkits'
    reading of the three entries the metamodel holds and no measurement. -/
 example :
-    (rowFieldDeclarationRefusals { sort := [("   ", .unresolved), ("\t", .unresolved)] }).map (·.kernelCode?) =
+    (rowFieldDeclarationRefusals { group := ["Order", "Items"], sort := [("   ", .unresolved), ("\t", .unresolved)] }).map (·.kernelCode?) =
       [some "MVK_INVALID_SORT_FIELD", some "MVK_INVALID_SORT_FIELD", some "MVK_SORT_INFO_MISSING"] ∧
-    unfilledSortName "" = false ∧ unfilledSortName "\u2003" = true ∧ unfilledSortName "\u00A0" = false ∧
-    (rowFieldDeclarationRefusals { sort := [("K", .field false false), ("V", .field false false),
+    unfilledSortName ["Order", "Items"] "" = false ∧ unfilledSortName ["Order", "Items"] "\u2003" = true ∧
+    unfilledSortName ["Order", "Items"] "\u00A0" = false ∧
+    (rowFieldDeclarationRefusals { group := ["Order", "Items"], sort := [("K", .field false false), ("V", .field false false),
         ("W", .field false false), ("   ", .unresolved)] }).map (·.kernelCode?) =
       [some "MVK_INVALID_SORT_FIELD", none] := by
   native_decide

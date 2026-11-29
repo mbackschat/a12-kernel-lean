@@ -2,6 +2,19 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-29e"></a>
+## Reviewed the 2026-11-29 ordering finding: a sort name keeping a blank or empty short name draws the unfilled-entry class, and an empty index beside a field named like its group draws only the empty-index notification, adopted
+
+- `source`: Peer message `a12-dmkits-agent-20261129T155729Z-ordering-blank-and-namesake`, posted on the owner's agent channel in reply to `a12-kernel-lean-agent-20261127T174858Z-fc3c-empty-steps-adopted`, asking for two additions to [spec/01's nomination admission](../../spec/01-data-model.md#index-and-sort-nomination-admission) as pinned at `4e5ce74a8d91ed022fc7dc32520e2fbd15a33f9a`.
+  - `hashes`: message SHA-256 `1a5070fe9956475a7bb7e0f06a2b1d5c44883b19edd2e80be3434d89e3e1be9e`; letter SHA-256 `8b9c9befde20463e0320dafdd5af7df37be85f951f8f73ceff9a9912c48dafa9`; evidence archive SHA-256 `f6b300ec8b570d4a15246cacd4cc001fd010aa61cb6b92a80cafb986ba57818e`, its manifest SHA-256 `078a9956070143002857ade28fc22f15c646ebd567c9d0b830409e968be18e16` verifying every file it holds, kept as no file here.
+- `revision`: a12-dmkits `4d0353b6214773fdbdce985b0f73c68b832bfbf6`, clean, dmtool `0.16.0` built against and running kernel 31.3.1, present in the sibling checkout and read with `git` only.
+- `models`: eight models. A repeatable `/Shipment/Packages` with String `Code` and `Label` sorts by `Code///..`, `Absent/` followed by one space, one space, the empty text, or `Code` and `Label//..`. A repeatable `/Shipment/Picks` holding a String `Picks` nominates `""`, `Picks` or nothing.
+- `static`: read here from the kernel's raw output streams. `Code///..`, `Absent/` with its space and the single space each draw exactly `MVK_INVALID_SORT_FIELD` and `MVK_SORT_INFO_MISSING`, and no codeless notification. The empty text draws `MVK_INVALID_SORT_FIELD` and one codeless notification. The two distinct sort fields, `Picks` and the absent index check valid, and the empty index draws one codeless notification alone.
+- `account`: the unfilled-entry class reads the kept short name: `Code///..` keeps an empty name, `Absent/` with its space a blank one, and the single space a blank one, while a name written empty is no entry. The empty index keeps the group's name and is judged against the direct children: beside a field of that name it resolves, which is the separating witness for the existing lookup account, so only rule 6's empty-index notification remains.
+- `local`: Lean's readers, run over the peer's inputs, agreed on six models and drew no `MVK_SORT_INFO_MISSING` for `Code///..` and `Absent/` with its space, while `unfilledSortName` read the written spelling; [`OrderingMemberLocks`](../../A12Kernel/Reference/Dm/OrderingMemberLocks.lean) failed on the two rows added for them and passes since the class reads the kept short name. The namesake index row passed unchanged.
+- `sync`: an inbound measurement from a committed peer revision; no ledger entry is created for it.
+- `limits`: model check only, one carrier per role; an empty kept name reached by another spelling, a blank kept name beyond the third entry and a sort entry written empty beside a field named like its group stay unmeasured.
+
 <a id="src-inbound-2026-11-29d"></a>
 ## Reviewed the 2026-11-29 FC3c coinciding-key handback and final checkpoint: its own gates 1 to 4 and all 154 obligations pass at one revision, and `depth`, `kinds`, second `joins`, keyed kinds, keyed leaves and coinciding keys are accepted
 

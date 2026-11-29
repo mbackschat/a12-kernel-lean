@@ -57,10 +57,10 @@ theorem rowFieldRefusal_valueValidationOff (role : RowFieldRole) (tableEnumerati
 /-- A group's two roles are independent: within the duplicate window and with distinct, filled, written sort
 names, the sort refusals are exactly those of its sort nominations. A blank name adds the unfilled-entry class
 and an empty one the unset-name notification, both judgements of the list and not of the nomination. -/
-theorem rowFieldDeclarationRefusals_sort_only (sort : List (String × NominatedTarget))
+theorem rowFieldDeclarationRefusals_sort_only (group : GroupPath) (sort : List (String × NominatedTarget))
     (distinct : (sort.map (·.1)).Nodup) (short : sort.length ≤ 3)
-    (filled : ∀ entry ∈ sort, unfilledSortName entry.1 = false) (written : ∀ entry ∈ sort, entry.1 ≠ "") :
-    rowFieldDeclarationRefusals { index := none, sort := sort } =
+    (filled : ∀ entry ∈ sort, unfilledSortName group entry.1 = false) (written : ∀ entry ∈ sort, entry.1 ≠ "") :
+    rowFieldDeclarationRefusals { group, index := none, sort := sort } =
       sort.filterMap (rowFieldRefusal .sortField ·.2) := by
   have keep : ∀ (kept rest : List (String × NominatedTarget)),
       ((kept ++ rest).map (·.1)).Nodup → rest.foldl keepFirstName kept = kept ++ rest := by
@@ -81,7 +81,7 @@ theorem rowFieldDeclarationRefusals_sort_only (sort : List (String × NominatedT
   have leading : sort.take 3 = sort := List.take_of_length_le short
   have unfiltered : ∀ names : List String, names.filter (fun _ => true) = names :=
     fun names => List.filter_eq_self.mpr (by simp)
-  have noneUnfilled : sort.any (unfilledSortName ·.1) = false := by
+  have noneUnfilled : sort.any (unfilledSortName group ·.1) = false := by
     simpa [List.any_eq_false] using filled
   have noneEmpty : sort.any (·.1.isEmpty) = false := by
     simpa [List.any_eq_false, String.isEmpty_iff] using written

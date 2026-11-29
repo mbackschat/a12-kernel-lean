@@ -206,6 +206,8 @@ private theorem childAt_eq (fields : List FlatFieldDecl) (group : GroupPath) (na
 /-- A repeatable group's row-key declarations: at most one index nomination, any number of sort
 nominations, each sort nomination with the name it is written as. -/
 structure RowFieldDeclarations where
+  /-- The declaring group, against whose path a sort name's kept short name is read. -/
+  group : GroupPath
   index : Option NominatedTarget := none
   sort : List (String × NominatedTarget) := []
   /-- Sort names the duplicate judgement skips: those whose kept short name draws the field-name
@@ -213,10 +215,14 @@ structure RowFieldDeclarations where
   refusedNames : List String := []
   deriving Repr, DecidableEq
 
-/-- A sort name the metamodel reads as an unfilled entry: written, not empty, and blank as Java's `isBlank`
-reads it, so an em space counts and trimming would not. An empty name is not an unfilled entry: it draws the
-unresolved-name class and the codeless unset notification (`sortNameUnset`), where kernel 31.1.1 built no model. -/
-def unfilledSortName (written : String) : Bool := !written.isEmpty && ExecutableDeclaration.blank written
+/-- A sort name the metamodel reads as an unfilled entry: written not empty, keeping a short name that is blank
+as Java's `isBlank` reads it, so an em space counts, trimming would not, and an empty kept name counts:
+`Code///..` and `Absent/` followed by a space draw the class as a blank spelling does (a12-dmkits
+`4d0353b62`, kernel 31.3.1, [record](../../docs/sources/inbound-test-data-generator.md#src-inbound-2026-11-29e)).
+A name written empty is no unfilled entry: it draws the unresolved-name class and the codeless unset
+notification (`sortNameUnset`), where kernel 31.1.1 built no model. -/
+def unfilledSortName (group : GroupPath) (written : String) : Bool :=
+  !written.isEmpty && ExecutableDeclaration.blank (nominationShortName group written)
 
 /-- Keep an entry unless its name is already kept, so each name is judged at its first entry. -/
 def keepFirstName (kept : List (String × NominatedTarget)) (entry : String × NominatedTarget) :
@@ -242,7 +248,8 @@ def rowFieldDeclarationRefusals (declarations : RowFieldDeclarations) : List Row
     distinct.filterMap (rowFieldRefusal .sortField ·.2) ++
     (if leading.Nodup then [] else [.sortFieldDuplicate]) ++
     List.replicate (declarations.sort.length - 3) .sortListCapacity ++
-    (if (declarations.sort.take 3).any (unfilledSortName ·.1) then [.sortInfoMissing] else []) ++
+    (if (declarations.sort.take 3).any (unfilledSortName declarations.group ·.1) then [.sortInfoMissing]
+      else []) ++
     (if declarations.sort.any (·.1.isEmpty) then [.sortNameUnset] else [])
 
 end A12Kernel
