@@ -1,0 +1,859 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FBox.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none-x",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "x-x",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "y-x",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "xy-x",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-xy",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "x-xy",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "y-xy",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xy-xy",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-box",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/Box/X",
+                "P/Box/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "x-box",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "y-box",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "xy-box",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Box/X",
+                "P/Box/Y",
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,24 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one repeatable level of capacity two below a nonrepeatable root, one fixed group, no keyed or filtered operand, no nested repetition, no Date or Boolean operand and no `MinValue`, `MaxValue`, `NotAllFieldsFilled` or `NotAllGroupsFilled`.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25/), every message the authored rule `R`'s own text; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25/MANIFEST.sha256) SHA-256 `c5393d09c6467048bde86e20fac4b83867cc9ce75d72b1116625836780dbf15c`.
 
+<a id="src-fc10b-extent-forcing"></a>
+#### On kernel 31.3.1 a rule true wherever its multi-cell operand is decided rejects every document exactly under the sets that decide the extent, measured 2026-11-30
+
+- `trigger`: the [extent controls](#src-fc10b-partial-extents) each accept some document under every set, so no Q2 verdict over a set separates an extent predicate; FC10b's `extents` request needs controls whose verdict does.
+- `producer`: as the extent controls'; 8 `:adapter:kernelProbe` requests of 102 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 8 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: the extent controls' root, `Rows` and `Box`, `ReqV` requiring `V`, and one rule `FieldFilled(V) And` a condition true wherever decided: `Sum` and `FirstFilledValue` of `Rows*/Qty` and `SumOfProducts(Rows*/Qty, Rows*/Price)` each compared both `< 0` and `>= 0`, `NumberOfFilledFields(Rows*/Qty) < 3`, `NumberOfValueInFields(6 In Rows*/Qty) < 3`, `AtLeastOneFieldFilled` or `NoFieldFilled` of `Rows*/Qty`, `NumberOfFilledGroups(Rows*) < 3`, and `GroupFilled(Box)` or `GroupNotFilled(Box)`; documents `none`, `empty`, `one`, `two` and `gap` (an empty first row before a filled second), and for `Box` none, `X`, `Y` or both filled, `V` filled in each.
+- `runtime`: full validation rejects every document. Under a partial call, every document is accepted and none rejected as follows:
+  - `Sum`, `NumberOfFilledFields`: both rows named concretely accept all; the column or the group wildcard rejects all.
+  - `NumberOfValueInFields`: one row named accepts all; both rows or the wildcard reject all.
+  - `AtLeastOneFieldFilled` or `NoFieldFilled`: row 1 named accepts `none`, `empty` and `gap`, whose covered row 1 is empty; both rows or the wildcard reject all.
+  - `FirstFilledValue`: row 2 alone accepts all; row 1 alone accepts `none`, `empty` and `gap`; both rows reject all, an all-empty scan included.
+  - `SumOfProducts`: `Qty`'s wildcard alone accepts all; both wildcards, or both operands named in both rows, reject all.
+  - `NumberOfFilledGroups`: `Qty`'s wildcard alone accepts all; every column's wildcard or the group rejects all.
+  - `Box`: `X` alone accepts no `Box` and a `Y` alone; `X` and `Y`, or the group, reject all.
+- `local`: Lean agreed with every row before any change; [`PartialExtentControlLocks`](../../A12Kernel/Reference/Dm/PartialExtentControlLocks.lean) locks the accepted rows and full validation's rejection through the same prepared partial call.
+- `limits`: the extent controls' shapes, Number columns of scale 0, no `MinValue`, `MaxValue`, `NumberOfDifferentValues`, `FieldValuesNotUnique` or value-list quantifier, no group operand of an aggregate, no keyed, filtered or nested operand.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `f488d8244e007699cf8f404c1df81bcae586134736eeb248f8be49caba4f7d09`.
+
 <a id="src-fc10b-partial-keyed"></a>
 #### On kernel 31.3.1 a partial call reads keyed selections by their covered index cells and judges an index default over the rows it touches, measured 2026-11-25
 

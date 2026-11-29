@@ -108,4 +108,55 @@ example : controls.all fun (_, c) =>
     (SampleAcceptanceCapture.agreed c.model c.request c.artifact).any (·.all fun (messageFree, _) => !messageFree) := by
   native_decide
 
+/-! The [forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/MANIFEST.sha256) hold a rule true wherever its operand is decided,
+beside `ReqV` requiring `V`, so a set under which the extent is decided rejects every document and a set under
+which it is not accepts one: Q2's verdict over a set then separates the predicate
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-extent-forcing)). Rows are named
+`<document>-<set>`. -/
+
+private def forcing : List (String × Capture) := [
+  ("FAtLeast",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FAtLeast.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FAtLeast.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FAtLeast.json" }),
+  ("FBox",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FBox.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FBox.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FBox.json" }),
+  ("FFilled",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FFilled.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FFilled.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FFilled.json" }),
+  ("FFirst",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FFirst.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FFirst.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FFirst.json" }),
+  ("FGroups",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FGroups.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FGroups.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FGroups.json" }),
+  ("FProd",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FProd.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FProd.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FProd.json" }),
+  ("FSum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FSum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FSum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FSum.json" }),
+  ("FValCount",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/FValCount.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/request-FValCount.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30/artifact-FValCount.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every forcing row, and exactly these rows pass. -/
+example : forcing.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("FAtLeast", ["none-c1", "empty-c1", "gap-c1"]), ("FBox", ["none-x", "y-x"]), ("FFilled", ["none-c2", "empty-c2", "one-c2", "two-c2", "gap-c2"]), ("FFirst", ["none-r2", "empty-r2", "one-r2", "two-r2", "gap-r2", "none-c1", "empty-c1", "gap-c1"]), ("FGroups", ["none-w", "empty-w", "one-w", "two-w", "gap-w"]), ("FProd", ["none-w", "empty-w", "one-w", "two-w", "gap-w"]), ("FSum", ["none-c2", "empty-c2", "one-c2", "two-c2", "gap-c2"]), ("FValCount", ["none-c1", "empty-c1", "one-c1", "two-c1", "gap-c1"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Full validation rejects every forcing document. -/
+example : forcing.all fun (_, c) =>
+    (SampleAcceptanceCapture.agreed c.model c.request c.artifact).any (·.all fun (messageFree, _) => !messageFree) := by
+  native_decide
+
 end A12Kernel.Dm.PartialExtentControlLocks

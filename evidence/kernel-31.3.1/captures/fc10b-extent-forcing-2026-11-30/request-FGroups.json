@@ -1,0 +1,371 @@
+{
+ "model": "FGroups.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none-w",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "empty-w",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {}
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "one-w",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1,
+       "Price": 1,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "two-w",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1,
+       "Price": 1,
+       "Tag": "a"
+      },
+      {
+       "Qty": 2,
+       "Price": 2,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "gap-w",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {},
+      {
+       "Qty": 2,
+       "Price": 2,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "none-wall",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    },
+    {
+     "path": "/P/Rows/Price"
+    },
+    {
+     "path": "/P/Rows/Tag"
+    }
+   ]
+  },
+  {
+   "name": "empty-wall",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {}
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    },
+    {
+     "path": "/P/Rows/Price"
+    },
+    {
+     "path": "/P/Rows/Tag"
+    }
+   ]
+  },
+  {
+   "name": "one-wall",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1,
+       "Price": 1,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    },
+    {
+     "path": "/P/Rows/Price"
+    },
+    {
+     "path": "/P/Rows/Tag"
+    }
+   ]
+  },
+  {
+   "name": "two-wall",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1,
+       "Price": 1,
+       "Tag": "a"
+      },
+      {
+       "Qty": 2,
+       "Price": 2,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    },
+    {
+     "path": "/P/Rows/Price"
+    },
+    {
+     "path": "/P/Rows/Tag"
+    }
+   ]
+  },
+  {
+   "name": "gap-wall",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {},
+      {
+       "Qty": 2,
+       "Price": 2,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    },
+    {
+     "path": "/P/Rows/Price"
+    },
+    {
+     "path": "/P/Rows/Tag"
+    }
+   ]
+  },
+  {
+   "name": "none-g",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "empty-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {}
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "one-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1,
+       "Price": 1,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "two-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {
+       "Qty": 1,
+       "Price": 1,
+       "Tag": "a"
+      },
+      {
+       "Qty": 2,
+       "Price": 2,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "gap-g",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Rows": [
+      {},
+      {
+       "Qty": 2,
+       "Price": 2,
+       "Tag": "a"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  }
+ ]
+}
