@@ -13,7 +13,8 @@ finishes.
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
 unfiltered and filtered, a root chain step reading the previous block's, a root chain authored backwards, a root computation guarded by a group's presence, a root Date copy guarded by a Date comparison, one by a String first filled value's and one by a keyed group's presence, a filtered root Date maximum, Number first filled value plus one, a day difference plus one, a filtered shift's year plus one, a filtered `SumOfTerms`, a `SumOfProducts` and a starred group count each plus one, one filtered by a keyed group's subgroup presence, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count, Boolean count or distinct Date count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
-starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness, a value uniqueness, a filtered `SumOfTerms`, a starred group count and a filtered Date maximum, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule, beside
+starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness, a value uniqueness, a filtered `SumOfTerms`, a starred group count and a filtered Date maximum, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule and one
+computation, beside
 one fixed nonrepeatable group nominating an index. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -64,13 +65,13 @@ private def rule (group name target condition : String) : Json :=
 
 /-- A repeatable group `/P/{name}` indexed by its field `K`, which a parallel rule joins on, holding a Date a
 root computation copies and a root extremum and rule read by key, and a nonrepeatable group `G` whose presence a
-parallel rule reads. -/
-private def keyed (name : String) : Json :=
+parallel rule reads, beside the fields `extra` adds. -/
+private def keyed (name : String) (extra : List Json := []) : Json :=
   Json.mkObj [("type", "Group"), ("id", s!"/P/{name}"), ("name", name), ("Group", Json.mkObj [
     ("repeatability", (3 : Nat)), ("indexFieldName", "K"),
-    ("elements", Json.arr #[field s!"/P/{name}" "K" 99, field s!"/P/{name}" "V", typedField s!"/P/{name}" "D" dateType,
+    ("elements", Json.arr <| (extra ++ [field s!"/P/{name}" "K" 99, field s!"/P/{name}" "V", typedField s!"/P/{name}" "D" dateType,
       Json.mkObj [("type", "Group"), ("id", s!"/P/{name}/G"), ("name", "G"), ("Group", Json.mkObj [
-        ("elements", Json.arr #[field s!"/P/{name}/G" "W"])])]])])]
+        ("elements", Json.arr #[field s!"/P/{name}/G" "W"])])]]).toArray)])]
 
 /-- Block `i`'s elements in the root group `/P`. -/
 private def block (i : Nat) : List Json :=
@@ -133,7 +134,11 @@ private def block (i : Nat) : List Json :=
     Json.mkObj [("type", "Group"), ("id", s!"/P/F{i}"), ("name", s!"F{i}"), ("Group", Json.mkObj [
       ("elements", Json.arr #[field s!"/P/F{i}" "Y"])])],
     rule "/P" s!"f{i}" s!"S{i}" s!"GroupFilled(F{i}) And [S{i}] > 250",
-    keyed s!"L{i}", keyed s!"Q{i}",
+    -- A Number computation joining its sibling by key: listing the joined groups and building their view per
+    -- step planned one per block in 4.0 and 15.4G instructions beyond the model without it at 256 and 512
+    -- blocks, then in 0.65 and 1.57G, shared per joined set (`JoinedViews`, 2026-11-29).
+    keyed s!"L{i}" [field s!"/P/L{i}" "N", computation s!"/P/L{i}" "NComp" "N" [(none, s!"[/P/Q{i}/V] + [V]")]],
+    keyed s!"Q{i}",
     rule "/P" s!"j{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And FieldNotFilled(Q{i}/V)",
     rule "/P" s!"k{i}" s!"L{i}/V" s!"FieldFilled(L{i}/V) And GroupFilled(L{i}/G) And FieldNotFilled(Q{i}/V)",
     rule "/P" s!"n{i}" s!"S{i}" s!"[L{i}/V For A] > 2 And [S{i}] > 250",

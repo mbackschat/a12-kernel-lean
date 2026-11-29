@@ -254,10 +254,11 @@ private def prepareComputationReplay (clocked : Bool) (model : DmModel) (languag
   have : FlatModel.Validity model.flat := ⟨.pure validity, rfl⟩
   let names := Dm.NameSet.of (model.computations.map (·.name))
   let nameOf (computation : DmComputation) := replayNameIn names computation.group computation.name
+  let views := JoinedViews.of model.flat
   let attempts := model.computations.map fun computation =>
     (computation, if !clocked && (computationTexts computation).any (readsClock language) then
         .error { construct := "Clock", detail := "the request pins no clock" }
-      else lowerComputation model.flat language computation)
+      else lowerComputationIn model.flat views language computation)
   let refusals := attempts.filterMap fun (computation, attempt) => match attempt with
     | .error refusal => some (nameOf computation, refusal)
     | .ok _ => none

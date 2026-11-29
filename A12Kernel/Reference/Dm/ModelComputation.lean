@@ -15,8 +15,9 @@ def lowerModelComputations (model : DmModel) [FlatModel.Validity model.flat] (la
   admitDeclarations model.declarations
   if !model.refusals.isEmpty then
     throw { construct := "ComputationModel", detail := "model contains refused declarations" }
+  let views := JoinedViews.of model.flat
   model.computations.mapM fun computation =>
-    (lowerComputation model.flat language computation).map (·.2)
+    (lowerComputationIn model.flat views language computation).map (·.2)
 
 /-- Run the complete model, or refuse it before execution. -/
 def runModelComputations (model : DmModel) (language : Language) (world : World)

@@ -339,24 +339,67 @@ def eval (guard : ParallelNumericGuard model) (context : ParallelNumericGuardCon
 
 end ParallelNumericGuard
 
-/-- The groups one joined row of `target` binds: the target's innermost indexed group and every
-other indexed repeatable group outside the target's enclosing frames. Which of them a guard may
-read is decided afterwards by the checked routes, so the view only lifts their repetition. -/
-def FlatModel.parallelJoinedGroups (model : FlatModel) (target : FlatFieldDecl) : List GroupPath :=
-  let own := ((model.indexedAncestorGroups target).getLast?.map (·.path)).toList
-  own ++ (model.repeatableGroups.filter fun group => group.indexField.isSome &&
-    !group.path.isPrefixOf target.groupPath && !own.contains group.path).map (·.path)
+/-- The instance view of `joined`, its check read from the model's, which a step or guard leaf certifies
+against. -/
+structure JoinedInstanceView (model : FlatModel) (joined : List GroupPath) where
+  view : FlatModel
+  isView : view = model.parallelInstanceView joined
+  check : {outcome // outcome = view.checkValidity}
+
+/-- The view built for `joined`. -/
+def FlatModel.joinedInstanceView (model : FlatModel) [FlatModel.Validity model] (joined : List GroupPath) :
+    JoinedInstanceView model joined :=
+  ⟨_, rfl, model.joinedCheck joined⟩
+
+/-- The view's check, which a caller installs with `have`: as an instance, its head matched any model's search
+and stalled one over a model still being inferred. -/
+@[instance_reducible] def JoinedInstanceView.validity (view : JoinedInstanceView model joined) : FlatModel.Validity view.view :=
+  ⟨.pure view.check.1, view.check.2⟩
+
+/-- The indexed groups above `target`'s innermost indexed group, which its joined groups omit. -/
+def FlatModel.joinedViewKey (model : FlatModel) (target : FlatFieldDecl) : List GroupPath :=
+  ((model.indexedAncestorGroups target).dropLast).map (·.path)
+
+/-- The model's indexed groups but those `above` lists, in model order. Those of `model.joinedViewKey target`
+are the groups one joined row of `target` binds: the target's innermost indexed group and every other indexed
+repeatable group outside the target's enclosing frames. Which of them a guard may read is decided afterwards by
+the checked routes, so the view only lifts their repetition. -/
+def FlatModel.joinedGroupsBesides (model : FlatModel) (above : List GroupPath) : List GroupPath :=
+  (model.repeatableGroups.filter fun group => group.indexField.isSome && !above.contains group.path).map (·.path)
+
+/-- One joined group list and instance view per joined set a model's targets can have, each built when first
+read. Every target directly in sibling indexed groups joins every indexed group, so listing them and building
+their view per step copied the model's groups and fields per step: a joined Number computation per block
+planned in 4.0 and 15.4G instructions beyond the model without it at 256 and 512 blocks (scaling guard with
+such a computation, 2026-11-29). -/
+structure JoinedViews (model : FlatModel) where
+  table : FirstByKey (List GroupPath) (List GroupPath × Thunk (Σ joined, JoinedInstanceView model joined))
+
+/-- The views of `model`, keyed by the indexed groups above each indexed group, and by none. -/
+def JoinedViews.of (model : FlatModel) [FlatModel.Validity model] : JoinedViews model :=
+  let keys := [] :: (model.repeatableGroups.filter (·.indexField.isSome)).map fun group =>
+    (((model.groupsAbove group.path).filter (·.indexField.isSome)).dropLast).map (·.path)
+  ⟨.of (fun key => (hash key).toNat) (·.1) (keys.map fun key =>
+    (key, Thunk.mk fun _ => let joined := model.joinedGroupsBesides key; ⟨joined, model.joinedInstanceView joined⟩))⟩
+
+/-- The groups `target` joins, `model.joinedGroupsBesides (model.joinedViewKey target)`, with their instance
+view, from the table where it holds them. -/
+def JoinedViews.joinedFor [FlatModel.Validity model] (views : JoinedViews model) (target : FlatFieldDecl) :
+    Σ joined, JoinedInstanceView model joined :=
+  let key := model.joinedViewKey target
+  match views.table.find? key with
+  | some entry => entry.2.get
+  | none => let joined := model.joinedGroupsBesides key; ⟨joined, model.joinedInstanceView joined⟩
 
 /-- Check one guard leaf against the instance view of `joined`. A group strictly containing a
 joined group regains the model's content and members, which the view would have narrowed to one row. -/
-def FlatModel.elaborateParallelNumericGuardLeaf (model : FlatModel) [FlatModel.Validity model] (joined : List GroupPath)
-    (declaringGroup targetGroup : GroupPath)
+def FlatModel.elaborateParallelNumericGuardLeaf (model : FlatModel) {joined : List GroupPath}
+    (joinedView : JoinedInstanceView model joined) (declaringGroup targetGroup : GroupPath)
     (surface : SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) :
     Except CheckedComputationConditionElabError (CheckedComputationCondition (model.parallelInstanceView joined)) := do
-  let view := model.parallelInstanceView joined
-  let viewCheck := model.joinedCheck joined
-  have : FlatModel.Validity view := ⟨.pure viewCheck.1, viewCheck.2⟩
-  let condition ← view.elaborateCheckedComputationCondition declaringGroup targetGroup surface
+  have := joinedView.validity
+  let condition ← joinedView.isView ▸ joinedView.view.elaborateCheckedComputationCondition declaringGroup targetGroup
+    surface
   pure (condition.map fun
     | .groupPresence operator source =>
         if source.reference.path.enclosesAny joined then
@@ -374,14 +417,14 @@ stands, so its refusal or its later route refusal is reported. -/
 def ParallelNumericGuardPart.choose
     (view : Except ε (CheckedComputationCondition (model.parallelInstanceView joined)))
     (ordinary : Unit → Except ε (CheckedComputationCondition model))
-    (partners : List (GroupPath × (Unit → Except ε (CheckedComputationCondition model)))) :
+    (partners : Unit → List (GroupPath × (Unit → Except ε (CheckedComputationCondition model)))) :
     Except ε (ParallelNumericGuardPart model joined) :=
-  -- The fallbacks are thunks: checked eagerly, every leaf was checked at every partner group, which a joined
-  -- computation's guard lists as every other indexed group, so a guarded joined computation per block planned
-  -- in its blocks squared (scaling guard, 2026-11-29).
+  -- The fallbacks and their list are thunks: checked eagerly, every leaf was checked at every partner group,
+  -- which a joined computation's guard lists as every other indexed group, so a guarded joined computation per
+  -- block planned in its blocks squared (scaling guard, 2026-11-29).
   let fallback (_ : Unit) : Option (ParallelNumericGuardPart model joined) := match ordinary () with
     | .ok checked => some (.ordinary checked)
-    | .error _ => partners.findSome? fun (group, check) => match check () with
+    | .error _ => (partners ()).findSome? fun (group, check) => match check () with
         | .ok checked => some (.partner group checked)
         | .error _ => none
   match view with
