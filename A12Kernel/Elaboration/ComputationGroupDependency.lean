@@ -35,6 +35,17 @@ def FlatModel.computationImplicitGroupProtection (model : FlatModel)
   model.repeatableGroups.any fun group =>
     group.path.isPrefixOf targetGroup && queriedGroup.isPrefixOf group.path
 
+/-- `computationImplicitGroupProtection` over the groups above the target's group only: scanning every
+group per protection query grew planning with the model's size squared (scaling guard, 2026-11-29). -/
+def FlatModel.computationImplicitGroupProtectionFast (model : FlatModel)
+    (targetGroup queriedGroup : GroupPath) : Bool :=
+  (model.groupsAbove targetGroup).any fun group => queriedGroup.isPrefixOf group.path
+
+@[csimp] theorem FlatModel.computationImplicitGroupProtection_eq_fast :
+    @computationImplicitGroupProtection = @computationImplicitGroupProtectionFast := by
+  funext model targetGroup queriedGroup
+  rw [computationImplicitGroupProtection, computationImplicitGroupProtectionFast, any_groupsAbove]
+
 /-- Query a resolved target's profile after common-precondition distribution and same-target
 assembly. The leaf selector retains operator and resolved group identity; ordinary leaves return
 none. Kernel dependency preparation supplies implicit row guards before target assembly

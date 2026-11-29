@@ -408,6 +408,21 @@ theorem FlatModel.subtreeFieldsAt_eq (model : FlatModel) (path : GroupPath) :
     model.subtreeFieldsAt path = model.fields.filter (path.isPrefixOf ·.groupPath) :=
   model.viaLookup_eq _ _ _
 
+/-- The repeatable groups at or below `path`, in declaration order, through the tables: a group-presence
+guard's row levels scanned every group per guard, so a model with such a guard per block lowered in its
+size squared (scaling guard, 2026-11-29). -/
+def FlatModel.groupsBelowAt (model : FlatModel) (path : GroupPath) : List RepeatableGroupDecl :=
+  model.viaLookup
+    (fun tables => ((tables.subtreeGroups.get.getD ((hash path).toNat % tables.slots) []).filter (·.1 == path)).map (·.2))
+    (fun _ => model.repeatableGroups.filter (path.isPrefixOf ·.path)) (by
+      intro tables _ groups
+      rw [tables.subtreeGroups_eq,
+        slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), prefixEntriesBy_at, groups])
+
+theorem FlatModel.groupsBelowAt_eq (model : FlatModel) (path : GroupPath) :
+    model.groupsBelowAt path = model.repeatableGroups.filter (path.isPrefixOf ·.path) :=
+  model.viaLookup_eq _ _ _
+
 private theorem any_eq_not_isEmpty_filter (xs : List α) (p : α → Bool) : xs.any p = !(xs.filter p).isEmpty := by
   induction xs with
   | nil => rfl

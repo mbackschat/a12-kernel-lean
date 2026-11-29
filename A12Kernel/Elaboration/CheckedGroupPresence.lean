@@ -19,6 +19,18 @@ def FlatModel.computationGroupSource (model : FlatModel) (groupPath : GroupPath)
     fields := ((model.groupSubtreeFields groupPath).filter (·.repeatableScope == scope)).map (·.id)
     rowLevels := (model.repeatableGroups.filter (groupPath.isPrefixOf ·.path)).map (·.level) }
 
+/-- `computationGroupSource` reading the groups below the path from the tables (`groupsBelowAt`). -/
+def FlatModel.computationGroupSourceFast (model : FlatModel) (groupPath : GroupPath) :
+    ResolvedComputationGroupSource :=
+  let scope := model.repeatableScopeForGroupPath groupPath
+  { scope
+    fields := ((model.groupSubtreeFields groupPath).filter (·.repeatableScope == scope)).map (·.id)
+    rowLevels := (model.groupsBelowAt groupPath).map (·.level) }
+
+@[csimp] theorem FlatModel.computationGroupSource_eq_fast : @computationGroupSource = @computationGroupSourceFast := by
+  funext model groupPath
+  rw [computationGroupSource, computationGroupSourceFast, groupsBelowAt_eq]
+
 /-- Retain exact model-derived membership and content while binding the operand to the target row. -/
 def ComputationGroupOperand.admitted (source : ComputationGroupOperand)
     (model : FlatModel) (scope : List RepeatableLevel) : Bool :=

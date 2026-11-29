@@ -122,6 +122,32 @@ theorem any_requiresProducer_eq_optionalProducerIds {guard : Option (CheckedComp
   | none => cases listed; rfl
   | some condition => exact condition.requiresProducer_eq_producerIds listed consumer producer producerProtected
 
+/-- Fields that include every producer the guard requires under any protection, a presence test's members
+among them (`ComputationConditionOf.producerCandidatesWith?`). -/
+def producerCandidates? (condition : CheckedComputationCondition model) : Option (List FieldId) :=
+  ComputationConditionOf.producerCandidatesWith? CheckedNumericComputationAtom.producerIds?
+    CheckedComputationPredicate.producerIds? condition
+
+/-- The producer candidates of an optional guard, none when absent. -/
+def optionalProducerCandidates? : Option (CheckedComputationCondition model) → Option (List FieldId)
+  | none => some []
+  | some condition => condition.producerCandidates?
+
+theorem contains_of_any_requiresProducer {guard : Option (CheckedComputationCondition model)}
+    {ids : List FieldId} (listed : optionalProducerCandidates? guard = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool)
+    (required : guard.any (·.requiresProducer consumer producer producerProtected) = true) :
+    ids.contains producer = true := by
+  cases guard with
+  | none => simp at required
+  | some condition =>
+      exact ComputationConditionOf.contains_of_requiresProducerWith
+        (fun _ _ atomListed field =>
+          CheckedNumericComputationAtom.requiresProducer_eq_producerIds atomListed consumer field producerProtected)
+        (fun _ _ predicateListed field =>
+          CheckedComputationPredicate.requiresProducer_eq_producerIds predicateListed consumer field producerProtected)
+        condition listed consumer producer producerProtected required
+
 def rowBoundBool (condition : CheckedComputationCondition model) (scope : List RepeatableLevel) : Bool :=
   condition.allLeaves fun
     | .predicate source => source.rowBoundBool scope

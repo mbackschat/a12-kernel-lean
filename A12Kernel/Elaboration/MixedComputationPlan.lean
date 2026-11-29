@@ -120,6 +120,29 @@ end MixedComputationStep
 def mixedComputationProducerProtection (steps : List (MixedComputationStep model compilePattern)) : FieldId → ResolvedGroupReference → Bool :=
   fun producer reference => computationProducerProtection model MixedComputationStep.targetField MixedComputationStep.protectionConditions steps producer reference id
 
+/-- `mixedComputationProducerProtection` over steps filed by target, one target's steps read from its slot.
+A caller files the steps once and passes the table: a group-presence guard asks for the protection of each
+producer it tests, and filtering every step per ask grew planning with the model's size cubed (scaling
+guard, 2026-11-29). Building the table inside a function returned per call rebuilds it on every call, since
+the compiler eta-expands such a definition (`KeySet`). -/
+def mixedProtectionIn (table : Array (List (MixedComputationStep model compilePattern))) (slots : Nat)
+    (producer : FieldId) (reference : ResolvedGroupReference) : Bool :=
+  model.computationProtectsGroup producer reference.path (fun leaf => match leaf with
+    | .predicate source => id source
+    | leaf => leaf.groupReference?)
+    (((table.getD (producer % slots) []).filter fun step => step.targetField == producer).flatMap
+      MixedComputationStep.protectionConditions)
+
+theorem mixedProtectionIn_slotted (steps : List (MixedComputationStep model compilePattern)) :
+    mixedProtectionIn (slotted (steps.length + 1) (·.targetField) steps) (steps.length + 1) =
+      mixedComputationProducerProtection steps := by
+  funext producer reference
+  unfold mixedComputationProducerProtection mixedProtectionIn computationProducerProtection
+  rw [slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same)]
+  congr 1
+  funext leaf
+  cases leaf <;> rfl
+
 def mixedComputationDependencies (steps : List (MixedComputationStep model compilePattern)) :
     MixedComputationStep model compilePattern → FieldId → Bool :=
   MixedComputationStep.requiresProducer (mixedComputationProducerProtection steps)
@@ -146,6 +169,70 @@ theorem MixedComputationStep.requiresProducer_eq_producerIds {step : MixedComput
   | parallel step => exact step.requiresProducer_eq_producerIds listed producerProtected field
   | joinedRows step => exact step.requiresProducer_eq_producerIds listed producerProtected field
 
+/-- Fields that include every producer the step requires under any protection: its producers where its
+family lists them, else its guards' candidates and its operation's reads. -/
+def MixedComputationStep.producerCandidates? : MixedComputationStep model compilePattern → Option (List FieldId)
+  | .number table => table.producerCandidates?
+  | .string table => table.producerCandidates?
+  | .document step => step.producerCandidates?
+  | .rows step => step.producerCandidates?
+  | step => step.producerIds?
+
+theorem MixedComputationStep.contains_of_requiresProducer {step : MixedComputationStep model compilePattern}
+    {ids : List FieldId} (listed : step.producerCandidates? = some ids)
+    (producerProtected : FieldId → ResolvedGroupReference → Bool) (field : FieldId)
+    (required : MixedComputationStep.requiresProducer producerProtected step field = true) :
+    ids.contains field = true := by
+  cases step with
+  | number table => exact table.contains_of_requiresProducer listed producerProtected field required
+  | string table => exact table.contains_of_requiresProducer listed producerProtected field required
+  | document step => exact step.contains_of_requiresProducer listed producerProtected field required
+  | rows step => exact step.contains_of_requiresProducer listed producerProtected field required
+  | parallel step =>
+      rw [← MixedComputationStep.requiresProducer_eq_producerIds (step := .parallel step) listed producerProtected field]
+      exact required
+  | joinedRows step =>
+      rw [← MixedComputationStep.requiresProducer_eq_producerIds (step := .joinedRows step) listed producerProtected field]
+      exact required
+
+/-- The producers the step requires under one protection: its listed producers, else its candidates that
+protection requires. -/
+def MixedComputationStep.producersUnder? (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (step : MixedComputationStep model compilePattern) : Option (List FieldId) :=
+  match step.producerIds? with
+  | some ids => some ids
+  | none => step.producerCandidates?.map (·.filter (MixedComputationStep.requiresProducer producerProtected step ·))
+
+theorem MixedComputationStep.requiresProducer_eq_producersUnder {step : MixedComputationStep model compilePattern}
+    {producerProtected : FieldId → ResolvedGroupReference → Bool} {ids : List FieldId}
+    (listed : step.producersUnder? producerProtected = some ids) :
+    MixedComputationStep.requiresProducer producerProtected step = ids.contains := by
+  funext field
+  unfold producersUnder? at listed
+  cases exact : step.producerIds? with
+  | some exactIds =>
+      simp only [exact, Option.some.injEq] at listed; subst listed
+      exact step.requiresProducer_eq_producerIds exact producerProtected field
+  | none =>
+      cases candidates : step.producerCandidates? with
+      | none => simp [exact, candidates] at listed
+      | some candidateIds =>
+          simp only [exact, candidates, Option.map_some, Option.some.injEq] at listed; subst listed
+          cases required : MixedComputationStep.requiresProducer producerProtected step field
+          · symm
+            rw [List.contains_eq_any_beq, List.any_eq_false]
+            intro other member same
+            rw [List.mem_filter] at member
+            rw [beq_iff_eq] at same
+            subst same
+            rw [required] at member
+            exact Bool.false_ne_true member.2
+          · symm
+            rw [List.contains_eq_any_beq, List.any_eq_true]
+            have := step.contains_of_requiresProducer candidates producerProtected field required
+            rw [List.contains_iff_mem] at this
+            exact ⟨field, List.mem_filter.mpr ⟨this, required⟩, beq_self_eq_true field⟩
+
 /-- A step with the producers it requires as a key set, where its family lists them. Ordering tests every
 pending step against every other's target, and walking a step's expressions for each test made planning
 grow with the model's size squared (scaling guard, 2026-11-16); a memo built once per step answers each
@@ -171,18 +258,21 @@ theorem requires_eq (memo : MixedProducerMemo dependencies) : memo.requires = de
   | none => rfl
   | some set => rw [memo.agree set listed]
 
-def of (steps : List (MixedComputationStep model compilePattern)) (step : MixedComputationStep model compilePattern) :
+/-- A step's memo, its producers taken under `protection`, the plan's own (`mixedProtectionIn_slotted`). -/
+def of (steps : List (MixedComputationStep model compilePattern))
+    (protection : FieldId → ResolvedGroupReference → Bool) (filed : protection = mixedComputationProducerProtection steps)
+    (step : MixedComputationStep model compilePattern) :
     MixedProducerMemo (mixedComputationDependencies steps) :=
-  match listed : step.producerIds? with
+  match listed : step.producersUnder? protection with
   | some ids =>
       { step, producers := some (KeySet.of ids), producerIds := some ids
         agree := fun set same => by
-          cases same; funext field
+          cases same; cases filed; funext field
           rw [KeySet.contains_of]
-          exact MixedComputationStep.requiresProducer_eq_producerIds listed _ field
+          exact congrFun (MixedComputationStep.requiresProducer_eq_producersUnder listed) field
         idsAgree := fun ids' same => by
-          cases same; funext field
-          exact MixedComputationStep.requiresProducer_eq_producerIds listed _ field }
+          cases same; cases filed
+          exact MixedComputationStep.requiresProducer_eq_producersUnder listed }
   | none => { step, producers := none, agree := fun _ same => by cases same
               producerIds := none, idsAgree := fun _ same => by cases same }
 
@@ -190,8 +280,9 @@ theorem requires_listed (memo : MixedProducerMemo dependencies) (ids : List Fiel
     (listed : memo.producerIds = some ids) (field : FieldId) : memo.requires field = ids.contains field := by
   rw [memo.requires_eq, memo.idsAgree ids listed]
 
-theorem map_of_step (steps listed : List (MixedComputationStep model compilePattern)) :
-    (listed.map (of steps)).map (·.step) = listed := by
+theorem map_of_step (steps listed : List (MixedComputationStep model compilePattern))
+    (protection : FieldId → ResolvedGroupReference → Bool) (filed : protection = mixedComputationProducerProtection steps) :
+    (listed.map (of steps protection filed)).map (·.step) = listed := by
   rw [List.map_map]
   conv => rhs; rw [← List.map_id listed]
   apply List.map_congr_left
@@ -209,7 +300,7 @@ def mixedComputationOrder (steps : List (MixedComputationStep model compilePatte
 /-- `mixedComputationOrder` over the steps' memos, testing a listed step against the pending targets' counts. -/
 def mixedComputationOrderFast (steps : List (MixedComputationStep model compilePattern)) :
     List (MixedComputationStep model compilePattern) :=
-  let memos := steps.map (MixedProducerMemo.of steps)
+  let memos := steps.map (MixedProducerMemo.of steps _ (mixedProtectionIn_slotted steps))
   (computationAuthoredOrderFast (MixedComputationStep.targetField ∘ MixedProducerMemo.step) MixedProducerMemo.requires
     MixedProducerMemo.producerIds (computationTargetCounts (MixedComputationStep.targetField ∘ MixedProducerMemo.step) memos)
     steps.length memos).map (·.step)
@@ -230,7 +321,7 @@ def mixedForwardDependency? (steps execution : List (MixedComputationStep model 
 def mixedForwardDependencyFast? (steps execution : List (MixedComputationStep model compilePattern)) :
     Option (FieldId × FieldId) :=
   firstForwardComputationDependency? (MixedComputationStep.targetField ∘ MixedProducerMemo.step)
-    MixedProducerMemo.requires (execution.map (MixedProducerMemo.of steps))
+    MixedProducerMemo.requires (execution.map (MixedProducerMemo.of steps _ (mixedProtectionIn_slotted steps)))
 
 @[csimp] theorem mixedForwardDependency?_eq_fast : @mixedForwardDependency? = @mixedForwardDependencyFast? := by
   funext model compilePattern steps execution
@@ -248,7 +339,7 @@ steps squared (scaling guard, 2026-11-16). Repeated targets keep the full test. 
 def mixedOrderedForwardFast? (steps : List (MixedComputationStep model compilePattern)) : Option (FieldId × FieldId) :=
   match FieldId.firstDuplicate? (steps.map (·.targetField)) with
   | none =>
-      let memos := steps.map (MixedProducerMemo.of steps)
+      let memos := steps.map (MixedProducerMemo.of steps _ (mixedProtectionIn_slotted steps))
       firstForwardComputationDependency? (MixedComputationStep.targetField ∘ MixedProducerMemo.step)
         MixedProducerMemo.requires
         (computationStuckStepsFast (MixedComputationStep.targetField ∘ MixedProducerMemo.step) MixedProducerMemo.requires
@@ -262,7 +353,7 @@ def mixedOrderedForwardFast? (steps : List (MixedComputationStep model compilePa
   unfold mixedOrderedForward? mixedOrderedForwardFast?
   split
   · next unique =>
-      have distinct : ((steps.map (MixedProducerMemo.of steps)).map
+      have distinct : ((steps.map (MixedProducerMemo.of steps _ (mixedProtectionIn_slotted steps))).map
           (MixedComputationStep.targetField ∘ MixedProducerMemo.step)).Nodup := by
         rw [← List.map_map, MixedProducerMemo.map_of_step]
         exact (fieldId_firstDuplicate_none_iff_nodup _).mp unique

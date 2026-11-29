@@ -93,6 +93,27 @@ theorem requiresProducer_eq_producerIds (table : CheckedStringComputationTable m
       rw [List.contains_append, StringExpr.referencesField_eq_fields,
         CheckedComputationCondition.any_requiresProducer_eq_optionalProducerIds guarded]
 
+/-- Fields that include every producer the table requires under any protection, each guard listing its
+candidates. -/
+def producerCandidates? (table : CheckedStringComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (fun alternative => (· ++ alternative.expression.core.fields) <$>
+    CheckedComputationCondition.optionalProducerCandidates? alternative.precondition) table.selectableAlternatives
+
+theorem contains_of_requiresProducer (table : CheckedStringComputationTable model) {ids : List FieldId}
+    (listed : table.producerCandidates? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) (required : table.requiresProducer producerProtected field = true) :
+    ids.contains field = true := by
+  unfold requiresProducer at required
+  refine contains_of_any_fieldIdsOfAll?_at field (fun alternative _ alternativeListed read => ?_) listed required
+  cases guarded : CheckedComputationCondition.optionalProducerCandidates? alternative.precondition with
+  | none => simp [guarded] at alternativeListed
+  | some guardIds =>
+      simp only [guarded, Functor.map, Option.map_some, Option.some.injEq] at alternativeListed
+      subst alternativeListed
+      rw [List.contains_append, Bool.or_eq_true, ← StringExpr.referencesField_eq_fields]
+      rw [Bool.or_eq_true] at read
+      exact read.imp (CheckedComputationCondition.contains_of_any_requiresProducer guarded _ _ _) id
+
 end CheckedStringComputationTable
 
 inductive StringComputationRunPlanError where

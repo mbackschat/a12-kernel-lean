@@ -147,6 +147,8 @@ def FlatLookup.joined (base : FlatLookup) (levels : List RepeatableLevel) (group
   messageNames := .mk fun _ => let names := messageFieldNamesOf fields
     (names.length + 1, slotted (names.length + 1) (·.1) names)
   messageNames_eq := rfl
+  subtreeGroups := .mk fun _ => slotted base.slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.path) repeatableGroups)
+  subtreeGroups_eq := rfl
 
 /-- `fields` with the levels in `set` dropped from every scope. The set is a parameter, so the compiled loop
 tests the one set its caller built. -/

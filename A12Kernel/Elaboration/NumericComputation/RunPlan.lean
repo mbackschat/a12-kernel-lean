@@ -186,6 +186,36 @@ theorem requiresProducer_eq_producerIds (table : CheckedNumericComputationTable 
               simp only [Option.any_some, List.contains_append]
               rw [condition.requiresProducer_eq_producerIds guardListed]
 
+/-- Fields that include every producer the table requires under any protection, where each operation
+lists its producers and each guard its candidates. -/
+def producerCandidates? (table : CheckedNumericComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (fun alternative => do
+      pure ((← CheckedComputationCondition.optionalProducerCandidates? alternative.precondition) ++
+        (← alternative.operation.producerIds?)))
+    table.selectableAlternatives
+
+theorem contains_of_requiresProducer (table : CheckedNumericComputationTable model) {ids : List FieldId}
+    (listed : table.producerCandidates? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) (required : table.requiresProducer producerProtected field = true) :
+    ids.contains field = true := by
+  unfold requiresProducer at required
+  refine contains_of_any_fieldIdsOfAll?_at field (fun alternative alternativeIds alternativeListed read => ?_) listed
+    required
+  cases guardListed : CheckedComputationCondition.optionalProducerCandidates? alternative.precondition with
+  | none => simp [guardListed, bind, Option.bind] at alternativeListed
+  | some guardIds =>
+      cases operationListed : alternative.operation.producerIds? with
+      | none => simp [guardListed, operationListed, bind, Option.bind] at alternativeListed
+      | some operationIds =>
+          simp [guardListed, operationListed, bind, Option.bind, pure] at alternativeListed
+          subst alternativeListed
+          rw [List.contains_append, Bool.or_eq_true]
+          rw [Bool.or_eq_true] at read
+          exact read.imp
+            (CheckedComputationCondition.contains_of_any_requiresProducer guardListed _ _ _)
+            (fun operationRead => by
+              rwa [alternative.operation.requiresProducer_eq_producerIds operationListed] at operationRead)
+
 end CheckedNumericComputationTable
 
 def firstNonScalarNumericTable? :

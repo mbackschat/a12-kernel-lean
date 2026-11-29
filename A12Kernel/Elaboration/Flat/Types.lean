@@ -403,6 +403,10 @@ structure FlatLookup where
   messageNames : Thunk (Nat × Array (List (FieldId × String)))
   messageNames_eq : messageNames.get = let names := messageFieldNamesOf fields
     (names.length + 1, slotted (names.length + 1) (·.1) names)
+  /-- Every repeatable group under each prefix of its path, so the groups below a path read one slot. -/
+  subtreeGroups : Thunk (Array (List (GroupPath × RepeatableGroupDecl)))
+  subtreeGroups_eq : subtreeGroups.get =
+    slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.path) repeatableGroups)
 
 def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup :=
   let slots := fields.length + repeatableGroups.length + 1
@@ -443,7 +447,9 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
     levelParents_eq := rfl
     messageNames := Thunk.mk fun _ => let names := messageFieldNamesOf fields
       (names.length + 1, slotted (names.length + 1) (·.1) names)
-    messageNames_eq := rfl }
+    messageNames_eq := rfl
+    subtreeGroups := Thunk.mk fun _ => slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.path) repeatableGroups)
+    subtreeGroups_eq := rfl }
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)

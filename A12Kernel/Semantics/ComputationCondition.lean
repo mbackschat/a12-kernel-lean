@@ -298,6 +298,51 @@ theorem requiresProducerWith_eq_producerIds {references : Atom → FieldId → B
       subst listed
       rw [requiresProducerWith, leftIH leftListed, rightIH rightListed, List.contains_append]
 
+/-- Fields that include every producer `requiresProducerWith` requires under any protection: a presence
+test's members, whether its protection then requires them or not. A plan that tested every target against
+a step guarded by such a test grew with the model's size cubed (scaling guard, 2026-11-29). -/
+def producerCandidatesWith? (atomIds? : Atom → Option (List FieldId)) (predicateIds? : Predicate → Option (List FieldId)) :
+    ComputationConditionOf Atom Predicate → Option (List FieldId)
+  | .leaf (.groupPresence _ source) => some source.members
+  | .and left right | .or left right => do
+      pure ((← producerCandidatesWith? atomIds? predicateIds? left) ++ (← producerCandidatesWith? atomIds? predicateIds? right))
+  | .leaf leaf => leaf.fieldIdsWith? atomIds? predicateIds?
+
+theorem contains_of_requiresProducerWith {references : Atom → FieldId → Bool}
+    {atomIds? : Atom → Option (List FieldId)} {predicateReferences : Predicate → FieldId → Bool}
+    {predicateIds? : Predicate → Option (List FieldId)}
+    (atomAgree : FieldIdsAgree references atomIds?) (predicateAgree : FieldIdsAgree predicateReferences predicateIds?)
+    (condition : ComputationConditionOf Atom Predicate) {ids : List FieldId}
+    (listed : condition.producerCandidatesWith? atomIds? predicateIds? = some ids) (consumer producer : FieldId)
+    (producerProtected : ResolvedGroupReference → Bool)
+    (required : condition.requiresProducerWith references predicateReferences consumer producer producerProtected = true) :
+    ids.contains producer = true := by
+  induction condition generalizing ids with
+  | leaf leaf =>
+      cases leaf
+      case groupPresence operator source =>
+        simp only [producerCandidatesWith?, Option.some.injEq] at listed; subst listed
+        cases member : source.members.contains producer
+        · simp only [requiresProducerWith, ComputationGroupDependency.requiresProducer, member, Bool.false_and,
+            Bool.false_or] at required
+          exact required
+        · rfl
+      all_goals
+        rw [← fieldIdsWith?_agree atomAgree predicateAgree (.leaf _) ids listed producer]
+        exact required
+  | and left right leftIH rightIH | or left right leftIH rightIH =>
+      cases leftListed : producerCandidatesWith? atomIds? predicateIds? left with
+      | none => simp [producerCandidatesWith?, leftListed] at listed
+      | some leftIds =>
+      cases rightListed : producerCandidatesWith? atomIds? predicateIds? right with
+      | none => simp [producerCandidatesWith?, leftListed, rightListed] at listed
+      | some rightIds =>
+      simp [producerCandidatesWith?, leftListed, rightListed] at listed
+      subst listed
+      rw [requiresProducerWith, Bool.or_eq_true] at required
+      rw [List.contains_append, Bool.or_eq_true]
+      exact required.imp (leftIH leftListed) (rightIH rightListed)
+
 end ComputationConditionOf
 
 namespace ComputationCondition

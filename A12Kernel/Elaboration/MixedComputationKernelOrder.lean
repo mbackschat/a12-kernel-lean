@@ -51,8 +51,9 @@ order, the DM reader's model order (spec/09 §5.3); steps left waiting on a cycl
 The plan's own order (`computationAuthoredOrder`) runs the first supplied step that reads no other pending
 target, so over a list already in this order it keeps it, each head being ready.
 
-A step's producers are its listed producer ids or, for a family that lists none, the targets its dependency
-test reads, each tested once. Sorting the steps and walking them once costs steps × log steps plus the
+A step's producers are `producersUnder?` under the plan's protection, filed once (`mixedProtectionIn_slotted`),
+or, for a step that neither lists them nor bounds them by candidates, the targets its dependency test reads,
+each tested once. Sorting the steps and walking them once costs steps × log steps plus the
 producer lists; handing the plan the name-sorted list instead let the plan's scan pass every blocked step
 on each run, which grew with the steps squared (scaling guard, 2026-11-18). Lean compares code points where
 Java compares UTF-16 units; the two disagree only between a character above U+FFFF and one from U+E000 to
@@ -67,11 +68,12 @@ def kernelOrderedSteps (supplied : List (MixedComputationStep model compilePatte
   let counts := targets.foldl (fun counts target => counts.modify target (· + 1)) (Array.replicate bound 0)
   let isTarget (field : FieldId) : Bool := counts.getD field 0 > 0
   let targetIds := (List.range bound).filter isTarget
-  let dependencies := mixedComputationDependencies steps.toList
+  let slots := steps.size + 1
+  let protection := mixedProtectionIn (slotted slots (·.targetField) steps.toList) slots
   let producers := steps.map fun step =>
-    let listed := match step.producerIds? with
+    let listed := match step.producersUnder? protection with
       | some ids => ids
-      | none => targetIds.filter (dependencies step ·)
+      | none => targetIds.filter (MixedComputationStep.requiresProducer protection step ·)
     KernelRunOrder.ascendingDistinct (listed.filter fun field => field != step.targetField && isTarget field)
   let waiting := producers.map fun ids => ids.foldl (fun sum field => sum + counts.getD field 0) 0
   let readers := producers.zipIdx.foldl (fun readers (ids, index) =>

@@ -82,6 +82,47 @@ theorem requiresProducer_eq_producerIds (step : CheckedDocumentComputationStep m
               rw [Option.any_some, step.operationFieldIds?_agree operationIds operation field _,
                 guard.val.requiresProducer_eq_producerIds guardIds, List.contains_append]
 
+/-- Fields that include every producer the step requires under any protection, the guard listing its
+candidates and the operation its reads. -/
+def producerCandidates? (step : CheckedDocumentComputationStep model) : Option (List FieldId) := do
+  let guarded ← CheckedComputationCondition.optionalProducerCandidates? (match step.precondition with
+    | none => none
+    | some guard => some guard.val)
+  pure (guarded ++ (← step.operationFieldIds?))
+
+theorem contains_of_requiresProducer (step : CheckedDocumentComputationStep model) {ids : List FieldId}
+    (listed : step.producerCandidates? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) (required : step.requiresProducer producerProtected field = true) :
+    ids.contains field = true := by
+  unfold producerCandidates? at listed
+  unfold requiresProducer at required
+  cases operation : step.operationFieldIds? with
+  | none =>
+      cases precondition : step.precondition <;>
+        cases guarded : CheckedComputationCondition.optionalProducerCandidates? (match step.precondition with
+          | none => none
+          | some guard => some guard.val) <;> simp_all [bind, Option.bind]
+  | some operationIds =>
+      rw [step.operationFieldIds?_agree operationIds operation field _, Bool.or_eq_true] at required
+      cases precondition : step.precondition with
+      | none =>
+          simp [precondition, operation, CheckedComputationCondition.optionalProducerCandidates?, bind, Option.bind,
+            pure] at listed
+          subst listed
+          simpa [precondition] using required
+      | some guard =>
+          cases guarded : guard.val.producerCandidates? with
+          | none => simp [precondition, guarded, CheckedComputationCondition.optionalProducerCandidates?, bind,
+              Option.bind] at listed
+          | some guardIds =>
+              simp [precondition, guarded, operation, CheckedComputationCondition.optionalProducerCandidates?, bind,
+                Option.bind, pure] at listed
+              subst listed
+              rw [List.contains_append, Bool.or_eq_true]
+              rw [precondition] at required
+              exact required.imp (CheckedComputationCondition.contains_of_any_requiresProducer
+                (guard := some guard.val) guarded _ _ _) id
+
 end CheckedDocumentComputationStep
 
 end A12Kernel

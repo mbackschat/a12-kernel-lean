@@ -73,6 +73,28 @@ theorem any_eq_of_fieldIdsOfAll?_at {references : α → Bool} {fieldIds? : α �
                 any_eq_of_fieldIdsOfAll?_at field agree (xs := rest) (ids := tail.flatten)
                   (by simp [fieldIdsOfAll?, others])]
 
+/-- At one field: a list of readers each bounded by its listed fields is bounded by their concatenation. -/
+theorem contains_of_any_fieldIdsOfAll?_at {references : α → Bool} {fieldIds? : α → Option (List FieldId)}
+    (field : FieldId) (bound : ∀ x ids, fieldIds? x = some ids → references x = true → ids.contains field = true) :
+    ∀ {xs : List α} {ids : List FieldId}, fieldIdsOfAll? fieldIds? xs = some ids →
+      xs.any references = true → ids.contains field = true
+  | [], _, _, read => by simp at read
+  | x :: rest, ids, listed, read => by
+      unfold fieldIdsOfAll? at listed
+      cases first : fieldIds? x with
+      | none => simp [List.mapM_cons, first] at listed
+      | some head =>
+          cases others : rest.mapM fieldIds? with
+          | none => simp [List.mapM_cons, first, others] at listed
+          | some tail =>
+              simp [List.mapM_cons, first, others] at listed
+              subst listed
+              rw [List.contains_append, Bool.or_eq_true]
+              rw [List.any_cons, Bool.or_eq_true] at read
+              exact read.imp (bound x head first) fun restRead =>
+                contains_of_any_fieldIdsOfAll?_at field bound (xs := rest) (ids := tail.flatten)
+                  (by simp [fieldIdsOfAll?, others]) restRead
+
 /-- The fields a connective tree reads, when every leaf lists its own. -/
 def ConditionTree.fieldIdsWith? (leafIds? : Leaf → Option (List FieldId)) : ConditionTree Leaf → Option (List FieldId)
   | .leaf value => leafIds? value

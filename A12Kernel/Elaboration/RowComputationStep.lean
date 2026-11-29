@@ -137,6 +137,31 @@ theorem requiresProducer_eq_producerIds (step : CheckedRowComputationStep model 
             any_eq_of_fieldIdsOfAll?_at field (fun _ _ guardListed =>
               CheckedComputationCondition.any_requiresProducer_eq_optionalProducerIds guardListed _ _ _) guarded]
 
+/-- Fields that include every producer the step requires under any protection, each guard listing its
+candidates and the operation its reads. -/
+def producerCandidates? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) := do
+  let guarded ← fieldIdsOfAll? CheckedComputationCondition.optionalProducerCandidates? step.protectionConditions
+  pure (guarded ++ (← step.operationFieldIds?))
+
+theorem contains_of_requiresProducer (step : CheckedRowComputationStep model compilePattern) {ids : List FieldId}
+    (listed : step.producerCandidates? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
+    (field : FieldId) (required : step.requiresProducer producerProtected field = true) :
+    ids.contains field = true := by
+  unfold producerCandidates? at listed
+  unfold requiresProducer at required
+  cases guarded : fieldIdsOfAll? CheckedComputationCondition.optionalProducerCandidates? step.protectionConditions with
+  | none => simp [guarded, bind, Option.bind] at listed
+  | some guardIds =>
+      cases operation : step.operationFieldIds? with
+      | none => simp [guarded, operation, bind, Option.bind] at listed
+      | some operationIds =>
+          simp [guarded, operation, bind, Option.bind, pure] at listed
+          subst listed
+          rw [List.contains_append, Bool.or_eq_true]
+          rw [Bool.or_eq_true, step.operationFieldIds?_agree operationIds operation field _] at required
+          exact required.imp (contains_of_any_fieldIdsOfAll?_at field (fun _ _ guardListed =>
+            CheckedComputationCondition.contains_of_any_requiresProducer guardListed _ _ _) guarded) id
+
 /-- Certify the operation's target-read restriction while retaining complete inventory and conditional producer queries for the scheduler (spec/09 §5). -/
 private def checked? (target : FieldId) (family : DocumentTargetFamily) (reads : FieldId → (CorrelatedHaving → Bool) → Bool)
     (run : ∀ compilePattern, World → PreparedFlatStringPatterns model compilePattern →
