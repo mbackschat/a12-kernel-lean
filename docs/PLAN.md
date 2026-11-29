@@ -9,7 +9,7 @@ This is the cross-session resumption packet: the active programme, its open item
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
 - `in-flight`: FC3c's `pointers` unsent, its other twelve requests accepted; FC7d's `scalar`, `aggregates`, `temporal` and `patterns` and FC4b's `topology` sent on 2026-11-29 at `4e5ce74a8`; FC7d's `starred`, FC9b and FC2c sent on 2026-11-29 at `1f7e383ee` once the owner dropped the `cap`; FC4b's other controls and FC10b's six units locked, their contracts to draft next; FC1b's `joins` undrafted.
 - `awaiting`: a12-dmkits' handback of each sent request:
-  - FC7d `scalar`: [proposal](upstream/FC7D-SCALAR-UPSTREAM-PROPOSAL.md).
+  - FC7d `scalar`: [proposal](upstream/FC7D-SCALAR-UPSTREAM-PROPOSAL.md); interim handback recorded ([review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29g)).
   - FC4b `topology`: [proposal](upstream/FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md).
   - FC7d `aggregates`: [proposal](upstream/FC7D-AGGREGATES-UPSTREAM-PROPOSAL.md).
   - FC7d `temporal`: [proposal](upstream/FC7D-TEMPORAL-UPSTREAM-PROPOSAL.md).
