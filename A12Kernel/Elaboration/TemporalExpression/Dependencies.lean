@@ -545,8 +545,8 @@ theorem referencesWith_eq_filteredIds {expression : ScalarTemporalExpression mod
     simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
     exact CheckedFilteredShiftAmount.referencesWith_eq_fieldIdsWith _ sourceListed field _ filterAgree
   all_goals
-    simp only [ScalarTemporalDependency.filteredIds?, ScalarTemporalDependency.fieldIds?, Option.some.injEq,
-      reduceCtorEq] at sourceListed <;> subst sourceListed
+    simp only [ScalarTemporalDependency.filteredIds?, ScalarTemporalDependency.fieldIds?, Option.some.injEq]
+      at sourceListed <;> subst sourceListed
   · simp [ScalarTemporalDependency.project, FieldId.beq_eq_decide_symm]
   · simp [ScalarTemporalDependency.project, CheckedSemanticIndexSource.referencesField_eq_fieldIds]
   · simp only [ScalarTemporalDependency.project, Function.comp_def]
