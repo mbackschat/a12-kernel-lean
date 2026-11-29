@@ -18,50 +18,17 @@ inductive CheckedMessageCacheError where
   | hostOrder (error : MessageCacheOrderError)
   deriving Repr, DecidableEq
 
-/-- The first index from `index` on whose `{base}_{index}` name `reserved` does not hold, trying at most
-`fuel` indices. -/
-def messageFirstFreeSuffix (reserved : Array (List String)) (base : String) : Nat → Nat → Nat
-  | 0, index => index
-  | fuel + 1, index =>
-      let candidate := s!"{base}_{index}"
-      if (reserved.getD ((hash candidate).toNat % reserved.size) []).contains candidate then
-        messageFirstFreeSuffix reserved base fuel (index + 1)
-      else index
+/-- Model-wide internal names (`messageFieldNamesOf`). -/
+def FlatModel.messageFieldNames (model : FlatModel) : List (FieldId × String) :=
+  messageFieldNamesOf model.fields
 
-/-- Model-wide internal names, including reservations for authored suffix-shaped names. Lexical full-path
-order is measured in UTF-16 units, independently of declaration order. A field whose name another field
-shares takes the first `{name}_{index}` that neither an authored name nor an earlier assigned name holds.
-
-The names depend on the model alone. Each field's sort key is computed once, the authored and assigned names
-are filed by hash, and each shared name resumes its suffix search where its last one stopped: reservations
-only grow, so its first free index never decreases. Sorting by keys computed in the comparison, counting
-every name against every other, and searching each suffix from zero through a list of the names reserved
-so far made the message cache of every document grow with the model's fields squared (2026-11-16). -/
-def FlatModel.messageFieldNames (model : FlatModel) : List (FieldId × String) := Id.run do
-  let names := model.fields.map (·.name)
-  -- Authored and assigned names together number at most twice the fields.
-  let slots := 2 * names.length + 1
-  let slotOf (name : String) := (hash name).toNat % slots
-  let authored := slotted slots (fun name => (hash name).toNat) names
-  let ordered := (model.fields.map fun declaration =>
-      (messageNameUnits (String.intercalate "/" declaration.path), declaration)).mergeSort
-    fun left right => compare left.1 right.1 != .gt
-  let mut reserved := authored
-  let mut reservedCount := names.length
-  let mut resume : Array (List (String × Nat)) := Array.replicate slots []
-  let mut assigned : Array (FieldId × String) := #[]
-  for (_, declaration) in ordered do
-    let base := declaration.name
-    let name ← if ((authored.getD (slotOf base) []).filter (· == base)).length == 1 then pure base
-      else do
-        let start := (((resume.getD (slotOf base) []).find? (·.1 == base)).map (·.2)).getD 0
-        let suffix := messageFirstFreeSuffix reserved base (reservedCount + 1) start
-        resume := resume.modify (slotOf base) fun entries => (base, suffix) :: entries.filter (·.1 != base)
-        pure s!"{base}_{suffix}"
-    reserved := reserved.modify (slotOf name) (name :: ·)
-    reservedCount := reservedCount + 1
-    assigned := assigned.push (declaration.id, name)
-  return assigned.toList
+/-- The internal names filed by field id, with their slot count, through the model's tables: they depend on
+the model alone, and assigning them for every document's message cache sorted the model's fields per
+document. -/
+def FlatModel.messageNameSlots (model : FlatModel) : Nat × Array (List (FieldId × String)) :=
+  model.viaLookup (fun tables => tables.messageNames.get)
+    (fun _ => let names := model.messageFieldNames; (names.length + 1, slotted (names.length + 1) (·.1) names))
+    (by intro tables fields _; rw [tables.messageNames_eq, fields]; rfl)
 
 private def fullCoordinates (model : FlatModel) (path : GroupPath) (environment : Env) :
     Except CheckedMessageCacheError (List Nat) :=
@@ -106,9 +73,7 @@ private def populationForScope (checked : CheckedDocument model)
     Except CheckedMessageCacheError (List MessageCachePopulationEntry) := do
   -- Filed by field id: finding each placed cell's name in the list cost the document's cells times the
   -- model's fields.
-  let names := model.messageFieldNames
-  let nameSlots := names.length + 1
-  let nameAt := slotted nameSlots (·.1) names
+  let (nameSlots, nameAt) := model.messageNameSlots
   let mut population : Array MessageCachePopulationEntry := #[]
   for row in checked.source.instantiatedRows do
     let some group := model.repeatableGroupAtLevel? row.group

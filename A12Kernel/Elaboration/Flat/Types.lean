@@ -11,6 +11,7 @@ public import A12Kernel.Semantics.StringFieldPolicy
 public import A12Kernel.Semantics.NumericTarget
 public import A12Kernel.Elaboration.NumericScale
 public import A12Kernel.FieldBuckets
+public import A12Kernel.Semantics.MessageCacheOrder
 public import A12Kernel.Elaboration.Flat.SurfaceSyntax
 
 @[expose] public section
@@ -293,6 +294,51 @@ def scopedPrefixSlot (levels : List RepeatableLevel) (slot : List (GroupPath × 
 def keptSlot (dropped : List GroupPath) (slot : List RepeatableGroupDecl) : List RepeatableGroupDecl :=
   if dropped.isEmpty then slot else slot.filter (!dropped.contains ·.path)
 
+/-- The first index from `index` on whose `{base}_{index}` name `reserved` does not hold, trying at most
+`fuel` indices. -/
+def messageFirstFreeSuffix (reserved : Array (List String)) (base : String) : Nat → Nat → Nat
+  | 0, index => index
+  | fuel + 1, index =>
+      let candidate := s!"{base}_{index}"
+      if (reserved.getD ((hash candidate).toNat % reserved.size) []).contains candidate then
+        messageFirstFreeSuffix reserved base fuel (index + 1)
+      else index
+
+/-- The internal names of a model's fields, including reservations for authored suffix-shaped names. Lexical full-path
+order is measured in UTF-16 units, independently of declaration order. A field whose name another field
+shares takes the first `{name}_{index}` that neither an authored name nor an earlier assigned name holds.
+
+The names depend on the model alone. Each field's sort key is computed once, the authored and assigned names
+are filed by hash, and each shared name resumes its suffix search where its last one stopped: reservations
+only grow, so its first free index never decreases. Sorting by keys computed in the comparison, counting
+every name against every other, and searching each suffix from zero through a list of the names reserved
+so far made the message cache of every document grow with the model's fields squared (2026-11-16). -/
+def messageFieldNamesOf (fields : List FlatFieldDecl) : List (FieldId × String) := Id.run do
+  let names := fields.map (·.name)
+  -- Authored and assigned names together number at most twice the fields.
+  let slots := 2 * names.length + 1
+  let slotOf (name : String) := (hash name).toNat % slots
+  let authored := slotted slots (fun name => (hash name).toNat) names
+  let ordered := (fields.map fun declaration =>
+      (messageNameUnits (String.intercalate "/" declaration.path), declaration)).mergeSort
+    fun left right => compare left.1 right.1 != .gt
+  let mut reserved := authored
+  let mut reservedCount := names.length
+  let mut resume : Array (List (String × Nat)) := Array.replicate slots []
+  let mut assigned : Array (FieldId × String) := #[]
+  for (_, declaration) in ordered do
+    let base := declaration.name
+    let name ← if ((authored.getD (slotOf base) []).filter (· == base)).length == 1 then pure base
+      else do
+        let start := (((resume.getD (slotOf base) []).find? (·.1 == base)).map (·.2)).getD 0
+        let suffix := messageFirstFreeSuffix reserved base (reservedCount + 1) start
+        resume := resume.modify (slotOf base) fun entries => (base, suffix) :: entries.filter (·.1 != base)
+        pure s!"{base}_{suffix}"
+    reserved := reserved.modify (slotOf name) (name :: ·)
+    reservedCount := reservedCount + 1
+    assigned := assigned.push (declaration.id, name)
+  return assigned.toList
+
 /-- Tables over a model's field and repeatable-group lists, so a lookup by field id or by path reads one
 slot instead of scanning a list. Each table's equation ties it to the lists it was built from, which is
 what lets a lookup through it be proved equal to the list scan it replaces; an `At` table files each entry
@@ -353,6 +399,10 @@ structure FlatLookup where
   indexFields_eq : indexFields.get = repeatableGroups.filterMap (·.indexField)
   levelParents : Thunk (List (RepeatableLevel × RepeatableLevel))
   levelParents_eq : levelParents.get = repeatableParentPairs repeatableGroups
+  /-- The fields' internal message names filed by field id, with their slot count. -/
+  messageNames : Thunk (Nat × Array (List (FieldId × String)))
+  messageNames_eq : messageNames.get = let names := messageFieldNamesOf fields
+    (names.length + 1, slotted (names.length + 1) (·.1) names)
 
 def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup :=
   let slots := fields.length + repeatableGroups.length + 1
@@ -390,7 +440,10 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
     indexFields := .pure (repeatableGroups.filterMap (·.indexField))
     indexFields_eq := rfl
     levelParents := .pure (repeatableParentPairs repeatableGroups)
-    levelParents_eq := rfl }
+    levelParents_eq := rfl
+    messageNames := Thunk.mk fun _ => let names := messageFieldNamesOf fields
+      (names.length + 1, slotted (names.length + 1) (·.1) names)
+    messageNames_eq := rfl }
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)
