@@ -1,0 +1,209 @@
+{
+ "model": "QJoinE.json",
+ "clock": "2026-11-29T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "match.x4.y2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      }
+     ],
+     "P": [
+      {
+       "K": "a",
+       "Y": 2,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "match.x4.y3",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      }
+     ],
+     "P": [
+      {
+       "K": "a",
+       "Y": 3,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "nop.x4",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "other.x4",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      }
+     ],
+     "P": [
+      {
+       "K": "b",
+       "Y": 7,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "swap",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      },
+      {
+       "K": "b",
+       "X": 7
+      }
+     ],
+     "P": [
+      {
+       "K": "b",
+       "Y": 2,
+       "L": "x"
+      },
+      {
+       "K": "a",
+       "Y": 7,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "swap.poison",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      },
+      {
+       "K": "b",
+       "X": 7
+      }
+     ],
+     "P": [
+      {
+       "K": "b",
+       "Y": 3,
+       "L": "y"
+      },
+      {
+       "K": "a",
+       "Y": 5,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "second.only",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      },
+      {
+       "K": "b",
+       "X": 7
+      }
+     ],
+     "P": [
+      {
+       "K": "b",
+       "Y": 5,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "first.only",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "X": 4
+      },
+      {
+       "K": "b",
+       "X": 7
+      }
+     ],
+     "P": [
+      {
+       "K": "a",
+       "Y": 0,
+       "L": "x"
+      },
+      {
+       "K": "c",
+       "Y": 7,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "partner.only",
+   "documentInline": {
+    "Probe": {
+     "P": [
+      {
+       "K": "a",
+       "Y": 7,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

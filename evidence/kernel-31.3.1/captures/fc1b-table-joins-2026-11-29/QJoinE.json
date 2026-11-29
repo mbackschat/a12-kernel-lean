@@ -1,0 +1,2320 @@
+{
+ "header": {
+  "id": "QJoinE_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QJoinE_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "a",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "a"
+                 }
+                ]
+               },
+               {
+                "value": "b",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "b"
+                 }
+                ]
+               },
+               {
+                "value": "c",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "c"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapT",
+           "name": "JGapT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapComp",
+           "name": "JGapComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapT",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Y] < 3",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/P/Y] > 5",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapComp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapGuard",
+           "name": "JGapGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapGuardComp",
+           "name": "JGapGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapGuardComp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapGuardS",
+           "name": "JGapGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapGuardSComp",
+           "name": "JGapGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JGapGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapAlt1",
+           "name": "JGapAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapAlt1Comp",
+           "name": "JGapAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Y] < 3",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapAlt1Comp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapAlt1S",
+           "name": "JGapAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapAlt1SComp",
+           "name": "JGapAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JGapAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapAlt2",
+           "name": "JGapAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapAlt2Comp",
+           "name": "JGapAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Y] > 5",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapAlt2Comp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGapAlt2S",
+           "name": "JGapAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGapAlt2SComp",
+           "name": "JGapAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGapAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JGapAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGapAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyT",
+           "name": "JEmptyT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyComp",
+           "name": "JEmptyComp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyT",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Y] < 3",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/P/Y] >= 3",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyGuard",
+           "name": "JEmptyGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyGuardComp",
+           "name": "JEmptyGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyGuardS",
+           "name": "JEmptyGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyGuardSComp",
+           "name": "JEmptyGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JEmptyGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyAlt1",
+           "name": "JEmptyAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyAlt1Comp",
+           "name": "JEmptyAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Y] < 3",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyAlt1S",
+           "name": "JEmptyAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyAlt1SComp",
+           "name": "JEmptyAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JEmptyAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyAlt2",
+           "name": "JEmptyAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyAlt2Comp",
+           "name": "JEmptyAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Y] >= 3",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JEmptyAlt2S",
+           "name": "JEmptyAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JEmptyAlt2SComp",
+           "name": "JEmptyAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JEmptyAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JEmptyAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JEmptyAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonT",
+           "name": "JPoisonT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonComp",
+           "name": "JPoisonComp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonT",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Src] > 100",
+              "operation": "1"
+             },
+             {
+              "precondition": "[X] > 0",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonComp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonGuard",
+           "name": "JPoisonGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonGuardComp",
+           "name": "JPoisonGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonGuardComp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonGuardS",
+           "name": "JPoisonGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonGuardSComp",
+           "name": "JPoisonGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JPoisonGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonAlt1",
+           "name": "JPoisonAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonAlt1Comp",
+           "name": "JPoisonAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/Src] > 100",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonAlt1Comp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonAlt1S",
+           "name": "JPoisonAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonAlt1SComp",
+           "name": "JPoisonAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JPoisonAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonAlt2",
+           "name": "JPoisonAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonAlt2Comp",
+           "name": "JPoisonAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonAlt2Comp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JPoisonAlt2S",
+           "name": "JPoisonAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JPoisonAlt2SComp",
+           "name": "JPoisonAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JPoisonAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JPoisonAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JPoisonAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixT",
+           "name": "JMixT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixComp",
+           "name": "JMixComp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixT",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > [/Probe/P/Y]",
+              "operation": "1"
+             },
+             {
+              "precondition": "[X] < [/Probe/P/Y]",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixGuard",
+           "name": "JMixGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixGuardComp",
+           "name": "JMixGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixGuardS",
+           "name": "JMixGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixGuardSComp",
+           "name": "JMixGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JMixGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixAlt1",
+           "name": "JMixAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixAlt1Comp",
+           "name": "JMixAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > [/Probe/P/Y]",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixAlt1S",
+           "name": "JMixAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixAlt1SComp",
+           "name": "JMixAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JMixAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixAlt2",
+           "name": "JMixAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixAlt2Comp",
+           "name": "JMixAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] < [/Probe/P/Y]",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JMixAlt2S",
+           "name": "JMixAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JMixAlt2SComp",
+           "name": "JMixAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JMixAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JMixAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JMixAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardT",
+           "name": "JGuardT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardComp",
+           "name": "JGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardT",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > 0",
+              "operation": "1"
+             },
+             {
+              "precondition": "[X] > 5",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardComp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 4"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardGuard",
+           "name": "JGuardGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardGuardComp",
+           "name": "JGuardGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardGuardComp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 4"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardGuardS",
+           "name": "JGuardGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardGuardSComp",
+           "name": "JGuardGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JGuardGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardAlt1",
+           "name": "JGuardAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardAlt1Comp",
+           "name": "JGuardAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardAlt1Comp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 4"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardAlt1S",
+           "name": "JGuardAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardAlt1SComp",
+           "name": "JGuardAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JGuardAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardAlt2",
+           "name": "JGuardAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardAlt2Comp",
+           "name": "JGuardAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > 5",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardAlt2Comp"
+             }
+            ],
+            "commonPrecondition": "[/Probe/P/Y] > 4"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JGuardAlt2S",
+           "name": "JGuardAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JGuardAlt2SComp",
+           "name": "JGuardAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JGuardAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JGuardAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JGuardAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnT",
+           "name": "JOwnT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnComp",
+           "name": "JOwnComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnT",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] < 3",
+              "operation": "1"
+             },
+             {
+              "precondition": "[X] > 5",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnComp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnGuard",
+           "name": "JOwnGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnGuardComp",
+           "name": "JOwnGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnGuardComp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnGuardS",
+           "name": "JOwnGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnGuardSComp",
+           "name": "JOwnGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JOwnGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnAlt1",
+           "name": "JOwnAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnAlt1Comp",
+           "name": "JOwnAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] < 3",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnAlt1Comp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnAlt1S",
+           "name": "JOwnAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnAlt1SComp",
+           "name": "JOwnAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JOwnAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnAlt2",
+           "name": "JOwnAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnAlt2Comp",
+           "name": "JOwnAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > 5",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnAlt2Comp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOwnAlt2S",
+           "name": "JOwnAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOwnAlt2SComp",
+           "name": "JOwnAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOwnAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JOwnAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOwnAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrT",
+           "name": "JStrT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrComp",
+           "name": "JStrComp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrT",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/L] == \"x\"",
+              "operation": "1"
+             },
+             {
+              "precondition": "[/Probe/P/L] != \"x\"",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrGuard",
+           "name": "JStrGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrGuardComp",
+           "name": "JStrGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrGuardS",
+           "name": "JStrGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrGuardSComp",
+           "name": "JStrGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JStrGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrAlt1",
+           "name": "JStrAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrAlt1Comp",
+           "name": "JStrAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/L] == \"x\"",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrAlt1S",
+           "name": "JStrAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrAlt1SComp",
+           "name": "JStrAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JStrAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrAlt2",
+           "name": "JStrAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrAlt2Comp",
+           "name": "JStrAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/P/L] != \"x\"",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JStrAlt2S",
+           "name": "JStrAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JStrAlt2SComp",
+           "name": "JStrAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JStrAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JStrAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JStrAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillT",
+           "name": "JFillT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillComp",
+           "name": "JFillComp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillT",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/P/Y)",
+              "operation": "1"
+             },
+             {
+              "precondition": "FieldNotFilled(/Probe/P/Y)",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillGuard",
+           "name": "JFillGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillGuardComp",
+           "name": "JFillGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillGuardS",
+           "name": "JFillGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillGuardSComp",
+           "name": "JFillGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JFillGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillAlt1",
+           "name": "JFillAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillAlt1Comp",
+           "name": "JFillAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/P/Y)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillAlt1S",
+           "name": "JFillAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillAlt1SComp",
+           "name": "JFillAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JFillAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillAlt2",
+           "name": "JFillAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillAlt2Comp",
+           "name": "JFillAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldNotFilled(/Probe/P/Y)",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JFillAlt2S",
+           "name": "JFillAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JFillAlt2SComp",
+           "name": "JFillAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JFillAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JFillAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JFillAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpT",
+           "name": "JOpT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpComp",
+           "name": "JOpComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpT",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] < 5",
+              "operation": "[/Probe/P/Y] + 1"
+             },
+             {
+              "precondition": "[X] > 3",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpComp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpGuard",
+           "name": "JOpGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpGuardComp",
+           "name": "JOpGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpGuardComp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpGuardS",
+           "name": "JOpGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpGuardSComp",
+           "name": "JOpGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[JOpGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpAlt1",
+           "name": "JOpAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpAlt1Comp",
+           "name": "JOpAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] < 5",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpAlt1Comp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpAlt1S",
+           "name": "JOpAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpAlt1SComp",
+           "name": "JOpAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[JOpAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpAlt2",
+           "name": "JOpAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpAlt2Comp",
+           "name": "JOpAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "[X] > 3",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpAlt2Comp"
+             }
+            ],
+            "commonPrecondition": "[X] > 0"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/JOpAlt2S",
+           "name": "JOpAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/R/JOpAlt2SComp",
+           "name": "JOpAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../JOpAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[JOpAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "JOpAlt2SComp"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/Probe/P",
+        "name": "P",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/P/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "a",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "a"
+                 }
+                ]
+               },
+               {
+                "value": "b",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "b"
+                 }
+                ]
+               },
+               {
+                "value": "c",
+                "labels": [
+                 {
+                  "locale": "en_US",
+                  "label": "c"
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/P/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/P/L",
+           "name": "L",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/P/Src",
+           "name": "Src",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/P/SrcComp",
+           "name": "SrcComp",
+           "Computation": {
+            "computedFieldRelPath": "../Src",
+            "computationAlternatives": [
+             {
+              "operation": "RoundAccounting(0 / {[Y] - 3}, 0)"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "SrcComp"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
