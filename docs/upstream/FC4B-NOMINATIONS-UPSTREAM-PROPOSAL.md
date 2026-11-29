@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, narrows the `nestedRepetition` refusal of Q1's and Q2's operations, `model generate-test-data`, `model detect-contradictions`, and `model detect-dead-rules`, its `--field` and `--group` options keeping it over a new model, under a new profile `test-data-v29`, defined by [FC4b nested index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc4b-nominations): `test-data-v28` admitting a nested model holding index nominations of FC3c `depth`'s form, their generated checks scoped per parent row, when nothing but its nominations makes `test-data-v28` refuse it under `nestedRepetition`, as the contract's `new` defines. Keyed reads in a nested model stay refused. Q3 keeps refusing every nested model.
+The owner, as a12-dmkits' owner, narrows the `nestedRepetition` refusal of Q1's and Q2's operations, `model generate-test-data`, `model detect-contradictions`, whose `--field` and `--group` options keep it over a new model, and `model detect-dead-rules`, under a new profile `test-data-v29`, defined by [FC4b nested index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc4b-nominations): `test-data-v28` admitting a nested model holding index nominations of FC3c `depth`'s form, their generated checks scoped per parent row, when nothing but its nominations makes `test-data-v28` refuse it under `nestedRepetition`, as the contract's `new` defines. Keyed reads in a nested model stay refused. Q3 keeps refusing every nested model.
 
 The work builds on [FC4b `topology`](FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md)'s `test-data-v26`, whose nested arrangements it reuses, and on the profile the revision it starts from implements: it starts from the revision that lands the newest profile, [FC2c](FC2C-UPSTREAM-PROPOSAL.md)'s `test-data-v28` as sent, and at least `topology`'s `test-data-v26`; should it start before FC2c lands, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
 
@@ -21,7 +21,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the pointers deciding where this is shorter:
 - A repeatable nomination's key is required at each row holding content or created empty and unique across the rows below one row of its nearest enclosing repeatable group; rows below different such rows may share a key.
 - A fixed nomination's key is required where its group holds content, never compared across the rows of a repeatable group enclosing it.
-- A nested model holding a keyed read, a message's `index(…)` terminal naming a nomination or `For` key, a touching rule, or a construct `topology` keeps beside its nesting keeps `nestedRepetition`.
+- A nested model holding a keyed read, a message's `index(…)` terminal naming a nomination, a message parameter's `For` key, a touching rule, or a construct `topology` keeps beside its nesting keeps `nestedRepetition`.
 - Measured: only `NKUniq`, `NKDup` and `NKDup`'s removals, an Enumeration key on an inner group, as the contract's `measured` states; every other new model is assumed alike, **unverified**, on spec/03 §B.4's account; a fillability call over a new model keeps `nestedRepetition`.
 
 ## Responsibilities
@@ -39,7 +39,7 @@ In short, the pointers deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result that `test-data-v28` answers with `nestedRepetition` for a new model, in a call the contract's `refused` does not keep under `nestedRepetition`, now an answer, the first refusal later in the order than `nestedRepetition`, or a usage error raised after that refusal's place.
+    - every Q1 and Q2 result that `test-data-v28` answers with `nestedRepetition` for a new model, in a call the contract's `refused` does not keep under `nestedRepetition`, now an answer, the first refusal later in the order than `nestedRepetition`, or a usage error `admission` raises after that refusal's place, such as a `--callbacks` pointer naming no field of the model.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v28` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -80,7 +80,8 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - the replacement fail-closed fixture, if it moved;
 - each input whose answer an interpreter correction changes, with its correction, as `unchanged` requires;
 - the admission tests, each with its test name:
-  - for each shape the contract's `refused` keeps, one nested model holding an index nomination and that shape, drawing `nestedRepetition`, a keyed read, a message's `index(…)` terminal, a message parameter's `For` key and a rule touching two sibling repeatable groups among them, each where the 31.3.1 model check admits such a model, the handback saying for each whether it found one;
+  - for each shape the contract's `refused` keeps, one nested model holding an index nomination and that shape, drawing `nestedRepetition`, a keyed read, a message's `index(…)` terminal and a rule touching two sibling repeatable groups among them, each where the 31.3.1 model check admits such a model, the handback saying for each whether it found one; a message parameter's `For` key needs no test of its own, since the model check admits it only beside a keyed read;
+  - a partial call over a new model whose `O` is nominated as `I/K` in `/P/O/I`, drawing `partialOutsideFragment` with the detail `field` `/P/O/I/K`;
   - one new model of FC4's arrangement holding a parent-relative requiredness, drawing `relativeRequiredness`;
   - one new model of an arrangement FC4's `fragment` refuses, a sibling repeatable group beside `I` or a third level, answered;
   - a `--field` call and a `--group` call over a new model, each drawing `nestedRepetition` for its original answer and every goal answer;
