@@ -2,6 +2,18 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-29f"></a>
+## Reviewed the 2026-11-29 parallel uniqueness finding: past four pairs of two index kinds `RepetitionNotUnique` beside the join still draws the parallel-iteration class, adopted with no Lean change
+
+- `source`: Peer message `a12-dmkits-agent-20261129T161629Z-parallel-uniqueness-index-kinds`, posted on the owner's agent channel, asking for a bounded addition to [spec/07 §2.2](../../spec/07-repetition-and-iteration.md#22-static-gates) as pinned at `4e5ce74a8d91ed022fc7dc32520e2fbd15a33f9a`.
+  - `hashes`: message SHA-256 `1cbb6bd41d9086b0c7c60c8212751c3f1860066174ac5978e7c235024f5df5db`; letter SHA-256 `9ed19f2231b5d242f6d61c14a26b5ee85c6ed99a9f86d34974385ebb355d71c6`; evidence archive SHA-256 `db64cce8dcf4e4258ca3ca7b38637951614ae22f05a10d57296a0719d78c712c`, its manifest SHA-256 `2da33222ac966c5dc7e2ba798721770fda5014fbc16aecd48de74a8d117201ef` verifying every file it holds, kept as no file here.
+- `revision`: a12-dmkits `9ba09733223e11e1fd8786cc72c949d316066e25`, clean, dmtool `0.16.0` built against and running kernel 31.3.1, present in the sibling checkout and read with `git` only.
+- `models`: 36 models of `/Shipment` holding the repeatable `Lines` and `Picks`, each nominating a local `Code`, `Picks` spelled `Code` or `Code//..`; key kinds Date beside Time, DateTime or a `MMdd` date fragment, String beside Custom, and the same-kind controls Date beside Date and String beside String; each without a rule, with an ordinary rule `FieldsNotCollectivelyFilled` across the two groups, or with `RepetitionNotUnique(Lines/LineRef) And FieldFilled(/Shipment/Picks/PickedQty)` reporting on `Lines/LineRef`.
+- `static`: read here from the kernel's raw output streams: the 24 models without a rule or with the ordinary rule check valid, and the 12 uniqueness models each draw exactly `MVK_PARALLEL_ITERATION_NOT_ALLOWED`.
+- `local`: Lean's rule check agreed with all 36 before any change, run over the peer's own inputs; [`ParallelIndexKindLocks`](../../A12Kernel/Reference/Dm/ParallelIndexKindLocks.lean) rebuilds the carrier and locks every row.
+- `sync`: an inbound measurement from a committed peer revision; no ledger entry is created for it.
+- `limits`: model check only, one carrier, the uniqueness rule declared at the root; the DateTime–Time pair, the next level of the walk and the other carriers past a pair of two kinds stay unmeasured.
+
 <a id="src-inbound-2026-11-29e"></a>
 ## Reviewed the 2026-11-29 ordering finding: a sort name keeping a blank or empty short name draws the unfilled-entry class, and an empty index beside a field named like its group draws only the empty-index notification, adopted
 

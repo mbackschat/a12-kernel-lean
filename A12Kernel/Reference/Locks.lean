@@ -51,6 +51,7 @@ import A12Kernel.Reference.Dm.ParallelJoinMessageLocks
 import A12Kernel.Reference.Dm.ParallelJoinedGuardLocks
 import A12Kernel.Reference.Dm.ScalarVerdictLocks
 import A12Kernel.Reference.Dm.ParallelChildReadLocks
+import A12Kernel.Reference.Dm.ParallelIndexKindLocks
 import A12Kernel.Reference.Dm.ParallelJoinedLimitsLocks
 import A12Kernel.Reference.Dm.ParallelJoinedRowLocks
 import A12Kernel.Reference.Dm.IndexFindingReadLocks
