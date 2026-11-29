@@ -157,10 +157,11 @@ theorem referencesWith_eq_fieldIds {operation : CheckedRowComputationOperation m
     simp [referencesWith, referencesField, CheckedSuppressedAddressedEnumerationCalculation.referencesField,
       FieldId.beq_eq_decide_symm]
 
-/-- `fieldIds?` widened to a temporal expression whose filters list their producers: the list answers every
+/-- `fieldIds?` widened to a temporal expression or first-filled alternative whose filters list their producers: the list answers every
 filter-reads test answering as those lists (`ScalarTemporalExpression.referencesWith_eq_filteredIds`). -/
 def filteredIds? : CheckedRowComputationOperation model → Option (List FieldId)
   | .temporalExpression operation => operation.expression.core.filteredIds?
+  | .firstFilled operation => operation.filteredIds?
   | operation => operation.fieldIds?
 
 theorem referencesWith_eq_filteredIds {operation : CheckedRowComputationOperation model} {ids : List FieldId}
@@ -172,6 +173,8 @@ theorem referencesWith_eq_filteredIds {operation : CheckedRowComputationOperatio
     simp only [filteredIds?] at listed
     simp only [referencesWith, CheckedScalarTemporalExpression.referencesWith]
     exact operation.expression.core.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case firstFilled operation =>
+    exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
   all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
 
 end CheckedRowComputationOperation

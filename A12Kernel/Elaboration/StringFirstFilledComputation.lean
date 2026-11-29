@@ -246,6 +246,51 @@ theorem CheckedTokenEntitySource.referencesField_eq_unfilteredFieldIds {source :
     (fun _ _ operandListed => CheckedTokenEntityOperand.referencesField_eq_unfilteredFieldIds operandListed field
       filterReads) listed
 
+/-- The fields a token slot reads, a filtered star's filter reads listed by `havingIds?`. -/
+def CheckedTokenEntityOperand.fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedTokenEntityOperand model → Option (List FieldId)
+  | .star source => match source.filter with
+    | none => some [source.operand.field.id]
+    | some having => (source.operand.field.id :: ·) <$> havingIds? having.condition
+  | operand => operand.unfilteredFieldIds?
+
+theorem CheckedTokenEntityOperand.referencesField_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {operand : CheckedTokenEntityOperand model} {ids : List FieldId} (listed : operand.fieldIdsWith? havingIds? = some ids)
+    (field : FieldId) (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    operand.referencesField field filterReads = ids.contains field := by
+  cases operand
+  case star source =>
+    simp only [fieldIdsWith?] at listed
+    cases filtered : source.filter with
+    | none =>
+        simp only [filtered, Option.some.injEq] at listed; subst listed
+        simp [referencesField, filtered, FieldId.beq_eq_decide_symm]
+    | some having =>
+        simp only [filtered] at listed
+        cases filterIds : havingIds? having.condition with
+        | none => simp [filterIds] at listed
+        | some filterListed =>
+            simp only [filterIds, Option.map_some, Option.some.injEq, Functor.map] at listed
+            subst listed
+            simp only [referencesField, filtered, havingAgree _ _ filterIds, List.contains_cons]
+            simp [FieldId.beq_eq_decide_symm, eq_comm]
+  all_goals exact referencesField_eq_unfilteredFieldIds (by simpa only [fieldIdsWith?] using listed) field filterReads
+
+/-- The fields a token list reads, its filters' reads listed by `havingIds?`. -/
+def CheckedTokenEntitySource.fieldIdsWith? (source : CheckedTokenEntitySource model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  fieldIdsOfAll? (CheckedTokenEntityOperand.fieldIdsWith? havingIds?) source.operands
+
+theorem CheckedTokenEntitySource.referencesField_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {source : CheckedTokenEntitySource model} {ids : List FieldId} (listed : source.fieldIdsWith? havingIds? = some ids)
+    (field : FieldId) (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    source.referencesField field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ operandListed => CheckedTokenEntityOperand.referencesField_eq_fieldIdsWith havingIds? operandListed field
+      filterReads havingAgree) listed
+
 namespace CheckedStringFirstFilledComputation
 
 def referencesWith (operation : CheckedStringFirstFilledComputation model) (field : FieldId)
@@ -263,6 +308,17 @@ theorem referencesWith_eq_fieldIds {operation : CheckedStringFirstFilledComputat
     (listed : operation.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
     operation.referencesWith field filterReads = ids.contains field :=
   operation.source.referencesField_eq_unfilteredFieldIds listed field _
+
+/-- `fieldIds?` widened to filtered stars whose filters list their producers: the list answers every
+filter-reads test answering as those lists, the plan's read and producer tests among them. -/
+def filteredIds? (operation : CheckedStringFirstFilledComputation model) : Option (List FieldId) :=
+  operation.source.fieldIdsWith? CorrelatedHaving.producerIds?
+
+theorem referencesWith_eq_filteredIds {operation : CheckedStringFirstFilledComputation model} {ids : List FieldId}
+    (listed : operation.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    operation.referencesWith field filterReads = ids.contains field :=
+  operation.source.referencesField_eq_fieldIdsWith _ listed field _ filterAgree
 
 /-- Scan the source at one target instance's environment, then run the exact declaration-owned
 String target policy and the target's prepared matcher. -/

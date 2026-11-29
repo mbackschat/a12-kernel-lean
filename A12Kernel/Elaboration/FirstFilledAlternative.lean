@@ -111,6 +111,19 @@ theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative 
     simp only [Option.some.injEq] at listed; subst listed
     exact any_beq_eq_contains_map operation.sources (·.direct.source.id) field
 
+/-- `fieldIds?` widened to a String alternative whose filtered stars' filters list their producers. -/
+def filteredIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
+  | .string operation => operation.filteredIds?
+  | alternative => alternative.fieldIds?
+
+theorem referencesWith_eq_filteredIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
+    (listed : alternative.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    alternative.referencesWith field filterReads = ids.contains field := by
+  cases alternative
+  case string operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
+
 private def targetAddress (target : FlatFieldDecl) (environment : Env)
     (fault : EnvBindingError → FirstFilledAlternativeFault) : Except FirstFilledAlternativeFault CellAddr := do
   let path ← (environment.pathForScope target.repeatableScope).mapError fault
