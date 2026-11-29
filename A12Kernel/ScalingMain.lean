@@ -22,8 +22,9 @@ and planning its computations and checking its rules; per document, the computat
 channel and full validation's acceptance. A separate model, `selectedModel`, grows a document's rows
 under one rule whose error placement resolves an index key per firing, and `columnModel` grows the indexed
 rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a Number, a String, an
-Enumeration and a Date computation read a key from and the rows two computations copy a joined row into, and `starModel` grows the parents a rule reads
-the rows below through a star. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
+Enumeration and a Date computation read a key from and the rows two computations copy a joined row into, `starModel` grows the parents a rule reads
+the rows below through a star, and `nestedModel` grows the outer rows and the inner rows each declares under
+a rule over the inner rows. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
 namespace A12Kernel.Scaling
@@ -270,6 +271,37 @@ def columnRun (rows : Nat) : Option Nat := do
   let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
   (runRuleWith fixedWorld input rule).toOption.map (·.length)
 
+/-- The `nested` phase's model: `rows` rows of `/Form/Bins`, indexed by `Code`, each declaring room for
+`rows` rows of `/Form/Bins/Slots`. -/
+def nestedModel (rows : Nat) : FlatModel := {
+  fields := [
+    { id := 1, name := "Code", groupPath := ["Form", "Bins"], repeatableScope := [1], policy := { kind := .string } },
+    { id := 3, name := "Qty", groupPath := ["Form", "Bins", "Slots"], repeatableScope := [1, 10],
+      policy := { kind := .number { scale := 0, signed := true } } }]
+  repeatableGroups := [
+    { level := 1, path := ["Form", "Bins"], repeatability := some rows, indexField := some 1 },
+    { level := 10, path := ["Form", "Bins", "Slots"], repeatability := some rows }] }
+
+/-- Full validation of a rule over the inner rows of `rows` outer rows, each holding two: whether it fires. The rule's row domain tested every declared inner slot
+under each outer row, so the run grew with the rows times the inner capacity: 6.5, 24.6 and 94.9G
+instructions beyond the binary's start at 1024, 2048 and 4096 rows, and 21.5G for four rows declaring room
+for 1000000 (2026-11-29). -/
+def nestedRun (rows : Nat) : Bool := Option.isSome do
+  let flat := nestedModel rows
+  let dm : DmModel := { flat, rules := [], computations := [], conditionLanguage := "en_US", refusals := [] }
+  let slot : Json := Json.mkObj [("Qty", Json.str "5")]
+  let bin (i : Nat) : Json := Json.mkObj [("Code", Json.str s!"k{i}"), ("Slots", Json.arr #[slot, slot])]
+  let raw ← (readDocument dm (Json.mkObj [("Form", Json.mkObj [("Bins",
+    Json.arr ((List.range rows).map bin).toArray)])])).toOption
+  let prepared ← (prepareFlatStringContext fixedWorld builtinStringPatternCompiler flat).toOption
+  let document ← (checkDocument prepared "en_US" raw.data).toOption
+  let rule ← (checkRule dm .english {
+    group := ["Form", "Bins", "Slots"], name := "Nested", errorCode := "NESTED",
+    severity := "ERROR", errorEntityRelPath := "../Qty", condition := "[Qty] > 0" } fixedWorld).toOption
+  let input := FullValidationInput.ofPreliminary (← document.applyFullIndexPreliminary.toOption)
+  let fired ← (runRuleWith fixedWorld input rule).toOption
+  if fired.isEmpty then none else pure ()
+
 /-- The `rows` phase's model: `rows` rows of `/P/R`, each computing its `Z` from the `V` its own `X` selects
 in `/P/L`, `rows` rows indexed by `K`. -/
 def keyedRowsModel (rows : Nat) : String :=
@@ -378,8 +410,9 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let column ← fastest repeats (size / 4) fun rows => pure (columnRun rows == some rows)
   let keyedRows ← fastest repeats (size / 4) fun rows => pure (keyedRowsRun rows)
   let star ← fastest repeats size fun size => pure (starRuns size)
+  let nested ← fastest repeats size fun rows => pure (nestedRun rows)
   pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate),
-    ("selected", selected), ("column", column), ("rows", keyedRows), ("star", star)]
+    ("selected", selected), ("column", column), ("rows", keyedRows), ("star", star), ("nested", nested)]
 
 /-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
 def ratioBound : Float := 2.5
@@ -427,6 +460,7 @@ def phaseOnce (phase : String) (size : Nat) : Option Bool :=
     | "column" => some (columnRun (size / 4) == some (size / 4))
     | "rows" => some (keyedRowsRun (size / 4))
     | "star" => some (starRuns size)
+    | "nested" => some (nestedRun size)
     | _ => none
 
 end A12Kernel.Scaling

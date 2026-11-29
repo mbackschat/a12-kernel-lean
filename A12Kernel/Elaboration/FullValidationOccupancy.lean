@@ -32,13 +32,14 @@ and coordinates, which made full validation grow with the model's size cubed
 structure FullValidationOccupancy where
   occupied : List (List Nat)
   dispatched : List (GroupPath × List Nat)
-  /-- The occupied prefixes, the rows by level and each root's dispatched first coordinates, indexed
+  /-- The occupied prefixes, the rows by level and the occupied prefixes by the stem they extend, indexed
   for the level domains: computed over the lists, each level's domain scanned the whole document. -/
   prefixSlots : Nat
   prefixes : Array (List (List Nat))
   rowSlots : Nat
   rowsByLevel : Array (List RowAddr)
-  rootSets : List (GroupPath × KeySet)
+  childSlots : Nat
+  childTable : Array (List (List Nat))
   /-- Every repeatable level's domain, filed by level: a full-validation read of a repeatable cell asks
   for its level's domain, which costs the document's rows and occupancy whenever it is computed. -/
   levelSlots : Nat
@@ -114,23 +115,129 @@ def rowsIn (table : Array (List RowAddr)) (slots : Nat) (level : RepeatableLevel
 def prefixIn (table : Array (List (List Nat))) (slots : Nat) (path : List Nat) : Bool :=
   (table.getD ((hash path).toNat % slots) []).contains path
 
-/-- Whether `root` dispatches the first coordinate `first`, read from its key set when one is held. -/
-def rootIn (sets : List (GroupPath × KeySet)) (dispatched : GroupPath → List Nat) (root : GroupPath)
-    (first : Nat) : Bool :=
-  match sets.lookup root with
-  | some set => set.contains first
-  | none => (dispatched root).contains first
+/-- The ascending coordinates occupied directly below `stem`, read from its slot of the prefixes filed by the
+stem they extend. -/
+def childrenIn (table : Array (List (List Nat))) (slots : Nat) (stem : List Nat) : List Nat :=
+  RuleIterationDomain.ascendingDistinct
+    (((table.getD ((hash stem).toNat % slots) []).filter (·.dropLast == stem)).filterMap (·.getLast?))
+
+/-- The prefixes of `occupied` filed by the stem each extends, which `childrenIn` reads. -/
+def childTableOf (occupied : List (List Nat)) : Array (List (List Nat)) :=
+  slotted ((prefixesOf occupied).length + 1) (fun path => (hash path.dropLast).toNat) (prefixesOf occupied)
+
+/-- A slot's stems, each paired with its ascending children, which `childrenIn` derives. -/
+def stemsOf (bucket : List (List Nat)) : List (List Nat × List Nat) :=
+  (bucket.map (·.dropLast)).eraseDups.map fun stem =>
+    (stem, RuleIterationDomain.ascendingDistinct ((bucket.filter (·.dropLast == stem)).filterMap (·.getLast?)))
+
+/-- `childrenIn` read from each slot's stems, derived once per slot: derived per call, a slot's children were
+sorted again for every level, and the levels share the occupancy. -/
+def childrenMemo (memo : Array (Thunk (List (List Nat × List Nat)))) (slots : Nat) (stem : List Nat) :
+    List Nat :=
+  match memo[(hash stem).toNat % slots]? with
+  | some entry => (entry.get.lookup stem).getD []
+  | none => []
+
+private theorem lookup_map_self {candidates : List (List Nat)} {value : List Nat → List Nat} {key : List Nat} :
+    (candidates.map fun candidate => (candidate, value candidate)).lookup key =
+      if key ∈ candidates then some (value key) else none := by
+  induction candidates with
+  | nil => simp
+  | cons candidate rest ih =>
+      by_cases same : key = candidate
+      · subst same; simp
+      · have : (key == candidate) = false := by simpa using same
+        simp [List.lookup, this, ih, same]
+
+theorem childrenMemo_eq (table : Array (List (List Nat))) (slots : Nat) (stem : List Nat) :
+    childrenMemo (table.map fun bucket => Thunk.mk fun _ => stemsOf bucket) slots stem =
+      childrenIn table slots stem := by
+  unfold childrenMemo childrenIn
+  rw [Array.getElem?_map, Array.getD_eq_getD_getElem?]
+  cases table[(hash stem).toNat % slots]? with
+  | none => simp [RuleIterationDomain.ascendingDistinct, RuleIterationDomain.dropRepeats]
+  | some bucket =>
+      simp only [Option.map_some, Option.getD_some, Thunk.get, stemsOf, lookup_map_self, List.mem_eraseDups,
+        List.mem_map]
+      split
+      · rfl
+      · next absent =>
+          have empty : (bucket.filter (·.dropLast == stem)) = [] :=
+            List.filter_eq_nil_iff.mpr fun path member same => absent ⟨path, member, by simpa using same⟩
+          rw [empty]; simp [RuleIterationDomain.ascendingDistinct, RuleIterationDomain.dropRepeats]
+
+theorem childrenIn_of (occupied : List (List Nat)) :
+    RuleIterationDomain.ChildrenOf (fun path => occupied.any (path.isPrefixOf ·))
+      (childrenIn (childTableOf occupied) ((prefixesOf occupied).length + 1)) := by
+  intro stem
+  refine ⟨RuleIterationDomain.pairwise_ascendingDistinct _, fun i => ?_⟩
+  show _ ↔ occupied.any ((stem ++ [i]).isPrefixOf ·) = true
+  rw [childrenIn, childTableOf, RuleIterationDomain.mem_ascendingDistinct,
+    slotted_filter _ _ _ (Nat.succ_pos _) (fun path same => by rw [beq_iff_eq.mp same]),
+    any_isPrefixOf_eq, List.contains_iff_mem]
+  simp only [List.mem_filterMap, List.mem_filter, beq_iff_eq]
+  constructor
+  · rintro ⟨path, ⟨member, rfl⟩, last⟩
+    obtain ⟨front, rfl⟩ := List.getLast?_eq_some_iff.mp last
+    simpa using member
+  · intro member
+    exact ⟨stem ++ [i], ⟨member, by simp⟩, by simp⟩
+
+private theorem lookup_map_pair {candidates : List GroupPath} {value : GroupPath → β} {root : GroupPath}
+    {found : β} (lookup : (candidates.map fun root => (root, value root)).lookup root = some found) :
+    found = value root := by
+  induction candidates with
+  | nil => simp at lookup
+  | cons candidate rest ih =>
+      by_cases same : root = candidate
+      · subst same
+        simp at lookup
+        exact lookup.symm
+      · simp only [List.map_cons, List.lookup, beq_false_of_ne same] at lookup
+        exact ih lookup
+
+/-- A root's ascending dispatched first coordinates, without and with the blank root's `1`, each derived once
+when first read: derived per level, a root under every block's group sorted all their first coordinates once
+per level, and the guard's full validation grew 2.7 and 3.1 times per doubling of its blocks (2026-11-29). -/
+def rootListsOf (dispatched : List Nat) : Thunk (List Nat) × Thunk (List Nat) :=
+  (Thunk.mk fun _ => RuleIterationDomain.ascendingDistinct dispatched,
+    Thunk.mk fun _ => RuleIterationDomain.ascendingDistinct (dispatched ++ [1]))
+
+/-- `root`'s ascending dispatched first coordinates, with `1` when `blankRoot`, read from its held lists. -/
+def rootListIn (lists : List (GroupPath × (Thunk (List Nat) × Thunk (List Nat))))
+    (dispatched : GroupPath → List Nat) (root : GroupPath) (blankRoot : Bool) : List Nat :=
+  let held := match lists.lookup root with
+    | some found => found
+    | none => rootListsOf (dispatched root)
+  if blankRoot then held.2.get else held.1.get
+
+theorem rootListIn_of {lists : List (GroupPath × (Thunk (List Nat) × Thunk (List Nat)))}
+    {dispatched : GroupPath → List Nat}
+    (held : ∀ root found, lists.lookup root = some found → found = rootListsOf (dispatched root)) :
+    FlatModel.RootListOf (fun root i => (dispatched root).contains i) (rootListIn lists dispatched) := by
+  intro root blankRoot
+  have held : rootListIn lists dispatched root blankRoot =
+      RuleIterationDomain.ascendingDistinct (dispatched root ++ if blankRoot then [1] else []) := by
+    unfold rootListIn
+    split
+    · next found lookup =>
+        rw [held root found lookup]
+        cases blankRoot <;> simp [rootListsOf, Thunk.get]
+    · cases blankRoot <;> simp [rootListsOf, Thunk.get]
+  rw [held]
+  refine ⟨RuleIterationDomain.pairwise_ascendingDistinct _, fun i => ?_⟩
+  rw [RuleIterationDomain.mem_ascendingDistinct, List.mem_append]
+  cases blankRoot <;> simp
 
 /-- The level domains `of` files: each level's ungated and gated full-validation domains over its group's
-scope. -/
-def levelRowsOf (model : FlatModel) (rows : List RowAddr) (cells : List CheckedCellPlacement)
-    (prefixes : Array (List (List Nat))) (prefixSlots : Nat) (rowsByLevel : Array (List RowAddr))
-    (rowSlots : Nat) (rootSets : List (GroupPath × KeySet)) : List FullValidationLevelRows :=
+scope, read from each stem's occupied coordinates and each root's dispatched ones. -/
+def levelRowsOf (model : FlatModel) (rows : List RowAddr) (rowsByLevel : Array (List RowAddr))
+    (rowSlots : Nat) (children : List Nat → List Nat) (rootList : GroupPath → Bool → List Nat) :
+    List FullValidationLevelRows :=
   model.repeatableGroups.map fun group =>
     let scope := model.repeatableScopeForGroupPath group.path
     let domain (ungated : Bool) := Thunk.mk fun _ =>
-      model.fullValidationRowEnvironmentsBy rows (rowsIn rowsByLevel rowSlots) (prefixIn prefixes prefixSlots)
-        (rootIn rootSets (dispatchedOf model rows cells)) scope ungated
+      model.fullValidationRowEnvironmentsFrom rows (rowsIn rowsByLevel rowSlots) children rootList scope ungated
     let ungatedRows := domain true
     { level := group.level, scope, rows := ungatedRows, gated := domain false
       members := Thunk.mk fun _ => ungatedRows.get.map SlotSet.of, members_eq := rfl }
@@ -145,10 +252,13 @@ def levelRowsOf (model : FlatModel) (rows : List RowAddr) (cells : List CheckedC
   let prefixes := slotted prefixSlots (fun path => (hash path).toNat) prefixList
   let rowSlots := rows.length + 1
   let rowsByLevel := slotted rowSlots (·.group) rows
-  let rootSets := dispatched.map fun entry => (entry.1, KeySet.of entry.2)
-  let levels := levelRowsOf model rows cells prefixes prefixSlots rowsByLevel rowSlots rootSets
+  let childTable := childTableOf occupied
+  let childMemo := childTable.map fun bucket => Thunk.mk fun _ => stemsOf bucket
+  let rootLists := dispatched.map fun entry => (entry.1, rootListsOf entry.2)
+  let rootList := fun root blankRoot => rootListIn rootLists (dispatchedOf model rows cells) root blankRoot
+  let levels := levelRowsOf model rows rowsByLevel rowSlots (childrenMemo childMemo prefixSlots) rootList
   let depth := model.repeatableGroups.foldl (fun deepest group => max deepest group.path.length) 0
-  { occupied, dispatched, prefixSlots, prefixes, rowSlots, rowsByLevel, rootSets
+  { occupied, dispatched, prefixSlots, prefixes, rowSlots, rowsByLevel, childSlots := prefixSlots, childTable
     levelSlots := levels.length + 1
     levels := slotted (levels.length + 1) (·.level) levels
     highest := (List.range depth).map (highestOf occupied) }
@@ -181,19 +291,6 @@ theorem of_prefixIn (model : FlatModel) (rows : List RowAddr) (cells : List Chec
       (occupiedOf model rows cells).any (path.isPrefixOf ·) := by
   rw [any_isPrefixOf_eq]
   exact slotted_contains _ (Nat.succ_pos _) _ path
-
-private theorem lookup_map_pair {candidates : List GroupPath} {value : GroupPath → β} {root : GroupPath}
-    {found : β} (lookup : (candidates.map fun root => (root, value root)).lookup root = some found) :
-    found = value root := by
-  induction candidates with
-  | nil => simp at lookup
-  | cons candidate rest ih =>
-      by_cases same : root = candidate
-      · subst same
-        simp at lookup
-        exact lookup.symm
-      · simp only [List.map_cons, List.lookup, beq_false_of_ne same] at lookup
-        exact ih lookup
 
 /-- A dispatch the occupancy holds is the dispatch it stands for. -/
 theorem of_dispatched_lookup {model : FlatModel} {rows : List RowAddr} {cells : List CheckedCellPlacement}
@@ -255,21 +352,20 @@ theorem of_levelRows? {model : FlatModel} {rows : List RowAddr} {cells : List Ch
       rw [← beq_iff_eq.mp sameScope]
       cases ungated
       all_goals
-        show model.fullValidationRowEnvironmentsBy _ _ _ _ _ _ = model.fullValidationRowEnvironmentsBy _ _ _ _ _ _
-        congr 1
-        · funext level
+        simp only [Bool.false_eq_true, ↓reduceIte, Thunk.get]
+        refine (FlatModel.fullValidationRowEnvironmentsFrom_eq model rows _
+          (occupiedPrefix := fun path => (occupiedOf model rows cells).any (path.isPrefixOf ·)) ?_
+          (rootListIn_of fun root found lookup => by
+            rw [List.map_map] at lookup
+            exact lookup_map_pair (value := fun root => rootListsOf (dispatchedOf model rows cells root)) lookup)
+          _ _).trans ?_
+        · intro stem
+          rw [childrenMemo_eq]
+          exact childrenIn_of _ stem
+        · unfold FlatModel.fullValidationRowEnvironmentsWith
+          congr 1
+          funext level
           exact slotted_filter _ _ _ (Nat.succ_pos _) (fun _ same => by simpa using same) rows
-        · funext path
-          rw [any_isPrefixOf_eq]
-          exact slotted_contains _ (Nat.succ_pos _) _ path
-        · funext root first
-          unfold rootIn
-          split
-          · next set found =>
-              rw [List.map_map] at found
-              rw [lookup_map_pair (value := fun root => KeySet.of (dispatchedOf model rows cells root)) found,
-                KeySet.contains_of]
-          · rfl
   · cases settled
 
 end FullValidationOccupancy
