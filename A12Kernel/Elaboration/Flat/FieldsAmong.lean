@@ -18,10 +18,10 @@ namespace A12Kernel
 
 /-- The fields declaring `id`, each with its position in the model's fields, in declaration order. -/
 def FlatModel.fieldsWithIdAt (model : FlatModel) (id : FieldId) : List (FlatFieldDecl × Nat) :=
-  model.viaLookup (fun tables => (tables.byIdAt.getD (id % tables.slots) []).filter (·.1.id == id))
+  model.viaLookup (fun tables => (tables.idAtSlot (id % tables.slots)).filter (·.1.id == id))
     (fun _ => model.fields.zipIdx.filter (·.1.id == id)) (by
       intro tables fields _
-      rw [tables.byIdAt_eq, slotted_filter _ _ id tables.slots_pos (fun _ same => by simpa using same), fields])
+      rw [tables.idAtSlot_eq, slotted_filter _ _ id tables.slots_pos (fun _ same => by simpa using same), fields])
 
 theorem FlatModel.fieldsWithIdAt_eq (model : FlatModel) (id : FieldId) :
     model.fieldsWithIdAt id = model.fields.zipIdx.filter (·.1.id == id) :=
@@ -162,7 +162,7 @@ theorem FlatModel.fieldsAmong_eq (model : FlatModel) (ids : List FieldId) :
 /-- The repeatable groups indexed by `field`, each with its position in the model's groups, in declaration order. -/
 def FlatModel.groupsWithIndexFieldAt (model : FlatModel) (field : FieldId) : List (RepeatableGroupDecl × Nat) :=
   model.viaLookup
-    (fun tables => (tables.byIndexFieldAt.getD (field % tables.slots) []).filter (·.1.indexField == some field))
+    (fun tables => (tables.byIndexFieldAt.get.getD (field % tables.slots) []).filter (·.1.indexField == some field))
     (fun _ => model.repeatableGroups.zipIdx.filter (·.1.indexField == some field)) (by
       intro tables _ groups
       rw [tables.byIndexFieldAt_eq, slotted_filter _ _ field tables.slots_pos

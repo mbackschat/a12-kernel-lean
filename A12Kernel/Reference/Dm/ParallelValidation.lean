@@ -253,14 +253,14 @@ where
 /-- A pair's instance view with its model check, built at most once per rule. -/
 private abbrev CheckedView := (view : FlatModel) × FlatModel.Validity view
 
-/-- The pair's instance view, built and checked only when a leaf first lowers against it: building the
-view copies the model, so a rule's ordinary leaves each built and checked it, which made checking a model
-with such a rule per block grow with its size squared (scaling guard, 2026-11-16). -/
+/-- The pair's instance view, built only when a leaf first lowers against it, its check read from the
+model's (`FlatModel.joinedCheck`): a rule's ordinary leaves each built and checked it, which made checking a
+model with such a rule per block grow with its size squared (scaling guard, 2026-11-16). -/
 private def pairView (model : FlatModel) [FlatModel.Validity model] (left right : FieldId) (partners : List GroupPath) : Thunk CheckedView :=
   Thunk.mk fun _ =>
-    let view := model.parallelInstanceView (pairInstanceGroupPaths model left right partners)
-    let validity := view.checkValidity
-    ⟨view, ⟨.pure validity, rfl⟩⟩
+    let joined := pairInstanceGroupPaths model left right partners
+    let check := model.joinedCheck joined
+    ⟨model.parallelInstanceView joined, ⟨.pure check.1, check.2⟩⟩
 
 private def bindPairLeaf (model : FlatModel) [FlatModel.Validity model] (group : GroupPath) (suppress : Bool)
     (left right : FieldId) (partners : List GroupPath) (checkedView : Thunk CheckedView) :
@@ -277,8 +277,7 @@ private def bindPairLeaf (model : FlatModel) [FlatModel.Validity model] (group :
         (lowerCondition view group suppress expression).toOption.map (·.core)
       match viewed with
       | some (.leaf (.flat condition)) =>
-          bindPair (.flat condition (model.fields.filterMap fun declaration =>
-            if condition.referencesField declaration.id then some declaration.id else none))
+          bindPair (.flat condition (condition.readIds model))
       | _ =>
           -- A key read on the error side's row binds at that row (joined-carrier capture, rows
           -- `k03b`, `k07b` and `k08`, 2026-10-14), so a leaf the declaring group cannot bind is
@@ -292,8 +291,7 @@ private def bindPairLeaf (model : FlatModel) [FlatModel.Validity model] (group :
               | some leaf => tryCatch (bindPair leaf) fun _ => .error refusal
               | none => .error refusal
             match boundTemporalFields view expression with
-            | some condition => tryCatch (bindPair (.flat condition (model.fields.filterMap fun declaration =>
-                if condition.referencesField declaration.id then some declaration.id else none))) fun _ => atoms
+            | some condition => tryCatch (bindPair (.flat condition (condition.readIds model))) fun _ => atoms
             | none => atoms
 where
   -- Two temporal fields compared directly have no pair form, and the view types the comparison over

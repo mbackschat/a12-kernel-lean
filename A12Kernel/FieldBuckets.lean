@@ -137,6 +137,35 @@ theorem slotted_contains [BEq α] [LawfulBEq α] {slots : Nat} (key : α → Nat
   rw [contains_eq_filter, contains_eq_filter,
     slotted_filter _ _ _ positive (fun _ same => by rw [beq_iff_eq.mp same])]
 
+/-- Mapping a slot by a function that keeps each value's key is reading the slot of the mapped list. -/
+theorem getD_slotted_map {slots : Nat} (key : α → Nat) (keyOf : β → Nat) (f : α → β)
+    (same : ∀ x, keyOf (f x) = key x) (xs : List α) (slot : Nat) :
+    ((slotted slots key xs).getD slot []).map f = (slotted slots keyOf (xs.map f)).getD slot [] := by
+  by_cases inside : slot < slots
+  · have positive : 0 < slots := Nat.lt_of_le_of_lt (Nat.zero_le _) inside
+    rw [← Nat.mod_eq_of_lt inside, getD_slotted _ _ positive, getD_slotted _ _ positive, List.filter_map]
+    congr 1
+    apply List.filter_congr
+    intro x _
+    simp [same]
+  · unfold slotted
+    rw [bucketsOf_getD_of_le (Nat.le_of_not_lt inside), bucketsOf_getD_of_le (Nat.le_of_not_lt inside)]
+    rfl
+
+/-- Filtering a slot is reading the slot of the filtered list. -/
+theorem getD_slotted_filter {slots : Nat} (key : α → Nat) (p : α → Bool) (xs : List α) (slot : Nat) :
+    ((slotted slots key xs).getD slot []).filter p = (slotted slots key (xs.filter p)).getD slot [] := by
+  by_cases inside : slot < slots
+  · have positive : 0 < slots := Nat.lt_of_le_of_lt (Nat.zero_le _) inside
+    rw [← Nat.mod_eq_of_lt inside, getD_slotted _ _ positive, getD_slotted _ _ positive, List.filter_filter,
+      List.filter_filter]
+    apply List.filter_congr
+    intro x _
+    exact Bool.and_comm _ _
+  · unfold slotted
+    rw [bucketsOf_getD_of_le (Nat.le_of_not_lt inside), bucketsOf_getD_of_le (Nat.le_of_not_lt inside)]
+    rfl
+
 /-- Every value in a slot is one of the list's values. -/
 theorem mem_of_mem_slotted {slots : Nat} {key : α → Nat} {xs : List α} {slot : Nat} {x : α}
     (member : x ∈ (slotted slots key xs).getD slot []) : x ∈ xs := by
@@ -187,6 +216,30 @@ def SlotSet.contains [BEq α] [Hashable α] (set : SlotSet α) (x : α) : Bool :
 theorem SlotSet.contains_of [BEq α] [LawfulBEq α] [Hashable α] (xs : List α) :
     (SlotSet.of xs).contains = xs.contains :=
   funext fun x => slotted_contains (fun x => (hash x).toNat) (Nat.succ_pos xs.length) xs x
+
+/-- A set tested as its list while it is short and through a `SlotSet` once it is long: a validation pair's
+instance view drops two groups, where hashing every group path costs more than comparing it with two, and a
+joined computation's view drops every indexed group, where comparing with each costs the model's size per
+group (scaling guard, 2026-11-29). -/
+structure ShortSet (α : Type) where
+  items : List α
+  hashed : Option (SlotSet α)
+
+def ShortSet.of [Hashable α] (xs : List α) : ShortSet α :=
+  ⟨xs, if xs.length ≤ 8 then none else some (SlotSet.of xs)⟩
+
+def ShortSet.contains [BEq α] [Hashable α] (set : ShortSet α) (x : α) : Bool :=
+  match set.hashed with
+  | some hashed => hashed.contains x
+  | none => set.items.contains x
+
+theorem ShortSet.contains_of [BEq α] [LawfulBEq α] [Hashable α] (xs : List α) :
+    (ShortSet.of xs).contains = xs.contains := by
+  funext x
+  unfold ShortSet.of ShortSet.contains
+  by_cases short : xs.length ≤ 8
+  · simp only [short, if_true]
+  · simp only [short, if_false, SlotSet.contains_of]
 
 /-- `xs` without repeats, first occurrences kept, skipping what `seen` marks; each key marks its slot as it
 is kept, so the pass reads one slot per key rather than scanning the keys kept before it. -/

@@ -8,6 +8,7 @@ import all A12Kernel.Elaboration.ScalarComputationRun
 import all A12Kernel.Semantics.Observation
 import all A12Kernel.Elaboration.ComputationCondition
 import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.Flat.Validation
 import all A12Kernel.Elaboration.NumericComputation.Core
 import all A12Kernel.Elaboration.NumericComputation.OperationTyping
 import all A12Kernel.Elaboration.NumericComputation.Table

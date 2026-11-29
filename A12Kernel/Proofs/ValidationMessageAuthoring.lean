@@ -5,6 +5,7 @@ public import A12Kernel.Proofs.ValidationRule
 import all A12Kernel.Elaboration.ValidationMessageAuthoring
 import all A12Kernel.Proofs.ValidationRule
 import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.Flat.Validation
 
 @[expose] public section
 

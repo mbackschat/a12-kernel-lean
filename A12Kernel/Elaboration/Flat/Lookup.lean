@@ -15,6 +15,139 @@ and runtime reads resolve fields per read, so a scan per lookup grew both with t
 
 namespace A12Kernel
 
+theorem FlatFieldDecl.withoutLevels_nil (field : FlatFieldDecl) : field.withoutLevels [] = field := by
+  unfold FlatFieldDecl.withoutLevels FlatFieldDecl.withoutLevelsBy; simp
+
+theorem scopedSlot_eq (levels : List RepeatableLevel) (slot : List FlatFieldDecl) :
+    scopedSlot levels slot = slot.map (·.withoutLevels levels) := by
+  unfold scopedSlot
+  split
+  · next empty => rw [List.isEmpty_iff.mp empty]; simp [FlatFieldDecl.withoutLevels_nil]
+  · rfl
+
+theorem scopedSlotAt_eq (levels : List RepeatableLevel) (slot : List (FlatFieldDecl × Nat)) :
+    scopedSlotAt levels slot = slot.map fun entry => (entry.1.withoutLevels levels, entry.2) := by
+  unfold scopedSlotAt
+  split
+  · next empty => rw [List.isEmpty_iff.mp empty]; simp [FlatFieldDecl.withoutLevels_nil]
+  · rfl
+
+theorem scopedPrefixSlot_eq (levels : List RepeatableLevel) (slot : List (GroupPath × FlatFieldDecl)) :
+    scopedPrefixSlot levels slot = slot.map fun entry => (entry.1, entry.2.withoutLevels levels) := by
+  unfold scopedPrefixSlot
+  split
+  · next empty => rw [List.isEmpty_iff.mp empty]; simp [FlatFieldDecl.withoutLevels_nil]
+  · rfl
+
+theorem keptSlot_eq (dropped : List GroupPath) (slot : List RepeatableGroupDecl) :
+    keptSlot dropped slot = slot.filter (!dropped.contains ·.path) := by
+  unfold keptSlot
+  split
+  · next empty => rw [List.isEmpty_iff.mp empty]; exact (List.filter_eq_self.mpr (by simp)).symm
+  · rfl
+
+theorem scopedSlot_nil (slot : List FlatFieldDecl) : scopedSlot [] slot = slot := rfl
+theorem scopedSlotAt_nil (slot : List (FlatFieldDecl × Nat)) : scopedSlotAt [] slot = slot := rfl
+theorem scopedPrefixSlot_nil (slot : List (GroupPath × FlatFieldDecl)) : scopedPrefixSlot [] slot = slot := rfl
+theorem keptSlot_nil (slot : List RepeatableGroupDecl) : keptSlot [] slot = slot := rfl
+
+/-- `scopedSlot` testing membership in a set equal to the list. -/
+def scopedSlotIn (levels : List RepeatableLevel) (set : ShortSet RepeatableLevel) (slot : List FlatFieldDecl) : List FlatFieldDecl :=
+  if levels.isEmpty then slot else slot.map (·.withoutLevelsBy set.contains)
+
+def scopedSlotAtIn (levels : List RepeatableLevel) (set : ShortSet RepeatableLevel) (slot : List (FlatFieldDecl × Nat)) :
+    List (FlatFieldDecl × Nat) :=
+  if levels.isEmpty then slot else slot.map fun entry => (entry.1.withoutLevelsBy set.contains, entry.2)
+
+def keptSlotIn (dropped : List GroupPath) (set : ShortSet GroupPath) (slot : List RepeatableGroupDecl) :
+    List RepeatableGroupDecl :=
+  if dropped.isEmpty then slot else slot.filter (!set.contains ·.path)
+
+theorem scopedSlotIn_eq {levels : List RepeatableLevel} {set : ShortSet RepeatableLevel} (same : set.contains = levels.contains)
+    (slot : List FlatFieldDecl) : scopedSlotIn levels set slot = scopedSlot levels slot := by
+  unfold scopedSlotIn scopedSlot FlatFieldDecl.withoutLevels
+  rw [same]
+
+theorem scopedSlotAtIn_eq {levels : List RepeatableLevel} {set : ShortSet RepeatableLevel} (same : set.contains = levels.contains)
+    (slot : List (FlatFieldDecl × Nat)) : scopedSlotAtIn levels set slot = scopedSlotAt levels slot := by
+  unfold scopedSlotAtIn scopedSlotAt FlatFieldDecl.withoutLevels
+  rw [same]
+
+theorem keptSlotIn_eq {dropped : List GroupPath} {set : ShortSet GroupPath} (same : set.contains = dropped.contains)
+    (slot : List RepeatableGroupDecl) : keptSlotIn dropped set slot = keptSlot dropped slot := by
+  unfold keptSlotIn keptSlot
+  rw [same]
+
+/-- One slot of each table, read through the levels and groups the tables drop. -/
+def FlatLookup.idSlot (tables : FlatLookup) (slot : Nat) : List FlatFieldDecl :=
+  scopedSlotIn tables.droppedLevels tables.droppedLevelSet (tables.byId.getD slot [])
+
+def FlatLookup.idAtSlot (tables : FlatLookup) (slot : Nat) : List (FlatFieldDecl × Nat) :=
+  scopedSlotAtIn tables.droppedLevels tables.droppedLevelSet (tables.byIdAt.getD slot [])
+
+def FlatLookup.pathSlot (tables : FlatLookup) (slot : Nat) : List FlatFieldDecl :=
+  scopedSlotIn tables.droppedLevels tables.droppedLevelSet (tables.byPath.getD slot [])
+
+def FlatLookup.groupPathSlot (tables : FlatLookup) (slot : Nat) : List RepeatableGroupDecl :=
+  keptSlotIn tables.droppedGroups tables.droppedGroupSet (tables.byGroupPath.getD slot [])
+
+def FlatLookup.levelSlot (tables : FlatLookup) (slot : Nat) : List RepeatableGroupDecl :=
+  keptSlotIn tables.droppedGroups tables.droppedGroupSet (tables.byLevel.getD slot [])
+
+def FlatLookup.indexFieldSlot (tables : FlatLookup) (slot : Nat) : List RepeatableGroupDecl :=
+  keptSlotIn tables.droppedGroups tables.droppedGroupSet (tables.byIndexField.getD slot [])
+
+/-- The fields of one subtree slot under `path`, scoping only the fields it returns: a shallow prefix's slot
+holds nearly every field, so scoping the slot before filtering it made each read of a view linear in the
+model (scaling guard, 2026-11-29). -/
+def FlatLookup.subtreeAt (tables : FlatLookup) (slot : Nat) (path : GroupPath) : List FlatFieldDecl :=
+  scopedSlotIn tables.droppedLevels tables.droppedLevelSet
+    (((tables.subtreeFields.getD slot []).filter (·.1 == path)).map (·.2))
+
+/-- Whether one subtree slot holds a field under `path`; scoping keeps every prefix, so it reads the slot as built. -/
+def FlatLookup.subtreeHas (tables : FlatLookup) (slot : Nat) (path : GroupPath) : Bool :=
+  (tables.subtreeFields.getD slot []).any (·.1 == path)
+
+theorem FlatLookup.idSlot_eq (tables : FlatLookup) (slot : Nat) :
+    tables.idSlot slot = (slotted tables.slots (·.id) tables.fields).getD slot [] := by
+  rw [idSlot, scopedSlotIn_eq tables.droppedLevelSet_eq]; exact tables.byId_eq slot
+
+theorem FlatLookup.idAtSlot_eq (tables : FlatLookup) (slot : Nat) :
+    tables.idAtSlot slot = (slotted tables.slots (·.1.id) tables.fields.zipIdx).getD slot [] := by
+  rw [idAtSlot, scopedSlotAtIn_eq tables.droppedLevelSet_eq]; exact tables.byIdAt_eq slot
+
+theorem FlatLookup.pathSlot_eq (tables : FlatLookup) (slot : Nat) :
+    tables.pathSlot slot =
+      (slotted tables.slots (fun declaration => (hash declaration.path).toNat) tables.fields).getD slot [] := by
+  rw [pathSlot, scopedSlotIn_eq tables.droppedLevelSet_eq]; exact tables.byPath_eq slot
+
+theorem FlatLookup.groupPathSlot_eq (tables : FlatLookup) (slot : Nat) :
+    tables.groupPathSlot slot =
+      (slotted tables.slots (fun group => (hash group.path).toNat) tables.repeatableGroups).getD slot [] := by
+  rw [groupPathSlot, keptSlotIn_eq tables.droppedGroupSet_eq]; exact tables.byGroupPath_eq slot
+
+theorem FlatLookup.levelSlot_eq (tables : FlatLookup) (slot : Nat) :
+    tables.levelSlot slot = (slotted tables.slots (·.level) tables.repeatableGroups).getD slot [] := by
+  rw [levelSlot, keptSlotIn_eq tables.droppedGroupSet_eq]; exact tables.byLevel_eq slot
+
+theorem FlatLookup.indexFieldSlot_eq (tables : FlatLookup) (slot : Nat) :
+    tables.indexFieldSlot slot = (slotted tables.slots (·.indexField.getD 0)
+      (tables.repeatableGroups.filter (·.indexField.isSome))).getD slot [] := by
+  rw [indexFieldSlot, keptSlotIn_eq tables.droppedGroupSet_eq]; exact tables.byIndexField_eq slot
+
+theorem FlatLookup.subtreeAt_eq (tables : FlatLookup) (slot : Nat) (path : GroupPath) :
+    tables.subtreeAt slot path = (((slotted tables.slots (fun entry => (hash entry.1).toNat)
+      (prefixEntriesBy (·.groupPath) tables.fields)).getD slot []).filter (·.1 == path)).map (·.2) := by
+  rw [subtreeAt, scopedSlotIn_eq tables.droppedLevelSet_eq, ← tables.subtreeFields_eq slot, scopedSlot_eq,
+    scopedPrefixSlot_eq, List.filter_map, List.map_map, List.map_map]
+  rfl
+
+theorem FlatLookup.subtreeHas_eq (tables : FlatLookup) (slot : Nat) (path : GroupPath) :
+    tables.subtreeHas slot path = ((slotted tables.slots (fun entry => (hash entry.1).toNat)
+      (prefixEntriesBy (·.groupPath) tables.fields)).getD slot []).any (·.1 == path) := by
+  rw [← tables.subtreeFields_eq slot, subtreeHas, scopedPrefixSlot_eq, List.any_map]
+  rfl
+
 /-- The tables were built from `model`'s current lists. -/
 def FlatLookup.BuiltFrom (tables : FlatLookup) (model : FlatModel) : Prop :=
   tables.fields = model.fields ∧ tables.repeatableGroups = model.repeatableGroups
@@ -76,7 +209,7 @@ def FlatModel.withLists (model : FlatModel) (fields : List FlatFieldDecl)
 
 /-- Each repeatable group's level with its model depth, in declaration order. -/
 def FlatModel.levelDepths (model : FlatModel) : List (RepeatableLevel × Nat) :=
-  model.viaLookup (·.levelDepths)
+  model.viaLookup (·.levelDepths.get)
     (fun _ => model.repeatableGroups.map fun group => (group.level, group.path.length)) (by
       intro tables _ groups
       rw [tables.levelDepths_eq, groups])
@@ -98,7 +231,7 @@ theorem FlatModel.deepestGroupPath_eq (model : FlatModel) :
 
 /-- The longest repeatable scope a field declares. -/
 def FlatModel.deepestScope (model : FlatModel) : Nat :=
-  model.viaLookup (·.deepestScope)
+  model.viaLookup (·.deepestScope.get)
     (fun _ => model.fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0) (by
       intro tables fields _
       rw [tables.deepestScope_eq, fields])
@@ -109,7 +242,7 @@ theorem FlatModel.deepestScope_eq (model : FlatModel) :
 
 /-- The repeatable groups' index fields, in declaration order. -/
 def FlatModel.indexFields (model : FlatModel) : List FieldId :=
-  model.viaLookup (·.indexFields) (fun _ => model.repeatableGroups.filterMap (·.indexField)) (by
+  model.viaLookup (·.indexFields.get) (fun _ => model.repeatableGroups.filterMap (·.indexField)) (by
     intro tables _ groups
     rw [tables.indexFields_eq, groups])
 
@@ -119,49 +252,49 @@ theorem FlatModel.indexFields_eq (model : FlatModel) :
 
 /-- Each repeatable group's level with its nearest repeatable ancestor's. -/
 def FlatModel.levelParents (model : FlatModel) : List (RepeatableLevel × RepeatableLevel) :=
-  model.viaLookup (·.levelParents) (fun _ => repeatableParentPairs model.repeatableGroups) (by
+  model.viaLookup (·.levelParents.get) (fun _ => repeatableParentPairs model.repeatableGroups) (by
     intro tables _ groups
     rw [tables.levelParents_eq, groups])
 
 /-- The fields declaring `id`, in declaration order. -/
 def FlatModel.fieldsWithId (model : FlatModel) (id : FieldId) : List FlatFieldDecl :=
-  model.viaLookup (fun tables => (tables.byId.getD (id % tables.slots) []).filter (·.id == id))
+  model.viaLookup (fun tables => (tables.idSlot (id % tables.slots)).filter (·.id == id))
     (fun _ => model.fields.filter (·.id == id)) (by
       intro tables fields _
-      rw [tables.byId_eq, slotted_filter _ _ id tables.slots_pos (fun _ same => by simpa using same), fields])
+      rw [tables.idSlot_eq, slotted_filter _ _ id tables.slots_pos (fun _ same => by simpa using same), fields])
 
 /-- The fields at `path`, in declaration order. -/
 def FlatModel.fieldsAtPath (model : FlatModel) (path : List String) : List FlatFieldDecl :=
   model.viaLookup
-    (fun tables => (tables.byPath.getD ((hash path).toNat % tables.slots) []).filter (·.path == path))
+    (fun tables => (tables.pathSlot ((hash path).toNat % tables.slots)).filter (·.path == path))
     (fun _ => model.fields.filter (·.path == path)) (by
       intro tables fields _
-      rw [tables.byPath_eq,
+      rw [tables.pathSlot_eq,
         slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), fields])
 
 /-- The repeatable groups declared at `path`, in declaration order. -/
 def FlatModel.repeatableGroupsAtPath (model : FlatModel) (path : GroupPath) : List RepeatableGroupDecl :=
   model.viaLookup
-    (fun tables => (tables.byGroupPath.getD ((hash path).toNat % tables.slots) []).filter (·.path == path))
+    (fun tables => (tables.groupPathSlot ((hash path).toNat % tables.slots)).filter (·.path == path))
     (fun _ => model.repeatableGroups.filter (·.path == path)) (by
       intro tables _ groups
-      rw [tables.byGroupPath_eq,
+      rw [tables.groupPathSlot_eq,
         slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), groups])
 
 /-- The repeatable groups declared at `level`, in declaration order. -/
 def FlatModel.repeatableGroupsAtLevel (model : FlatModel) (level : RepeatableLevel) : List RepeatableGroupDecl :=
-  model.viaLookup (fun tables => (tables.byLevel.getD (level % tables.slots) []).filter (·.level == level))
+  model.viaLookup (fun tables => (tables.levelSlot (level % tables.slots)).filter (·.level == level))
     (fun _ => model.repeatableGroups.filter (·.level == level)) (by
       intro tables _ groups
-      rw [tables.byLevel_eq, slotted_filter _ _ level tables.slots_pos (fun _ same => by simpa using same), groups])
+      rw [tables.levelSlot_eq, slotted_filter _ _ level tables.slots_pos (fun _ same => by simpa using same), groups])
 
 /-- The repeatable groups whose index field is `field`, in declaration order. -/
 def FlatModel.groupsWithIndexField (model : FlatModel) (field : FieldId) : List RepeatableGroupDecl :=
   model.viaLookup
-    (fun tables => (tables.byIndexField.getD (field % tables.slots) []).filter (·.indexField == some field))
+    (fun tables => (tables.indexFieldSlot (field % tables.slots)).filter (·.indexField == some field))
     (fun _ => model.repeatableGroups.filter (·.indexField == some field)) (by
       intro tables _ groups
-      rw [tables.byIndexField_eq, slotted_filter _ _ field tables.slots_pos
+      rw [tables.indexFieldSlot_eq, slotted_filter _ _ field tables.slots_pos
         (fun group same => by rw [beq_iff_eq.mp same]; rfl), List.filter_filter, groups]
       apply List.filter_congr
       intro group _
@@ -265,10 +398,10 @@ theorem prefixEntriesBy_at (pathOf : α → GroupPath) (xs : List α) (path : Gr
 /-- The fields in `path`'s subtree, in declaration order, through the tables. -/
 def FlatModel.subtreeFieldsAt (model : FlatModel) (path : GroupPath) : List FlatFieldDecl :=
   model.viaLookup
-    (fun tables => ((tables.subtreeFields.getD ((hash path).toNat % tables.slots) []).filter (·.1 == path)).map (·.2))
+    (fun tables => tables.subtreeAt ((hash path).toNat % tables.slots) path)
     (fun _ => model.fields.filter (path.isPrefixOf ·.groupPath)) (by
       intro tables fields _
-      rw [tables.subtreeFields_eq,
+      rw [tables.subtreeAt_eq,
         slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]), prefixEntriesBy_at, fields])
 
 theorem FlatModel.subtreeFieldsAt_eq (model : FlatModel) (path : GroupPath) :
@@ -285,10 +418,10 @@ prefix holds nearly every field, and filtering it whole only to test emptiness m
 the model (scaling guard, 2026-11-16). -/
 def FlatModel.groupContributesFieldFast (model : FlatModel) (path : GroupPath) : Bool :=
   model.viaLookup
-    (fun tables => (tables.subtreeFields.getD ((hash path).toNat % tables.slots) []).any (·.1 == path))
+    (fun tables => tables.subtreeHas ((hash path).toNat % tables.slots) path)
     (fun _ => model.fields.any (path.isPrefixOf ·.groupPath)) (by
       intro tables fields _
-      rw [any_eq_not_isEmpty_filter, tables.subtreeFields_eq,
+      rw [tables.subtreeHas_eq, any_eq_not_isEmpty_filter,
         slotted_filter _ _ _ tables.slots_pos (fun _ same => by rw [beq_iff_eq.mp same]),
         ← List.isEmpty_map (f := (·.2)), prefixEntriesBy_at, fields, ← any_eq_not_isEmpty_filter])
 

@@ -13,6 +13,7 @@ import all A12Kernel.Elaboration.CheckedDocument
 import all A12Kernel.Elaboration.CheckedDocumentAdmission
 import all A12Kernel.Elaboration.CurrentRepetition
 import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.Flat.Validation
 
 @[expose] public section
 

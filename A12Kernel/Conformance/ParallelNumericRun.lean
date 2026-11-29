@@ -9,6 +9,7 @@ public meta import A12Kernel.Conformance.ParallelNumericAlternativeTable
 import all A12Kernel.Conformance.ParallelNumericThreeGroupOperands
 import all A12Kernel.Elaboration.CheckedIndexColumn
 import all A12Kernel.Elaboration.Flat.Model
+import all A12Kernel.Elaboration.Flat.Validation
 import all A12Kernel.Elaboration.ParallelComputationClearing
 import all A12Kernel.Elaboration.ParallelNumericAlternativeTable
 import all A12Kernel.Elaboration.ParallelNumericDirectRun

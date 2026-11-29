@@ -436,10 +436,10 @@ private def lowerJoinedRows (language : Language) (model : FlatModel) [FlatModel
     refuse "ParallelGuard" KernelStaticDiagnostic.errorReferenceToCalculatedField.kernelCode
   let joined := model.parallelJoinedGroups target
   let view := model.parallelInstanceView joined
-  -- The view is its own model, so its check runs once here rather than in every operation's lowering
+  -- The view's check is read from the model's once here rather than in every operation's lowering
   -- ([LF229](../../../docs/LEAN-FINDINGS.md)).
-  let viewValidity := view.checkValidity
-  have : FlatModel.Validity view := ⟨.pure viewValidity, rfl⟩
+  let viewCheck := model.joinedCheck joined
+  have : FlatModel.Validity view := ⟨.pure viewCheck.1, viewCheck.2⟩
   let some viewTarget := (view.lookupUniqueId target.id).toOption | refuse "ParallelRows" "target"
   let operations ← operations.mapM fun expression => do
     match lowerRowAlternativeOperation view group viewTarget expression suppress with

@@ -533,4 +533,45 @@ def canFireOnEmptyFast (condition : ValidationCondition model) : Bool :=
 
 end ValidationCondition
 
+/-- The model's fields `leaf` reads, in declaration order. -/
+def ValidationConditionLeaf.readDeclarations (leaf : ValidationConditionLeaf model) : List FlatFieldDecl :=
+  model.fields.filter (leaf.referencesField ·.id)
+
+/-- `readDeclarations` over the fields a listing leaf names, read from the model's tables: a parallel rule
+filtered every model field per ordinary leaf (scaling guard, 2026-11-29). -/
+def ValidationConditionLeaf.readDeclarationsFast (leaf : ValidationConditionLeaf model) : List FlatFieldDecl :=
+  match leaf.fieldIds? with
+  | some ids => model.fieldsAmong ids
+  | none => model.fields.filter (leaf.referencesField ·.id)
+
+@[csimp] theorem ValidationConditionLeaf.readDeclarations_eq_fast :
+    @ValidationConditionLeaf.readDeclarations = @ValidationConditionLeaf.readDeclarationsFast := by
+  funext model leaf
+  unfold readDeclarations readDeclarationsFast
+  split
+  · next ids listed =>
+      rw [FlatModel.fieldsAmong_eq]
+      exact List.filter_congr fun declaration _ => ValidationConditionLeaf.fieldIds?_agree leaf ids listed declaration.id
+  · rfl
+
+/-- The ids of the model's fields a flat condition reads, in declaration order. -/
+def FlatConditionLeaf.readIds (model : FlatModel) (condition : FlatConditionLeaf) : List FieldId :=
+  model.fields.filterMap fun declaration => if condition.referencesField declaration.id then some declaration.id else none
+
+/-- `readIds` over the fields the condition names, read from the model's tables: a parallel rule scanned every
+model field per flat leaf (scaling guard, 2026-11-29). -/
+def FlatConditionLeaf.readIdsFast (model : FlatModel) (condition : FlatConditionLeaf) : List FieldId :=
+  (model.fieldsAmong condition.referencedFields).map (·.id)
+
+@[csimp] theorem FlatConditionLeaf.readIds_eq_fast : @FlatConditionLeaf.readIds = @FlatConditionLeaf.readIdsFast := by
+  funext model condition
+  unfold readIds readIdsFast
+  rw [FlatModel.fieldsAmong_eq, ← List.filterMap_eq_filter, List.map_filterMap]
+  congr 1
+  funext declaration
+  rw [FlatConditionLeaf.referencesField_eq]
+  unfold Option.guard
+  show _ = Option.map _ (if condition.referencedFields.contains declaration.id = true then _ else none)
+  cases condition.referencedFields.contains declaration.id <;> rfl
+
 end A12Kernel

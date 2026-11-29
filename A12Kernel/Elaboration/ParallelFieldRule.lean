@@ -133,6 +133,30 @@ def CheckedParallelFieldPair.ordinaryBinding? (pair : CheckedParallelFieldPair m
       else ((errorSide ++ others).find? (scope.isPrefixOf ·.2.repeatableScope)).map (.side ·.1.path)
   | .error _ => none
 
+/-- Every model field `leaf` reads lies inside each joined group or outside its frames, or repeats nowhere. -/
+def CheckedParallelFieldPair.ordinaryPlaced (pair : CheckedParallelFieldPair model)
+    (leaf : ValidationConditionLeaf model) : Bool :=
+  let joined := pair.groups.joinedGroups.map (·.path)
+  model.fields.all fun declaration =>
+    !leaf.referencesField declaration.id || joined.all fun path =>
+      path.isPrefixOf declaration.groupPath ||
+        !declaration.groupPath.isPrefixOf path || declaration.repeatableScope.isEmpty
+
+/-- `ordinaryPlaced` over the fields the leaf reads (`readDeclarations`): a parallel rule tested every model
+field per ordinary leaf (scaling guard, 2026-11-29). -/
+def CheckedParallelFieldPair.ordinaryPlacedFast (pair : CheckedParallelFieldPair model)
+    (leaf : ValidationConditionLeaf model) : Bool :=
+  let joined := pair.groups.joinedGroups.map (·.path)
+  leaf.readDeclarations.all fun declaration =>
+    joined.all fun path =>
+      path.isPrefixOf declaration.groupPath ||
+        !declaration.groupPath.isPrefixOf path || declaration.repeatableScope.isEmpty
+
+@[csimp] theorem CheckedParallelFieldPair.ordinaryPlaced_eq_fast :
+    @CheckedParallelFieldPair.ordinaryPlaced = @CheckedParallelFieldPair.ordinaryPlacedFast := by
+  funext model pair leaf
+  simp only [ordinaryPlaced, ordinaryPlacedFast, ValidationConditionLeaf.readDeclarations, List.all_filter]
+
 /-- Whether a binding fixes every iterating read of an ordinary leaf. A read below a joined group,
 through starred children or a fixed subgroup, binds that side's joined row, an unmatched side's
 key-only row included, whose children read empty (parallel-child capture, rows `q01`–`q09` and
@@ -145,11 +169,7 @@ without a class; `RepetitionNotUnique` beside a join takes its class from the re
 gate first (`d06`). -/
 def CheckedParallelFieldPair.ordinaryAdmitted (pair : CheckedParallelFieldPair model)
     (leaf : ValidationConditionLeaf model) : Bool :=
-  let joined := pair.groups.joinedGroups.map (·.path)
-  let placed := model.fields.all fun declaration =>
-    !leaf.referencesField declaration.id || joined.all fun path =>
-      path.isPrefixOf declaration.groupPath ||
-        !declaration.groupPath.isPrefixOf path || declaration.repeatableScope.isEmpty
+  let placed := pair.ordinaryPlaced leaf
   let measured := match leaf with
     | .repetitionNotUnique .. | .guardedRootCurrentRepetition ..
     | .guardedRepeatableCurrentRepetition .. | .customCondition _ | .customFieldValidity _
@@ -274,6 +294,24 @@ def resolveValidation (pair : CheckedParallelFieldPair model)
 
 end ParallelNumericAtomOf
 
+/-- Every model field a flat leaf reads is one of `reads`'. -/
+def CheckedParallelFieldPair.flatReadsListed (pair : CheckedParallelFieldPair model) (condition : FlatConditionLeaf)
+    (reads : List ParallelFieldOperand) : Bool :=
+  model.fields.all fun declaration =>
+    !condition.referencesField declaration.id || reads.any (pair.declaration · == declaration)
+
+/-- `flatReadsListed` over the fields the leaf names, read from the model's tables: a parallel rule tested every
+model field per flat leaf (scaling guard, 2026-11-29). -/
+def CheckedParallelFieldPair.flatReadsListedFast (pair : CheckedParallelFieldPair model)
+    (condition : FlatConditionLeaf) (reads : List ParallelFieldOperand) : Bool :=
+  (model.fieldsAmong condition.referencedFields).all fun declaration => reads.any (pair.declaration · == declaration)
+
+@[csimp] theorem CheckedParallelFieldPair.flatReadsListed_eq_fast :
+    @CheckedParallelFieldPair.flatReadsListed = @CheckedParallelFieldPair.flatReadsListedFast := by
+  funext model pair condition reads
+  simp only [flatReadsListed, flatReadsListedFast, FlatModel.fieldsAmong_eq, List.all_filter,
+    FlatConditionLeaf.referencesField_eq]
+
 namespace ParallelFieldLeaf
 
 /-- The one-atom leaves of a comparison's ordinary atoms. -/
@@ -346,8 +384,7 @@ def admitted (pair : CheckedParallelFieldPair model) (suppress : Bool)
         (·.admitted pair) (·.scaleSummary pair)
   | .customCondition _ => true
   | .valuesNotUnique operands => ParallelNumericAtomOf.tokenList pair operands
-  | .flat condition reads => model.fields.all fun declaration =>
-      !condition.referencesField declaration.id || reads.any (pair.declaration · == declaration)
+  | .flat condition reads => pair.flatReadsListed condition reads
   | .ordinary leaf => pair.ordinaryAdmitted leaf
 
 /-- Direct fields and operation-list wrappers retain the ordinary literal-sensitive guard;
@@ -654,7 +691,7 @@ def references (pair : CheckedParallelFieldPair model) : ParallelFieldCondition 
   | .and left right | .or left right => references pair left ++ references pair right
 where
   ordinaryReferences (leaf : ValidationConditionLeaf model) : List ConditionReference :=
-    (model.fields.filter (leaf.referencesField ·.id)).map fun declaration =>
+    leaf.readDeclarations.map fun declaration =>
       { sameEntity := pair.errorGroup.isNone && declaration.id == pair.errorField }
 
 /-- Whether a reference naming the error entity iterates the error side's joined level, and so

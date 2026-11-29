@@ -147,6 +147,56 @@ def readsJoinedField : ParallelNumericGuardPart model joined → FieldId → Boo
       | leaf => CheckedComputationCondition.referencesField (.leaf leaf) field
   | .ordinary _, _ | .partner .., _ => false
 
+/-- Whether a field of `group` itself is admitted. -/
+def partnerAdmitted (model : FlatModel) (group : GroupPath) (admits : FieldId → Bool) : Bool :=
+  model.fields.any fun declaration => declaration.groupPath == group && admits declaration.id
+
+/-- `partnerAdmitted` over the group's subtree, read from the model's tables: a joined computation's guard
+tested every model field per partner part (scaling guard, 2026-11-29). -/
+def partnerAdmittedFast (model : FlatModel) (group : GroupPath) (admits : FieldId → Bool) : Bool :=
+  (model.groupSubtreeFields group).any fun declaration => declaration.groupPath == group && admits declaration.id
+
+@[csimp] theorem partnerAdmitted_eq_fast : @partnerAdmitted = @partnerAdmittedFast := by
+  funext model group admits
+  unfold partnerAdmitted partnerAdmittedFast FlatModel.groupSubtreeFields
+  rw [List.any_filter]
+  congr 1
+  funext declaration
+  by_cases same : declaration.groupPath = group
+  · subst same
+    simp [(GroupPath.isPrefixOf_iff_prefix _ _).mpr (List.prefix_refl declaration.groupPath)]
+  · simp [same]
+
+/-- Whether every model field a view leaf reads is admitted. -/
+def viewReadsAdmitted {model : FlatModel} (joined : List GroupPath)
+    (leaf : ComputationConditionLeaf (CheckedNumericComputationAtom (model.parallelInstanceView joined))
+      (CheckedComputationPredicate (model.parallelInstanceView joined))) (admits : FieldId → Bool) : Bool :=
+  model.fields.all fun declaration =>
+    !CheckedComputationCondition.referencesField (model := model.parallelInstanceView joined)
+      (.leaf leaf) declaration.id || admits declaration.id
+
+/-- `viewReadsAdmitted` over the fields a listing leaf names, read from the model's tables: a joined
+computation's guard tested every model field per leaf (scaling guard, 2026-11-29). -/
+def viewReadsAdmittedFast {model : FlatModel} (joined : List GroupPath)
+    (leaf : ComputationConditionLeaf (CheckedNumericComputationAtom (model.parallelInstanceView joined))
+      (CheckedComputationPredicate (model.parallelInstanceView joined))) (admits : FieldId → Bool) : Bool :=
+  match CheckedComputationCondition.fieldIds? (model := model.parallelInstanceView joined) (.leaf leaf) with
+  | some ids => (model.fieldsAmong ids).all (admits ·.id)
+  | none => model.fields.all fun declaration =>
+      !CheckedComputationCondition.referencesField (model := model.parallelInstanceView joined)
+        (.leaf leaf) declaration.id || admits declaration.id
+
+@[csimp] theorem viewReadsAdmitted_eq_fast : @viewReadsAdmitted = @viewReadsAdmittedFast := by
+  funext model joined leaf admits
+  unfold viewReadsAdmitted viewReadsAdmittedFast
+  split
+  · next ids listed =>
+      rw [FlatModel.fieldsAmong_eq, List.all_filter]
+      congr 1
+      funext declaration
+      rw [CheckedComputationCondition.fieldIds?_agree _ ids listed declaration.id]
+  · rfl
+
 /-- A view part reads direct cells only, each one admitted by `admits`. Starred, indexed, keyed
 and filtered sources need an extent the joined row does not supply; group presence below a joined
 group needs no row topology because the view has none there. Its predicate set is the one the
@@ -156,13 +206,9 @@ needs its group joined, which a route admitting one of the group's own fields sh
 def admitted (part : ParallelNumericGuardPart model joined) (admits : FieldId → Bool) : Bool :=
   match part with
   | .ordinary _ => true
-  | .partner group _ => model.fields.any fun declaration =>
-      declaration.groupPath == group && admits declaration.id
+  | .partner group _ => partnerAdmitted model group admits
   | .view condition =>
-      let reads := fun (leaf : ComputationConditionLeaf _ _) =>
-        model.fields.all fun declaration =>
-          !CheckedComputationCondition.referencesField (model := model.parallelInstanceView joined)
-            (.leaf leaf) declaration.id || admits declaration.id
+      let reads := fun (leaf : ComputationConditionLeaf _ _) => viewReadsAdmitted joined leaf admits
       condition.allLeaves fun leaf => match leaf with
         | .fieldFilled field | .fieldNotFilled field => admits field
         | .text comparison | .scalar comparison => comparison.fieldIds.all admits
@@ -280,6 +326,8 @@ def FlatModel.elaborateParallelNumericGuardLeaf (model : FlatModel) [FlatModel.V
     (surface : SurfaceComputationConditionOf SurfaceNumericComputationAtom SurfaceComputationPredicate) :
     Except CheckedComputationConditionElabError (CheckedComputationCondition (model.parallelInstanceView joined)) := do
   let view := model.parallelInstanceView joined
+  let viewCheck := model.joinedCheck joined
+  have : FlatModel.Validity view := ⟨.pure viewCheck.1, viewCheck.2⟩
   let condition ← view.elaborateCheckedComputationCondition declaringGroup targetGroup surface
   pure (condition.map fun
     | .groupPresence operator source =>

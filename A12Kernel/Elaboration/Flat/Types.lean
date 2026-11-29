@@ -265,80 +265,132 @@ def repeatableParentPairs (groups : List RepeatableGroupDecl) : List (Repeatable
       (byPath.getD ((hash path).toNat % slots) []).find? (·.path == path)).map fun parent =>
         (group.level, parent.level)
 
+/-- `field` with `levels` dropped from its repeatable scope, or `field` itself when its scope holds none of
+them, so a parallel instance view shares every field outside its joined groups with its model. -/
+def FlatFieldDecl.withoutLevelsBy (dropped : RepeatableLevel → Bool) (field : FlatFieldDecl) : FlatFieldDecl :=
+  if field.repeatableScope.any dropped then
+    { field with repeatableScope := field.repeatableScope.filter (!dropped ·) }
+  else field
+
+/-- `FlatFieldDecl.withoutLevelsBy` dropping the levels of a list. -/
+def FlatFieldDecl.withoutLevels (levels : List RepeatableLevel) (field : FlatFieldDecl) : FlatFieldDecl :=
+  field.withoutLevelsBy levels.contains
+
+/-- A table slot of fields read with `levels` dropped from their scopes. -/
+def scopedSlot (levels : List RepeatableLevel) (slot : List FlatFieldDecl) : List FlatFieldDecl :=
+  if levels.isEmpty then slot else slot.map (·.withoutLevels levels)
+
+/-- A table slot of positioned fields read with `levels` dropped from their scopes. -/
+def scopedSlotAt (levels : List RepeatableLevel) (slot : List (FlatFieldDecl × Nat)) : List (FlatFieldDecl × Nat) :=
+  if levels.isEmpty then slot else slot.map fun entry => (entry.1.withoutLevels levels, entry.2)
+
+/-- A table slot of prefixed fields read with `levels` dropped from their scopes. -/
+def scopedPrefixSlot (levels : List RepeatableLevel) (slot : List (GroupPath × FlatFieldDecl)) :
+    List (GroupPath × FlatFieldDecl) :=
+  if levels.isEmpty then slot else slot.map fun entry => (entry.1, entry.2.withoutLevels levels)
+
+/-- A table slot of repeatable groups read without the groups at `dropped`. -/
+def keptSlot (dropped : List GroupPath) (slot : List RepeatableGroupDecl) : List RepeatableGroupDecl :=
+  if dropped.isEmpty then slot else slot.filter (!dropped.contains ·.path)
+
 /-- Tables over a model's field and repeatable-group lists, so a lookup by field id or by path reads one
 slot instead of scanning a list. Each table's equation ties it to the lists it was built from, which is
-what lets a lookup through it be proved equal to the list scan it replaces; an `At` table files each entry with its position in its list. -/
+what lets a lookup through it be proved equal to the list scan it replaces; an `At` table files each entry
+with its position in its list. A slot is read through `droppedLevels` and `droppedGroups`, which are empty
+for the tables a model builds over its own lists (`FlatLookup.of`): a parallel instance view reads its
+model's tables through the levels and groups it drops (`FlatLookup.joined`), since building its own made
+checking a model with one parallel rule per block grow with its size squared (scaling guard, 2026-11-29).
+A table a view cannot read that way, and every derived list, is a thunk, built only when read. -/
 structure FlatLookup where
   fields : List FlatFieldDecl
   repeatableGroups : List RepeatableGroupDecl
   slots : Nat
   slots_pos : 0 < slots
+  droppedLevels : List RepeatableLevel
+  droppedGroups : List GroupPath
+  /-- The dropped levels and groups as sets, which a view joining every indexed group tests per field. -/
+  droppedLevelSet : ShortSet RepeatableLevel
+  droppedLevelSet_eq : droppedLevelSet.contains = droppedLevels.contains
+  droppedGroupSet : ShortSet GroupPath
+  droppedGroupSet_eq : droppedGroupSet.contains = droppedGroups.contains
   byId : Array (List FlatFieldDecl)
-  byId_eq : byId = slotted slots (·.id) fields
+  byId_eq : ∀ slot, scopedSlot droppedLevels (byId.getD slot []) = (slotted slots (·.id) fields).getD slot []
   /-- Each field with its position in `fields`, filed by id. -/
   byIdAt : Array (List (FlatFieldDecl × Nat))
-  byIdAt_eq : byIdAt = slotted slots (·.1.id) fields.zipIdx
+  byIdAt_eq : ∀ slot,
+    scopedSlotAt droppedLevels (byIdAt.getD slot []) = (slotted slots (·.1.id) fields.zipIdx).getD slot []
   byPath : Array (List FlatFieldDecl)
-  byPath_eq : byPath = slotted slots (fun declaration => (hash declaration.path).toNat) fields
+  byPath_eq : ∀ slot, scopedSlot droppedLevels (byPath.getD slot []) =
+    (slotted slots (fun declaration => (hash declaration.path).toNat) fields).getD slot []
   byGroupPath : Array (List RepeatableGroupDecl)
-  byGroupPath_eq : byGroupPath = slotted slots (fun group => (hash group.path).toNat) repeatableGroups
+  byGroupPath_eq : ∀ slot, keptSlot droppedGroups (byGroupPath.getD slot []) =
+    (slotted slots (fun group => (hash group.path).toNat) repeatableGroups).getD slot []
   byLevel : Array (List RepeatableGroupDecl)
-  byLevel_eq : byLevel = slotted slots (·.level) repeatableGroups
+  byLevel_eq : ∀ slot, keptSlot droppedGroups (byLevel.getD slot []) =
+    (slotted slots (·.level) repeatableGroups).getD slot []
   byIndexField : Array (List RepeatableGroupDecl)
   /-- Only indexed groups are filed: unindexed ones would all share the slot of field 0. -/
-  byIndexField_eq : byIndexField = slotted slots (·.indexField.getD 0) (repeatableGroups.filter (·.indexField.isSome))
-  byIndexFieldAt : Array (List (RepeatableGroupDecl × Nat))
-  byIndexFieldAt_eq : byIndexFieldAt =
+  byIndexField_eq : ∀ slot, keptSlot droppedGroups (byIndexField.getD slot []) =
+    (slotted slots (·.indexField.getD 0) (repeatableGroups.filter (·.indexField.isSome))).getD slot []
+  byIndexFieldAt : Thunk (Array (List (RepeatableGroupDecl × Nat)))
+  byIndexFieldAt_eq : byIndexFieldAt.get =
     slotted slots (·.1.indexField.getD 0) (repeatableGroups.zipIdx.filter (·.1.indexField.isSome))
   /-- Each repeatable group's level with its model depth, in declaration order; one list per model, so a
   table built from it can be recognised by a pointer test (`FilterDepthTable`). -/
-  levelDepths : List (RepeatableLevel × Nat)
-  levelDepths_eq : levelDepths = repeatableGroups.map fun group => (group.level, group.path.length)
+  levelDepths : Thunk (List (RepeatableLevel × Nat))
+  levelDepths_eq : levelDepths.get = repeatableGroups.map fun group => (group.level, group.path.length)
   /-- Every field under each prefix of its group path, so a group's subtree reads one slot. -/
   subtreeFields : Array (List (GroupPath × FlatFieldDecl))
-  subtreeFields_eq : subtreeFields = slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.groupPath) fields)
+  subtreeFields_eq : ∀ slot, scopedPrefixSlot droppedLevels (subtreeFields.getD slot []) =
+    (slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.groupPath) fields)).getD slot []
   /-- The longest group path and repeatable scope a field declares, which size a document's presence tables. -/
   deepestGroupPath : Nat
   deepestGroupPath_eq : deepestGroupPath = fields.foldl (fun deepest field => max deepest field.groupPath.length) 0
-  deepestScope : Nat
-  deepestScope_eq : deepestScope = fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0
+  deepestScope : Thunk Nat
+  deepestScope_eq : deepestScope.get = fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0
   /-- The repeatable groups' index fields, in declaration order. -/
-  indexFields : List FieldId
-  indexFields_eq : indexFields = repeatableGroups.filterMap (·.indexField)
-  levelParents : List (RepeatableLevel × RepeatableLevel)
-  levelParents_eq : levelParents = repeatableParentPairs repeatableGroups
+  indexFields : Thunk (List FieldId)
+  indexFields_eq : indexFields.get = repeatableGroups.filterMap (·.indexField)
+  levelParents : Thunk (List (RepeatableLevel × RepeatableLevel))
+  levelParents_eq : levelParents.get = repeatableParentPairs repeatableGroups
 
-def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup where
-  fields
-  repeatableGroups
-  slots := fields.length + repeatableGroups.length + 1
-  slots_pos := Nat.succ_pos _
-  byId := _
-  byId_eq := rfl
-  byIdAt := _
-  byIdAt_eq := rfl
-  byPath := _
-  byPath_eq := rfl
-  byGroupPath := _
-  byGroupPath_eq := rfl
-  byLevel := _
-  byLevel_eq := rfl
-  byIndexField := _
-  byIndexField_eq := rfl
-  byIndexFieldAt := _
-  byIndexFieldAt_eq := rfl
-  levelDepths := _
-  levelDepths_eq := rfl
-  subtreeFields := _
-  subtreeFields_eq := rfl
-  deepestGroupPath := _
-  deepestGroupPath_eq := rfl
-  deepestScope := _
-  deepestScope_eq := rfl
-  indexFields := _
-  indexFields_eq := rfl
-  levelParents := _
-  levelParents_eq := rfl
+def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List RepeatableGroupDecl) : FlatLookup :=
+  let slots := fields.length + repeatableGroups.length + 1
+  { fields, repeatableGroups, slots
+    slots_pos := Nat.succ_pos _
+    droppedLevels := []
+    droppedGroups := []
+    droppedLevelSet := ShortSet.of []
+    droppedLevelSet_eq := ShortSet.contains_of []
+    droppedGroupSet := ShortSet.of []
+    droppedGroupSet_eq := ShortSet.contains_of []
+    byId := slotted slots (·.id) fields
+    byId_eq := fun _ => rfl
+    byIdAt := slotted slots (·.1.id) fields.zipIdx
+    byIdAt_eq := fun _ => rfl
+    byPath := slotted slots (fun declaration => (hash declaration.path).toNat) fields
+    byPath_eq := fun _ => rfl
+    byGroupPath := slotted slots (fun group => (hash group.path).toNat) repeatableGroups
+    byGroupPath_eq := fun _ => rfl
+    byLevel := slotted slots (·.level) repeatableGroups
+    byLevel_eq := fun _ => rfl
+    byIndexField := slotted slots (·.indexField.getD 0) (repeatableGroups.filter (·.indexField.isSome))
+    byIndexField_eq := fun _ => rfl
+    byIndexFieldAt := .pure (slotted slots (·.1.indexField.getD 0)
+      (repeatableGroups.zipIdx.filter (·.1.indexField.isSome)))
+    byIndexFieldAt_eq := rfl
+    levelDepths := .pure (repeatableGroups.map fun group => (group.level, group.path.length))
+    levelDepths_eq := rfl
+    subtreeFields := slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.groupPath) fields)
+    subtreeFields_eq := fun _ => rfl
+    deepestGroupPath := fields.foldl (fun deepest field => max deepest field.groupPath.length) 0
+    deepestGroupPath_eq := rfl
+    deepestScope := .pure (fields.foldl (fun deepest field => max deepest field.repeatableScope.length) 0)
+    deepestScope_eq := rfl
+    indexFields := .pure (repeatableGroups.filterMap (·.indexField))
+    indexFields_eq := rfl
+    levelParents := .pure (repeatableParentPairs repeatableGroups)
+    levelParents_eq := rfl }
 
 /-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
 instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)
