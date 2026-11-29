@@ -13,7 +13,8 @@ finishes.
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
 unfiltered and filtered, a root chain step reading the previous block's, a root chain authored backwards, a root computation guarded by a group's presence, a root Date copy guarded by a Date comparison, one by a String first filled value's and one by a keyed group's presence, a filtered root Date maximum, Number first filled value plus one, a day difference plus one, a filtered shift's year plus one, a filtered `SumOfTerms`, a `SumOfProducts` and a starred group count each plus one, one filtered by a keyed group's subgroup presence, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count, Boolean count or distinct Date count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
-starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness, a value uniqueness, a filtered `SumOfTerms`, a starred group count and a filtered Date maximum, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
+starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness, a value uniqueness, a filtered `SumOfTerms`, a starred group count and a filtered Date maximum, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule, beside
+one fixed nonrepeatable group nominating an index. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
 and planning its computations and checking its rules; per document, the computations with their formal-error
@@ -163,9 +164,18 @@ private def backwardChain (size : Nat) : List Json :=
     let previous := if i == 0 then "[A]" else s!"[D{i}]"
     [field "/P" s!"D{i + 1}", computation "/P" s!"D{i + 1}Comp" s!"D{i + 1}" [(none, s!"{previous} + 1")]]
 
+/-- A nonrepeatable group nominating an index and holding a computed field. Its generated check reads the
+group's content, so a run that read every block's keys through the input's preliminaries only when the model
+nominated no such index computed in 37.4 and 146.4G instructions beyond its planning at 128 and 256 blocks;
+sharing all but this nomination's selections, in 1.64, 3.27 and 6.71G at 128, 256 and 512 (2026-11-29). -/
+private def nominatedGroup : Json :=
+  Json.mkObj [("type", "Group"), ("id", "/P/NX"), ("name", "NX"), ("Group", Json.mkObj [
+    ("indexFieldName", "K"), ("elements", Json.arr #[field "/P/NX" "K" 99, field "/P/NX" "V",
+      computation "/P/NX" "VComp" "V" [(none, "[/P/A] + 1")]])])]
+
 /-- The model of `size` blocks, as model JSON text. -/
 def modelText (size : Nat) : String :=
-  modelOf (field "/P" "A" :: (List.range size).flatMap (block ·.succ) ++ backwardChain size)
+  modelOf (field "/P" "A" :: nominatedGroup :: (List.range size).flatMap (block ·.succ) ++ backwardChain size)
 
 /-- A document filling every block's repeatable groups with two rows: the filter keeps one of the first group's,
 and the parallel rule fires on one of the keyed pairs. -/

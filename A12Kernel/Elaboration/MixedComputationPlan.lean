@@ -436,13 +436,24 @@ structure CheckedMixedComputationPlan (model : FlatModel) (compilePattern : Stri
   /-- The repeatable groups' index fields, built once per plan for the runs sharing their columns. -/
   indexFields : {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field} :=
     model.repeatableIndexFieldSet
+  /-- The non-repeatable nominations' keys, built once per plan. -/
+  nominatedKeys : {set : KeySet // ∀ field, set.contains field = model.nonrepeatableIndexFields.any (·.2 == field)} :=
+    model.nominatedKeySet
+  /-- The fields a non-repeatable nomination's generated check reads, built once per plan. -/
+  nominationReach : {reach : FieldId → Bool // ∀ field, reach field = model.underNonrepeatableNomination field} :=
+    model.nominationReachSet
   /-- Whether a run's steps may read the index columns of its input (`CheckedDocument.AgreeOn`): no step
-  computes a repeatable index field, which the model check refuses (spec/09), and no index is nominated in a
-  non-repeatable group, whose generated check reads other content. -/
+  computes an index field, which the model check refuses (spec/09). -/
   sharesIndexColumns : Bool :=
-    model.nonrepeatableIndexFields.isEmpty && !authored.any fun step => indexFields.val.contains step.targetField
+    !authored.any fun step => indexFields.val.contains step.targetField || nominatedKeys.val.contains step.targetField
   sharesIndexColumns_eq : sharesIndexColumns =
-      (model.nonrepeatableIndexFields.isEmpty && !authored.any fun step => indexFields.val.contains step.targetField) := by
+      (!authored.any fun step =>
+        indexFields.val.contains step.targetField || nominatedKeys.val.contains step.targetField) := by
+    rfl
+  /-- Whether no step computes a field below a non-repeatable nomination's group, whose generated check reads
+  it as the group's content; otherwise a selection of that nomination's key is derived per read. -/
+  nominationsUntouched : Bool := !authored.any fun step => nominationReach.val step.targetField
+  nominationsUntouched_eq : nominationsUntouched = !authored.any fun step => nominationReach.val step.targetField := by
     rfl
 
 def certifyMixedComputationPlan (steps : List (MixedComputationStep model compilePattern)) :

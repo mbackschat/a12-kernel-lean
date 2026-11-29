@@ -620,36 +620,89 @@ def FlatModel.repeatableIndexFieldSet (model : FlatModel) :
       List.mem_filterMap, List.any_eq_true]
     simp⟩
 
+/-- The keys of the non-repeatable nominations as a key set, built once per caller. -/
+def FlatModel.nominatedKeySet (model : FlatModel) :
+    {set : KeySet // ∀ field, set.contains field = model.nonrepeatableIndexFields.any (·.2 == field)} :=
+  ⟨KeySet.of (model.nonrepeatableIndexFields.map (·.2)), fun field => by
+    rw [KeySet.contains_of, Bool.eq_iff_iff, List.contains_iff_mem, List.mem_map, List.any_eq_true]
+    constructor
+    · rintro ⟨nomination, member, same⟩
+      exact ⟨nomination, member, by simp [same]⟩
+    · rintro ⟨nomination, member, same⟩
+      exact ⟨nomination, member, by simpa using same⟩⟩
+
+/-- `FlatModel.underNonrepeatableNomination` read from the nominated keys and group paths filed once per
+caller: testing a target against every nomination cost a plan its targets times its nominations. -/
+def FlatModel.nominationReachSet (model : FlatModel) :
+    {reach : FieldId → Bool // ∀ field, reach field = model.underNonrepeatableNomination field} :=
+  let keys := KeySet.of (model.nonrepeatableIndexFields.map (·.2))
+  let groups := SlotSet.of (model.nonrepeatableIndexFields.map (·.1))
+  let nominates := !model.nonrepeatableIndexFields.isEmpty
+  ⟨fun field => keys.contains field ||
+      match model.lookupUniqueId field with
+      | .ok declaration =>
+          (List.range (declaration.groupPath.length + 1)).any fun cut => groups.contains (declaration.groupPath.take cut)
+      | .error _ => nominates, fun field => by
+    unfold FlatModel.underNonrepeatableNomination
+    simp only [keys, groups, nominates, KeySet.contains_of, SlotSet.contains_of]
+    cases found : model.lookupUniqueId field with
+    | error _ =>
+        cases model.nonrepeatableIndexFields with
+        | nil => rfl
+        | cons nomination rest => simp
+    | ok declaration =>
+        rw [Bool.eq_iff_iff]
+        simp only [Bool.or_eq_true, List.contains_iff_mem, List.mem_map, List.any_eq_true, List.mem_range,
+          beq_iff_eq, GroupPath.isPrefixOf_iff_prefix]
+        constructor
+        · rintro (⟨nomination, member, same⟩ | ⟨cut, _, nomination, member, same⟩)
+          · exact ⟨nomination, member, .inl same⟩
+          · exact ⟨nomination, member, .inr (same ▸ List.take_prefix _ _)⟩
+        · rintro ⟨nomination, member, same | prefixed⟩
+          · exact .inl ⟨nomination, member, same⟩
+          · refine .inr ⟨nomination.1.length, Nat.lt_succ_of_le prefixed.length_le, nomination, member, ?_⟩
+            exact List.prefix_iff_eq_take.mp prefixed⟩
+
 /-- The selected preliminaries of `checked`, a document agreeing with `base` on every repeatable index field,
 answering those fields from `base`'s, derived once. The other fields are derived from `checked` per read. A
 keyed read of a target `visible` selects, on which the two documents also agree, or of the index field, whose
 prepared cells agreeing preliminaries share, takes `held`'s column lookup for the reading row's parent: a run's row step reading a key per row otherwise built the column per read, so
 the run grew with the rows squared (2026-11-27). Building the held lookups per step instead cost every index
-field per step, the steps times the model (scaling guard, 2026-11-27). -/
+field per step, the steps times the model (scaling guard, 2026-11-27). A selection naming a field `shareable`
+does not name, whose non-repeatable nomination may read other content than in `base`, is derived per read. -/
 def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
-    (agree : base.AgreeOn model.repeatableIndexField checked) (nominated : model.nonrepeatableIndexFields = [])
+    (agree : base.AgreeOn model.repeatableIndexField checked) (shareable : FieldId → Bool)
+    (nominations : base.NominationsAgree shareable checked)
     (indexFields : {set : KeySet // ∀ field, set.contains field = model.repeatableIndexField field})
     (held : SelectedIndexPreliminaries base) (visible : FieldId → Bool) (agreeVisible : base.AgreeOn visible checked) :
     SelectedIndexPreliminaries checked :=
   { get := fun field => checked.applySelectedFullIndexPreliminary [field]
     get_eq := rfl
-    agreeingFields := fun fields => some (held.getFields fields)
+    agreeingFields := fun fields => if fields.all shareable then some (held.getFields fields) else none
     agreeingFields_sound := by
       intro fields result answered
-      cases answered
-      rw [held.getFields_eq]
-      exact agree.applySelectedFullIndexPreliminary nominated fields
-    agreeing := fun field => if indexFields.val.contains field then some (held.get field) else none
+      split at answered
+      · rename_i all
+        cases answered
+        rw [held.getFields_eq]
+        exact agree.applySelectedFullIndexPreliminary (nominations.mono fun field named =>
+          List.all_eq_true.mp all field (List.contains_iff_mem.mp named))
+      · cases answered
+    agreeing := fun field =>
+      if indexFields.val.contains field && shareable field then some (held.get field) else none
     agreeing_sound := by
       intro field result answered
       split at answered
       · rename_i indexed
+        rw [Bool.and_eq_true] at indexed
         cases answered
         rw [held.get_eq]
-        exact ⟨(indexFields.property field) ▸ indexed, agree.applySelectedFullIndexPreliminary nominated [field]⟩
+        exact ⟨(indexFields.property field) ▸ indexed.1, agree.applySelectedFullIndexPreliminary
+          (nominations.mono fun named chosen => by simp at chosen; exact chosen ▸ indexed.2)⟩
       · cases answered
     selecting := fun group target outer =>
-      if group.indexField.all indexFields.val.contains && (visible target || group.indexField == some target) then
+      if group.indexField.all (fun field => indexFields.val.contains field && shareable field) &&
+          (visible target || group.indexField == some target) then
         held.selecting group target outer
       else none
     selecting_sound := by
@@ -657,14 +710,15 @@ def SelectedIndexPreliminaries.sharing (checked base : CheckedDocument model)
       split at answered
       · rename_i shown
         simp only [indexed, Option.all_some, Bool.and_eq_true, Bool.or_eq_true] at shown
-        obtain ⟨contained, seen⟩ := shown
+        obtain ⟨⟨contained, shared⟩, seen⟩ := shown
         have repeatable : ∀ field', group.indexField = some field' → model.repeatableIndexField field' = true := by
           intro field' indexed'
           rw [indexed] at indexed'
           cases indexed'
           rw [← indexFields.property]
           exact contained
-        have agreed := agree.applySelectedFullIndexPreliminary nominated [field]
+        have agreed := agree.applySelectedFullIndexPreliminary (fields := [field])
+          (nominations.mono fun named chosen => by simp at chosen; exact chosen ▸ shared)
         rw [derived] at agreed
         cases baseDerived : base.applySelectedFullIndexPreliminary [field] with
         | error failure =>

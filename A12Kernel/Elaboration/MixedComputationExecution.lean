@@ -2,6 +2,8 @@ module
 
 public import A12Kernel.Elaboration.MixedComputationPlan
 import all A12Kernel.Elaboration.MixedComputationPlan
+import all A12Kernel.Elaboration.CheckedDocument
+import all A12Kernel.Elaboration.CheckedCellOverlay
 
 public section
 
@@ -11,8 +13,9 @@ A run's steps each read their own view of the input: the targets completed so fa
 Their keyed reads of a repeatable group's index field read the input's selected preliminary, derived once per
 run, wherever the plan allows it (`CheckedMixedComputationPlan.sharesIndexColumns`) and every completed step
 has placed only targets: the views then agree with the input on every field no step targets, which includes
-every repeatable index field, so each derives the same column
-(`CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary`). Derived per step, each keyed read cost the whole
+every index field, and on the content of every non-repeatable nominating group no step computes into, so each
+derives the same column (`CheckedDocument.AgreeOn.applySelectedFullIndexPreliminary`). A selection of a key
+nominated in a group a step computes into is derived per read (`shareable`). Derived per step, each keyed read cost the whole
 document, and a run reading a key per step grew with its steps squared (scaling guard `compute`, 2026-11-17).
 A keyed read of an untargeted field likewise takes the column lookup the input's selected preliminaries hold
 for the reading row's parent, built once per run. -/
@@ -69,7 +72,7 @@ private theorem agreeOn_documentFor (plan : CheckedMixedComputationPlan model co
     (input : CheckedDocument model) (state : MixedComputationState) (sharing : plan.sharesIndexColumns = true)
     (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true) :
     (plan.filterInput input).AgreeOn model.repeatableIndexField (plan.documentFor state input) := by
-  rw [plan.sharesIndexColumns_eq, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at sharing
+  rw [plan.sharesIndexColumns_eq, Bool.not_eq_true', List.any_eq_false] at sharing
   apply (agreeOn_untargeted plan input state clean).mono
   intro field repeatable
   cases targetedField : plan.targetSet.contains field with
@@ -78,14 +81,100 @@ private theorem agreeOn_documentFor (plan : CheckedMixedComputationPlan model co
       rw [plan.targetSet_eq, KeySet.contains_of] at targetedField
       obtain ⟨step, authored, same⟩ : ∃ step ∈ plan.authored, step.targetField = field := by
         simpa using targetedField
-      have := sharing.2 step authored
+      have := sharing step authored
       rw [plan.indexFields.property, same, repeatable] at this
       exact absurd rfl this
 
-private theorem nominated_of (plan : CheckedMixedComputationPlan model compilePattern)
-    (sharing : plan.sharesIndexColumns = true) : model.nonrepeatableIndexFields = [] := by
-  rw [plan.sharesIndexColumns_eq, Bool.and_eq_true] at sharing
-  exact List.isEmpty_iff.mp sharing.1
+private theorem thunk_pure_get (value : α) : (Thunk.pure value).get = value := rfl
+
+/-- Under a plan leaving the nominations untouched, no target lies below a nominating group. -/
+private theorem untargeted_of_nominated (plan : CheckedMixedComputationPlan model compilePattern)
+    (untouched : plan.nominationsUntouched = true) (field : FieldId)
+    (targetedField : plan.targetSet.contains field = true) :
+    model.underNonrepeatableNomination field = false := by
+  rw [plan.nominationsUntouched_eq, Bool.not_eq_true', List.any_eq_false] at untouched
+  rw [plan.targetSet_eq, KeySet.contains_of] at targetedField
+  obtain ⟨step, authored, same⟩ : ∃ step ∈ plan.authored, step.targetField = field := by
+    simpa using targetedField
+  have := untouched step authored
+  rw [plan.nominationReach.property, same] at this
+  simpa using this
+
+/-- The selections a run shares: those naming no nominated key, or all of them where no step computes a field
+below a nominating group. -/
+private def shareable (plan : CheckedMixedComputationPlan model compilePattern) (field : FieldId) : Bool :=
+  !plan.nominatedKeys.val.contains field || plan.nominationsUntouched
+
+/-- Every step's view agrees with the input on each nominated key and, for the nominations it shares, on what
+their check reads, while every placement so far is a target's. -/
+private theorem nominationsAgree_documentFor (plan : CheckedMixedComputationPlan model compilePattern)
+    (input : CheckedDocument model) (state : MixedComputationState) (sharing : plan.sharesIndexColumns = true)
+    (clean : ∀ placement ∈ state.fixedRev ++ state.rowsRev, plan.targetSet.contains placement.address.field = true) :
+    (plan.filterInput input).NominationsAgree plan.shareable (plan.documentFor state input) := by
+  refine ⟨(agreeOn_untargeted plan input state clean).mono fun field keyed => ?_,
+    fun nomination member chosen => ?_⟩
+  · cases targetedField : plan.targetSet.contains field with
+    | false => rfl
+    | true =>
+        rw [plan.sharesIndexColumns_eq, Bool.not_eq_true', List.any_eq_false] at sharing
+        rw [plan.targetSet_eq, KeySet.contains_of] at targetedField
+        obtain ⟨step, authored, same⟩ : ∃ step ∈ plan.authored, step.targetField = field := by
+          simpa using targetedField
+        have := sharing step authored
+        rw [plan.nominatedKeys.property, same, keyed] at this
+        simp at this
+  · have untouched : plan.nominationsUntouched = true := by
+      unfold shareable at chosen
+      have keyed : (model.nonrepeatableIndexFields.any fun other => other.2 == nomination.2) = true :=
+        List.any_eq_true.mpr ⟨nomination, member, beq_self_eq_true _⟩
+      rw [plan.nominatedKeys.property, keyed] at chosen
+      simpa using chosen
+    have reach := untargeted_of_nominated plan untouched
+    have outside : ∀ placement : CheckedCellPlacement, model.placementUnder nomination.1 placement = true →
+        plan.targetSet.contains placement.address.field = false := by
+      intro placement under
+      cases targetedField : plan.targetSet.contains placement.address.field with
+      | false => rfl
+      | true =>
+          have := reach _ targetedField
+          rw [FlatModel.underNonrepeatableNomination, List.any_eq_false] at this
+          have := this nomination member
+          unfold FlatModel.placementUnder at under
+          split at under
+          · rename_i found
+            simp_all
+          · cases under
+    unfold documentFor CheckedDocument.overlayCells CheckedDocument.replacingCells
+    simp only [CheckedDocument.checkedCells, thunk_pure_get]
+    have placedOutside : (state.fixed ++ state.rows).filter (model.placementUnder nomination.1) = [] := by
+      rw [List.filter_eq_nil_iff]
+      intro placement placed under
+      have := outside placement under
+      rw [clean placement (by
+        simp only [MixedComputationState.fixed, MixedComputationState.rows, List.mem_append, List.mem_reverse] at placed ⊢
+        exact placed)] at this
+      cases this
+    rw [List.filter_append, placedOutside, List.append_nil]
+    unfold overlayKept
+    rw [List.filter_filter]
+    apply List.filter_congr
+    intro placement _
+    cases under : model.placementUnder nomination.1 placement with
+    | false => simp
+    | true =>
+        have unhit := outside placement under
+        have notHidden : placement.address.field ∉ plan.targetFields := fun hidden => by
+          rw [targeted plan _ hidden] at unhit
+          cases unhit
+        have notPlaced : (state.fixed ++ state.rows).any (·.address == placement.address) = false := by
+          rw [List.any_eq_false]
+          intro other placed same
+          have := clean other (by
+            simp only [MixedComputationState.fixed, MixedComputationState.rows, List.mem_append, List.mem_reverse] at placed ⊢
+            exact placed)
+          rw [beq_iff_eq.mp same, unhit] at this
+          cases this
+        simp [notHidden, notPlaced]
 
 /-- The placements `next` holds beyond the ones `state` held, counted by the tables filing them: measuring
 the lists cost every placement so far per step. -/
@@ -142,7 +231,8 @@ private def runShared (plan : CheckedMixedComputationPlan model compilePattern) 
   | [], state, _, _, _, _, _ => pure state
   | step :: remaining, state, fixedCount, rowsCount, fixedAt, rowsAt, clean =>
       let selected := SelectedIndexPreliminaries.sharing (plan.documentFor state input) (plan.filterInput input)
-        (agreeOn_documentFor plan input state sharing clean) (nominated_of plan sharing) plan.indexFields held
+        (agreeOn_documentFor plan input state sharing clean)
+        plan.shareable (nominationsAgree_documentFor plan input state sharing clean) plan.indexFields held
         (fun field => !plan.targetSet.contains field) (agreeOn_untargeted plan input state clean)
       match ran : plan.executeStep world patterns input state selected step with
       | .error fault => .error fault
