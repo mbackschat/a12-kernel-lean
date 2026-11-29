@@ -14,10 +14,14 @@ remains in `NumericValidation.Evaluation`.
 
 namespace A12Kernel
 
-private def resolveTemporalNumericField (model : FlatModel) (rowGroup writtenGroup : GroupPath)
+-- `model.validated` rather than `resolveField`'s own whole-model check: a difference operand resolved per
+-- rule validated the model once per rule (scaling guard, 2026-11-29).
+private def resolveTemporalNumericField (model : FlatModel) [FlatModel.Validity model] (rowGroup writtenGroup : GroupPath)
     (reference : SurfaceFieldPath) (accepts : FlatTemporalField → Bool) :
     Except NumericValidationElabError FlatTemporalField := do
-  let declaration ← (model.resolveField rowGroup reference writtenGroup).mapError .resolve
+  let declaration ← (do
+    model.validated
+    model.resolveNonrepeatableFieldUnchecked rowGroup reference writtenGroup).mapError .resolve
   if declaration.groupPath != rowGroup then
     throw (.fieldOutsideRowGroup declaration.path rowGroup)
   match declaration.toTemporalField? with
@@ -120,8 +124,9 @@ private def resolveNumericAtom (model : FlatModel) [FlatModel.Validity model] (r
           else pure (.baseYearDatePart year source part)
       | none => throw .baseYearNotDeclared
   | .temporalFieldPart reference part => do
-      let declaration ←
-        (model.resolveField rowGroup reference writtenGroup).mapError .resolve
+      let declaration ← (do
+        model.validated
+        model.resolveNonrepeatableFieldUnchecked rowGroup reference writtenGroup).mapError .resolve
       if declaration.groupPath != rowGroup then
         throw (.fieldOutsideRowGroup declaration.path rowGroup)
       let field ← checkTemporalNumericPartField model declaration part
