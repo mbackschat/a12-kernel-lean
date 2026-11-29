@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Elaboration.NumericComputation.Evaluation
 public import A12Kernel.Elaboration.ComputationPredicate
+public import A12Kernel.Elaboration.ComputationPredicateFieldIds
 
 @[expose] public section
 

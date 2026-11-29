@@ -209,6 +209,11 @@ def hasIndexed (comparison : CheckedStringExpressionComparison model) : Bool :=
 def referencesField (comparison : CheckedStringExpressionComparison model) (field : FieldId) : Bool :=
   comparison.left.referencesField field || comparison.right.referencesField field
 
+theorem referencesField_eq_fieldIds (comparison : CheckedStringExpressionComparison model) (field : FieldId) :
+    comparison.referencesField field = (comparison.left.fieldIds ++ comparison.right.fieldIds).contains field := by
+  rw [referencesField, List.contains_append, comparison.left.referencesField_eq_fieldIds,
+    comparison.right.referencesField_eq_fieldIds]
+
 private def operand (expression : CheckedBoundStringExpression model) (phase : Phase)
     (context : FlatContext) (numberText : FieldId → Option String)
     (selected : Option ScalarComputationContext) :
