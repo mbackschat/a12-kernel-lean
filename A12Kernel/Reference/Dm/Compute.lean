@@ -10,6 +10,7 @@ public import A12Kernel.Elaboration.RepeatableNumberPlan
 public import A12Kernel.Elaboration.MixedComputationExecution
 public import A12Kernel.Elaboration.ComputationNumericGuard
 public import A12Kernel.Elaboration.MixedComputationKernelOrder
+public import A12Kernel.Elaboration.GuardedDocumentStep
 
 @[expose] public section
 

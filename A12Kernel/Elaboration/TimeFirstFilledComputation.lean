@@ -96,6 +96,16 @@ theorem referencesWith_eq_fieldIds {operation : CheckedTimeFirstFilledComputatio
     operation.referencesWith field filterReads = ids.contains field :=
   CheckedTemporalFirstFilledSite.referencesWith_eq_fieldIds listed field filterReads
 
+/-- `fieldIds?` widened to filtered stars whose filters list their producers. -/
+def filteredIds? (operation : CheckedTimeFirstFilledComputation model) : Option (List FieldId) :=
+  operation.shape.filteredIds?
+
+theorem referencesWith_eq_filteredIds {operation : CheckedTimeFirstFilledComputation model} {ids : List FieldId}
+    (listed : operation.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    operation.referencesWith field filterReads = ids.contains field :=
+  CheckedTemporalFirstFilledSite.referencesWith_eq_filteredIds listed field filterReads filterAgree
+
 def referencesField (operation : CheckedTimeFirstFilledComputation model) : FieldId → Bool :=
   fun field => operation.referencesWith field (·.referencesField field)
 

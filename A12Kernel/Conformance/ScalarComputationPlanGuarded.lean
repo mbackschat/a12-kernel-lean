@@ -3,6 +3,8 @@ module
 public import A12Kernel.Elaboration.ScalarComputationRunResult
 public import A12Kernel.Elaboration.DateTimeDocumentSteps
 public meta import A12Kernel.Elaboration.DateTimeDocumentSteps
+public import A12Kernel.Elaboration.GuardedDocumentStep
+public meta import A12Kernel.Elaboration.GuardedDocumentStep
 public meta import A12Kernel.Elaboration.ScalarComputationRunResult
 
 @[expose] public section

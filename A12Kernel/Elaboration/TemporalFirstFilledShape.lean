@@ -184,6 +184,15 @@ theorem referencesWith_eq_fieldIds {shape : CheckedTemporalFirstFilledSite model
     shape.referencesWith field filterReads = ids.contains field :=
   CheckedFirstFilledSite.referencesWith_eq_fieldIds listed field filterReads
 
+/-- `fieldIds?` widened to filtered stars whose filters list their producers. -/
+def filteredIds? (shape : CheckedTemporalFirstFilledSite model) : Option (List FieldId) := shape.site.filteredIds?
+
+theorem referencesWith_eq_filteredIds {shape : CheckedTemporalFirstFilledSite model} {ids : List FieldId}
+    (listed : shape.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    shape.referencesWith field filterReads = ids.contains field :=
+  CheckedFirstFilledSite.referencesWith_eq_filteredIds listed field filterReads filterAgree
+
 end CheckedTemporalFirstFilledSite
 
 /-- Place the target and source, then check both carriers against the target's own profile. -/

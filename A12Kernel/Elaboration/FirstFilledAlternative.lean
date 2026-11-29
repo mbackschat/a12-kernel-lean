@@ -111,11 +111,16 @@ theorem referencesWith_eq_fieldIds {alternative : CheckedFirstFilledAlternative 
     simp only [Option.some.injEq] at listed; subst listed
     exact any_beq_eq_contains_map operation.sources (·.direct.source.id) field
 
-/-- `fieldIds?` widened to a String or Enumeration alternative whose filtered stars' filters list their producers. -/
+/-- `fieldIds?` widened to an alternative whose filtered stars' filters list their producers. -/
 def filteredIds? : CheckedFirstFilledAlternative model → Option (List FieldId)
   | .string operation => operation.filteredIds?
   | .fixedEnumeration operation _ _ _ => operation.source.filteredIds?
   | .addressedEnumeration operation => operation.source.filteredIds?
+  | .boolean operation => operation.filteredIds?
+  | .time operation => operation.filteredIds?
+  | .dateTime operation => operation.filteredIds?
+  | .fullDate operation => operation.filteredIds?
+  | .dateRange operation => operation.filteredIds?
   | alternative => alternative.fieldIds?
 
 theorem referencesWith_eq_filteredIds {alternative : CheckedFirstFilledAlternative model} {ids : List FieldId}
@@ -128,6 +133,11 @@ theorem referencesWith_eq_filteredIds {alternative : CheckedFirstFilledAlternati
     exact operation.source.referencesWith_eq_filteredIds listed field filterReads filterAgree
   case addressedEnumeration operation =>
     exact operation.source.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case boolean operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case time operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case dateTime operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case fullDate operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  case dateRange operation => exact operation.referencesWith_eq_filteredIds listed field filterReads filterAgree
   all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
 
 private def targetAddress (target : FlatFieldDecl) (environment : Env)

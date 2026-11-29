@@ -277,6 +277,15 @@ theorem referencesWith_eq_fieldIds {site : CheckedFirstFilledSite model} {ids : 
     site.referencesWith field filterReads = ids.contains field :=
   FirstFilledFieldSource.referencesWith_eq_fieldIds listed field filterReads
 
+/-- `fieldIds?` widened to filtered stars whose filters list their producers. -/
+def filteredIds? (site : CheckedFirstFilledSite model) : Option (List FieldId) := site.source.filteredIds?
+
+theorem referencesWith_eq_filteredIds {site : CheckedFirstFilledSite model} {ids : List FieldId}
+    (listed : site.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    site.referencesWith field filterReads = ids.contains field :=
+  FirstFilledFieldSource.referencesWith_eq_filteredIds listed field filterReads filterAgree
+
 /-- Run `produce` at every target instance through the shared instance runner, each at its exact
 target address. -/
 def instances {Outcome Fault : Type} (site : CheckedFirstFilledSite model)

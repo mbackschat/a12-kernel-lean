@@ -94,6 +94,35 @@ theorem referencesWith_eq_fieldIds {operand : FirstFilledFieldOperand model} {id
       | some _ => simp [fieldIds?, filter] at listed
   | group source => cases listed; exact any_beq_eq_contains_map source.declarations (·.id) field
 
+/-- `fieldIds?` widened to a filtered star whose filter lists its producers. -/
+def filteredIds? : FirstFilledFieldOperand model → Option (List FieldId)
+  | .star source => match source.filter with
+    | none => some [source.source.declaration.id]
+    | some having => (source.source.declaration.id :: ·) <$> having.condition.producerIds?
+  | operand => operand.fieldIds?
+
+theorem referencesWith_eq_filteredIds {operand : FirstFilledFieldOperand model} {ids : List FieldId}
+    (listed : operand.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    operand.referencesWith field filterReads = ids.contains field := by
+  cases operand
+  case star source =>
+    simp only [filteredIds?] at listed
+    cases filtered : source.filter with
+    | none =>
+        simp only [filtered, Option.some.injEq] at listed; subst listed
+        simp [referencesWith, filtered, FieldId.beq_eq_decide_symm]
+    | some having =>
+        simp only [filtered] at listed
+        cases filterIds : having.condition.producerIds? with
+        | none => simp [filterIds] at listed
+        | some filterListed =>
+            simp only [filterIds, Option.map_some, Option.some.injEq, Functor.map] at listed
+            subst listed
+            simp only [referencesWith, filtered, Option.any_some, filterAgree _ _ filterIds, List.contains_cons]
+            simp [FieldId.beq_eq_decide_symm, eq_comm]
+  all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
+
 end FirstFilledFieldOperand
 
 /-- Legacy star/direct lists and target-bound mixed lists share carrier-specific scans. -/
@@ -143,6 +172,22 @@ def admittedShape : FirstFilledFieldSource model → Bool
   | .star source => source.isDirectSingleStar
   | .list fields => decide (2 ≤ fields.length) && fields.all (·.repeatableScope.isEmpty)
   | .selected _ => true
+
+/-- `fieldIds?` widened to filtered stars whose filters list their producers. -/
+def filteredIds? : FirstFilledFieldSource model → Option (List FieldId)
+  | .selected operands => fieldIdsOfAll? FirstFilledFieldOperand.filteredIds? operands
+  | source => source.fieldIds?
+
+theorem referencesWith_eq_filteredIds {source : FirstFilledFieldSource model} {ids : List FieldId}
+    (listed : source.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    source.referencesWith field filterReads = ids.contains field := by
+  cases source
+  case selected operands =>
+    exact any_eq_of_fieldIdsOfAll?_at field
+      (fun _ _ operandListed => FirstFilledFieldOperand.referencesWith_eq_filteredIds operandListed field filterReads
+        filterAgree) listed
+  all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
 
 end FirstFilledFieldSource
 
