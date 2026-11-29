@@ -17,6 +17,13 @@ import all A12Kernel.Elaboration.TemporalValuesNotUnique
 import all A12Kernel.Elaboration.ValuesNotUniqueCondition
 import all A12Kernel.Elaboration.ValueListCondition
 import all A12Kernel.Elaboration.IteratedDateRangeCondition
+import all A12Kernel.Elaboration.SumOfTerms.Core
+import all A12Kernel.Elaboration.NumericAggregate.Products
+import all A12Kernel.Elaboration.StarGroup
+import all A12Kernel.Elaboration.IndexedStringNumeric
+import all A12Kernel.Elaboration.TokenValueCount
+import all A12Kernel.Elaboration.NumericValidation.Ordered
+import all A12Kernel.Elaboration.TemporalNumericExpression
 
 @[expose] public section
 
@@ -176,15 +183,71 @@ theorem fieldIds?_agree :
 
 end CheckedValueListCondition
 
-/-- The fields an ordered numeric validation atom reads, for ordinary atoms that list theirs, an index read
-and the entity-list sources; `none` for the rest. -/
+/-- The fields a `SumOfTerms` operand reads: its group's subtree, its term's and, listed by `havingIds?`, its
+filter's. -/
+def CheckedSumOfTerms.fieldIdsWith? (checked : CheckedSumOfTerms model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  ((model.groupSubtreeFields checked.source.group.path).map (·.id) ++
+      checked.term.atoms.flatMap (fun atom => atom.fieldOrigins.map Prod.snd) ++ ·) <$>
+    optionFieldIdsWith? (havingIds? ·.condition) checked.filter
+
+theorem CheckedSumOfTerms.referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {checked : CheckedSumOfTerms model} {ids : List FieldId} (listed : checked.fieldIdsWith? havingIds? = some ids)
+    (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    checked.referencesWith field filterReads = ids.contains field := by
+  unfold fieldIdsWith? at listed
+  cases filterListed : optionFieldIdsWith? (havingIds? ·.condition) checked.filter with
+  | none => simp [filterListed] at listed
+  | some filterIds =>
+      simp only [filterListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+      subst listed
+      rw [referencesWith, termReadsField, AuthoredNumericExpr.anyAtom_eq_any_atoms, List.contains_append,
+        List.contains_append, any_beq_eq_contains_map,
+        any_eq_optionFieldIdsWith_at field (fun having _ listed => havingAgree _ _ listed) filterListed,
+        ← any_contains_eq_flatMap]
+      congr 2
+      congr 1; funext atom
+      exact any_beq_eq_contains_map _ _ field
+
+/-- The fields a product aggregate reads: both factors' fields, or both keyed selections' reads. -/
+def CheckedNumericProductAggregate.fieldIds : CheckedNumericProductAggregate model → List FieldId
+  | .row source => [source.left.field.id, source.right.field.id]
+  | .selected source => source.left.source.fieldIds ++ source.right.source.fieldIds
+
+theorem CheckedNumericProductAggregate.referencesField_eq_fieldIds (source : CheckedNumericProductAggregate model)
+    (field : FieldId) : source.referencesField field = source.fieldIds.contains field := by
+  cases source with
+  | row source => simp [referencesField, fieldIds, FieldId.beq_eq_decide_symm]
+  | selected source =>
+      simp only [referencesField, fieldIds, List.contains_append, CheckedKeyedEntityExtent.referencesField_eq_fieldIds]
+
+/-- The fields a group-count operand reads: its group's subtree, as a reference to that group reads it. -/
+def CheckedGroupCountOperand.fieldIds (operand : CheckedGroupCountOperand model) (model' : FlatModel) : List FieldId :=
+  ({ path := operand.groupPath, origin := .path } : ResolvedGroupReference).fieldIds model'
+
+theorem CheckedGroupCountOperand.referencesField_eq_fieldIds (operand : CheckedGroupCountOperand model)
+    (model' : FlatModel) (field : FieldId) :
+    operand.referencesField model' field = (operand.fieldIds model').contains field := by
+  rw [fieldIds, ← ResolvedGroupReference.referencesField_eq_fieldIds]
+  cases operand <;> rfl
+
+/-- The fields an ordered numeric validation atom reads, every filter read included; an ordinary atom lists a
+group count's subtrees through the model's tables. -/
 def OrderedNumericValidationAtom.fieldIds? : OrderedNumericValidationAtom model → Option (List FieldId)
   | .ordinary source => source.fieldIdsIn? model
   | .indexed source => some source.toCheckedSemanticIndexSource.fieldIds
   | .firstFilled source | .valueCount _ source | .aggregate _ source => source.fieldIds?
   | .filledFieldCount source => source.fieldIds?
   | .tokenDistinctCount source => source.fieldIds?
-  | _ => none
+  | .indexedString source => some source.selection.fieldIds
+  | .temporalExpression source => source.fieldIdsWith? fun having => some having.fieldIds
+  | .tokenValueCount source => source.source.fieldIds?
+  | .booleanValueCount source => source.fieldIdsWith? fun having => some having.fieldIds
+  | .sumOfProducts source => some source.fieldIds
+  | .sumOfTerms source => source.fieldIdsWith? fun having => some having.fieldIds
+  | .filledGroupCountMixed operands => some (operands.flatMap (·.fieldIds model))
+  | .temporalDistinctCount run => run.source.fieldIdsWith? fun having => some having.fieldIds
 
 theorem OrderedNumericValidationAtom.fieldIds?_agree :
     FieldIdsAgree (OrderedNumericValidationAtom.referencesField (model := model))
@@ -199,6 +262,29 @@ theorem OrderedNumericValidationAtom.fieldIds?_agree :
   case firstFilled source | valueCount source | aggregate source =>
     exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
   case filledFieldCount source => exact source.referencesField_eq_fieldIds listed field _ fun _ => rfl
+  case indexedString source =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact source.selection.referencesField_eq_fieldIds field
+  case temporalExpression source =>
+    exact source.referencesWith_eq_fieldIdsWith _ listed field (·.referencesField field)
+      fun _ _ filterListed => by cases filterListed; rfl
+  case tokenValueCount source => exact CheckedTokenEntitySource.referencesField_eq_fieldIds listed field
+  case booleanValueCount source =>
+    exact CheckedBooleanValueCountSource.referencesField_eq_fieldIdsWith _ listed field _
+      fun _ _ filterListed => by cases filterListed; rfl
+  case sumOfProducts source =>
+    simp only [Option.some.injEq] at listed; subst listed
+    exact source.referencesField_eq_fieldIds field
+  case sumOfTerms source =>
+    exact source.referencesWith_eq_fieldIdsWith _ listed field (·.referencesField field)
+      fun _ _ filterListed => by cases filterListed; rfl
+  case filledGroupCountMixed operands =>
+    simp only [Option.some.injEq] at listed; subst listed
+    simp only [CheckedGroupCountOperand.referencesField_eq_fieldIds]
+    exact any_contains_eq_flatMap _ _ field
+  case temporalDistinctCount run =>
+    exact CheckedTemporalDistinctCountSource.referencesField_eq_fieldIdsWith _ listed field _
+      fun _ _ filterListed => by cases filterListed; rfl
 
 /-- The fields an iterated date-range condition reads: its operands', an overlap's expansions included, its
 filters' and its constructed endpoints'. -/

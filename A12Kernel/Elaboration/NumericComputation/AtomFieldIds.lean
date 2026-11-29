@@ -5,9 +5,6 @@ import all A12Kernel.Elaboration.NumericComputation.Core
 import all A12Kernel.Elaboration.IndexedStringNumeric
 import all A12Kernel.Elaboration.TokenValueCount
 public import A12Kernel.Elaboration.ValidationCondition.FieldIds
-import all A12Kernel.Elaboration.SumOfTerms.Core
-import all A12Kernel.Elaboration.NumericAggregate.Products
-import all A12Kernel.Elaboration.StarGroup
 
 @[expose] public section
 
@@ -20,55 +17,6 @@ its source lists them, each filter's reads by the caller's per-filter list. -/
 namespace A12Kernel
 
 variable {model : FlatModel}
-
-/-- The fields a `SumOfTerms` operand reads: its group's subtree, its term's and, listed by `havingIds?`, its
-filter's. -/
-def CheckedSumOfTerms.fieldIdsWith? (checked : CheckedSumOfTerms model)
-    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
-  ((model.groupSubtreeFields checked.source.group.path).map (·.id) ++
-      checked.term.atoms.flatMap (fun atom => atom.fieldOrigins.map Prod.snd) ++ ·) <$>
-    optionFieldIdsWith? (havingIds? ·.condition) checked.filter
-
-theorem CheckedSumOfTerms.referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
-    {checked : CheckedSumOfTerms model} {ids : List FieldId} (listed : checked.fieldIdsWith? havingIds? = some ids)
-    (field : FieldId) (filterReads : CorrelatedHaving → Bool)
-    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
-    checked.referencesWith field filterReads = ids.contains field := by
-  unfold fieldIdsWith? at listed
-  cases filterListed : optionFieldIdsWith? (havingIds? ·.condition) checked.filter with
-  | none => simp [filterListed] at listed
-  | some filterIds =>
-      simp only [filterListed, Functor.map, Option.map_some, Option.some.injEq] at listed
-      subst listed
-      rw [referencesWith, termReadsField, AuthoredNumericExpr.anyAtom_eq_any_atoms, List.contains_append,
-        List.contains_append, any_beq_eq_contains_map,
-        any_eq_optionFieldIdsWith_at field (fun having _ listed => havingAgree _ _ listed) filterListed,
-        ← any_contains_eq_flatMap]
-      congr 2
-      congr 1; funext atom
-      exact any_beq_eq_contains_map _ _ field
-
-/-- The fields a product aggregate reads: both factors' fields, or both keyed selections' reads. -/
-def CheckedNumericProductAggregate.fieldIds : CheckedNumericProductAggregate model → List FieldId
-  | .row source => [source.left.field.id, source.right.field.id]
-  | .selected source => source.left.source.fieldIds ++ source.right.source.fieldIds
-
-theorem CheckedNumericProductAggregate.referencesField_eq_fieldIds (source : CheckedNumericProductAggregate model)
-    (field : FieldId) : source.referencesField field = source.fieldIds.contains field := by
-  cases source with
-  | row source => simp [referencesField, fieldIds, FieldId.beq_eq_decide_symm]
-  | selected source =>
-      simp only [referencesField, fieldIds, List.contains_append, CheckedKeyedEntityExtent.referencesField_eq_fieldIds]
-
-/-- The fields a group-count operand reads: its group's subtree, as a reference to that group reads it. -/
-def CheckedGroupCountOperand.fieldIds (operand : CheckedGroupCountOperand model) (model' : FlatModel) : List FieldId :=
-  ({ path := operand.groupPath, origin := .path } : ResolvedGroupReference).fieldIds model'
-
-theorem CheckedGroupCountOperand.referencesField_eq_fieldIds (operand : CheckedGroupCountOperand model)
-    (model' : FlatModel) (field : FieldId) :
-    operand.referencesField model' field = (operand.fieldIds model').contains field := by
-  rw [fieldIds, ← ResolvedGroupReference.referencesField_eq_fieldIds]
-  cases operand <;> rfl
 
 /-- The fields one atom reads, `referencesWith`'s support, where the atom is an ordinary numeric source
 and `havingIds?` lists its filters' reads. -/
