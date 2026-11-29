@@ -200,7 +200,7 @@ def ResolvedNumericAtom.referencesFieldWith {Aggregate : Type}
   | .filledGroupCount groups => groups.any fun group => group.referencesField model field
 
 /-- The fields one resolved atom reads, `referencesFieldWith`'s support, its aggregate's listed by
-`aggregateIds?`; the differences and group counts do not list theirs. -/
+`aggregateIds?`; a group count does not list its groups' members here. -/
 def ResolvedNumericAtom.fieldIdsWith? {Aggregate : Type} (aggregateIds? : Aggregate → Option (List FieldId)) :
     ResolvedNumericAtom FlatFieldDecl Aggregate → Option (List FieldId)
   | .field declaration => some [declaration.id]
@@ -210,7 +210,9 @@ def ResolvedNumericAtom.fieldIdsWith? {Aggregate : Type} (aggregateIds? : Aggreg
   | .stringLength source | .stringRange source _ _ => some [source.id]
   | .fieldValueAsNumber source => some [source.fieldId]
   | .aggregate _ source => aggregateIds? source
-  | .dateDifference .. | .dateTimeDifference .. | .dayDifference .. | .filledGroupCount _ => none
+  | .dateDifference _ _ left right | .dayDifference _ left right => some (left.fieldIds ++ right.fieldIds)
+  | .dateTimeDifference _ left right => some ((left.fields ++ right.fields).map (·.id))
+  | .filledGroupCount _ => none
 
 theorem ResolvedNumericAtom.referencesFieldWith_eq_fieldIds {Aggregate : Type} (model : FlatModel)
     (field : FieldId) (referencesAggregate : Aggregate → Bool) (aggregateIds? : Aggregate → Option (List FieldId))
@@ -224,6 +226,12 @@ theorem ResolvedNumericAtom.referencesFieldWith_eq_fieldIds {Aggregate : Type} (
     | (subst listed
        simp only [referencesFieldWith, List.contains_cons, List.contains_nil, Bool.or_false]
        rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]; exact eq_comm)
+    | (subst listed
+       simp only [referencesFieldWith, List.contains_append, ResolvedDateDifferenceOperand.references_eq_fieldIds]
+       done)
+    | (subst listed
+       simp only [referencesFieldWith, FlatTemporalOperand.dateTimeDifferenceReferences, List.map_append,
+         List.contains_append, any_beq_eq_contains_map])
 
 /-- The ordinary computation atom's instance of that walk, resolving its aggregate through the
     checked entity-list source. -/
