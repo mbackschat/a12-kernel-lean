@@ -381,11 +381,12 @@ def ScalarTemporalDependency.fieldIds? : ScalarTemporalDependency model → Opti
   | .entity source => if source.filters.all Option.isNone then some source.operandFieldIds else none
   | .filtered _ => none
 
-/-- `fieldIds?` listing a filtered extremum too, its filters by their producers: a filter listing them reads
+/-- `fieldIds?` listing a filtered extremum and amount too, their filters by their producers: a filter listing them reads
 no group, so the list answers a test whose filter reads agree with those lists. -/
 def ScalarTemporalDependency.filteredIds? : ScalarTemporalDependency model → Option (List FieldId)
   | .entity source => (fieldIdsOfAll? (optionFieldIdsWith? CorrelatedHaving.producerIds?) source.filters).map
       (source.operandFieldIds ++ ·)
+  | .filtered source => source.fieldIdsWith? CorrelatedHaving.producerIds?
   | dependency => dependency.fieldIds?
 
 private theorem any_flatMap_snd (origins : List (HavingOrigin × FieldId)) (field : FieldId) :
@@ -539,6 +540,10 @@ theorem referencesWith_eq_filteredIds {expression : ScalarTemporalExpression mod
         rw [CheckedTemporalExtremumOperands.referencesWith, List.contains_append,
           any_eq_of_fieldIdsOfAll?_at field
             (fun _ _ optionListed => any_eq_optionFieldIdsWith_at field filterAgree optionListed) filterIds]
+  case filtered source =>
+    simp only [ScalarTemporalDependency.filteredIds?] at sourceListed
+    simp only [ScalarTemporalDependency.project, List.any_cons, List.any_nil, Bool.or_false, id]
+    exact CheckedFilteredShiftAmount.referencesWith_eq_fieldIdsWith _ sourceListed field _ filterAgree
   all_goals
     simp only [ScalarTemporalDependency.filteredIds?, ScalarTemporalDependency.fieldIds?, Option.some.injEq,
       reduceCtorEq] at sourceListed <;> subst sourceListed

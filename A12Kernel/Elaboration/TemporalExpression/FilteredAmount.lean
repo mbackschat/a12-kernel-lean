@@ -75,6 +75,26 @@ def referencesWith (source : CheckedFilteredShiftAmount model) (field : FieldId)
 def referencesField (source : CheckedFilteredShiftAmount model) (field : FieldId) : Bool :=
   source.referencesWith field (·.referencesField)
 
+/-- The fields `referencesWith` reads for a Number or field-fill carrier, its filters' reads listed by
+`havingIds?`; the other carriers list none. -/
+def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedFilteredShiftAmount model → Option (List FieldId)
+  | .aggregate _ source | .firstFilled source | .valueCount _ source => source.fieldIdsWith? havingIds?
+  | .filledFieldCount source => source.fieldIdsWith? havingIds?
+  | _ => none
+
+theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {source : CheckedFilteredShiftAmount model} {ids : List FieldId}
+    (listed : source.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds →
+      filterReads having field = havingIds.contains field) :
+    source.referencesWith field filterReads = ids.contains field := by
+  cases source <;> simp only [fieldIdsWith?, reduceCtorEq] at listed
+  all_goals first
+    | exact CheckedNumberEntitySource.referencesField_eq_fieldIdsWith _ havingIds? listed field filterReads havingAgree
+    | exact CheckedFieldFillList.referencesField_eq_fieldIdsWith _ havingIds? listed field filterReads havingAgree
+
 def fieldIds (source : CheckedFilteredShiftAmount model) : List FieldId :=
   (model.fields.filter fun declaration => source.referencesField declaration.id).map (·.id)
 
