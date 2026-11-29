@@ -1,0 +1,99 @@
+{
+ "model": "NFHAll-noTwo.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "mRow",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "M": "m"
+      },
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneM",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "M": "m"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "bothOwn",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "b",
+       "I": [
+        {
+         "F": "b",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "mWithRow",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "M": "m",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

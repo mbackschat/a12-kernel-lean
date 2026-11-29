@@ -1,0 +1,92 @@
+{
+ "model": "NFFromOF-noTwo.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "eachA",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ab",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noF",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t"
+      },
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneO",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

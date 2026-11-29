@@ -1,0 +1,146 @@
+{
+ "header": {
+  "id": "NFFromOF-noUniq_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NFFromOF-noUniq_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/F",
+              "name": "F",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/OnlyA",
+              "name": "OnlyA",
+              "Rule": {
+               "errorEntityRelPath": "../F",
+               "errorCode": "OnlyA",
+               "errorCondition": "FieldFilled(F) And [F] != \"a\"",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "OnlyA"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/HaveF",
+           "name": "HaveF",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "HaveF",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledFields(/P/O/I*/F) < 1",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "HaveF"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Two",
+        "name": "Two",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "Two",
+         "errorCondition": "NumberOfFilledFields(/P/O*/T) < 2 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Two"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -64,6 +64,19 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: two levels of capacity 2; String fields only; one filter per rule; `@From` over one key; no filter over the outer level from an inner rule, no computation carrier, no keyed read and no sibling or three-level topology.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-filter-controls-2026-11-20/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-filter-controls-2026-11-20/MANIFEST.sha256) SHA-256 `85fb0e241d02a3a013ae6451ed5142e09d50f69daabc1753b7ebaa75d338de38`.
 
+<a id="src-fc4b-filter-forcing"></a>
+#### On kernel 31.3.1 the nested filter, correlation, numbering, `@From` and requiredness accounts each decide a forcing model's verdict, measured 2026-11-30
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 20 `:adapter:kernelProbe` requests of 76 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
+- `models`: authored by script for FC4b's `filters` request in DM 29.8.0 format over the [filter capture](#src-fc4b-filter-controls)'s shape, a non-repeatable root `P` holding a repeatable `O` of two rows that holds a repeatable `I` of two, String fields: eight models whose verdict a flattening account flips, `NFHOwn`, `NFHAll`, `NFCorrF`, `NFRepF`, `NFFromOF`, `NFFromIF`, `NFReqR` and `NFReqS`, which [`NestedFilterSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedFilterSampleControlLocks.lean) tabulates, and the single-removal models of the three contradictory ones, `NFReqS`'s requiredness of `R` written optional among them.
+- `runtime`:
+  - `satisfiable`: `NFHOwn`, `NFCorrF`, `NFRepF`, `NFFromIF` and `NFReqR` each accept their `witness` or `eachA`, while the document a flattening account needs draws a code: `NFHOwn`'s `firstT` `Own` and `Match` at `O[2]`, `NFCorrF`'s `firstPos` `Diag`, `NFRepF`'s `secondInner` `FirstV`, `NFFromIF`'s `twoInOne` `Uniq` at both rows of one `O` row, and `NFReqR`'s `withS` `mandatoryField` at `R`.
+  - `contradictory`: `NFHAll`, `NFFromOF` and `NFReqS` accept none of their rows, `NFHAll`'s `mRow` drawing `Match` at the `O` row holding `M` although the other row holds a matching inner row, `NFFromOF`'s `eachA` drawing `Uniq` at both `O` rows and `NFReqS`'s `sOnly` `mandatoryField` at each `R`; each single removal accepts exactly the row it names: `mRow`, `oneM`, `bothOwn` and `mWithRow`; `eachA`, `ab`, `noF` and `oneO`; `noS`, `emptyO`, `sR` and `sOnly`.
+- `gate`: `dmtool model check` admits the twenty models with no diagnostic, as the capture's `model-check.json` records.
+- `local`: Lean's replay and [`NestedFilterSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedFilterSampleControlLocks.lean) agree with every row's codes, the generated requiredness findings included, with no evaluator change.
+- `limits`: as the filter capture's; the verdicts are a generator's to state, the capture measuring the documents that decide them, not the absence of others.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-filter-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-filter-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `12bd71a2a73dc28a29b604b6867a50179537e5741ea0600518cdda74b8902961`.
+
 <a id="src-fc4b-goal-controls"></a>
 #### On kernel 31.3.1 a fillability goal starred at every repeatable level of a nested model is met only where the model admits the entity, measured 2026-11-20
 

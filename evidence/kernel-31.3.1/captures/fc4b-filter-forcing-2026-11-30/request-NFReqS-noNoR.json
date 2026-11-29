@@ -1,0 +1,95 @@
+{
+ "model": "NFReqS-noNoR.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "noS",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t"
+      },
+      {
+       "T": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "emptyO",
+   "documentInline": {
+    "P": {
+     "O": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "sR",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "N": {
+          "S": "s",
+          "R": "r"
+         }
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "N": {
+          "S": "s",
+          "R": "r"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "N": {
+          "S": "s"
+         }
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "N": {
+          "S": "s"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

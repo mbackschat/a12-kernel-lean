@@ -1,0 +1,92 @@
+{
+ "model": "NFReqR.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "withS",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v",
+         "N": {
+          "S": "s"
+         }
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "withR",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v",
+         "N": {
+          "S": "s",
+          "R": "r"
+         }
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "model": "NFHOwn.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "b",
+       "I": [
+        {
+         "F": "b",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "firstT",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "b",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sameT",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oneO",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "a",
+       "I": [
+        {
+         "F": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

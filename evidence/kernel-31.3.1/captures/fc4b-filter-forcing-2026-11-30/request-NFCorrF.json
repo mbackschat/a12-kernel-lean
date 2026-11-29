@@ -1,0 +1,115 @@
+{
+ "model": "NFCorrF.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "witness",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {},
+        {
+         "F": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "sameRow",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        },
+        {
+         "F": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "firstPos",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "otherValue",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "T": "t",
+       "I": [
+        {
+         "F": "a"
+        }
+       ]
+      },
+      {
+       "T": "t",
+       "I": [
+        {},
+        {
+         "F": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
