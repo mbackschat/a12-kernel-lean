@@ -12,7 +12,7 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a root Date copy guarded by a Date comparison and one by a String first filled value's, a filtered root Date maximum, one filtered by a keyed group's subgroup presence, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count, Boolean count or distinct Date count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
+unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a root Date copy guarded by a Date comparison and one by a String first filled value's, a filtered root Date maximum, Number first filled value plus one, one filtered by a keyed group's subgroup presence, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count, Boolean count or distinct Date count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
 starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness and a value uniqueness, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -112,6 +112,7 @@ private def block (i : Nat) : List Json :=
     typedField "/P" s!"Fg{i}" dateType, computation "/P" s!"Fg{i}Comp" s!"Fg{i}" [(none, s!"MaxValue(L{i}*/D Having GroupFilled(L{i}/G))")],
     typedField "/P" s!"Gs{i}" dateType, computation "/P" s!"Gs{i}Comp" s!"Gs{i}" [(some s!"[Fx{i}] > [E{i}]", s!"[E{i}]")],
     typedField "/P" s!"Gt{i}" dateType, computation "/P" s!"Gt{i}Comp" s!"Gt{i}" [(some s!"FirstFilledValue(O{i}, N{i}) == \"x\"", s!"[E{i}]")],
+    field "/P" s!"Fv{i}", computation "/P" s!"Fv{i}Comp" s!"Fv{i}" [(none, s!"FirstFilledValue({r}*/X Having [{r}/K] > 4) + 1")],
     typedField "/P" s!"Fa{i}" dateType, computation "/P" s!"Fa{i}Comp" s!"Fa{i}" [(none, s!"AddDays(Fx{i}, Sum({r}*/X Having [{r}/K] > 4))")],
     field "/P" s!"T{i}", computation "/P" s!"T{i}Comp" s!"T{i}" [(none, s!"[L{i}/V For A] + 1")],
     typedField "/P" s!"E{i}" dateType, computation "/P" s!"E{i}Comp" s!"E{i}" [(none, s!"[L{i}/D For A]")],

@@ -256,46 +256,6 @@ def CheckedNumericComputationAtom.references (model : FlatModel) (field : FieldI
     (atom : CheckedNumericComputationAtom model) : Bool :=
   atom.referencesWith model field (·.referencesField field)
 
-/-- The fields one atom reads, `referencesWith`'s support, where the atom is an ordinary numeric source
-and `havingIds?` lists its filters' reads. -/
-def CheckedNumericComputationAtom.fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
-    CheckedNumericComputationAtom model → Option (List FieldId)
-  | .numeric atom => atom.fieldIdsWith? (·.fieldIdsWith? havingIds?)
-  -- Unlisted, a keyed read made its step tested against every field when a plan selects its operands, so a
-  -- model with a keyed computation per group planned in its groups squared (scaling guard, 2026-11-17).
-  | .indexed source => some source.toCheckedSemanticIndexSource.fieldIds
-  | _ => none
-
-theorem CheckedNumericComputationAtom.referencesWith_eq_fieldIdsWith
-    (havingIds? : CorrelatedHaving → Option (List FieldId)) {atom : CheckedNumericComputationAtom model}
-    {ids : List FieldId} (listed : atom.fieldIdsWith? havingIds? = some ids) (field : FieldId)
-    (filterReads : CorrelatedHaving → Bool)
-    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
-    atom.referencesWith model field filterReads = ids.contains field := by
-  cases atom with
-  | numeric atom =>
-      exact ResolvedNumericAtom.referencesFieldWith_eq_fieldIds model field _ _
-        (fun source _ sourceListed => source.referencesField_eq_fieldIdsWith havingIds? sourceListed field _ havingAgree)
-        listed
-  | indexed source =>
-      simp only [fieldIdsWith?, Option.some.injEq] at listed
-      subst listed
-      exact source.toCheckedSemanticIndexSource.referencesField_eq_fieldIds field
-  | _ => simp [fieldIdsWith?] at listed
-
-/-- The fields one atom reads, `references`' support, every filter read included. -/
-def CheckedNumericComputationAtom.fieldIds? : CheckedNumericComputationAtom model → Option (List FieldId) :=
-  CheckedNumericComputationAtom.fieldIdsWith? fun having => some having.fieldIds
-
-theorem CheckedNumericComputationAtom.fieldIds?_agree :
-    FieldIdsAgree (fun (atom : CheckedNumericComputationAtom model) field => atom.references model field)
-      CheckedNumericComputationAtom.fieldIds? := fun _ _ listed field =>
-  referencesWith_eq_fieldIdsWith _ listed field _ fun _ _ filterListed => by cases filterListed; rfl
-
-/-- The producers one atom requires, `requiresProducer`'s support, where its filters read no group. -/
-def CheckedNumericComputationAtom.producerIds? : CheckedNumericComputationAtom model → Option (List FieldId) :=
-  CheckedNumericComputationAtom.fieldIdsWith? CorrelatedHaving.producerIds?
-
 /-- A filter's complete read inventory does not imply an unconditional self-reference or producer edge (spec/09 §5). -/
 def CheckedNumericComputationAtom.forbidsTarget (model : FlatModel) (field : FieldId)
     (atom : CheckedNumericComputationAtom model) : Bool :=
@@ -304,13 +264,6 @@ def CheckedNumericComputationAtom.forbidsTarget (model : FlatModel) (field : Fie
 def CheckedNumericComputationAtom.requiresProducer (model : FlatModel) (consumer producer : FieldId)
     (protectedGroup : ResolvedGroupReference → Bool) (atom : CheckedNumericComputationAtom model) : Bool :=
   atom.referencesWith model producer (fun having => having.requiresProducer consumer producer protectedGroup)
-
-theorem CheckedNumericComputationAtom.requiresProducer_eq_producerIds {atom : CheckedNumericComputationAtom model}
-    {ids : List FieldId} (listed : atom.producerIds? = some ids) (consumer producer : FieldId)
-    (protectedGroup : ResolvedGroupReference → Bool) :
-    atom.requiresProducer model consumer producer protectedGroup = ids.contains producer :=
-  referencesWith_eq_fieldIdsWith _ listed producer _ fun having _ filterListed =>
-    having.requiresProducer_eq_producerIds filterListed consumer producer protectedGroup
 
 def NumericComputationOperation.wellFormedBool
     (operation : NumericComputationOperation model) : Bool :=

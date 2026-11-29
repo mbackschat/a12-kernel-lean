@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ParallelNumericGuard
+public import A12Kernel.Elaboration.NumericComputation.AtomFieldIds
 public import A12Kernel.Elaboration.ParallelComputationClearing
 
 @[expose] public section

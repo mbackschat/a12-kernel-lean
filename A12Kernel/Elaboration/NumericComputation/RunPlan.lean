@@ -1,6 +1,7 @@
 module
 
 public import A12Kernel.Elaboration.ComputationRunPlan
+public import A12Kernel.Elaboration.NumericComputation.AtomFieldIds
 public import A12Kernel.Elaboration.NumericComputation.Table
 
 @[expose] public section
