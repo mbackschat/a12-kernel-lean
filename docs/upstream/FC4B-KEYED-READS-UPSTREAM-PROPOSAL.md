@@ -1,6 +1,6 @@
 # FC4b nested keyed reads in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `keyed reads` request of item FC4b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). It is the second part of FC4b `keyed`, repartitioned after that request's first two dry runs; [FC4b `nominations`](FC4B-NOMINATIONS-UPSTREAM-PROPOSAL.md) is the first. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `keyed reads` request of item FC4b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). It is the second part of FC4b `keyed`, repartitioned after that request's first two dry runs; [FC4b `nominations`](FC4B-NOMINATIONS-UPSTREAM-PROPOSAL.md) is the first. After its own first two dry runs each found a blocker in the rule's locus, it was narrowed to one keyed leaf per rule beside unstarred reads of the rule group's direct fields. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -19,8 +19,8 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Separating controls | the [keyed checkpoint](../sources/fc4b-nested-probes.md#src-fc4b-keyed-controls) and its [capture](../../evidence/kernel-31.3.1/captures/fc4b-keyed-controls-2026-11-20), `NKRead`, `NKRead`'s single removals and `NKOuter` | [`KeyedNestedSampleControlLocks`](../../A12Kernel/Reference/Dm/KeyedNestedSampleControlLocks.lean) |
 
 In short, the pointers deciding where this is shorter:
-- `FieldFilled(/P/R/I/F For k)` and `FieldNotFilled(/P/R/I/F For k)`, declared in `R` with `I` nominated, select among the rows of `I` below the firing row of `R` only; no such row keyed `k` is a clean no-match.
-- `NumberOfFilledFields(/P/R/I*/F For k)` compared by `<` or `>` with a Number literal, declared in `P` with `R` nominated, counts the rows of `I` below the row of `R` keyed `k` only.
+- `FieldFilled(/P/R/I/F For k)` and `FieldNotFilled(/P/R/I/F For k)`, the rule's one keyed leaf beside unstarred reads of `R`'s direct fields, declared in `R` with `I` nominated, select among the rows of `I` below the firing row of `R` only; no such row keyed `k` is a clean no-match.
+- `NumberOfFilledFields(/P/R/I*/F For k)` compared by `<` or `>` with a Number literal, the rule's one keyed leaf beside unstarred reads of `P`'s direct fields, declared in `P` with `R` nominated, counts the rows of `I` below the row of `R` keyed `k` only.
 - Any other keyed read in a nested model, a keyed read beside a second nomination or over a spelled one, and every other shape `nominations` keeps refused keep `nestedRepetition`.
 - Measured: only `NKRead`, its removals and `NKOuter`, Enumeration keys and literal keys, as the contract's `measured` states; every other new model is assumed alike, **unverified**; a fillability call over a new model keeps `nestedRepetition`.
 
@@ -71,7 +71,7 @@ In short, the pointers deciding where this is shorter:
 
    No gate-1 answer need separate these generator seams, and gate 2 catches a generator mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - `outer count` selecting a row of `R` by position rather than key, which a witness ordering the keys as the position expects satisfies;
-   - a String or Number key, a Number field `F`, `FieldFilled` in `inner presence`, a count whose key matches no row, and a new model of an arrangement FC4's `fragment` refuses;
+   - a String or Number key, a Number field `F`, `FieldFilled` in `inner presence`, a count whose key matches no row, a rule holding two keyed leaves, which keeps `nestedRepetition`, and a new model of an arrangement FC4's `fragment` refuses;
    - every shape the contract's `refused` keeps, the fillability call over a new model, the partial refusal a new model now draws, a later refusal now answering one, and Q3 over one.
 
 ## Handback
