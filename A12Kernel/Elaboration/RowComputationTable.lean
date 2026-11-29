@@ -10,6 +10,7 @@ public import A12Kernel.Elaboration.ComputationNumericGuard
 public import A12Kernel.Elaboration.BooleanConstantComputation
 public import A12Kernel.Elaboration.DateLiteralComputation
 public import A12Kernel.Elaboration.StringComputationTable
+import all A12Kernel.Elaboration.TemporalExpression
 
 @[expose] public section
 
@@ -155,6 +156,23 @@ theorem referencesWith_eq_fieldIds {operation : CheckedRowComputationOperation m
     simp only [Option.some.injEq] at listed; subst listed
     simp [referencesWith, referencesField, CheckedSuppressedAddressedEnumerationCalculation.referencesField,
       FieldId.beq_eq_decide_symm]
+
+/-- `fieldIds?` widened to a temporal expression whose filters list their producers: the list answers every
+filter-reads test answering as those lists (`ScalarTemporalExpression.referencesWith_eq_filteredIds`). -/
+def filteredIds? : CheckedRowComputationOperation model → Option (List FieldId)
+  | .temporalExpression operation => operation.expression.core.filteredIds?
+  | operation => operation.fieldIds?
+
+theorem referencesWith_eq_filteredIds {operation : CheckedRowComputationOperation model} {ids : List FieldId}
+    (listed : operation.filteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    operation.referencesWith field filterReads = ids.contains field := by
+  cases operation
+  case temporalExpression operation =>
+    simp only [filteredIds?] at listed
+    simp only [referencesWith, CheckedScalarTemporalExpression.referencesWith]
+    exact operation.expression.core.referencesWith_eq_filteredIds listed field filterReads filterAgree
+  all_goals exact referencesWith_eq_fieldIds (by simpa only [filteredIds?] using listed) field filterReads
 
 end CheckedRowComputationOperation
 
@@ -378,6 +396,19 @@ theorem operationReferencesWith_eq_fieldIds {table : CheckedRowComputationTable 
   any_eq_of_fieldIdsOfAll?_at field
     (fun _ _ alternativeListed =>
       CheckedRowComputationOperation.referencesWith_eq_fieldIds alternativeListed field filterReads)
+    listed
+
+/-- `operationFieldIds?` widened to alternatives whose filters list their producers. -/
+def operationFilteredIds? (table : CheckedRowComputationTable model) : Option (List FieldId) :=
+  fieldIdsOfAll? (·.operation.filteredIds?) table.alternatives
+
+theorem operationReferencesWith_eq_filteredIds {table : CheckedRowComputationTable model} {ids : List FieldId}
+    (listed : table.operationFilteredIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    table.operationReferencesWith field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ alternativeListed =>
+      CheckedRowComputationOperation.referencesWith_eq_filteredIds alternativeListed field filterReads filterAgree)
     listed
 
 def protectionConditions (table : CheckedRowComputationTable model) : List (Option (CheckedComputationCondition model)) :=

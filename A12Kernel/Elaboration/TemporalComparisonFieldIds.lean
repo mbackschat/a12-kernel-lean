@@ -17,31 +17,36 @@ namespace CheckedScalarTemporalComparison
 
 variable {model : FlatModel}
 
-/-- The fields `referencesWith` reads whatever the filters read, where both sides list theirs; unlike
-`fieldIds`, it includes the fields a side's sources read besides their values. -/
+/-- The fields `referencesWith` reads, where both sides list theirs, each filter by its producers
+(`ScalarTemporalExpression.filteredIds?`); unlike `fieldIds`, it includes the fields a side's sources read
+besides their values. A side listing none made full validation scan every field per block's rule again
+(scaling guard, 2026-11-29). -/
 def fieldIds? (comparison : CheckedScalarTemporalComparison model) : Option (List FieldId) := do
-  pure ((← comparison.left.fieldIds?) ++ (← comparison.right.fieldIds?))
+  pure ((← comparison.left.core.filteredIds?) ++ (← comparison.right.core.filteredIds?))
 
 theorem referencesWith_eq_fieldIds {comparison : CheckedScalarTemporalComparison model} {ids : List FieldId}
-    (listed : comparison.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool) :
+    (listed : comparison.fieldIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
     comparison.referencesWith field filterReads = ids.contains field := by
   unfold fieldIds? at listed
-  cases left : comparison.left.fieldIds? with
+  cases left : comparison.left.core.filteredIds? with
   | none => simp [left, bind, Option.bind] at listed
   | some leftIds =>
-      cases right : comparison.right.fieldIds? with
+      cases right : comparison.right.core.filteredIds? with
       | none => simp [left, right, bind, Option.bind] at listed
       | some rightIds =>
           simp [left, right, bind, Option.bind, pure] at listed
           subst listed
-          rw [referencesWith, List.contains_append,
-            CheckedScalarTemporalExpression.referencesWith_eq_fieldIds left,
-            CheckedScalarTemporalExpression.referencesWith_eq_fieldIds right]
+          rw [referencesWith, List.contains_append]
+          simp only [CheckedScalarTemporalExpression.referencesWith]
+          rw [ScalarTemporalExpression.referencesWith_eq_filteredIds left field filterReads filterAgree,
+            ScalarTemporalExpression.referencesWith_eq_filteredIds right field filterReads filterAgree]
 
 theorem referencesField_eq_fieldIds {comparison : CheckedScalarTemporalComparison model} {ids : List FieldId}
     (listed : comparison.fieldIds? = some ids) (field : FieldId) :
     comparison.referencesField field = ids.contains field :=
-  comparison.referencesWith_eq_fieldIds listed field _
+  comparison.referencesWith_eq_fieldIds listed field _ fun _ _ filterListed =>
+    CorrelatedHaving.referencesField_eq_producerIds filterListed field
 
 end CheckedScalarTemporalComparison
 

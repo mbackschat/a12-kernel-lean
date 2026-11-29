@@ -65,6 +65,13 @@ structure CheckedRowComputationStep (model : FlatModel) (compilePattern : String
   operationFieldIds?_agree : ∀ ids, operationFieldIds? = some ids → ∀ field filterReads,
       operationReferencesWith field filterReads = ids.contains field := by
     intro _ listed; cases listed
+  /-- `operationFieldIds?` widened to an operation whose filters list their producers, consulted first: such a
+  filter reads no group, so the list answers the plan's read and producer tests alike. -/
+  operationFilteredIds? : Option (List FieldId) := none
+  operationFilteredIds?_agree : ∀ ids, operationFilteredIds? = some ids → ∀ field filterReads,
+      (∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) →
+      operationReferencesWith field filterReads = ids.contains field := by
+    intro _ listed; cases listed
   sourceTable? : Option (CheckedRowComputationTable model) := none
   run : World → PreparedFlatStringPatterns model compilePattern → CheckedDocument model →
     Except RowComputationStepFault (List (CellAddr × DocumentTargetOutcome × CheckedCell))
@@ -91,10 +98,28 @@ def requiresProducer (step : CheckedRowComputationStep model compilePattern)
     guard.any (·.requiresProducer step.target field (producerProtected field))) ||
       step.operationReferencesWith field (fun having => having.requiresProducer step.target field (producerProtected field))
 
+/-- The operation's filtered list where it has one, otherwise the list it holds whatever its filters read. -/
+private def operationIds? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) :=
+  step.operationFilteredIds?.or step.operationFieldIds?
+
+private theorem operationIds?_agree (step : CheckedRowComputationStep model compilePattern) {ids : List FieldId}
+    (listed : step.operationIds? = some ids) (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (filterAgree : ∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) :
+    step.operationReferencesWith field filterReads = ids.contains field := by
+  unfold operationIds? at listed
+  cases filtered : step.operationFilteredIds? with
+  | some filteredIds =>
+      rw [filtered, Option.some_or] at listed
+      cases listed
+      exact step.operationFilteredIds?_agree _ filtered field filterReads filterAgree
+  | none =>
+      rw [filtered, Option.none_or] at listed
+      exact step.operationFieldIds?_agree _ listed field filterReads
+
 /-- The fields `referencesField` reads, where every guard and the operation list theirs. -/
 def fieldIds? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) := do
   let guarded ← fieldIdsOfAll? CheckedComputationCondition.optionalFieldIds? step.protectionConditions
-  pure (guarded ++ (← step.operationFieldIds?))
+  pure (guarded ++ (← step.operationIds?))
 
 theorem referencesField_eq_fieldIds (step : CheckedRowComputationStep model compilePattern) {ids : List FieldId}
     (listed : step.fieldIds? = some ids) (field : FieldId) :
@@ -104,12 +129,13 @@ theorem referencesField_eq_fieldIds (step : CheckedRowComputationStep model comp
   cases guarded : fieldIdsOfAll? CheckedComputationCondition.optionalFieldIds? step.protectionConditions with
   | none => simp [guarded, bind, Option.bind] at listed
   | some guardIds =>
-      cases operation : step.operationFieldIds? with
+      cases operation : step.operationIds? with
       | none => simp [guarded, operation, bind, Option.bind] at listed
       | some operationIds =>
           simp [guarded, operation, bind, Option.bind, pure] at listed
           subst listed
-          rw [List.contains_append, step.operationFieldIds?_agree operationIds operation field _,
+          rw [List.contains_append, step.operationIds?_agree operation field (·.referencesField field)
+            (fun _ _ listed => CorrelatedHaving.referencesField_eq_producerIds listed field),
             any_eq_of_fieldIdsOfAll?_at field (fun _ _ guardListed =>
               CheckedComputationCondition.any_referencesField_eq_optionalFieldIds guardListed field) guarded]
 
@@ -117,7 +143,7 @@ theorem referencesField_eq_fieldIds (step : CheckedRowComputationStep model comp
 operation list them. -/
 def producerIds? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) := do
   let guarded ← fieldIdsOfAll? CheckedComputationCondition.optionalProducerIds? step.protectionConditions
-  pure (guarded ++ (← step.operationFieldIds?))
+  pure (guarded ++ (← step.operationIds?))
 
 theorem requiresProducer_eq_producerIds (step : CheckedRowComputationStep model compilePattern)
     {ids : List FieldId} (listed : step.producerIds? = some ids)
@@ -128,12 +154,14 @@ theorem requiresProducer_eq_producerIds (step : CheckedRowComputationStep model 
   cases guarded : fieldIdsOfAll? CheckedComputationCondition.optionalProducerIds? step.protectionConditions with
   | none => simp [guarded, bind, Option.bind] at listed
   | some guardIds =>
-      cases operation : step.operationFieldIds? with
+      cases operation : step.operationIds? with
       | none => simp [guarded, operation, bind, Option.bind] at listed
       | some operationIds =>
           simp [guarded, operation, bind, Option.bind, pure] at listed
           subst listed
-          rw [List.contains_append, step.operationFieldIds?_agree operationIds operation field _,
+          rw [List.contains_append, step.operationIds?_agree operation field
+            (·.requiresProducer step.target field (producerProtected field))
+            (fun _ _ listed => CorrelatedHaving.requiresProducer_eq_producerIds _ listed _ _ _),
             any_eq_of_fieldIdsOfAll?_at field (fun _ _ guardListed =>
               CheckedComputationCondition.any_requiresProducer_eq_optionalProducerIds guardListed _ _ _) guarded]
 
@@ -141,7 +169,7 @@ theorem requiresProducer_eq_producerIds (step : CheckedRowComputationStep model 
 candidates and the operation its reads. -/
 def producerCandidates? (step : CheckedRowComputationStep model compilePattern) : Option (List FieldId) := do
   let guarded ← fieldIdsOfAll? CheckedComputationCondition.optionalProducerCandidates? step.protectionConditions
-  pure (guarded ++ (← step.operationFieldIds?))
+  pure (guarded ++ (← step.operationIds?))
 
 theorem contains_of_requiresProducer (step : CheckedRowComputationStep model compilePattern) {ids : List FieldId}
     (listed : step.producerCandidates? = some ids) (producerProtected : FieldId → ResolvedGroupReference → Bool)
@@ -152,13 +180,15 @@ theorem contains_of_requiresProducer (step : CheckedRowComputationStep model com
   cases guarded : fieldIdsOfAll? CheckedComputationCondition.optionalProducerCandidates? step.protectionConditions with
   | none => simp [guarded, bind, Option.bind] at listed
   | some guardIds =>
-      cases operation : step.operationFieldIds? with
+      cases operation : step.operationIds? with
       | none => simp [guarded, operation, bind, Option.bind] at listed
       | some operationIds =>
           simp [guarded, operation, bind, Option.bind, pure] at listed
           subst listed
           rw [List.contains_append, Bool.or_eq_true]
-          rw [Bool.or_eq_true, step.operationFieldIds?_agree operationIds operation field _] at required
+          rw [Bool.or_eq_true, step.operationIds?_agree operation field
+            (·.requiresProducer step.target field (producerProtected field))
+            (fun _ _ listed => CorrelatedHaving.requiresProducer_eq_producerIds _ listed _ _ _)] at required
           exact required.imp (contains_of_any_fieldIdsOfAll?_at field (fun _ _ guardListed =>
             CheckedComputationCondition.contains_of_any_requiresProducer guardListed _ _ _) guarded) id
 
@@ -178,12 +208,18 @@ private def checked? (target : FieldId) (family : DocumentTargetFamily) (reads :
         intros; rfl)
     (readIds? : Option (List FieldId) := none)
     (readIds?_agree : ∀ ids, readIds? = some ids → ∀ field filterReads, reads field filterReads = ids.contains field := by
+      intro _ listed; cases listed)
+    (filteredIds? : Option (List FieldId) := none)
+    (filteredIds?_agree : ∀ ids, filteredIds? = some ids → ∀ field filterReads,
+      (∀ having havingIds, having.producerIds? = some havingIds → filterReads having = havingIds.contains field) →
+      reads field filterReads = ids.contains field := by
       intro _ listed; cases listed) :
     Option (∀ compilePattern, CheckedRowComputationStep model compilePattern) :=
   if h : reads target (·.forbidsTarget target) = false then
     some fun compilePattern =>
       { target, family, operationReferencesWith := reads, excludesTarget := h,
         protectionConditions := guards, operationFieldIds? := readIds?, operationFieldIds?_agree := readIds?_agree,
+        operationFilteredIds? := filteredIds?, operationFilteredIds?_agree := filteredIds?_agree,
         sourceTable?, run := run compilePattern,
         runHeld := runHeld compilePattern, runHeld_eq := runHeld_eq compilePattern }
   else none
@@ -197,6 +233,7 @@ def ofTable? (table : CheckedRowComputationTable model) :
     (fun _ world patterns document selected => (table.execute world patterns document selected).mapError .table)
     (fun _ world patterns document selected => by simp only [CheckedRowComputationTable.execute_selected])
     table.operationFieldIds? (fun _ listed => CheckedRowComputationTable.operationReferencesWith_eq_fieldIds listed)
+    table.operationFilteredIds? (fun _ listed => CheckedRowComputationTable.operationReferencesWith_eq_filteredIds listed)
 
 /-- Consolidation reuses the retained table so a selected empty/poisoned operation cannot fall
 through to another declaration merely because its public outcome has no value (spec/09 §2). -/
