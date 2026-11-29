@@ -12,7 +12,7 @@ finishes.
 
 This guard builds one model per size from `size` copies of a fixed block: a three-slot repeatable group of two
 Numbers and a row computation, a root `Sum` over its star, a root table whose alternatives read the star
-unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a filtered root Date maximum, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum or token count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
+unfiltered and filtered, a root chain step reading the previous block's, a root computation guarded by a group's presence, a filtered root Date maximum, Number sum, String, Enumeration and Date first filled value and Date shifted by a filtered sum, token count or Boolean count, a Number and a Date root computation reading a keyed group's value, a String row step, a row `Time(...)`, a row Date maximum over its own group filtered by a root field, an Enumeration copy, validation rules over a root field, a
 starred group list, a nonrepeatable group's presence, a row's repetition and uniqueness and two fields' `Sum`, row rules reading a group's presence, a `FirstFilledValue` token, an `@From` uniqueness and a value uniqueness, which list their reads only by their own families, and two keyed sibling groups joined by one parallel rule. Only the size
 varies, so a phase's time ratio between two sizes is its growth: about 2 when the size doubles for a linear
 phase, 4 for a quadratic one. Each phase runs through the reader's real route: per model, reading it, lowering
@@ -80,6 +80,7 @@ private def block (i : Nat) : List Json :=
         field s!"/P/{r}" "Z", computation s!"/P/{r}" "ZComp" "Z" [(none, "[X] + 1")],
         typedField s!"/P/{r}" "W" dateType, computation s!"/P/{r}" "WComp" "W" [(none, s!"[../E{i}]")],
         typedField s!"/P/{r}" "En" enumerationType,
+        typedField s!"/P/{r}" "Bo" (Json.mkObj [("type", "BooleanType")]),
         stringField s!"/P/{r}" "XS", computation s!"/P/{r}" "XSComp" "XS" [(none, "FieldValueAsString(X)")],
         typedField s!"/P/{r}" "Hr" (Json.mkObj [("type", "StringType"), ("StringType", Json.mkObj [("maxLength", (2 : Nat)), ("pattern", "[0-9]+")])]),
         typedField s!"/P/{r}" "Tm" (Json.mkObj [("type", "TimeType"), ("TimeType", Json.mkObj [("format", "HH:mm:ss")])]),
@@ -106,6 +107,7 @@ private def block (i : Nat) : List Json :=
     typedField "/P" s!"Fe{i}" enumerationType, computation "/P" s!"Fe{i}Comp" s!"Fe{i}" [(none, s!"FirstFilledValue({r}*/En Having [{r}/K] > 4)")],
     typedField "/P" s!"Fd{i}" dateType, computation "/P" s!"Fd{i}Comp" s!"Fd{i}" [(none, s!"FirstFilledValue({r}*/W Having [{r}/K] > 4)")],
     typedField "/P" s!"Ft{i}" dateType, computation "/P" s!"Ft{i}Comp" s!"Ft{i}" [(none, s!"AddDays(Fx{i}, NumberOfValueInFields(\"x\" In {r}*/XS Having [{r}/K] > 4))")],
+    typedField "/P" s!"Fb{i}" dateType, computation "/P" s!"Fb{i}Comp" s!"Fb{i}" [(none, s!"AddDays(Fx{i}, NumberOfValueInFields(True In {r}*/Bo Having [{r}/K] > 4))")],
     typedField "/P" s!"Fa{i}" dateType, computation "/P" s!"Fa{i}Comp" s!"Fa{i}" [(none, s!"AddDays(Fx{i}, Sum({r}*/X Having [{r}/K] > 4))")],
     field "/P" s!"T{i}", computation "/P" s!"T{i}Comp" s!"T{i}" [(none, s!"[L{i}/V For A] + 1")],
     typedField "/P" s!"E{i}" dateType, computation "/P" s!"E{i}Comp" s!"E{i}" [(none, s!"[L{i}/D For A]")],

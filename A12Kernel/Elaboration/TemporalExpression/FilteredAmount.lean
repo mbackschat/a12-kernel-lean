@@ -6,6 +6,7 @@ public import A12Kernel.Elaboration.FieldFillList
 public import A12Kernel.Elaboration.TokenValueCount
 public import A12Kernel.Elaboration.BooleanValueCount
 public import A12Kernel.Elaboration.TokenEntityFieldIds
+import all A12Kernel.Elaboration.BooleanValueCount
 
 @[expose] public section
 
@@ -52,6 +53,64 @@ inductive FilteredShiftAmountElabError where
   | unbound
   deriving Repr, DecidableEq
 
+/-- The fields a Boolean count slot reads, a filtered star's filter reads listed by `havingIds?`. -/
+def CheckedBooleanValueCountOperand.fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
+    CheckedBooleanValueCountOperand model expected → Option (List FieldId)
+  | .field source => some [source.declaration.id]
+  | .selected source => some (selectionFieldIds source.source)
+  | .star source => match source.filter with
+    | none => some [source.source.declaration.id]
+    | some having => (source.source.declaration.id :: ·) <$> havingIds? having.condition
+  | .group source => some (source.fields.map (·.id))
+
+theorem CheckedBooleanValueCountOperand.referencesField_eq_fieldIdsWith
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {operand : CheckedBooleanValueCountOperand model expected}
+    {ids : List FieldId} (listed : operand.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    operand.referencesField field filterReads = ids.contains field := by
+  cases operand with
+  | field source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp [referencesField, FieldId.beq_eq_decide_symm]
+  | selected source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      exact referencesField_eq_selectionFieldIds source.source field
+  | star source =>
+      simp only [fieldIdsWith?] at listed
+      cases filtered : source.filter with
+      | none =>
+          simp only [filtered, Option.some.injEq] at listed; subst listed
+          simp [referencesField, filtered, FieldId.beq_eq_decide_symm]
+      | some having =>
+          simp only [filtered] at listed
+          cases filterIds : havingIds? having.condition with
+          | none => simp [filterIds] at listed
+          | some filterListed =>
+              simp only [filterIds, Option.map_some, Option.some.injEq, Functor.map] at listed
+              subst listed
+              simp only [referencesField, filtered, havingAgree _ _ filterIds, List.contains_cons]
+              simp [FieldId.beq_eq_decide_symm, eq_comm]
+  | group source =>
+      simp only [fieldIdsWith?, Option.some.injEq] at listed; subst listed
+      simp only [referencesField, CheckedBooleanValueCountGroup.referencesField]
+      exact any_beq_eq_contains_map _ _ field
+
+/-- The fields a Boolean count reads, its filters' reads listed by `havingIds?`. -/
+def CheckedBooleanValueCountSource.fieldIdsWith? (source : CheckedBooleanValueCountSource model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  fieldIdsOfAll? (CheckedBooleanValueCountOperand.fieldIdsWith? havingIds?) source.operands
+
+theorem CheckedBooleanValueCountSource.referencesField_eq_fieldIdsWith
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) {source : CheckedBooleanValueCountSource model}
+    {ids : List FieldId} (listed : source.fieldIdsWith? havingIds? = some ids) (field : FieldId)
+    (filterReads : CorrelatedHaving → FieldId → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having field = havingIds.contains field) :
+    source.referencesField field filterReads = ids.contains field :=
+  any_eq_of_fieldIdsOfAll?_at field
+    (fun _ _ operandListed => CheckedBooleanValueCountOperand.referencesField_eq_fieldIdsWith havingIds? operandListed
+      field filterReads havingAgree) listed
+
 namespace CheckedFilteredShiftAmount
 
 def bindingScopes : CheckedFilteredShiftAmount model → List (List RepeatableLevel)
@@ -76,14 +135,15 @@ def referencesWith (source : CheckedFilteredShiftAmount model) (field : FieldId)
 def referencesField (source : CheckedFilteredShiftAmount model) (field : FieldId) : Bool :=
   source.referencesWith field (·.referencesField)
 
-/-- The fields `referencesWith` reads for a Number, field-fill or token carrier, its filters' reads listed by
-`havingIds?`; the Boolean and temporal distinct-count carriers list none. -/
+/-- The fields `referencesWith` reads for a Number, field-fill, token or Boolean carrier, its filters' reads
+listed by `havingIds?`; a temporal distinct count lists none. -/
 def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
     CheckedFilteredShiftAmount model → Option (List FieldId)
   | .aggregate _ source | .firstFilled source | .valueCount _ source => source.fieldIdsWith? havingIds?
   | .filledFieldCount source => source.fieldIdsWith? havingIds?
   | .tokenValueCount source => source.source.fieldIdsWith? havingIds?
   | .tokenDistinctCount source => source.fieldIdsWith? havingIds?
+  | .booleanValueCount source => source.fieldIdsWith? havingIds?
   | _ => none
 
 theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
@@ -98,6 +158,7 @@ theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option
     | exact CheckedNumberEntitySource.referencesField_eq_fieldIdsWith _ havingIds? listed field filterReads havingAgree
     | exact CheckedFieldFillList.referencesField_eq_fieldIdsWith _ havingIds? listed field filterReads havingAgree
     | exact CheckedTokenEntitySource.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
+    | exact CheckedBooleanValueCountSource.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
 
 def fieldIds (source : CheckedFilteredShiftAmount model) : List FieldId :=
   (model.fields.filter fun declaration => source.referencesField declaration.id).map (·.id)
