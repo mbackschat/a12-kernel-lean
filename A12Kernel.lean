@@ -35,6 +35,7 @@ public import A12Kernel.Elaboration.DocumentComputationStep
 public import A12Kernel.Elaboration.DateTimeDocumentSteps
 public import A12Kernel.Elaboration.GuardedDocumentStep
 public import A12Kernel.Elaboration.DocumentStepFieldIds
+public import A12Kernel.Elaboration.TokenEntityFieldIds
 public import A12Kernel.Elaboration.TemporalComparisonFieldIds
 public import A12Kernel.Elaboration.TimeLiteral
 public import A12Kernel.Elaboration.TimeInput

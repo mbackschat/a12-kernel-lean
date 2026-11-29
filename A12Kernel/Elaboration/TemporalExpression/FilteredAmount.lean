@@ -5,6 +5,7 @@ public import A12Kernel.Elaboration.TokenDistinctCount
 public import A12Kernel.Elaboration.FieldFillList
 public import A12Kernel.Elaboration.TokenValueCount
 public import A12Kernel.Elaboration.BooleanValueCount
+public import A12Kernel.Elaboration.TokenEntityFieldIds
 
 @[expose] public section
 
@@ -75,12 +76,14 @@ def referencesWith (source : CheckedFilteredShiftAmount model) (field : FieldId)
 def referencesField (source : CheckedFilteredShiftAmount model) (field : FieldId) : Bool :=
   source.referencesWith field (·.referencesField)
 
-/-- The fields `referencesWith` reads for a Number or field-fill carrier, its filters' reads listed by
-`havingIds?`; the other carriers list none. -/
+/-- The fields `referencesWith` reads for a Number, field-fill or token carrier, its filters' reads listed by
+`havingIds?`; the Boolean and temporal distinct-count carriers list none. -/
 def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
     CheckedFilteredShiftAmount model → Option (List FieldId)
   | .aggregate _ source | .firstFilled source | .valueCount _ source => source.fieldIdsWith? havingIds?
   | .filledFieldCount source => source.fieldIdsWith? havingIds?
+  | .tokenValueCount source => source.source.fieldIdsWith? havingIds?
+  | .tokenDistinctCount source => source.fieldIdsWith? havingIds?
   | _ => none
 
 theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
@@ -94,6 +97,7 @@ theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option
   all_goals first
     | exact CheckedNumberEntitySource.referencesField_eq_fieldIdsWith _ havingIds? listed field filterReads havingAgree
     | exact CheckedFieldFillList.referencesField_eq_fieldIdsWith _ havingIds? listed field filterReads havingAgree
+    | exact CheckedTokenEntitySource.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
 
 def fieldIds (source : CheckedFilteredShiftAmount model) : List FieldId :=
   (model.fields.filter fun declaration => source.referencesField declaration.id).map (·.id)
