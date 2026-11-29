@@ -1,6 +1,6 @@
 # FC4b nested index nominations in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `nominations` request of item FC4b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `nominations` request of item FC4b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Repartitioned out of FC4b `keyed` after that request's first two dry runs; the message-text refusals its first round added were dropped as their own partition after the third, and the fourth was blocker-free, its wording fixes, the `messages` clause's result-text sentence and the message admission test's expectation, unreviewed until the handback. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
@@ -81,7 +81,7 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - each input whose answer an interpreter correction changes, with its correction, as `unchanged` requires;
 - the admission tests, each with its test name:
   - for each shape the contract's `refused` keeps, one nested model holding an index nomination and that shape, drawing `nestedRepetition`, a keyed read and a rule touching two sibling repeatable groups among them, each where the 31.3.1 model check admits such a model, the handback saying for each whether it found one;
-  - a new model holding a message whose `index(…)` terminal names a nomination, where the 31.3.1 model check admits one, answered as the contract's `messages` states;
+  - a new model holding a message whose `index(…)` terminal names a nomination, where the 31.3.1 model check admits one, drawing no `nestedRepetition` refusal but its answer, or the first refusal later in the order, any rendered message text reported as an observation and not asserted, the handback saying whether it found one;
   - a partial call over a new model whose `O`, holding its own `K`, is nominated as `I/K`, `I` being `/P/O/I`, drawing `partialOutsideFragment` with the detail `field` `/P/O/I/K`;
   - one new model of FC4's arrangement holding a parent-relative requiredness, drawing `relativeRequiredness`;
   - one new model of an arrangement FC4's `fragment` refuses, a sibling repeatable group beside `I` or a third level, answered;
