@@ -62,6 +62,27 @@ example : leaves.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k,
 example : leaves.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-- Lean's sorted codes for `JWLeaf` over one matched pair per row, `R1`'s `V` then `R2`'s, keyed `a` with
+`N` 1 on both sides. -/
+private def pairedTextCodes (pairs : List (String × String)) : Option (List (List String)) := do
+  let c ← leaves.head?
+  let dm ← ((parseModelJson c.model).bind (readModel ·)).toOption
+  let world ← SampleAcceptanceCapture.requestWorld (← (Json.parse c.request).toOption)
+  let codes := prepareCodes world dm
+  let row (value : String) := Json.arr #[Json.mkObj [("K", "a"), ("V", Json.str value), ("N", "1")]]
+  pairs.mapM fun (left, right) => do
+    let found ← codes.bind (·.codesWithIndex (Json.mkObj [("P", Json.mkObj [("R1", row left), ("R2", row right)])]))
+    pure (found.toArray.qsort (· < ·)).toList
+
+/-- String operands keep calendar-shaped text: a day and its midnight date-time, in either order, and a day
+and the next second all fire `!=` only, and equal text `==` only. The Kernel's codes, both strategies
+agreeing, are a12-dmkits' probe of this model on 31.3.1 at `4f11f34adcd63d32fada68065d977d4a7ad8c691` (its
+KF695), whose model is the leaf capture's `JWLeaf.json`. -/
+example : pairedTextCodes [("2020-01-02", "2020-01-02T00:00:00"), ("2020-01-02", "2020-01-02T00:00:01"),
+    ("2020-01-02T00:00:00", "2020-01-02"), ("2020-01-02", "2020-01-02")] =
+    some [["JNe"], ["JNe"], ["JNe"], ["JEq"]] := by
+  native_decide
+
 private def controls : List Capture :=
   [
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/JCmpOuterU-without-J.json"
