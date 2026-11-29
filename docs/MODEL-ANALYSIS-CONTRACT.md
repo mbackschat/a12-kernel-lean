@@ -784,6 +784,27 @@ Q3 admits the reads [`containing`](#fc1b-containing)'s `self-group` refuses wher
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the filter capture's six models and the forcing capture's twenty, locked by [`NestedFilterSampleControlLocks`](../A12Kernel/Reference/Dm/NestedFilterSampleControlLocks.lean).
 
+<a id="fc4b-goals"></a>
+## FC4b nested fillability goals: `test-data-v33`
+
+- `profile`: `test-data-v33` is `test-data-v32`, [FC4b nested filters and relative requiredness](#fc4b-filters)' profile, with Q2's fillability calls, `model detect-contradictions` with any `--field` or `--group` goal, answering a call that is new as `new` defines it. Every other refusal and usage error stays, and a call `test-data-v32` answers keeps its answer.
+  - `numbering`: should this request be sent before FC4b `filters` lands, or another request take either number first, this profile takes the next free number and builds on the profile before it: every `test-data-v32` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v33` the next free number.
+- `new`: a fillability call without a relevant selection is new when either holds:
+  - `refused call`: `test-data-v32` answers `model generate-test-data` over the call's model under the same relation and refuses the call under `nestedRepetition`, as each FC4b request's `refused` keeps a fillability call over its new model;
+  - `inner group`: a `--group` goal names [FC4](#fc4-nested-repetition)'s inner group, which `test-data-v32` rejects with a usage error before every refusal.
+
+  A new call answers its original question and every goal as [field fillability](#q2-field-fillability) and [FC11](#fc11-fillability-entities) answer them, with their reading, explanation and result.
+- `goals`: each goal rule is spelled as field fillability's `question` and FC11's `goals` spell it, its count starred at every repeatable level of the entity's path, declared in the non-repeatable root holding the entity and reporting on it: `NumberOfFilledFields(O*/I*/E) == 0` for a field `E` of an inner group, `NumberOfFilledGroups(O*/I*) == 0` for an inner group `I`, and so to any depth. Starred at every level, the count iterates nothing, so a goal is met by a document holding the entity below any outer row ([spec/07 §1.1](../spec/07-repetition-and-iteration.md#11-iteration-scope)).
+- `measured`: only the [goal capture](sources/fc4b-nested-probes.md#src-fc4b-goal-controls)'s models, goal rules declared in a non-repeatable root `P` over a repeatable `O` of capacity 2 holding a repeatable `I` of capacity 2, and over three such levels, String fields. Every other new call is assumed alike, **unverified**, among them a goal below a repeatable root, in a sibling or fixed group, over a model holding a nomination, keyed read, computation or filter, and a goal of any entity FC4b's other models hold.
+- `refused`: these keep the refusal or usage error `test-data-v32` raises, every refusal earlier in the order preceding it:
+  - a fillability call with a relevant selection over a model an FC4b request newly admits, under `nestedRepetition`, for [FC10b](PLAN.md#q2-full-coverage-programme);
+  - every usage error `test-data-v32` raises but the `inner group` one, where and when it raises it, so a usage error raised while a goal is built still comes before every refusal;
+  - in Q3, every nested model, as before.
+- `wire`: a new call's result is field fillability's and FC11's, naming each entity by its element path, carrying the model's own generator answer and each goal model's; a witness writes rows as [FC4b nested topology](#fc4b-topology)' `rows` state.
+- `constraints`: each goal rule is in the fixed part of its explanation and never a member, as field fillability's `explanation` states; every other member kind is the call's model's, as its FC4b request states. The capture's removals, `NGTwo-gV` without `NoV` and `NGThree-gE` without `EDeep`, pass the 31.3.1 model check, as its `model-check.json` records.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the goal capture, locked by [`NestedGoalSampleControlLocks`](../A12Kernel/Reference/Dm/NestedGoalSampleControlLocks.lean).
+
 <a id="fc5-relative-requiredness"></a>
 ## FC5 relative requiredness: `test-data-v6`
 
@@ -989,7 +1010,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `kinds` nomination, a `test-data-v22` joining rule and a `test-data-v23`, `test-data-v24` or `test-data-v25` keyed read excepted, and Q3 over one | refused | a keyed read in another shape, in a computation or in Q3: FC3c, as FC1b `index`'s `keyed` states; a touching rule: FC3c `joins`; a field key of another type, a clock-format Date key over a Time index among them: FC3c `kinds`' later requests; the rest: none yet |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | nested topology: further repeatable groups, fixed groups, three or more levels, a repeatable root | admitted, `test-data-v26` ([`topology`](#fc4b-topology)) | FC4b |
-| a fillability call (`--field`, `--group`) over a newly admitted nested model | refused, `nestedRepetition`, after the usage errors raised by the profile each FC4b request builds on | FC4b |
+| a fillability call (`--field`, `--group`) over a newly admitted nested model, and a `--group` goal naming FC4's inner group | answered, `test-data-v33` ([`goals`](#fc4b-goals)); with a relevant selection, refused, `nestedRepetition` | FC4b; FC10b |
 | index nominations in a nested model, new as [FC4b nested index nominations](#fc4b-nominations) defines it | admitted, `test-data-v29` ([`nominations`](#fc4b-nominations)) | FC4b |
 | keyed reads in a nested model, `inner presence` and `outer count`, new as [FC4b nested keyed reads](#fc4b-keyed-reads) defines it | admitted, `test-data-v30` ([`keyed reads`](#fc4b-keyed-reads)) | FC4b |
 | computations in a nested model, new as [FC4b nested computations](#fc4b-computations) defines it | admitted, `test-data-v31` ([`computations`](#fc4b-computations)) | FC4b |
