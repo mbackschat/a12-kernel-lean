@@ -6,10 +6,13 @@ module
 
 The Kernel runs an admitted pattern as a Java `Pattern` against the complete normalized value
 ([spec/06](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)). Within a fragment
-free of backreferences, lookaround, possessive quantifiers, atomic groups, boundaries and Unicode
+free of backreferences, lookbehind, possessive quantifiers, atomic groups, word boundaries and Unicode
 properties, a backtracking engine asked for a whole-value match answers plain regular-language
 membership: greedy and reluctant quantifiers only change which match is found first, never whether one
-exists. This module states that membership directly over code points, which is how a Java pattern reads a
+exists, and a lookahead holds exactly when its body matches some prefix of the rest. That needs a body
+that matches zero-width either everywhere or nowhere wherever it must repeat: Java ends a loop at a
+zero-width iteration even below its minimum, so the reader leaves a group needing two iterations that holds
+an anchor or a lookahead outside the fragment. This module states that membership directly over code points, which is how a Java pattern reads a
 supplementary character. The fragment's character classes keep Java's default, non-Unicode definitions:
 `\d`, `\s` and `\w` are ASCII-only and the dot excludes Java's five line terminators, each separated by a
 row of the [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep).
@@ -45,7 +48,7 @@ inductive JavaWhitespaceClass where
 namespace JavaWhitespaceClass
 
 /-- Java's documented members: `\h` is space, tab, NBSP, U+1680, U+180E, U+2000 to U+200A, U+202F, U+205F
-and U+3000; `\v` is LF, VT, FF, CR, NEL, LS and PS. The [class capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc8b-pattern-classes)
+and U+3000; `\v` is LF, VT, FF, CR, NEL, LS and PS. The [class capture](../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-classes)
 measures most of them and a near miss of each. -/
 def contains : JavaWhitespaceClass → Char → Bool
   | .horizontal, c => c == ' ' || c == '\t' || c.toNat == 0xA0 || c.toNat == 0x1680 || c.toNat == 0x180E ||
@@ -90,6 +93,42 @@ end
 def javaLineTerminator (c : Char) : Bool :=
   c == '\n' || c == '\r' || c.toNat == 0x85 || c.toNat == 0x2028 || c.toNat == 0x2029
 
+/-- Java's line anchors, each a test of a position between code points: `^` without `m` is `inputStart`,
+with it `lineStart`; `$` without `m` is `inputEnd`, with it `lineEnd`; `unixLines` is the `d` flag, under
+which LF is the only terminator and a CR LF pair is no unit; otherwise no anchor holds between its CR and LF. -/
+inductive JavaAnchor where
+  | inputStart
+  | lineStart (unixLines : Bool)
+  | inputEnd (unixLines : Bool)
+  | lineEnd (unixLines : Bool)
+  deriving Repr, DecidableEq
+
+namespace JavaAnchor
+
+/-- Whether `i` falls between the CR and LF of a pair. -/
+def insidePair (input : Array Char) (i : Nat) : Bool :=
+  0 < i && input[i - 1]? == some '\r' && input[i]? == some '\n'
+
+/-- A line terminator for the anchors: LF alone under `d`, otherwise the dot's five. -/
+def isTerminator (unixLines : Bool) (c : Char) : Bool :=
+  if unixLines then c == '\n' else javaLineTerminator c
+
+/-- Whether a terminator starts at `i`; without `d`, an LF completing a pair does not. -/
+def terminatorAt (unixLines : Bool) (input : Array Char) (i : Nat) : Bool :=
+  (input[i]?.any (isTerminator unixLines)) && (unixLines || !insidePair input i)
+
+/-- Whether the anchor holds at position `i` of `input`. `lineStart` never holds at the end, even after a
+terminator; `inputEnd` holds at the end, before a final terminator, and before a final CR LF pair. -/
+def holds (input : Array Char) (i : Nat) : JavaAnchor → Bool
+  | .inputStart => i == 0
+  | .lineStart unixLines => i < input.size && (i == 0 ||
+      ((input[i - 1]?.any (isTerminator unixLines)) && (unixLines || !insidePair input i)))
+  | .inputEnd unixLines => i == input.size || (i + 1 == input.size && terminatorAt unixLines input i) ||
+      (!unixLines && i + 2 == input.size && input[i]? == some '\r' && input[i + 1]? == some '\n')
+  | .lineEnd unixLines => i == input.size || terminatorAt unixLines input i
+
+end JavaAnchor
+
 /-- The regular fragment. Sequence and alternation are binary; `repetition body min max` matches
 between `min` and `max` iterations, `none` being unbounded. -/
 inductive JavaPattern where
@@ -100,6 +139,10 @@ inductive JavaPattern where
   split. A pattern reads its value after CR LF becomes LF, so the pair reaches it only after a CR preceding
   another CR LF. -/
   | lineBreak
+  | anchor (anchor : JavaAnchor)
+  /-- `(?=body)`, or `(?!body)` when negated: a zero-width test that `body` matches some prefix of the
+  rest of the value. -/
+  | lookahead (negated : Bool) (body : JavaPattern)
   | seq (first second : JavaPattern)
   | alt (left right : JavaPattern)
   | repetition (body : JavaPattern) (min : Nat) (max : Option Nat)
@@ -124,7 +167,8 @@ start sets, so each round applies it only to the positions the previous round ad
 reached in a later round is never revisited, so no round rescans every reached position. A body that
 deduplicates its own ends, an alternation or a repetition, still allocates one position array per round, so
 an unbounded repetition of such a body takes time quadratic in the value's length (measured 2026-11-15:
-`(a|b)*` interpreted over 16k characters in 0.27 s). -/
+`(a|b)*` interpreted over 16k characters in 0.27 s); a lookahead over such a body inside a repetition does
+too, since it runs its body afresh from each position. -/
 private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → List Nat → List Nat → List Nat
   | 0, _, reached, _ => reached
   | rounds + 1, seen, reached, frontier =>
@@ -144,6 +188,8 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
       starts.filterMap fun i =>
         if input[i]? == some '\r' && input[i + 1]? == some '\n' then some (i + 2)
         else input[i]?.bind fun c => if JavaWhitespaceClass.vertical.contains c then some (i + 1) else none
+  | .anchor a, starts => starts.filter (a.holds input)
+  | .lookahead negated body, starts => starts.filter fun i => (ends input body [i]).isEmpty == negated
   | .seq first second, starts => ends input second (ends input first starts)
   | .alt left right, starts => distinctPositions input.size (ends input left starts ++ ends input right starts)
   | .repetition body min max, starts =>

@@ -137,6 +137,7 @@ These links open the detailed source owners directly. Search their `src-` anchor
 - [FC3b index defaults](sources/fc3b-index-default-probes.md), this repository's kernel 31.3.1 controls for FC3b's index-default request
 - [FC3 and FC3c index keys](sources/fc3c-index-key-probes.md), this repository's kernel 31.3.1 controls for FC3's index request and FC3c's index-composition requests
 - [FC4b nested compositions](sources/fc4b-nested-probes.md), this repository's kernel 31.3.1 controls for FC4b's nested-composition requests
+- [FC8b patterns](sources/fc8b-pattern-probes.md), this repository's kernel 31.3.1 measurements of FC8b's pattern constructs: classes, inline flags, anchors and lookahead
 - [FC10b partial calls](sources/fc10b-partial-probes.md), this repository's kernel 31.3.1 controls for FC10b's partial calls: extents, keyed reads and index defaults, parallel rules, computations, root targets and requiredness, and custom callbacks
 - [Groups and iteration](sources/group-and-iteration-probes.md), including [sparse filter traversal](sources/group-and-iteration-probes.md#src-sparse-filter-traversal) and [Number parallel tokens](sources/key-join-and-parallel-probes.md#src-parallel-number-index-tokens)
 - [Group lists and capacity](sources/group-list-and-capacity-probes.md)

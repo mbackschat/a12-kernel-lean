@@ -2014,6 +2014,7 @@ run_cmd do
 #print axioms A12Kernel.javaPattern_matchesWhole_dot_singleton
 #print axioms A12Kernel.javaClassItem_anyContains_eq_any
 #print axioms A12Kernel.javaClassItem_caselessRange_beyond_ascii
+#print axioms A12Kernel.javaPattern_assertion_zeroWidth
 #print axioms A12Kernel.javaPattern_matchesWhole_charClass_singleton
 #print axioms A12Kernel.admittedStringPattern_computation_formal_precedence
 #print axioms A12Kernel.stringPatternCondition_pattern_diagnostic

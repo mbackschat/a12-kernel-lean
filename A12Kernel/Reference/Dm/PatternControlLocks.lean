@@ -101,7 +101,7 @@ private def fieldAgreement (c : Capture) : Option (List (String × Bool × Nat))
 example : (fieldAgreement { model := sweepModel, request := sweepRequest, artifact := sweepArtifact }).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 152) := by
   native_decide
 
-/-! The [class capture](../../../docs/sources/kernel-31-calibration-probes.md#src-fc8b-pattern-classes) runs `\h`,
+/-! The [class capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-classes) runs `\h`,
 `\H`, `\v`, `\V`, `\R` and flat class intersections over their members and near misses, `\R{2}` over a CR
 that a single-pass CR LF normalization leaves before LF included. -/
 private def classes : Capture :=
@@ -113,7 +113,7 @@ private def classes : Capture :=
 example : (fieldAgreement classes).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 79) := by
   native_decide
 
-/-! The [flag capture](../../../docs/sources/kernel-31-calibration-probes.md#src-fc8b-pattern-flags) runs the inline
+/-! The [flag capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-flags) runs the inline
 flags `i`, `s`, `d`, `m` and `x`, whole, scoped and switched off, over ASCII-only case folding, the dot's
 terminator sets and comments ending at a terminator that stays a literal. -/
 private def flags : Capture :=
@@ -123,6 +123,18 @@ private def flags : Capture :=
 
 /-- Lean's field codes agree with the Kernel's on every filled cell of the flag capture. -/
 example : (fieldAgreement flags).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 121) := by
+  native_decide
+
+/-! The [assertion capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-assertions) runs
+positive, negative and nested lookahead, and `^` and `$` inside a pattern under the default, `m` and `d` flags,
+around each line terminator and a CR LF pair that normalization leaves after a CR. -/
+private def assertions : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-assertions-2026-11-30/PAssert.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-assertions-2026-11-30/request-PAssert.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-assertions-2026-11-30/artifact-PAssert.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the assertion capture. -/
+example : (fieldAgreement assertions).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 49) := by
   native_decide
 
 private def controls : List (String × Capture) := [

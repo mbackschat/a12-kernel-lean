@@ -57,6 +57,13 @@ theorem javaClassItem_caselessRange_beyond_ascii (lower upper c : Char) (beyond 
     · rfl
   simp [JavaClassItem.contains, upperSame, lowerSame]
 
+/-- An anchor and a lookahead consume nothing: every position they reach is one they started from. -/
+theorem javaPattern_assertion_zeroWidth (input : Array Char) (starts : List Nat) (i : Nat)
+    (pattern : JavaPattern) (assertion : (∃ a, pattern = .anchor a) ∨ ∃ negated body, pattern = .lookahead negated body)
+    (reached : i ∈ pattern.ends input starts) : i ∈ starts := by
+  rcases assertion with ⟨a, rfl⟩ | ⟨negated, body, rfl⟩ <;>
+    simp only [JavaPattern.ends, List.mem_filter] at reached <;> exact reached.1
+
 /-- A class matches a one-code-point value exactly when some item contains it, unless the class is
 negated. -/
 theorem javaPattern_matchesWhole_charClass_singleton (negated : Bool) (items : List JavaClassItem)

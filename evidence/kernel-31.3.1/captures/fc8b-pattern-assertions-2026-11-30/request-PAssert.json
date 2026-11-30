@@ -1,0 +1,80 @@
+{
+  "model": "PAssert.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "LookPos": "ab",
+          "LookNeg": "ab",
+          "LookOnly": "a",
+          "LookThen": "ab",
+          "LookTwo": "a1b",
+          "LookNegAll": "a-b",
+          "LookAlt": "ab",
+          "LookNest": "ab",
+          "LookNestNeg": "ab",
+          "LookEmpty": "a",
+          "LookNever": "a",
+          "LookCase": "a",
+          "InnerCaret": "ab",
+          "CaretGroup": "a",
+          "CaretOpt": "ab",
+          "InnerDollar": "ab",
+          "DollarLf": "a\n",
+          "DollarCr": "a\r",
+          "DollarNel": "a",
+          "DollarTwo": "a\n\n",
+          "DollarLs": "a b",
+          "DollarCrLf": "a\r\r\n",
+          "DollarMidCrLf": "a\r\r\n",
+          "UnixDollarCr": "a\r",
+          "UnixDollarLf": "a\n",
+          "MultiDollar": "a\nb",
+          "MultiCaret": "a\nb",
+          "PlainCaretLf": "a\nb",
+          "MultiCaretCr": "a\rb",
+          "UnixMultiCaretCr": "a\rb",
+          "UnixMultiCaretLf": "a\nb",
+          "MultiCaretEnd": "a\n",
+          "MultiDollarLs": "a b",
+          "MultiCaretLs": "a b",
+          "MultiCaretNel": "ab",
+          "MultiCaretCrLf": "a\r\r\nb",
+          "MultiDollarCrLf": "a\r\r\nb",
+          "MultiDollarBefore": "a\r\r\nb",
+          "UnixMultiDollarCr": "a\rb"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "LookPos": "b",
+          "LookNeg": "b",
+          "LookOnly": "ab",
+          "LookThen": "ac",
+          "LookTwo": "abc",
+          "LookNegAll": "a--b",
+          "LookAlt": "b",
+          "LookNestNeg": "ac",
+          "DollarLf": "a"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "documentInline": {
+        "P": {
+          "LookTwo": "123"
+        }
+      }
+    }
+  ]
+}

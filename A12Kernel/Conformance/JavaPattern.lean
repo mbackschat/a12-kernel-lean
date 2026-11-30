@@ -67,6 +67,29 @@ example :
       (fun source => (JavaPattern.parse? source).isNone) := by
   native_decide
 
+/-- Anchor and lookahead cases the Kernel's assertion capture leaves out, each as JDK 21 answers: under `d`
+a CR LF pair is no unit, so `$` holds before its LF, with `m` and without; after a whole pair `^` holds; a multiline `^` holds at
+no position of the empty value; `$` without `m` under `d` skips no final CR LF; an alternation and an
+anchor inside a lookahead; and an anchor inside a repeated group. -/
+example :
+    [("(?md)a\\r$\\nb", "a\r\nb", true), ("(?md)a\\r\\n^b", "a\r\nb", true),
+      ("(?m)a\\r\\n^b", "a\r\nb", true), ("(?m)^$", "", false), ("(?m)a$", "a", true),
+      ("(?d)a$\\r\\n", "a\r\n", false), ("(?d)a\\r$\\n", "a\r\n", true), ("a(?=b|c).", "ac", true), ("(?!a|b).", "c", true),
+      ("(?!a|b).", "a", false), ("(a|^b)+", "ab", false), ("(a|^b)+", "b", true), ("(?=a$)a", "a", true),
+      ("(?m)(?=a$)a\\n", "a\n", true), ("a(?=\\n$)\\n", "a\n", true)].all
+      (fun (source, value, expected) => matches? source value == some expected) := by
+  native_decide
+
+/-- A repeated group needing two iterations whose body holds an anchor or a lookahead stays outside the
+fragment: JDK 21 ends a loop at a zero-width iteration even below its minimum, so `(?:^|a){2}` refuses `a`,
+which free iteration would take. `(?:$|a){2}` agrees with free iteration, taking `a`, but is left outside with
+the rest; `(?:^|a)+` needs one iteration and is read. -/
+example :
+    ["(?:^|a){2}", "(?:a|^){2}", "(^|a){2}", "(?:^|a){2,}", "(?:^|a){2}?", "(?:(?=a)|a){2}",
+      "(?:a|(?=b)|b){3}", "(?:$|a){2}"].all (fun source => (JavaPattern.parse? source).isNone) ∧
+    matches? "(?:^|a)+" "a" = some true ∧ matches? "(?:|a){2}" "a" = some true := by
+  native_decide
+
 /-- The default-flag classes at the code points the laws in `Proofs.JavaPattern` quantify over: the
 Arabic-Indic digit one is no `\d`, the vertical tab and form feed are `\s` but the no-break space is not,
 `é` is no `\w`, and the dot refuses LF, CR, NEL, LS and PS but accepts VT and the no-break space. -/

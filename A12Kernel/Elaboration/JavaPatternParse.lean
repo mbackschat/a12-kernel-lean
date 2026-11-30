@@ -19,17 +19,17 @@ it as host-unsupported. The accepted grammar is deliberately narrow:
   escapes and `x-y` ranges with `x ≤ y`, a `-` first or last being literal, a `^` after the first position
   literal; the leading `^` negates the whole intersection; `[`, a lone `&` and a leading `]` are outside the
   fragment;
-- groups are `(…)`, `(?:…)` and `(?f-g:…)`, and `(?f-g)` switches flags for the rest of its group, where
+- groups are `(…)`, `(?:…)`, `(?f-g:…)` and the lookaheads `(?=…)` and `(?!…)`, and `(?f-g)` switches flags for the rest of its group, where
   `f` and `g` are runs of the flags `i`, `s`, `d`, `m` and `x`, at least one in all and at least one after a
   `-`; `u`, `U` and every other flag are outside the fragment. `i` folds ASCII letters in literals, escapes
-  and class members, `s` lets the dot take every code point, `d` leaves it only LF, and `m` is inert where
-  the fragment admits anchors. `x` skips ASCII whitespace and `#` comments, which end before a line
+  and class members, `s` lets the dot take every code point, `d` leaves it only LF and makes LF the anchors' only
+  terminator, and `m` makes `^` and `$` line anchors. `x` skips ASCII whitespace and `#` comments, which end before a line
   terminator, LF alone under `d`, or U+0000, that is read as a literal unless it is whitespace; inside a class the
   fragment takes skipped text only before an ordinary member, never after a range's `-`;
+- `^` and `$` are anchors anywhere;
 - quantifiers are `?`, `*`, `+`, `{n}`, `{n,}` and `{n,m}` with `n ≤ m ≤ 1000`,
-  each optionally reluctant, and a possessive or stacked quantifier is outside the fragment;
-- `^` may open and `$` may close a top-level alternative, where whole-value matching makes both inert;
-  anywhere else they are outside the fragment.
+  each optionally reluctant, and a possessive or stacked quantifier, one on an anchor or a lookahead, and
+  a minimum of two or more over a group holding either are outside the fragment.
 
 The [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) runs the
 Kernel over most constructs. Those it leaves out, from negated predefined classes inside a class and escaped
@@ -98,12 +98,12 @@ private def escape? : List Char → Option (JavaClassItem × List Char)
   | c :: rest => if isAsciiPunctuation c || c == ' ' then some (.single c, rest) else none
   | [] => none
 
-/-- The inline flags in force. `m` has no field: it changes `^` and `$` only away from a nonempty value's
-edges, where the fragment admits neither, and the Kernel checks no empty value against a pattern. -/
+/-- The inline flags in force. -/
 private structure Flags where
   caseless : Bool := false
   dotAll : Bool := false
   unixLines : Bool := false
+  multiline : Bool := false
   comments : Bool := false
 
 /-- Set or clear one flag, or `none` for a letter outside the fragment. -/
@@ -112,7 +112,7 @@ private def Flags.set (flags : Flags) (on : Bool) : Char → Option Flags
   | 's' => some { flags with dotAll := on }
   | 'd' => some { flags with unixLines := on }
   | 'x' => some { flags with comments := on }
-  | 'm' => some flags
+  | 'm' => some { flags with multiline := on }
   | _ => none
 
 /-- The longest run of flag letters, its length, and the text after it. -/
@@ -275,38 +275,44 @@ private def startsQuantifier : List Char → Bool
 
 mutual
 
-/-- Alternatives separated by `|`; `topLevel` admits the inert anchors. A flag switch reaches the later
-alternatives of its group. -/
-private def alternation : Nat → Bool → Flags → List Char → Option (JavaPattern × List Char)
-  | 0, _, _, _ => none
-  | fuel + 1, topLevel, flags, chars => do
-      let (first, rest, flags) ← sequence fuel topLevel true flags chars
+/-- Alternatives separated by `|`. A flag switch reaches the later alternatives of its group. -/
+private def alternation : Nat → Flags → List Char → Option (JavaPattern × List Char)
+  | 0, _, _ => none
+  | fuel + 1, flags, chars => do
+      let (first, rest, flags) ← sequence fuel flags chars
       match rest with
       | '|' :: rest => do
-          let (others, rest) ← alternation fuel topLevel flags rest
+          let (others, rest) ← alternation fuel flags rest
           pure (.alt first others, rest)
       | rest => pure (first, rest)
 
 /-- Items up to `|`, `)` or the end, with the flags in force there. -/
-private def sequence : Nat → Bool → Bool → Flags → List Char → Option (JavaPattern × List Char × Flags)
-  | 0, _, _, _, _ => none
-  | fuel + 1, topLevel, atStart, flags, chars =>
+private def sequence : Nat → Flags → List Char → Option (JavaPattern × List Char × Flags)
+  | 0, _, _ => none
+  | fuel + 1, flags, chars =>
       let chars := skip flags chars
       match flagSwitch? flags chars with
-      | some (flags, rest) => sequence fuel topLevel atStart flags rest
+      | some (flags, rest) => sequence fuel flags rest
       | none =>
         match chars with
         | [] => some (.empty, [], flags)
         | '|' :: _ | ')' :: _ => some (.empty, chars, flags)
-        | '^' :: rest => if topLevel && atStart then sequence fuel topLevel false flags rest else none
-        | '$' :: rest =>
-            if topLevel && (rest.isEmpty || rest.head? == some '|') then some (.empty, rest, flags) else none
         | _ => do
             let (item, rest) ← quantified fuel flags chars
-            let (others, rest, flags) ← sequence fuel topLevel false flags rest
+            let (others, rest, flags) ← sequence fuel flags rest
             pure (.seq item others, rest, flags)
 
-/-- One atom with its optional quantifier. -/
+/-- Whether an anchor or a lookahead occurs anywhere in a pattern. -/
+private def holdsAssertion : JavaPattern → Bool
+  | .anchor _ | .lookahead _ _ => true
+  | .seq first second | .alt first second => holdsAssertion first || holdsAssertion second
+  | .repetition body _ _ => holdsAssertion body
+  | _ => false
+
+/-- One atom with its optional quantifier. Java quantifies an anchor or a lookahead too; the fragment
+leaves that outside. It also leaves outside a group needing two iterations that holds one: Java ends a loop
+at a zero-width iteration even below its minimum, so `(?:^|a){2}` refuses `a`, which free iteration of the
+body would take. -/
 private def quantified : Nat → Flags → List Char → Option (JavaPattern × List Char)
   | 0, _, _ => none
   | fuel + 1, flags, chars => do
@@ -315,10 +321,14 @@ private def quantified : Nat → Flags → List Char → Option (JavaPattern × 
       match quantifier? rest with
       | none => pure (body, rest)
       | some ((min, max), rest) =>
+          let zeroWidth := match body with
+            | .anchor _ | .lookahead _ _ => true
+            | _ => false
           let rest := match rest with
             | '?' :: rest => rest
             | rest => rest
-          if startsQuantifier rest then none else pure (.repetition body min max, rest)
+          if zeroWidth || (2 ≤ min && holdsAssertion body) || startsQuantifier rest then none
+          else pure (.repetition body min max, rest)
 
 private def atom : Nat → Flags → List Char → Option (JavaPattern × List Char)
   | 0, _, _ => none
@@ -330,8 +340,18 @@ private def atom : Nat → Flags → List Char → Option (JavaPattern × List C
             else if flags.unixLines then .charClass true [.single '\n']
             else .dot
           some (anyChar, rest)
+      | '^' :: rest =>
+          some (.anchor (if flags.multiline then .lineStart flags.unixLines else .inputStart), rest)
+      | '$' :: rest =>
+          some (.anchor (if flags.multiline then .lineEnd flags.unixLines else .inputEnd flags.unixLines), rest)
       | '[' :: rest => charClass? flags fuel rest
       | '(' :: '?' :: ':' :: rest => group fuel flags rest
+      | '(' :: '?' :: '=' :: rest => do
+          let (body, rest) ← group fuel flags rest
+          pure (.lookahead false body, rest)
+      | '(' :: '?' :: '!' :: rest => do
+          let (body, rest) ← group fuel flags rest
+          pure (.lookahead true body, rest)
       | '(' :: '?' :: rest => match inlineFlags? flags rest with
           | some (flags, ':' :: rest) => group fuel flags rest
           | _ => none
@@ -349,7 +369,7 @@ private def atom : Nat → Flags → List Char → Option (JavaPattern × List C
 private def group : Nat → Flags → List Char → Option (JavaPattern × List Char)
   | 0, _, _ => none
   | fuel + 1, flags, chars => do
-      let (body, rest) ← alternation fuel false flags chars
+      let (body, rest) ← alternation fuel flags chars
       match rest with
       | ')' :: rest => pure (body, rest)
       | _ => none
@@ -362,7 +382,7 @@ end JavaPatternParse
 outside it. -/
 @[no_expose] def JavaPattern.parse? (source : String) : Option JavaPattern :=
   let chars := source.toList
-  match JavaPatternParse.alternation (4 * chars.length + 4) true {} chars with
+  match JavaPatternParse.alternation (4 * chars.length + 4) {} chars with
   | some (pattern, []) => some pattern
   | _ => none
 
