@@ -149,6 +149,21 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: Number computations below a fixed root only; a String, Enumeration or Date target, a nested group, a keyed or filtered operand, a computation joining a parallel pair and the compute call's own partial behavior are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-computations-2026-11-25/), every message an authored computation's own text; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-computations-2026-11-25/MANIFEST.sha256) SHA-256 `97f4adfb8a9ef1ebca803fac7982a819e1e4cfb1edabc0b3842f027bd79a9dd6`.
 
+<a id="src-fc10b-computation-forcing"></a>
+#### On kernel 31.3.1 a computed target forbidden its operation's value rejects every document exactly under the sets covering the target and every operand, measured 2026-11-30
+
+- `trigger`: the [computation controls](#src-fc10b-partial-computations) accept some document under every set, so no Q2 verdict over a set separates a generated rule's partial gating; FC10b's `computations` request needs controls whose verdict does.
+- `producer`: as the computation controls'; 3 `:adapter:kernelProbe` requests of 82 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 3 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: the computation controls' `CScalar`, `CSum` and `CRow` without their tolerance band, so each generated rule compares by `!=`, each beside a rule requiring the target filled and one forbidding it equal to the operation: `PCScalar` over `T` and `[A] + [B]`, `PCSum` over `T` and `Sum(R*/X)`, and `PCRow` over each row's `Z` and `[X] + [Y]`, guarded by a filled `X` or `Y` and a filled `Z`, with `ReqA` and `OneR` (`FieldFilled(A) And NumberOfFilledGroups(R*) < 1`) forcing a filled row.
+- `runtime`: full validation rejects every document. Under a partial call:
+  - `PCScalar`: `A`, `B` and `T`, or the root, reject every document; `T` alone or beside `A` accepts every one, the generated rule and the forbidding rule both UNKNOWN; `A` and `B` alone accept every one, no target rule running.
+  - `PCSum`: `T` with `X`'s wildcard, or with the group, rejects every document; `T` alone or beside every row's `X` named concretely accepts every one, `Sum` taking its all-rows extent.
+  - `PCRow`: the root, or `A` beside every row column's wildcard, rejects every document; without `Y` every one is accepted; without `A` only the document without rows, `OneR` not running.
+- `tolerance`: a first run kept the computation controls' `DiffersWithToleranceRange1`, under which a target one away from the operation passes, so those models accepted documents under every set; that run is not retained.
+- `local`: Lean agreed with every row before any change; [`PartialComputationControlLocks`](../../A12Kernel/Reference/Dm/PartialComputationControlLocks.lean) locks the accepted rows and every row's partial messages by code, error pointer and type.
+- `limits`: Number computations with one alternative, no precondition or alternative choice, below a fixed root; the compute call's own partial behavior is not observed.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `e2a3716a9d5360e975561af61ea4e3ebb2fc90bc183e02db8da7d2c2f1c7d530`.
+
 <a id="src-fc10b-partial-structure"></a>
 #### On kernel 31.3.1 a partial call reports no rule on the root, a parent-relative requirement reads only its covered parent, and the root's repetition answers, measured 2026-11-25
 

@@ -1,0 +1,221 @@
+{
+ "header": {
+  "id": "CRow_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "CRow_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/B",
+        "name": "B",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/T",
+        "name": "T",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/Z",
+           "name": "Z",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/R/cZ",
+           "name": "cZ",
+           "Computation": {
+            "computedFieldRelPath": "../Z",
+            "computationAlternatives": [
+             {
+              "operation": "[X] + [Y]"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "cZ"
+             }
+            ],
+            "roundingMode": "Exact"
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/ReqZ",
+           "name": "ReqZ",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "ReqZ",
+            "errorCondition": "(FieldFilled(X) Or FieldFilled(Y)) And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "ReqZ"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/NotSumZ",
+           "name": "NotSumZ",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "NotSumZ",
+            "errorCondition": "FieldFilled(Z) And [Z] == [X] + [Y]",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotSumZ"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqA",
+        "name": "ReqA",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "ReqA",
+         "errorCondition": "FieldNotFilled(A)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqA"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/OneR",
+        "name": "OneR",
+        "Rule": {
+         "errorEntityRelPath": "../A",
+         "errorCode": "OneR",
+         "errorCondition": "FieldFilled(A) And NumberOfFilledGroups(R*) < 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "OneR"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

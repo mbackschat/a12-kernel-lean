@@ -66,4 +66,37 @@ example : controls.all fun (_, c) => (partialMessages c.model c.request c.artifa
     rows.all (fun (_, lean, kernel) => lean == kernel) && rows.any (fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 
+/-! The [computation forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/MANIFEST.sha256) require a computed target filled and forbid
+it equal to the operation, beside the computation's own generated rule, which forbids the opposite, so a set
+covering the target and every operand rejects every document and one leaving an operand uncovered accepts one:
+`PCScalar` over `[A] + [B]`, `PCSum` over `Sum(R*/X)`, and `PCRow` over each row's `[X] + [Y]`, a filled row
+forced by a group count ([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-computation-forcing)). -/
+
+private def computationForcing : List (String × Capture) := [
+  ("PCRow",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/PCRow.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/request-PCRow.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/artifact-PCRow.json" }),
+  ("PCScalar",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/PCScalar.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/request-PCScalar.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/artifact-PCScalar.json" }),
+  ("PCSum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/PCSum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/request-PCSum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-computation-forcing-2026-11-30/artifact-PCSum.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every forcing row, and exactly these rows pass. -/
+example : computationForcing.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("PCRow", ["a-noY", "ok-noY", "off-noY", "z0-noY", "y-noY", "a-noA"]),
+    ("PCScalar", ["t1-at", "abt-at", "abt4-at", "t0-at", "t1-t", "abt-t", "abt4-t", "t0-t", "none-ab", "t1-ab", "abt-ab", "abt4-ab", "ab-ab", "t0-ab"]),
+    ("PCSum", ["t3-tc", "one-tc", "two-tc", "t0-tc", "t3-t", "one-t", "two-t", "t0-t"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Every forcing row's partial messages agree with the Kernel's by code, error pointer and type. -/
+example : computationForcing.all fun (_, c) => (partialMessages c.model c.request c.artifact).any fun rows =>
+    rows.all fun (_, lean, kernel) => lean == kernel := by
+  native_decide
+
 end A12Kernel.Dm.PartialComputationControlLocks

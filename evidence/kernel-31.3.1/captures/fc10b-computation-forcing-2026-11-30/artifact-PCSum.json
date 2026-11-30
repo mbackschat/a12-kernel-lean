@@ -1,0 +1,1681 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "PCSum.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none-tw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            },
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            },
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "t3-tw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "one-tw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "two-tw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "t0-tw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "rowsOnly-tw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-tc",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "t3-tc",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "one-tc",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "two-tc",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "t0-tc",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "rowsOnly-tc",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "t3-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "one-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "two-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "t0-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "rowsOnly-t",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-group",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            },
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            },
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "t3-group",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cS",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "one-group",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "two-group",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "t0-group",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "NotSum",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ],
+              "fillToFix" : [
+                "/P[1]/R[0]/X",
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "rowsOnly-group",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqT",
+              "field" : "P/T",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/T"
+              ],
+              "fillToFix" : [
+                "P/T"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

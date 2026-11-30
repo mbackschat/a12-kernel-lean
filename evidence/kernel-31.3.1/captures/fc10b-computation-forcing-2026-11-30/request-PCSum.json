@@ -1,0 +1,563 @@
+{
+ "model": "PCSum.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none-tw",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "t3-tw",
+   "documentInline": {
+    "P": {
+     "T": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "one-tw",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "two-tw",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "t0-tw",
+   "documentInline": {
+    "P": {
+     "T": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "rowsOnly-tw",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X"
+    }
+   ]
+  },
+  {
+   "name": "none-tc",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "t3-tc",
+   "documentInline": {
+    "P": {
+     "T": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one-tc",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-tc",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "t0-tc",
+   "documentInline": {
+    "P": {
+     "T": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rowsOnly-tc",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/R/X",
+     "reps": [
+      1,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-t",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "t3-t",
+   "documentInline": {
+    "P": {
+     "T": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "one-t",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "two-t",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "t0-t",
+   "documentInline": {
+    "P": {
+     "T": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "rowsOnly-t",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    }
+   ]
+  },
+  {
+   "name": "none-group",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "t3-group",
+   "documentInline": {
+    "P": {
+     "T": 3
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "one-group",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 3
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "two-group",
+   "documentInline": {
+    "P": {
+     "T": 3,
+     "R": [
+      {
+       "X": 1
+      },
+      {
+       "X": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "t0-group",
+   "documentInline": {
+    "P": {
+     "T": 0
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  },
+  {
+   "name": "rowsOnly-group",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "X": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/T"
+    },
+    {
+     "path": "/P/R"
+    }
+   ]
+  }
+ ]
+}
