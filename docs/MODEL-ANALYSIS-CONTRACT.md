@@ -996,6 +996,27 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: both captures, locked by [`PartialExtentControlLocks`](../A12Kernel/Reference/Dm/PartialExtentControlLocks.lean), which judges each row through the prepared partial call.
 
+<a id="fc10b-keyed"></a>
+## FC10b partial keyed reads: `test-data-v35`
+
+- `profile`: `test-data-v35` is `test-data-v34`, [FC10b partial extents](#fc10b-extents)' profile, with a partial call admitting the index nomination and keyed reads `admitted` lists. Every other refusal stays, and a call `test-data-v34` answers keeps its answer.
+  - `numbering`: should this request be sent before an earlier-numbered request lands, or another request take this number first, this profile takes the next free number and builds on the profile before it: every `test-data-v34` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v35` the next free number.
+- `admitted`: under a partial call, in a model that FC10's `fragment` and FC10b `extents`' `operands` otherwise admit, whose only index nomination is a String field written by its name, with no `sValue`, of a repeatable group `R` of finite capacity directly below a non-repeatable root:
+  - the index's generated checks, `mandatoryField` at a covered empty key and `uniqueIndex` at covered duplicates, as [spec/10 §5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) and [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique) state for a partial call;
+  - in a rule declared in the root and reporting on a root field, a keyed read of a direct field of `R` keyed by a String literal or by an unstarred root String field, `[R/F For k]`, `FieldFilled(R/F For k)` or `FieldNotFilled(R/F For k)`, and `GroupFilled(R For k)` or `GroupNotFilled(R For k)`, each read as [spec/10 §5.5](../spec/10-validation-and-polarity.md#55-a-selection-that-resolves-to-no-row) states: the key looked up among covered index cells only, a match decided where the selected row's key and target are covered, a selection matching no row decided only under wildcards of the index column and the target, or the group, and `GroupFilled` of the keyed group decided from the key column.
+
+  `test-data-v34` refuses each such call under `partialOutsideFragment` with the detail `field <index path>`, the index's partial check preceding every other.
+- `index detail`: where the index refusal stays, its `field` detail names the nominated field as [spec/01](../spec/01-data-model.md#index-and-sort-nomination-admission) resolves the nomination, the group's own field: a path-spelled `R/K` in `R` reads `/P/R/K`, where `test-data-v34` writes `/P/R/R/K`.
+- `measured`: the [keyed](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed), [touched-row](sources/fc10b-partial-probes.md#src-fc10b-partial-touched-rows), [keyed-remaining](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-remaining) and [keyed-group](sources/fc10b-partial-probes.md#src-fc10b-partial-keyed-groups) controls, and the [keyed](sources/fc10b-partial-probes.md#src-fc10b-keyed-forcing) and [index](sources/fc10b-partial-probes.md#src-fc10b-index-forcing) forcing controls: `Rows` of capacity two keyed by String `K` below a root `P`, every forcing key filled and unique but in `GUniq`. Another capacity or target kind, a key field other than a String, and several keyed reads in one rule are assumed alike, **unverified**.
+- `refused`: these keep `partialOutsideFragment`, every refusal earlier in the order preceding it:
+  - an index nomination of another kind, with an `sValue` or written as a path, on a fixed group, a repeatable root or a group not directly below the root, or beside another nomination, each with the `index detail` above;
+  - a keyed read in a rule declared in or reporting on a field of a repeatable group, a keyed read over a nested group (a selected list), a keyed count or aggregate, a keyed read in a filter, and a semantic-index read;
+  - every other construct FC10's and FC10b `extents`' `refused` lists, the other [FC10b](PLAN.md#q2-full-coverage-programme) requests' own.
+- `wire`: unchanged; a witness replays through `validatePart` with its set, as FC10 states, and a message's pointers are written as [FC3c keyed reads](#fc3c-keyed-reads)' `pointers` writes them.
+- `constraints`: the index declaration is one removable constraint, as [FC3](#fc3-index-fields)'s, removed by writing its group without `indexFieldName`; every removal in the index forcing capture passes the 31.3.1 model check, as its `model-check.json` records, and leaves a model this profile admits, so no constraint is fixed by admission.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: the six captures, locked by [`PartialKeyedControlLocks`](../A12Kernel/Reference/Dm/PartialKeyedControlLocks.lean), which judges each row through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
@@ -1071,7 +1092,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
-| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34` | FC10b |
+| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35` | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | none yet |
 | reader differences | refused | none yet |
