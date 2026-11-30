@@ -62,6 +62,17 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one String index without an `sValue`, keys always filled and unique; the index default, an Enumeration index, a semantic-index read, a selected list and a nested or repeatable-root index are not forced here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `e0b636efbff9b36d8d2172ee13c6ea3ef2d9eac61b23d27db457e3d4372ea232`.
 
+<a id="src-fc10b-index-forcing"></a>
+#### On kernel 31.3.1 an index's generated checks reject every document of a model forcing two equal keys under a set covering the group, measured 2026-11-30
+
+- `trigger`: the [keyed forcing controls](#src-fc10b-keyed-forcing) keep every key filled and unique, so no generated index check decides their verdict; FC10b's `keyed` request admits index nominations under a partial call, whose generated checks need a control whose verdict they decide.
+- `producer`: as the keyed controls'; 5 `:adapter:kernelProbe` requests of 90 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 5 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: the keyed controls' root and `Rows` of capacity two indexed by String `K`, with `ReqV` requiring `V`, `Two` (`FieldFilled(V) And NumberOfFilledGroups(Rows*) < 2`) and, in `Rows` reporting on `K`, `KB` (`FieldFilled(K) And [K] != "B"`), as `GUniq`, and each single removal, the index declaration's included; nine documents under the group's set and under both rows named as groups.
+- `runtime`: `GUniq` rejects every document under full validation and both sets: no or one row draws `Two`, a key other than `B` draws `KB`, two `B` keys draw two `uniqueIndex` findings, an empty key `mandatoryField`, and no `V` `ReqV`. Without the index, two `B` keys, two empty keys, or an empty key beside `B`, are accepted; without `KB`, keys `B` and `C` or `A` and `B`; without `Two`, no or one row; without `ReqV`, one `B` row and no `V`.
+- `local`: Lean agreed with every row before any change; [`PartialKeyedControlLocks`](../../A12Kernel/Reference/Dm/PartialKeyedControlLocks.lean) locks every row's acceptance and partial messages by code, error pointer and type.
+- `limits`: only sets covering every key; a set leaving a key uncovered, the index default and an Enumeration index are not forced here, and `Two`'s group count takes its extent from FC10b's `extents`.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `6953e2aad1a3b9a22553efe670b592e8fbc3538eac3707fe6e19f4eec99bdf3c`.
+
 <a id="src-fc10b-partial-touched-rows"></a>
 #### On kernel 31.3.1 a partial call judges an index default's lone row per parent over the rows it touches, a nested group's field touching its row, measured 2026-11-25
 

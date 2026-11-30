@@ -333,4 +333,47 @@ example : keyedForcing.all fun (_, c) =>
     (SampleAcceptanceCapture.agreed c.model c.request c.artifact).any (·.all fun (messageFree, _) => !messageFree) := by
   native_decide
 
+/-! The [index forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/MANIFEST.sha256) force two `Rows` rows (`Two`), each filled key
+`B` (`KB`) and `V` (`ReqV`), so under a set covering the group, or both rows named as groups, the index's
+generated checks reject every document: two `B` keys draw `uniqueIndex`, an empty key `mandatoryField`. Each
+single removal, the index declaration's included, accepts a listed document
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-index-forcing)). -/
+
+private def indexForcing : List (String × Capture) := [
+  ("GUniq",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/GUniq.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/request-GUniq.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/artifact-GUniq.json" }),
+  ("GUniq-noIndex",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/GUniq-noIndex.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/request-GUniq-noIndex.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/artifact-GUniq-noIndex.json" }),
+  ("GUniq-noKB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/GUniq-noKB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/request-GUniq-noKB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/artifact-GUniq-noKB.json" }),
+  ("GUniq-noReqV",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/GUniq-noReqV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/request-GUniq-noReqV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/artifact-GUniq-noReqV.json" }),
+  ("GUniq-noTwo",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/GUniq-noTwo.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/request-GUniq-noTwo.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-index-forcing-2026-11-30/artifact-GUniq-noTwo.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every index forcing row, and exactly these rows pass. -/
+example : indexForcing.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("GUniq", []),
+    ("GUniq-noIndex", ["bb-g", "empty2-g", "eb-g", "bb-rg", "empty2-rg", "eb-rg"]),
+    ("GUniq-noKB", ["bc-g", "ab-g", "bc-rg", "ab-rg"]),
+    ("GUniq-noReqV", ["noVb-g", "noVb-rg"]),
+    ("GUniq-noTwo", ["none-g", "b-g", "none-rg", "b-rg"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Every index forcing row's partial messages agree with the Kernel's by code, error pointer and type. -/
+example : indexForcing.all fun (_, c) => (partialMessages c.model c.request c.artifact).any fun rows =>
+    rows.all fun (_, lean, kernel) => lean == kernel := by
+  native_decide
+
 end A12Kernel.Dm.PartialKeyedControlLocks
