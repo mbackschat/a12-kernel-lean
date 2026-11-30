@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q2's fillability calls, `model detect-contradictions` with any `--field` or `--group` goal, answer under a new profile `test-data-v33`, defined by [FC4b nested fillability goals](../MODEL-ANALYSIS-CONTRACT.md#fc4b-goals): a call without a relevant selection over a model an FC4b request newly admits, which each FC4b request keeps under `nestedRepetition`, and a `--group` goal naming FC4's inner group, which `test-data-v32` rejects with a usage error, each answered as field fillability and FC11 answer a call. A call with a relevant selection over such a model keeps `nestedRepetition`; Q3 keeps refusing every nested model.
+The owner, as a12-dmkits' owner, lets Q2's fillability calls, `model detect-contradictions` with any `--field` or `--group` goal, answer under a new profile `test-data-v33`, defined by [FC4b nested fillability goals](../MODEL-ANALYSIS-CONTRACT.md#fc4b-goals): a call without a relevant selection over a model an FC4b request newly admits, which each FC4b request keeps under `nestedRepetition`, or under `relativeRequiredness` as FC4b `filters` keeps it, and a `--group` goal naming FC4's inner group, which `test-data-v32` rejects with a usage error, each answered as field fillability and FC11 answer a call. A call with a relevant selection over such a model keeps `nestedRepetition`; Q3 keeps refusing every nested model.
 
 The work builds on [FC4b `filters`](FC4B-FILTERS-UPSTREAM-PROPOSAL.md)' `test-data-v32` and the FC4b requests before it, whose models it asks goals of: it starts from the revision that lands the newest profile, and at least `filters`' `test-data-v32`; should another request take either number first, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
 
@@ -21,14 +21,14 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the pointers deciding where this is shorter:
 - A goal over an entity below repeatable levels counts it starred at every level, from the non-repeatable root, so it is met by a document holding the entity below any outer row.
 - FC4's inner group is a `--group` goal like any other group.
-- A fillability call with a relevant selection over an FC4b model keeps `nestedRepetition`; every other usage error stays.
+- A fillability call with a relevant selection over an FC4b model keeps its refusal, `nestedRepetition` or `relativeRequiredness`; every other usage error stays.
 - Measured: only the goal capture's two- and three-level models, as the contract's `measured` states; every other new call is assumed alike, **unverified**.
 
 ## Responsibilities
 
 - **a12-dmkits** builds each goal rule as the contract's `goals` spells it and answers the goal model as field fillability does; how it represents them is its choice. Where its interpreter's account differs from the capture, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
 - **Admission.**
-  - `token`: The `nestedRepetition` token stays for a call the contract's `refused` keeps; no token is added. A call is new exactly as the contract's `new` defines it.
+  - `token`: The `nestedRepetition` and `relativeRequiredness` tokens stay for a call the contract's `refused` keeps; no token is added. A call is new exactly as the contract's `new` defines it.
   - `usage`: the usage error rejecting FC4's inner group as a `--group` goal retires; every other usage error stays where and when it raises it.
 - **Rows and samples** follow [FC4b nested topology](../MODEL-ANALYSIS-CONTRACT.md#fc4b-topology)' `rows`; a result's spelling is otherwise `test-data-v32`'s.
 - **Constraints.** A goal rule is fixed in its explanation and never a member, as field fillability states; every other member kind is the call's model's.
@@ -38,7 +38,7 @@ In short, the pointers deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every new call, which `test-data-v32` answers with `nestedRepetition` or rejects with the inner-group usage error, now answered, or answered by the first refusal later in the order.
+    - every new call, which `test-data-v32` answers with `nestedRepetition` or `relativeRequiredness` or rejects with the inner-group usage error, now answered, or answered by the first refusal later in the order.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v32` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -79,7 +79,7 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - each input whose answer an interpreter correction changes, with its correction, as `unchanged` requires;
 - the admission tests, each with its test name:
   - one new call over a model of each earlier FC4b request, `topology`, `nominations`, `keyed reads`, `computations` and `filters`, answered;
-  - a call with a relevant selection over an FC4b model, drawing `nestedRepetition`;
+  - a call with a relevant selection over an FC4b model, drawing its kept refusal;
   - a usage error raised while a goal is built, still raised before every refusal;
   - Q3 over a nested model, still refused;
 - a public API change as an observation;
