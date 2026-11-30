@@ -23,7 +23,7 @@ In short, the pointers deciding where this is shorter:
 - `all-rows` (`Sum`, `NumberOfFilledFields`): decided only when every retained pattern wildcards the row level; naming every row concretely leaves it UNKNOWN.
 - `declared slots` (`NumberOfValueInFields`): decided when the set covers every declared slot, concretely or by wildcard, absent rows included.
 - `per slot` (`AtLeastOneFieldFilled`, `NoFieldFilled`): each slot asked alone; a covered filled cell decides either quantifier, and an answer needing every slot needs every slot decided.
-- `ordered prefix` (`FirstFilledValue`): UNKNOWN when an uncovered slot is reached before any filled one, an all-empty scan included.
+- `ordered prefix` (`FirstFilledValue`): UNKNOWN when an uncovered slot is reached before any covered filled one, an all-empty scan included.
 - `complete cross-product` (`SumOfProducts`): each operand's declared slots covered.
 - `group-count walk` (`NumberOfFilledGroups`): spec/10 §5.6's steps; it needs every member of each instance covered, so one column's wildcard leaves it UNKNOWN even beside a covered filled member.
 - `group relevance` (`GroupFilled`, `GroupNotFilled`): spec/10 §5.6; a covered filled member decides both, and absence needs the whole group covered.
@@ -32,7 +32,7 @@ In short, the pointers deciding where this is shorter:
 ## Responsibilities
 
 - **a12-dmkits** encodes each admitted operand's extent over the call's set and its cells under FC10's account; how it represents them is its choice. Where its interpreter's account differs from the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** `partialOutsideFragment` stays for every construct the contract's `refused` keeps, its detail as the contract's `refused` states; no token is added. A rule is newly admitted exactly when the contract's `operands` admits it; this proposal restates none of its conditions.
+- **Admission.** The one admission change is the contract's `refused` delta: a rule its `operands` admits is no longer refused, and every other input keeps `test-data-v33`'s outcome and detail as that profile's mechanism writes them; no token is added. A rule is newly admitted exactly when the contract's `operands` admits it; this proposal restates none of its conditions.
 - **Profile and bytes.** `test-data-v34` replaces `test-data-v33`, which retires, and `test-data-v34-with-smt2` replaces `test-data-v33-with-smt2`. Should this request land before an earlier-numbered one, or another request take this number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v33` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v34` the next free number.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v34`;
@@ -85,10 +85,12 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
 
    No gate-1 answer need separate these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - `declared slots` decided by covering the rows a document holds, leaving a declared slot beyond them uncovered;
-   - `ordered prefix` with its extent check removed, an absent uncovered slot read as empty, and `complete cross-product` decided by one operand's wildcard, its other operand's uncovered cells still read as UNKNOWN;
-   - another capacity, field kind or root field, and three or more admitted operands in one rule;
-   - every shape the contract's `refused` keeps, each with the detail the existing mechanism writes, and a call whose `test-data-v33` refusal named a newly admitted rule now naming a later refused rule or answered;
+   - `ordered prefix` with its extent check removed, that is, an absent uncovered slot read as empty;
+   - `complete cross-product` decided by one operand's wildcard, its other operand's uncovered cells still read as UNKNOWN;
+   - shapes the contract's `refused` illustrates, each keeping `test-data-v33`'s outcome and detail, and a call whose `test-data-v33` refusal named a newly admitted rule now naming a later refused rule or answered;
    - `group-count walk` decided by a covered filled member.
+
+   Beside these, the handback names an admission test of another capacity, field kind or root field, of three or more admitted operands in one rule, and of Q1's `detect-dead-rules` with a relevant set over a newly admitted rule.
 
 ## Handback
 
