@@ -58,6 +58,7 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `gate`: `dmtool model check` admits the three models with no diagnostic, as the capture's `model-check.json` records.
 - `local`: [`NestedComputationSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedComputationSampleControlLocks.lean) agrees with every row's codes and locks each model's accepted rows.
 - `limits`: every document holds a filled `K` in each `O` row.
+- `NCSum bounds`: `NCSum` without `N`'s `minValue`, and without its `maxValue`, each pass `dmtool model check` with no diagnostic, model-checked only, run with no document; [models and check](../../evidence/kernel-31.3.1/captures/fc4b-computation-nsum-bounds-2026-11-30/), [manifest](../../evidence/kernel-31.3.1/captures/fc4b-computation-nsum-bounds-2026-11-30/MANIFEST.sha256) SHA-256 `cb1b6c64ad25d83af3c6a3810de8ebe7bac70ee122836dc3ced867a0cd5fd630`.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/MANIFEST.sha256) SHA-256 `71116bdd2bf704d312e4f001d185eb650eba7f42ea6b1d493bf40ee7be2e9c1d`.
 
 <a id="src-fc4b-computation-empty-key"></a>
