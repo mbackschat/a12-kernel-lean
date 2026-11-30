@@ -6,9 +6,9 @@
 
 The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to a table that reads the keyed partner of a `repeatable siblings` pair, as [FC1b `joins`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-joins) bounds it: in a model holding such a pair with two String or two Enumeration keys, a target directly in one sibling whose table, or a computed operand's table, transitively, reads unstarred a field directly in the other sibling, in a precondition or an operation.
 
-Read at a12-dmkits `98c2c3e47`, not executed, Q3 now refuses each such target under `computationConstruct` with the detail `<target>: outside-row read <path>`. That refusal retires for the reads the contract admits; every other unstarred read of another repeatable scope keeps it. A computation beside the pair stays refused in Q1 and Q2 under `indexRoles`. A shape the Kernel model check refuses keeps that refusal. Every other refusal stays as Q3 draws it after the requests the starting revision lands.
+Q3 now refuses such a model as a whole under `indexRoles`, with no detail, as FC3c second index nominations' `refused` states; that refusal retires for a pair of two String or two Enumeration keys, as the contract's `pair` states, the model's authored rules constraining nothing and a keyed read keeping `indexRoles`. Once the model is admitted, read at a12-dmkits `98c2c3e47`, not executed, Q3 refuses each such target under `computationConstruct` with the detail `<target>: outside-row read <path>`; that refusal retires for the reads the contract's `joins` admits, and every other unstarred read of another repeatable scope keeps it, a partner read inside a scope a star reopens among them. A computation beside the pair stays refused in Q1 and Q2 under `indexRoles`. A shape the Kernel model check refuses keeps that refusal. Every other refusal stays as Q3 draws it after the requests the starting revision lands.
 
-The work starts from a revision that lands FC3c's `second` and first `joins` requests, which it does at `4e5ce74a8`'s accepted checkpoint, and every Q3 request sent before this one. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
+The work starts from a revision that lands FC3c's `second` and first `joins` requests, as a12-dmkits `67a76aad05b6d7bf364b5cfaa24b104725f61594` does, and every Q3 request sent before this one. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -36,7 +36,7 @@ The pointers decide where this summary is shorter.
 
 ## Versioned bytes of a result
 
-Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. A newly admitted target's result has Q3's per-target layout, its witness naming the row as FC1's `rows` states. Nothing else changes, the generator's own results and their `profile` included.
+Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. A newly admitted model's result has Q3's per-target layout, each target answered or refused as the contract states, where it was refused as a whole; a newly admitted target's witness names the row as FC1's `rows` states. For every other input Q3 answers at the revision this work starts from, every byte stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version) and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction. The generator's own results and their `profile` do not change.
 
 ## Acceptance gates
 
@@ -58,19 +58,20 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 2. **Witness agreement.** Every witness of gate 1 shows its claim under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `compute` at the same clock, under kernel 31.3.1, both strategies agreeing.
 3. **Interpreter agreement.** The interpreter's computed outcomes, formal-error channel and validation codes equal the Kernel's on every row of the [join capture](../../evidence/kernel-31.3.1/captures/fc1b-table-joins-2026-11-29), `QJoin`'s 41 and `QJoinE`'s nine, read from this repository at the pinned revision. Equality is required.
 4. **Seeded mutations.** Each mutant below is planted in the generator's admission or encoding, with the replay unchanged, and is killed by a control answer. A kill is any answer other than the expected one, a refusal and `replayRejected` included. The list is closed: it is this gate's whole denominator.
-   - The request's admission still refused: killed by every gate 1 target that reads the partner, `JOwnT` excepted.
+   - The model-level admission still refused: killed by every gate 1 target, `JOwnT` included.
+   - The per-target partner read still refused, the model admitted: killed by every gate 1 target that reads the partner, `JOwnT` excepted.
    - A row without a partner reading the partner's Number as unknown rather than 0: killed by `JEmptyT`'s `gap`, which then holds, both alternatives falling through.
    - A row without a partner reading `FieldFilled` and `FieldNotFilled` of a partner field as holding neither way: killed by `JFillT`'s `gap`, which then holds.
    - A reached poisoned partner cell read as empty: killed by `JPoisonT`'s `aborts`.
    - Enumeration keys never pairing: killed by `QJoinE`'s `JGapT` `guarded`, every row then lacking a partner whose `Y` exceeds 0.
 
-   These survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its encoding test, or reports it unkilled: a partner read selecting the partner row in the target row's slot rather than by key, since every answer holds on a matched pair in one slot; a row without a partner computing nothing, since every answer also holds on a matched row; and a poisoned partner aborting every row's scan in the document, since every answer also holds on a one-row document.
+   These may survive every gate 1 answer, each assumed alike, **unverified**; the handback names each by its encoding test, or reports it unkilled: a partner read selecting the partner row in the target row's slot rather than by key, since every answer holds on a matched pair in one slot; a row without a partner computing nothing, since every answer also holds on a matched row; and a poisoned partner aborting every row's scan in the document, since every answer also holds on a one-row document.
 
    Beyond the list, each assumed alike, **unverified**, as the contract's `measured` states: a table in `P` reading `R`, a partner read under another operator or of another field kind, more slots, and a computed operand in the partner reading the target's sibling.
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. A gate or test expecting the refusal this request retires moves to an unstarred read of a repeatable group by a target outside the pair, which stays refused, and the handback lists each. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. A gate or test expecting a refusal this request retires moves to a shape that keeps it, and the handback lists each: a whole-model `indexRoles` expectation over a String or Enumeration pair to a pair of Number keys, and a per-target expectation to an unstarred read of a repeatable group by a target outside the pair. It reports:
 - per control target, each answer and its witness;
 - the mutation kill table, and the encoding tests of the survivors;
 - the list of constructs refused for want of interpreter support;
