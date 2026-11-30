@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q2's fillability calls, `model detect-contradictions` with any `--field` or `--group` goal, answer under a new profile `test-data-v33`, defined by [FC4b nested fillability goals](../MODEL-ANALYSIS-CONTRACT.md#fc4b-goals): a call without a relevant selection over a model an FC4b request newly admits, which each FC4b request keeps under `nestedRepetition`, or under `relativeRequiredness` as FC4b `filters` keeps it, and a `--group` goal naming FC4's inner group, which `test-data-v32` rejects with a usage error, each answered as field fillability and FC11 answer a call. A call with a relevant selection over such a model keeps `nestedRepetition`; Q3 keeps refusing every nested model.
+The owner, as a12-dmkits' owner, lets Q2's fillability calls, `model detect-contradictions` with any `--field` or `--group` goal, answer under a new profile `test-data-v33`, defined by [FC4b nested fillability goals](../MODEL-ANALYSIS-CONTRACT.md#fc4b-goals): a call without a relevant selection over a model an FC4b request newly admits, which each FC4b request keeps under `nestedRepetition`, or under `relativeRequiredness` as FC4b `filters` keeps it, and a `--group` goal naming a repeatable group whose parent is a repeatable group directly below a non-repeatable root, FC4's inner group among them, which `test-data-v32` rejects with a usage error, each answered as field fillability and FC11 answer a call. A call with a relevant selection over such a model keeps the refusal `test-data-v32` writes, `nestedRepetition` or `relativeRequiredness`; Q3 keeps refusing every nested model.
 
 The work builds on [FC4b `filters`](FC4B-FILTERS-UPSTREAM-PROPOSAL.md)' `test-data-v32` and the FC4b requests before it, whose models it asks goals of: it starts from the revision that lands the newest profile, and at least `filters`' `test-data-v32`; should another request take either number first, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
 
@@ -19,8 +19,8 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Separating controls | the [goal checkpoint](../sources/fc4b-nested-probes.md#src-fc4b-goal-controls) and its [capture](../../evidence/kernel-31.3.1/captures/fc4b-goal-controls-2026-11-20) | [`NestedGoalSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedGoalSampleControlLocks.lean) |
 
 In short, the pointers deciding where this is shorter:
-- A goal over an entity below repeatable levels counts it starred at every level, from the non-repeatable root, so it is met by a document holding the entity below any outer row.
-- FC4's inner group is a `--group` goal like any other group.
+- A goal over an entity below repeatable levels counts it starred at every level, from the root holding it, so it is met by a document holding the entity below any outer row; a field goal is spelled relative and a group goal absolute, as the generator's field and FC11 group goals spell them.
+- A group whose parent repeats directly below the root, FC4's inner group among them, is a `--group` goal like any other group.
 - A fillability call with a relevant selection over an FC4b model keeps its refusal, `nestedRepetition` or `relativeRequiredness`; every other usage error stays.
 - Measured: only the goal capture's two- and three-level models, as the contract's `measured` states; every other new call is assumed alike, **unverified**.
 
@@ -38,7 +38,8 @@ In short, the pointers deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every new call, which `test-data-v32` answers with `nestedRepetition` or `relativeRequiredness` or rejects with the inner-group usage error, now answered, or answered by the first refusal later in the order.
+    - the `--group` option's description, which drops its clause excluding the inner two-level group;
+    - every new call, which `test-data-v32` answers with `nestedRepetition` or `relativeRequiredness` or rejects with the inner-group usage error, now answered, or answered by the first refusal later in the order, as the contract's `new` states.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v32` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -47,7 +48,7 @@ In short, the pointers deciding where this is shorter:
 
 ## Acceptance gates
 
-1. **Controls.** For the calls the table names over the models of the [goal capture](../../evidence/kernel-31.3.1/captures/fc4b-goal-controls-2026-11-20), at the clock `2026-11-14T23:30:00.700Z`, under both acceptance relations, with `--max-rows` at its default: `NGTwo` is the captured model, and `NGThree` the captured `NGThree-gE` without its goal rule `/P/GoalE`. Each call's model answers `verifiedSat`. A witness is any accepted document; the table names what a witness must hold where it is forced.
+1. **Controls.** For the calls the table names over the models of the [goal capture](../../evidence/kernel-31.3.1/captures/fc4b-goal-controls-2026-11-20), at the clock `2026-11-14T23:30:00.700Z`, under both acceptance relations, with `--max-rows` at its default: `NGTwo` is the captured model, and `NGThree` the [derived model](../../evidence/kernel-31.3.1/captures/fc4b-goal-derived-2026-11-30/NGThree.json), the captured `NGThree-gE` without its goal rule `/P/GoalE`, its header unchanged, which the 31.3.1 model check admits. Each call's model answers `verifiedSat`. A witness is any accepted document; the table names what a witness must hold where it is forced.
 
    | Call | Goal model's answer |
    |---|---|
@@ -55,16 +56,18 @@ In short, the pointers deciding where this is shorter:
    | `NGTwo`, `--group /P/O/I` | `verifiedSat`, its witness two `O` rows, the first holding no `I` row and the second at least one |
    | `NGTwo`, `--field /P/O/I/V` | `solverReportedUnsatWithinBounds`, a verified explanation whose one member is the rule `/P/O/I/NoV`, the goal rule fixed |
    | `NGThree`, `--field /P/O/I/J/E` | `verifiedSat`, its witness `E` filled below `O[2]/I[2]` and nowhere else |
+   | `NGThree`, `--group /P/O/I` | `verifiedSat`, its witness holding an `I` row |
+   | `NGTwo-gV-noNoV`, `model generate-test-data` | `verifiedSat`, the `V` goal model without `NoV` |
 
-   In `NGTwo` `TSecond` forbids `T` and `ISecond` an `I` row in the first `O` row, `ENeedT` asks a filled `E`'s own `O` row to hold `T`, and `NoV` forbids `V`. In `NGThree` `EDeep` forbids `E` below any but the second `I` row of the second `O` row. The `V` goal model without `NoV`, the captured `NGTwo-gV-noNoV`, accepts `vSecond`, so `NoV` is necessary; it answers `verifiedSat` under `model generate-test-data` under both relations. The explanation's irreducibility is verified on the generator's own reduced models.
-2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted by its goal model under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
+   In `NGTwo` `TSecond` forbids `T` and `ISecond` an `I` row in the first `O` row, `ENeedT` asks a filled `E`'s own `O` row to hold `T`, which rests on FC4's measured binding of the firing `O` row since no captured row fires `ENeedT`, and `NoV` forbids `V`. In `NGThree` `EDeep` forbids `E` below any but the second `I` row of the second `O` row. The `V` goal model without `NoV`, the captured `NGTwo-gV-noNoV`, accepts `vSecond`, so `NoV` is necessary, as the table's last row asks under both relations. The explanation's irreducibility is verified on the generator's own reduced models.
+2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted by the model it answers: a call model's own witness by the call's model, a goal witness by the generator's goal model, which in an unmutated build holds the goal the contract's `goals` spells, an explanation removal's witness by the generator's reduced model it was found for, and `NGTwo-gV-noNoV`'s by that model, each under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
 3. **Interpreter agreement.** Read the goal capture's 38 rows of its seven models from this repository at the pinned revision. On each row the interpreter's messages equal the Kernel's in code, multiplicity, the message's `field` address and its referenced fields as a multiset of addresses, compared in the capture's notation; fill-to-fix lists are not compared.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's admission, goal construction or explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, a usage error, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a new call still refused: killed by every call.
-   - Usage: FC4's inner group still rejected as a `--group` goal: killed by `NGTwo`'s `--group /P/O/I`.
-   - Goal construction: the outer level left unstarred, so the goal iterates the `O` rows and asks the entity below each: killed by `NGTwo`'s `--field /P/O/I/E`, then `solverReportedUnsatWithinBounds`.
-   - Goal construction: the outer level read at its first row: killed by `NGTwo`'s `--field /P/O/I/E`, then `solverReportedUnsatWithinBounds`.
-   - Goal construction: a middle level of three read at its first row: killed by `NGThree`'s `--field /P/O/I/J/E`, then `solverReportedUnsatWithinBounds`.
+   - Usage: a group whose parent repeats directly below the root still rejected as a `--group` goal: killed by `NGTwo`'s `--group /P/O/I` and `NGThree`'s `--group /P/O/I`.
+   - Goal construction: the outer level left unstarred, so the goal iterates the `O` rows and asks the entity below each: killed by `NGTwo`'s `--field /P/O/I/E`, then `solverReportedUnsatWithinBounds` or a refusal, **unverified** which.
+   - Goal construction: the inner level left unstarred, `O*/I/E`: killed by `NGTwo`'s `--field /P/O/I/E`, then a refusal, the model check refusing an unstarred read of a repeatable level from outside it (spec/07 §4.1).
+   - Goal construction: of three levels, the outer two left unstarred, `O/I/J*/E`: killed by `NGThree`'s `--field /P/O/I/J/E`, then `solverReportedUnsatWithinBounds` or a refusal, **unverified** which.
    - Explanation's constraint classification: the goal rule classified as removable, or `NoV` as fixed: killed by `NGTwo`'s `--field /P/O/I/V` explanation.
 
    No gate-1 answer need separate these, and gate 2 catches a mutant here only if it changes a witness; the handback names a goal-construction or admission test of each, with a refused and an admitted input where it is admission:
