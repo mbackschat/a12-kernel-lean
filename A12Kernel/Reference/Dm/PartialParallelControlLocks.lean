@@ -51,4 +51,26 @@ example : controls.all fun (_, c) => (partialMessages c.model c.request c.artifa
     rows.all (fun (_, lean, kernel) => lean == kernel) && rows.any (fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 
+/-! The [parallel forcing control](../../../evidence/kernel-31.3.1/captures/fc10b-parallel-forcing-2026-11-30/MANIFEST.sha256) `PFJoin` forces a `Demand` row (`OneD`), its
+`Head` (`HeadReq`) and `V` (`ReqV`), beside the parallel rule `FieldFilled(Demand/Head) And` a read of
+`Supply/Head` true wherever decided, so a set covering both groups' keys and targets rejects every document and one
+leaving `Supply`'s side or `Demand`'s key uncovered accepts one
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-parallel-forcing)). -/
+
+private def parallelForcing : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-parallel-forcing-2026-11-30/PFJoin.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-parallel-forcing-2026-11-30/request-PFJoin.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-parallel-forcing-2026-11-30/artifact-PFJoin.json" }
+
+/-- Lean's partial acceptance agrees with the Kernel's on every row, and exactly these rows pass. -/
+example : acceptedPartial parallelForcing.model parallelForcing.request parallelForcing.artifact = some
+    ["d-noSD", "ds-noSD", "dsb-noSD", "d-noSH", "ds-noSH", "dsb-noSH",
+      "none-noDD", "d-noDD", "ds-noDD", "dsb-noDD", "s-noDD", "empty-noDD"] := by
+  native_decide
+
+/-- Every row's partial messages agree with the Kernel's by code, error pointer and type. -/
+example : (partialMessages parallelForcing.model parallelForcing.request parallelForcing.artifact).any fun rows =>
+    rows.all fun (_, lean, kernel) => lean == kernel := by
+  native_decide
+
 end A12Kernel.Dm.PartialParallelControlLocks

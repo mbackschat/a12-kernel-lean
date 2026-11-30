@@ -121,6 +121,21 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one pair below a root, no frame, no nested error field, a String key; partners, computations joining the pair and a duplicated key are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-parallel-2026-11-25/), every message the authored rule `R`'s own text; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-parallel-2026-11-25/MANIFEST.sha256) SHA-256 `f61ea45558400af077b2e0985bb2119a0da887b4a96ab66b5b47648f0a1aa013`.
 
+<a id="src-fc10b-parallel-forcing"></a>
+#### On kernel 31.3.1 a parallel rule true wherever its far side is decided rejects every document exactly under the sets covering both groups' keys and targets, measured 2026-11-30
+
+- `trigger`: the [parallel controls](#src-fc10b-partial-parallel) accept some document under every set, so no Q2 verdict over a set separates the partial join account; FC10b's `parallel` request needs a control whose verdict does.
+- `producer`: as the parallel controls'; 1 `:adapter:kernelProbe` request of 30 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits the model with no diagnostic, as the capture's `model-check.json` records.
+- `model`: `PFJoin`, the parallel controls' `Demand` and `Supply` of capacity two keyed by String `Dept` beside Number `Head`, a root String `V` with `ReqV` requiring it, `OneD` (`FieldFilled(V) And NumberOfFilledGroups(Demand*) < 1`), `HeadReq` in `Demand` reporting on `Head` (`FieldFilled(Dept) And FieldNotFilled(Head)`), and the parallel rule `R` reporting on `Demand/Head`, `FieldFilled(Demand/Head) And (FieldFilled(Supply/Head) Or FieldNotFilled(Supply/Head))`; six documents, none, a `Demand` row alone, beside a `Supply` row of its key or of another, a `Supply` row alone, and two rows keyed alike without `Head`.
+- `runtime`: full validation rejects every document. Under a partial call:
+  - every field wildcarded, or both groups: every document is rejected, `R` firing at the `Demand` row's key, matched or not.
+  - `Demand` with `Supply/Head` but not `Supply/Dept`, or with `Supply/Dept` but not `Supply/Head`: the documents holding a `Demand` row with its `Head` are accepted, `Supply`'s side UNKNOWN.
+  - `Demand/Head` and `Supply` without `Demand/Dept`: every document is accepted, `OneD`'s count undecided and `Demand` supplying no key.
+- `phantom`: an unguarded `HeadReq`, `FieldNotFilled(Head)`, fired at `Demand`'s second slot of a one-row document once the group was covered, a covered missing row reading as empty, so the rule is guarded by its row's key; that first run is not retained.
+- `local`: Lean agreed with every row before any change; [`PartialParallelControlLocks`](../../A12Kernel/Reference/Dm/PartialParallelControlLocks.lean) locks the accepted rows and every row's partial messages by code, error pointer and type.
+- `limits`: a tautology over the error field's own side, `FieldFilled(Demand/Head) Or FieldNotFilled(Demand/Head)`, draws `MVK_PARALLEL_ITERATION_INVALID` from the model check, so only `Supply`'s side is forced; one pair below the root, a String key, no frame or nested error field.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-parallel-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-parallel-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `c4ee199f72236f1dd7c4c279e4601c718db684b3ac9f4fd43ff00db42d8618c1`.
+
 <a id="src-fc10b-partial-computations"></a>
 #### On kernel 31.3.1 a computation's generated rule answers a partial call as an authored rule over its target and operands, measured 2026-11-25
 
