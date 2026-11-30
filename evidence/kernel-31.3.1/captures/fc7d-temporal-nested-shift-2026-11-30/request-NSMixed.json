@@ -1,0 +1,66 @@
+{
+ "model": "NSMixed.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "omitted",
+   "documentInline": {
+    "Trip": {
+     "Start": "2024-01-01",
+     "End": "2024-01-11",
+     "Days": "2020-01-01",
+     "Months": "2020-01-01",
+     "Plain": "7",
+     "Nested": "7",
+     "Estimate": "0000-00-00"
+    }
+   }
+  },
+  {
+   "name": "absent",
+   "documentInline": {
+    "Trip": {
+     "Start": "2024-01-01",
+     "End": "2024-01-11",
+     "Days": "2020-01-01",
+     "Months": "2020-01-01",
+     "Plain": "7",
+     "Nested": "7"
+    }
+   }
+  },
+  {
+   "name": "full",
+   "documentInline": {
+    "Trip": {
+     "Start": "2024-01-01",
+     "End": "2024-01-11",
+     "Days": "2020-01-01",
+     "Months": "2020-01-01",
+     "Plain": "7",
+     "Nested": "7",
+     "Estimate": "2024-01-03"
+    }
+   }
+  },
+  {
+   "name": "invalid",
+   "documentInline": {
+    "Trip": {
+     "Start": "2024-01-01",
+     "End": "2024-01-11",
+     "Days": "2020-01-01",
+     "Months": "2020-01-01",
+     "Plain": "7",
+     "Nested": "7",
+     "Estimate": "2024-02-43"
+    }
+   }
+  }
+ ]
+}

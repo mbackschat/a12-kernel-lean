@@ -1,0 +1,213 @@
+{
+ "header": {
+  "id": "shift-difference",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "shift-difference",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Trip",
+     "name": "Trip",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Trip/Estimate",
+        "name": "Estimate",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Trip/Start",
+        "name": "Start",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Trip/End",
+        "name": "End",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Trip/Days",
+        "name": "Days",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Trip/Months",
+        "name": "Months",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Trip/Nested",
+        "name": "Nested",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Trip/Plain",
+        "name": "Plain",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Trip/DeriveDays",
+        "name": "DeriveDays",
+        "Computation": {
+         "computedFieldRelPath": "../Days",
+         "computationAlternatives": [
+          {
+           "operation": "AddDays(Start, DifferenceInDays(ValueAsDate(Estimate, FirstDay), Start) + 1)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Set the day."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Trip/DeriveMonths",
+        "name": "DeriveMonths",
+        "Computation": {
+         "computedFieldRelPath": "../Months",
+         "computationAlternatives": [
+          {
+           "operation": "AddMonths(Start, DifferenceInDays(ValueAsDate(Estimate, FirstDay), Start) + 1)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Set the month."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Trip/DeriveNested",
+        "name": "DeriveNested",
+        "Computation": {
+         "computedFieldRelPath": "../Nested",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(AddDays(Start, DifferenceInDays(ValueAsDate(Estimate, FirstDay), Start) + 1), End)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Count trip days."
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Trip/DerivePlain",
+        "name": "DerivePlain",
+        "Computation": {
+         "computedFieldRelPath": "../Plain",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Start) + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Count the estimate."
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

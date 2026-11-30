@@ -186,6 +186,36 @@ private def omittedYear : List (String × Capture) := [
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/request-OYValidation.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/artifact-OYValidation.json" })]
 
+/-! The [nested-shift capture](../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/MANIFEST.sha256) composes that difference further: a Number
+difference from a Date shifted by it, by it plus one, by a two-row `SumOfTerms` of it plus one, or by it plus a
+day extracted from a shifted `ValueAsDate`, writes `0`, the shifted Date reading empty, while the same `SumOfTerms`
+written to a Number sums the omitted-year row's term as 1
+([checkpoint](../../../docs/sources/fc1b-computation-table-probes.md#src-fc7d-temporal-nested-shift)). Lean's reader
+refuses `NSSum`'s `SumOfTerms` shift amounts, so `NSSum` stays out of this lock and `NSTerm`, the same model holding
+only its direct `SumOfTerms`, guards that sum. -/
+
+private def nestedShift : List (String × Capture) := [
+  ("NSArith",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/NSArith.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/request-NSArith.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/artifact-NSArith.json" }),
+  ("NSAxes",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/NSAxes.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/request-NSAxes.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/artifact-NSAxes.json" }),
+  ("NSMixed",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/NSMixed.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/request-NSMixed.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/artifact-NSMixed.json" }),
+  ("NSTerm",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/NSTerm.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/request-NSTerm.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-nested-shift-2026-11-30/artifact-NSTerm.json" })]
+
+/-- Lean's computed outcomes and formal-error channel agree with the Kernel's on every nested-shift row. -/
+example : nestedShift.all fun (_, c) => agreed c.model c.request c.artifact := by
+  native_decide
+
 /-- Lean's computed outcomes and formal-error channel agree with the Kernel's on every row. -/
 example : omittedYear.all fun (_, c) => agreed c.model c.request c.artifact := by
   native_decide

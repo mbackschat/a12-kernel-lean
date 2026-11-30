@@ -159,7 +159,8 @@ filter's cells and of the term's, the two channels a filtered computation operan
 `addressing` lifts a topology failure into its fault type. -/
 def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (document : Document)
     (outer : Env) (filterContext termContext : ResolvingCorrelationContext Error)
-    (addressing : StarAddressingError → Error) : Except Error NumericComputationResult := do
+    (addressing : StarAddressingError → Error) (asOperation : Bool := false) :
+    Except Error NumericComputationResult := do
   let topology ← (checked.source.path.resolveInCapacity document outer).mapError addressing
   let lowered := checked.term.lowerForEvaluation
   let inTopology := SlotSet.of topology.environments
@@ -169,7 +170,8 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
   let step (total : Rat) (row : Env) : Except Error (Rat ⊕ NumericComputationResult) := do
     if !inTopology.contains row then return .inl total
     match ← lowered.evalComputation (some termContext.powerScaleRangeFailure)
-        (HavingNumericAtom.readComputationResolving termContext { innerEnv := row, outerEnv := outer }) with
+        ((if asOperation then HavingNumericAtom.readOperationResolving else HavingNumericAtom.readComputationResolving)
+          termContext { innerEnv := row, outerEnv := outer }) with
     | .value amount => pure (.inl (NumericArithmeticOp.add.eval total amount))
     | .domainFailure => pure (.inl total)
     | .poison cause => pure (.inr (.poison cause))

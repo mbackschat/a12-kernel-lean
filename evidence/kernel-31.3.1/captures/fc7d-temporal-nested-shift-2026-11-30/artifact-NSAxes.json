@@ -1,0 +1,595 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "NSAxes.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "omitted",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "absent",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "DeriveDays",
+              "field" : "Trip/Days",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Days",
+                "Trip/Estimate",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/Days",
+                "Trip/Estimate",
+                "Trip/Start"
+              ]
+            },
+            {
+              "code" : "DeriveMonths",
+              "field" : "Trip/Months",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Months",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/Estimate",
+                "Trip/Months",
+                "Trip/Start"
+              ]
+            },
+            {
+              "code" : "DeriveNested",
+              "field" : "Trip/Nested",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/End",
+                "Trip/Estimate",
+                "Trip/Nested",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/End",
+                "Trip/Estimate",
+                "Trip/Nested",
+                "Trip/Start"
+              ]
+            },
+            {
+              "code" : "DerivePlain",
+              "field" : "Trip/Plain",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Plain",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/Estimate",
+                "Trip/Plain",
+                "Trip/Start"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10"
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "DeriveDays",
+              "field" : "Trip/Days",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Days",
+                "Trip/Estimate",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/Days",
+                "Trip/Estimate",
+                "Trip/Start"
+              ]
+            },
+            {
+              "code" : "DeriveMonths",
+              "field" : "Trip/Months",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Months",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/Estimate",
+                "Trip/Months",
+                "Trip/Start"
+              ]
+            },
+            {
+              "code" : "DeriveNested",
+              "field" : "Trip/Nested",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/End",
+                "Trip/Estimate",
+                "Trip/Nested",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/End",
+                "Trip/Estimate",
+                "Trip/Nested",
+                "Trip/Start"
+              ]
+            },
+            {
+              "code" : "DerivePlain",
+              "field" : "Trip/Plain",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Plain",
+                "Trip/Start"
+              ],
+              "fillToFix" : [
+                "Trip/Estimate",
+                "Trip/Plain",
+                "Trip/Start"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "10"
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "full",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "DeriveDays",
+              "field" : "Trip/Days",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Days",
+                "Trip/Estimate",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "DeriveMonths",
+              "field" : "Trip/Months",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Months",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "DeriveNested",
+              "field" : "Trip/Nested",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/End",
+                "Trip/Estimate",
+                "Trip/Nested",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "DerivePlain",
+              "field" : "Trip/Plain",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Plain",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2023-12-30"
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2023-11-01"
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "12"
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "DeriveDays",
+              "field" : "Trip/Days",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Days",
+                "Trip/Estimate",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "DeriveMonths",
+              "field" : "Trip/Months",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Months",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "DeriveNested",
+              "field" : "Trip/Nested",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/End",
+                "Trip/Estimate",
+                "Trip/Nested",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "DerivePlain",
+              "field" : "Trip/Plain",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate",
+                "Trip/Plain",
+                "Trip/Start"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2023-12-30"
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2023-11-01"
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "12"
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "invalid",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "Trip/Estimate",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "datumFormatFalsch",
+                "field" : "Trip/Estimate",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "Trip/Estimate"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "Trip/Estimate",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Trip/Estimate"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Trip/Days",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Nested",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Trip/Plain",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "datumFormatFalsch",
+                "field" : "Trip/Estimate",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "Trip/Estimate"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

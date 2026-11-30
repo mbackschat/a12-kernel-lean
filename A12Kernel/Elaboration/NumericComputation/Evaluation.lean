@@ -733,14 +733,18 @@ def readCheckedNumericComputationAtom (context : NumericComputationEvaluationCon
     CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult :=
   readCheckedNumericComputationAtomWith context.filteredAmountReader context
 
-/-- A Number target's write reads a temporal atom with `nonRelevantAsEmpty` and every other atom as
-`readCheckedNumericComputationAtom` does. -/
+/-- A Number target's write reads a temporal atom with `nonRelevantAsEmpty`, a `SumOfTerms` term's atoms as an
+operation, and every other atom as `readCheckedNumericComputationAtom` does. -/
 def readCheckedNumericOperationAtom (context : NumericComputationEvaluationContext) :
     CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult
   | .temporalExpression source =>
       let scalar := context.scalarContext model
       let scalar := scalar.withIndexColumnReader model (context.indexColumn?.getD context.scalar.semanticIndexColumnReader)
       scalar.readTemporalNumericExpression source context.filteredAmountReader (nonRelevantAsEmpty := true)
+  | .sumOfTerms source =>
+      source.evaluateComputation context.document context.outer
+        (context.correlation model context.filterRead) (context.correlation model context.starRead)
+        NumericComputationFault.repeatableAddressing (asOperation := true)
   | atom => context.readCheckedNumericComputationAtom atom
 
 end NumericComputationEvaluationContext
