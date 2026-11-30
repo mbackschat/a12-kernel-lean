@@ -39,7 +39,7 @@ In short, the pointers deciding where this is shorter:
     - every partial call over a newly admitted model, which `test-data-v34` refuses under `partialOutsideFragment`, now answered, or answered by the first refusal later in the order;
     - the `field` detail of an index refusal over a path-spelled nomination, as the contract's `index detail` states.
 
-    Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
+    Q3's results, and Q1's other than those the last two bullets change, change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v34` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: none; the semantics are spec/10's, spec/03's and spec/01's as the contract cites them, and the captures add no ledger entry.
 - **This repository** owns the semantics in `spec/` and the contract, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
