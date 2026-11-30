@@ -1,0 +1,1391 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "OYFallback.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "omitted-year",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "absent",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ElapsedDays",
+              "field" : "Schedule/Elapsed",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "MonthsDays",
+              "field" : "Schedule/Months",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ]
+            },
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PlusDays",
+              "field" : "Schedule/Plus",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ]
+            },
+            {
+              "code" : "ReverseDays",
+              "field" : "Schedule/Reverse",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ]
+            },
+            {
+              "code" : "ShiftedDays",
+              "field" : "Schedule/Shifted",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ]
+            },
+            {
+              "code" : "YearsDays",
+              "field" : "Schedule/Years",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ElapsedDays",
+              "field" : "Schedule/Elapsed",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "MonthsDays",
+              "field" : "Schedule/Months",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ]
+            },
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PlusDays",
+              "field" : "Schedule/Plus",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ]
+            },
+            {
+              "code" : "ReverseDays",
+              "field" : "Schedule/Reverse",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ]
+            },
+            {
+              "code" : "ShiftedDays",
+              "field" : "Schedule/Shifted",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ]
+            },
+            {
+              "code" : "YearsDays",
+              "field" : "Schedule/Years",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "year",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ElapsedDays",
+              "field" : "Schedule/Elapsed",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MonthsDays",
+              "field" : "Schedule/Months",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PlusDays",
+              "field" : "Schedule/Plus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ReverseDays",
+              "field" : "Schedule/Reverse",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ShiftedDays",
+              "field" : "Schedule/Shifted",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "YearsDays",
+              "field" : "Schedule/Years",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ElapsedDays",
+              "field" : "Schedule/Elapsed",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MonthsDays",
+              "field" : "Schedule/Months",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PlusDays",
+              "field" : "Schedule/Plus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ReverseDays",
+              "field" : "Schedule/Reverse",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ShiftedDays",
+              "field" : "Schedule/Shifted",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "YearsDays",
+              "field" : "Schedule/Years",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "full",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ElapsedDays",
+              "field" : "Schedule/Elapsed",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MonthsDays",
+              "field" : "Schedule/Months",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PlusDays",
+              "field" : "Schedule/Plus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ReverseDays",
+              "field" : "Schedule/Reverse",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ShiftedDays",
+              "field" : "Schedule/Shifted",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "YearsDays",
+              "field" : "Schedule/Years",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-2"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-3"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ElapsedDays",
+              "field" : "Schedule/Elapsed",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Elapsed",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "MonthsDays",
+              "field" : "Schedule/Months",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Months"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "PlusDays",
+              "field" : "Schedule/Plus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Plus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ReverseDays",
+              "field" : "Schedule/Reverse",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Reverse"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ShiftedDays",
+              "field" : "Schedule/Shifted",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Shifted"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "YearsDays",
+              "field" : "Schedule/Years",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Years"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-2"
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-3"
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "bad-date",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "Schedule/Estimate",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "datumFormatFalsch",
+                "field" : "Schedule/Estimate",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "Schedule/Estimate"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "PickedDays",
+              "field" : "Schedule/Picked",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Picked"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "Schedule/Estimate",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "datumFormatFalsch",
+                "field" : "Schedule/Estimate",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "Schedule/Estimate"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "bad-other",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "datumFormatFalsch",
+                "field" : "Schedule/Arrival",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "Schedule/Arrival"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "datumFormatFalsch",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Elapsed",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Months",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Picked",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Plus",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Reverse",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Shifted",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/Years",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "datumFormatFalsch",
+                "field" : "Schedule/Arrival",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "Schedule/Arrival"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+ "model": "OYCompose.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "omitted-year",
+   "documentInline": {
+    "Schedule": {
+     "Arrival": "2024-01-01",
+     "Estimate": "0000-00-00",
+     "Arith": "9",
+     "Last": "9",
+     "Both": "9",
+     "GNe": "9",
+     "GPlus": "9",
+     "ShiftBy": "2000-01-01",
+     "Shift1": "2000-01-01"
+    }
+   }
+  },
+  {
+   "name": "absent",
+   "documentInline": {
+    "Schedule": {
+     "Arrival": "2024-01-01",
+     "Arith": "9",
+     "Last": "9",
+     "Both": "9",
+     "GNe": "9",
+     "GPlus": "9",
+     "ShiftBy": "2000-01-01",
+     "Shift1": "2000-01-01"
+    }
+   }
+  },
+  {
+   "name": "year",
+   "documentInline": {
+    "Schedule": {
+     "Arrival": "2024-01-01",
+     "Estimate": "2024-00-00",
+     "Arith": "9",
+     "Last": "9",
+     "Both": "9",
+     "GNe": "9",
+     "GPlus": "9",
+     "ShiftBy": "2000-01-01",
+     "Shift1": "2000-01-01"
+    }
+   }
+  },
+  {
+   "name": "full",
+   "documentInline": {
+    "Schedule": {
+     "Arrival": "2024-01-01",
+     "Estimate": "2024-01-03",
+     "Arith": "9",
+     "Last": "9",
+     "Both": "9",
+     "GNe": "9",
+     "GPlus": "9",
+     "ShiftBy": "2000-01-01",
+     "Shift1": "2000-01-01"
+    }
+   }
+  }
+ ]
+}

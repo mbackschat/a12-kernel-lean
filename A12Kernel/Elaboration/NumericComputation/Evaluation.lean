@@ -303,10 +303,16 @@ def readNumericComputationAtom (context : ScalarComputationContext) :
 /-- Numeric extraction consumes the temporal source's computation observation before discarding
 validation-only fillability; formal poison and calendar faults remain distinct. A reached runtime
 failure escapes as its fault, which ends the fold as a reached value failure rather than a value-level
-domain failure a later poison would replace. -/
+domain failure a later poison would replace.
+
+`nonRelevantAsEmpty` is set only by a Number target's write. There a non-relevant result, which a full
+computation reaches only through `ValueAsDate` of an omitted year, reads as the empty operand `0`, while a guard,
+the generated validation and a temporal shift amount read it as no value: kernel 31.3.1 writes `0` for such a
+difference alone or in arithmetic, yet a guard comparing it falls through and a validation rule stays silent
+(`src-fc7d-temporal-omitted-year`). -/
 def readTemporalNumericExpression (context : ScalarComputationContext)
     (source : CheckedTemporalNumericExpression model)
-    (filtered : FilteredShiftAmountReader model := .unavailable) :
+    (filtered : FilteredShiftAmountReader model := .unavailable) (nonRelevantAsEmpty : Bool := false) :
     Except NumericComputationFault NumericComputationResult := do
   let result ← match source.evalResult .computation {
       read := context.read, storedText := context.storedText, world := context.world } context.addressed context.row
@@ -315,7 +321,8 @@ def readTemporalNumericExpression (context : ScalarComputationContext)
     | .error fault => throw (.temporalExpression fault)
   match result with
   | .ok (.value amount _) => pure (.value amount)
-  | .ok .notEvaluated | .error .nonRelevant | .error .silentlyUnavailable => pure .domainFailure
+  | .error .nonRelevant => pure (if nonRelevantAsEmpty then .value 0 else .domainFailure)
+  | .ok .notEvaluated | .error .silentlyUnavailable => pure .domainFailure
   | .error (.formal cause) => pure (.poison cause)
   | .error .groupState => throw .unsupportedDateCalendar
 
@@ -368,6 +375,13 @@ def readCheckedNumericComputationAtom (context : ScalarComputationContext) :
                   (context.read field)).toComputationResult)
           | none => throw .repeatableContextRequired)
         (context.readFilledGroupCount model) source
+
+/-- A Number target's write reads a temporal atom with `nonRelevantAsEmpty` and every other atom as
+`readCheckedNumericComputationAtom` does. -/
+def readCheckedNumericOperationAtom (context : ScalarComputationContext) :
+    CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult
+  | .temporalExpression source => context.readTemporalNumericExpression source (nonRelevantAsEmpty := true)
+  | atom => context.readCheckedNumericComputationAtom atom
 
 end ScalarComputationContext
 
@@ -719,6 +733,16 @@ def readCheckedNumericComputationAtom (context : NumericComputationEvaluationCon
     CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult :=
   readCheckedNumericComputationAtomWith context.filteredAmountReader context
 
+/-- A Number target's write reads a temporal atom with `nonRelevantAsEmpty` and every other atom as
+`readCheckedNumericComputationAtom` does. -/
+def readCheckedNumericOperationAtom (context : NumericComputationEvaluationContext) :
+    CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult
+  | .temporalExpression source =>
+      let scalar := context.scalarContext model
+      let scalar := scalar.withIndexColumnReader model (context.indexColumn?.getD context.scalar.semanticIndexColumnReader)
+      scalar.readTemporalNumericExpression source context.filteredAmountReader (nonRelevantAsEmpty := true)
+  | atom => context.readCheckedNumericComputationAtom atom
+
 end NumericComputationEvaluationContext
 
 /-- The computation reader of a temporal target or guard: its addressed overlay serves as both the
@@ -766,34 +790,34 @@ def evaluateResolvedComputation
 /-- Evaluate the unified checked computation tree through the scalar compatibility boundary. Repeatable atoms are rejected explicitly. -/
 def evaluateCheckedComputation
     (expression : AuthoredNumericExpr (CheckedNumericComputationAtom model))
-    (context : ScalarComputationContext) :
+    (context : ScalarComputationContext) (nonRelevantAsEmpty : Bool := false) :
     Except NumericComputationFault NumericComputationResult :=
   expression.evaluateComputationWith
     CheckedNumericComputationAtom.numericComputationFault?
-    context.readCheckedNumericComputationAtom
+    (if nonRelevantAsEmpty then context.readCheckedNumericOperationAtom else context.readCheckedNumericComputationAtom)
 
 /-- Evaluate the same checked computation tree with the explicit repeatable document, environment, and readers required by entity-list atoms. -/
 def evaluateCheckedComputationIn
     (expression : AuthoredNumericExpr (CheckedNumericComputationAtom model))
-    (context : NumericComputationEvaluationContext) :
+    (context : NumericComputationEvaluationContext) (nonRelevantAsEmpty : Bool := false) :
     Except NumericComputationFault NumericComputationResult :=
   expression.evaluateComputationWith
     CheckedNumericComputationAtom.numericComputationFault?
-    context.readCheckedNumericComputationAtom
+    (if nonRelevantAsEmpty then context.readCheckedNumericOperationAtom else context.readCheckedNumericComputationAtom)
 
 end AuthoredNumericExpr
 
 namespace CheckedNumericComputationOperation
 
 def evaluate (operation : CheckedNumericComputationOperation model)
-    (context : ScalarComputationContext) :
+    (context : ScalarComputationContext) (nonRelevantAsEmpty : Bool := false) :
     Except NumericComputationFault NumericComputationResult :=
-  operation.core.expression.evaluateCheckedComputation context
+  operation.core.expression.evaluateCheckedComputation context nonRelevantAsEmpty
 
 def evaluateIn (operation : CheckedNumericComputationOperation model)
-    (context : NumericComputationEvaluationContext) :
+    (context : NumericComputationEvaluationContext) (nonRelevantAsEmpty : Bool := false) :
     Except NumericComputationFault NumericComputationResult :=
-  operation.core.expression.evaluateCheckedComputationIn context
+  operation.core.expression.evaluateCheckedComputationIn context nonRelevantAsEmpty
 
 /-- Attach the complete resolved target policy once, rejecting scale/signedness drift from the already-resolved target. The remaining constraints are intentionally not inferred from `FlatFieldDecl`, which does not retain them. -/
 def attachTargetPolicy (operation : CheckedNumericComputationOperation model)

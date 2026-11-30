@@ -368,12 +368,13 @@ theorem checkedNumericTargetComputationOperation_policyMatches
     checked.policy.info = checked.operation.core.target.info :=
   checked.targetMatches
 
-/-- Target-attached evaluation preserves the authored result until its retained output policy runs. -/
+/-- Target-attached evaluation, a write reading a non-relevant temporal operand as empty, preserves the authored
+result until its retained output policy runs. -/
 theorem checkedNumericTargetComputationOperation_evaluate_routes
     (checked : CheckedNumericTargetComputationOperation model)
     (context : ScalarComputationContext)
     (result : NumericComputationResult)
-    (evaluated : checked.operation.evaluate context = .ok result) :
+    (evaluated : checked.operation.evaluate context (nonRelevantAsEmpty := true) = .ok result) :
     checked.evaluate context =
       .ok (checked.checkResult result) := by
   simp only [CheckedNumericTargetComputationOperation.evaluate]
@@ -385,7 +386,7 @@ theorem checkedNumericTargetComputationOperation_evaluateIn_routes
     (checked : CheckedNumericTargetComputationOperation model)
     (context : NumericComputationEvaluationContext)
     (result : NumericComputationResult)
-    (evaluated : checked.operation.evaluateIn context = .ok result) :
+    (evaluated : checked.operation.evaluateIn context (nonRelevantAsEmpty := true) = .ok result) :
     checked.evaluateIn context =
       .ok (checked.checkResult result) := by
   simp only [CheckedNumericTargetComputationOperation.evaluateIn]

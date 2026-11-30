@@ -1,0 +1,1179 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "OYCompose.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "omitted-year",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "absent",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RPlus",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "RZero",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "cArith",
+              "field" : "Schedule/Arith",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "cBoth",
+              "field" : "Schedule/Both",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cLast",
+              "field" : "Schedule/Last",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ]
+            },
+            {
+              "code" : "cShiftBy",
+              "field" : "Schedule/ShiftBy",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RPlus",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "RZero",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "cArith",
+              "field" : "Schedule/Arith",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "cBoth",
+              "field" : "Schedule/Both",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ]
+            },
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cLast",
+              "field" : "Schedule/Last",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ]
+            },
+            {
+              "code" : "cShiftBy",
+              "field" : "Schedule/ShiftBy",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ],
+              "fillToFix" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "year",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RPlus",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RZero",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cArith",
+              "field" : "Schedule/Arith",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cBoth",
+              "field" : "Schedule/Both",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cLast",
+              "field" : "Schedule/Last",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShift1",
+              "field" : "Schedule/Shift1",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Estimate",
+                "Schedule/Shift1"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShiftBy",
+              "field" : "Schedule/ShiftBy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "365"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-365"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-02"
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RPlus",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RZero",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cArith",
+              "field" : "Schedule/Arith",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cBoth",
+              "field" : "Schedule/Both",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cLast",
+              "field" : "Schedule/Last",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShift1",
+              "field" : "Schedule/Shift1",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Estimate",
+                "Schedule/Shift1"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShiftBy",
+              "field" : "Schedule/ShiftBy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "365"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-365"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-02"
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-01"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "full",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RNe",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cArith",
+              "field" : "Schedule/Arith",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cBoth",
+              "field" : "Schedule/Both",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cLast",
+              "field" : "Schedule/Last",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShift1",
+              "field" : "Schedule/Shift1",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Estimate",
+                "Schedule/Shift1"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShiftBy",
+              "field" : "Schedule/ShiftBy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-2"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-04"
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2023-12-30"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RNe",
+              "field" : "Schedule/Arrival",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cArith",
+              "field" : "Schedule/Arith",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arith",
+                "Schedule/Arrival",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cBoth",
+              "field" : "Schedule/Both",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Both",
+                "Schedule/Estimate"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGNe",
+              "field" : "Schedule/GNe",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GNe"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cGPlus",
+              "field" : "Schedule/GPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/GPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cLast",
+              "field" : "Schedule/Last",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/Last"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShift1",
+              "field" : "Schedule/Shift1",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Estimate",
+                "Schedule/Shift1"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "cShiftBy",
+              "field" : "Schedule/ShiftBy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Schedule/Arrival",
+                "Schedule/Estimate",
+                "Schedule/ShiftBy"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "Schedule/Arith",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-1"
+              },
+              {
+                "field" : "Schedule/Both",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "Schedule/GNe",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              },
+              {
+                "field" : "Schedule/GPlus",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "7"
+              },
+              {
+                "field" : "Schedule/Last",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "-2"
+              },
+              {
+                "field" : "Schedule/Shift1",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2024-01-04"
+              },
+              {
+                "field" : "Schedule/ShiftBy",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2023-12-30"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

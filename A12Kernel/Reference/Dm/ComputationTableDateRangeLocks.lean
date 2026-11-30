@@ -165,4 +165,33 @@ example : temporal == some ([
     true) := by
   native_decide
 
+/-! The [omitted-year capture](../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/MANIFEST.sha256) reads `ValueAsDate` of a year-optional Date whose year
+is omitted: a Number operation's day, month or year difference over it, alone, in arithmetic or with both operands
+so read, writes the difference of an empty operand, `0`; a guard and a validation rule comparing that difference
+read it UNKNOWN, unlike an empty source, whose difference reads `0` there too; and as a Date shift's amount or
+shifted Date it leaves the target unwritten
+([checkpoint](../../../docs/sources/fc1b-computation-table-probes.md#src-fc7d-temporal-omitted-year)). -/
+
+private def omittedYear : List (String × Capture) := [
+  ("OYCompose",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/OYCompose.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/request-OYCompose.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/artifact-OYCompose.json" }),
+  ("OYFallback",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/OYFallback.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/request-OYFallback.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/artifact-OYFallback.json" }),
+  ("OYValidation",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/OYValidation.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/request-OYValidation.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-omitted-year-2026-11-30/artifact-OYValidation.json" })]
+
+/-- Lean's computed outcomes and formal-error channel agree with the Kernel's on every row. -/
+example : omittedYear.all fun (_, c) => agreed c.model c.request c.artifact := by
+  native_decide
+
+/-- Lean's full-validation codes agree with the Kernel's on every row. -/
+example : omittedYear.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
 end A12Kernel.Dm.ComputationTableDateRangeLocks

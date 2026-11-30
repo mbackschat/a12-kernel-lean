@@ -1,0 +1,357 @@
+{
+ "header": {
+  "id": "delivery-estimate",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "delivery-estimate",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Schedule",
+     "name": "Schedule",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Schedule/Estimate",
+        "name": "Estimate",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd",
+           "datePrecision": "YEAR_OPTIONAL"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/Arrival",
+        "name": "Arrival",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/Arith",
+        "name": "Arith",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/Last",
+        "name": "Last",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/Both",
+        "name": "Both",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/GNe",
+        "name": "GNe",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/GPlus",
+        "name": "GPlus",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/ShiftBy",
+        "name": "ShiftBy",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Schedule/Shift1",
+        "name": "Shift1",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "yyyy-MM-dd"
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cArith",
+        "name": "cArith",
+        "Computation": {
+         "computedFieldRelPath": "../Arith",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival) * 2 + 3"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cArith"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cLast",
+        "name": "cLast",
+        "Computation": {
+         "computedFieldRelPath": "../Last",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(ValueAsDate(Estimate, LastDay), Arrival)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cLast"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cBoth",
+        "name": "cBoth",
+        "Computation": {
+         "computedFieldRelPath": "../Both",
+         "computationAlternatives": [
+          {
+           "operation": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), ValueAsDate(Estimate, LastDay))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cBoth"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cGNe",
+        "name": "cGNe",
+        "Computation": {
+         "computedFieldRelPath": "../GNe",
+         "computationAlternatives": [
+          {
+           "precondition": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival) != 0",
+           "operation": "1"
+          },
+          {
+           "precondition": "FieldFilled(Arrival)",
+           "operation": "7"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cGNe"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cGPlus",
+        "name": "cGPlus",
+        "Computation": {
+         "computedFieldRelPath": "../GPlus",
+         "computationAlternatives": [
+          {
+           "precondition": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival) + 1 == 1",
+           "operation": "1"
+          },
+          {
+           "precondition": "FieldFilled(Arrival)",
+           "operation": "7"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cGPlus"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cShiftBy",
+        "name": "cShiftBy",
+        "Computation": {
+         "computedFieldRelPath": "../ShiftBy",
+         "computationAlternatives": [
+          {
+           "operation": "AddDays(Arrival, DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival))"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cShiftBy"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Schedule/cShift1",
+        "name": "cShift1",
+        "Computation": {
+         "computedFieldRelPath": "../Shift1",
+         "computationAlternatives": [
+          {
+           "operation": "AddDays(ValueAsDate(Estimate, FirstDay), 1)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cShift1"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Schedule/RNe",
+        "name": "RNe",
+        "Rule": {
+         "errorEntityRelPath": "../Arrival",
+         "errorCode": "RNe",
+         "errorCondition": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival) != 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RNe"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Schedule/RPlus",
+        "name": "RPlus",
+        "Rule": {
+         "errorEntityRelPath": "../Arrival",
+         "errorCode": "RPlus",
+         "errorCondition": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival) + 1 == 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RPlus"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Schedule/RZero",
+        "name": "RZero",
+        "Rule": {
+         "errorEntityRelPath": "../Arrival",
+         "errorCode": "RZero",
+         "errorCondition": "DifferenceInDays(ValueAsDate(Estimate, FirstDay), Arrival) == 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RZero"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

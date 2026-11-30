@@ -1,0 +1,106 @@
+{
+ "model": "OYFallback.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "omitted-year",
+   "documentInline": {
+    "Schedule": {
+     "Elapsed": "9",
+     "Reverse": "9",
+     "Months": "9",
+     "Years": "9",
+     "Shifted": "9",
+     "Picked": "9",
+     "Plus": "9",
+     "Arrival": "2024-01-01",
+     "Estimate": "0000-00-00"
+    }
+   }
+  },
+  {
+   "name": "absent",
+   "documentInline": {
+    "Schedule": {
+     "Elapsed": "9",
+     "Reverse": "9",
+     "Months": "9",
+     "Years": "9",
+     "Shifted": "9",
+     "Picked": "9",
+     "Plus": "9",
+     "Arrival": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "year",
+   "documentInline": {
+    "Schedule": {
+     "Elapsed": "9",
+     "Reverse": "9",
+     "Months": "9",
+     "Years": "9",
+     "Shifted": "9",
+     "Picked": "9",
+     "Plus": "9",
+     "Arrival": "2024-01-01",
+     "Estimate": "2024-00-00"
+    }
+   }
+  },
+  {
+   "name": "full",
+   "documentInline": {
+    "Schedule": {
+     "Elapsed": "9",
+     "Reverse": "9",
+     "Months": "9",
+     "Years": "9",
+     "Shifted": "9",
+     "Picked": "9",
+     "Plus": "9",
+     "Arrival": "2024-01-01",
+     "Estimate": "2024-01-03"
+    }
+   }
+  },
+  {
+   "name": "bad-date",
+   "documentInline": {
+    "Schedule": {
+     "Elapsed": "9",
+     "Reverse": "9",
+     "Months": "9",
+     "Years": "9",
+     "Shifted": "9",
+     "Picked": "9",
+     "Plus": "9",
+     "Arrival": "2024-01-01",
+     "Estimate": "2024-02-43"
+    }
+   }
+  },
+  {
+   "name": "bad-other",
+   "documentInline": {
+    "Schedule": {
+     "Elapsed": "9",
+     "Reverse": "9",
+     "Months": "9",
+     "Years": "9",
+     "Shifted": "9",
+     "Picked": "9",
+     "Plus": "9",
+     "Arrival": "2024-02-43",
+     "Estimate": "0000-00-00"
+    }
+   }
+  }
+ ]
+}
