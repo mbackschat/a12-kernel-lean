@@ -32,14 +32,14 @@ In short, the pointers deciding where this is shorter:
 ## Responsibilities
 
 - **a12-dmkits** encodes each admitted operand's extent over the call's set and its cells under FC10's account; how it represents them is its choice. Where its interpreter's account differs from the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** `partialOutsideFragment` stays for every rule the contract's `refused` keeps, with its current detail; no token is added. A rule is newly admitted exactly when its every multi-cell operand is one the contract's `operands` lists and the rest of the rule is in FC10's `fragment`.
+- **Admission.** `partialOutsideFragment` stays for every construct the contract's `refused` keeps, its detail as the contract's `refused` states; no token is added. A rule is newly admitted exactly when it is declared in a non-repeatable root, reports on a direct field of that root, each of its multi-cell operands is one the contract's `operands` lists over a group it names, and the rest of the rule is in FC10's `fragment`.
 - **Profile and bytes.** `test-data-v34` replaces `test-data-v33`, which retires, and `test-data-v34-with-smt2` replaces `test-data-v33-with-smt2`. Should another request take this number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v33` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v34` the next free number.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v34`;
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every partial call over a newly admitted rule, which `test-data-v33` refuses under `partialOutsideFragment`, now answered, or answered by the first refusal later in the order.
+    - every partial call whose `test-data-v33` refusal is `partialOutsideFragment` naming a newly admitted rule, now answered, or answered by the first refusal later in the order.
 
     Q3's results, and Q1's other than those the last bullet changes, change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v33` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -59,7 +59,7 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
 | `c4` | `/P/Rows[1]/Qty`, `/P/Rows[2]/Qty`, `/P/Rows[1]/Price`, `/P/Rows[2]/Price` |
 | `x`, `xy`, `box` | `/P/Box/X`; `/P/Box/X`, `/P/Box/Y`; `/P/Box` |
 
-1. **Controls.** For the models of the [forcing capture](../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30), at the clock `2026-11-14T23:30:00.700Z`, `model generate-test-data` under both acceptance relations with each listed set, with `--max-rows` at its default. Each model holds `ReqV`, which asks `V` filled, and one rule `FieldFilled(V) And` a condition true wherever its operand is decided, so a set deciding the extent leaves no accepted document and one that does not leaves some. A witness is any accepted document; the table names what a witness must hold where it is forced, and every witness holds `V`.
+1. **Controls.** For the models of the [forcing capture](../../evidence/kernel-31.3.1/captures/fc10b-extent-forcing-2026-11-30), at the clock `2026-11-14T23:30:00.700Z`, `model generate-test-data` under both acceptance relations with each listed set, with `--max-rows` at its default. Each model holds `ReqV`, which asks `V` filled, and one rule `FieldFilled(V) And` a condition true wherever its operand is decided, so a set deciding the extent leaves no accepted document and one that does not leaves some. A witness is any accepted document; the table names what a witness must hold where it is forced, and every witness holds `V`. The eight models share one header id, `XSum_DM`, so a run keys each by its file name.
 
    | Model | `verifiedSat` | `solverReportedUnsatWithinBounds` |
    |---|---|---|
@@ -73,12 +73,12 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
 
    Each answer follows from the predicate and the capture's rows: every document the capture lists is accepted under each `verifiedSat` set, those its witness constraint allows where one is named, and rejected under each `solverReportedUnsatWithinBounds` set, absent rows and an all-empty scan included.
 2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both strategies agreeing.
-3. **Interpreter agreement.** Read the [extent capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25)'s 45 rows of its 15 models and the forcing capture's 102 rows of its 8 from this repository at the pinned revision. On each row, under the request's declared registry, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity.
+3. **Interpreter agreement.** Read the [extent capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25)'s 45 rows of its 15 models and the forcing capture's 117 rows of its 8 from this repository at the pinned revision. On each row, under the request's declared registry, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a newly admitted rule still refused: killed by every row.
-   - Encoding: an uncovered cell read as its value, the call's set ignored: killed by every `verifiedSat` row, then `solverReportedUnsatWithinBounds`.
+   - Encoding: an uncovered cell read as its value, the call's set ignored: killed by every `verifiedSat` row, which then answers `solverReportedUnsatWithinBounds`.
    - Encoding: `all-rows` decided by every row named concretely: killed by `FSum` and `FFilled` under `c2`.
-   - Encoding: `declared slots` decided only under a wildcard: killed by `FValCount` under `c2`, then `verifiedSat`.
+   - Encoding: `declared slots` decided only under a wildcard: killed by `FValCount` under `c2`, which then answers `verifiedSat`.
    - Encoding: `per slot` reading an uncovered slot as empty: killed by `FAtLeast` under `c1`.
    - Encoding: `ordered prefix` skipping an uncovered slot before the first filled one: killed by `FFirst` under `r2`.
    - Encoding: `complete cross-product` decided by one operand's wildcard: killed by `FProd` under `w`.
@@ -88,8 +88,8 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
    No gate-1 answer need separate these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - `declared slots` decided by covering the rows a document holds, leaving a declared slot beyond them uncovered;
    - the `none` predicate of `FieldValuesNotUnique`, the side-specific extent of the two value-list quantifiers, `NumberOfDifferentValues`, `AllFieldsFilled` and `NoGroupFilled`, each judged by gate 3's extent rows only;
-   - another capacity, field kind or root field, and several admitted operands in one rule;
-   - every shape the contract's `refused` keeps, each with its current detail, and a later refusal now answering one.
+   - another capacity, field kind or root field, three or more admitted operands in one rule, and operands over two groups;
+   - every shape the contract's `refused` keeps, each with the detail it states, and a later refusal now answering one.
 
 ## Handback
 
