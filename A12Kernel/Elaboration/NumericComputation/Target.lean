@@ -70,13 +70,13 @@ def checkResult (operation : CheckedNumericTargetComputationOperation model)
 def evaluate (operation : CheckedNumericTargetComputationOperation model)
     (context : ScalarComputationContext) :
     Except NumericComputationFault NumericTargetCheckResult := do
-  pure (operation.checkResult (← NumericComputationFault.reachTarget (operation.operation.evaluate context (nonRelevantAsEmpty := true))))
+  pure (operation.checkResult (← NumericComputationFault.reachTarget (operation.operation.evaluate context)))
 
 /-- Preserve the same retained target-policy dispatch after repeatable expression evaluation. Source-relative target policy and result classification are not recomputed or reordered. -/
 def evaluateIn (operation : CheckedNumericTargetComputationOperation model)
     (context : NumericComputationEvaluationContext) :
     Except NumericComputationFault NumericTargetCheckResult := do
-  pure (operation.checkResult (← NumericComputationFault.reachTarget (operation.operation.evaluateIn context (nonRelevantAsEmpty := true))))
+  pure (operation.checkResult (← NumericComputationFault.reachTarget (operation.operation.evaluateIn context)))
 
 end CheckedNumericTargetComputationOperation
 

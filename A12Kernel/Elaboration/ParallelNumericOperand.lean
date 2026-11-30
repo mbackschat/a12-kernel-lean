@@ -164,11 +164,12 @@ def numericComputationFault? : ParallelNumericOperationAtom model → Option Num
   | .joined atom => NumericComputationAtom.numericComputationFault? atom
   | .ordinary atom => atom.numericComputationFault?
 
-/-- A joined atom reads the joined cells, an ordinary one the document at the target row. -/
+/-- A joined atom reads the joined cells, an ordinary one the document at the target row, as a Number
+target's write does. -/
 def read (context : ParallelNumericGuardContext) : ParallelNumericOperationAtom model →
     Except NumericComputationFault NumericComputationResult
   | .joined atom => context.joinedScalar.readNumericComputationAtom atom
-  | .ordinary atom => context.ordinary.readCheckedNumericComputationAtom atom
+  | .ordinary atom => context.ordinary.readCheckedNumericOperationAtom atom
 
 end ParallelNumericOperationAtom
 

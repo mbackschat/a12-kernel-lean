@@ -374,7 +374,7 @@ theorem checkedNumericTargetComputationOperation_evaluate_routes
     (checked : CheckedNumericTargetComputationOperation model)
     (context : ScalarComputationContext)
     (result : NumericComputationResult)
-    (evaluated : checked.operation.evaluate context (nonRelevantAsEmpty := true) = .ok result) :
+    (evaluated : checked.operation.evaluate context = .ok result) :
     checked.evaluate context =
       .ok (checked.checkResult result) := by
   simp only [CheckedNumericTargetComputationOperation.evaluate]
@@ -386,7 +386,7 @@ theorem checkedNumericTargetComputationOperation_evaluateIn_routes
     (checked : CheckedNumericTargetComputationOperation model)
     (context : NumericComputationEvaluationContext)
     (result : NumericComputationResult)
-    (evaluated : checked.operation.evaluateIn context (nonRelevantAsEmpty := true) = .ok result) :
+    (evaluated : checked.operation.evaluateIn context = .ok result) :
     checked.evaluateIn context =
       .ok (checked.checkResult result) := by
   simp only [CheckedNumericTargetComputationOperation.evaluateIn]

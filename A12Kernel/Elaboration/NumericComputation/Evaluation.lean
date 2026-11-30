@@ -305,8 +305,8 @@ validation-only fillability; formal poison and calendar faults remain distinct. 
 failure escapes as its fault, which ends the fold as a reached value failure rather than a value-level
 domain failure a later poison would replace.
 
-`nonRelevantAsEmpty` is set only by a Number target's write. There a non-relevant result, which a full
-computation reaches only through `ValueAsDate` of an omitted year, reads as the empty operand `0`, while a guard,
+`nonRelevantAsEmpty` is set only by a Number target's write. There a non-relevant result, measured only
+through `ValueAsDate` of an omitted year, reads as the empty operand `0`, while a guard,
 the generated validation and a temporal shift amount read it as no value: kernel 31.3.1 writes `0` for such a
 difference alone or in arithmetic, yet a guard comparing it falls through and a validation rule stays silent
 (`src-fc7d-temporal-omitted-year`). -/
@@ -631,7 +631,7 @@ def correlation (context : NumericComputationEvaluationContext) (model : FlatMod
 /-- `filtered` evaluates a temporal operand's filtered shift amounts; `readCheckedNumericComputationAtom`
 supplies it. -/
 def readCheckedNumericComputationAtomWith (filtered : FilteredShiftAmountReader model)
-    (context : NumericComputationEvaluationContext) :
+    (context : NumericComputationEvaluationContext) (nonRelevantAsEmpty : Bool) :
     CheckedNumericComputationAtom model →
       Except NumericComputationFault NumericComputationResult
   | .indexedString source => do
@@ -647,7 +647,7 @@ def readCheckedNumericComputationAtomWith (filtered : FilteredShiftAmountReader 
   | .temporalExpression source =>
       let scalar := context.scalarContext model
       let scalar := scalar.withIndexColumnReader model (context.indexColumn?.getD context.scalar.semanticIndexColumnReader)
-      scalar.readTemporalNumericExpression source filtered
+      scalar.readTemporalNumericExpression source filtered nonRelevantAsEmpty
   | .filledFieldCount source =>
       source.evaluateComputationCount (context.scalarContext model) (some context.filterRead) context.indexColumn? (some context.filterStoredText) (some context.filterNumberText)
   | .firstFilled source => do
@@ -692,7 +692,7 @@ def readCheckedNumericComputationAtomWith (filtered : FilteredShiftAmountReader 
   | .sumOfTerms source =>
       source.evaluateComputation context.document context.outer
         (context.correlation model context.filterRead) (context.correlation model context.starRead)
-        NumericComputationFault.repeatableAddressing
+        NumericComputationFault.repeatableAddressing nonRelevantAsEmpty
   | .filledGroupCountMixed operands => do
       let readings ← operands.mapM (context.readGroupCountOperand model)
       pure (.value (numberOfFilledGroupsForComputationOperands readings))
@@ -704,30 +704,35 @@ def readCheckedNumericComputationAtomWith (filtered : FilteredShiftAmountReader 
               NumericComputationFault.repeatableAddressing)
         (context.readFilledGroupCount model) source
 
+/-- The computation atom carrying each filtered shift amount, as `OrderedNumericValidationAtom.ofFiltered` does
+for validation. -/
+def _root_.A12Kernel.CheckedFilteredShiftAmount.toComputationAtom :
+    CheckedFilteredShiftAmount model → CheckedNumericComputationAtom model
+  | .aggregate op source => .numeric (.aggregate op source)
+  | .firstFilled source => .firstFilled source
+  | .valueCount expected source => .valueCount expected source
+  | .tokenValueCount source => .tokenValueCount source
+  | .booleanValueCount source => .booleanValueCount source
+  | .tokenDistinctCount source => .tokenDistinctCount source
+  | .temporalDistinctCount run => .temporalDistinctCount run
+  | .filledFieldCount source => .filledFieldCount source
+  | .sumOfTerms source => .sumOfTerms source
+
 /-- A filtered shift amount read through its computation atom over the same row and read channels.
 A domain failure leaves the shift without an amount, as an unavailable temporal operand does. -/
 def filteredAmountReader (context : NumericComputationEvaluationContext) : FilteredShiftAmountReader model :=
   fun source => do
-    let atom : CheckedNumericComputationAtom model := match source with
-      | .aggregate op source => .numeric (.aggregate op source)
-      | .firstFilled source => .firstFilled source
-      | .valueCount expected source => .valueCount expected source
-      | .tokenValueCount source => .tokenValueCount source
-      | .booleanValueCount source => .booleanValueCount source
-      | .tokenDistinctCount source => .tokenDistinctCount source
-      | .temporalDistinctCount run => .temporalDistinctCount run
-      | .filledFieldCount source => .filledFieldCount source
-      | .sumOfTerms source => .sumOfTerms source
-    -- A `SumOfTerms` amount clears on a non-relevant term read, which the computation atom skips.
-    let result := match source with
-      | .sumOfTerms source => source.evaluateComputation context.document context.outer
+    -- A `SumOfTerms` amount is non-relevant on a non-relevant term read, which the computation atom skips.
+    let result : Except NumericComputationFault (Option NumericComputationResult) := match source with
+      | .sumOfTerms source => source.evaluateShiftAmount context.document context.outer
           (context.correlation model context.filterRead) (context.correlation model context.starRead)
-          NumericComputationFault.repeatableAddressing (nonRelevance := .clear)
-      | _ => readCheckedNumericComputationAtomWith .unavailable context atom
+          NumericComputationFault.repeatableAddressing
+      | source => some <$> readCheckedNumericComputationAtomWith .unavailable context false source.toComputationAtom
     match result with
-    | .ok (.value amount) => pure (.ok (.value amount .fixed))
-    | .ok (.poison cause) => pure (.error (.formal cause))
-    | .ok .domainFailure => pure (.ok .notEvaluated)
+    | .ok none => pure (.error .nonRelevant)
+    | .ok (some (.value amount)) => pure (.ok (.value amount .fixed))
+    | .ok (some (.poison cause)) => pure (.error (.formal cause))
+    | .ok (some .domainFailure) => pure (.ok .notEvaluated)
     | .error (.temporalExpression fault) => throw fault
     | .error (.indexSelection error) => throw (.addressing error)
     | .error (.repeatableAddressing error) => throw (.addressing (.addressing error))
@@ -738,21 +743,13 @@ def filteredAmountReader (context : NumericComputationEvaluationContext) : Filte
 /-- Evaluate one model-checked atom against its complete direct/repeatable computation inputs. Addressing failures stay explicit and cannot collapse into a numeric value, clean absence, or formal poison. -/
 def readCheckedNumericComputationAtom (context : NumericComputationEvaluationContext) :
     CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult :=
-  readCheckedNumericComputationAtomWith context.filteredAmountReader context
+  readCheckedNumericComputationAtomWith context.filteredAmountReader context false
 
-/-- A Number target's write reads a temporal atom with `nonRelevantAsEmpty`, a `SumOfTerms` term's atoms as an
-operation, and every other atom as `readCheckedNumericComputationAtom` does. -/
+/-- A Number target's write reads a temporal atom and a `SumOfTerms` term with `nonRelevantAsEmpty`, and every
+other atom as `readCheckedNumericComputationAtom` does. -/
 def readCheckedNumericOperationAtom (context : NumericComputationEvaluationContext) :
-    CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult
-  | .temporalExpression source =>
-      let scalar := context.scalarContext model
-      let scalar := scalar.withIndexColumnReader model (context.indexColumn?.getD context.scalar.semanticIndexColumnReader)
-      scalar.readTemporalNumericExpression source context.filteredAmountReader (nonRelevantAsEmpty := true)
-  | .sumOfTerms source =>
-      source.evaluateComputation context.document context.outer
-        (context.correlation model context.filterRead) (context.correlation model context.starRead)
-        NumericComputationFault.repeatableAddressing (nonRelevance := .empty)
-  | atom => context.readCheckedNumericComputationAtom atom
+    CheckedNumericComputationAtom model → Except NumericComputationFault NumericComputationResult :=
+  readCheckedNumericComputationAtomWith context.filteredAmountReader context true
 
 end NumericComputationEvaluationContext
 
@@ -820,15 +817,16 @@ end AuthoredNumericExpr
 
 namespace CheckedNumericComputationOperation
 
+/-- An operation's value is its target's write, so its non-relevant reads take `nonRelevantAsEmpty`. -/
 def evaluate (operation : CheckedNumericComputationOperation model)
-    (context : ScalarComputationContext) (nonRelevantAsEmpty : Bool := false) :
+    (context : ScalarComputationContext) :
     Except NumericComputationFault NumericComputationResult :=
-  operation.core.expression.evaluateCheckedComputation context nonRelevantAsEmpty
+  operation.core.expression.evaluateCheckedComputation context (nonRelevantAsEmpty := true)
 
 def evaluateIn (operation : CheckedNumericComputationOperation model)
-    (context : NumericComputationEvaluationContext) (nonRelevantAsEmpty : Bool := false) :
+    (context : NumericComputationEvaluationContext) :
     Except NumericComputationFault NumericComputationResult :=
-  operation.core.expression.evaluateCheckedComputationIn context nonRelevantAsEmpty
+  operation.core.expression.evaluateCheckedComputationIn context (nonRelevantAsEmpty := true)
 
 /-- Attach the complete resolved target policy once, rejecting scale/signedness drift from the already-resolved target. The remaining constraints are intentionally not inferred from `FlatFieldDecl`, which does not retain them. -/
 def attachTargetPolicy (operation : CheckedNumericComputationOperation model)

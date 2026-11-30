@@ -154,23 +154,20 @@ leaves unavailable surfaces as `partialUnavailable`. The caller has applied the 
   let context := { document.resolvingCorrelationContextWithRead document.readDeclared world with read }
   some <$> checked.foldRows context outer topology topology.environments
 
-/-- What a kept row's term does with a non-relevant read, which a full computation reaches only through
-`ValueAsDate` of an omitted year. Kernel 31.3.1 sums such a row's `DifferenceInDays(…) + 1` as 1 into a Number
-target and clears a Date shifted by the same sum (`src-fc7d-temporal-nested-shift`); elsewhere the row adds
-nothing, as a division by zero does, which no capture measures for this read. -/
+/-- What a kept row's term does with a non-relevant read, measured only through `ValueAsDate` of an omitted
+year: kernel 31.3.1 sums such a row's `DifferenceInDays(…) + 1` as 1 into a Number target and clears a Date
+shifted by the same sum (`src-fc7d-temporal-nested-shift`). In a guard the row adds nothing, as a division by
+zero does, which no capture measures for this read. -/
 inductive SumOfTermsNonRelevance where
   | skip
   /-- A Number target's write: the read is the empty operand `0`. -/
   | empty
-  /-- A shift amount: the whole sum is unavailable, so the shift computes nothing. -/
+  /-- A shift amount: the scan stops and the sum ends as `.domainFailure`, which no other kept row produces. -/
   | clear
 
-/-- The sum in computation. `filterContext` and `termContext` are the caller's readers of the
-filter's cells and of the term's, the two channels a filtered computation operand reads through, and
-`addressing` lifts a topology failure into its fault type. -/
-def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (document : Document)
+def evaluateComputationAs {Error : Type} (checked : CheckedSumOfTerms model) (document : Document)
     (outer : Env) (filterContext termContext : ResolvingCorrelationContext Error)
-    (addressing : StarAddressingError → Error) (nonRelevance : SumOfTermsNonRelevance := .skip) :
+    (addressing : StarAddressingError → Error) (nonRelevance : SumOfTermsNonRelevance) :
     Except Error NumericComputationResult := do
   let topology ← (checked.source.path.resolveInCapacity document outer).mapError addressing
   let lowered := checked.term.lowerForEvaluation
@@ -178,7 +175,9 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
   -- One kept row: add a value, add nothing for a division by zero, stop on poison. A power's raise ends
   -- the computation instead (`SumT` of the raise-placement checkpoint). A row beyond the capacity is
   -- never consumed, though the filter reads it.
-  -- `.inr ()` carries a `clear` read out of the term in reached order, a poison to its left answering first.
+  -- `.inr ()` carries a `clear` read out of the term in reached order, a poison to its left answering first and
+  -- a later row's poison never read; that order is this project's choice, **unverified**, no capture holding an
+  -- omitted-year row beside a malformed term read.
   let read (row : Env) (atom : HavingNumericAtom) : Except (Error ⊕ Unit) NumericComputationResult := do
     match ← (atom.readArithmetic .computation termContext { innerEnv := row, outerEnv := outer }).mapError .inl with
     | .error (.formal cause) => pure (.poison cause)
@@ -212,6 +211,26 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
       | .exhausted total => pure (.value total)
       | .terminated result => pure result
       | .poison cause => pure (.poison cause)
+
+/-- The sum in computation. `filterContext` and `termContext` are the caller's readers of the
+filter's cells and of the term's, the two channels a filtered computation operand reads through, and
+`addressing` lifts a topology failure into its fault type. `nonRelevantAsEmpty` is a Number target's write,
+which reads a term's non-relevant read as the empty operand `0`; otherwise that row adds nothing. -/
+def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (document : Document)
+    (outer : Env) (filterContext termContext : ResolvingCorrelationContext Error)
+    (addressing : StarAddressingError → Error) (nonRelevantAsEmpty : Bool := false) :
+    Except Error NumericComputationResult :=
+  checked.evaluateComputationAs document outer filterContext termContext addressing
+    (if nonRelevantAsEmpty then .empty else .skip)
+
+/-- The sum as a Date shift amount: `none` when a kept row's term reads a non-relevant value, which makes the
+amount non-relevant, as a plain omitted-year difference amount is. -/
+def evaluateShiftAmount {Error : Type} (checked : CheckedSumOfTerms model) (document : Document)
+    (outer : Env) (filterContext termContext : ResolvingCorrelationContext Error)
+    (addressing : StarAddressingError → Error) : Except Error (Option NumericComputationResult) := do
+  match ← checked.evaluateComputationAs document outer filterContext termContext addressing .clear with
+  | .domainFailure => pure none
+  | result => pure (some result)
 
 end CheckedSumOfTerms
 
