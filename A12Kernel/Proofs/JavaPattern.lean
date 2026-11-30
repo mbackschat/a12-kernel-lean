@@ -30,12 +30,20 @@ theorem javaPattern_matchesWhole_dot_singleton (c : Char) :
     JavaPattern.dot.matchesWhole (String.singleton c) = !javaLineTerminator c := by
   cases h : javaLineTerminator c <;> simp [JavaPattern.matchesWhole, JavaPattern.ends, h]
 
+/-- The mutual union reader is `List.any` over its members. -/
+theorem javaClassItem_anyContains_eq_any (items : List JavaClassItem) (c : Char) :
+    JavaClassItem.anyContains items c = items.any (·.contains c) := by
+  induction items with
+  | nil => simp [JavaClassItem.anyContains]
+  | cons item rest ih => simp [JavaClassItem.anyContains, ih]
+
 /-- A class matches a one-code-point value exactly when some item contains it, unless the class is
 negated. -/
 theorem javaPattern_matchesWhole_charClass_singleton (negated : Bool) (items : List JavaClassItem)
     (c : Char) :
     (JavaPattern.charClass negated items).matchesWhole (String.singleton c) =
       (items.any (·.contains c) != negated) := by
-  cases h : (items.any (·.contains c) != negated) <;> simp_all [JavaPattern.matchesWhole, JavaPattern.ends]
+  cases h : (items.any (·.contains c) != negated) <;>
+    simp_all [JavaPattern.matchesWhole, JavaPattern.ends, javaClassItem_anyContains_eq_any]
 
 end A12Kernel

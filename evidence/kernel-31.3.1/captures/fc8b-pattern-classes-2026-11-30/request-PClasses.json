@@ -1,0 +1,159 @@
+{
+  "model": "PClasses.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "HSp": "a b",
+          "HNeg": "axb",
+          "VSp": "a\nb",
+          "VNeg": "axb",
+          "LineBr": "a\nb",
+          "LineBrTwo": "a\n\nb",
+          "Inter": "c",
+          "InterNeg": "c",
+          "InterThree": "c",
+          "InterPre": "a",
+          "InterHv": "a\nb",
+          "ClassH": "a b",
+          "ClassNegV": "axb",
+          "InterUnion": "b"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "HSp": "a\tb",
+          "HNeg": "a b",
+          "VSp": "a\u000bb",
+          "VNeg": "a\nb",
+          "LineBr": "a\rb",
+          "LineBrTwo": "a\r\nb",
+          "Inter": "e",
+          "InterNeg": "a",
+          "InterThree": "d",
+          "InterPre": "_",
+          "InterHv": "a b",
+          "ClassH": "a-b",
+          "ClassNegV": "a\nb",
+          "InterUnion": "c"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "documentInline": {
+        "P": {
+          "HSp": "a b",
+          "HNeg": "a b",
+          "VSp": "a\fb",
+          "VNeg": "a b",
+          "LineBr": "a\r\nb",
+          "LineBrTwo": "a\n\rb",
+          "Inter": "a",
+          "InterNeg": "f",
+          "InterThree": "b",
+          "InterPre": "1",
+          "InterHv": "a\tb",
+          "ClassH": "axb",
+          "ClassNegV": "a b",
+          "InterUnion": "x"
+        }
+      }
+    },
+    {
+      "name": "r3",
+      "documentInline": {
+        "P": {
+          "HSp": "a b",
+          "HNeg": "a\nb",
+          "VSp": "a\rb",
+          "VNeg": "ab",
+          "LineBr": "a\u000bb",
+          "LineBrTwo": "a\rb",
+          "Inter": "f",
+          "InterNeg": "1",
+          "InterThree": "e",
+          "InterPre": "-",
+          "InterHv": "axb",
+          "ClassH": "a b",
+          "ClassNegV": "a b",
+          "InterUnion": "a"
+        }
+      }
+    },
+    {
+      "name": "r4",
+      "documentInline": {
+        "P": {
+          "HSp": "a᠎b",
+          "HNeg": "a b",
+          "VSp": "ab",
+          "VNeg": "a\u000bb",
+          "LineBr": "a b",
+          "LineBrTwo": "a\r\r\nb",
+          "Inter": "C",
+          "InterNeg": "C",
+          "InterHv": "a\u000bb",
+          "InterUnion": "d"
+        }
+      }
+    },
+    {
+      "name": "r5",
+      "documentInline": {
+        "P": {
+          "HSp": "a b",
+          "VSp": "a b",
+          "LineBr": "ab"
+        }
+      }
+    },
+    {
+      "name": "r6",
+      "documentInline": {
+        "P": {
+          "HSp": "a　b",
+          "VSp": "a b",
+          "LineBr": "a b"
+        }
+      }
+    },
+    {
+      "name": "r7",
+      "documentInline": {
+        "P": {
+          "HSp": "a\u000bb",
+          "VSp": "a b",
+          "LineBr": "a\n\nb"
+        }
+      }
+    },
+    {
+      "name": "r8",
+      "documentInline": {
+        "P": {
+          "HSp": "axb",
+          "VSp": "a\r\nb"
+        }
+      }
+    },
+    {
+      "name": "r9",
+      "documentInline": {
+        "P": {
+          "HSp": "a​b",
+          "VSp": "a\tb"
+        }
+      }
+    }
+  ]
+}

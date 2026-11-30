@@ -103,8 +103,8 @@ example : (["[A-Z]*", "[A-Z]{3}", "[a-z]+", "[A-Za-z]+", "[A-Z]+$"].map fun sour
 
 /- Sources outside the regular fragment stay with an injected host compiler: Java rejects the first, and
 the others need lookahead, a backreference, a boundary, an inline flag, a Unicode property, a possessive
-quantifier, a class intersection, a bound above 1000 or an anchor away from a top-level alternative's edge. -/
-example : ["(", "a(?=b)", "(a)\\1", "\\bA", "(?i)a", "\\P{L}", "a++", "[a-z&&b]", "a{1001}", "a$b", "(^a)"].all
+quantifier, a nested class in an intersection, a bound above 1000 or an anchor away from a top-level alternative's edge. -/
+example : ["(", "a(?=b)", "(a)\\1", "\\bA", "(?i)a", "\\P{L}", "a++", "[a-z&&[b]]", "a{1001}", "a$b", "(^a)"].all
     (fun source => (builtinStringPatternCompiler source).matcher?.isNone) = true := by native_decide
 
 example : [StringPatternOp.matched, .violated].all (fun op =>

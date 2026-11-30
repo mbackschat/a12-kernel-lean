@@ -101,6 +101,18 @@ private def fieldAgreement (c : Capture) : Option (List (String × Bool × Nat))
 example : (fieldAgreement { model := sweepModel, request := sweepRequest, artifact := sweepArtifact }).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 152) := by
   native_decide
 
+/-! The [class capture](../../../docs/sources/kernel-31-calibration-probes.md#src-fc8b-pattern-classes) runs `\h`,
+`\H`, `\v`, `\V`, `\R` and flat class intersections over their members and near misses, `\R{2}` over a CR
+that a single-pass CR LF normalization leaves before LF included. -/
+private def classes : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-classes-2026-11-30/PClasses.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-classes-2026-11-30/request-PClasses.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-classes-2026-11-30/artifact-PClasses.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the class capture. -/
+example : (fieldAgreement classes).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 79) := by
+  native_decide
+
 private def controls : List (String × Capture) := [
   ("PatSat",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatSat.json"

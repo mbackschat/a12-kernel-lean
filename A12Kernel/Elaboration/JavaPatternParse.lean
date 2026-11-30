@@ -12,12 +12,13 @@ never a Java rejection: a source outside the fragment may be legal Java, so the 
 it as host-unsupported. The accepted grammar is deliberately narrow:
 
 - a literal is any code point other than `\ ^ $ . | ? * + ( ) [ ] { }`;
-- an escape outside a class is `\t`, `\n`, `\r`, `\f`, `\d`, `\D`, `\s`, `\S`, `\w`, `\W`, `\xhh`,
-  `\x{h…h}` or `\uhhhh` naming a non-surrogate code point, or a backslash before ASCII punctuation,
-  which Java reads literally;
-- a class is `[` with an optional `^`, then single code points, escapes and `x-y` ranges with `x ≤ y`, a
-  `-` first or last being literal, a `^` after the first position literal; `[`, `&` and a leading `]` are
-  outside the fragment;
+- an escape is `\t`, `\n`, `\r`, `\f`, `\d`, `\D`, `\s`, `\S`, `\w`, `\W`, `\h`, `\H`, `\v`, `\V`,
+  `\xhh`, `\x{h…h}` or `\uhhhh` naming a non-surrogate code point, or a backslash before ASCII punctuation,
+  which Java reads literally; outside a class `\R` is one too;
+- a class is `[` with an optional `^`, then one or more unions joined by `&&`, each of single code points,
+  escapes and `x-y` ranges with `x ≤ y`, a `-` first or last being literal, a `^` after the first position
+  literal; the leading `^` negates the whole intersection; `[`, a lone `&` and a leading `]` are outside the
+  fragment;
 - groups are `(…)` and `(?:…)`; quantifiers are `?`, `*`, `+`, `{n}`, `{n,}` and `{n,m}` with `n ≤ m ≤ 1000`,
   each optionally reluctant, and a possessive or stacked quantifier is outside the fragment;
 - `^` may open and `$` may close a top-level alternative, where whole-value matching makes both inert;
@@ -68,6 +69,10 @@ private def escape? : List Char → Option (JavaClassItem × List Char)
   | 'S' :: rest => some (.predefined .space true, rest)
   | 'w' :: rest => some (.predefined .word false, rest)
   | 'W' :: rest => some (.predefined .word true, rest)
+  | 'h' :: rest => some (.whitespace .horizontal false, rest)
+  | 'H' :: rest => some (.whitespace .horizontal true, rest)
+  | 'v' :: rest => some (.whitespace .vertical false, rest)
+  | 'V' :: rest => some (.whitespace .vertical true, rest)
   | 'x' :: '{' :: rest => do
       let digits := rest.takeWhile (· != '}')
       match rest.drop digits.length with
@@ -115,22 +120,34 @@ private def classUnit? (atStart : Bool) : List Char → Option (JavaClassItem ×
       let (c, rest) ← classSingle? chars
       rangeFrom? c rest
 
-/-- The members up to the closing `]`, at least one. -/
-private def classItems : Nat → Bool → List Char → Option (List JavaClassItem × List Char)
+/-- One union's members up to a `&&` or the closing `]`, neither consumed, at least one. -/
+private def classUnion : Nat → Bool → List Char → Option (List JavaClassItem × List Char)
   | 0, _, _ => none
-  | _ + 1, false, ']' :: rest => some ([], rest)
+  | _ + 1, false, ']' :: rest => some ([], ']' :: rest)
+  | _ + 1, false, '&' :: '&' :: rest => some ([], '&' :: '&' :: rest)
   | fuel + 1, atStart, chars => do
       let (item, rest) ← classUnit? atStart chars
-      let (items, rest) ← classItems fuel false rest
+      let (items, rest) ← classUnion fuel false rest
       pure (item :: items, rest)
+
+/-- The unions up to the closing `]`, each later one intersected with those before it. -/
+private def classItems : Nat → List JavaClassItem → List Char → Option (List JavaClassItem × List Char)
+  | 0, _, _ => none
+  | _ + 1, items, ']' :: rest => some (items, rest)
+  | fuel + 1, items, '&' :: '&' :: rest => do
+      let (next, rest) ← classUnion fuel true rest
+      classItems fuel [.intersection items next] rest
+  | _ + 1, _, _ => none
 
 private def charClass? (fuel : Nat) : List Char → Option (JavaPattern × List Char)
   | '^' :: rest => do
-      let (items, rest) ← classItems fuel true rest
+      let (items, rest) ← classUnion fuel true rest
+      let (items, rest) ← classItems fuel items rest
       pure (.charClass true items, rest)
   | ']' :: _ => none
   | chars => do
-      let (items, rest) ← classItems fuel true chars
+      let (items, rest) ← classUnion fuel true chars
+      let (items, rest) ← classItems fuel items rest
       pure (.charClass false items, rest)
 
 private def digitsPrefix : List Char → List Char × List Char
@@ -222,6 +239,7 @@ private def atom : Nat → List Char → Option (JavaPattern × List Char)
       | '(' :: '?' :: ':' :: rest => group fuel rest
       | '(' :: '?' :: _ => none
       | '(' :: rest => group fuel rest
+      | '\\' :: 'R' :: rest => some (.lineBreak, rest)
       | '\\' :: rest => do
           let (item, rest) ← escape? rest
           pure (.charClass false [item], rest)

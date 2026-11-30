@@ -628,6 +628,18 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: three fields for the order, with no minimum length or line-break finding beside a pattern finding; the condition classes on the listed code points only.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc8-pattern-review-2026-11-15/MANIFEST.sha256) SHA-256 `9ad2e734f871334de806d1d8b92b0f96e7ceea62c943d51bdc69d4e3ab9b9968`.
 
+<a id="src-fc8b-pattern-classes"></a>
+#### On kernel 31.3.1 a declared pattern reads `\h`, `\v` and their negations as Java's whitespace classes, `\R` as an atomic line break, and a flat class intersection under one negation, measured 2026-11-30
+
+- `producer`: as the [pattern sweep](#src-fc8-pattern-sweep); one `:adapter:kernelProbe` request at the clock `2026-11-14T23:30:00.700Z`, ten rows with both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits the model with no diagnostic, as `model-check.json` records.
+- `model`: authored by script for [FC8b](../PLAN.md#q2-full-coverage-programme)'s `classes` in DM 29.8.0 format, `PClasses`: one String field per pattern, 14 in all, each with line breaks permitted; each row fills every field with that field's next candidate, 79 filled cells, so a `stringFalschesMuster` at a field is a non-match there. The whitespace patterns sit between `a` and `b`, so no candidate is a leading or trailing space.
+- `whitespace`: `a\hb` accepts space, tab, NBSP, U+2003, U+180E, U+202F and U+3000 and refuses VT, `x` and U+200B; `a\vb` accepts LF, VT, FF, CR, NEL, LS, PS and a CR LF pair, and refuses space and tab; `a\Hb` and `a\Vb` take the complements on their candidates, and `a[\h-]b` and `a[^\v]b` read the classes inside a class.
+- `lineBreak`: `a\Rb` accepts LF, CR, a CR LF pair, VT, LS and NEL and refuses a space and two LFs; `a\R{2}b` accepts LF LF and LF CR and refuses one CR LF pair, a lone CR and CR CR LF. A value reaches the pattern after a single pass turns CR LF into LF, so CR CR LF arrives as one CR LF pair, which `\R` takes as one break.
+- `intersection`: `[a-z&&c-e]` accepts `c` and `e` and refuses `a`, `f` and `C`; `[^a-z&&c-e]` refuses `c` and accepts `a`, `f`, `1` and `C`, so the `^` negates the whole intersection; `[a-z&&c-x&&b-d]` keeps `c` and `d`; `[a-c&&b-dx]` keeps `b` and `c`, so `&&` binds looser than union; `[\w&&\D]` keeps `a` and `_`, and `a[\s&&\H]b` keeps LF and VT.
+- `local`: Lean agrees field by field on every cell, through `JavaWhitespaceClass`, `JavaClassItem.intersection` and `JavaPattern.lineBreak`, locked in [`PatternControlLocks`](../../A12Kernel/Reference/Dm/PatternControlLocks.lean).
+- `limits`: the `\h` members U+1680, U+205F and U+2000 to U+200A other than U+2003 follow Java's documentation, unmeasured; no intersection holds a nested class, which the blacklist refuses, an empty side, a range ending at `&` or a negated predefined class; `\R` inside a class, which Java rejects, is not run.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc8b-pattern-classes-2026-11-30/), message text redacted; [manifest](../../evidence/kernel-31.3.1/captures/fc8b-pattern-classes-2026-11-30/MANIFEST.sha256) SHA-256 `0681c443fbb8cef1ff0fb7fd257b4db7bd84feb8ded8eadc922e2fa41e6ec8e8`.
+
 <a id="src-fc8-pattern-compositions"></a>
 #### On kernel 31.3.1 PatCrlfU is satisfiable by one stored text, and a required computed field isolates a pattern precondition in validation, measured 2026-11-15
 

@@ -34,18 +34,49 @@ def contains : JavaPredefinedClass → Char → Bool
 
 end JavaPredefinedClass
 
-/-- One member of a character class: a code point, an inclusive code-point range, or a predefined
-class, the latter possibly negated (`\D`, `\S`, `\W`). -/
+/-- Java's horizontal and vertical whitespace classes, `\h` and `\v`, which unlike the default classes
+reach beyond ASCII. -/
+inductive JavaWhitespaceClass where
+  | horizontal
+  | vertical
+  deriving Repr, DecidableEq
+
+namespace JavaWhitespaceClass
+
+/-- Java's documented members: `\h` is space, tab, NBSP, U+1680, U+180E, U+2000 to U+200A, U+202F, U+205F
+and U+3000; `\v` is LF, VT, FF, CR, NEL, LS and PS. The [class capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc8b-pattern-classes)
+measures most of them and a near miss of each. -/
+def contains : JavaWhitespaceClass → Char → Bool
+  | .horizontal, c => c == ' ' || c == '\t' || c.toNat == 0xA0 || c.toNat == 0x1680 || c.toNat == 0x180E ||
+      (0x2000 ≤ c.toNat && c.toNat ≤ 0x200A) || c.toNat == 0x202F || c.toNat == 0x205F || c.toNat == 0x3000
+  | .vertical, c => c == '\n' || c.toNat == 0x0B || c.toNat == 0x0C || c == '\r' || c.toNat == 0x85 ||
+      c.toNat == 0x2028 || c.toNat == 0x2029
+
+end JavaWhitespaceClass
+
+/-- One member of a character class: a code point, an inclusive code-point range, a predefined class, the
+latter possibly negated (`\D`, `\S`, `\W`, `\H`, `\V`), or the intersection `left&&right` of two member
+unions, which binds looser than union: `[a-c&&b-dx]` is `{b, c}`. -/
 inductive JavaClassItem where
   | single (c : Char)
   | range (lower upper : Char)
   | predefined (cls : JavaPredefinedClass) (negated : Bool)
-  deriving Repr, DecidableEq
+  | whitespace (cls : JavaWhitespaceClass) (negated : Bool)
+  | intersection (left right : List JavaClassItem)
 
+mutual
 def JavaClassItem.contains : JavaClassItem → Char → Bool
   | .single expected, c => c == expected
   | .range lower upper, c => lower ≤ c && c ≤ upper
   | .predefined cls negated, c => cls.contains c != negated
+  | .whitespace cls negated, c => cls.contains c != negated
+  | .intersection left right, c => JavaClassItem.anyContains left c && JavaClassItem.anyContains right c
+
+/-- Whether some member of a union holds `c`. -/
+def JavaClassItem.anyContains : List JavaClassItem → Char → Bool
+  | [], _ => false
+  | item :: rest, c => item.contains c || JavaClassItem.anyContains rest c
+end
 
 /-- The code points Java's dot does not match without `DOTALL`: LF, CR, NEL, LS and PS. -/
 def javaLineTerminator (c : Char) : Bool :=
@@ -57,10 +88,13 @@ inductive JavaPattern where
   | empty
   | dot
   | charClass (negated : Bool) (items : List JavaClassItem)
+  /-- `\R`, which Java runs as an atomic `CR LF` or one `\v` member: a CR LF pair is one break and is never
+  split. A pattern reads its value after CR LF becomes LF, so the pair reaches it only after a CR preceding
+  another CR LF. -/
+  | lineBreak
   | seq (first second : JavaPattern)
   | alt (left right : JavaPattern)
   | repetition (body : JavaPattern) (min : Nat) (max : Option Nat)
-  deriving Repr
 
 namespace JavaPattern
 
@@ -97,7 +131,11 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
       starts.filterMap fun i => input[i]?.bind fun c => if javaLineTerminator c then none else some (i + 1)
   | .charClass negated items, starts =>
       starts.filterMap fun i => input[i]?.bind fun c =>
-        if items.any (·.contains c) != negated then some (i + 1) else none
+        if JavaClassItem.anyContains items c != negated then some (i + 1) else none
+  | .lineBreak, starts =>
+      starts.filterMap fun i =>
+        if input[i]? == some '\r' && input[i + 1]? == some '\n' then some (i + 2)
+        else input[i]?.bind fun c => if JavaWhitespaceClass.vertical.contains c then some (i + 1) else none
   | .seq first second, starts => ends input second (ends input first starts)
   | .alt left right, starts => distinctPositions input.size (ends input left starts ++ ends input right starts)
   | .repetition body min max, starts =>
