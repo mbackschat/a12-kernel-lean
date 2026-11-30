@@ -16,13 +16,16 @@ code the computation's name:
 
 | Model | Mechanism | Accepted |
 |---|---|---|
-| `NCBind` | `CComp` computes the inner `C` as `[/P/O/K]`, reading its own `O` row's `K`; `Match` asks `C` equal the inner `X`, which only holds 1, `KUniq` distinct `K`s, `HaveC` a filled `C` under each `O` row with `T`, `Two` two such rows | none; an account reading the first `O` row's `K` accepts `firstK` |
+| `NCBind` | `CComp` computes the inner `C` as `[/P/O/K]`, reading its own `O` row's `K`; `Match` asks `C` equal the inner `X`, which only holds 1, `KUniq` distinct `K`s, `HaveC` a filled `C` under each `O` row with `T`, `Two` two such rows | none listed; an account reading the first `O` row's `K` accepts `firstK` |
 | `NCSum` | `SComp` computes the outer `S` as `Sum(/P/O/I*/N)` over its own `O` row's inner rows; `Eq3` asks `S` 3 at each `O` row with `T`, `Two` two such rows, `Total` a document sum of at most 5 | none; an account summing the whole document accepts `split` |
 
-Each single-removal model, the computation's included, accepts a listed document. `NCBind` also rests on
-two Number bounds, `X`'s `maxValue` and `K`'s `minValue`: the [bounds capture](../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/MANIFEST.sha256) shows each
-removal accepting a document `NCBind` rejects, `xTwo` an `X` of 2 and `kZero` a `K` of 0 beside an empty `X`,
-so `NCBind`'s irreducible explanation holds its five elements and those two bounds, and `NCSum`'s its four. Every row agrees with the Kernel on its
+Each single-removal model, the computation's included, accepts a listed document. `NCSum` is contradictory, so
+its four elements form an irreducible explanation. `NCBind` is not: the
+[empty-key capture](../../../evidence/kernel-31.3.1/captures/fc4b-computation-empty-key-2026-11-30/MANIFEST.sha256) shows it accepting `kEmpty`, whose second
+`O` row leaves the optional `K` empty, so `C` 0 matches an empty `X`, both read as 0, and `KUniq` skips the
+empty key; its rows separate the binding by codes alone. The
+[bounds capture](../../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/MANIFEST.sha256) shows `NCBind`'s two Number bounds, `X`'s
+`maxValue` and `K`'s `minValue`, each separating a document, `xTwo` an `X` of 2 and `kZero` a `K` of 0. Every row agrees with the Kernel on its
 codes through the Lean document route, both strategies agreeing. -/
 
 namespace A12Kernel.Dm.NestedComputationSampleControlLocks
@@ -88,7 +91,7 @@ private def accepted : Option (List (String × List String)) :=
   allRows.map (·.map fun (model, rs) => (model, rs.filterMap fun (name, codes, _) =>
     if codes.isEmpty then some name else none))
 
-/-- Each contradictory model accepts no listed document while each of its single removals accepts one. -/
+/-- Neither control accepts a listed document while each of its single removals accepts one. -/
 example : accepted = some [
     ("NCBind", []),
     ("NCBind-noCComp", ["firstK", "noK"]),
@@ -125,6 +128,17 @@ example : (bounds.mapM fun (name, capture) => (codeRows capture).map fun rs =>
     ("NCBind", true, []),
     ("NCBind-noXmax", true, ["xTwo"]),
     ("NCBind-noKmin", true, ["kZero"])] := by
+  native_decide
+
+private def emptyKey : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-empty-key-2026-11-30/NCBind.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-empty-key-2026-11-30/request-NCBind.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-computation-empty-key-2026-11-30/artifact-NCBind.json" }
+
+/-- `NCBind` accepts `kEmpty`, so it is no contradiction; filling the second row's `X` with 1 fires `Match`. -/
+example : (codeRows emptyKey).map (·.map fun (row, k, l) => (row, k == l, k)) = some [
+    ("kEmpty", true, []),
+    ("kEmptyX", true, ["Match"])] := by
   native_decide
 
 end A12Kernel.Dm.NestedComputationSampleControlLocks

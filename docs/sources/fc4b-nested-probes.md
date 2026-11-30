@@ -42,23 +42,32 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `runtime`:
   - `binding`: an inner computation `[/P/O/K]` of `C` agrees with each inner row's own `O` row's `K`: with `K` 1 and 2 and `C` 1 under both, its generated rule fires under the second `O` row only, and with an empty `K` it fires on a filled `C`.
   - `aggregate`: an outer computation `Sum(/P/O/I*/N)` of `S` sums its own `O` row's inner rows: `S` 3 under an `O` row whose inner rows sum to 3 draws nothing, and under an `O` row without inner rows fires although the document's inner rows sum to 3.
-  - `explanation`: each model is contradictory and each of its single removals, the computation's included, accepts a listed document.
+  - `explanation`: each model rejects every listed document and each of its single removals, the computation's included, accepts one; `NCSum` is contradictory, `NCBind` not, as the [empty-key checkpoint](#src-fc4b-computation-empty-key) measures.
 - `gate`: `dmtool model check` admits every model with no diagnostic, as the capture's `model-check.json` records.
 - `local`: Lean's replay and [`NestedComputationSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedComputationSampleControlLocks.lean) agree with every row's codes, the generated rules' included, with no evaluator change.
 - `limits`: two levels of capacity 2; one alternative without precondition per computation; Number operations only; full validation only, no computation run; no keyed operand, sibling or three-level topology.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-computation-controls-2026-11-20/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-computation-controls-2026-11-20/MANIFEST.sha256) SHA-256 `4a3acfdeb4d06ed358493521601e084bf8206ecc01f4c77544579d55a94b5627`.
 
 <a id="src-fc4b-computation-bounds"></a>
-#### On kernel 31.3.1 the nested computation control `NCBind` also rests on `X`'s maximum and `K`'s minimum, measured 2026-11-30
+#### On kernel 31.3.1 each of the nested computation control `NCBind`'s Number bounds `X`'s maximum and `K`'s minimum separates a document, measured 2026-11-30
 
-- `trigger`: the first dry run of FC4b's `computations` request found that a contradiction explanation removes Number bounds too, so `NCBind`'s irreducible explanation may hold bounds the [computation capture](#src-fc4b-computation-controls) did not remove.
+- `trigger`: the first dry run of FC4b's `computations` request found that a contradiction explanation removes Number bounds too, so `NCBind`'s explanation could hold bounds the [computation capture](#src-fc4b-computation-controls) did not remove; the [empty-key checkpoint](#src-fc4b-computation-empty-key) then found `NCBind` no contradiction, so these rows serve interpreter agreement only.
 - `producer`: as that capture's; 3 `:adapter:kernelProbe` requests of 9 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`.
 - `models`: `NCBind` and its two bound removals, `X` without `maxValue` and `K` without `minValue`, each over three documents: `ownK`, an `X` of 2 in the second `O` row's inner row (`xTwo`) and a `K` of 0 there with `C` 0 and an empty `X` (`kZero`).
 - `runtime`: `NCBind` rejects all three, `xTwo` and `kZero` each drawing only the formal finding of the bound they break; without `X`'s maximum `xTwo` is accepted, and without `K`'s minimum `kZero`, an empty `X` comparing as 0 with `C` 0.
 - `gate`: `dmtool model check` admits the three models with no diagnostic, as the capture's `model-check.json` records.
 - `local`: [`NestedComputationSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedComputationSampleControlLocks.lean) agrees with every row's codes and locks each model's accepted rows.
-- `limits`: `K`'s maximum and `X`'s minimum are no member by reading alone: without either a row keyed other than 1 still computes a `C` that `X`, at most 1, cannot match.
+- `limits`: every document holds a filled `K` in each `O` row.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-computation-bounds-2026-11-30/MANIFEST.sha256) SHA-256 `71116bdd2bf704d312e4f001d185eb650eba7f42ea6b1d493bf40ee7be2e9c1d`.
+
+<a id="src-fc4b-computation-empty-key"></a>
+#### On kernel 31.3.1 the nested computation control `NCBind` accepts a document whose second outer row leaves its key empty, measured 2026-11-30
+
+- `trigger`: the second dry run of FC4b's `computations` request predicted that `NCBind`, its optional `K` unconstrained when empty, accepts such a document and so is no contradiction.
+- `producer`: as the [computation capture](#src-fc4b-computation-controls)'s; 1 `:adapter:kernelProbe` request of 2 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing, `source.state: CLEAN`; the model is that capture's `NCBind`.
+- `runtime`: `kEmpty`, a first `O` row keyed 1 with `X` and `C` 1 and a second without `K` whose inner row holds `C` 0 and no `X`, is accepted: `C` 0 equals both the empty `K` and the empty `X`, each read as 0, and `KUniq` skips the empty key. Filling that inner row's `X` with 1 fires `Match` there (`kEmptyX`).
+- `local`: [`NestedComputationSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedComputationSampleControlLocks.lean) agrees with both rows' codes.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-computation-empty-key-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-computation-empty-key-2026-11-30/MANIFEST.sha256) SHA-256 `509329657f102956117d951c33f9aff6e91c3ff7aafccc121d5356ec053b8f8f`.
 
 <a id="src-fc4b-filter-controls"></a>
 #### On kernel 31.3.1 filters, correlation, `CurrentRepetition` and `@From` in a nested model bind per outer row unless `@From` names the outer group, and relative requiredness follows the direct parent, measured 2026-11-20
