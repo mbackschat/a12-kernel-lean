@@ -358,6 +358,8 @@ def CheckedFilteredShiftAmount.referencePointers (source : CheckedFilteredShiftA
       (·.flatten) <$> run.source.operands.mapM (fun operand => operand.referencePointers environment inputs)
   | .booleanValueCount source => source.referencePointers environment inputs
   | .filledFieldCount source => source.referencePointers environment inputs
+  | .sumOfTerms source => do
+      pure ((← source.termReferencePointers environment) ++ (← source.filterReferencePointers environment))
 
 /-- A shift amount walking an extent reopens its members below the extent's bound levels, as the
 retained Kernel references of starred and group amounts report them

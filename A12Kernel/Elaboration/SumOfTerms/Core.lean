@@ -4,6 +4,7 @@ public import A12Kernel.Elaboration.Correlation
 public import A12Kernel.Elaboration.CandidateEnvironment
 public import A12Kernel.Elaboration.StarGroup
 public import A12Kernel.Elaboration.StaticDiagnostic
+public import A12Kernel.Semantics.FieldIdsOf
 
 public section
 
@@ -153,6 +154,11 @@ def referencesWith (checked : CheckedSumOfTerms model) (field : FieldId)
 def referencesField (checked : CheckedSumOfTerms model) (field : FieldId) : Bool :=
   checked.referencesWith field (·.referencesField field)
 
+/-- The body stays private to this module; a carrier forwarding through `referencesWith` cites this. -/
+theorem referencesField_eq_referencesWith (checked : CheckedSumOfTerms model) (field : FieldId) :
+    checked.referencesField field = checked.referencesWith field (·.referencesField field) := by
+  rw [referencesField]
+
 /-- The operand's reference to the rule's error field: the group it names at its lowest level, with
 every field the group holds, and the filter's `$`-marked reads. A read in the term never references
 it, and neither does a filter's unmarked read
@@ -172,6 +178,33 @@ def supportsPartial (checked : CheckedSumOfTerms model) : Bool :=
         ((model.lookupUniqueId reference.field.id).toOption.any
           (·.repeatableScope.length ≤ checked.source.path.firstStar))
     | _ => false
+
+/-- The fields a `SumOfTerms` operand reads: its group's subtree, its term's and, listed by `havingIds?`, its
+filter's. -/
+def fieldIdsWith? (checked : CheckedSumOfTerms model)
+    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
+  ((model.groupSubtreeFields checked.source.group.path).map (·.id) ++
+      checked.term.atoms.flatMap (fun atom => atom.fieldOrigins.map Prod.snd) ++ ·) <$>
+    optionFieldIdsWith? (havingIds? ·.condition) checked.filter
+
+theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
+    {checked : CheckedSumOfTerms model} {ids : List FieldId} (listed : checked.fieldIdsWith? havingIds? = some ids)
+    (field : FieldId) (filterReads : CorrelatedHaving → Bool)
+    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
+    checked.referencesWith field filterReads = ids.contains field := by
+  unfold fieldIdsWith? at listed
+  cases filterListed : optionFieldIdsWith? (havingIds? ·.condition) checked.filter with
+  | none => simp [filterListed] at listed
+  | some filterIds =>
+      simp only [filterListed, Functor.map, Option.map_some, Option.some.injEq] at listed
+      subst listed
+      rw [referencesWith, termReadsField, AuthoredNumericExpr.anyAtom_eq_any_atoms, List.contains_append,
+        List.contains_append, any_beq_eq_contains_map,
+        any_eq_optionFieldIdsWith_at field (fun having _ listed => havingAgree _ _ listed) filterListed,
+        ← any_contains_eq_flatMap]
+      congr 2
+      congr 1; funext atom
+      exact any_beq_eq_contains_map _ _ field
 
 end CheckedSumOfTerms
 

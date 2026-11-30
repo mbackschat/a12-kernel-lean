@@ -172,18 +172,6 @@ def HavingNumericAtom.readComputationResolving (context : ResolvingCorrelationCo
   | .error _ | .ok .notEvaluated => pure .domainFailure
   | .ok (.value amount _) => pure (.value amount)
 
-/-- `readComputationResolving` for a Number target's write, where a non-relevant result, which a full
-computation reaches only through `ValueAsDate` of an omitted year, reads as the empty operand `0`: kernel 31.3.1
-sums such a row's `DifferenceInDays(…) + 1` term as 1 into a Number target, while a shift amount summing the
-same rows clears its target (`src-fc7d-temporal-omitted-year`). -/
-def HavingNumericAtom.readOperationResolving (context : ResolvingCorrelationContext Error)
-    (frame : CorrelationFrame) (atom : HavingNumericAtom) : Except Error NumericComputationResult := do
-  match ← atom.readArithmetic .computation context frame with
-  | .error (.formal cause) => pure (.poison cause)
-  | .error .nonRelevant => pure (.value 0)
-  | .error _ | .ok .notEvaluated => pure .domainFailure
-  | .ok (.value amount _) => pure (.value amount)
-
 /-- Pure cell readers retain caller-owned group and clock capabilities; structural faults stay
 outside numeric poison, including an unavailable aggregate extent (spec/07 §5). -/
 def HavingNumericAtom.readComputationIn (context : CorrelationContext)

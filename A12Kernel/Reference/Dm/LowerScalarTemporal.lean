@@ -111,9 +111,11 @@ private inductive TemporalExpressionPosition where
   | value
   | source
 
-/-- An entity-list call whose operand carries a `Having`. The Having atom family cannot carry a
-filter, so such an amount lowers to the ordinary filtered carriers instead. -/
+/-- An entity-list call whose operand carries a `Having`, or a `SumOfTerms`. The Having atom family
+can carry neither a filter nor a term over a starred group, so such an amount lowers to the ordinary
+filtered carriers instead. -/
 private def filteredEntityCall? : Expr → Bool
+  | .call "SumOfTerms" _ _ _ => true
   | .call _ arguments listed _ => (arguments ++ listed.getD []).any fun
       | .mk (.entity reference) _ => reference.filter.isSome
       | _ => false
@@ -129,6 +131,7 @@ private def lowerFilteredShiftAmount (model : FlatModel) (rowGroup : GroupPath) 
   | .tokenEntityValueCount expected source => pure (.tokenEntityValueCount expected source)
   | .booleanValueCount expected source => pure (.booleanValueCount expected source)
   | .filledFieldCount source => pure (.filledFieldCount source)
+  | .sumOfTerms source => pure (.sumOfTerms source)
   | _ => refuse "TemporalExpression" "filtered shift amount"
 
 /-- Field spelling depends on the grammar position (spec/12 §3): value expressions use

@@ -154,12 +154,23 @@ leaves unavailable surfaces as `partialUnavailable`. The caller has applied the 
   let context := { document.resolvingCorrelationContextWithRead document.readDeclared world with read }
   some <$> checked.foldRows context outer topology topology.environments
 
+/-- What a kept row's term does with a non-relevant read, which a full computation reaches only through
+`ValueAsDate` of an omitted year. Kernel 31.3.1 sums such a row's `DifferenceInDays(…) + 1` as 1 into a Number
+target and clears a Date shifted by the same sum (`src-fc7d-temporal-nested-shift`); elsewhere the row adds
+nothing, as a division by zero does, which no capture measures for this read. -/
+inductive SumOfTermsNonRelevance where
+  | skip
+  /-- A Number target's write: the read is the empty operand `0`. -/
+  | empty
+  /-- A shift amount: the whole sum is unavailable, so the shift computes nothing. -/
+  | clear
+
 /-- The sum in computation. `filterContext` and `termContext` are the caller's readers of the
 filter's cells and of the term's, the two channels a filtered computation operand reads through, and
 `addressing` lifts a topology failure into its fault type. -/
 def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (document : Document)
     (outer : Env) (filterContext termContext : ResolvingCorrelationContext Error)
-    (addressing : StarAddressingError → Error) (asOperation : Bool := false) :
+    (addressing : StarAddressingError → Error) (nonRelevance : SumOfTermsNonRelevance := .skip) :
     Except Error NumericComputationResult := do
   let topology ← (checked.source.path.resolveInCapacity document outer).mapError addressing
   let lowered := checked.term.lowerForEvaluation
@@ -167,14 +178,24 @@ def evaluateComputation {Error : Type} (checked : CheckedSumOfTerms model) (docu
   -- One kept row: add a value, add nothing for a division by zero, stop on poison. A power's raise ends
   -- the computation instead (`SumT` of the raise-placement checkpoint). A row beyond the capacity is
   -- never consumed, though the filter reads it.
+  -- `.inr ()` carries a `clear` read out of the term in reached order, a poison to its left answering first.
+  let read (row : Env) (atom : HavingNumericAtom) : Except (Error ⊕ Unit) NumericComputationResult := do
+    match ← (atom.readArithmetic .computation termContext { innerEnv := row, outerEnv := outer }).mapError .inl with
+    | .error (.formal cause) => pure (.poison cause)
+    | .error .nonRelevant => match nonRelevance with
+      | .skip => pure .domainFailure
+      | .empty => pure (.value 0)
+      | .clear => throw (.inr ())
+    | .error _ | .ok .notEvaluated => pure .domainFailure
+    | .ok (.value amount _) => pure (.value amount)
   let step (total : Rat) (row : Env) : Except Error (Rat ⊕ NumericComputationResult) := do
     if !inTopology.contains row then return .inl total
-    match ← lowered.evalComputation (some termContext.powerScaleRangeFailure)
-        ((if asOperation then HavingNumericAtom.readOperationResolving else HavingNumericAtom.readComputationResolving)
-          termContext { innerEnv := row, outerEnv := outer }) with
-    | .value amount => pure (.inl (NumericArithmeticOp.add.eval total amount))
-    | .domainFailure => pure (.inl total)
-    | .poison cause => pure (.inr (.poison cause))
+    match lowered.evalComputation (some (.inl termContext.powerScaleRangeFailure)) (read row) with
+    | .error (.inl error) => throw error
+    | .error (.inr ()) => pure (.inr .domainFailure)
+    | .ok (.value amount) => pure (.inl (NumericArithmeticOp.add.eval total amount))
+    | .ok .domainFailure => pure (.inl total)
+    | .ok (.poison cause) => pure (.inr (.poison cause))
   match checked.filter with
   | none =>
       let mut total : Rat := 0

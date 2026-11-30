@@ -47,7 +47,6 @@ The [Number capability owners](../implementation/numeric.md) define current exec
   - `storedYearless`: Lean refuses a document filling an `MM` Date or fragment or a month-only range whose completion, a range's finish at its month's last day, lies below year 1 or past the millisecond range, which the Kernel admits while every read completing it faults. A cell observation has no channel for a filled value whose every completing read faults, so admitting it needs a representation decision first.
   - `rangeBounds`: a `Having` amount over a `BaseYear` bound's component takes the temporal route as the scalar amount does, **unverified**, since no capture reads one there; that amount at -1 and 1000000000 is the discriminator.
   - `dayMonth`: a two-argument Date completes under a negative Base Year by the proleptic 400-year leap pattern, unmeasured on a 29 February, and stays unreal below -999999999, unmeasured; `Date("29", "2")` under -4 and -1000000000 is the discriminator.
-- `reader-gap`: Lean's reader has no `SumOfTerms` shift amount and refuses one, under the misleading `Having` `difference unit` label, while the Kernel admits and computes it; the [nested-shift checkpoint](../sources/fc1b-computation-table-probes.md#src-fc7d-temporal-nested-shift)'s `NSSum` `AddDays`, `AddMonths` and nested-difference targets are the discriminator.
 - `reopen-when`: a selected consumer needs one named profile or a current admitted case contradicts its oracle. No additional zone, depth or format campaign is implied.
 - `route-state`: discovery-required
 

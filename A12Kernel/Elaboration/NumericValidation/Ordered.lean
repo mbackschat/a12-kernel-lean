@@ -274,12 +274,15 @@ def ofFiltered : CheckedFilteredShiftAmount model → OrderedNumericValidationAt
   | .tokenDistinctCount source => .tokenDistinctCount source
   | .temporalDistinctCount run => .temporalDistinctCount run
   | .filledFieldCount source => .filledFieldCount source
+  | .sumOfTerms source => .sumOfTerms source
 
 /-- The temporal dependency traversal reads a filtered amount's own projections; they must agree
 with the ordered atom the evaluator and the reference projection use. -/
 theorem ofFiltered_referencesField (source : CheckedFilteredShiftAmount model) (field : FieldId) :
     (ofFiltered source).referencesField field = source.referencesField field := by
-  cases source <;> rfl
+  cases source <;> first
+    | rfl
+    | exact CheckedSumOfTerms.referencesField_eq_referencesWith _ field
 
 theorem ofFiltered_summary (source : CheckedFilteredShiftAmount model) :
     (ofFiltered source).summary = source.summary := by

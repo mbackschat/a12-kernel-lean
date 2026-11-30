@@ -6,6 +6,7 @@ public import A12Kernel.Elaboration.FieldFillList
 public import A12Kernel.Elaboration.TokenValueCount
 public import A12Kernel.Elaboration.BooleanValueCount
 public import A12Kernel.Elaboration.TokenEntityFieldIds
+public import A12Kernel.Elaboration.SumOfTerms.Core
 import all A12Kernel.Elaboration.BooleanValueCount
 import all A12Kernel.Elaboration.TemporalDistinctCount
 import all A12Kernel.Elaboration.TemporalValuesNotUnique
@@ -20,7 +21,9 @@ The Having atom family cannot carry that filter: a filter is itself built from H
 amount therefore retains the ordinary filtered carriers unchanged, so their elaboration, filter
 semantics, references and omission responsibility stay with their existing owners. Only a route
 holding the checked document can evaluate them; it supplies that evaluation to the temporal
-evaluator.
+evaluator. A `SumOfTerms` amount rides the same route, since its term is a Having-atom expression
+the amount's own atom family cannot nest; kernel 31.3.1 admits and computes it
+(`docs/sources/fc1b-computation-table-probes.md#src-fc7d-temporal-nested-shift`).
 -/
 
 namespace A12Kernel
@@ -34,6 +37,7 @@ inductive SurfaceFilteredShiftAmount where
   | tokenEntityValueCount (expected : String) (source : SurfaceTokenEntitySource)
   | booleanValueCount (expected : Bool) (source : SurfaceBooleanValueCountSource)
   | filledFieldCount (source : SurfaceFieldEntitySource)
+  | sumOfTerms (source : SurfaceSumOfTerms)
 
 /-- One arm per ordinary checked carrier; each corresponds to exactly one ordered numeric atom. -/
 inductive CheckedFilteredShiftAmount (model : FlatModel) where
@@ -45,12 +49,14 @@ inductive CheckedFilteredShiftAmount (model : FlatModel) where
   | tokenDistinctCount (source : CheckedTokenEntitySource model)
   | temporalDistinctCount (run : CheckedTemporalDistinctCountRun model)
   | filledFieldCount (source : CheckedFieldFillList model)
+  | sumOfTerms (source : CheckedSumOfTerms model)
 
 inductive FilteredShiftAmountElabError where
   | number (error : NumberEntityElabError)
   | fieldFill (error : FieldFillListElabError)
   | tokenValueCount (error : TokenValueCountElabError)
   | booleanValueCount (error : BooleanValueCountElabError)
+  | sumOfTerms (error : SumOfTermsElabError)
   /-- A carrier binds a repeatable level the amount's row does not. -/
   | unbound
   deriving Repr, DecidableEq
@@ -162,6 +168,7 @@ def bindingScopes : CheckedFilteredShiftAmount model → List (List RepeatableLe
   | .tokenDistinctCount source => source.bindingScopes
   | .temporalDistinctCount run => run.source.bindingScopes
   | .filledFieldCount source => source.operands.flatMap (·.bindingScopes)
+  | .sumOfTerms source => [source.bindingScope]
 
 /-- `filterReads` selects which filter-body reads count, as each carrier's own query does. -/
 def referencesWith (source : CheckedFilteredShiftAmount model) (field : FieldId)
@@ -173,6 +180,7 @@ def referencesWith (source : CheckedFilteredShiftAmount model) (field : FieldId)
   | .tokenDistinctCount source => source.referencesField field filterReads
   | .temporalDistinctCount run => run.source.referencesField field filterReads
   | .filledFieldCount source => source.referencesField field filterReads
+  | .sumOfTerms source => source.referencesWith field (filterReads · field)
 
 def referencesField (source : CheckedFilteredShiftAmount model) (field : FieldId) : Bool :=
   source.referencesWith field (·.referencesField)
@@ -186,6 +194,7 @@ def fieldIdsWith? (havingIds? : CorrelatedHaving → Option (List FieldId)) :
   | .tokenDistinctCount source => source.fieldIdsWith? havingIds?
   | .booleanValueCount source => source.fieldIdsWith? havingIds?
   | .temporalDistinctCount run => run.source.fieldIdsWith? havingIds?
+  | .sumOfTerms source => source.fieldIdsWith? havingIds?
 
 theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
     {source : CheckedFilteredShiftAmount model} {ids : List FieldId}
@@ -201,6 +210,7 @@ theorem referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option
     | exact CheckedTokenEntitySource.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
     | exact CheckedBooleanValueCountSource.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
     | exact CheckedTemporalDistinctCountSource.referencesField_eq_fieldIdsWith havingIds? listed field filterReads havingAgree
+    | exact CheckedSumOfTerms.referencesWith_eq_fieldIdsWith havingIds? listed field _ havingAgree
 
 def fieldIds (source : CheckedFilteredShiftAmount model) : List FieldId :=
   (model.fields.filter fun declaration => source.referencesField declaration.id).map (·.id)
@@ -211,12 +221,14 @@ def summary : CheckedFilteredShiftAmount model → NumericScaleSummary
   | .tokenValueCount source => source.scaleSummary
   | .booleanValueCount source => source.scaleSummary
   | .tokenDistinctCount source => source.distinctScaleSummary
+  | .sumOfTerms source => source.scaleSummary
   | .valueCount _ _ | .temporalDistinctCount _ | .filledFieldCount _ => NumericScaleSummary.field 0
 
 /-- Upward counts own the omission responsibility of their filter reads (spec/10 §4.1). -/
 def isCount : CheckedFilteredShiftAmount model → Bool
   | .aggregate .distinctCount _ | .tokenDistinctCount _ | .temporalDistinctCount _
   | .filledFieldCount _ => true
+  | .sumOfTerms source => source.holdsCount
   | _ => false
 
 end CheckedFilteredShiftAmount
@@ -252,5 +264,7 @@ def elaborateFilteredShiftAmount (model : FlatModel) [FlatModel.Validity model] 
       let checked ← (elaborateFieldFillList model rowGroup source bindingGroup).mapError .fieldFill
       if !checked.rowBoundBool (model.repeatableScopeForGroupPath bindingGroup) then throw .unbound
       pure (.filledFieldCount checked)
+  | .sumOfTerms source =>
+      (elaborateSumOfTerms model rowGroup source bindingGroup).map .sumOfTerms |>.mapError .sumOfTerms
 
 end A12Kernel

@@ -717,7 +717,14 @@ def filteredAmountReader (context : NumericComputationEvaluationContext) : Filte
       | .tokenDistinctCount source => .tokenDistinctCount source
       | .temporalDistinctCount run => .temporalDistinctCount run
       | .filledFieldCount source => .filledFieldCount source
-    match readCheckedNumericComputationAtomWith .unavailable context atom with
+      | .sumOfTerms source => .sumOfTerms source
+    -- A `SumOfTerms` amount clears on a non-relevant term read, which the computation atom skips.
+    let result := match source with
+      | .sumOfTerms source => source.evaluateComputation context.document context.outer
+          (context.correlation model context.filterRead) (context.correlation model context.starRead)
+          NumericComputationFault.repeatableAddressing (nonRelevance := .clear)
+      | _ => readCheckedNumericComputationAtomWith .unavailable context atom
+    match result with
     | .ok (.value amount) => pure (.ok (.value amount .fixed))
     | .ok (.poison cause) => pure (.error (.formal cause))
     | .ok .domainFailure => pure (.ok .notEvaluated)
@@ -744,7 +751,7 @@ def readCheckedNumericOperationAtom (context : NumericComputationEvaluationConte
   | .sumOfTerms source =>
       source.evaluateComputation context.document context.outer
         (context.correlation model context.filterRead) (context.correlation model context.starRead)
-        NumericComputationFault.repeatableAddressing (asOperation := true)
+        NumericComputationFault.repeatableAddressing (nonRelevance := .empty)
   | atom => context.readCheckedNumericComputationAtom atom
 
 end NumericComputationEvaluationContext

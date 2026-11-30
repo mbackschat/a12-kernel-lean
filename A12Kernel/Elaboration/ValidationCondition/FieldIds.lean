@@ -183,33 +183,6 @@ theorem fieldIds?_agree :
 
 end CheckedValueListCondition
 
-/-- The fields a `SumOfTerms` operand reads: its group's subtree, its term's and, listed by `havingIds?`, its
-filter's. -/
-def CheckedSumOfTerms.fieldIdsWith? (checked : CheckedSumOfTerms model)
-    (havingIds? : CorrelatedHaving → Option (List FieldId)) : Option (List FieldId) :=
-  ((model.groupSubtreeFields checked.source.group.path).map (·.id) ++
-      checked.term.atoms.flatMap (fun atom => atom.fieldOrigins.map Prod.snd) ++ ·) <$>
-    optionFieldIdsWith? (havingIds? ·.condition) checked.filter
-
-theorem CheckedSumOfTerms.referencesWith_eq_fieldIdsWith (havingIds? : CorrelatedHaving → Option (List FieldId))
-    {checked : CheckedSumOfTerms model} {ids : List FieldId} (listed : checked.fieldIdsWith? havingIds? = some ids)
-    (field : FieldId) (filterReads : CorrelatedHaving → Bool)
-    (havingAgree : ∀ having havingIds, havingIds? having = some havingIds → filterReads having = havingIds.contains field) :
-    checked.referencesWith field filterReads = ids.contains field := by
-  unfold fieldIdsWith? at listed
-  cases filterListed : optionFieldIdsWith? (havingIds? ·.condition) checked.filter with
-  | none => simp [filterListed] at listed
-  | some filterIds =>
-      simp only [filterListed, Functor.map, Option.map_some, Option.some.injEq] at listed
-      subst listed
-      rw [referencesWith, termReadsField, AuthoredNumericExpr.anyAtom_eq_any_atoms, List.contains_append,
-        List.contains_append, any_beq_eq_contains_map,
-        any_eq_optionFieldIdsWith_at field (fun having _ listed => havingAgree _ _ listed) filterListed,
-        ← any_contains_eq_flatMap]
-      congr 2
-      congr 1; funext atom
-      exact any_beq_eq_contains_map _ _ field
-
 /-- The fields a product aggregate reads: both factors' fields, or both keyed selections' reads. -/
 def CheckedNumericProductAggregate.fieldIds : CheckedNumericProductAggregate model → List FieldId
   | .row source => [source.left.field.id, source.right.field.id]
