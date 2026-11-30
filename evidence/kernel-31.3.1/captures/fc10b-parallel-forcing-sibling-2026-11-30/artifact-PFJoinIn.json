@@ -1,0 +1,2749 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "PFJoinIn.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none-all",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "d-all",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-all",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-all",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "s-all",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-all",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-groups",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "d-groups",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-groups",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-groups",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "s-groups",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-groups",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-noSD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "d-noSD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-noSD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-noSD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "s-noSD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-noSD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-noSH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "d-noSH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-noSH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-noSH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "s-noSH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-noSH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "none-noDD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "d-noDD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-noDD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-noDD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "s-noDD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-noDD",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-noDH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "d-noDH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-noDH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-noDH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "s-noDH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-noDH",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-rows1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "d-rows1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "ds-rows1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head",
+                "P/Supply/Dept",
+                "P/Supply/Head"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "dsb-rows1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "R",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head",
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "/P[1]/Supply[-5]/Dept",
+                "/P[1]/Supply[-5]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "s-rows1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "OneD",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head",
+                "P/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/Demand[0]/Dept",
+                "/P[1]/Demand[0]/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "empty-rows1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "HeadReq",
+              "field" : "P/Demand/Head",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Demand/Dept",
+                "P/Demand/Head"
+              ],
+              "fillToFix" : [
+                "P/Demand/Head"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
