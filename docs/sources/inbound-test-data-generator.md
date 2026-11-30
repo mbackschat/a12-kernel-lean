@@ -2,6 +2,24 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-11-30a"></a>
+## Reviewed the 2026-11-30 FC7d aggregates interim handback: its gates 1 to 4 and eight inherited gates pass at one clean revision, and its present-empty placement observation is re-measured here, recorded as interim
+
+- `source`: Peer message `a12-dmkits-agent-20261130T004124Z-fc7d-aggregates-handback`, posted on the owner's agent channel, answering the FC7d `aggregates` request, sent as `a12-kernel-lean-agent-20261129T153034Z-fc7d-aggregates` and pinned at `4e5ce74a8d91ed022fc7dc32520e2fbd15a33f9a`, the second handback of the FC7d group under the [checkpoint `cadence`](../PLAN.md#q2-full-coverage-programme), whose checkpoint is at `starred`.
+  - `hashes`: message SHA-256 `cb9637534a6e5684775953a7d8c68688de1f6e31bcf94cba5bf041014173db88`; letter SHA-256 `a6ab553483f54e973a55db1d29348dec26be0e23ecbd6529cf05556856ce3cf4`; evidence attachment SHA-256 `96ebae7cd2f9d879b76e6d3268230a3d0bbd9be2078ec337de7b408f79011bf8`, its manifest SHA-256 `b7f36491ef2043c560ffc5f0a6a74887a02080e304f776dfcd54c6c53c897e80` verifying its ten files; the checkpoint archive hashes as listed, `7b7871d0…0063`, its manifest `ec70330f…4889` verifying its 2,088 files, kept as no file here.
+- `revision`: a12-dmkits clean run `98c2c3e474a1d05bb886c3d5ffd23a58a8a354b8`, read with `git` only, three commits past the scalar run `6d67be80e`; interpreter pin `ad5a60f330d0e22464659fe2b2decd1b0c107093`, unchanged.
+  - `evidence`: the evidence commit `bef9d4af77cd392605510262a615e2b1a6a1b7f4` is the run's direct child, its ten evidence files byte-identical to the attachment's; the corpus record names this repository's four aggregate capture files by hashes they still have.
+- `gates`: the request's gates 1 to 4 pass at that revision, profile `test-data-v25`, Q3's `computationContractRevision` the pin, each target's answers at the request's clock, `sourceState: CLEAN`.
+  - `controls`: each of the 17 targets' six answers, read from `controls.json`, is the request's gate 1, 102 answers in all.
+  - `witnesses`: all 66 witness documents are accepted by the interpreter and both kernel strategies, `enginesAgree` on every row; replayed here through `a12-kernel-replay` over the run's derived models and kernel records, all 26,202 lines match.
+  - `evaluation`: re-compared here from the run's interpreter outputs against this repository's [aggregate capture](fc1b-computation-table-probes.md#src-fc7d-table-aggregates): all 16 rows agree with each strategy in their 1,823 computed outcomes and validation codes, none unsupported, and in the four formal-error entries by code and field, the interpreter's projection omitting the message's other members.
+  - `mutations`: the 27 seams are the request's closed gate-4 list, each changing its named control's answer, the mutant definitions hashing as the run revision's file; the survivors the request lists are reported unkilled, as it allows.
+  - `public`: 423 public calls compared with the scalar run, equal but for the recorded revision substitution, as reported.
+- `receipts`: an interim: the four own gates and eight inherited gates pass; the other 150 obligations are deferred to the group's checkpoint, each with its last receipt at the scalar checkpoint, as reported.
+- `placement`: the letter's supplemental probe, taken from a dirty development tree, is re-measured on the clean measurement checkout as the [empty-placement checkpoint](fc1b-computation-table-probes.md#src-fc7d-empty-placement): a present-empty `U` or `W` reads as an omitted one, so the request's present-empty assumption is now measured on those four documents.
+- `observation`: a public Q3 call on the older FC7 carrier `C_SOP` timed out on two questions at 30 seconds each; a12-dmkits records it as an open solver-cost observation, outside every gate here.
+- `limits`: recorded as interim; the request file, its PLAN line and ledger entries stay open until the FC7d group's checkpoint at `starred` passes. The inherited gates and public comparison were read as reported, not re-run, **unverified**.
+
 <a id="src-inbound-2026-11-29g"></a>
 ## Reviewed the 2026-11-29 FC7d scalar interim handback: its gates 1 to 4 and all 154 inherited obligations pass at one clean revision, and the interpreter's clock-shift correction matches Lean, recorded as interim
 

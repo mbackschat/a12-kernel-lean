@@ -11,7 +11,7 @@ This is the cross-session resumption packet: the active programme, its open item
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC7d `scalar`: [proposal](upstream/FC7D-SCALAR-UPSTREAM-PROPOSAL.md); interim handback recorded ([review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29g)).
   - FC4b `topology`: [proposal](upstream/FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md).
-  - FC7d `aggregates`: [proposal](upstream/FC7D-AGGREGATES-UPSTREAM-PROPOSAL.md).
+  - FC7d `aggregates`: [proposal](upstream/FC7D-AGGREGATES-UPSTREAM-PROPOSAL.md); interim handback recorded ([review](sources/inbound-test-data-generator.md#src-inbound-2026-11-30a)).
   - FC7d `temporal`: [proposal](upstream/FC7D-TEMPORAL-UPSTREAM-PROPOSAL.md).
   - FC7d `patterns`: [proposal](upstream/FC7D-PATTERNS-UPSTREAM-PROPOSAL.md).
   - FC7d `starred`: [proposal](upstream/FC7D-STARRED-UPSTREAM-PROPOSAL.md).

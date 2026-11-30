@@ -146,4 +146,16 @@ example : aggregates == some ([
     true) := by
   native_decide
 
+/-- The [empty-placement documents](../../../evidence/kernel-31.3.1/captures/fc7d-empty-placement-2026-11-30/MANIFEST.sha256) hold one
+`R` row, its `U` and `W` omitted or written empty in each combination: Lean agrees with the Kernel on every
+outcome, and `SpNone`'s first alternative selects 1 on all four, a present-empty cell reading as an omitted one
+in each product. -/
+example : ((agreedOutcomes
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-empty-placement-2026-11-30/QAggregates.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-empty-placement-2026-11-30/request-QAggregates.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-empty-placement-2026-11-30/artifact-QAggregates.json")).map fun rows =>
+      rows.map fun outcomes => (answersOver [outcomes] "SpNone").map (·.selected)) =
+    some (List.replicate 4 (some [true, false])) := by
+  native_decide
+
 end A12Kernel.Dm.ComputationTableAggregateLocks

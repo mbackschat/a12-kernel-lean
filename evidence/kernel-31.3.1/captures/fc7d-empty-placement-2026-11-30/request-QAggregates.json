@@ -1,0 +1,58 @@
+{
+  "model": "QAggregates.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull",
+    "compute"
+  ],
+  "rows": [
+    {
+      "name": "emptyrow",
+      "documentInline": {
+        "Probe": {
+          "R": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "name": "explicit-U",
+      "documentInline": {
+        "Probe": {
+          "R": [
+            {
+              "U": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "explicit-W",
+      "documentInline": {
+        "Probe": {
+          "R": [
+            {
+              "W": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "both-explicit",
+      "documentInline": {
+        "Probe": {
+          "R": [
+            {
+              "U": "",
+              "W": ""
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

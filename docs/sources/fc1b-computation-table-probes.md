@@ -291,6 +291,16 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
   - the computed operands `RC`, holding a value or poisoned, and `RN`, never holding one; a computed operand holding a value in some rows and none in others unmeasured.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-table-aggregates-2026-11-24/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-table-aggregates-2026-11-24/MANIFEST.sha256) SHA-256 `712b554cb0059444ae0866d5000b6080e886c8f64ad1b74b303bdfa6e19b96d5`.
 
+
+<a id="src-fc7d-empty-placement"></a>
+#### On kernel 31.3.1 a present-empty product operand reads as an omitted one, measured 2026-11-30
+
+- `trigger`: the FC7d `aggregates` interim handback's supplemental probe, taken by a12-dmkits from a dirty development tree, observed it; re-measured here from a clean checkout to discharge the request's present-empty assumption.
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; one `:adapter:kernelProbe` request of 4 rows observing `compute` and `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing, `source.state: CLEAN`; the model is the [aggregate capture](#src-fc7d-table-aggregates)'s `QAggregates`, the request a12-dmkits' four documents.
+- `runtime`: one `R` row with `U` and `W` omitted, `U` written empty, `W` written empty, or both: each of the 111 computed outcomes is the same across the four, `SpNoneT` 1, with no formal operand error and no message.
+- `local`: Lean's replay matches all 1,504 lines, and [`ComputationTableAggregateLocks`](../../A12Kernel/Reference/Dm/ComputationTableAggregateLocks.lean) locks the agreement and `SpNone` selecting its first alternative on all four.
+- `limits`: one row and the `QAggregates` tables; a present-empty cell in a two-row product and beside a filled factor are not observed here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-empty-placement-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-empty-placement-2026-11-30/MANIFEST.sha256) SHA-256 `1450e7159f57e1fbda1904de20cca008096a69b5e869bc297738d17e4a2628ab`.
 <a id="src-fc7d-table-temporal"></a>
 #### On kernel 31.3.1 a computation table reads `ValueAsDate` as its resolved day and a constructed range as its endpoints in written order, while every range operator's slot reads only an entity, measured 2026-11-24
 
