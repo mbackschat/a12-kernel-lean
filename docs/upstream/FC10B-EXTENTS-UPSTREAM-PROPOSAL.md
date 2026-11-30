@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a rule holding a multi-cell operand, under a new profile `test-data-v34` defined by [FC10b partial extents](../MODEL-ANALYSIS-CONTRACT.md#fc10b-extents): a rule the contract's `operands` admits, whose placement, iteration, model and group conditions it alone states. Each operand is judged by the extent predicate spec/14 assigns it over the call's relevant set; an undecided extent reads UNKNOWN. Every other construct FC10 refuses keeps `partialOutsideFragment`, as the contract's `refused` lists.
+The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a rule holding a multi-cell operand, under a new profile `test-data-v34` defined by [FC10b partial extents](../MODEL-ANALYSIS-CONTRACT.md#fc10b-extents): a rule the contract's `operands` admits, whose placement, iteration, model and group conditions it alone states. Each admitted operand is read as the contract's pointers to spec/14 and spec/10 state. Every other construct FC10 refuses keeps `partialOutsideFragment`, as the contract's `refused` lists.
 
 The work builds on the newest profile the requests before it land, at least [FC4b `goals`](FC4B-GOALS-UPSTREAM-PROPOSAL.md)' `test-data-v33`, and on [FC10](../MODEL-ANALYSIS-CONTRACT.md#fc10-partial-validation)'s partial call; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here, the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
 
@@ -20,13 +20,12 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 | Separating controls | the [extent](../sources/fc10b-partial-probes.md#src-fc10b-partial-extents) and [forcing](../sources/fc10b-partial-probes.md#src-fc10b-extent-forcing) checkpoints and their captures | [`PartialExtentControlLocks`](../../A12Kernel/Reference/Dm/PartialExtentControlLocks.lean) |
 
 In short, the pointers deciding where this is shorter:
-- `all-rows` (`Sum`, `NumberOfFilledFields`, `NumberOfDifferentValues`): decided only when every retained pattern wildcards the row level; naming every row concretely leaves it UNKNOWN.
-- `declared slots` (`NumberOfValueInFields`, the two value-list quantifiers): decided when the set covers every declared slot, concretely or by wildcard, absent rows included.
-- `per slot` (`AtLeastOneFieldFilled`, `NoFieldFilled`, `AllFieldsFilled`): each slot asked alone; a covered filled cell decides the positive quantifier, an uncovered slot is no witness either way.
+- `all-rows` (`Sum`, `NumberOfFilledFields`): decided only when every retained pattern wildcards the row level; naming every row concretely leaves it UNKNOWN.
+- `declared slots` (`NumberOfValueInFields`): decided when the set covers every declared slot, concretely or by wildcard, absent rows included.
+- `per slot` (`AtLeastOneFieldFilled`, `NoFieldFilled`): each slot asked alone; a covered filled cell decides either quantifier, and an answer needing every slot needs every slot decided.
 - `ordered prefix` (`FirstFilledValue`): UNKNOWN when an uncovered slot precedes the first filled one.
-- `none` (`FieldValuesNotUnique`): an uncovered cell is skipped.
 - `complete cross-product` (`SumOfProducts`): each operand's declared slots covered.
-- `group-count walk` (`NumberOfFilledGroups`) and `group relevance` (`NoGroupFilled`, `GroupFilled`, `GroupNotFilled`): spec/10 §5.6; one column's wildcard does not make a group fully relevant.
+- `group-count walk` (`NumberOfFilledGroups`) and `group relevance` (`GroupFilled`, `GroupNotFilled`): spec/10 §5.6; one column's wildcard does not make a group fully relevant, and a covered filled member decides.
 - Measured: only the two captures' shapes, as the contract's `measured` states; every other admitted rule is assumed alike, **unverified**.
 
 ## Responsibilities
@@ -72,7 +71,7 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
    | `FBox` | `x`, its witness holding no filled `X` | `xy`, `box` |
 
    Each answer follows from the predicate and the capture's rows: every document the capture lists is accepted under each `verifiedSat` set, those its witness constraint allows where one is named, and rejected under each `solverReportedUnsatWithinBounds` set, absent rows and an all-empty scan included.
-2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted under the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both strategies agreeing.
+2. **Witness agreement.** Every witness gate 1 returns, under either relation, is accepted, under the relation that produced it, by the interpreter's `validatePart` with its set and, through the existing `:adapter:kernelProbe` route observing `validatePart` with the set's request spelling, under kernel 31.3.1 at the same clock, both strategies agreeing.
 3. **Interpreter agreement.** Read the [extent capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25)'s 45 rows of its 15 models and the forcing capture's 117 rows of its 8 from this repository at the pinned revision. On each row, under the request's declared registry, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a newly admitted rule still refused: killed by every row.
@@ -85,8 +84,7 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
 
    No gate-1 answer need separate these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - `declared slots` decided by covering the rows a document holds, leaving a declared slot beyond them uncovered;
-   - `ordered prefix` skipping an uncovered slot before the first filled one, and `complete cross-product` decided by one operand's wildcard, which a gate-1 answer separates only where the encoder also reads the uncovered cells as values;
-   - the `none` predicate of `FieldValuesNotUnique`, the side-specific extent of the two value-list quantifiers, `NumberOfDifferentValues`, `AllFieldsFilled` and `NoGroupFilled`, each judged by gate 3's extent rows only;
+   - `ordered prefix` with its extent check removed, an absent uncovered slot read as empty, and `complete cross-product` decided by one operand's wildcard, its other operand's uncovered cells still read as UNKNOWN;
    - another capacity, field kind or root field, and three or more admitted operands in one rule;
    - every shape the contract's `refused` keeps, each with the detail it states, and a later refusal now answering one.
 
