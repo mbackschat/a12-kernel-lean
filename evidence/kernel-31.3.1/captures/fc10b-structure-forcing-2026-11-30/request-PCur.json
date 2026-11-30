@@ -1,0 +1,164 @@
+{
+ "model": "PCur.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none-x",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "x-x",
+   "documentInline": {
+    "P": {
+     "X": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "xy-x",
+   "documentInline": {
+    "P": {
+     "X": "x",
+     "Y": "y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "y-x",
+   "documentInline": {
+    "P": {
+     "Y": "y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/X"
+    }
+   ]
+  },
+  {
+   "name": "none-y",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Y"
+    }
+   ]
+  },
+  {
+   "name": "x-y",
+   "documentInline": {
+    "P": {
+     "X": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Y"
+    }
+   ]
+  },
+  {
+   "name": "xy-y",
+   "documentInline": {
+    "P": {
+     "X": "x",
+     "Y": "y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Y"
+    }
+   ]
+  },
+  {
+   "name": "y-y",
+   "documentInline": {
+    "P": {
+     "Y": "y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Y"
+    }
+   ]
+  },
+  {
+   "name": "none-p",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "x-p",
+   "documentInline": {
+    "P": {
+     "X": "x"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "xy-p",
+   "documentInline": {
+    "P": {
+     "X": "x",
+     "Y": "y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "y-p",
+   "documentInline": {
+    "P": {
+     "Y": "y"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  }
+ ]
+}

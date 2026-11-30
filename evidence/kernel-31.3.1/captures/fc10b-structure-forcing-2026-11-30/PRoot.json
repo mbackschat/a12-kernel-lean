@@ -1,0 +1,153 @@
+{
+ "header": {
+  "id": "SRootT_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SRootT_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Note",
+        "name": "Note",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Email",
+        "name": "Email",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/Meta",
+        "name": "Meta",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/Meta/Ref",
+           "name": "Ref",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Meta/sa",
+           "name": "sa",
+           "Rule": {
+            "errorEntityRelPath": "../..",
+            "errorCode": "sa",
+            "errorCondition": "GroupNotFilled(..)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "sa"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/Meta/NoRef",
+           "name": "NoRef",
+           "Rule": {
+            "errorEntityRelPath": "../Ref",
+            "errorCode": "NoRef",
+            "errorCondition": "FieldFilled(Ref)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NoRef"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NoNote",
+        "name": "NoNote",
+        "Rule": {
+         "errorEntityRelPath": "../Note",
+         "errorCode": "NoNote",
+         "errorCondition": "FieldFilled(Note)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NoNote"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NoEmail",
+        "name": "NoEmail",
+        "Rule": {
+         "errorEntityRelPath": "../Email",
+         "errorCode": "NoEmail",
+         "errorCondition": "FieldFilled(Email)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NoEmail"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

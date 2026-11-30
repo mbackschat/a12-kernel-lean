@@ -1,0 +1,122 @@
+{
+ "header": {
+  "id": "SRel_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SRel_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/A",
+        "name": "A",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/A/F",
+           "name": "F",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            },
+            "requirednessConfig": {
+             "mode": "relativeToParent"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/A/G",
+           "name": "G",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqG",
+        "name": "ReqG",
+        "Rule": {
+         "errorEntityRelPath": "../A/G",
+         "errorCode": "ReqG",
+         "errorCondition": "FieldNotFilled(A/G)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NoF",
+        "name": "NoF",
+        "Rule": {
+         "errorEntityRelPath": "../A/F",
+         "errorCode": "NoF",
+         "errorCondition": "FieldFilled(A/F)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NoF"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

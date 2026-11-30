@@ -58,4 +58,36 @@ example : controls.all (fun (_, c) =>
       (·.any fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 
+/-! The [structure forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/MANIFEST.sha256) reject every document under full validation:
+`PRoot` asks the root content its other rules forbid, through a rule reporting on the root, which a partial call
+never runs; `PRel` asks `A/G` filled and forbids `A/F`, required relative to `A`; `PCur` asks `X` filled and
+forbids it while `CurrentRepetition(/P)` is 1 ([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-structure-forcing)). -/
+
+private def structureForcing : List (String × Capture) := [
+  ("PCur",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/PCur.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/request-PCur.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/artifact-PCur.json" }),
+  ("PRel",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/PRel.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/request-PRel.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/artifact-PRel.json" }),
+  ("PRoot",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/PRoot.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/request-PRoot.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/artifact-PRoot.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every forcing row, and exactly these rows pass. -/
+example : structureForcing.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("PCur", ["none-y", "x-y", "xy-y", "y-y"]),
+    ("PRel", ["none-f", "g-f", "g-g", "fg-g"]),
+    ("PRoot", ["none-p", "absent-p", "none-all", "absent-all", "none-note", "absent-note", "ref-note"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Every forcing row's partial messages agree with the Kernel's by code, error pointer and type. -/
+example : structureForcing.all fun (_, c) => (partialMessages c.model c.request c.artifact).any fun rows =>
+    rows.all fun (_, lean, kernel) => lean == kernel := by
+  native_decide
+
 end A12Kernel.Dm.PartialStructureControlLocks

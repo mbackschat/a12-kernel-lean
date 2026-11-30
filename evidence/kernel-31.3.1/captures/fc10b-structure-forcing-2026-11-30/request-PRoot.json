@@ -1,0 +1,179 @@
+{
+ "model": "PRoot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none-p",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "absent-p",
+   "documentInline": {},
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "note-p",
+   "documentInline": {
+    "P": {
+     "Note": "n"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "ref-p",
+   "documentInline": {
+    "P": {
+     "Meta": {
+      "Ref": "r"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "none-all",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    },
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "absent-all",
+   "documentInline": {},
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    },
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "note-all",
+   "documentInline": {
+    "P": {
+     "Note": "n"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    },
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "ref-all",
+   "documentInline": {
+    "P": {
+     "Meta": {
+      "Ref": "r"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    },
+    {
+     "path": "/P/Email"
+    },
+    {
+     "path": "/P/Meta/Ref"
+    }
+   ]
+  },
+  {
+   "name": "none-note",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    }
+   ]
+  },
+  {
+   "name": "absent-note",
+   "documentInline": {},
+   "relevant": [
+    {
+     "path": "/P/Note"
+    }
+   ]
+  },
+  {
+   "name": "note-note",
+   "documentInline": {
+    "P": {
+     "Note": "n"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    }
+   ]
+  },
+  {
+   "name": "ref-note",
+   "documentInline": {
+    "P": {
+     "Meta": {
+      "Ref": "r"
+     }
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/Note"
+    }
+   ]
+  }
+ ]
+}

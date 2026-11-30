@@ -176,6 +176,20 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: a repeatable root, a root target in a repeatable or parallel arrangement, a group target below the root and `CurrentRepetition` of a repeatable root are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-structure-2026-11-25/), the Kernel's own message text redacted; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-structure-2026-11-25/MANIFEST.sha256) SHA-256 `ccf4b6220f19e01ae32e2d9fb2096809644af959eb0d98c0eee705fdbfaf0415`.
 
+<a id="src-fc10b-structure-forcing"></a>
+#### On kernel 31.3.1 root-target, parent-relative and root-repetition controls rejecting every document under full validation follow the partial account under each set, measured 2026-11-30
+
+- `trigger`: the [structure controls](#src-fc10b-partial-structure) accept some document under every set, so no Q2 verdict over a set separates their partial accounts; FC10b's `structure` request needs controls whose verdict does.
+- `producer`: as the structure controls'; 3 `:adapter:kernelProbe` requests of 40 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 3 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: from the structure controls' models: `PRoot` keeps `SRootT`'s `sa`, `GroupNotFilled(..)` on `P`, and forbids `Note`, `Email` and `Meta/Ref`; `PRel` keeps `SRel`'s fixed `A` with `F` required relative to it, asks `A/G` filled (`ReqG`) and forbids `A/F` (`NoF`); `PCur` keeps `SCur`'s `eq`, `FieldFilled(X) And CurrentRepetition(/P) == 1`, and asks `X` filled (`ReqX`).
+- `runtime`: full validation rejects every document. Under a partial call:
+  - `PRoot`: `P`, every field, or `Note` alone, accept an empty root and an absent `P`, `sa` never running; `Note` alone also accepts a filled `Meta/Ref`, uncovered.
+  - `PRel`: `A/F` with `A/G`, or `A`, reject every document; `A/F` alone accepts an empty `A` and a filled `G`, the relative requirement silent without its parent's content covered; `A/G` alone accepts `G` filled, with or without `F`.
+  - `PCur`: `X`, or `P`, reject every document; `Y` alone accepts every one.
+- `local`: Lean agreed with every row before any change; [`PartialStructureControlLocks`](../../A12Kernel/Reference/Dm/PartialStructureControlLocks.lean) locks the accepted rows and every row's partial messages by code, error pointer and type.
+- `limits`: the structure controls' shapes; a repeatable root, a group target below the root and `CurrentRepetition` of a repeatable group are not forced here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-structure-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `3ae3166a73ee0cf31d91edb330253f6648491662aea03e02fc0b0084e2028469`.
+
 <a id="src-fc10b-partial-custom"></a>
 #### On kernel 31.3.1 a custom condition reads cells the partial call leaves uncovered, and a custom type's rejection shows only where covered, measured 2026-11-25
 
