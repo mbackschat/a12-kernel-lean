@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, lets Q2's operations answer a partial call over a rule holding a multi-cell operand, under a new profile `test-data-v34` defined by [FC10b partial extents](../MODEL-ANALYSIS-CONTRACT.md#fc10b-extents): in a model FC10's `fragment` otherwise admits, a rule declared in a non-repeatable root, reporting on a field of that root, whose multi-cell operands are among those the contract's `operands` lists, over one repeatable group directly below the root or a fixed group there. Each operand is judged by the extent predicate spec/14 assigns it over the call's relevant set; an undecided extent reads UNKNOWN. Every other construct FC10 refuses keeps `partialOutsideFragment`, as the contract's `refused` lists.
+The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a rule holding a multi-cell operand, under a new profile `test-data-v34` defined by [FC10b partial extents](../MODEL-ANALYSIS-CONTRACT.md#fc10b-extents): a rule the contract's `operands` admits, whose placement, iteration, model and group conditions it alone states. Each operand is judged by the extent predicate spec/14 assigns it over the call's relevant set; an undecided extent reads UNKNOWN. Every other construct FC10 refuses keeps `partialOutsideFragment`, as the contract's `refused` lists.
 
 The work builds on the newest profile the requests before it land, at least [FC4b `goals`](FC4B-GOALS-UPSTREAM-PROPOSAL.md)' `test-data-v33`, and on [FC10](../MODEL-ANALYSIS-CONTRACT.md#fc10-partial-validation)'s partial call; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here, the relevant-set spelling, the encoder's rows and samples, the solver protocol, model check, value domains, acceptance relations, the world and the interpreter replay among them.
 
@@ -32,7 +32,7 @@ In short, the pointers deciding where this is shorter:
 ## Responsibilities
 
 - **a12-dmkits** encodes each admitted operand's extent over the call's set and its cells under FC10's account; how it represents them is its choice. Where its interpreter's account differs from the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** `partialOutsideFragment` stays for every construct the contract's `refused` keeps, its detail as the contract's `refused` states; no token is added. A rule is newly admitted exactly when it is declared in a non-repeatable root, reports on a direct field of that root, each of its multi-cell operands is one the contract's `operands` lists over a group it names, and the rest of the rule is in FC10's `fragment`.
+- **Admission.** `partialOutsideFragment` stays for every construct the contract's `refused` keeps, its detail as the contract's `refused` states; no token is added. A rule is newly admitted exactly when the contract's `operands` admits it; this proposal restates none of its conditions.
 - **Profile and bytes.** `test-data-v34` replaces `test-data-v33`, which retires, and `test-data-v34-with-smt2` replaces `test-data-v33-with-smt2`. Should another request take this number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v33` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v34` the next free number.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v34`;
@@ -76,19 +76,18 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
 3. **Interpreter agreement.** Read the [extent capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-extents-2026-11-25)'s 45 rows of its 15 models and the forcing capture's 117 rows of its 8 from this repository at the pinned revision. On each row, under the request's declared registry, the interpreter's full messages and its partial messages under the row's set equal the Kernel's in codes and multiplicity.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's admission or encoding and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a newly admitted rule still refused: killed by every row.
-   - Encoding: an uncovered cell read as its value, the call's set ignored: killed by every `verifiedSat` row, which then answers `solverReportedUnsatWithinBounds`.
+   - Encoding: the call's set ignored, every operand read as under full validation: killed by every `verifiedSat` row, which then answers `solverReportedUnsatWithinBounds`.
    - Encoding: `all-rows` decided by every row named concretely: killed by `FSum` and `FFilled` under `c2`.
-   - Encoding: `declared slots` decided only under a wildcard: killed by `FValCount` under `c2`, which then answers `verifiedSat`.
+   - Encoding: `declared slots` decided only under a wildcard: killed by `FValCount` under `c2`, which then answers `replayRejected`.
    - Encoding: `per slot` reading an uncovered slot as empty: killed by `FAtLeast` under `c1`.
-   - Encoding: `ordered prefix` skipping an uncovered slot before the first filled one: killed by `FFirst` under `r2`.
-   - Encoding: `complete cross-product` decided by one operand's wildcard: killed by `FProd` under `w`.
    - Encoding: `group-count walk` decided by one column's wildcard: killed by `FGroups` under `w`.
    - Encoding: `group relevance` taking a covered empty field as proof of absence: killed by `FBox` under `x`.
 
    No gate-1 answer need separate these, and gate 2 catches a mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - `declared slots` decided by covering the rows a document holds, leaving a declared slot beyond them uncovered;
+   - `ordered prefix` skipping an uncovered slot before the first filled one, and `complete cross-product` decided by one operand's wildcard, which a gate-1 answer separates only where the encoder also reads the uncovered cells as values;
    - the `none` predicate of `FieldValuesNotUnique`, the side-specific extent of the two value-list quantifiers, `NumberOfDifferentValues`, `AllFieldsFilled` and `NoGroupFilled`, each judged by gate 3's extent rows only;
-   - another capacity, field kind or root field, three or more admitted operands in one rule, and operands over two groups;
+   - another capacity, field kind or root field, and three or more admitted operands in one rule;
    - every shape the contract's `refused` keeps, each with the detail it states, and a later refusal now answering one.
 
 ## Handback
@@ -102,4 +101,4 @@ The handback names the committed a12-dmkits revision and the one command that ru
 
 ## Excluded
 
-Everything the contract's `refused` keeps, the other FC10b units among them (keyed reads and the index default, parallel rules, computations, root-target rules, parent-relative requiredness, `CurrentRepetition`, `CustomCondition` and custom field types under a partial call); nested repetition under a partial call; certified UNSAT.
+Everything the contract's `refused` keeps, the other FC10b units among them (keyed reads and the index default, parallel rules, computations, root-target rules, parent-relative requiredness, `CurrentRepetition`, `CustomCondition` and custom field types under a partial call); a multi-cell operand in a model holding nested repetition; certified UNSAT.
