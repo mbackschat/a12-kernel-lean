@@ -1,0 +1,238 @@
+{
+ "model": "PUWhenW.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "customConditions": {
+  "Always": {
+   "returns": true
+  },
+  "Never": {
+   "returns": false
+  },
+  "WhenW": {
+   "whenFilled": "P/W"
+  }
+ },
+ "rows": [
+  {
+   "name": "none-v",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "v-v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "vw-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "w-v",
+   "documentInline": {
+    "P": {
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "none-vw",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "v-vw",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "vw-vw",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "w-vw",
+   "documentInline": {
+    "P": {
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "none-p",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "v-p",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "vw-p",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "w-p",
+   "documentInline": {
+    "P": {
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P"
+    }
+   ]
+  },
+  {
+   "name": "none-w",
+   "documentInline": {
+    "P": {}
+   },
+   "relevant": [
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "v-w",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "vw-w",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/W"
+    }
+   ]
+  },
+  {
+   "name": "w-w",
+   "documentInline": {
+    "P": {
+     "W": "w"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/W"
+    }
+   ]
+  }
+ ]
+}

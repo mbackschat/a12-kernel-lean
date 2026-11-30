@@ -52,4 +52,26 @@ example : controls.all (fun (_, c) => (partialMessages c.model c.request c.artif
       partialMessages c.model c.request c.artifact).any (·.any fun (_, _, kernel) => !kernel.isEmpty) := by
   native_decide
 
+/-! The [custom forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/MANIFEST.sha256) require `V` filled beside a rule on `V` holding
+a custom condition: `PUAlways`'s answers true, so a set covering `V` rejects every document; `PUWhenW`'s answers
+whether `W` is filled, read whether covered or not, beside `ReqW` requiring `W`, so `V` alone accepts only a
+document without `W` ([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-custom-forcing)). -/
+
+private def customForcing : List (String × Capture) := [
+  ("PUAlways",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/PUAlways.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/request-PUAlways.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/artifact-PUAlways.json" }),
+  ("PUWhenW",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/PUWhenW.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/request-PUWhenW.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-custom-forcing-2026-11-30/artifact-PUWhenW.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every forcing row, and exactly these rows pass. -/
+example : customForcing.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("PUAlways", ["none-w", "v-w", "vw-w", "w-w"]),
+    ("PUWhenW", ["v-v", "vw-w", "w-w"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
 end A12Kernel.Dm.PartialCustomControlLocks

@@ -1,0 +1,1517 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "PUWhenW.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "none-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "v-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [ ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [ ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "vw-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "w-v",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-vw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "v-vw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V",
+                "/P[0]/W"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V",
+                "/P[0]/W"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "vw-vw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V",
+                "/P[0]/W"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "/P[0]/V",
+                "/P[0]/W"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "w-vw",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-p",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "v-p",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "P[0]"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "P[0]"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "vw-p",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "P[0]"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            },
+            {
+              "observation" : "validatePart",
+              "name" : "WhenW",
+              "relevant" : [
+                "P[0]"
+              ],
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "w-p",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "none-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            },
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "v-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "partialMessages" : [
+            {
+              "code" : "ReqW",
+              "field" : "P/W",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/W"
+              ],
+              "fillToFix" : [
+                "P/W"
+              ]
+            }
+          ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "vw-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "cw",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "partialMessages" : [ ],
+          "customConditionCalls" : [
+            {
+              "observation" : "validateFull",
+              "name" : "WhenW",
+              "relevant" : null,
+              "formallyIncorrect" : [ ],
+              "errorEntity" : "P/V",
+              "result" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "w-w",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [ ],
+          "customConditionCalls" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ReqV",
+              "field" : "P/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/V"
+              ],
+              "fillToFix" : [
+                "P/V"
+              ]
+            }
+          ],
+          "partialMessages" : [ ],
+          "customConditionCalls" : [ ]
+        }
+      ]
+    }
+  ]
+}
