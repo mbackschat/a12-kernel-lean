@@ -1,0 +1,194 @@
+{
+  "model": "PFlags.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "CaseAll": "ABC",
+          "CaseLatin": "é",
+          "CaseMid": "aBC",
+          "CaseScoped": "aBc",
+          "CaseClass": "Bx",
+          "CaseNeg": "b",
+          "CaseOff": "Ab",
+          "CaseGroup": "aBc",
+          "CaseKelvin": "k",
+          "CaseRange": "X",
+          "DotAll": "a\nb",
+          "DotAllScoped": "a\nbx",
+          "Unix": "a\rb",
+          "UnixDotAll": "a\nb",
+          "Comments": "ab",
+          "CommentsEsc": "a b",
+          "CommentsClass": "a c",
+          "CommentsQuant": "aa",
+          "Mixed": "ab",
+          "CmtClassHash": "ab",
+          "CmtEndLS": "ab",
+          "CmtEndUnix": "ab",
+          "CmtTab": "abc",
+          "CaseAlt": "C",
+          "CaseEsc": "ab",
+          "CaseEscClass": "b",
+          "CaseInter": "a",
+          "UnixR": "\r",
+          "Multi": "a",
+          "CaseAnchor": "A",
+          "CaseOffScoped": "AbC",
+          "FlagsOnOff": "a\n",
+          "CmtEndNEL": "ab",
+          "CmtEndPS": "a b",
+          "MultiEmpty": "",
+          "EscSpace": "a b",
+          "CmtEscHash": "a#b"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "CaseAll": "aBc",
+          "CaseLatin": "É",
+          "CaseMid": "abc",
+          "CaseScoped": "abc",
+          "CaseClass": "bX",
+          "CaseNeg": "a",
+          "CaseOff": "ab",
+          "CaseGroup": "aBC",
+          "CaseKelvin": "K",
+          "CaseRange": "x",
+          "DotAll": "a\rb",
+          "DotAllScoped": "a\nb\n",
+          "Unix": "a\nb",
+          "UnixDotAll": "a\rb",
+          "Comments": "a b",
+          "CommentsEsc": "ab",
+          "CommentsClass": "abc",
+          "CommentsQuant": "a",
+          "Mixed": "AB",
+          "CmtClassHash": "#b",
+          "CmtEndLS": "a",
+          "CmtEndUnix": "a",
+          "CmtTab": "a\tb\u000bc",
+          "CaseAlt": "c",
+          "CaseEsc": "AB",
+          "CaseEscClass": "B",
+          "CaseInter": "A",
+          "UnixR": "\n",
+          "Multi": "b",
+          "CaseAnchor": "b",
+          "CaseOffScoped": "ABc",
+          "FlagsOnOff": "A\n",
+          "CmtEndNEL": "a",
+          "CmtEndPS": "a",
+          "MultiEmpty": "a",
+          "EscSpace": "ab",
+          "CmtEscHash": "a"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "documentInline": {
+        "P": {
+          "CaseAll": "abc",
+          "CaseLatin": "e",
+          "CaseMid": "ABC",
+          "CaseScoped": "aBC",
+          "CaseClass": "BX",
+          "CaseNeg": "A",
+          "CaseOff": "AB",
+          "CaseGroup": "abc",
+          "CaseKelvin": "K",
+          "CaseRange": "Z",
+          "DotAll": "axb",
+          "DotAllScoped": "axbx",
+          "Unix": "a b",
+          "UnixDotAll": "axb",
+          "Comments": "abc",
+          "CommentsClass": "ac",
+          "CommentsQuant": "a  ",
+          "Mixed": "a b",
+          "CmtEndLS": "a b",
+          "CaseAlt": "AB",
+          "CaseEsc": "aB",
+          "CaseEscClass": "d",
+          "CaseInter": "b",
+          "UnixR": " ",
+          "MultiEmpty": "b"
+        }
+      }
+    },
+    {
+      "name": "r3",
+      "documentInline": {
+        "P": {
+          "CaseAll": "abd",
+          "CaseLatin": "E",
+          "CaseMid": "AbC",
+          "CaseScoped": "ABc",
+          "CaseClass": "dx",
+          "CaseNeg": "B",
+          "CaseOff": "aB",
+          "CaseRange": "z",
+          "DotAll": "a b",
+          "Unix": "ab",
+          "Comments": "a b # c",
+          "CommentsQuant": "aaa",
+          "CaseAlt": "aB"
+        }
+      }
+    },
+    {
+      "name": "r4",
+      "documentInline": {
+        "P": {
+          "CaseAll": "ABD",
+          "CaseClass": "Dx",
+          "CaseRange": "_",
+          "DotAll": "ab",
+          "Unix": "axb"
+        }
+      }
+    },
+    {
+      "name": "r5",
+      "documentInline": {
+        "P": {
+          "CaseRange": "a"
+        }
+      }
+    },
+    {
+      "name": "r6",
+      "documentInline": {
+        "P": {
+          "CaseRange": "C"
+        }
+      }
+    },
+    {
+      "name": "r7",
+      "documentInline": {
+        "P": {
+          "CaseRange": "w"
+        }
+      }
+    },
+    {
+      "name": "r8",
+      "documentInline": {
+        "P": {
+          "CaseRange": "W"
+        }
+      }
+    }
+  ]
+}

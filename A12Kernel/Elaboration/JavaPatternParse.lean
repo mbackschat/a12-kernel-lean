@@ -13,13 +13,20 @@ it as host-unsupported. The accepted grammar is deliberately narrow:
 
 - a literal is any code point other than `\ ^ $ . | ? * + ( ) [ ] { }`;
 - an escape is `\t`, `\n`, `\r`, `\f`, `\d`, `\D`, `\s`, `\S`, `\w`, `\W`, `\h`, `\H`, `\v`, `\V`,
-  `\xhh`, `\x{h…h}` or `\uhhhh` naming a non-surrogate code point, or a backslash before ASCII punctuation,
-  which Java reads literally; outside a class `\R` is one too;
+  `\xhh`, `\x{h…h}` or `\uhhhh` naming a non-surrogate code point, or a backslash before ASCII punctuation
+  or a space, which Java reads literally; outside a class `\R` is one too;
 - a class is `[` with an optional `^`, then one or more unions joined by `&&`, each of single code points,
   escapes and `x-y` ranges with `x ≤ y`, a `-` first or last being literal, a `^` after the first position
   literal; the leading `^` negates the whole intersection; `[`, a lone `&` and a leading `]` are outside the
   fragment;
-- groups are `(…)` and `(?:…)`; quantifiers are `?`, `*`, `+`, `{n}`, `{n,}` and `{n,m}` with `n ≤ m ≤ 1000`,
+- groups are `(…)`, `(?:…)` and `(?f-g:…)`, and `(?f-g)` switches flags for the rest of its group, where
+  `f` and `g` are runs of the flags `i`, `s`, `d`, `m` and `x`, at least one in all and at least one after a
+  `-`; `u`, `U` and every other flag are outside the fragment. `i` folds ASCII letters in literals, escapes
+  and class members, `s` lets the dot take every code point, `d` leaves it only LF, and `m` is inert where
+  the fragment admits anchors. `x` skips ASCII whitespace and `#` comments, which end before a line
+  terminator, LF alone under `d`, or U+0000, that is read as a literal unless it is whitespace; inside a class the
+  fragment takes skipped text only before an ordinary member, never after a range's `-`;
+- quantifiers are `?`, `*`, `+`, `{n}`, `{n,}` and `{n,m}` with `n ≤ m ≤ 1000`,
   each optionally reluctant, and a possessive or stacked quantifier is outside the fragment;
 - `^` may open and `$` may close a top-level alternative, where whole-value matching makes both inert;
   anywhere else they are outside the fragment.
@@ -88,8 +95,73 @@ private def escape? : List Char → Option (JavaClassItem × List Char)
   | 'u' :: a :: b :: c :: d :: rest => do
       let ch ← codePoint? (← hexDigits? [a, b, c, d])
       pure (.single ch, rest)
-  | c :: rest => if isAsciiPunctuation c then some (.single c, rest) else none
+  | c :: rest => if isAsciiPunctuation c || c == ' ' then some (.single c, rest) else none
   | [] => none
+
+/-- The inline flags in force. `m` has no field: it changes `^` and `$` only away from a nonempty value's
+edges, where the fragment admits neither, and the Kernel checks no empty value against a pattern. -/
+private structure Flags where
+  caseless : Bool := false
+  dotAll : Bool := false
+  unixLines : Bool := false
+  comments : Bool := false
+
+/-- Set or clear one flag, or `none` for a letter outside the fragment. -/
+private def Flags.set (flags : Flags) (on : Bool) : Char → Option Flags
+  | 'i' => some { flags with caseless := on }
+  | 's' => some { flags with dotAll := on }
+  | 'd' => some { flags with unixLines := on }
+  | 'x' => some { flags with comments := on }
+  | 'm' => some flags
+  | _ => none
+
+/-- The longest run of flag letters, its length, and the text after it. -/
+private def flagRun (on : Bool) : Flags → List Char → Flags × Nat × List Char
+  | flags, c :: rest => match flags.set on c with
+      | some flags => let (flags, count, rest) := flagRun on flags rest; (flags, count + 1, rest)
+      | none => (flags, 0, c :: rest)
+  | flags, [] => (flags, 0, [])
+
+/-- The flags after `(?`, stopping before the `)` or `:` that must follow them. -/
+private def inlineFlags? (flags : Flags) (chars : List Char) : Option (Flags × List Char) := do
+  let (flags, on, rest) := flagRun true flags chars
+  let (flags, off, rest) ← match rest with
+    | '-' :: rest =>
+        let (flags, off, rest) := flagRun false flags rest
+        if off == 0 then none else some (flags, off, rest)
+    | rest => some (flags, 0, rest)
+  if on + off == 0 then none
+  else match rest with
+    | ')' :: _ | ':' :: _ => some (flags, rest)
+    | _ => none
+
+/-- A flag switch `(?f-g)` and the flags after it. -/
+private def flagSwitch? (flags : Flags) : List Char → Option (Flags × List Char)
+  | '(' :: '?' :: rest => match inlineFlags? flags rest with
+      | some (flags, ')' :: rest) => some (flags, rest)
+      | _ => none
+  | _ => none
+
+/-- Skip `x`'s whitespace and comments; `inComment` holds inside a `#` comment, which JDK 21 also ends at
+U+0000, then a literal (a [conformance case](../Conformance/JavaPattern.lean)). -/
+private def skipFree (lineEnd : Char → Bool) : Bool → List Char → List Char
+  | _, [] => []
+  | inComment, c :: rest =>
+      if inComment && !lineEnd c && c.toNat != 0 then skipFree lineEnd true rest
+      else if JavaPredefinedClass.space.contains c then skipFree lineEnd false rest
+      else if c == '#' then skipFree lineEnd true rest
+      else c :: rest
+
+private def skip (flags : Flags) (chars : List Char) : List Char :=
+  if flags.comments then
+    skipFree (if flags.unixLines then (· == '\n') else javaLineTerminator) false chars
+  else chars
+
+/-- A code point or range as the `i` flag reads it. -/
+private def fold (flags : Flags) : JavaClassItem → JavaClassItem
+  | .single c => if flags.caseless then .caselessRange c c else .single c
+  | .range lower upper => if flags.caseless then .caselessRange lower upper else .range lower upper
+  | item => item
 
 /-- One class member that may serve as a range endpoint. -/
 private def classSingle? : List Char → Option (Char × List Char)
@@ -100,54 +172,66 @@ private def classSingle? : List Char → Option (Char × List Char)
   | [] => none
 
 /-- A single endpoint followed by `-` and another endpoint is a range; a `-` before `]` is left for
-the next unit, which reads it as a literal. -/
-private def rangeFrom? (lower : Char) : List Char → Option (JavaClassItem × List Char)
+the next unit, which reads it as a literal. Under `x` Java reads past skipped text to the upper end, so
+`[\ - ~]` is the printable ASCII range; the fragment leaves such text after a `-` outside. -/
+private def rangeFrom? (flags : Flags) (lower : Char) : List Char → Option (JavaClassItem × List Char)
   | '-' :: next =>
       if next.head? == some ']' then some (.single lower, '-' :: next)
+      else if (skip flags next).length < next.length then none
       else do
         let (upper, rest) ← classSingle? next
         if upper < lower then none else pure (.range lower upper, rest)
   | rest => some (.single lower, rest)
 
 /-- One class member; `atStart` admits a literal leading `-`. -/
-private def classUnit? (atStart : Bool) : List Char → Option (JavaClassItem × List Char)
+private def classUnit? (flags : Flags) (atStart : Bool) : List Char → Option (JavaClassItem × List Char)
   | '-' :: rest => if atStart || rest.head? == some ']' then some (.single '-', rest) else none
   | '\\' :: rest => do
       match ← escape? rest with
-      | (.single c, rest) => rangeFrom? c rest
+      | (.single c, rest) => rangeFrom? flags c rest
       | (item, rest) => pure (item, rest)
   | chars => do
       let (c, rest) ← classSingle? chars
-      rangeFrom? c rest
+      rangeFrom? flags c rest
+
+/-- Whether text skipped under `x` is followed by an ordinary member, the only place the fragment admits
+it inside a class. -/
+private def opensOrdinaryUnit : List Char → Bool
+  | c :: _ => !"]&-^".contains c
+  | [] => false
 
 /-- One union's members up to a `&&` or the closing `]`, neither consumed, at least one. -/
-private def classUnion : Nat → Bool → List Char → Option (List JavaClassItem × List Char)
+private def classUnion (flags : Flags) : Nat → Bool → List Char → Option (List JavaClassItem × List Char)
   | 0, _, _ => none
   | _ + 1, false, ']' :: rest => some ([], ']' :: rest)
   | _ + 1, false, '&' :: '&' :: rest => some ([], '&' :: '&' :: rest)
   | fuel + 1, atStart, chars => do
-      let (item, rest) ← classUnit? atStart chars
-      let (items, rest) ← classUnion fuel false rest
-      pure (item :: items, rest)
+      let skipped := skip flags chars
+      if skipped.length < chars.length && !opensOrdinaryUnit skipped then none
+      else
+        let (item, rest) ← classUnit? flags atStart skipped
+        let (items, rest) ← classUnion flags fuel false rest
+        pure (fold flags item :: items, rest)
 
 /-- The unions up to the closing `]`, each later one intersected with those before it. -/
-private def classItems : Nat → List JavaClassItem → List Char → Option (List JavaClassItem × List Char)
+private def classItems (flags : Flags) :
+    Nat → List JavaClassItem → List Char → Option (List JavaClassItem × List Char)
   | 0, _, _ => none
   | _ + 1, items, ']' :: rest => some (items, rest)
   | fuel + 1, items, '&' :: '&' :: rest => do
-      let (next, rest) ← classUnion fuel true rest
-      classItems fuel [.intersection items next] rest
+      let (next, rest) ← classUnion flags fuel true rest
+      classItems flags fuel [.intersection items next] rest
   | _ + 1, _, _ => none
 
-private def charClass? (fuel : Nat) : List Char → Option (JavaPattern × List Char)
+private def charClass? (flags : Flags) (fuel : Nat) : List Char → Option (JavaPattern × List Char)
   | '^' :: rest => do
-      let (items, rest) ← classUnion fuel true rest
-      let (items, rest) ← classItems fuel items rest
+      let (items, rest) ← classUnion flags fuel true rest
+      let (items, rest) ← classItems flags fuel items rest
       pure (.charClass true items, rest)
   | ']' :: _ => none
   | chars => do
-      let (items, rest) ← classUnion fuel true chars
-      let (items, rest) ← classItems fuel items rest
+      let (items, rest) ← classUnion flags fuel true chars
+      let (items, rest) ← classItems flags fuel items rest
       pure (.charClass false items, rest)
 
 private def digitsPrefix : List Char → List Char × List Char
@@ -191,37 +275,43 @@ private def startsQuantifier : List Char → Bool
 
 mutual
 
-/-- Alternatives separated by `|`; `topLevel` admits the inert anchors. -/
-private def alternation : Nat → Bool → List Char → Option (JavaPattern × List Char)
-  | 0, _, _ => none
-  | fuel + 1, topLevel, chars => do
-      let (first, rest) ← sequence fuel topLevel true chars
+/-- Alternatives separated by `|`; `topLevel` admits the inert anchors. A flag switch reaches the later
+alternatives of its group. -/
+private def alternation : Nat → Bool → Flags → List Char → Option (JavaPattern × List Char)
+  | 0, _, _, _ => none
+  | fuel + 1, topLevel, flags, chars => do
+      let (first, rest, flags) ← sequence fuel topLevel true flags chars
       match rest with
       | '|' :: rest => do
-          let (others, rest) ← alternation fuel topLevel rest
+          let (others, rest) ← alternation fuel topLevel flags rest
           pure (.alt first others, rest)
       | rest => pure (first, rest)
 
-/-- Items up to `|`, `)` or the end. -/
-private def sequence : Nat → Bool → Bool → List Char → Option (JavaPattern × List Char)
-  | 0, _, _, _ => none
-  | fuel + 1, topLevel, atStart, chars =>
-      match chars with
-      | [] => some (.empty, [])
-      | '|' :: _ | ')' :: _ => some (.empty, chars)
-      | '^' :: rest => if topLevel && atStart then sequence fuel topLevel false rest else none
-      | '$' :: rest =>
-          if topLevel && (rest.isEmpty || rest.head? == some '|') then some (.empty, rest) else none
-      | _ => do
-          let (item, rest) ← quantified fuel chars
-          let (others, rest) ← sequence fuel topLevel false rest
-          pure (.seq item others, rest)
+/-- Items up to `|`, `)` or the end, with the flags in force there. -/
+private def sequence : Nat → Bool → Bool → Flags → List Char → Option (JavaPattern × List Char × Flags)
+  | 0, _, _, _, _ => none
+  | fuel + 1, topLevel, atStart, flags, chars =>
+      let chars := skip flags chars
+      match flagSwitch? flags chars with
+      | some (flags, rest) => sequence fuel topLevel atStart flags rest
+      | none =>
+        match chars with
+        | [] => some (.empty, [], flags)
+        | '|' :: _ | ')' :: _ => some (.empty, chars, flags)
+        | '^' :: rest => if topLevel && atStart then sequence fuel topLevel false flags rest else none
+        | '$' :: rest =>
+            if topLevel && (rest.isEmpty || rest.head? == some '|') then some (.empty, rest, flags) else none
+        | _ => do
+            let (item, rest) ← quantified fuel flags chars
+            let (others, rest, flags) ← sequence fuel topLevel false flags rest
+            pure (.seq item others, rest, flags)
 
 /-- One atom with its optional quantifier. -/
-private def quantified : Nat → List Char → Option (JavaPattern × List Char)
-  | 0, _ => none
-  | fuel + 1, chars => do
-      let (body, rest) ← atom fuel chars
+private def quantified : Nat → Flags → List Char → Option (JavaPattern × List Char)
+  | 0, _, _ => none
+  | fuel + 1, flags, chars => do
+      let (body, rest) ← atom fuel flags chars
+      let rest := skip flags rest
       match quantifier? rest with
       | none => pure (body, rest)
       | some ((min, max), rest) =>
@@ -230,26 +320,36 @@ private def quantified : Nat → List Char → Option (JavaPattern × List Char)
             | rest => rest
           if startsQuantifier rest then none else pure (.repetition body min max, rest)
 
-private def atom : Nat → List Char → Option (JavaPattern × List Char)
-  | 0, _ => none
-  | fuel + 1, chars =>
+private def atom : Nat → Flags → List Char → Option (JavaPattern × List Char)
+  | 0, _, _ => none
+  | fuel + 1, flags, chars =>
       match chars with
-      | '.' :: rest => some (.dot, rest)
-      | '[' :: rest => charClass? fuel rest
-      | '(' :: '?' :: ':' :: rest => group fuel rest
-      | '(' :: '?' :: _ => none
-      | '(' :: rest => group fuel rest
+      | '.' :: rest =>
+          let anyChar : JavaPattern :=
+            if flags.dotAll then .charClass true []
+            else if flags.unixLines then .charClass true [.single '\n']
+            else .dot
+          some (anyChar, rest)
+      | '[' :: rest => charClass? flags fuel rest
+      | '(' :: '?' :: ':' :: rest => group fuel flags rest
+      | '(' :: '?' :: rest => match inlineFlags? flags rest with
+          | some (flags, ':' :: rest) => group fuel flags rest
+          | _ => none
+      | '(' :: rest => group fuel flags rest
       | '\\' :: 'R' :: rest => some (.lineBreak, rest)
       | '\\' :: rest => do
           let (item, rest) ← escape? rest
-          pure (.charClass false [item], rest)
-      | c :: rest => if isMeta c then none else some (.literal c, rest)
+          pure (.charClass false [fold flags item], rest)
+      | c :: rest =>
+          if isMeta c then none
+          else some (if flags.caseless then .charClass false [.caselessRange c c] else .literal c, rest)
       | [] => none
 
-private def group : Nat → List Char → Option (JavaPattern × List Char)
-  | 0, _ => none
-  | fuel + 1, chars => do
-      let (body, rest) ← alternation fuel false chars
+/-- A group's body; the flags it switches end with it. -/
+private def group : Nat → Flags → List Char → Option (JavaPattern × List Char)
+  | 0, _, _ => none
+  | fuel + 1, flags, chars => do
+      let (body, rest) ← alternation fuel false flags chars
       match rest with
       | ')' :: rest => pure (body, rest)
       | _ => none
@@ -262,7 +362,7 @@ end JavaPatternParse
 outside it. -/
 @[no_expose] def JavaPattern.parse? (source : String) : Option JavaPattern :=
   let chars := source.toList
-  match JavaPatternParse.alternation (4 * chars.length + 4) true chars with
+  match JavaPatternParse.alternation (4 * chars.length + 4) true {} chars with
   | some (pattern, []) => some pattern
   | _ => none
 

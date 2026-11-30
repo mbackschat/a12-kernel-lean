@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-11-30-01"></a>
+### SPEC-2026-11-30-01 — A pattern's inline flags keep Java's meaning and scope, and a declared pattern holding a raw CR or LF is refused
+
+- `status`: pending
+- `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s inline-flag paragraph and its admission bullet on raw line breaks.
+- `delta`: the default-flag classes now yield to an inline flag in the source; `i`, `s`, `d`, `m` and `x` are measured on the Kernel's declared-pattern carrier, including comments ending before NEL, LS or PS, which stay literals; a raw CR or LF in a declared pattern is a codeless model-check refusal, formerly stated nowhere.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [flag checkpoint](sources/kernel-31-calibration-probes.md#src-fc8b-pattern-flags).
+- `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PFlags`, or records per cell why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-27-01"></a>
 ### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs only at instances holding the content it reads
 

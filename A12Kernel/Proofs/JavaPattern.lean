@@ -37,6 +37,26 @@ theorem javaClassItem_anyContains_eq_any (items : List JavaClassItem) (c : Char)
   | nil => simp [JavaClassItem.anyContains]
   | cons item rest ih => simp [JavaClassItem.anyContains, ih]
 
+/-- The `i` flag folds only ASCII: beyond it a caseless range holds exactly its own code points. -/
+theorem javaClassItem_caselessRange_beyond_ascii (lower upper c : Char) (beyond : 128 ≤ c.toNat) :
+    (JavaClassItem.caselessRange lower upper).contains c = (JavaClassItem.range lower upper).contains c := by
+  change 128 ≤ c.val.toNat at beyond
+  have upperSame : c.toUpper = c := by
+    simp only [Char.toUpper]; split
+    · rename_i h
+      have below := UInt32.le_iff_toNat_le.1 h.2
+      have z : 'z'.val.toNat = 122 := rfl
+      omega
+    · rfl
+  have lowerSame : c.toLower = c := by
+    simp only [Char.toLower]; split
+    · rename_i h
+      have below := UInt32.le_iff_toNat_le.1 h.2
+      have z : 'Z'.val.toNat = 90 := rfl
+      omega
+    · rfl
+  simp [JavaClassItem.contains, upperSame, lowerSame]
+
 /-- A class matches a one-code-point value exactly when some item contains it, unless the class is
 negated. -/
 theorem javaPattern_matchesWhole_charClass_singleton (negated : Bool) (items : List JavaClassItem)

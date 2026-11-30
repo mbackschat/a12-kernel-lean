@@ -113,6 +113,18 @@ private def classes : Capture :=
 example : (fieldAgreement classes).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 79) := by
   native_decide
 
+/-! The [flag capture](../../../docs/sources/kernel-31-calibration-probes.md#src-fc8b-pattern-flags) runs the inline
+flags `i`, `s`, `d`, `m` and `x`, whole, scoped and switched off, over ASCII-only case folding, the dot's
+terminator sets and comments ending at a terminator that stays a literal. -/
+private def flags : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-flags-2026-11-30/PFlags.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-flags-2026-11-30/request-PFlags.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-flags-2026-11-30/artifact-PFlags.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the flag capture. -/
+example : (fieldAgreement flags).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 121) := by
+  native_decide
+
 private def controls : List (String × Capture) := [
   ("PatSat",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatSat.json"

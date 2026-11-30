@@ -1,0 +1,785 @@
+{
+  "header": {
+    "id": "pattern-flags",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "pattern-flags",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/CaseAll",
+                "name": "CaseAll",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)abc",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseAll"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseLatin",
+                "name": "CaseLatin",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)é",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseLatin"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseMid",
+                "name": "CaseMid",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?i)bc",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseMid"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseScoped",
+                "name": "CaseScoped",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?i:b)c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseScoped"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseClass",
+                "name": "CaseClass",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)[a-c]x",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseClass"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseNeg",
+                "name": "CaseNeg",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)[^a]",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseNeg"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseOff",
+                "name": "CaseOff",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)a(?-i)b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseOff"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseGroup",
+                "name": "CaseGroup",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(a(?i)b)c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseGroup"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseKelvin",
+                "name": "CaseKelvin",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)k",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseKelvin"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseRange",
+                "name": "CaseRange",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)[X-c]",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseRange"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/DotAll",
+                "name": "DotAll",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?s)a.b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "DotAll"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/DotAllScoped",
+                "name": "DotAllScoped",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?s:a.)b.",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "DotAllScoped"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Unix",
+                "name": "Unix",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?d)a.b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "Unix"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/UnixDotAll",
+                "name": "UnixDotAll",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?sd)a.b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "UnixDotAll"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Comments",
+                "name": "Comments",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a b # c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "Comments"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CommentsEsc",
+                "name": "CommentsEsc",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a\\ b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CommentsEsc"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CommentsClass",
+                "name": "CommentsClass",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a[ b]c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CommentsClass"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CommentsQuant",
+                "name": "CommentsQuant",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a {2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CommentsQuant"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Mixed",
+                "name": "Mixed",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?ix)A b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "Mixed"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtClassHash",
+                "name": "CmtClassHash",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)[a# ]b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtClassHash"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtEndLS",
+                "name": "CmtEndLS",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a#c b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtEndLS"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtEndUnix",
+                "name": "CmtEndUnix",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?xd)a#c b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtEndUnix"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtTab",
+                "name": "CmtTab",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a\tb\u000bc",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtTab"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseAlt",
+                "name": "CaseAlt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?i)b|c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseAlt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseEsc",
+                "name": "CaseEsc",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)\\x41b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseEsc"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseEscClass",
+                "name": "CaseEscClass",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)[\\x41-\\x43]",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseEscClass"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseInter",
+                "name": "CaseInter",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)[a&&A]",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseInter"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/UnixR",
+                "name": "UnixR",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?d)\\R",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "UnixR"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Multi",
+                "name": "Multi",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?m)^a$",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "Multi"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseAnchor",
+                "name": "CaseAnchor",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)^a$",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseAnchor"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CaseOffScoped",
+                "name": "CaseOffScoped",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i)a(?-i:b)c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CaseOffScoped"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/FlagsOnOff",
+                "name": "FlagsOnOff",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?is-i)a.",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "FlagsOnOff"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtEndNEL",
+                "name": "CmtEndNEL",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a#cb",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtEndNEL"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtEndPS",
+                "name": "CmtEndPS",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a#c b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtEndPS"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/MultiEmpty",
+                "name": "MultiEmpty",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?m)^a?",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "MultiEmpty"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/EscSpace",
+                "name": "EscSpace",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a\\ b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "EscSpace"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/CmtEscHash",
+                "name": "CmtEscHash",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?x)a\\#b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "CmtEscHash"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

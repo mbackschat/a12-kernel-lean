@@ -47,6 +47,26 @@ private def rows : List (String × String × Bool) := [
 example : rows.all (fun (source, value, expected) => matches? source value == some expected) := by
   native_decide
 
+/-- Inline-flag cases the Kernel's flag capture leaves out, each as JDK 21 answers: a comment also ends at
+U+0000, which is then a literal; `x` skips a form feed; `d` and `s` let the dot take PS and `s` NEL; `i`
+folds a `\u` escape. -/
+example :
+    [("(?x)a#c\u0000b", "a\u0000b", true), ("(?x)a#c\u0000b", "a", false), ("(?x)a\x0cb", "ab", true),
+      ("(?d)a.b", "a\u2029b", true), ("(?s)a.b", "a\u2029b", true), ("(?s)a.b", "a\u0085b", true),
+      ("(?i)\\u0062", "B", true)].all
+      (fun (source, value, expected) => matches? source value == some expected) := by
+  native_decide
+
+/-- Sources the reader leaves outside the fragment, each of which JDK 21 compiles except `a{ 2}`: under `x`, text skipped after a
+range's `-`, which Java reads past to the real upper end, so `[\ - ~]` is the printable ASCII range, and
+skipped text before a range's `-`, a negating `^`, a closing `]`, a quantifier's bound or a reluctant `?`,
+or after `(`; and the flags `c`, `u` and `U`, an empty switch and an empty clearing run. -/
+example :
+    ["(?x)[\\ - ~]", "(?x)[!-#\u0085]", "(?x)[a -c]", "(?x)[ ^a]", "(?x)[a ]", "(?x)a{ 2}", "(?x)a* ?",
+      "(?x)( ?:a)", "(?c)a", "(?u)a", "(?U)a", "(?)a", "(?i-)a"].all
+      (fun source => (JavaPattern.parse? source).isNone) := by
+  native_decide
+
 /-- The default-flag classes at the code points the laws in `Proofs.JavaPattern` quantify over: the
 Arabic-Indic digit one is no `\d`, the vertical tab and form feed are `\s` but the no-break space is not,
 `é` is no `\w`, and the dot refuses LF, CR, NEL, LS and PS but accepts VT and the no-break space. -/

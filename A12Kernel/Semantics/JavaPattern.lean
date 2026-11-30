@@ -6,13 +6,14 @@ module
 
 The Kernel runs an admitted pattern as a Java `Pattern` against the complete normalized value
 ([spec/06](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)). Within a fragment
-free of backreferences, lookaround, possessive quantifiers, atomic groups, boundaries, inline flags and
-Unicode properties, a backtracking engine asked for a whole-value match answers plain regular-language
+free of backreferences, lookaround, possessive quantifiers, atomic groups, boundaries and Unicode
+properties, a backtracking engine asked for a whole-value match answers plain regular-language
 membership: greedy and reluctant quantifiers only change which match is found first, never whether one
 exists. This module states that membership directly over code points, which is how a Java pattern reads a
 supplementary character. The fragment's character classes keep Java's default, non-Unicode definitions:
 `\d`, `\s` and `\w` are ASCII-only and the dot excludes Java's five line terminators, each separated by a
 row of the [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep).
+Inline flags have no node of their own: the reader compiles each into the classes it selects.
 -/
 
 namespace A12Kernel
@@ -60,6 +61,10 @@ unions, which binds looser than union: `[a-c&&b-dx]` is `{b, c}`. -/
 inductive JavaClassItem where
   | single (c : Char)
   | range (lower upper : Char)
+  /-- A code point or range read under the `i` flag without `u`: a code point matches when it, its ASCII
+  upper case or its ASCII lower case lies in the range, so `[X-c]` takes `w`'s neighbour `x` but not `w`,
+  and the Kelvin sign never meets `k`. Java folds each leaf before intersecting, so `[a&&A]` holds `a`. -/
+  | caselessRange (lower upper : Char)
   | predefined (cls : JavaPredefinedClass) (negated : Bool)
   | whitespace (cls : JavaWhitespaceClass) (negated : Bool)
   | intersection (left right : List JavaClassItem)
@@ -68,6 +73,9 @@ mutual
 def JavaClassItem.contains : JavaClassItem → Char → Bool
   | .single expected, c => c == expected
   | .range lower upper, c => lower ≤ c && c ≤ upper
+  | .caselessRange lower upper, c =>
+      (lower ≤ c && c ≤ upper) || (lower ≤ c.toUpper && c.toUpper ≤ upper) ||
+        (lower ≤ c.toLower && c.toLower ≤ upper)
   | .predefined cls negated, c => cls.contains c != negated
   | .whitespace cls negated, c => cls.contains c != negated
   | .intersection left right, c => JavaClassItem.anyContains left c && JavaClassItem.anyContains right c
