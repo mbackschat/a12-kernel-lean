@@ -1,0 +1,1301 @@
+{
+ "model": "GMiss.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "validatePart"
+ ],
+ "rows": [
+  {
+   "name": "none-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "a-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "b-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "ab-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      },
+      {
+       "K": "B",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "ba-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "A",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "bc-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "C",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "aEmpty-v",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    }
+   ]
+  },
+  {
+   "name": "none-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "a-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "b-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "ab-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      },
+      {
+       "K": "B",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "ba-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "A",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "bc-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "C",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "aEmpty-k",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    }
+   ]
+  },
+  {
+   "name": "none-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "a-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "b-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "ab-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      },
+      {
+       "K": "B",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "ba-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "A",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "bc-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "C",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "aEmpty-kq",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K"
+    },
+    {
+     "path": "/P/Rows/Qty"
+    }
+   ]
+  },
+  {
+   "name": "none-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "a-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "b-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "ab-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      },
+      {
+       "K": "B",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "ba-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "A",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "bc-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "C",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "aEmpty-group",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows"
+    }
+   ]
+  },
+  {
+   "name": "none-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ab-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      },
+      {
+       "K": "B",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ba-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "A",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bc-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "C",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aEmpty-row1",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "none-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A"
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "b-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ab-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A",
+       "Qty": 1
+      },
+      {
+       "K": "B",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ba-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "A",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bc-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "B",
+       "Qty": 1
+      },
+      {
+       "K": "C",
+       "Qty": 2
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "aEmpty-rows",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "Q": "A",
+     "Rows": [
+      {
+       "K": "A"
+      }
+     ]
+    }
+   },
+   "relevant": [
+    {
+     "path": "/P/V"
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/K",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "path": "/P/Rows/Qty",
+     "reps": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

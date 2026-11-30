@@ -48,6 +48,20 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one Enumeration index with an `sValue` and one String index without; a key read in a filter, a semantic-index read, a selected list and an index on a repeatable root are not observed here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/), the Kernel's own message text redacted, authored rule texts kept; [manifest](../../evidence/kernel-31.3.1/captures/fc10b-partial-keyed-2026-11-25/MANIFEST.sha256) SHA-256 `ce7bde594845f483eaa86f5600443d6fc6545f25d9464a3e3b4eda7892938f44`.
 
+<a id="src-fc10b-keyed-forcing"></a>
+#### On kernel 31.3.1 a rule true wherever its keyed selection is decided rejects every document exactly under the sets that decide the selection, measured 2026-11-30
+
+- `trigger`: the [keyed controls](#src-fc10b-partial-keyed) accept some document under every set, so no Q2 verdict over a set separates the partial keyed account; FC10b's `keyed` request needs controls whose verdict does.
+- `producer`: as the keyed controls'; 4 `:adapter:kernelProbe` requests of 137 rows observing `validateFull` and `validatePart` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; `dmtool model check` admits all 4 models with no diagnostic, as the capture's `model-check.json` records.
+- `models`: the keyed controls' root, its String `Q` and `Rows` of capacity two indexed by String `K` beside Number `Qty`, `ReqV` requiring `V`, and one rule `FieldFilled(V) And` a condition true wherever decided: `[Rows/Qty For "A"]` (`GLit`) and `[Rows/Qty For Q]` (`GField`) compared both `< 0` and `>= 0`, `FieldNotFilled` or `FieldFilled` of `Rows/Qty For "A"` (`GMiss`), and `GroupFilled` or `GroupNotFilled` of `Rows For "A"` (`GGroup`); documents with no row, a row keyed `A`, a row keyed `B`, rows keyed `A` then `B`, `B` then `A`, `B` then `C`, and a row keyed `A` with no `Qty`, each with `Q` `A`, and for `GField` also no row or rows `A`, `B` without `Q`; every key filled and unique, so no generated index check fires.
+- `runtime`: full validation rejects every document. Under a partial call, every document is accepted and none rejected as follows:
+  - `GLit`, `GMiss`: `V` alone or with `K`'s wildcard accepts all; `K` and `Qty` wildcarded, or the group, reject all, a key selecting no row included; row 1's key and target accept the documents whose first row is not keyed `A`; both rows' keys and targets named accept those with no row keyed `A`.
+  - `GField`: `K` and `Qty` wildcarded without `Q` accept all; with `Q` covered they reject all, an empty `Q` included.
+  - `GGroup`: `V` alone accepts all; `K`'s wildcard, or row 1's key, accepts those with no covered row keyed `A`; `K` and `Qty` wildcarded, or the group, reject all.
+- `local`: Lean agreed with every row before any change; [`PartialKeyedControlLocks`](../../A12Kernel/Reference/Dm/PartialKeyedControlLocks.lean) locks the accepted rows and full validation's rejection through the prepared partial call.
+- `limits`: one String index without an `sValue`, keys always filled and unique; the index default, an Enumeration index, a semantic-index read, a selected list and a nested or repeatable-root index are not forced here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `e0b636efbff9b36d8d2172ee13c6ea3ef2d9eac61b23d27db457e3d4372ea232`.
+
 <a id="src-fc10b-partial-touched-rows"></a>
 #### On kernel 31.3.1 a partial call judges an index default's lone row per parent over the rows it touches, a nested group's field touching its row, measured 2026-11-25
 

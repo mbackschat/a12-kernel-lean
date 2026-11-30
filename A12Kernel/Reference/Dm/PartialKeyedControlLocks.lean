@@ -295,4 +295,42 @@ example : classesAgree (include_str "../../../evidence/kernel-31.3.1/captures/fc
     some (4, true, ["GCnt"]) := by
   native_decide
 
+/-! The [keyed forcing controls](../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/MANIFEST.sha256) hold a rule true wherever its keyed read or
+keyed group presence is decided, beside `ReqV` requiring `V`, so a set deciding the selection rejects every
+document and one leaving it UNKNOWN accepts one
+([checkpoint](../../../docs/sources/fc10b-partial-probes.md#src-fc10b-keyed-forcing)). Rows are named
+`<document>-<set>`. -/
+
+private def keyedForcing : List (String × Capture) := [
+  ("GField",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/GField.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/request-GField.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/artifact-GField.json" }),
+  ("GGroup",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/GGroup.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/request-GGroup.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/artifact-GGroup.json" }),
+  ("GLit",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/GLit.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/request-GLit.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/artifact-GLit.json" }),
+  ("GMiss",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/GMiss.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/request-GMiss.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc10b-keyed-forcing-2026-11-30/artifact-GMiss.json" })]
+
+/-- Lean's partial acceptance agrees with the Kernel's on every keyed forcing row, and exactly these rows pass. -/
+example : keyedForcing.map (fun (name, c) => (name, acceptedPartial c.model c.request c.artifact)) = [
+    ("GField", ["none-kq", "a-kq", "b-kq", "ab-kq", "ba-kq", "bc-kq", "aEmpty-kq", "noneNoQ-kq", "abNoQ-kq"]),
+    ("GGroup", ["none-v", "a-v", "b-v", "ab-v", "ba-v", "bc-v", "aEmpty-v", "none-k", "b-k", "bc-k", "none-row1", "b-row1", "ba-row1", "bc-row1"]),
+    ("GLit", ["none-v", "a-v", "b-v", "ab-v", "ba-v", "bc-v", "aEmpty-v", "none-k", "a-k", "b-k", "ab-k", "ba-k", "bc-k", "aEmpty-k", "none-row1", "b-row1", "ba-row1", "bc-row1", "none-rows", "b-rows", "bc-rows"]),
+    ("GMiss", ["none-v", "a-v", "b-v", "ab-v", "ba-v", "bc-v", "aEmpty-v", "none-k", "a-k", "b-k", "ab-k", "ba-k", "bc-k", "aEmpty-k", "none-row1", "b-row1", "ba-row1", "bc-row1", "none-rows", "b-rows", "bc-rows"])].map
+    (fun (name, rows) => (name, some rows)) := by
+  native_decide
+
+/-- Full validation rejects every keyed forcing document. -/
+example : keyedForcing.all fun (_, c) =>
+    (SampleAcceptanceCapture.agreed c.model c.request c.artifact).any (·.all fun (messageFree, _) => !messageFree) := by
+  native_decide
+
 end A12Kernel.Dm.PartialKeyedControlLocks
