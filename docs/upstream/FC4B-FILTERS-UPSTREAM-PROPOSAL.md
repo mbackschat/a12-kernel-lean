@@ -31,7 +31,7 @@ In short, the pointers deciding where this is shorter:
 - **Admission.**
   - `token`: The `nestedRepetition` token stays and narrows to the contract's `refused`; `relativeRequiredness` stays for the models `refused` keeps under it; no token is added. A model is new exactly as the contract's `new` defines it, decided from its declarations by the declaration stage `topology`'s admission uses.
   - `order`: A refusal earlier in the order answers a model first, and a new model draws the first refusal later in the order than `nestedRepetition` that it still draws, the `root-iteration` refusal among them for a rule that refusal names.
-  - `goals`: a fillability call, one with any `--field` or `--group` goal, over a new model keeps `nestedRepetition` for the whole call, its original answer and every goal answer, as the contract's `refused` states; every usage error `test-data-v31` raises stays where and when it raises it, as the contract's `goals` states, a usage error raised while a goal is built before that refusal.
+  - `goals`: a fillability call, one with any `--field` or `--group` goal, over a new model keeps the refusal `test-data-v31` writes for it, `nestedRepetition`, or `relativeRequiredness` as the contract's `refused` states, for the whole call, its original answer and every goal answer; every usage error `test-data-v31` raises stays where and when it raises it, as the contract's `goals` states, a usage error raised while a goal is built before that refusal.
 - **Rows and samples** follow [FC4b nested topology](../MODEL-ANALYSIS-CONTRACT.md#fc4b-topology)' `rows`; a sample's spelling is otherwise `test-data-v31`'s.
 - **Constraints.** Each rule is one removable constraint, and each parent-relative requiredness the removable `Required` member [FC5](../MODEL-ANALYSIS-CONTRACT.md#fc5-relative-requiredness) states, removed by writing the field optional; no other member kind changes, and repeatabilities stay fixed.
 - **Profile and bytes.** `test-data-v32` replaces `test-data-v31`, which retires, and `test-data-v32-with-smt2` replaces `test-data-v31-with-smt2`. Should another request take either number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v31` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v32` the next free number.
@@ -66,26 +66,26 @@ In short, the pointers deciding where this is shorter:
    What each model asks:
    - each: `Two` asks two `O` rows with `T` filled and an empty `Z`;
    - `NFHOwn`: `Match` asks, at each `O` row holding `T`, a filled `V` in an inner row whose `F` equals that row's `T`, `Own` a filled `F` equal to its own `O` row's `T`, and `Uniq` distinct `T`s;
-   - `NFHAll`: `OneM` asks an `O` row holding `M` and an empty `W`, and `NoRows` no inner row below it; `O` has two rows, so that row holds `T` too;
+   - `NFHAll`: `OneM` asks an `O` row holding `M` and an empty `W`, and `NoRows` no filled inner row below it; `O` has two rows, so that row holds `T` too;
    - `NFCorrF`: `OnlyA` allows `F` only `a`, `Diag` only in the inner row numbered as its `O` row, `HaveF` asks a filled `F` below each `O` row holding `T`, and `Dup` forbids an equal `F` in another inner row of the same `O` row;
    - `NFRepF`: `FirstV` allows `V` only in an inner row numbered 1, and `HaveV` asks one below each `O` row holding `T`;
    - `NFFromOF` and `NFFromIF`: `HaveF` and `OnlyA` ask an `a` below each `O` row, which `Uniq` forbids twice across `O` rows `@From /P/O` and within one `O` row `@From /P/O/I`;
    - `NFReqR` and `NFReqS`: `R` is required where `N` holds content and `NoR` forbids it; `NFReqR`'s `HaveV` asks a filled `V` below each `O` row holding `T`, and `NFReqS`'s `HaveS` a filled `S` in `N`.
 
    Each single removal of a member accepts a document, as the capture's single-removal models measure: `NFHAll-noMatch` accepts `mRow`, `NFHAll-noTwo` `oneM`, `NFHAll-noOneM` `bothOwn` and `NFHAll-noNoRows` `mWithRow`; `NFFromOF-noUniq` accepts `eachA`, `NFFromOF-noOnlyA` `ab`, `NFFromOF-noHaveF` `noF` and `NFFromOF-noTwo` `oneO`; `NFReqS-noHaveS` accepts `noS`, `NFReqS-noTwo` `emptyO`, `NFReqS-noNoR` `sR` and `NFReqS-optR`, `R` written optional, `sOnly`; so each member is necessary, and each of these models answers `verifiedSat` under `model generate-test-data` under both relations. Each explanation's irreducibility is verified on the generator's own reduced models. Every removal passes the model check, as the capture's `model-check.json` records.
-2. **Witness agreement.** Every witness gate 1 returns, the single-removal models' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
+2. **Witness agreement.** Every witness gate 1 returns, the single-removal models' included, under either relation, is accepted by the model it answers, a single-removal model's by that capture model and an explanation removal's by the generator's reduced model it was found for, under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
 3. **Interpreter agreement.** Read the 24 rows of the [filter capture](../../evidence/kernel-31.3.1/captures/fc4b-filter-controls-2026-11-20) and the 76 of the forcing capture from this repository at the pinned revision. On each row the interpreter's messages equal the Kernel's in code, the generated requiredness findings included, multiplicity, the message's `field` address and its referenced fields as a multiset of addresses, compared in the capture's notation; fill-to-fix lists are not compared.
 4. **Seeded mutations** (this request's gate 4, distinct from Q2's fail-closed fixtures). One mutant at each named seam, planted in the generator's admission, encoding or explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a witness violating what the table forces, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
-   - Admission: a new model still refused: killed by every control.
+   - Admission: every new model still refused: killed by each control.
    - Encoding: a filter's unstarred reference read at the first `O` row rather than the firing one: killed by `NFHOwn`, which then answers `solverReportedUnsatWithinBounds`.
-   - Encoding: a filter over a starred inner level reading every `O` row's inner rows: killed by `NFHAll`, which then accepts `mRow`.
+   - Encoding: a filter over a starred inner level reading every `O` row's inner rows: killed by `NFHAll`, which then answers `replayRejected`, its witness a document the mutant accepts such as `mRow`, firing `Match` under the replay.
    - Encoding: a correlated filter searching every `O` row's inner rows: killed by `NFCorrF`, which then answers `solverReportedUnsatWithinBounds`.
    - Encoding: `CurrentRepetition` of an inner group numbering its rows across the document: killed by `NFRepF`, which then answers `solverReportedUnsatWithinBounds`.
-   - Encoding: `@From` an outer group comparing within one outer row: killed by `NFFromOF`, which then accepts `eachA`.
+   - Encoding: `@From` an outer group comparing within one outer row: killed by `NFFromOF`, which then answers `replayRejected`, its witness a document the mutant accepts such as `eachA`, firing `Uniq` under the replay.
    - Encoding: `@From` an inner group comparing across outer rows: killed by `NFFromIF`, which then answers `solverReportedUnsatWithinBounds`.
    - Encoding: a parent-relative requiredness below a fixed group required at every inner row: killed by `NFReqR`, which then answers `solverReportedUnsatWithinBounds`.
-   - Encoding: a parent-relative requiredness in a nested model left unarmed: killed by `NFReqS`, which then accepts `sOnly`.
-   - Explanation's constraint classification: a parent-relative requiredness classified as fixed: killed by `NFReqS`'s explanation, which names it.
+   - Encoding: a parent-relative requiredness in a nested model left unarmed: killed by `NFReqS`, which then answers `replayRejected`, its witness a document the mutant accepts such as `sOnly`, drawing `mandatoryField` at `R` under the replay.
+   - Explanation's constraint classification: a parent-relative requiredness classified as fixed: killed by `NFReqS`'s explanation, which then lists `/P/O/I/N/R`'s requiredness under `fixedByAdmission` and not among its members.
 
    No gate-1 answer need separate these generator seams, and gate 2 catches a generator mutant here only if it changes a witness; the handback names an encoding or admission test of each, with a refused and an admitted input where it is admission:
    - an outer `Q` required relative to its `O` row, a filter over the outer level from an inner rule, several filters, another field type, a construct of three levels or in a sibling or fixed group, and a new model of an arrangement FC4's `fragment` refuses;
@@ -102,8 +102,8 @@ The handback names the committed a12-dmkits revision and the one command that ru
   - for each shape the contract's `refused` keeps, one nested model holding that shape, drawing its kept refusal, a filter beside an index nomination and a filtered computation among them, each where the 31.3.1 model check admits such a model, the handback saying for each whether it found one;
   - one new model of an arrangement FC4's `fragment` refuses, a filter in a sibling repeatable group beside `I` or at a third level, answered;
   - one new model of FC4's arrangement holding a parent-relative requiredness, answered where `test-data-v31` drew `relativeRequiredness`;
-  - a `--field` call and a `--group` call over a new model, each drawing `nestedRepetition` for its original answer and every goal answer;
-  - a partial call over a new model, drawing `nestedRepetition` for the whole call;
+  - a `--field` call and a `--group` call over a new filter model, each drawing `nestedRepetition` for its original answer and every goal answer;
+  - a partial call over a new filter model, drawing `nestedRepetition` for the whole call;
   - Q3 over a new model, still refused;
 - a public API change as an observation;
 - any semantic disagreement as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
