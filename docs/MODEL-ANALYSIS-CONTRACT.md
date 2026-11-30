@@ -972,6 +972,30 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `refused`: a multi-cell operator's extent predicate, a group operand, a keyed read or index, a parallel rule, a computation, a rule reporting on the root, a requiredness relative to its parent, `CurrentRepetition`, a `CustomCondition` and a custom field type under a partial call refuse under `partialOutsideFragment` (FC10b), since no control here separates their partial accounts.
 - `controls`: the [partial-control capture](sources/kernel-31-calibration-probes.md#src-fc10-partial-controls); [`sampleAcceptancePartial`](../A12Kernel/Reference/Dm/SampleAcceptance.lean), composing the existing partial preliminary and rule plans, agrees with every observed row, locked by [`PartialSampleControlLocks`](../A12Kernel/Reference/Dm/PartialSampleControlLocks.lean).
 
+<a id="fc10b-extents"></a>
+## FC10b partial extents: `test-data-v34`
+
+- `profile`: `test-data-v34` is `test-data-v33`, [FC4b nested fillability goals](#fc4b-goals)' profile, with a partial call admitting a rule whose multi-cell operands are those `operands` lists. Every other refusal stays, and a call `test-data-v33` answers keeps its answer.
+  - `numbering`: should this request be sent before an earlier-numbered request lands, or another request take this number first, this profile takes the next free number and builds on the profile before it: every `test-data-v33` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v34` the next free number.
+- `operands`: in a model [FC10](#fc10-partial-validation)'s `fragment` otherwise admits, a rule declared in a non-repeatable root and reporting on a field of that root may hold, under a partial call, these operands, each over one repeatable group `R` directly below the root, of finite capacity, holding fields only, or over a fixed group `B` directly below the root holding fields only:
+  - `Sum`, `NumberOfFilledFields`, `NumberOfDifferentValues`, `NumberOfValueInFields` with a Number or String constant, `FirstFilledValue` and `FieldValuesNotUnique` of a starred field `R*/F`, and `SumOfProducts` of two starred fields of `R`;
+  - `AtLeastOneFieldFilled`, `NoFieldFilled` and `AllFieldsFilled` of `R*/F`;
+  - `AtLeastOneFieldValueIncludedInValueList` and `NoFieldValueIncludedInValueList` of `R*/F` over constants;
+  - `NumberOfFilledGroups` and `NoGroupFilled` of `R*`, and `GroupFilled` and `GroupNotFilled` of `B`.
+
+  Each takes the extent predicate [spec/14](../spec/14-operator-reference.md#partial-extent) assigns it, judged as [spec/10 §5.4 and §5.6](../spec/10-validation-and-polarity.md#54-the-extent-of-a-multi-cell-operand) state over the call's relevant set; an operand whose extent is undecided reads UNKNOWN under FC10's Kleene account. `test-data-v33` refuses each such rule under `partialOutsideFragment` with the detail `rule <path>`.
+- `measured`: the [extent controls](sources/fc10b-partial-probes.md#src-fc10b-partial-extents) and the [forcing controls](sources/fc10b-partial-probes.md#src-fc10b-extent-forcing): one rule beside `ReqV` over a root `P` holding a String `V`, a `Rows` of capacity two holding Number `Qty` and `Price` of scale 0 and String `Tag`, and a fixed `Box` of String `X` and `Y`. Another capacity, field kind or root field, several such operands in one rule, and a rule holding a multi-cell operand beside FC10's scalar reads are assumed alike, **unverified**.
+- `refused`: these keep `partialOutsideFragment` with their current detail, every refusal earlier in the order preceding it:
+  - `MinValue`, `MaxValue`, `MoreThanOneFieldFilled`, `NotAllFieldsFilled`, `NotExactlyOneFieldFilled`, `FieldsNotCollectivelyFilled`, `AllGroupsFilled`, `AtLeastOneGroupFilled`, `NotAllGroupsFilled`, `GroupsNotCollectivelyFilled`, `RepetitionNotUnique`, every other value-list quantifier, a date-range overlap, `Valid`, `Invalid` and `CurrentRepetition`;
+  - a group operand of an aggregate or count other than those `operands` lists, a starred group in a field-fill quantifier, a fixed group nested in another group, and a field list of a fixed group;
+  - an operand over a repeatable group not directly below the root, over two repeatable levels, over a group holding a group, or keyed, filtered, correlated or read through a semantic index;
+  - a rule declared in, or reporting on a field of, a repeatable group, and a rule iterating a repeatable group;
+  - every other construct FC10's `refused` lists, the [FC10b](PLAN.md#q2-full-coverage-programme) requests' own.
+- `wire`: unchanged; a witness replays through `validatePart` with its set, as FC10 states.
+- `constraints`: as FC10's; the forcing models' `ReqV` and the one rule are each removable, `Qty` and `Price` declaring no bound.
+- `world`: as [FC2](#fc2-dates-and-times)'s.
+- `controls`: both captures, locked by [`PartialExtentControlLocks`](../A12Kernel/Reference/Dm/PartialExtentControlLocks.lean), which judges each row through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
@@ -1047,7 +1071,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
-| `partialOutsideFragment` | refused | FC10b |
+| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34` | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | none yet |
 | reader differences | refused | none yet |
