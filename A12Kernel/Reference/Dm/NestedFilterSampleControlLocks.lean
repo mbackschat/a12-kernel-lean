@@ -210,4 +210,28 @@ example : (forcingRows.map (·.map fun (model, rs) => (model, rs.filterMap fun (
     ("NFReqS-optR", ["sOnly"])] := by
   native_decide
 
+/-- The [empty documents](../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/MANIFEST.sha256), no `P` and an empty `P`, of the three contradictory
+forcing models. -/
+private def emptyDocuments : List (String × Capture) := [
+  ("NFFromOF",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/NFFromOF.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/request-NFFromOF.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/artifact-NFFromOF.json" }),
+  ("NFHAll",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/NFHAll.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/request-NFHAll.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/artifact-NFHAll.json" }),
+  ("NFReqS",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/NFReqS.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/request-NFReqS.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/artifact-NFReqS.json" })]
+
+/-- Each empty document is rejected, `Two`'s small-side count running in the empty root, and Lean agrees. -/
+example : (emptyDocuments.mapM fun (name, capture) => (codeRows capture).map fun rs =>
+    (name, rs.all (fun (_, k, l) => k == l), rs.map fun (row, codes, _) => (row, codes))) = some [
+    ("NFFromOF", true, [("empty", ["Two"]), ("emptyP", ["Two"])]),
+    ("NFHAll", true, [("empty", ["OneM", "Two"]), ("emptyP", ["OneM", "Two"])]),
+    ("NFReqS", true, [("empty", ["Two"]), ("emptyP", ["Two"])])] := by
+  native_decide
+
 end A12Kernel.Dm.NestedFilterSampleControlLocks

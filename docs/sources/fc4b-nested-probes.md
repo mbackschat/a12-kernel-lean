@@ -98,6 +98,7 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: Lean's replay and [`NestedFilterSampleControlLocks`](../../A12Kernel/Reference/Dm/NestedFilterSampleControlLocks.lean) agree with every row's codes, the generated requiredness findings included, with no evaluator change.
 - `limits`: as the filter capture's; the verdicts are a generator's to state, the capture measuring the documents that decide them, not the absence of others.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc4b-filter-forcing-2026-11-30/), message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc4b-filter-forcing-2026-11-30/MANIFEST.sha256) SHA-256 `12bd71a2a73dc28a29b604b6867a50179537e5741ea0600518cdda74b8902961`.
+- `empty`: on 2026-11-30, as the forcing capture's producer, 3 requests of 6 rows observing `validateFull`, both engines agreeing: `NFHAll`, `NFFromOF` and `NFReqS` reject the empty document and an empty `P`, each drawing `Two`, `NFHAll` also `OneM`; [capture](../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/), [manifest](../../evidence/kernel-31.3.1/captures/fc4b-filter-empty-2026-11-30/MANIFEST.sha256) SHA-256 `3bcbabab554e04c3cb3bda2d94111040f16e515695e37dab3289c6f505fe0e76`.
 
 <a id="src-fc4b-goal-controls"></a>
 #### On kernel 31.3.1 a fillability goal starred at every repeatable level of a nested model is met only where the model admits the entity, measured 2026-11-20
