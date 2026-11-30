@@ -36,7 +36,11 @@ The pointers decide where this summary is shorter.
 
 ## Versioned bytes of a result
 
-Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. A newly admitted model's result has Q3's per-target layout, each target answered or refused as the contract states, where it was refused as a whole; a newly admitted target's witness names the row as FC1's `rows` states. For every other input Q3 answers at the revision this work starts from, every byte stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version) and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction. The generator's own results and their `profile` do not change.
+Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. The generator's own results and their `profile` do not change. Q3's results change only in these places:
+
+- `admitted`: a newly admitted model's result has Q3's per-target layout, each target answered or refused as the contract states, where it was refused as a whole; a newly admitted target's witness names the row as FC1's `rows` states.
+- `later refusal`: a model whose whole-model `indexRoles` refusal this request retires, and which a refusal later in Q3's order still refuses, now draws that refusal, its detail as Q3 writes it, as the contract's `pair` states; the handback lists the tests this moves.
+- `unchanged`: for every other input Q3 answers at the revision this work starts from, every byte stays, apart from run identity (the a12-dmkits and interpreter revisions, source state and solver version) and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
 
 ## Acceptance gates
 
@@ -71,7 +75,7 @@ Q3's `computationContractRevision`, and the schema constant naming it, read the 
 
 ## Handback
 
-The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. A gate or test expecting a refusal this request retires moves to a shape that keeps it, and the handback lists each: a whole-model `indexRoles` expectation over a String or Enumeration pair to a pair of Number keys, and a per-target expectation to an unstarred read of a repeatable group by a target outside the pair. It reports:
+The handback names the committed a12-dmkits revision and the one command that runs gates 1 to 4. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, Q3's re-pinned to this request's contract revision. A gate or test expecting a refusal this request retires moves to a shape that keeps it, and the handback lists each: a whole-model `indexRoles` expectation over a String or Enumeration pair to a pair of Number keys or a model holding a keyed read, and a per-target expectation to an unstarred read of a repeatable group by a target outside the pair. It reports:
 - per control target, each answer and its witness;
 - the mutation kill table, and the encoding tests of the survivors;
 - the list of constructs refused for want of interpreter support;
