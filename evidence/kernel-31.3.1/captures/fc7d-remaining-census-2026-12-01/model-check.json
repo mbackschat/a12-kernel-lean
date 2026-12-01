@@ -1,0 +1,52 @@
+{
+  "producer": {
+    "command": "dmtool model check",
+    "source": {
+      "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state": "CLEAN"
+    },
+    "dmtool": "0.15.0",
+    "kernelBuilt": "31.3.1",
+    "kernelRuntime": "31.3.1"
+  },
+  "checks": [
+    {
+      "model": "CsSpPlain.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "CsPatCtl.json",
+      "valid": true,
+      "codes": []
+    },
+    {
+      "model": "CsVadFilt.json",
+      "valid": false,
+      "codes": [
+        "MVK_NO_WILDCARDS_ALLOWED"
+      ]
+    },
+    {
+      "model": "CsDrFilt.json",
+      "valid": false,
+      "codes": [
+        "MVK_NO_WILDCARDS_ALLOWED"
+      ]
+    },
+    {
+      "model": "CsSpFilt.json",
+      "valid": false,
+      "codes": [
+        "MVK_WILDCARD_AT_LOWEST_REPEATABLE_LEVEL_REQUIRED"
+      ]
+    },
+    {
+      "model": "CsPatStar.json",
+      "valid": false,
+      "codes": [
+        "MVK_NO_WILDCARDS_ALLOWED"
+      ]
+    }
+  ]
+}

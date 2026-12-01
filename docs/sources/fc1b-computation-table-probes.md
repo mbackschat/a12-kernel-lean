@@ -367,6 +367,15 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: Lean's replay matches all 1,470 lines, and [`ComputationTableStarredLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarredLocks.lean) locks the agreement and each table's selected alternative.
 - `limits`: one document per reading; a filled 0 under the unfiltered pair or `NoGroupFilled`, and a starred read in a row table skipping or stopping at its evaluating row, are not separated here.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/MANIFEST.sha256) SHA-256 `41755b4bebf3e5593a664bff5fa89b42ea512339d778bdf5ea92b14aaa95c9bc`.
+<a id="src-fc7d-remaining-census"></a>
+#### On kernel 31.3.1 the model check refuses a starred or filtered operand of `ValueAsDate`, `DateRange` and a pattern condition, and a filtered `SumOfProducts` operand, measured 2026-12-01
+
+- `trigger`: FC7d's five accepted contracts keep Q3's refusal of these compositions; their reachability decides whether FC7d needs a further request.
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; `dmtool model check` `0.15.0` on Kernel `31.3.1`, `KERNEL_CONFIRMED`, recorded in `model-check.json` with each model's codes.
+- `models`: each derived from the [temporal capture](#src-fc7d-table-temporal)'s `TfVadStar` by replacing its one probed precondition, the pattern models adding a String `St` to the root and to `Rows`: `CsVadFilt` and `CsDrFilt` give `ValueAsDate` and `DateRange` an operand `/P/Rows*/… Having [/P/Rows/RT] > 0`, `CsSpFilt` gives `SumOfProducts` such a first operand, `CsPatStar` reads `[/P/Rows*/St] PatternMatched "[a-c]+"`; the controls `CsSpPlain` and `CsPatCtl` hold the unfiltered `SumOfProducts` and the root pattern condition.
+- `static`: both controls are valid; `CsVadFilt`, `CsDrFilt` and `CsPatStar` draw `MVK_NO_WILDCARDS_ALLOWED`, as the temporal capture's unfiltered `TfVadStar` and `TfDrStar` do, and `CsSpFilt` draws `MVK_WILDCARD_AT_LOWEST_REPEATABLE_LEVEL_REQUIRED`.
+- `limits`: one placement at the root and one filter; a filtered pattern operand is covered only through its star.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-remaining-census-2026-12-01/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-remaining-census-2026-12-01/MANIFEST.sha256) SHA-256 `1b190f5eab0f48da78f2699b1d32fe8b9128902b9f0454904948ecef26571e13`.
 <a id="src-fc7d-table-patterns"></a>
 #### On kernel 31.3.1 a computation table reads pattern conditions over whole values, skips an unfilled operand, and rejects a computed value violating its target's pattern, measured 2026-11-25
 
