@@ -21,7 +21,7 @@ A filtered aggregate over `Rows*` whose body compares each candidate row with `[
 the rule fires at the second report alone, whose limit admits both rows. A rule that left `Reports`
 unbound would evaluate once at its first coordinate and stay silent, the defect a12-dmkits' interpreter
 had. The rows are a12-dmkits' KF691 matrix on kernel 31.3.1, both strategies agreeing
-([inbound 2026-11-11e](../../../docs/sources/inbound-test-data-generator.md#src-inbound-2026-11-11e)):
+([inbound 2026-11-11e](../../../docs/sources/inbound-generator-early.md#src-inbound-2026-11-11e)):
 `Sum` and `NumberOfFilledFields`, the captured read alone or beside `FieldFilled(Reports/Limit)`, and
 both groups declaring 3 or 6 rows, on each side of spec/07 §1.3's product bound of 5. -/
 

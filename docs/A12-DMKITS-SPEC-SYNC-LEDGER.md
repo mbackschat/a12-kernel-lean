@@ -374,7 +374,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 15 rows, the two whole-call failures included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `ac1692a9dd90d360c76f394d0a1de6f022eafa06`, its evidence at `ab7bfd59a3f17780ac3720b3b2ae76a57297fb22`.
-- `disposition`: the interpreter at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` agrees on all 15 rows of the shifted yearless capture, the two whole-call failures raised on both sides ([FC1b `temporal` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19b)).
+- `disposition`: the interpreter at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` agrees on all 15 rows of the shifted yearless capture, the two whole-call failures raised on both sides ([FC1b `temporal` review](sources/inbound-generator-early.md#src-inbound-2026-11-19b)).
 
 <a id="spec-2026-11-19-01"></a>
 ### SPEC-2026-11-19-01 — `Today` and `DateFromDateTime(Now)` fail a computation on the first representable UTC day, measured
@@ -386,7 +386,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the first-day capture's 16 rows, computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `ac1692a9dd90d360c76f394d0a1de6f022eafa06`, its evidence at `ab7bfd59a3f17780ac3720b3b2ae76a57297fb22`.
-- `disposition`: the interpreter at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` agrees on all 16 rows of the first-day capture, computed outcomes, operand errors and validation codes ([FC1b `temporal` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19b)).
+- `disposition`: the interpreter at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` agrees on all 16 rows of the first-day capture, computed outcomes, operand errors and validation codes ([FC1b `temporal` review](sources/inbound-generator-early.md#src-inbound-2026-11-19b)).
 
 <a id="spec-2026-11-17-02"></a>
 ### SPEC-2026-11-17-02 — Computed fields run in the least topological order by full name, measured
@@ -410,7 +410,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the star-list capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `a11e8dfadc4f54766782f7e26a2724d2228e2776`, its evidence at `dd333260557c7f249258452b5e79d26611851426`.
-- `disposition`: the interpreter at `c2c2d08918f13281d637347b00f1b675a3e4b21d` agrees on all 140 rows of the star-list capture and all 428 of the star-operator capture, computed outcomes, operand errors and validation codes ([FC1b `star-operators` and `lists` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-20c)).
+- `disposition`: the interpreter at `c2c2d08918f13281d637347b00f1b675a3e4b21d` agrees on all 140 rows of the star-list capture and all 428 of the star-operator capture, computed outcomes, operand errors and validation codes ([FC1b `star-operators` and `lists` review](sources/inbound-generator-early.md#src-inbound-2026-11-20c)).
 
 <a id="spec-2026-11-15-05"></a>
 ### SPEC-2026-11-15-05 — A computed `SumOfTerms` reads a row's term only where its filter keeps the row, measured
@@ -422,7 +422,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the filter-table capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `624888388918ffe75cafeb134c2852deacf76250`, its evidence at `58408eb5e898ce6c8fecc8445fab442498824edf`.
-- `disposition`: the interpreter at `c2c2d08918f13281d637347b00f1b675a3e4b21d` agrees on all 365 rows of the filter-table capture, computed outcomes, operand errors and validation codes ([FC1b `filters` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-20b)).
+- `disposition`: the interpreter at `c2c2d08918f13281d637347b00f1b675a3e4b21d` agrees on all 365 rows of the filter-table capture, computed outcomes, operand errors and validation codes ([FC1b `filters` review](sources/inbound-generator-early.md#src-inbound-2026-11-20b)).
 
 <a id="spec-2026-11-15-04"></a>
 ### SPEC-2026-11-15-04 — A computation reaching a constructed Date's runtime-range failure clears its target, measured
@@ -434,7 +434,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the temporal-table capture's computed outcomes and operand errors.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `ac1692a9dd90d360c76f394d0a1de6f022eafa06`, its evidence at `ab7bfd59a3f17780ac3720b3b2ae76a57297fb22`.
-- `disposition`: the interpreter, corrected at `36d9aa06cecd54f752a149508ea940cbb9cfee2c` to respect a precondition guarding a temporal overflow, agrees at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` on all 58 rows of the temporal-table capture, computed outcomes, operand errors and validation codes ([FC1b `temporal` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19b)).
+- `disposition`: the interpreter, corrected at `36d9aa06cecd54f752a149508ea940cbb9cfee2c` to respect a precondition guarding a temporal overflow, agrees at `317e01031f5fbe5b5aaba1ba2707946b798a58f1` on all 58 rows of the temporal-table capture, computed outcomes, operand errors and validation codes ([FC1b `temporal` review](sources/inbound-generator-early.md#src-inbound-2026-11-19b)).
 
 <a id="spec-2026-11-15-03"></a>
 ### SPEC-2026-11-15-03 — A group operand of a quantifier or count references a group target it names or contains; a lone starred root count and one fixed field under the admitting pair are admitted
@@ -446,7 +446,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 579 rows, and its goal rules built on these admissions pass the Kernel's model check in FC11's controls.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `47559102bfefb641e429ee26786ff083b473d895`, its evidence at `474c329f13ec1b6e695393b574d456d21c7eb609`.
-- `disposition`: the interpreter agrees without correction, its sources equal to `489436a3d913fdb69ce2e7d0e490f5f0b0a3c4f6`'s, on all 579 rows of the entity capture, and every goal rule passes the Kernel's model check in FC11's controls ([FC11 review](sources/inbound-test-data-generator.md#src-inbound-2026-11-18b)).
+- `disposition`: the interpreter agrees without correction, its sources equal to `489436a3d913fdb69ce2e7d0e490f5f0b0a3c4f6`'s, on all 579 rows of the entity capture, and every goal rule passes the Kernel's model check in FC11's controls ([FC11 review](sources/inbound-generator-early.md#src-inbound-2026-11-18b)).
 
 <a id="spec-2026-11-15-02"></a>
 ### SPEC-2026-11-15-02 — A Global field joins even an empty relevant set
@@ -458,7 +458,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter reports `PGlobal`'s `a0` row as the Kernel does, and its partial messages agree with the partial controls' observed rows.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `489436a3d913fdb69ce2e7d0e490f5f0b0a3c4f6`, its evidence at `1e992484f7efb1c876b2c2238fd774bf5e99e9dd`.
-- `disposition`: the interpreter agrees without correction, its sources equal to `3851d87999a0d24ee6825ad50feb157415418689`'s, on all 94 rows of the partial controls ([FC10 review](sources/inbound-test-data-generator.md#src-inbound-2026-11-18)).
+- `disposition`: the interpreter agrees without correction, its sources equal to `3851d87999a0d24ee6825ad50feb157415418689`'s, on all 94 rows of the partial controls ([FC10 review](sources/inbound-generator-early.md#src-inbound-2026-11-18)).
 
 <a id="spec-2026-11-15-01"></a>
 ### SPEC-2026-11-15-01 — A full validation that fails as a call accepts the document under neither relation
@@ -470,7 +470,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' sample acceptance treats a raised full validation as accepting under neither relation, and agrees with the callback controls' 59 rows, the callback text's 20 and the callback gates' 16 under each request's declared callbacks.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `e0942ab14f276b45e068ff218e032afb8a6dfb8d`, its evidence at `b6185ca5f932a45a3ea1b632afe989fd80a28449`.
-- `disposition`: the interpreter is corrected at `5ea9af5977768f82c23e74846d25339d0d315392` and `3851d87999a0d24ee6825ad50feb157415418689`: a reached missing condition or named validator fails its rule, and a filled cell of an unregistered type fails the whole call, reported as `ValidationFailedError` and accepted under neither relation; it agrees with all 95 rows of the four callback captures ([FC9 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-17)).
+- `disposition`: the interpreter is corrected at `5ea9af5977768f82c23e74846d25339d0d315392` and `3851d87999a0d24ee6825ad50feb157415418689`: a reached missing condition or named validator fails its rule, and a filled cell of an unregistered type fails the whole call, reported as `ValidationFailedError` and accepted under neither relation; it agrees with all 95 rows of the four callback captures ([FC9 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-17)).
 
 <a id="spec-2026-11-14-17"></a>
 ### SPEC-2026-11-14-17 — A declared pattern runs under Java's default flags; a supplementary character in its source draws the repertoire notification; the charset finding preempts pattern and maximum-length findings
@@ -482,7 +482,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the sweep's ten rows field by field, the controls' 86 rows, the review's 24 rows and the compositions' eleven, and its portable model checker (`model check --engine portable`) gives the admission models' notifications and the review's `PatFvn-noPattern` refusal, or records per row why its account differs, a Java-compile verdict off the JVM included.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `2f325c2b1ae723b2453a9e2818fbbc74b1803d7c`, its evidence at `2eec6ac9cfb6361630a7dc100e73afad9e3c1ed9`.
-- `disposition`: the interpreter agrees, without correction, with the sweep's ten rows field by field, the controls' 86 rows and the admitted `PAdm-AEmojiEsc` row, the review's 24 and the compositions' eleven, `PatComp`'s computed outcomes included. The portable checker, on the JVM and under Node alike, refuses `PatFvn-noPattern` with `MVK_NO_CONVERT_IN_NUMBER` at `/P/NotTwelve` as the Kernel does, and reports the seven `PAdm` models `INCONCLUSIVE`, incomplete and without findings, recording per row its two disclosed gaps: a declared pattern lies outside the repertoire carriers it enumerates, and it gives no Java-compile verdict, off the JVM included; its evidence is at `1c34120966015352dbaa47e9bea1afcb36cc8e79`. [FC8 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16c).
+- `disposition`: the interpreter agrees, without correction, with the sweep's ten rows field by field, the controls' 86 rows and the admitted `PAdm-AEmojiEsc` row, the review's 24 and the compositions' eleven, `PatComp`'s computed outcomes included. The portable checker, on the JVM and under Node alike, refuses `PatFvn-noPattern` with `MVK_NO_CONVERT_IN_NUMBER` at `/P/NotTwelve` as the Kernel does, and reports the seven `PAdm` models `INCONCLUSIVE`, incomplete and without findings, recording per row its two disclosed gaps: a declared pattern lies outside the repertoire carriers it enumerates, and it gives no Java-compile verdict, off the JVM included; its evidence is at `1c34120966015352dbaa47e9bea1afcb36cc8e79`. [FC8 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-16c).
 
 <a id="spec-2026-11-14-16"></a>
 ### SPEC-2026-11-14-16 — The group-list pair over any starred field is the field-fill quantifier; further refusals and resolved reads
@@ -494,7 +494,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 381 rows, computed outcomes included, and with the counterexample's document and the composition capture's five, and its specification states the refusals, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `7e5825086e072a2fa490d637df89774079ae8702`, its evidence at `a19d8a5f2d6b3c7d0d4cba7809fab8354a3a07e4`.
-- `disposition`: the interpreter agrees with the capture's 381 rows, computed outcomes included, the counterexample's document and the composition capture's five, after peer fix `93e8148de` (category runtime); its specification states the refusals. [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b).
+- `disposition`: the interpreter agrees with the capture's 381 rows, computed outcomes included, the counterexample's document and the composition capture's five, after peer fix `93e8148de` (category runtime); its specification states the refusals. [FC7 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-16b).
 
 <a id="spec-2026-11-14-15"></a>
 ### SPEC-2026-11-14-15 — The group-list pair over starred fields is the field-fill quantifier; further star refusals and empty reads
@@ -506,7 +506,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's 47 rows and its specification states the refusals, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `7e5825086e072a2fa490d637df89774079ae8702`, its evidence at `a19d8a5f2d6b3c7d0d4cba7809fab8354a3a07e4`.
-- `disposition`: the interpreter agrees with the capture's 47 rows after peer fix `0de70de55` (group-list dispatch), and its specification states the refusals. [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b).
+- `disposition`: the interpreter agrees with the capture's 47 rows after peer fix `0de70de55` (group-list dispatch), and its specification states the refusals. [FC7 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-16b).
 
 <a id="spec-2026-11-14-14"></a>
 ### SPEC-2026-11-14-14 — `Length`, `FieldValueAsString` and the category read refuse a starred field
@@ -518,7 +518,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' specification states the three refusals, or records why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `7e5825086e072a2fa490d637df89774079ae8702`, its evidence at `a19d8a5f2d6b3c7d0d4cba7809fab8354a3a07e4`.
-- `disposition`: no row; a12-dmkits' specification states the model check's refusal of starred scalar reads, and `OperatorShapeAdmissionTest.rejectedStarredModelsRetainTheirKernelAdmissionErrors` requires `MVK_NO_WILDCARDS_ALLOWED` for each of the three. [FC7 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16b).
+- `disposition`: no row; a12-dmkits' specification states the model check's refusal of starred scalar reads, and `OperatorShapeAdmissionTest.rejectedStarredModelsRetainTheirKernelAdmissionErrors` requires `MVK_NO_WILDCARDS_ALLOWED` for each of the three. [FC7 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-16b).
 
 <a id="spec-2026-11-14-13"></a>
 ### SPEC-2026-11-14-13 — A constructed Date whose midnight leaves the millisecond range fails at runtime
@@ -530,7 +530,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's ten rows, messages and empty reference sets included, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
-- `disposition`: Reconciled by peer fix `37c531bc9`: at that revision the interpreter agrees with the ten constructed-Date rows, empty reference sets included, where its baseline agreed on seven. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
+- `disposition`: Reconciled by peer fix `37c531bc9`: at that revision the interpreter agrees with the ten constructed-Date rows, empty reference sets included, where its baseline agreed on seven. [FC2 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-12"></a>
 ### SPEC-2026-11-14-12 — A root field required only with its parent waits for root content
@@ -542,7 +542,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's `RRoot` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `8741b0a3d3de15a873fc3cb383cd7ce094596da0`, its evidence at `17077cd3ee3dc7698c0979c19d60c5849e699809`.
-- `disposition`: the interpreter agrees with the capture's `RRoot`, `RRoot-noForbid`, `RRoot-noNeedZ` and `RRoot-noReq` rows without a correction. [FC5/FC6 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-16).
+- `disposition`: the interpreter agrees with the capture's `RRoot`, `RRoot-noForbid`, `RRoot-noNeedZ` and `RRoot-noReq` rows without a correction. [FC5/FC6 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-16).
 
 <a id="spec-2026-11-14-11"></a>
 ### SPEC-2026-11-14-11 — A filtered overlap scan keeps its one-row lookahead in validation
@@ -554,7 +554,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's twelve `overlap-…` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
-- `disposition`: Reconciled by peer fix `a8afdecfc`: at that revision the interpreter agrees with the twelve overlap rows, keeping the deciding prefix and one kept successor in full validation, where its regression reproduced three disagreements. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
+- `disposition`: Reconciled by peer fix `a8afdecfc`: at that revision the interpreter agrees with the twelve overlap rows, keeping the deciding prefix and one kept successor in full validation, where its regression reproduced three disagreements. [FC2 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-10"></a>
 ### SPEC-2026-11-14-10 — The runtime calendar runs through year 0 and below to the millisecond range, reading the year of era
@@ -566,7 +566,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's six `shift…` rows and its `Era…` rows, computed outcomes, formal-error channel and validation codes, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
-- `disposition`: Reconciled by peer fix `65c004f3f`: at that revision the interpreter agrees with the six shift rows and the 48 era rows, where its baseline agreed on 19 of 54. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
+- `disposition`: Reconciled by peer fix `65c004f3f`: at that revision the interpreter agrees with the six shift rows and the 48 era rows, where its baseline agreed on 19 of 54. [FC2 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-09"></a>
 ### SPEC-2026-11-14-09 — The four `…Value` field forms read an empty field as 0
@@ -578,7 +578,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the capture's `QValue` rows, computed outcomes, formal-error channel and validation codes, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `50746e62a7d7ee3c72b1b02b177559368278432c`, its evidence at `3997313fa94c22edaead3108b19f88ce9e2e16c1`.
-- `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15a).
+- `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-generator-early.md#src-inbound-2026-11-15a).
 
 <a id="spec-2026-11-14-08"></a>
 ### SPEC-2026-11-14-08 — A non-Number comparison in a computation precondition holds neither way on an unfilled operand
@@ -590,7 +590,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the Q3 target-class capture's `StrRead`, `EnRead`, `BoRead`, `StrEq`, `LenRead` and `CountRead` rows and its `QAnd` rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `50746e62a7d7ee3c72b1b02b177559368278432c`, its evidence at `3997313fa94c22edaead3108b19f88ce9e2e16c1`.
-- `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15a).
+- `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-generator-early.md#src-inbound-2026-11-15a).
 
 <a id="spec-2026-11-14-07"></a>
 ### SPEC-2026-11-14-07 — Declarations for one target concatenate in the model's element walk, across groups
@@ -602,7 +602,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the Q3 target-class capture's `QTable2` and `QTable3` rows, computed outcomes and formal-error channel, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `50746e62a7d7ee3c72b1b02b177559368278432c`, its evidence at `3997313fa94c22edaead3108b19f88ce9e2e16c1`.
-- `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15a).
+- `disposition`: the interpreter agrees with the q3b capture's rows without a correction. [FC1 tables handback review](sources/inbound-generator-early.md#src-inbound-2026-11-15a).
 
 <a id="spec-2026-11-14-06"></a>
 ### SPEC-2026-11-14-06 — A yearless value completes only from year 1 within the millisecond range
@@ -630,7 +630,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the key capture's 30 rows, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `09a5d5d615c2ed36642ba81963bc9c8f923c3ff5`, on its local `feature/q2` branch, its evidence at `c01a3b43eaf29f09730a5ae94e6cb9833aee2ac1`.
-- `disposition`: Reconciled by a12-dmkits' fix `77d2f842170a449166ee023308e936e67a806c52`, which keeps the selected iteration's content when it reconstructs a selected error address: at that revision the interpreter agrees with the key capture's 30 rows, both strategies. [FC3 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15).
+- `disposition`: Reconciled by a12-dmkits' fix `77d2f842170a449166ee023308e936e67a806c52`, which keeps the selected iteration's content when it reconstructs a selected error address: at that revision the interpreter agrees with the key capture's 30 rows, both strategies. [FC3 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-15).
 
 <a id="spec-2026-11-14-04"></a>
 ### SPEC-2026-11-14-04 — A non-repeatable index nomination's default replaces its mandatory check and is read by validation's readers, and a compute call judges the nomination's content through referenced fields alone
@@ -642,7 +642,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the index-default capture's 34 rows and the default-reads capture's 9, validation codes and computation outcomes, and with the table-admission capture's `QIndex`, `QIdxKind` and `Gate` and the two layout captures' and the row-target capture's computation outcomes and operand errors, and refuses both computed-key models with `MVK_ERROR_INDEX_AS_CALCULATED_FIELD`, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `ce5f68b01ce678654911a6aeef11036d8467703f`, for the table-admission capture; `eeac382bcfb06513155b8764c3259e37b57c3c26`, for the layout, inner, row-target and computed-key captures; `9feffd2ba03522772068910902a25af0cffcbecb`, for the index-default and default-reads captures.
-- `disposition`: accepted 2026-11-25: the table-admission portion by the [FC1b `admission` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-18c), the layout, inner and row-target portion by the [FC1b `index` review](sources/inbound-test-data-generator.md#src-inbound-2026-11-19), and the index-default and default-reads portion by the [FC3b final handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-25c), the interpreter corrected at `7b82031e7` and agreeing on all 106 rows of FC3b's five captures.
+- `disposition`: accepted 2026-11-25: the table-admission portion by the [FC1b `admission` review](sources/inbound-generator-early.md#src-inbound-2026-11-18c), the layout, inner and row-target portion by the [FC1b `index` review](sources/inbound-generator-early.md#src-inbound-2026-11-19), and the index-default and default-reads portion by the [FC3b final handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-25c), the interpreter corrected at `7b82031e7` and agreeing on all 106 rows of FC3b's five captures.
 
 <a id="spec-2026-11-14-03"></a>
 ### SPEC-2026-11-14-03 — An empty semantic-index key reads as no match, the keyed read's traversal and temporal gate, and the open K cells
@@ -654,7 +654,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the index-control capture's 28 rows, and its static account with the keyed-read gate capture's 20 rows and the sweep's 198, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `09a5d5d615c2ed36642ba81963bc9c8f923c3ff5`, on its local `feature/q2` branch, its evidence at `c01a3b43eaf29f09730a5ae94e6cb9833aee2ac1`.
-- `disposition`: Reconciled without a peer fix: at that revision the interpreter agrees with the index-control capture's 28 rows, both strategies, and the portable checker's static account gives every one of the keyed-read gate's 20 and the sweep's 198 rows a recorded disposition: 61 matching refusals, 156 inconclusive and one other refusal class on `dday-cat`, which a12-dmkits' DG188 carries to FC3c. [FC3 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-15).
+- `disposition`: Reconciled without a peer fix: at that revision the interpreter agrees with the index-control capture's 28 rows, both strategies, and the portable checker's static account gives every one of the keyed-read gate's 20 and the sweep's 198 rows a recorded disposition: 61 matching refusals, 156 inconclusive and one other refusal class on `dday-cat`, which a12-dmkits' DG188 carries to FC3c. [FC3 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-15).
 
 <a id="spec-2026-11-14-02"></a>
 ### SPEC-2026-11-14-02 — The stored-text domain of every temporal declaration: skipped wall times, blanks, year zero, extra range pieces, wrapping-pair order and the UTC Julian reading
@@ -666,7 +666,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter accepts each of the domain capture's 1,614 rows in seven worlds exactly when the Kernel does and agrees with the controls capture's `Gap` rows and the effective-spelling capture's 44 rows and the format-less capture's 23 rows, and its test data generator emits only the effective format's renderings of stored values, the declared format but for an interpreted DateRange, or a12-dmkits records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
-- `disposition`: Reconciled by peer fixes `5b4741fc0` (range conversion), `19244d7b4` (placed endpoints), `2c7208270` (ingested DateTime normalization) and `0506715f5` (raw DateTime keys): at that revision the interpreter agrees with the domain capture's 1,614 rows in seven worlds, the four `Gap` rows, the effective-spelling capture's 44 rows and the format-less capture's 23, where its baseline disagreed on 52 calls, and FC2's gate 2 checks every witness's rendering. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
+- `disposition`: Reconciled by peer fixes `5b4741fc0` (range conversion), `19244d7b4` (placed endpoints), `2c7208270` (ingested DateTime normalization) and `0506715f5` (raw DateTime keys): at that revision the interpreter agrees with the domain capture's 1,614 rows in seven worlds, the four `Gap` rows, the effective-spelling capture's 44 rows and the format-less capture's 23, where its baseline disagreed on 52 calls, and FC2's gate 2 checks every witness's rendering. [FC2 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-14-01"></a>
 ### SPEC-2026-11-14-01 — Temporal operand gates over every declaration class, starred temporal constructions and shifts, and stored-text `RepetitionNotUnique` keys
@@ -678,7 +678,7 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `acceptance`: a12-dmkits' interpreter agrees with the key capture's 80 runtime rows; the gate capture's 1,117 rule rows are static verdicts, which its test data generator takes from the 31.3.1 model check it runs before admission, so a12-dmkits' spec states them and no interpreter verdict judges them; or a12-dmkits records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: `853d6eca703f7d130410e619ed77e62e5c98e08f`, on its local `feature/q2` branch, its evidence at `51091a3c6c9594c5207f59fad3f08dbf445fc8c2`.
-- `disposition`: Reconciled without a peer fix: at that revision the interpreter agrees with the key capture's 80 runtime rows, both strategies, and a12-dmkits' FC2 record states that the 1,117 static operand-gate rows belong to the Kernel model check its generator runs before admission. [FC2 handback review](sources/inbound-test-data-generator.md#src-inbound-2026-11-14b).
+- `disposition`: Reconciled without a peer fix: at that revision the interpreter agrees with the key capture's 80 runtime rows, both strategies, and a12-dmkits' FC2 record states that the 1,117 static operand-gate rows belong to the Kernel model check its generator runs before admission. [FC2 handback review](sources/inbound-generator-early.md#src-inbound-2026-11-14b).
 
 <a id="spec-2026-11-13-01"></a>
 ### SPEC-2026-11-13-01 — A power's scale-range raise ends a computation from a `SumOfTerms` term, a `Having` filter and a precondition too

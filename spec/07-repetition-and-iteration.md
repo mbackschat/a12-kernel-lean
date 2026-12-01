@@ -38,7 +38,7 @@ Two bounded cases fix where a message lands when the scope does not cover the wh
 
 Error-field membership and the per-level reference checks of §1.5 still apply in both cases. Omitting `[1]` in a rendered projection does not turn an address into a declaration pointer; the exact/message-pointer distinction is [`01-data-model.md §2.1`](01-data-model.md#21-repetition-contexts-the-iteration-environment). Rule placement remains irrelevant.
 
-Sources: [iteration-domain and ancestor-error controls](../docs/sources/evaluation-and-application-routes.md#src-validation-iteration-domain), [inbound 2026-10-02 rule buckets](../docs/sources/inbound-handbacks.md#inbound-2026-10-02-rule-buckets), [rule-bucket empty-gate checkpoint](../docs/sources/group-list-and-capacity-probes.md#src-rule-bucket-empty-gate), [inbound 2026-11-11e](../docs/sources/inbound-test-data-generator.md#src-inbound-2026-11-11e).
+Sources: [iteration-domain and ancestor-error controls](../docs/sources/evaluation-and-application-routes.md#src-validation-iteration-domain), [inbound 2026-10-02 rule buckets](../docs/sources/inbound-handbacks.md#inbound-2026-10-02-rule-buckets), [rule-bucket empty-gate checkpoint](../docs/sources/group-list-and-capacity-probes.md#src-rule-bucket-empty-gate), [inbound 2026-11-11e](../docs/sources/inbound-generator-early.md#src-inbound-2026-11-11e).
 
 ### 1.2 The document the rule iterates
 
