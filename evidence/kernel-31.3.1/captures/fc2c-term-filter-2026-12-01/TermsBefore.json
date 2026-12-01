@@ -1,0 +1,99 @@
+{
+  "header" : {
+    "id" : "TermsBefore",
+    "modelType" : "document",
+    "modelVersion" : "29.8.0",
+    "locales" : [ {
+      "code" : "en_US"
+    } ],
+    "labels" : [ ],
+    "annotations" : [ ],
+    "modelReferences" : [ ]
+  },
+  "content" : {
+    "modelInfo" : {
+      "name" : "TermsBefore",
+      "variant" : "cockpit",
+      "revision" : "Arbeitsversion",
+      "baseYear" : "-1",
+      "immutable" : false
+    },
+    "modelConfig" : {
+      "decimalSeparator" : ".",
+      "timeZone" : "Europe/Berlin",
+      "conditionLanguage" : {
+        "code" : "en_US"
+      },
+      "fieldRefByShortNameAllowed" : true
+    },
+    "modelRoot" : {
+      "rootGroups" : [ {
+        "type" : "Group",
+        "id" : "/Shipment",
+        "name" : "Shipment",
+        "Group" : {
+          "repeatability" : 1,
+          "elements" : [ {
+            "type" : "Field",
+            "id" : "/Shipment/Total",
+            "name" : "Total",
+            "Field" : {
+              "fieldType" : {
+                "type" : "NumberType",
+                "NumberType" : {
+                  "maxFractionalDigits" : 0
+                }
+              }
+            }
+          }, {
+            "type" : "Group",
+            "id" : "/Shipment/Boxes",
+            "name" : "Boxes",
+            "Group" : {
+              "repeatability" : 2,
+              "elements" : [ {
+                "type" : "Field",
+                "id" : "/Shipment/Boxes/Loaded",
+                "name" : "Loaded",
+                "Field" : {
+                  "fieldType" : {
+                    "type" : "DateType",
+                    "DateType" : {
+                      "format" : "yyyy-MM-dd"
+                    }
+                  }
+                }
+              }, {
+                "type" : "Field",
+                "id" : "/Shipment/Boxes/Count",
+                "name" : "Count",
+                "Field" : {
+                  "fieldType" : {
+                    "type" : "NumberType",
+                    "NumberType" : {
+                      "maxFractionalDigits" : 0
+                    }
+                  }
+                }
+              } ]
+            }
+          }, {
+            "type" : "Computation",
+            "id" : "/Shipment/LoadedCount",
+            "name" : "LoadedCount",
+            "Computation" : {
+              "computedFieldRelPath" : "../Total",
+              "computationAlternatives" : [ {
+                "operation" : "SumOfTerms(Boxes* Having [Boxes/Loaded] < EndOfDateRange(BaseYear), [Boxes/Count])"
+              } ],
+              "errorMessage" : [ {
+                "locale" : "en_US",
+                "text" : "Count the loaded items."
+              } ]
+            }
+          } ]
+        }
+      } ]
+    }
+  }
+}

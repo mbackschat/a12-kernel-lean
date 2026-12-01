@@ -386,6 +386,20 @@ Measurements this repository takes on kernel 31.1.1 and 31.3.1 through the [meas
 - `limits`: one zone and one Base Year.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2c-base-year-daymonth-year-2026-11-25/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2c-base-year-daymonth-year-2026-11-25/MANIFEST.sha256) SHA-256 `6104e16d0ca002209236eaa8b7f65eafafd5457d4248d95a5d2c2b8619a0cb08`.
 
+<a id="src-fc2c-empty-group-filter"></a>
+#### On kernel 31.3.1 a computation's filter runs once at the first coordinate of a group with no row, where a reached fault poisons it, while the term is never read there, measured 2026-12-01
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 8 `:adapter:kernelProbe` requests of 36 rows observing `validateFull` and `compute` at the clock `2026-11-18T12:00:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`. `dmtool model check` admits all 8 models, as the capture's `model-check.json` records.
+- `origin`: an a12-dmkits FC2c observation of 2026-12-01 against this repository's `1f7e383ee36356be7d92f27a72cfd967f75d7df6`, measured on its dirty development checkout `357e9ffe9ca8d39464b2ad61c7c8966bd22701b3` and treated there as an interpreter and generator correction; its exact models and requests are re-run here unchanged, and the artifacts equal its own apart from the producer.
+- `models`: under `Europe/Berlin`, a root `Shipment` computes the Number `Total` from the capacity-two group `Boxes` of a Number `Count` and a Date `Loaded`. `StarBefore` and `StarModern` compute `Sum(Boxes*/Count Having [Boxes/Loaded] < EndOfDateRange(BaseYear))` at Base Year -1 and 2000, `TermsBefore` and `TermsModern` the same filter under `SumOfTerms` with the term `[Boxes/Count]`; at -1 `FilterFilled`, `FilterFirst` and `FilterSecond` put `FieldFilled(Boxes/Count)`, `CurrentRepetition(Boxes) == 1` and `CurrentRepetition(Boxes) == 2` before the comparison with `And`, and `FilterTerm` moves the bound unfiltered into the term `[Boxes/Count] + YearFromDate(EndOfDateRange(BaseYear))`. Rows `empty`, `seed` with `Total` 0, `instantiated` with one row, `both`, and for the last four `two` with two rows.
+- `runtime`:
+  - `no-row`: at -1 the starred `Sum`, the `SumOfTerms` and `FilterFirst` leave an empty `Total` unwritten with `berechnungsWertFehler` on it and clear a seeded one, whose generated rule fires; `FilterFilled`, `FilterSecond` and `FilterTerm` compute 0. So the filter runs once there with the row's fields empty and `CurrentRepetition` 1, and the term is not read.
+  - `rows`: with one row, every model at -1 faults except `FilterSecond`, which computes 0 and reaches no second coordinate; with two rows it faults too.
+  - `controls`: at 2000 both forms compute 0 over no row and 1 over one row.
+- `local`: [`EmptyGroupFilterLocks`](../../A12Kernel/Reference/Dm/EmptyGroupFilterLocks.lean) agrees with every row's codes, computed outcomes and formal-error channel and pins the outcomes; Lean agreed before the lock, which fails under the `0` that [spec/07 §3.10](../../spec/07-repetition-and-iteration.md#310-sumofterms)'s unqualified "Over no row the sum is `0`" predicts. Adopted there as a qualification by the filter traversal extent of §3.9.
+- `limits`: one zone, a capacity-two group and one faulting reader; the capture holds no authored rule and no partial validation, and capacities above 100 are unmeasured.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc2c-term-filter-2026-12-01/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc2c-term-filter-2026-12-01/MANIFEST.sha256) SHA-256 `99962287fe1340bc76100084bb1f88997b84ce7e9fb37bbd8da9235e811c3d66`.
+
 <a id="src-fc2b-base-year-date-readers"></a>
 #### On kernel 31.3.1 the date-typed `BaseYear` is year -1's 1 January to its readers under -1 but renders by year of era, and reads as empty beyond ±999999999, measured 2026-11-18
 
