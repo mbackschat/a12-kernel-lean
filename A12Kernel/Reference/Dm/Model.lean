@@ -283,8 +283,8 @@ private def enumerationBuildFailure? (fieldJson : Json) : Except String (Option 
     return some "an Enumeration whose empty token carries an empty label text leaves no model"
   pure none
 
-/-- The declaration of one field from its DM field type. -/
-@[no_expose] def readFieldType (id : FieldId) (groupPath : GroupPath) (name : String)
+/-- The declaration of one field from its DM field type, before its check memo is rebuilt. -/
+private def readFieldTypeParts (id : FieldId) (groupPath : GroupPath) (name : String)
     (scope : List RepeatableLevel) (fieldJson : Json) : Except String FlatFieldDecl := do
   let fieldType ← fieldJson.getObjVal? "fieldType"
   let typeName ← fieldType.getObjValAs? String "type"
@@ -417,6 +417,12 @@ private def enumerationBuildFailure? (fieldJson : Json) : Except String (Option 
       pure { base with customType := some {
         name := customName, minLength := ← length? body "minLength", maxLength := ← length? body "maxLength" } }
   | other => throw s!"field type {other}"
+
+/-- The declaration of one field from its DM field type. It is finished by structure updates, so its check
+memo is rebuilt from its final parts here, once per model (`FlatFieldDecl.withFreshCheck`). -/
+@[no_expose] def readFieldType (id : FieldId) (groupPath : GroupPath) (name : String)
+    (scope : List RepeatableLevel) (fieldJson : Json) : Except String FlatFieldDecl :=
+  (readFieldTypeParts id groupPath name scope fieldJson).map (·.withFreshCheck)
 
 private structure ReadState where
   fields : Array FlatFieldDecl := #[]

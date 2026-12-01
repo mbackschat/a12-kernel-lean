@@ -57,6 +57,104 @@ def FlatFieldDecl.checkRaw (declaration : FlatFieldDecl) (raw : RawCell) : Check
   | none, _, some _ => malformedCheckedCell
   | none, _, none => formalCheck declaration.policy raw
 
+/-- A plan's check of one raw cell. -/
+def FieldCheckPlan.run : FieldCheckPlan → RawCell → CheckedCell
+  | .malformed, _ => malformedCheckedCell
+  | .enumeration checked, raw => checked.checkRaw raw
+  | .formal policy, raw => formalCheck policy raw
+  | .string policy matcher, raw => policy.checkRawWithPattern matcher raw
+
+/-- The parts of a declaration its raw-cell check reads. -/
+def FlatFieldDecl.checkParts (declaration : FlatFieldDecl) : FieldCheckParts :=
+  { customType := declaration.customType, policy := declaration.policy,
+    stringValueMode := declaration.stringValueMode, stringPolicy := declaration.stringPolicy,
+    stringPatternSource := declaration.stringPatternSource, enumeration := declaration.enumeration }
+
+/-- The declaration with its check memo rebuilt from its current parts. A structure update keeps the memo of
+the value it updates, so a reader that finishes a declaration by updates calls this once at the end; without
+it every read compares the parts and falls back to `checkRaw`. -/
+def FlatFieldDecl.withFreshCheck (declaration : FlatFieldDecl) : FlatFieldDecl :=
+  { declaration with checkMemo := Squash.mk (Thunk.mk fun _ => FieldCheckMemo.of declaration.checkParts) }
+
+theorem FieldCheckPlan.of_run (declaration : FlatFieldDecl) (raw : RawCell) :
+    (FieldCheckPlan.of declaration.checkParts).run raw = declaration.checkRaw raw := by
+  unfold FieldCheckPlan.of FlatFieldDecl.checkRaw FlatFieldDecl.checkParts FlatFieldDecl.executableStringPatternMatcher?
+  dsimp only
+  generalize declaration.customType = custom
+  generalize declaration.enumeration = enumeration
+  generalize declaration.stringPatternSource = source
+  cases custom with
+  | some _ => rfl
+  | none =>
+    cases enumeration with
+    | some declared =>
+        cases declaration.policy.kind <;> try rfl
+        cases elaborated : elaborateEnumeration declared <;> simp [elaborated, FieldCheckPlan.run]
+    | none =>
+        cases declaration.policy.kind <;> try rfl
+        by_cases rawMode : (declaration.stringValueMode == .raw) = true
+        · simp only [rawMode, ↓reduceIte, FieldCheckPlan.run]
+        · simp only [rawMode, Bool.false_eq_true, ↓reduceIte]
+          cases source with
+          | none => rfl
+          | some text =>
+              by_cases empty : text.isEmpty = true
+              · simp only [empty, ↓reduceIte, FieldCheckPlan.run]
+              · simp only [empty, Bool.false_eq_true, ↓reduceIte, Option.bind_some,
+                  locallyExecutableStringPatternMatcher?]
+                cases JavaPattern.parse? text <;> rfl
+
+/-- The memo was built from `declaration`'s current parts. -/
+def FieldCheckMemo.BuiltFrom (memo : FieldCheckMemo) (declaration : FlatFieldDecl) : Prop :=
+  memo.parts.customType = declaration.customType ∧ memo.parts.policy = declaration.policy ∧
+    memo.parts.stringValueMode = declaration.stringValueMode ∧ memo.parts.stringPolicy = declaration.stringPolicy ∧
+    memo.parts.stringPatternSource = declaration.stringPatternSource ∧ memo.parts.enumeration = declaration.enumeration
+
+/-- The pointer test answers at once for the memo a declaration built itself; after a structure update
+replaced a part, the parts are compared. -/
+instance (memo : FieldCheckMemo) (declaration : FlatFieldDecl) : Decidable (memo.BuiltFrom declaration) :=
+  @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) <|
+  @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) <|
+  @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) <|
+  @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) <|
+  @instDecidableAnd _ _ (withPtrEqDecEq _ _ fun _ => inferInstance) (withPtrEqDecEq _ _ fun _ => inferInstance)
+
+theorem FieldCheckMemo.run_of_builtFrom (memo : FieldCheckMemo) (declaration : FlatFieldDecl)
+    (built : memo.BuiltFrom declaration) (raw : RawCell) : memo.plan.run raw = declaration.checkRaw raw := by
+  have parts : memo.parts = declaration.checkParts := by
+    obtain ⟨customType, policy, mode, stringPolicy, source, enumeration⟩ := built
+    cases same : memo.parts
+    simp_all [FlatFieldDecl.checkParts]
+  rw [memo.plan_eq, parts, FieldCheckPlan.of_run]
+
+/-- `checkRaw` through the declaration's memo: its plan when built from the declaration's current parts,
+otherwise `checkRaw` itself. -/
+def FlatFieldDecl.checkRawFast (declaration : FlatFieldDecl) (raw : RawCell) : CheckedCell :=
+  Quot.lift (fun (cached : Thunk FieldCheckMemo) =>
+      if cached.get.BuiltFrom declaration then cached.get.plan.run raw else declaration.checkRaw raw)
+    (fun first second _ => by
+      have settle : ∀ cached : Thunk FieldCheckMemo,
+          (if cached.get.BuiltFrom declaration then cached.get.plan.run raw else declaration.checkRaw raw) =
+            declaration.checkRaw raw := by
+        intro cached
+        split
+        · next built => exact cached.get.run_of_builtFrom declaration built raw
+        · rfl
+      rw [settle first, settle second])
+    declaration.checkMemo
+
+/-- `checkRaw` stays the definition proofs reduce; its compiled form reads the memo, so a declaration's
+Enumeration is checked and its pattern read once, not per cell. -/
+@[csimp] theorem FlatFieldDecl.checkRaw_eq_fast : @FlatFieldDecl.checkRaw = @FlatFieldDecl.checkRawFast := by
+  funext declaration raw
+  unfold FlatFieldDecl.checkRawFast
+  induction declaration.checkMemo using Quot.ind with
+  | mk cached =>
+      show _ = (if cached.get.BuiltFrom declaration then cached.get.plan.run raw else declaration.checkRaw raw)
+      split
+      · next built => exact (cached.get.run_of_builtFrom declaration built raw).symm
+      · rfl
+
 /-- Compile raw cells with the same unique declaration and policy used by elaboration.
     An invalid/unresolved identifier becomes malformed rather than acquiring a guessed
     default policy. -/

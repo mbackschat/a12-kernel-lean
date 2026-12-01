@@ -13,6 +13,7 @@ public import A12Kernel.Elaboration.NumericScale
 public import A12Kernel.FieldBuckets
 public import A12Kernel.Semantics.MessageCacheOrder
 public import A12Kernel.Elaboration.Flat.SurfaceSyntax
+public import A12Kernel.Elaboration.Flat.FieldCheck
 
 @[expose] public section
 
@@ -74,6 +75,11 @@ structure FlatFieldDecl where
   /-- Exact already-classified DateRange format and separator sources. Decoded endpoint values do not retain presentation policy. -/
   dateRangePolicy : Option DateRangeDeclarationPolicy := none
   repeatableScope : List RepeatableLevel := []
+  /-- The plan `checkRaw` follows, built on first use and shared by every copy of the declaration. It carries no
+  meaning: a `Squash` holds one value, and `checkRawFast` reads it only after checking that it was built from the
+  declaration's current parts, falling back to `checkRaw` when a structure update replaced one. -/
+  checkMemo : Squash (Thunk FieldCheckMemo) := Squash.mk (Thunk.mk fun _ => FieldCheckMemo.of
+    { customType, policy, stringValueMode, stringPolicy, stringPatternSource, enumeration })
   deriving Repr, DecidableEq
 
 namespace FlatFieldDecl
@@ -450,11 +456,6 @@ def FlatLookup.of (fields : List FlatFieldDecl) (repeatableGroups : List Repeata
     messageNames_eq := rfl
     subtreeGroups := Thunk.mk fun _ => slotted slots (fun entry => (hash entry.1).toNat) (prefixEntriesBy (·.path) repeatableGroups)
     subtreeGroups_eq := rfl }
-
-/-- A squashed value is one value, so a model's cached tables never make two models unequal. -/
-instance : DecidableEq (Squash α) := fun a b => isTrue (Subsingleton.elim a b)
-
-instance : Repr (Squash α) := ⟨fun _ _ => "_"⟩
 
 structure FlatModel where
   /-- Every field in the model's depth-first declaration order, so a subgroup's fields stand at the

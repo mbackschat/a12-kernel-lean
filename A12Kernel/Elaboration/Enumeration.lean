@@ -2,6 +2,7 @@ module
 
 public import A12Kernel.Semantics.Enumeration
 public import A12Kernel.Semantics.String
+public import Std.Data.HashSet.Lemmas
 
 @[expose] public section
 
@@ -67,10 +68,41 @@ private def firstEmptyIndex? : List String → Nat → Option Nat
   | value :: remaining, index =>
       if value.isEmpty then some index else firstEmptyIndex? remaining (index + 1)
 
-private def firstDuplicate? : List String → Option String
+def firstDuplicate? : List String → Option String
   | [] => none
   | value :: remaining =>
       if remaining.contains value then some value else firstDuplicate? remaining
+
+/-- `firstDuplicate?` with the values after each position held in a hash set: the scan compares every
+value with every later one, so checking a declaration grew with its stored tokens squared (scaling guard
+`domain`, 2026-12-01). `foldr` compiles stack-safe. -/
+def firstDuplicateFast? (values : List String) : Option String :=
+  (values.foldr (fun value (found, later) =>
+    (if later.contains value then some value else found, later.insert value))
+    ((none : Option String), (∅ : Std.HashSet String))).1
+
+theorem firstDuplicate?_eq_fast_go (values : List String) :
+    (values.foldr (fun value (found, later) =>
+      (if later.contains value then some value else found, later.insert value))
+      ((none : Option String), (∅ : Std.HashSet String))).1 = firstDuplicate? values ∧
+    ∀ candidate, (values.foldr (fun value (found, later) =>
+      (if later.contains value then some value else found, later.insert value))
+      ((none : Option String), (∅ : Std.HashSet String))).2.contains candidate = values.contains candidate := by
+  induction values with
+  | nil => simp [firstDuplicate?]
+  | cons value remaining ih =>
+      obtain ⟨found, later⟩ := ih
+      simp only [List.foldr_cons]
+      refine ⟨?_, fun candidate => ?_⟩
+      · rw [firstDuplicate?, later value, found]
+      · rw [Std.HashSet.contains_insert, later candidate, List.contains_cons]
+        by_cases same : value = candidate
+        · subst same; simp
+        · rw [beq_false_of_ne same, beq_false_of_ne (Ne.symm same)]
+
+@[csimp] theorem firstDuplicate?_eq_fast : @firstDuplicate? = @firstDuplicateFast? := by
+  funext values
+  exact (firstDuplicate?_eq_fast_go values).1.symm
 
 /-- The S-value law reads the default and the tokens after Java's `String.trim`, and asks nothing of a
 default that trims to nothing (spec/01 §1.3). -/

@@ -2915,6 +2915,8 @@ Lean treatment: [`FlatModel.lookup`](../A12Kernel/Elaboration/Flat/Types.lean), 
 
 Limit: the per-call evaluations were inferred from timings and, for the lookups, confirmed by a native profile that showed the full list filtered under `fieldsWithId`; the compiler's output was not read. A model whose lists a structure update replaced compares them on every lookup, which is no faster than the scan; no hot path builds such a model in the scaling model, and the guard would show one that did.
 
+On 2026-12-01 a declaration's raw-cell check plan took the same form (`FlatFieldDecl.checkMemo`), and the DM reader finishes every declaration with `{ base with … }` updates of the very parts the plan reads, so each read found the parts changed and fell back: the guard's `domain` phase did not move, and a native profile still showed the slow `checkRaw` under every read, until the reader rebuilt the memo from the final parts (`withFreshCheck`). A pointer-tested fast form fails silently, so its fast branch needs a profile showing it taken.
+
 **Before trusting a fast form, time it against its definition on a large input: build its tables as values, pass fallbacks as functions of `Unit`, and check that the tables are the ones the call reads.**
 
 ## LF231 — a recursion over input text needs a tail call, and an elaborated example cannot show the stack it uses

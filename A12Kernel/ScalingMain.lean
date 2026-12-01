@@ -23,8 +23,8 @@ channel and full validation's acceptance. A separate model, `selectedModel`, gro
 under one rule whose error placement resolves an index key per firing, and `columnModel` grows the indexed
 rows under one parent, each reading a key through their column, `keyedRowsModel` grows the rows a Number, a String, an
 Enumeration and a Date computation read a key from and the rows two computations copy a joined row into, `starModel` grows the parents a rule reads
-the rows below through a star, and `nestedModel` grows the outer rows and the inner rows each declares under
-a rule over the inner rows. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
+the rows below through a star, `nestedModel` grows the outer rows and the inner rows each declares under
+a rule over the inner rows, and `domainModel` grows one Enumeration's stored tokens under a fixed number of rows. A ratio is judged only when the larger time is long enough to measure, so a fast phase cannot fail
 on timer noise. Ratios, not absolute times, are judged, so the verdict does not depend on the machine. -/
 
 namespace A12Kernel.Scaling
@@ -375,6 +375,28 @@ def starRuns (parents : Nat) : Bool :=
   starRun parents "NoFieldFilled(Rows*/N) And [Anchor] > 0" == some (parents / 2) &&
     starRun parents "AtLeastOneGroupFilled(Rows*) And [Anchor] > 0" == some parents
 
+/-- The rows of the `domain` phase's group: fixed, so the phase grows only the declaration a cell read
+checks against. -/
+def domainRows : Nat := 32
+
+/-- The `domain` phase's model: one Enumeration field declaring `values` stored tokens, in each of
+`domainRows` rows. -/
+def domainModel (values : Nat) : String :=
+  modelOf [Json.mkObj [("type", "Group"), ("id", "/P/R"), ("name", "R"), ("Group", Json.mkObj [
+    ("repeatability", toJson domainRows), ("elements", Json.arr #[typedField "/P/R" "E" (Json.mkObj [
+      ("type", "EnumerationType"), ("EnumerationType", Json.mkObj [("values", Json.arr
+        ((List.range values).map fun i => Json.mkObj [("value", Json.str s!"V{i}")]).toArray)])])])])]]
+
+/-- Reading, checking and fully validating `domainRows` rows filled with the last of `values` stored tokens.
+Each cell read checked its Enumeration declaration afresh, pairwise over its stored tokens, so a read grew
+with the domain squared (3 to 132 ms per check from 250 to 2000 values, interpreted, 2026-12-01); checking it
+once stayed pairwise, and reading it indexed its tokens by position, each also squared in the domain. -/
+def domainRun (values : Nat) : Bool := Option.isSome do
+  let dm ← ((parseModelJson (domainModel values)).bind (readModel ·)).toOption
+  let acceptance ← prepareAcceptance fixedWorld dm
+  acceptance.full (Json.mkObj [("P", Json.mkObj [("R", Json.arr
+    ((List.range domainRows).map fun _ => Json.mkObj [("E", Json.str s!"V{values - 1}")]).toArray)])])
+
 /-- One phase's time at each size, in milliseconds, the fastest of `repeats` runs. -/
 structure Sample where
   phase : String
@@ -393,7 +415,8 @@ private def fastest (repeats : Nat) (input : α) (run : α → IO Bool) : IO Flo
 /-- Each phase's time at `size`: per model, reading, lowering and planning the computations, and checking
 the rules; per document, the computations, full validation, the key-selected rule over `size` rows, the
 column read from each of `size / 4` rows under one parent, a row computation's keyed read from each of
-`size / 4` rows, and the star reads below `size` parents. -/
+`size / 4` rows, the star reads below `size` parents, and an Enumeration of `8 * size` stored tokens read in
+a fixed number of rows, enough for its linear time to reach `measurableMillis`. -/
 def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let text := modelText size
   let doc := document size
@@ -411,8 +434,10 @@ def measure (size repeats : Nat) : IO (List (String × Float)) := do
   let keyedRows ← fastest repeats (size / 4) fun rows => pure (keyedRowsRun rows)
   let star ← fastest repeats size fun size => pure (starRuns size)
   let nested ← fastest repeats size fun rows => pure (nestedRun rows)
+  let domain ← fastest repeats (8 * size) fun values => pure (domainRun values)
   pure [("read", read), ("plan", plan), ("check", check), ("compute", compute), ("validate", validate),
-    ("selected", selected), ("column", column), ("rows", keyedRows), ("star", star), ("nested", nested)]
+    ("selected", selected), ("column", column), ("rows", keyedRows), ("star", star), ("nested", nested),
+    ("domain", domain)]
 
 /-- The growth bound when the size doubles: linear is 2, quadratic 4. -/
 def ratioBound : Float := 2.5
@@ -444,8 +469,9 @@ def readsLongText : Bool :=
 /-- Run one phase once at `size`, for counting the instructions it retires (`/usr/bin/time -l` on macOS), which
 machine load does not change: under load the guard's wall-clock ratios failed even for linear reading
 (2026-11-16). A per-model phase reads the model first, so its count includes reading; a per-document phase
-also plans or checks first. `none` names no phase. -/
+also plans or checks first; `domain` reads only its own model, of `size` stored tokens. `none` names no phase. -/
 def phaseOnce (phase : String) (size : Nat) : Option Bool :=
+  if phase == "domain" then some (domainRun size) else
   match (parseModelJson (modelText size)).bind (readModel ·) with
   | .error _ => some false
   | .ok dm => match phase with

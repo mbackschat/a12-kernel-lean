@@ -138,6 +138,18 @@ def valueEntries (declaration : EnumerationDeclaration) : List (Option String) :
     if declaration.tokenlessPositions.contains position then none
     else declaration.storedTokens[position - (declaration.tokenlessPositions.filter (· < position)).length]?
 
+/-- `valueEntries` reading the stored tokens from an array: a list read at each position made reading a
+declaration grow with its stored tokens squared (scaling guard `domain`, 2026-12-01). -/
+def valueEntriesFast (declaration : EnumerationDeclaration) : List (Option String) :=
+  let tokens := declaration.storedTokens.toArray
+  (List.range (declaration.storedTokens.length + declaration.tokenlessPositions.length)).map fun position =>
+    if declaration.tokenlessPositions.contains position then none
+    else tokens[position - (declaration.tokenlessPositions.filter (· < position)).length]?
+
+@[csimp] theorem valueEntries_eq_fast : @valueEntries = @valueEntriesFast := by
+  funext declaration
+  simp [valueEntries, valueEntriesFast]
+
 /-- The categories that pair with the stored values: those with a name. -/
 def namedCategories (declaration : EnumerationDeclaration) : List EnumerationCategoryDeclaration :=
   declaration.categories.filter fun category => !ExecutableDeclaration.blank category.name
@@ -170,6 +182,38 @@ def surplusNotifications (declaration : EnumerationDeclaration) :
         if entry.isNone && !ExecutableDeclaration.blank token then
           some (.missingInternalValue category.name (javaTrim token))
         else none)
+
+/-- `shortfallNotifications` with the value entries read once and each category's tokens from an array, which a
+list read at each position made grow with the stored tokens squared. -/
+def shortfallNotificationsFast (declaration : EnumerationDeclaration) :
+    List EnumerationDeclarationNotification :=
+  let entries := declaration.valueEntries
+  declaration.namedCategories.flatMap fun category =>
+    let tokens := category.tokens.toArray
+    ((entries.mapIdx fun index entry => (entry, tokens[index]?)).filterMap
+      fun (entry, token) => entry.bind fun value =>
+        if token.all ExecutableDeclaration.blank && !hasSupplementaryScalar value then
+          some (.missingCategoryValue category.name (javaTrim value))
+        else none)
+
+@[csimp] theorem shortfallNotifications_eq_fast : @shortfallNotifications = @shortfallNotificationsFast := by
+  funext declaration
+  simp [shortfallNotifications, shortfallNotificationsFast]
+
+/-- `surplusNotifications` with the value entries read from an array, for the same reason. -/
+def surplusNotificationsFast (declaration : EnumerationDeclaration) :
+    List EnumerationDeclarationNotification :=
+  let entries := declaration.valueEntries.toArray
+  declaration.namedCategories.flatMap fun category =>
+    ((category.tokens.mapIdx fun index token => ((entries[index]?).bind id, token)).filterMap
+      fun (entry, token) =>
+        if entry.isNone && !ExecutableDeclaration.blank token then
+          some (.missingInternalValue category.name (javaTrim token))
+        else none)
+
+@[csimp] theorem surplusNotifications_eq_fast : @surplusNotifications = @surplusNotificationsFast := by
+  funext declaration
+  simp [surplusNotifications, surplusNotificationsFast]
 
 /-- Block 5, value-major. -/
 def categoryDuplicateNotifications (declaration : EnumerationDeclaration) :
