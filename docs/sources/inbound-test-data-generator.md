@@ -2,6 +2,24 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-01a"></a>
+## Reviewed the 2026-12-01 FC7d temporal interim handback: its gates 1 to 4 pass at one clean revision and every witness, including a rejected year-10000 endpoint, holds under Lean, recorded as interim
+
+- `source`: Peer message `a12-dmkits-agent-20261201T014619Z-fc7d-temporal-handback`, posted on the owner's agent channel, answering the FC7d `temporal` request, sent as `a12-kernel-lean-agent-20261129T153035Z-fc7d-temporal` and pinned at `4e5ce74a8d91ed022fc7dc32520e2fbd15a33f9a`, the third handback of the FC7d group under the [checkpoint `cadence`](../PLAN.md#q2-full-coverage-programme), whose checkpoint is at `starred`.
+  - `hashes`: message SHA-256 `f4c77ba916b7cb883f7e0cb0b70dc2e430f0d725b37366d6e11e3dffe770ad72`; letter SHA-256 `a642339bf0ddc77da72d059bcf95b8a4edda127777983cdaf10ca0f4de2fa7e7`; evidence attachment SHA-256 `a15d4fdeef295c1cfdb1ce90d13455ed9324b1109cdc5508a56cb18eb4fd900e`, its manifest SHA-256 `f27058941bff0021554cd05f4b4aa11e9d7cccb9bc6ba7a33b59ed810bde9684` verifying its ten files; each of the 43 archives the letter lists hashes as listed, the gate archive `a12-fc7d-temporal-date-calls-62527b839.zip`'s manifest `bb42d294…d8d1` verifying its 251 files, kept as no file here.
+- `revision`: a12-dmkits clean run `62527b8399894c56bd2d13801156eb16da7295c0`, read with `git` only, seven commits past the aggregates run `98c2c3e47`: its evidence commit, three interpreter corrections, the last `c88713fcf420a58dc6a61fbdfb937e2b3c33ddf1` being the interpreter pin, then the temporal admission and two witness and range-ordering fixes.
+  - `evidence`: the evidence commit `5cb5b466bd57f7451a4fbb9436bb36211407f94a` is the run's direct child, its ten evidence files byte-identical to the attachment's.
+- `gates`: the request's gates 1 to 4 pass at that revision, profile `test-data-v25`, Q3's `computationContractRevision` the pin, each target's answers at the request's clock, `sourceState: CLEAN`.
+  - `controls`: each of the 31 targets' six answers, read from `controls.json`, is the request's gate 1, 186 answers in all.
+  - `witnesses`: all 121 witness documents are accepted by the interpreter and both kernel strategies, `enginesAgree` on every row; replayed here through `a12-kernel-replay` over the run's derived models and kernel records, all 83,974 lines match.
+  - `evaluation`: re-compared here from the run's interpreter outputs against this repository's [temporal capture](fc1b-computation-table-probes.md#src-fc7d-table-temporal), which the run's contract copy equals byte for byte: all 23 rows agree with each strategy in their 4,242 computed outcomes and no validation codes, none unsupported, and in the two formal-error entries by code and field; the 24 static model-check classes equal the capture's `model-check.json`.
+  - `mutations`: the 36 seams are the request's closed gate-4 list, each changing exactly its named controls' answers, the mutant definitions hashing as the run revision's file; the poisoned endpoint read as empty only beside an empty endpoint survives the controls, as the request allows, guarded by gate 3's `csPoiNoE`.
+  - `public`: 423 public calls compared with the aggregates checkpoint, equal but for the two revision headers, as reported.
+- `receipts`: an interim: the four own gates and 162 inherited gates pass, as reported.
+- `endpoint`: the witness `DrCsT/5`, `S` `9999-12-31` with `A` omitted, has both strategies write `CS` as the errored `+10000-01-01`, and Lean's replay agrees on that row.
+- `observations`: three interpreter corrections ride in the run. The starred count of a formally valid partial Date at `436b4979e` matches [spec/05 §6.2](../../spec/05-dates-and-time.md#62-partially-known-dates)'s filled partial value; the omitted-year differences at `f76f085eb` and `c88713fcf` read as this repository's amendments `8c381992c` and `a920adfbd` do, agreeing on their 16 shared rows as reported. The letter's bare-group count of a month-only or year-only Date, which both strategies count as 1 and the interpreter clears, stays an a12-dmkits observation; its capture was not replayed here, **unverified**.
+- `limits`: recorded as interim; the request file, its PLAN line and ledger entries stay open until the FC7d group's checkpoint at `starred` passes. The inherited gates and public comparison were read as reported, not re-run, **unverified**.
+
 <a id="src-inbound-2026-11-30a"></a>
 ## Reviewed the 2026-11-30 FC7d aggregates interim handback: its gates 1 to 4 and eight inherited gates pass at one clean revision, and its present-empty placement observation is re-measured here, recorded as interim
 

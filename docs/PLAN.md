@@ -7,12 +7,12 @@ This is the cross-session resumption packet: the active programme, its open item
 
 - `active`: the [Q2 full-coverage programme](#q2-full-coverage-programme), directed by the owner on 2026-11-13.
 - `priority`: the [performance and scalability programme](#performance-and-scalability)'s P4 sweep, which by owner direction of 2026-11-17 interleaved with the Q2 programme, closed on 2026-11-17; peer handbacks come first, then the Q2 programme. Performance stays the top-priority defect class (2026-11-15), and its known open costs are listed under P4.
-- `in-flight`: FC3c's `pointers` unsent, its other twelve requests accepted; FC7d's `scalar`, `aggregates`, `temporal` and `patterns` and FC4b's `topology` sent on 2026-11-29 at `4e5ce74a8`; FC7d's `starred`, FC9b and FC2c sent on 2026-11-29 at `1f7e383ee` once the owner dropped the `cap`; FC4b `nominations` and `keyed reads` sent on 2026-11-29 and `computations`, `filters` and `goals` on 2026-11-30, `goals` with an erratum naming Q1's run identity in the sent FC4b requests; FC1b `joins` paused for repartition; FC10b `extents` and `keyed` drafted, their dry runs waiting for FC4b `goals`' profile to land.
+- `in-flight`: FC3c's `pointers` unsent, its other twelve requests accepted; FC7d's `scalar`, `aggregates`, `temporal` and `patterns` and FC4b's `topology` sent on 2026-11-29 at `4e5ce74a8`; FC7d's `starred`, FC9b and FC2c sent on 2026-11-29 at `1f7e383ee` once the owner dropped the `cap`; FC4b `nominations` and `keyed reads` sent on 2026-11-29 and `computations`, `filters` and `goals` on 2026-11-30, `goals` with an erratum on Q1's run identity in the FC4b requests; FC1b `joins` paused for repartition; FC10b `extents` and `keyed` drafted, their dry runs waiting for FC4b `goals`' profile to land.
 - `awaiting`: a12-dmkits' handback of each sent request:
-  - FC7d `scalar`: [proposal](upstream/FC7D-SCALAR-UPSTREAM-PROPOSAL.md); interim handback recorded ([review](sources/inbound-test-data-generator.md#src-inbound-2026-11-29g)).
+  - FC7d `scalar`: [proposal](upstream/FC7D-SCALAR-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-11-29g).
   - FC4b `topology`: [proposal](upstream/FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md).
-  - FC7d `aggregates`: [proposal](upstream/FC7D-AGGREGATES-UPSTREAM-PROPOSAL.md); interim handback recorded ([review](sources/inbound-test-data-generator.md#src-inbound-2026-11-30a)).
-  - FC7d `temporal`: [proposal](upstream/FC7D-TEMPORAL-UPSTREAM-PROPOSAL.md).
+  - FC7d `aggregates`: [proposal](upstream/FC7D-AGGREGATES-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-11-30a).
+  - FC7d `temporal`: [proposal](upstream/FC7D-TEMPORAL-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-12-01a).
   - FC7d `patterns`: [proposal](upstream/FC7D-PATTERNS-UPSTREAM-PROPOSAL.md).
   - FC7d `starred`: [proposal](upstream/FC7D-STARRED-UPSTREAM-PROPOSAL.md).
   - FC9b: [proposal](upstream/FC9B-UPSTREAM-PROPOSAL.md).
