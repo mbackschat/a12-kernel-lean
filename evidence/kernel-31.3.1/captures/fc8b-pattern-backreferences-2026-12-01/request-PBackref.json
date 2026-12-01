@@ -1,0 +1,89 @@
+{
+  "model": "PBackref.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "RefSame": "aa",
+          "RefStar": "aaaa",
+          "RefWord": "ab-ab",
+          "RefBacktrack": "abcda",
+          "RefSecond": "abcdbcd",
+          "RefAltUnset": "a",
+          "RefAltGroup": "aa",
+          "RefForward": "ab",
+          "RefMissing": "aa",
+          "RefNone": "a",
+          "RefSelf": "aa",
+          "RefNested": "abaab",
+          "RefCase": "aA",
+          "RefCaseAfter": "aA",
+          "RefCaseScoped": "aA",
+          "RefCaseAscii": "éÉ",
+          "RefKelvin": "kK",
+          "RefTen": "aa0",
+          "RefTenGroups": "abcdefghijj",
+          "RefEleven": "abcdefghija1",
+          "RefSpaced": "abcdefghijj",
+          "RefRepeat": "aaa",
+          "RefInLoop": "aabab",
+          "RefEmptyLoop": "a",
+          "RefLookPos": "aa",
+          "RefLookNeg": "ab"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "RefSame": "ab",
+          "RefStar": "aaa",
+          "RefWord": "ab-ba",
+          "RefBacktrack": "abcab",
+          "RefSecond": "abcc",
+          "RefAltUnset": "b",
+          "RefAltGroup": "bb",
+          "RefForward": "bab",
+          "RefMissing": "a",
+          "RefSelf": "a",
+          "RefNested": "ababa",
+          "RefCase": "Aa",
+          "RefCaseAfter": "Aa",
+          "RefCaseScoped": "Aa",
+          "RefCaseAscii": "éé",
+          "RefKelvin": "kK",
+          "RefTen": "aa",
+          "RefTenGroups": "abcdefghija0",
+          "RefEleven": "abcdefghijk",
+          "RefSpaced": "abcdefghija0",
+          "RefRepeat": "aa",
+          "RefInLoop": "aabb",
+          "RefEmptyLoop": "aa",
+          "RefLookPos": "a",
+          "RefLookNeg": "aa"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "documentInline": {
+        "P": {
+          "RefBacktrack": "abcdab",
+          "RefSecond": "abcdc",
+          "RefAltUnset": "ba",
+          "RefAltGroup": "b",
+          "RefCase": "ab",
+          "RefCaseScoped": "AA",
+          "RefEmptyLoop": "aaa"
+        }
+      }
+    }
+  ]
+}

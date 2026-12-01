@@ -138,7 +138,7 @@ example :
       declaration.toStringValueField? = some { id := 1 } := by
   native_decide
 
-/- A declared source outside the built-in regular fragment, here the Unicode-case flag `u`, fails closed there. -/
+/- A declared source outside the built-in fragment, here the Unicode-case flag `u`, fails closed there. -/
 example :
     let declaration := {
       (stringDeclaration { maxLength := some 15 }) with

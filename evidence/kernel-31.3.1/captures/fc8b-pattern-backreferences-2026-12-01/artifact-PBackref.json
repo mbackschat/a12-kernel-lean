@@ -1,0 +1,773 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "PBackref.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "r0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseAscii",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseAscii"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseScoped",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseScoped"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefForward",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefForward"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefMissing",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefMissing"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefNone",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefNone"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSelf",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSelf"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseAscii",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseAscii"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseScoped",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseScoped"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefForward",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefForward"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefMissing",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefMissing"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefNone",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefNone"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSelf",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSelf"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltUnset",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltUnset"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseAfter",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseAfter"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseScoped",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseScoped"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefEleven",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefEleven"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefForward",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefForward"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefInLoop",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefInLoop"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefKelvin",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefKelvin"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefLookNeg",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefLookNeg"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefLookPos",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefLookPos"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefMissing",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefMissing"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefNested",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefNested"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefRepeat",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefRepeat"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSame",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSame"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSelf",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSelf"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSpaced",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSpaced"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefStar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefStar"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefTen",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefTen"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefTenGroups",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefTenGroups"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefWord",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefWord"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltUnset",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltUnset"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseAfter",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseAfter"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCaseScoped",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCaseScoped"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefEleven",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefEleven"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefForward",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefForward"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefInLoop",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefInLoop"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefKelvin",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefKelvin"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefLookNeg",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefLookNeg"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefLookPos",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefLookPos"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefMissing",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefMissing"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefNested",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefNested"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefRepeat",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefRepeat"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSame",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSame"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSelf",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSelf"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSpaced",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSpaced"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefStar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefStar"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefTen",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefTen"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefTenGroups",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefTenGroups"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefWord",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefWord"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltUnset",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltUnset"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefBacktrack",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefBacktrack"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCase",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCase"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefEmptyLoop",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefEmptyLoop"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSecond",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSecond"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefAltUnset",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefAltUnset"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefBacktrack",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefBacktrack"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefCase",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefCase"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefEmptyLoop",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefEmptyLoop"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/RefSecond",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/RefSecond"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

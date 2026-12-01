@@ -1,0 +1,85 @@
+{
+  "header": {
+    "id": "pattern-backreferences-stale",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "pattern-backreferences-stale",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/StaleLoop",
+                "name": "StaleLoop",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(.)x)*\\1x.*",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "StaleLoop"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/StaleLook",
+                "name": "StaleLook",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?=(a))b|a)\\1",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "StaleLook"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

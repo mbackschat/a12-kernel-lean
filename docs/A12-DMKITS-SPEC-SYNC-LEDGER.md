@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-01-01"></a>
+### SPEC-2026-12-01-01 — A pattern's backreferences keep Java's meaning, stale captures where Java keeps them included
+
+- `status`: pending
+- `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s backreference paragraph and its qualified reluctance sentence.
+- `delta`: `\n` is measured on the Kernel's declared-pattern carrier, where spec/06 named backreferences only as a portability separator: Java's further-digit rule, failure on a group that captured nothing, ASCII-only caseless comparison by the flag at the reference, and a capture made inside a fixed-length repeated group or a successful positive lookahead surviving the backtracking that abandons it; which compiled forms keep such a capture, and that reluctance and alternative order then decide the verdict, are stated from JDK 21 and unmeasured on the Kernel.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [backreference checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-backreferences).
+- `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PBackref` and `PBackrefStale`, or records per cell why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-11-30-02"></a>
 ### SPEC-2026-11-30-02 — A pattern's anchors and lookahead keep Java's meaning anywhere in it
 

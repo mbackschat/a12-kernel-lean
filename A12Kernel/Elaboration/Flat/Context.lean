@@ -15,7 +15,7 @@ structure RawFlatContext where
 def malformedCheckedCell : CheckedCell :=
   { rawPresent := true, parsed := none, findings := [.malformed] }
 
-/-- Recognize the empty source and every source in the regular Java-pattern fragment; a source outside
+/-- Recognize the empty source and every source in the Java-pattern fragment; a source outside
 the fragment requires an injected host compiler. -/
 def locallyExecutableStringPatternMatcher? (source : String) :
     Option (String → Bool) :=
@@ -24,7 +24,7 @@ def locallyExecutableStringPatternMatcher? (source : String) :
   else
     (JavaPattern.parse? source).map JavaPattern.matchesWhole
 
-/-- Resolve a declaration through the regular fragment. Admitted sources outside it remain available only through the prepared pattern capability. -/
+/-- Resolve a declaration through the fragment. Admitted sources outside it remain available only through the prepared pattern capability. -/
 def FlatFieldDecl.executableStringPatternMatcher?
     (declaration : FlatFieldDecl) : Option (String → Bool) :=
   declaration.stringPatternSource.bind locallyExecutableStringPatternMatcher?

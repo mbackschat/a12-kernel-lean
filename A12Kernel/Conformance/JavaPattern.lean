@@ -90,6 +90,26 @@ example :
     matches? "(?:^|a)+" "a" = some true ∧ matches? "(?:|a){2}" "a" = some true := by
   native_decide
 
+/-- Backreference cases the Kernel's backreference capture leaves out, each as JDK 21 answers: a comment
+after a backreference under `x`; a group whose own inner group sits in a repetition, which records nothing
+because no backreference reads it; nested groups read in reverse; `i` switched off before the reference;
+and a quantified backreference. -/
+example :
+    [("(?x)(a)\\1 #c", "aa", true), ("((?:(a)b)*)\\1", "abab", true), ("((?:(a)b)*)\\1", "aba", false),
+      ("(a)(b)\\2\\1", "abba", true), ("(a(b))\\2", "abb", true), ("(?i)(A)\\1", "aa", true),
+      ("(?i)(a)(?-i)\\1", "aA", false), ("(a)(?:x|\\1)", "aa", true), ("(a)\\1?", "a", true)].all
+      (fun (source, value, expected) => matches? source value == some expected) := by
+  native_decide
+
+/-- A backreference to a group inside a repetition or a lookahead stays outside the fragment: JDK 21 and the
+Kernel keep a capture made on a path that backtracking abandoned, so `(?:(.)x)*\1x.*` takes `axbb` and
+`(?:(?=(a))b|a)\1` takes `aa`, which a path's own captures refuse. A backreference inside a class is one Java
+rejects. -/
+example :
+    ["(?:(.)x)*\\1x.*", "(?:(?=(a))b|a)\\1", "(a)?\\1", "(?:(a)|b)+\\1", "(?=(a))a\\1",
+      "(?:(?!(a)b)|a)\\1", "(a)[\\1]"].all (fun source => (JavaPattern.parse? source).isNone) := by
+  native_decide
+
 /-- The default-flag classes at the code points the laws in `Proofs.JavaPattern` quantify over: the
 Arabic-Indic digit one is no `\d`, the vertical tab and form feed are `\s` but the no-break space is not,
 `é` is no `\w`, and the dot refuses LF, CR, NEL, LS and PS but accepts VT and the no-break space. -/

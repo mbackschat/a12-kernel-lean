@@ -10,7 +10,7 @@ public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
 /-! # Declared patterns and pattern conditions against kernel 31.3.1
 
 The [pattern sweep](../../../evidence/kernel-31.3.1/captures/fc8-pattern-sweep-2026-11-14/MANIFEST.sha256)
-declares one String field per pattern of the regular Java fragment, line breaks permitted, and fills
+declares one String field per pattern of the regular Java fragment FC8 read, line breaks permitted, and fills
 every field of a row with one candidate value, so a `stringFalschesMuster` finding at a field reads as a
 non-match there. Its rows separate whole-value anchoring, backtracking across alternatives, empty
 iterations, bounded and reluctant quantifiers, the dot's five excluded line terminators, the ASCII-only
@@ -135,6 +135,18 @@ private def assertions : Capture :=
 
 /-- Lean's field codes agree with the Kernel's on every filled cell of the assertion capture. -/
 example : (fieldAgreement assertions).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 49) := by
+  native_decide
+
+/-! The [backreference capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-backreferences)
+runs `\n` over variable and backtracked captures, unset, forward, missing and self references, ASCII-caseless
+comparison, Java's greedy reading of further digits, and references inside a lookahead and a repetition. -/
+private def backreferences : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-backreferences-2026-12-01/PBackref.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-backreferences-2026-12-01/request-PBackref.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-backreferences-2026-12-01/artifact-PBackref.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the backreference capture. -/
+example : (fieldAgreement backreferences).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 58) := by
   native_decide
 
 private def controls : List (String × Capture) := [

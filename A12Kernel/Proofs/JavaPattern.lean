@@ -5,7 +5,7 @@ import all A12Kernel.Semantics.JavaPattern
 
 @[expose] public section
 
-/-! # A12Kernel.Proofs.JavaPattern — the default-flag classes of the regular Java-pattern fragment
+/-! # A12Kernel.Proofs.JavaPattern — the default-flag classes of the Java-pattern fragment
 
 Java compiles a declared pattern or a pattern condition without `UNICODE_CHARACTER_CLASS` or `DOTALL`, so
 its predefined classes stay ASCII and its dot stops at a line terminator. These laws state that over every
@@ -28,7 +28,7 @@ theorem javaPredefinedClass_contains_ascii (cls : JavaPredefinedClass) (c : Char
 /-- The dot matches exactly the one-code-point values that are not one of Java's five line terminators. -/
 theorem javaPattern_matchesWhole_dot_singleton (c : Char) :
     JavaPattern.dot.matchesWhole (String.singleton c) = !javaLineTerminator c := by
-  cases h : javaLineTerminator c <;> simp [JavaPattern.matchesWhole, JavaPattern.ends, h]
+  cases h : javaLineTerminator c <;> simp [JavaPattern.matchesWhole, JavaPattern.run, JavaPattern.ends, h]
 
 /-- The mutual union reader is `List.any` over its members. -/
 theorem javaClassItem_anyContains_eq_any (items : List JavaClassItem) (c : Char) :
@@ -58,9 +58,9 @@ theorem javaClassItem_caselessRange_beyond_ascii (lower upper c : Char) (beyond 
   simp [JavaClassItem.contains, upperSame, lowerSame]
 
 /-- An anchor and a lookahead consume nothing: every position they reach is one they started from. -/
-theorem javaPattern_assertion_zeroWidth (input : Array Char) (starts : List Nat) (i : Nat)
+theorem javaPattern_assertion_zeroWidth (input : Array Char) (captures : JavaCaptures) (starts : List Nat) (i : Nat)
     (pattern : JavaPattern) (assertion : (∃ a, pattern = .anchor a) ∨ ∃ negated body, pattern = .lookahead negated body)
-    (reached : i ∈ pattern.ends input starts) : i ∈ starts := by
+    (reached : i ∈ pattern.ends input captures starts) : i ∈ starts := by
   rcases assertion with ⟨a, rfl⟩ | ⟨negated, body, rfl⟩ <;>
     simp only [JavaPattern.ends, List.mem_filter] at reached <;> exact reached.1
 
@@ -71,6 +71,30 @@ theorem javaPattern_matchesWhole_charClass_singleton (negated : Bool) (items : L
     (JavaPattern.charClass negated items).matchesWhole (String.singleton c) =
       (items.any (·.contains c) != negated) := by
   cases h : (items.any (·.contains c) != negated) <;>
-    simp_all [JavaPattern.matchesWhole, JavaPattern.ends, javaClassItem_anyContains_eq_any]
+    simp_all [JavaPattern.matchesWhole, JavaPattern.run, JavaPattern.ends, javaClassItem_anyContains_eq_any]
+
+/-- Whether no capture is reachable through sequence and alternation, the only nodes `run` descends besides a
+capture itself. -/
+def JavaPattern.captureFree : JavaPattern → Bool
+  | .capture _ _ => false
+  | .seq first second | .alt first second => first.captureFree && second.captureFree
+  | _ => true
+
+/-- Without a capture, the grouped matcher keeps one group with no captures and reaches exactly the positions
+`ends` reaches from all starts at once; the reader erases every group no backreference reads, so such a
+pattern runs as `ends` does. -/
+theorem javaPattern_run_captureFree (input : Array Char) (pattern : JavaPattern)
+    (free : pattern.captureFree = true) (starts : List Nat) :
+    pattern.run input [([], starts)] = [([], pattern.ends input [] starts)] := by
+  induction pattern generalizing starts with
+  | seq first second ihFirst ihSecond =>
+      simp only [JavaPattern.captureFree, Bool.and_eq_true] at free
+      simp [JavaPattern.run, JavaPattern.ends, ihFirst free.1, ihSecond free.2]
+  | alt left right ihLeft ihRight =>
+      simp only [JavaPattern.captureFree, Bool.and_eq_true] at free
+      simp [JavaPattern.run, JavaPattern.ends, ihLeft free.1, ihRight free.2, JavaPattern.merge,
+        List.eraseDups_cons, List.eraseDups_nil]
+  | capture => simp [JavaPattern.captureFree] at free
+  | _ => simp [JavaPattern.run]
 
 end A12Kernel

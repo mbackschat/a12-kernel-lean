@@ -83,7 +83,7 @@ private def typeCheck (matcher : Option (String → Bool)) (typeMin typeMax : Op
     bound "field" context.minLength context.maxLength
 
 /-- The request's declared custom field types as the host's validator lookup; any other name is
-unregistered. A declared pattern must lie in the regular Java fragment this repository executes, and a type
+unregistered. A declared pattern must lie in the Java fragment this repository executes, and a type
 whose minimum exceeds its maximum is refused, as the probe refuses it. -/
 @[no_expose] def fieldTypes (request : Json) : Except String (String → Option RegisteredCustomFieldValidator) := do
   let .ok declared := request.getObjVal? "customFieldTypes" | pure fun _ => none

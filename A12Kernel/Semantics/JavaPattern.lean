@@ -2,18 +2,23 @@ module
 
 
 @[expose] public section
-/-! # A12Kernel.Semantics.JavaPattern — whole-value matching for a regular Java-pattern fragment
+/-! # A12Kernel.Semantics.JavaPattern — whole-value matching for a Java-pattern fragment
 
 The Kernel runs an admitted pattern as a Java `Pattern` against the complete normalized value
 ([spec/06](../../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)). Within a fragment
-free of backreferences, lookbehind, possessive quantifiers, atomic groups, word boundaries and Unicode
-properties, a backtracking engine asked for a whole-value match answers plain regular-language
-membership: greedy and reluctant quantifiers only change which match is found first, never whether one
-exists, and a lookahead holds exactly when its body matches some prefix of the rest. That needs a body
-that matches zero-width either everywhere or nowhere wherever it must repeat: Java ends a loop at a
-zero-width iteration even below its minimum, so the reader leaves a group needing two iterations that holds
-an anchor or a lookahead outside the fragment. This module states that membership directly over code points, which is how a Java pattern reads a
-supplementary character. The fragment's character classes keep Java's default, non-Unicode definitions:
+free of lookbehind, possessive quantifiers, atomic groups, word boundaries and Unicode properties, a
+backtracking engine asked for a whole-value match answers whether some path through the pattern spans the
+value: greedy and reluctant quantifiers only change which path is found first, never whether one exists,
+and a lookahead holds exactly when its body matches some prefix of the rest. A backreference makes the
+language irregular, so a path also carries the spans its groups captured. Java can keep a capture made inside a
+repetition or a lookahead after backtracking abandons the path that made it, depending on how it compiles the
+construct, so JDK 21 and the Kernel take `axbb` with `(?:(.)x)*\1x.*`, while JDK 21 refuses it with
+`(?:(a|b)x)*\1x.*`; the reader therefore reads a backreference only to a group outside both,
+which each path captures at most once. A repetition needs a body that matches zero-width either everywhere
+or nowhere wherever it must repeat: Java ends a loop at a zero-width iteration even below its minimum, so the
+reader leaves a group needing two iterations that holds an anchor or a lookahead outside the fragment. This
+module states path existence directly over code points, which is how a Java pattern reads a supplementary
+character. The fragment's character classes keep Java's default, non-Unicode definitions:
 `\d`, `\s` and `\w` are ASCII-only and the dot excludes Java's five line terminators, each separated by a
 row of the [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep).
 Inline flags have no node of their own: the reader compiles each into the classes it selects.
@@ -129,7 +134,18 @@ def holds (input : Array Char) (i : Nat) : JavaAnchor → Bool
 
 end JavaAnchor
 
-/-- The regular fragment. Sequence and alternation are binary; `repetition body min max` matches
+/-- The spans the groups a backreference reads have captured on one path, each as `(index, start, stop)`. -/
+abbrev JavaCaptures := List (Nat × Nat × Nat)
+
+/-- Whether the text from `start` to `stop` recurs at `i`, compared code point by code point, an ASCII
+letter meeting its other case when `caseless`: Java's caseless backreference folds ASCII only. -/
+def JavaCaptures.recursAt (input : Array Char) (caseless : Bool) (start stop i : Nat) : Bool :=
+  i + (stop - start) ≤ input.size && (List.range (stop - start)).all fun k =>
+    let expected := input.getD (start + k) ' '
+    let actual := input.getD (i + k) ' '
+    expected == actual || (caseless && expected.toLower == actual.toLower)
+
+/-- The fragment. Sequence and alternation are binary; `repetition body min max` matches
 between `min` and `max` iterations, `none` being unbounded. -/
 inductive JavaPattern where
   | empty
@@ -146,6 +162,12 @@ inductive JavaPattern where
   | seq (first second : JavaPattern)
   | alt (left right : JavaPattern)
   | repetition (body : JavaPattern) (min : Nat) (max : Option Nat)
+  /-- A group whose span a backreference reads, recorded under its number. Only `run` records it, so the
+  reader keeps it outside every repetition and lookahead; inside one it would record nothing. -/
+  | capture (index : Nat) (body : JavaPattern)
+  /-- `\n`: the text group `index` captured on this path, ASCII letters folded when `caseless`; it fails while
+  the group has captured nothing. -/
+  | backref (index : Nat) (caseless : Bool)
 
 namespace JavaPattern
 
@@ -175,9 +197,9 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
       let (seen, fresh) := freshPositions seen (step frontier)
       if fresh.isEmpty then reached else closeUnder step rounds seen (fresh ++ reached) fresh
 
-/-- The end positions reachable by matching the pattern from any of `starts` in `input`, each once when
-`starts` holds each position once. -/
-@[no_expose] def ends (input : Array Char) : JavaPattern → List Nat → List Nat
+/-- The end positions reachable by matching the pattern from any of `starts` in `input` under the fixed
+`captures`, each once when `starts` holds each position once. -/
+@[no_expose] def ends (input : Array Char) (captures : JavaCaptures) : JavaPattern → List Nat → List Nat
   | .empty, starts => starts
   | .dot, starts =>
       starts.filterMap fun i => input[i]?.bind fun c => if javaLineTerminator c then none else some (i + 1)
@@ -189,11 +211,13 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
         if input[i]? == some '\r' && input[i + 1]? == some '\n' then some (i + 2)
         else input[i]?.bind fun c => if JavaWhitespaceClass.vertical.contains c then some (i + 1) else none
   | .anchor a, starts => starts.filter (a.holds input)
-  | .lookahead negated body, starts => starts.filter fun i => (ends input body [i]).isEmpty == negated
-  | .seq first second, starts => ends input second (ends input first starts)
-  | .alt left right, starts => distinctPositions input.size (ends input left starts ++ ends input right starts)
+  | .lookahead negated body, starts =>
+      starts.filter fun i => (ends input captures body [i]).isEmpty == negated
+  | .seq first second, starts => ends input captures second (ends input captures first starts)
+  | .alt left right, starts =>
+      distinctPositions input.size (ends input captures left starts ++ ends input captures right starts)
   | .repetition body min max, starts =>
-      let step := ends input body
+      let step := ends input captures body
       let mandatory := (List.range min).foldl (fun reached _ => step reached) starts
       -- Every non-final round adds a position in `0..input.size`, so `input.size + 1` rounds reach
       -- the closure of an unbounded repetition.
@@ -202,11 +226,41 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
         | none => input.size + 1
       let (seen, reached) := freshPositions (Array.replicate (input.size + 1) false) mandatory
       closeUnder step rounds seen reached reached
+  | .capture _ body, starts => ends input captures body starts
+  | .backref index caseless, starts =>
+      match captures.lookup index with
+      | none => []
+      | some (start, stop) =>
+          starts.filterMap fun i =>
+            if JavaCaptures.recursAt input caseless start stop i then some (i + (stop - start)) else none
+
+/-- End positions grouped by the captures in force on the paths that reach them. -/
+abbrev Reached := List (JavaCaptures × List Nat)
+
+/-- One group per distinct captures, each with its positions once. -/
+private def merge (size : Nat) (reached : Reached) : Reached :=
+  (reached.map (·.1)).eraseDups.map fun captures =>
+    (captures, distinctPositions size ((reached.filter (·.1 == captures)).flatMap (·.2)))
+
+/-- The end positions reachable from each group of `reached`, with the captures recorded on the way. A
+pattern without a capture keeps every position in its starting group, so it runs as `ends` does over all of
+them at once (`javaPattern_run_captureFree`); a capture splits a group by the span it records, running its
+body once per start, so `x*(a*)\1` costs time quadratic in the value's length; `merge` compares capture sets
+pairwise, and a read group can record a number of distinct spans quadratic in that length, so a pattern such
+as `.*(.*)\1` costs a higher power of it. -/
+@[no_expose] def run (input : Array Char) : JavaPattern → Reached → Reached
+  | .seq first second, reached => run input second (run input first reached)
+  | .alt left right, reached => merge input.size (run input left reached ++ run input right reached)
+  | .capture index body, reached =>
+      merge input.size <| reached.flatMap fun (captures, starts) => starts.flatMap fun start =>
+        (run input body [(captures, [start])]).flatMap fun (inner, stops) =>
+          stops.map fun stop => ((index, start, stop) :: inner, [stop])
+  | pattern, reached => reached.map fun (captures, starts) => (captures, ends input captures pattern starts)
 
 /-- Java's `Matcher.matches()`: some match spans the complete value. -/
 def matchesWhole (pattern : JavaPattern) (value : String) : Bool :=
   let input := value.toList.toArray
-  (ends input pattern [0]).contains input.size
+  (run input pattern [([], [0])]).any fun (_, stops) => stops.contains input.size
 
 end JavaPattern
 

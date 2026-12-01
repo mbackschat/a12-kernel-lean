@@ -361,7 +361,7 @@ private partial def judgeElement (environment : WalkEnvironment) (above : PathAb
 element path, or the one unbuilt-model label with an empty path: the converter's sentences, field types and
 bodies, element and group names, group declarations, rule and computation names, and the repertoire of
 element annotations, field messages and declared patterns. The Java pattern compilation is the host's and
-has no default: `builtinStringPatternCompiler` refuses Java-valid sources outside its regular fragment, which
+has no default: `builtinStringPatternCompiler` refuses Java-valid sources outside its fragment, which
 this check would report as invalid patterns. -/
 @[no_expose] def fieldTypeDeclarationNotifications (json : Json) (compilePattern : StringPatternCompiler)
     (charset : LegalCharset := .defaultBmp) : Except String (List (String × String)) := do

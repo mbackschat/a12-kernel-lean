@@ -4,7 +4,7 @@ public import A12Kernel.Semantics.JavaPattern
 
 @[expose] public section
 
-/-! # A12Kernel.Elaboration.JavaPatternParse — reading a source into the regular Java-pattern fragment
+/-! # A12Kernel.Elaboration.JavaPatternParse — reading a source into the Java-pattern fragment
 
 The reader accepts only sources whose every construct lies in [the fragment](../Semantics/JavaPattern.lean)
 and that Java's `Pattern` compiles to the same meaning, and answers `none` for everything else. `none` is
@@ -27,6 +27,10 @@ it as host-unsupported. The accepted grammar is deliberately narrow:
   terminator, LF alone under `d`, or U+0000, that is read as a literal unless it is whitespace; inside a class the
   fragment takes skipped text only before an ordinary member, never after a range's `-`;
 - `^` and `$` are anchors anywhere;
+- `\n` with `n` from one to nine, then each further digit while the number names a group already opened, is
+  a backreference, ASCII-caseless under `i`; a group no backreference reads records nothing, and one that a
+  backreference reads must lie outside every repetition and lookahead, where Java can keep a capture from an
+  abandoned path;
 - quantifiers are `?`, `*`, `+`, `{n}`, `{n,}` and `{n,m}` with `n ≤ m ≤ 1000`,
   each optionally reluctant, and a possessive or stacked quantifier, one on an anchor or a lookahead, and
   a minimum of two or more over a group holding either are outside the fragment.
@@ -273,53 +277,67 @@ private def startsQuantifier : List Char → Bool
   | c :: _ => c == '?' || c == '*' || c == '+' || c == '{'
   | [] => false
 
+/-- The number a backreference names after its first digit `index`: Java takes each further digit, past
+text skipped under `x`, while the number it makes names a group already opened, so with one group `\10` is
+`\1` and a literal `0`. -/
+private def reference (flags : Flags) (groups : Nat) : Nat → Nat → List Char → Nat × List Char
+  | 0, index, chars => (index, chars)
+  | fuel + 1, index, chars =>
+      match skip flags chars with
+      | c :: rest =>
+          let next := index * 10 + (c.toNat - '0'.toNat)
+          if '0' ≤ c && c ≤ '9' && next ≤ groups then reference flags groups fuel next rest else (index, chars)
+      | [] => (index, chars)
+
 mutual
 
-/-- Alternatives separated by `|`. A flag switch reaches the later alternatives of its group. -/
-private def alternation : Nat → Flags → List Char → Option (JavaPattern × List Char)
-  | 0, _, _ => none
-  | fuel + 1, flags, chars => do
-      let (first, rest, flags) ← sequence fuel flags chars
+/-- Alternatives separated by `|`, threading the count of capturing groups opened. A flag switch reaches the
+later alternatives of its group. -/
+private def alternation : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Nat)
+  | 0, _, _, _ => none
+  | fuel + 1, flags, groups, chars => do
+      let (first, rest, flags, groups) ← sequence fuel flags groups chars
       match rest with
       | '|' :: rest => do
-          let (others, rest) ← alternation fuel flags rest
-          pure (.alt first others, rest)
-      | rest => pure (first, rest)
+          let (others, rest, groups) ← alternation fuel flags groups rest
+          pure (.alt first others, rest, groups)
+      | rest => pure (first, rest, groups)
 
 /-- Items up to `|`, `)` or the end, with the flags in force there. -/
-private def sequence : Nat → Flags → List Char → Option (JavaPattern × List Char × Flags)
-  | 0, _, _ => none
-  | fuel + 1, flags, chars =>
+private def sequence : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Flags × Nat)
+  | 0, _, _, _ => none
+  | fuel + 1, flags, groups, chars =>
       let chars := skip flags chars
       match flagSwitch? flags chars with
-      | some (flags, rest) => sequence fuel flags rest
+      | some (flags, rest) => sequence fuel flags groups rest
       | none =>
         match chars with
-        | [] => some (.empty, [], flags)
-        | '|' :: _ | ')' :: _ => some (.empty, chars, flags)
+        | [] => some (.empty, [], flags, groups)
+        | '|' :: _ | ')' :: _ => some (.empty, chars, flags, groups)
         | _ => do
-            let (item, rest) ← quantified fuel flags chars
-            let (others, rest, flags) ← sequence fuel flags rest
-            pure (.seq item others, rest, flags)
+            let (item, rest, groups) ← quantified fuel flags groups chars
+            let (others, rest, flags, groups) ← sequence fuel flags groups rest
+            pure (.seq item others, rest, flags, groups)
 
 /-- Whether an anchor or a lookahead occurs anywhere in a pattern. -/
 private def holdsAssertion : JavaPattern → Bool
   | .anchor _ | .lookahead _ _ => true
   | .seq first second | .alt first second => holdsAssertion first || holdsAssertion second
-  | .repetition body _ _ => holdsAssertion body
+  | .repetition body _ _ | .capture _ body => holdsAssertion body
   | _ => false
 
 /-- One atom with its optional quantifier. Java quantifies an anchor or a lookahead too; the fragment
 leaves that outside. It also leaves outside a group needing two iterations that holds one: Java ends a loop
 at a zero-width iteration even below its minimum, so `(?:^|a){2}` refuses `a`, which free iteration of the
-body would take. -/
-private def quantified : Nat → Flags → List Char → Option (JavaPattern × List Char)
-  | 0, _, _ => none
-  | fuel + 1, flags, chars => do
-      let (body, rest) ← atom fuel flags chars
+body would take. A backreference needs no such limit: the group it reads lies outside the loop, so whether
+it matches zero-width does not depend on the iteration. -/
+private def quantified : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Nat)
+  | 0, _, _, _ => none
+  | fuel + 1, flags, groups, chars => do
+      let (body, rest, groups) ← atom fuel flags groups chars
       let rest := skip flags rest
       match quantifier? rest with
-      | none => pure (body, rest)
+      | none => pure (body, rest, groups)
       | some ((min, max), rest) =>
           let zeroWidth := match body with
             | .anchor _ | .lookahead _ _ => true
@@ -328,53 +346,83 @@ private def quantified : Nat → Flags → List Char → Option (JavaPattern × 
             | '?' :: rest => rest
             | rest => rest
           if zeroWidth || (2 ≤ min && holdsAssertion body) || startsQuantifier rest then none
-          else pure (.repetition body min max, rest)
+          else pure (.repetition body min max, rest, groups)
 
-private def atom : Nat → Flags → List Char → Option (JavaPattern × List Char)
-  | 0, _, _ => none
-  | fuel + 1, flags, chars =>
+private def atom : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Nat)
+  | 0, _, _, _ => none
+  | fuel + 1, flags, groups, chars =>
       match chars with
       | '.' :: rest =>
           let anyChar : JavaPattern :=
             if flags.dotAll then .charClass true []
             else if flags.unixLines then .charClass true [.single '\n']
             else .dot
-          some (anyChar, rest)
+          some (anyChar, rest, groups)
       | '^' :: rest =>
-          some (.anchor (if flags.multiline then .lineStart flags.unixLines else .inputStart), rest)
+          some (.anchor (if flags.multiline then .lineStart flags.unixLines else .inputStart), rest, groups)
       | '$' :: rest =>
-          some (.anchor (if flags.multiline then .lineEnd flags.unixLines else .inputEnd flags.unixLines), rest)
-      | '[' :: rest => charClass? flags fuel rest
-      | '(' :: '?' :: ':' :: rest => group fuel flags rest
+          some (.anchor (if flags.multiline then .lineEnd flags.unixLines else .inputEnd flags.unixLines), rest,
+            groups)
+      | '[' :: rest => do
+          let (item, rest) ← charClass? flags fuel rest
+          pure (item, rest, groups)
+      | '(' :: '?' :: ':' :: rest => group fuel flags groups rest
       | '(' :: '?' :: '=' :: rest => do
-          let (body, rest) ← group fuel flags rest
-          pure (.lookahead false body, rest)
+          let (body, rest, groups) ← group fuel flags groups rest
+          pure (.lookahead false body, rest, groups)
       | '(' :: '?' :: '!' :: rest => do
-          let (body, rest) ← group fuel flags rest
-          pure (.lookahead true body, rest)
+          let (body, rest, groups) ← group fuel flags groups rest
+          pure (.lookahead true body, rest, groups)
       | '(' :: '?' :: rest => match inlineFlags? flags rest with
-          | some (flags, ':' :: rest) => group fuel flags rest
+          | some (flags, ':' :: rest) => group fuel flags groups rest
           | _ => none
-      | '(' :: rest => group fuel flags rest
-      | '\\' :: 'R' :: rest => some (.lineBreak, rest)
-      | '\\' :: rest => do
-          let (item, rest) ← escape? rest
-          pure (.charClass false [fold flags item], rest)
+      | '(' :: rest => do
+          let (body, rest, groups') ← group fuel flags (groups + 1) rest
+          pure (.capture (groups + 1) body, rest, groups')
+      | '\\' :: 'R' :: rest => some (.lineBreak, rest, groups)
+      | '\\' :: d :: rest =>
+          if '1' ≤ d && d ≤ '9' then
+            let (index, rest) := reference flags groups rest.length (d.toNat - '0'.toNat) rest
+            some (.backref index flags.caseless, rest, groups)
+          else do
+            let (item, rest) ← escape? (d :: rest)
+            pure (.charClass false [fold flags item], rest, groups)
       | c :: rest =>
           if isMeta c then none
-          else some (if flags.caseless then .charClass false [.caselessRange c c] else .literal c, rest)
+          else some (if flags.caseless then .charClass false [.caselessRange c c] else .literal c, rest, groups)
       | [] => none
 
 /-- A group's body; the flags it switches end with it. -/
-private def group : Nat → Flags → List Char → Option (JavaPattern × List Char)
-  | 0, _, _ => none
-  | fuel + 1, flags, chars => do
-      let (body, rest) ← alternation fuel flags chars
+private def group : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Nat)
+  | 0, _, _, _ => none
+  | fuel + 1, flags, groups, chars => do
+      let (body, rest, groups) ← alternation fuel flags groups chars
       match rest with
-      | ')' :: rest => pure (body, rest)
+      | ')' :: rest => pure (body, rest, groups)
       | _ => none
 
 end
+
+/-- The groups the pattern's backreferences read. -/
+private def references : JavaPattern → List Nat
+  | .backref index _ => [index]
+  | .capture _ body | .lookahead _ body | .repetition body _ _ => references body
+  | .seq first second | .alt first second => references first ++ references second
+  | _ => []
+
+/-- Keep the captures in `read` and erase every other, or `none` when a read group lies inside a repetition
+or a lookahead (`enclosed`): there Java can keep a capture made on a path that backtracking abandoned. -/
+private def resolve (read : List Nat) (enclosed : Bool) : JavaPattern → Option JavaPattern
+  | .capture index body => do
+      let body ← resolve read enclosed body
+      if !read.contains index then pure body
+      else if enclosed then none
+      else pure (.capture index body)
+  | .lookahead negated body => (.lookahead negated ·) <$> resolve read true body
+  | .repetition body min max => (.repetition · min max) <$> resolve read true body
+  | .seq first second => .seq <$> resolve read enclosed first <*> resolve read enclosed second
+  | .alt left right => .alt <$> resolve read enclosed left <*> resolve read enclosed right
+  | pattern => some pattern
 
 end JavaPatternParse
 
@@ -382,8 +430,8 @@ end JavaPatternParse
 outside it. -/
 @[no_expose] def JavaPattern.parse? (source : String) : Option JavaPattern :=
   let chars := source.toList
-  match JavaPatternParse.alternation (4 * chars.length + 4) {} chars with
-  | some (pattern, []) => some pattern
+  match JavaPatternParse.alternation (4 * chars.length + 4) {} 0 chars with
+  | some (pattern, [], _) => JavaPatternParse.resolve (JavaPatternParse.references pattern) false pattern
   | _ => none
 
 end A12Kernel

@@ -658,7 +658,7 @@ private def enumerationNotifications (context : FieldTypeContext)
 
 /-- The notifications the field's type declaration raises, or the unbuilt-model outcome. The pattern
 admission needs the host's Java compilation, so the compiler is a parameter; `builtinStringPatternCompiler`
-refuses Java-valid sources outside its regular fragment, which this law would then report as invalid
+refuses Java-valid sources outside its fragment, which this law would then report as invalid
 patterns. Identical notifications collapse to one. -/
 @[no_expose] def FieldTypeDeclaration.judge (compilePattern : StringPatternCompiler) (context : FieldTypeContext) :
     FieldTypeDeclaration → FieldTypeJudgement

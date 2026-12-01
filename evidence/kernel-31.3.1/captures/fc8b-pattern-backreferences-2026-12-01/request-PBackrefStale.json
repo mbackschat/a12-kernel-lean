@@ -1,0 +1,28 @@
+{
+  "model": "PBackrefStale.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "StaleLoop": "axbb",
+          "StaleLook": "aa"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "StaleLoop": "axax",
+          "StaleLook": "ab"
+        }
+      }
+    }
+  ]
+}

@@ -101,10 +101,10 @@ example : (["[A-Z]*", "[A-Z]{3}", "[a-z]+", "[A-Za-z]+", "[A-Z]+$"].map fun sour
       some [false, false, false, true, false], some [false, true, true, true, true],
       some [false, true, true, false, false]] := by native_decide
 
-/- Sources outside the regular fragment stay with an injected host compiler: Java rejects the first, and
-the others need a quantified lookahead, a backreference, a word boundary, the Unicode-case flag `u`, a Unicode
+/- Sources outside the fragment stay with an injected host compiler: Java rejects the first, and
+the others need a quantified lookahead, a backreference to a group inside a repetition, a word boundary, the Unicode-case flag `u`, a Unicode
 property, a possessive quantifier, a nested class in an intersection, a bound above 1000 or a quantified anchor. -/
-example : ["(", "(?=a)*b", "(a)\\1", "\\bA", "(?u)a", "\\P{L}", "a++", "[a-z&&[b]]", "a{1001}", "^*a"].all
+example : ["(", "(?=a)*b", "(a)?\\1", "\\bA", "(?u)a", "\\P{L}", "a++", "[a-z&&[b]]", "a{1001}", "^*a"].all
     (fun source => (builtinStringPatternCompiler source).matcher?.isNone) = true := by native_decide
 
 example : [StringPatternOp.matched, .violated].all (fun op =>

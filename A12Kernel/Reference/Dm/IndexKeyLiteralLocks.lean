@@ -80,7 +80,7 @@ private def patterned (pattern : String) : FlatModel :=
   { model 0 0 with fields := (model 0 0).fields.map fun field =>
       if field.id == 2 then { field with stringPatternSource := some pattern } else field }
 
-/-- A literal key fits a declared pattern of the regular Java fragment as the declared-pattern matcher
+/-- A literal key fits a declared pattern of the Java fragment as the declared-pattern matcher
 answers, on the plain semantic-index read and on the ordered walk alike: `[a-c]+` admits `ab` and refuses
 `ad`, the latter with the ordered walk's index-value class. A source outside the fragment, the quantified
 lookahead `(?=a)*b`, stays a host limit on both rather than a verdict on the key. The key-pattern arm is measured with
