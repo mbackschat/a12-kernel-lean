@@ -1,0 +1,1125 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "PQuant.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "r0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretAtLeast",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretAtLeast"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretTwo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretTwo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookOneTo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookOneTo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlusLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlusLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegPlus"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretAtLeast",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretAtLeast"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretTwo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretTwo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookOneTo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookOneTo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlusLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlusLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegPlus"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r1",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretAtLeast",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretAtLeast"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretMax",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretMax"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretPlusStart",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretPlusStart"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretStar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretStar"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretTwo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretTwo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretTwoStart",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretTwoStart"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretZero",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretZero"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarMulti",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarMulti"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarPlusEnd",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarPlusEnd"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookOneTo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookOneTo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlusHeld",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlusHeld"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlusLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlusLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookStar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookStar"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookTwo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookTwo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookUpTo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookUpTo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookZero",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookZero"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegOptOther",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegOptOther"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegPlusHeld",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegPlusHeld"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SAfterFlag",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SAfterFlag"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceClass",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceClass"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceMax",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceMax"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceThree",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceThree"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceTwice",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceTwice"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceWhole",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceWhole"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceZero",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceZero"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SInGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SInGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SLeading",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SLeading"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretAtLeast",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretAtLeast"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretMax",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretMax"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretPlusStart",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretPlusStart"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretStar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretStar"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretTwo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretTwo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretTwoStart",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretTwoStart"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QCaretZero",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QCaretZero"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarMulti",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarMulti"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QDollarPlusEnd",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QDollarPlusEnd"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookOneTo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookOneTo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlusHeld",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlusHeld"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookPlusLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookPlusLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookStar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookStar"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookTwo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookTwo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookUpTo",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookUpTo"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QLookZero",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QLookZero"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegOptOther",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegOptOther"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegPlus",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegPlus"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/QNegPlusHeld",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/QNegPlusHeld"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SAfterFlag",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SAfterFlag"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceClass",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceClass"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceLazy",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceLazy"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceMax",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceMax"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceOpt",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceOpt"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceThree",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceThree"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceTwice",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceTwice"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceWhole",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceWhole"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SBraceZero",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SBraceZero"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SInGroup",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SInGroup"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SLeading",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SLeading"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "r2",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SAfterBar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SAfterBar"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "stringFalschesMuster",
+              "field" : "P/SAfterBar",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/SAfterBar"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

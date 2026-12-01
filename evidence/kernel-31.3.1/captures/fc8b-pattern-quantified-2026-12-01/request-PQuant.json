@@ -1,0 +1,114 @@
+{
+  "model": "PQuant.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "QCaretOpt": "ab",
+          "QCaretLazy": "ab",
+          "QCaretStar": "a",
+          "QCaretPlus": "ab",
+          "QCaretPlusStart": "a",
+          "QCaretZero": "ab",
+          "QCaretTwo": "ab",
+          "QCaretTwoStart": "a",
+          "QCaretMax": "a",
+          "QCaretAtLeast": "ab",
+          "QDollarOpt": "ab",
+          "QDollarPlus": "ab",
+          "QDollarPlusEnd": "a",
+          "QDollarMulti": "ab",
+          "QLookStar": "ab",
+          "QLookPlus": "ab",
+          "QLookPlusHeld": "ab",
+          "QLookTwo": "ab",
+          "QLookZero": "ab",
+          "QLookUpTo": "ab",
+          "QLookOneTo": "ab",
+          "QLookLazy": "ab",
+          "QLookPlusLazy": "ab",
+          "QNegOpt": "ab",
+          "QNegPlus": "ab",
+          "QNegPlusHeld": "ab",
+          "QNegOptOther": "ac",
+          "SBraceTwice": "abbc",
+          "SBraceWhole": "aa",
+          "SBraceOpt": "a",
+          "SBraceStar": "aab",
+          "SBraceLazy": "aa",
+          "SBraceZero": "aa",
+          "SBraceThree": "aa",
+          "SBraceGroup": "abab",
+          "SBraceClass": "aa",
+          "SLeading": "a",
+          "SAfterBar": "b",
+          "SInGroup": "ab",
+          "SAfterFlag": "A",
+          "SBraceMax": "aa"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "QCaretOpt": "b",
+          "QCaretLazy": "a",
+          "QCaretStar": "aa",
+          "QCaretPlus": "b",
+          "QCaretPlusStart": "ba",
+          "QCaretZero": "a",
+          "QCaretTwo": "b",
+          "QCaretTwoStart": "aa",
+          "QCaretMax": "b",
+          "QCaretAtLeast": "b",
+          "QDollarOpt": "a",
+          "QDollarPlus": "a",
+          "QDollarPlusEnd": "ab",
+          "QDollarMulti": "a",
+          "QLookStar": "ac",
+          "QLookPlus": "ac",
+          "QLookPlusHeld": "ac",
+          "QLookTwo": "ac",
+          "QLookZero": "ac",
+          "QLookUpTo": "ac",
+          "QLookOneTo": "ac",
+          "QLookLazy": "ac",
+          "QLookPlusLazy": "ac",
+          "QNegOpt": "ac",
+          "QNegPlus": "ac",
+          "QNegPlusHeld": "ac",
+          "QNegOptOther": "ab",
+          "SBraceTwice": "abbbbbbc",
+          "SBraceWhole": "aaaaaa",
+          "SBraceOpt": "aa",
+          "SBraceStar": "b",
+          "SBraceLazy": "aaa",
+          "SBraceZero": "a",
+          "SBraceThree": "aaa",
+          "SBraceGroup": "ababab",
+          "SBraceClass": "a",
+          "SLeading": "aa",
+          "SAfterBar": "a",
+          "SInGroup": "abb",
+          "SAfterFlag": "aa",
+          "SBraceMax": "a"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "documentInline": {
+        "P": {
+          "SAfterBar": "bb"
+        }
+      }
+    }
+  ]
+}

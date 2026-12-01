@@ -82,14 +82,14 @@ private def patterned (pattern : String) : FlatModel :=
 
 /-- A literal key fits a declared pattern of the Java fragment as the declared-pattern matcher
 answers, on the plain semantic-index read and on the ordered walk alike: `[a-c]+` admits `ab` and refuses
-`ad`, the latter with the ordered walk's index-value class. A source outside the fragment, the quantified
-lookahead `(?=a)*b`, stays a host limit on both rather than a verdict on the key. The key-pattern arm is measured with
+`ad`, the latter with the ordered walk's index-value class. A source outside the fragment, the group
+`(?:^|a){2}b` repeated twice over an anchor, stays a host limit on both rather than a verdict on the key. The key-pattern arm is measured with
 other patterns (spec/08 §4); this lock covers the wiring of the fragment's matcher into both sites. -/
 example : [false, true].all (fun ordered => (diagnosticIn (patterned "[a-c]+") "ab" ordered).isNone) ∧
     diagnosticIn (patterned "[a-c]+") "ad" false = some "Comparison: invalid key shape" ∧
     diagnosticIn (patterned "[a-c]+") "ad" true = some "Having: MVK_INDEX_VALUE_INVALID" ∧
-    diagnosticIn (patterned "(?=a)*b") "ab" false = some "Comparison: unsupported key pattern" ∧
-    diagnosticIn (patterned "(?=a)*b") "ab" true = some "Having: unsupported index pattern" := by
+    diagnosticIn (patterned "(?:^|a){2}b") "ab" false = some "Comparison: unsupported key pattern" ∧
+    diagnosticIn (patterned "(?:^|a){2}b") "ab" true = some "Having: unsupported index pattern" := by
   native_decide
 
 private def readCustom (minimum maximum : Option Nat) : Option CustomFieldTypeDeclaration :=

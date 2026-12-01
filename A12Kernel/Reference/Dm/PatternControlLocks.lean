@@ -149,6 +149,19 @@ private def backreferences : Capture :=
 example : (fieldAgreement backreferences).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 58) := by
   native_decide
 
+/-! The [quantified zero-width capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-quantified)
+runs quantified `^`, `$` and positive and negative lookahead, measured forms `?`, `*`, `+`, `{0}`, `{2}`,
+`{2,}`, `{0,3}`, `{1,3}`, `{1000}` and the reluctant `??`, `*?` and `+?`, not every form over every item, and a
+brace quantifier with no item before it: at the start, after `|`, `(`, a flag switch and another quantifier. -/
+private def quantified : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-quantified-2026-12-01/PQuant.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-quantified-2026-12-01/request-PQuant.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-quantified-2026-12-01/artifact-PQuant.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the quantified zero-width capture. -/
+example : (fieldAgreement quantified).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 83) := by
+  native_decide
+
 private def controls : List (String × Capture) := [
   ("PatSat",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatSat.json"

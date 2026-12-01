@@ -1,0 +1,865 @@
+{
+  "header": {
+    "id": "PQuant",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "PQuant",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/QCaretOpt",
+                "name": "QCaretOpt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a^?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretOpt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretLazy",
+                "name": "QCaretLazy",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a^??b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretLazy"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretStar",
+                "name": "QCaretStar",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "^*a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretStar"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretPlus",
+                "name": "QCaretPlus",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a^+b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretPlus"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretPlusStart",
+                "name": "QCaretPlusStart",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "^+a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretPlusStart"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretZero",
+                "name": "QCaretZero",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a^{0}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretZero"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretTwo",
+                "name": "QCaretTwo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a^{2}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretTwo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretTwoStart",
+                "name": "QCaretTwoStart",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "^{2}a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretTwoStart"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretMax",
+                "name": "QCaretMax",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "^{1000}a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretMax"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QCaretAtLeast",
+                "name": "QCaretAtLeast",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a^{2,}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QCaretAtLeast"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QDollarOpt",
+                "name": "QDollarOpt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a$?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QDollarOpt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QDollarPlus",
+                "name": "QDollarPlus",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a$+b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QDollarPlus"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QDollarPlusEnd",
+                "name": "QDollarPlusEnd",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a$+",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QDollarPlusEnd"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QDollarMulti",
+                "name": "QDollarMulti",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?m)a$?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QDollarMulti"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookStar",
+                "name": "QLookStar",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c)*b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookStar"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookPlus",
+                "name": "QLookPlus",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c)+b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookPlus"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookPlusHeld",
+                "name": "QLookPlusHeld",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=b)+b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookPlusHeld"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookTwo",
+                "name": "QLookTwo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=b){2}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookTwo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookZero",
+                "name": "QLookZero",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c){0}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookZero"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookUpTo",
+                "name": "QLookUpTo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c){0,3}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookUpTo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookOneTo",
+                "name": "QLookOneTo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c){1,3}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookOneTo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookLazy",
+                "name": "QLookLazy",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c)*?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookLazy"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QLookPlusLazy",
+                "name": "QLookPlusLazy",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=c)+?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QLookPlusLazy"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QNegOpt",
+                "name": "QNegOpt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?!b)?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QNegOpt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QNegPlus",
+                "name": "QNegPlus",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?!b)+b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QNegPlus"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QNegPlusHeld",
+                "name": "QNegPlusHeld",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?!c)+b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QNegPlusHeld"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/QNegOptOther",
+                "name": "QNegOptOther",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a(?=b)?c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "QNegOptOther"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceTwice",
+                "name": "SBraceTwice",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "ab{2}{3}c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceTwice"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceWhole",
+                "name": "SBraceWhole",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceWhole"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceOpt",
+                "name": "SBraceOpt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a?{2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceOpt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceStar",
+                "name": "SBraceStar",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a*{2}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceStar"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceLazy",
+                "name": "SBraceLazy",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}?{3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceLazy"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceZero",
+                "name": "SBraceZero",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{0}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceZero"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceThree",
+                "name": "SBraceThree",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{3}{4}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceThree"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceGroup",
+                "name": "SBraceGroup",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:ab){2}{3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceGroup"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceClass",
+                "name": "SBraceClass",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "[a]{2}{3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceClass"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SLeading",
+                "name": "SLeading",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "{2}a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SLeading"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SAfterBar",
+                "name": "SAfterBar",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a|{2}b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SAfterBar"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SInGroup",
+                "name": "SInGroup",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a({2})b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SInGroup"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SAfterFlag",
+                "name": "SAfterFlag",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?i){2}a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SAfterFlag"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/SBraceMax",
+                "name": "SBraceMax",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{1000}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "SBraceMax"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

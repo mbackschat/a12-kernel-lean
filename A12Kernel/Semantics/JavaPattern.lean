@@ -14,9 +14,10 @@ language irregular, so a path also carries the spans its groups captured. Java c
 repetition or a lookahead after backtracking abandons the path that made it, depending on how it compiles the
 construct, so JDK 21 and the Kernel take `axbb` with `(?:(.)x)*\1x.*`, while JDK 21 refuses it with
 `(?:(a|b)x)*\1x.*`; the reader therefore reads a backreference only to a group outside both,
-which each path captures at most once. A repetition needs a body that matches zero-width either everywhere
-or nowhere wherever it must repeat: Java ends a loop at a zero-width iteration even below its minimum, so the
-reader leaves a group needing two iterations that holds an anchor or a lookahead outside the fragment. This
+which each path captures at most once. Free iteration is Java's meaning for a repeated single item, an anchor
+or a lookahead included, which Java repeats in place, but not for a repeated group: Java ends a group's loop at
+a zero-width iteration even below its minimum, so the reader leaves a group needing two iterations that holds
+an anchor or a lookahead outside the fragment. This
 module states path existence directly over code points, which is how a Java pattern reads a supplementary
 character. The fragment's character classes keep Java's default, non-Unicode definitions:
 `\d`, `\s` and `\w` are ASCII-only and the dot excludes Java's five line terminators, each separated by a

@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-01-02"></a>
+### SPEC-2026-12-01-02 — A quantified anchor or lookahead holds as it holds once, and a brace quantifier with no item quantifies the empty string
+
+- `status`: pending
+- `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
+- `delta`: a quantifier over `^`, `$`, `(?=…)` or `(?!…)`, named unmeasured until now, is measured on the Kernel's declared-pattern carrier: with a minimum of one or more the item holds as it holds once, with a zero minimum it constrains nothing, over the measured forms the checkpoint lists; a brace quantifier with no item before it, at the start or after `|`, `(`, a flag switch or another quantifier, quantifies the empty string, so `a{2}{3}` takes `aa` and not six `a`; a model declaring `a{2}*` and three `{` forms opening no valid quantifier draws four `MVK_PATTERN_INVALID`.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [quantified zero-width checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-quantified).
+- `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PQuant` and refuses each `PQuantRefused` pattern, or records per cell why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-01-01"></a>
 ### SPEC-2026-12-01-01 — A pattern's backreferences keep Java's meaning, stale captures where Java keeps them included
 

@@ -90,6 +90,20 @@ example :
     matches? "(?:^|a)+" "a" = some true ∧ matches? "(?:|a){2}" "a" = some true := by
   native_decide
 
+/-- Quantified zero-width cases the Kernel's capture leaves out, each as JDK 21 answers: a brace quantifier
+after skipped text under `x` and after a reluctant `??`, a reluctant `{2}?` over a lookahead, `$*` before
+the value's text, and `^+` under `m`. The reader refuses a `?`, `*` or `+` after a quantifier but for one
+reluctant `?`, so `a???` and `a*?+` too, and a brace that opens no quantifier: Java rejects each, except the possessive `a{2}+`, which
+Java accepts and the Kernel's blacklist refuses; `a{2}*` and the brace forms are also in the Kernel's
+`PQuantRefused`. -/
+example :
+    [("(?x)a{2} {3}", "aa", true), ("a??{2}", "a", true), ("(?=a){2}?a", "a", true), ("$*a", "a", true),
+      ("(?m)^+a", "a", true)].all
+      (fun (source, value, expected) => matches? source value == some expected) ∧
+    ["a???", "a*?+", "(?x)a{2} *", "a{2}*", "a{2}+", "a{2}{x}", "a{2}{3,1}", "a{2}{"].all
+      (fun source => (JavaPattern.parse? source).isNone) := by
+  native_decide
+
 /-- Backreference cases the Kernel's backreference capture leaves out, each as JDK 21 answers: a comment
 after a backreference under `x`; a group whose own inner group sits in a repetition, which records nothing
 because no backreference reads it; nested groups read in reverse; `i` switched off before the reference;

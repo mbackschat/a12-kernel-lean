@@ -32,8 +32,10 @@ it as host-unsupported. The accepted grammar is deliberately narrow:
   backreference reads must lie outside every repetition and lookahead, where Java can keep a capture from an
   abandoned path;
 - quantifiers are `?`, `*`, `+`, `{n}`, `{n,}` and `{n,m}` with `n ≤ m ≤ 1000`,
-  each optionally reluctant, and a possessive or stacked quantifier, one on an anchor or a lookahead, and
-  a minimum of two or more over a group holding either are outside the fragment.
+  each optionally reluctant, over any item, an anchor and a lookahead included; a brace quantifier with no
+  item before it, at the start, after `|`, `(`, a flag switch or another quantifier, quantifies the empty
+  string, as Java reads it; a possessive quantifier, a `?`, `*` or `+` after another quantifier, and a minimum
+  of two or more over a group holding an anchor or a lookahead are outside the fragment.
 
 The [pattern sweep](../../docs/sources/kernel-31-calibration-probes.md#src-fc8-pattern-sweep) runs the
 Kernel over most constructs. Those it leaves out, from negated predefined classes inside a class and escaped
@@ -273,8 +275,10 @@ private def quantifier? : List Char → Option ((Nat × Option Nat) × List Char
       | _ => none
   | _ => none
 
-private def startsQuantifier : List Char → Bool
-  | c :: _ => c == '?' || c == '*' || c == '+' || c == '{'
+/-- Whether a `?`, `*` or `+` follows, which Java rejects after a quantifier; a following brace quantifier
+is one over the empty string. -/
+private def startsSymbolQuantifier : List Char → Bool
+  | c :: _ => c == '?' || c == '*' || c == '+'
   | [] => false
 
 /-- The number a backreference names after its first digit `index`: Java takes each further digit, past
@@ -326,11 +330,14 @@ private def holdsAssertion : JavaPattern → Bool
   | .repetition body _ _ | .capture _ body => holdsAssertion body
   | _ => false
 
-/-- One atom with its optional quantifier. Java quantifies an anchor or a lookahead too; the fragment
-leaves that outside. It also leaves outside a group needing two iterations that holds one: Java ends a loop
-at a zero-width iteration even below its minimum, so `(?:^|a){2}` refuses `a`, which free iteration of the
+/-- One atom with its optional quantifier. A quantified anchor or lookahead holds where it holds once,
+or anywhere when its minimum is zero, which is free iteration of a body matching only zero-width; a brace
+quantifier with no item before it is `atom`'s empty item, so `a{2}{3}` takes `aa`. The fragment leaves
+outside a group needing two iterations that holds an anchor or a lookahead: Java ends a loop at a
+zero-width iteration even below its minimum, so `(?:^|a){2}` refuses `a`, which free iteration of the
 body would take. A backreference needs no such limit: the group it reads lies outside the loop, so whether
-it matches zero-width does not depend on the iteration. -/
+it matches zero-width does not depend on the iteration. Java rejects `?`, `*` and `+` after a quantifier,
+but for one reluctant `?`, and the Kernel's blacklist refuses the possessive `+`. -/
 private def quantified : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Nat)
   | 0, _, _, _ => none
   | fuel + 1, flags, groups, chars => do
@@ -339,13 +346,13 @@ private def quantified : Nat → Flags → Nat → List Char → Option (JavaPat
       match quantifier? rest with
       | none => pure (body, rest, groups)
       | some ((min, max), rest) =>
-          let zeroWidth := match body with
+          let bare := match body with
             | .anchor _ | .lookahead _ _ => true
             | _ => false
           let rest := match rest with
             | '?' :: rest => rest
             | rest => rest
-          if zeroWidth || (2 ≤ min && holdsAssertion body) || startsQuantifier rest then none
+          if (2 ≤ min && !bare && holdsAssertion body) || startsSymbolQuantifier rest then none
           else pure (.repetition body min max, rest, groups)
 
 private def atom : Nat → Flags → Nat → List Char → Option (JavaPattern × List Char × Nat)
@@ -366,6 +373,9 @@ private def atom : Nat → Flags → Nat → List Char → Option (JavaPattern �
       | '[' :: rest => do
           let (item, rest) ← charClass? flags fuel rest
           pure (item, rest, groups)
+      -- Java reads a brace quantifier with no item before it as quantifying the empty string; `quantified`
+      -- reads the quantifier itself.
+      | '{' :: _ => if (quantifier? chars).isSome then some (.empty, chars, groups) else none
       | '(' :: '?' :: ':' :: rest => group fuel flags groups rest
       | '(' :: '?' :: '=' :: rest => do
           let (body, rest, groups) ← group fuel flags groups rest

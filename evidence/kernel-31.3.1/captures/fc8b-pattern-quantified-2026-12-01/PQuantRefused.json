@@ -1,0 +1,125 @@
+{
+  "header": {
+    "id": "PQuantRefused",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "PQuantRefused",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/XStarAfter",
+                "name": "XStarAfter",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}*",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "XStarAfter"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/XBraceNotBound",
+                "name": "XBraceNotBound",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{x}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "XBraceNotBound"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/XBraceDescending",
+                "name": "XBraceDescending",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{3,1}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "XBraceDescending"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/XLoneBrace",
+                "name": "XLoneBrace",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "a{2}{",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "XLoneBrace"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
