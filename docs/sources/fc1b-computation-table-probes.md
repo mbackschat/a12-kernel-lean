@@ -358,6 +358,15 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `limits`: one stored Enumeration and one category list, the category compared with a literal under `==` only; the pair over one stored Number with one comparison filter; a computed Enumeration's category, a category inside a `Having` filter and `FirstFilledValue` of the category in a row's table unmeasured; `R` of two slots at the root.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-table-starred-2026-11-25/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-table-starred-2026-11-25/MANIFEST.sha256) SHA-256 `f58b25bceeb8376be85a390b5e5f487b81ebc7523fd38494c1fa639f8b392667`.
 
+<a id="src-fc7d-starred-survivors"></a>
+#### On kernel 31.3.1 a starred pair counts a stored 0 as filled, a row table's filter reads each candidate row, and unfilled rows give a category scan no value, measured 2026-12-01
+
+- `trigger`: the FC7d `starred` checkpoint handback's supplemental controls, taken by a12-dmkits from a development build, observed these three readings, which the request left as surviving its gates; re-measured here from a clean checkout.
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after; one `:adapter:kernelProbe` request of 3 rows observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the model is the [starred capture](#src-fc7d-table-starred)'s `QStarred`, the documents a12-dmkits'.
+- `runtime`: in one `R` row with `X` 0 and `Y` 1, `AlogFT` computes 1, a stored 0 counting as filled; in two rows, the first `X` 1 and `Y` 1, the second `Y` 0, `R[2]`'s `RowAlogT` computes 1, the filter reading each candidate row's `Y`; in two empty rows `CatNoET` computes 1 and `CatNotAllT` 2, an unfilled row reading no value's category; no message on any row and no formal operand error.
+- `local`: Lean's replay matches all 1,470 lines, and [`ComputationTableStarredLocks`](../../A12Kernel/Reference/Dm/ComputationTableStarredLocks.lean) locks the agreement and each table's selected alternative.
+- `limits`: one document per reading; a filled 0 under the unfiltered pair or `NoGroupFilled`, and a starred read in a row table skipping or stopping at its evaluating row, are not separated here.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/), with no rendered message text, [manifest](../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/MANIFEST.sha256) SHA-256 `41755b4bebf3e5593a664bff5fa89b42ea512339d778bdf5ea92b14aaa95c9bc`.
 <a id="src-fc7d-table-patterns"></a>
 #### On kernel 31.3.1 a computation table reads pattern conditions over whole values, skips an unfilled operand, and rejects a computed value violating its target's pattern, measured 2026-11-25
 

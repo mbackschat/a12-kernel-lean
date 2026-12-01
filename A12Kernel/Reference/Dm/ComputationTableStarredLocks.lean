@@ -88,4 +88,23 @@ example : starred == some ([
     true) := by
   native_decide
 
+/-- The [survivor documents](../../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/MANIFEST.sha256)
+separate three readings `QStarred`'s answers leave open, each document beside its searched domain: in one `R` row
+`X` 0 and `Y` 1, `AlogF` selects its first alternative, a stored 0 counting as filled; in two rows, the first `X` 1
+and `Y` 1, the second `Y` 0, `RowAlog` at `R[2]` selects its first, its filter reading each candidate row's `Y`, not
+the evaluating row's; in two empty rows `CatNoE` selects its first and `CatNotAll` its second, an unfilled row
+reading no value's category in either scan. Lean agrees with the Kernel on every outcome of the three. -/
+example : (do
+    let all ← agreedOutcomes
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/QStarred.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/request-QStarred.json")
+      (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-starred-survivors-2026-12-01/artifact-QStarred.json")
+    let (zero, candidate, missing) ← match all with
+      | [zero, candidate, missing] => some (zero, candidate, missing)
+      | _ => none
+    [← answersOver [zero] "AlogF", ← answersOver (rowOutcomes [candidate] "R[2]" "RowAlogGuardS") "RowAlog",
+      ← answersOver [missing] "CatNoE", ← answersOver [missing] "CatNotAll"].map (·.selected)) =
+    some [[true, false], [true, false], [true, false], [false, true]] := by
+  native_decide
+
 end A12Kernel.Dm.ComputationTableStarredLocks
