@@ -1,0 +1,545 @@
+{
+  "header": {
+    "id": "PLoop",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "PLoop",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/LCaretTwo",
+                "name": "LCaretTwo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretTwo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretTwoRev",
+                "name": "LCaretTwoRev",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:a|^){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretTwoRev"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretCapture",
+                "name": "LCaretCapture",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(^|a){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretCapture"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretAtLeast",
+                "name": "LCaretAtLeast",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){2,}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretAtLeast"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretLazy",
+                "name": "LCaretLazy",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){2}?",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretLazy"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretRange",
+                "name": "LCaretRange",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){2,3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretRange"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretThree",
+                "name": "LCaretThree",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretThree"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LLookTwo",
+                "name": "LLookTwo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?=a)|a){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LLookTwo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LLookThree",
+                "name": "LLookThree",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:a|(?=b)|b){3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LLookThree"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LDollarTwo",
+                "name": "LDollarTwo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:$|a){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LDollarTwo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LDollarThree",
+                "name": "LDollarThree",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:a|$){3}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LDollarThree"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LNegTwo",
+                "name": "LNegTwo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?!b)|b){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LNegTwo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LNegOther",
+                "name": "LNegOther",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?!a)|b){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LNegOther"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LPrefixed",
+                "name": "LPrefixed",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "x(?:(?=a)|a){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LPrefixed"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LNested",
+                "name": "LNested",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?:^|a){2})b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LNested"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LLazyThen",
+                "name": "LLazyThen",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){2}?b",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LLazyThen"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretGroup",
+                "name": "LCaretGroup",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^){2}a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretGroup"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LLookGroup",
+                "name": "LLookGroup",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?=a)){2}a",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LLookGroup"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LFixedLook",
+                "name": "LFixedLook",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?=a|b)a){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LFixedLook"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LCaretOpt",
+                "name": "LCaretOpt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^a?){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LCaretOpt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LOptCaret",
+                "name": "LOptCaret",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:a?^){2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LOptCaret"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LMultiline",
+                "name": "LMultiline",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?m)(?:^|a\\n){2}x",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LMultiline"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LInAlt",
+                "name": "LInAlt",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:(?:^|a){2}|b)c",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LInAlt"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LZeroTo",
+                "name": "LZeroTo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){0,2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LZeroTo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/LOneTo",
+                "name": "LOneTo",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType",
+                    "StringType": {
+                      "pattern": "(?:^|a){1,2}",
+                      "lineBreaksPermitted": true,
+                      "errorMessage": [
+                        {
+                          "locale": "en_US",
+                          "text": "LOneTo"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

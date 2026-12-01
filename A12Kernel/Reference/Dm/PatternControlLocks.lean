@@ -162,6 +162,19 @@ private def quantified : Capture :=
 example : (fieldAgreement quantified).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 83) := by
   native_decide
 
+/-! The [group loop capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-loops) runs groups
+needing two or more iterations whose body holds `^`, `$` or a lookahead, greedy and reluctant, and bodies of
+fixed length. A loop ends at an iteration that consumes nothing even below its minimum, so `(?:^|a){2}`,
+`(?:^a?){2}` and `(?:a|(?=b)|b){3}` refuse `a`, `a` and `ab`, which free iteration of their bodies takes. -/
+private def loops : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-loops-2026-12-01/PLoop.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-loops-2026-12-01/request-PLoop.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-loops-2026-12-01/artifact-PLoop.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the group loop capture. -/
+example : (fieldAgreement loops).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 39) := by
+  native_decide
+
 private def controls : List (String × Capture) := [
   ("PatSat",
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8-pattern-controls-2026-11-14/PatSat.json"

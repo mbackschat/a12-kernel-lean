@@ -1,0 +1,63 @@
+{
+  "model": "PLoop.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "r0",
+      "documentInline": {
+        "P": {
+          "LCaretTwo": "a",
+          "LCaretTwoRev": "a",
+          "LCaretCapture": "a",
+          "LCaretAtLeast": "a",
+          "LCaretLazy": "a",
+          "LCaretRange": "a",
+          "LCaretThree": "aa",
+          "LLookTwo": "a",
+          "LLookThree": "ab",
+          "LDollarTwo": "a",
+          "LDollarThree": "a",
+          "LNegTwo": "b",
+          "LNegOther": "b",
+          "LPrefixed": "xa",
+          "LNested": "ab",
+          "LLazyThen": "ab",
+          "LCaretGroup": "a",
+          "LLookGroup": "a",
+          "LFixedLook": "aa",
+          "LCaretOpt": "a",
+          "LOptCaret": "a",
+          "LMultiline": "a\nx",
+          "LInAlt": "bc",
+          "LZeroTo": "a",
+          "LOneTo": "a"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "documentInline": {
+        "P": {
+          "LCaretTwo": "aa",
+          "LCaretTwoRev": "aa",
+          "LCaretCapture": "aa",
+          "LCaretAtLeast": "aa",
+          "LCaretLazy": "aa",
+          "LCaretRange": "aa",
+          "LCaretThree": "aaa",
+          "LLookTwo": "aa",
+          "LLookThree": "abb",
+          "LPrefixed": "xaa",
+          "LNested": "aab",
+          "LLazyThen": "aab",
+          "LMultiline": "x",
+          "LInAlt": "ac"
+        }
+      }
+    }
+  ]
+}

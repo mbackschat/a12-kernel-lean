@@ -80,14 +80,16 @@ example :
       (fun (source, value, expected) => matches? source value == some expected) := by
   native_decide
 
-/-- A repeated group needing two iterations whose body holds an anchor or a lookahead stays outside the
-fragment: JDK 21 ends a loop at a zero-width iteration even below its minimum, so `(?:^|a){2}` refuses `a`,
-which free iteration would take. `(?:$|a){2}` agrees with free iteration, taking `a`, but is left outside with
-the rest; `(?:^|a)+` needs one iteration and is read. -/
+/-- Repeated groups the Kernel's loop capture leaves out, each as JDK 21 answers: a loop ends at an iteration
+consuming nothing even below its minimum, so `(?:^|a){2}` takes the empty value at its first iteration, and
+`(?:^|a){2}`, a capturing `(^|a){2}` and `(?:^|a){2,}` refuse `a`, which free iteration would take, while
+`(?:^|a)+` needs one iteration and takes it, as do `(?:|a){2}` and `(?:$|a){2}`, whose zero-width iteration
+comes last. -/
 example :
-    ["(?:^|a){2}", "(?:a|^){2}", "(^|a){2}", "(?:^|a){2,}", "(?:^|a){2}?", "(?:(?=a)|a){2}",
-      "(?:a|(?=b)|b){3}", "(?:$|a){2}"].all (fun source => (JavaPattern.parse? source).isNone) ∧
-    matches? "(?:^|a)+" "a" = some true ∧ matches? "(?:|a){2}" "a" = some true := by
+    [("(?:^|a){2}", "", true), ("(?:^|a){2}", "a", false), ("(^|a){2}", "a", false),
+      ("(?:^|a){2,}", "a", false), ("(?:^|a)+", "a", true), ("(?:|a){2}", "a", true),
+      ("(?:$|a){2}", "a", true), ("(?:(?:^|a){2}|b)c", "bc", true)].all
+      (fun (source, value, expected) => matches? source value == some expected) := by
   native_decide
 
 /-- Quantified zero-width cases the Kernel's capture leaves out, each as JDK 21 answers: a brace quantifier

@@ -14,10 +14,10 @@ language irregular, so a path also carries the spans its groups captured. Java c
 repetition or a lookahead after backtracking abandons the path that made it, depending on how it compiles the
 construct, so JDK 21 and the Kernel take `axbb` with `(?:(.)x)*\1x.*`, while JDK 21 refuses it with
 `(?:(a|b)x)*\1x.*`; the reader therefore reads a backreference only to a group outside both,
-which each path captures at most once. Free iteration is Java's meaning for a repeated single item, an anchor
-or a lookahead included, which Java repeats in place, but not for a repeated group: Java ends a group's loop at
-a zero-width iteration even below its minimum, so the reader leaves a group needing two iterations that holds
-an anchor or a lookahead outside the fragment. This
+which each path captures at most once. A repetition follows Java's loop: an iteration that ends where it began
+ends the loop there, even below its minimum, so `(?:^|a){2}` refuses `a`, which free iteration of its body
+takes. Java compiles a group whose body has one fixed-length match into another loop; such a body is either
+always or never zero-width, so the rule gives the same answer there. This
 module states path existence directly over code points, which is how a Java pattern reads a supplementary
 character. The fragment's character classes keep Java's default, non-Unicode definitions:
 `\d`, `\s` and `\w` are ASCII-only and the dot excludes Java's five line terminators, each separated by a
@@ -219,14 +219,25 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
       distinctPositions input.size (ends input captures left starts ++ ends input captures right starts)
   | .repetition body min max, starts =>
       let step := ends input captures body
-      let mandatory := (List.range min).foldl (fun reached _ => step reached) starts
+      -- Below the minimum an iteration ending where it began exits the loop at once, so each round before
+      -- the last mandatory one keeps only the iterations that consumed, running the body from each start
+      -- alone to tell them apart. From the last mandatory round on, free iteration is exact: such an exit
+      -- ends where free iteration also ends, and an iteration after it reaches only what one in its place
+      -- reaches.
+      let (frontier, exits) := (List.range (min - 1)).foldl (fun (frontier, exits) _ =>
+          let (next, exits) := frontier.foldl (fun (next, exits) p =>
+            let reached := ends input captures body [p]
+            (reached.filter (p < ·) ++ next, if reached.contains p then p :: exits else exits)) ([], exits)
+          (distinctPositions input.size next, exits)) (starts, [])
+      let mandatory := if min = 0 then frontier else step frontier
       -- Every non-final round adds a position in `0..input.size`, so `input.size + 1` rounds reach
       -- the closure of an unbounded repetition.
       let rounds := match max with
         | some bound => bound - min
         | none => input.size + 1
       let (seen, reached) := freshPositions (Array.replicate (input.size + 1) false) mandatory
-      closeUnder step rounds seen reached reached
+      let closed := closeUnder step rounds seen reached reached
+      if exits.isEmpty then closed else distinctPositions input.size (exits ++ closed)
   | .capture _ body, starts => ends input captures body starts
   | .backref index caseless, starts =>
       match captures.lookup index with

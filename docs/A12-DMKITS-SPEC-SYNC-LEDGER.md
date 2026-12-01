@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-01-03"></a>
+### SPEC-2026-12-01-03 — A repeated group ends its loop at an iteration matching no text, even below its minimum
+
+- `status`: pending
+- `canonical`: [spec/06](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)'s anchor and lookahead paragraph.
+- `delta`: a group repeated with a minimum of two or more whose body can match no text, through `^`, `$` or a lookahead, follows Java's loop on the Kernel's declared-pattern carrier, where spec/06 stated it from JDK 21 alone: an iteration matching no text ends the loop even below its minimum, so `(?:^|a){2}`, `(?:^a?){2}` and `(?:a|(?=b)|b){3}` refuse `a`, `a` and `ab`, which free repetition of the body takes.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [group loop checkpoint](sources/fc8b-pattern-probes.md#src-fc8b-pattern-loops).
+- `acceptance`: a12-dmkits' interpreter agrees with every cell of the capture's `PLoop`, or records per cell why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-01-02"></a>
 ### SPEC-2026-12-01-02 — A quantified anchor or lookahead holds as it holds once, and a brace quantifier with no item quantifies the empty string
 
