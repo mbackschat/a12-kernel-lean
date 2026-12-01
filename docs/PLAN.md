@@ -10,7 +10,7 @@ This is the cross-session resumption packet: the active programme, its open item
 - `in-flight`: FC3c's `pointers` unsent, its other twelve requests accepted; FC7d's five requests accepted on 2026-12-01; FC4b's `topology` sent on 2026-11-29 at `4e5ce74a8`; FC9b and FC2c sent on 2026-11-29 at `1f7e383ee`; FC4b `nominations` and `keyed reads` sent on 2026-11-29 and `computations`, `filters` and `goals` on 2026-11-30, `goals` with a Q1 run-identity erratum; FC1b `joins` paused for repartition; FC10b `extents` and `keyed` drafted, their dry runs waiting for FC4b `goals`' profile to land.
 - `awaiting`: a12-dmkits' handback of each sent request:
   - FC4b `topology`: [proposal](upstream/FC4B-TOPOLOGY-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-12-01d).
-  - FC9b: [proposal](upstream/FC9B-UPSTREAM-PROPOSAL.md).
+  - FC9b: [proposal](upstream/FC9B-UPSTREAM-PROPOSAL.md); [interim recorded](sources/inbound-test-data-generator.md#src-inbound-2026-12-01e).
   - FC2c: [proposal](upstream/FC2C-UPSTREAM-PROPOSAL.md).
   - FC4b `nominations`: [proposal](upstream/FC4B-NOMINATIONS-UPSTREAM-PROPOSAL.md).
   - FC4b `keyed reads`: [proposal](upstream/FC4B-KEYED-READS-UPSTREAM-PROPOSAL.md).
