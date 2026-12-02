@@ -1,0 +1,270 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "JOC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-NeedC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-NeedW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONK.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-PinV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-NeedNK.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-PinNK.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-PinV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-NeedC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-PinC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JOCU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JOCU-without-NIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONWU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JONWU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JONWU-without-NIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JONKU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JONKU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JONKU-without-NIdx.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JOCEqU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JOCEqU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JOCEqU-without-NIdx.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

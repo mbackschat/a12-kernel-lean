@@ -1,0 +1,195 @@
+{
+  "model": "JOCEqU-without-PinK1.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forPinK1",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forPinK2",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forNeedV1",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forNeedV2",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forPinV1",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "a",
+              "V": "y"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forNeedC",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "forPinC",
+      "documentInline": {
+        "P": {
+          "C": "y",
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    }
+  ]
+}

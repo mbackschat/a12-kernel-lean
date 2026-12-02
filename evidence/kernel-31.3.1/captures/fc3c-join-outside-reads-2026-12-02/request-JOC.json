@@ -1,0 +1,81 @@
+{
+  "model": "JOC.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "match",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "matchOutEmpty",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "noMatch",
+      "documentInline": {
+        "P": {
+          "C": "x",
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "x",
+            "W": "w"
+          }
+        }
+      }
+    }
+  ]
+}

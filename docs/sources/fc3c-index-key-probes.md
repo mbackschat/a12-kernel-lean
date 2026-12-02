@@ -374,6 +374,20 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-shapes-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-shapes-2026-12-02/MANIFEST.sha256) SHA-256 `f86518ec8c563edd115949e4b7f904571a6bdaa920bc343e6fbfeaff4e7f86e8`.
 - `limits`: one String key per shape; a further nomination the rule reads, a repeatable frame above a side, and a group nested deeper than one fixed level are not varied.
 
+<a id="src-fc3c-join-outside-reads"></a>
+#### On kernel 31.3.1 a keyed join reads a root field or a fixed group's field outside its pair once per visit, measured 2026-12-02
+
+- `producer`: as [the other-leaves capture](#src-fc3c-join-other-leaves)'s; 36 `:adapter:kernelProbe` requests of 272 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 36 models and the four check-only models removing `N`'s index declaration pass `dmtool model check`, while each of the eight removing one side's fails it, `MVK_ERROR_FIELD_NO_INDEX` for `R1` and `MVK_NO_WILDCARD` for `R2`, all recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: the [join-shape capture](#src-fc3c-join-shapes)'s `JBesideF`, whose root `P` holds a String `Z`, String-keyed siblings `R1` and `R2` with a String `V` and a fixed `N` nominating its own `K` beside a `W`, with a String `C` added to `P` and `J` declared in `R1`.
+  - `JOC` and `JONW`: `J` is `FieldFilled(V) And FieldFilled(/P/R2/V)` and `FieldFilled(/P/C)` or `FieldFilled(/P/N/W)`; rows `match`, `matchOutEmpty`, the outside field empty, and `noMatch`.
+  - `JONK` and `JOCEq`: `J` is `FieldFilled(/P/R2/V) And [V] == [/P/N/K]` or `== [/P/C]`; rows `match`, `matchOutOther`, the outside field `y` beside `V` at `x`, and `noMatch`.
+  - `JOCU`, `JONWU`, `JONKU` and `JOCEqU`: contradiction controls adding `PinK1` and `PinK2`, `[K] != "a"`, and in `P` `NeedV1` and `NeedV2`, `NumberOfFilledFields(/P/R1*/V) < 1 Or FieldFilled(Z)` and its `R2` twin, with `NeedC`, `FieldNotFilled(C) Or FieldFilled(Z)`, or `NeedW` on `N/W`, or `PinV1`, `[V] != "x"`, beside `NeedNK` and `PinNK`, `[N/K] != "x" Or FieldFilled(Z)`, on `N/K` or `NeedC` and `PinC` on `C`, since an empty outside operand fires neither `J`'s equality nor its pin; each comes with one model per removal of a rule and three check-only models per removal of an index declaration.
+- `rows`: each control's request holds `empty` and, per rule, a row `for…` that only that rule rejects.
+- `runtime`: each runtime model fires `J` on `match` alone; each control rejects every row, and each removal accepts exactly its rule's row. A field outside the pair reads its one value beside every visit, and `N`'s index removal draws nothing.
+- `local`: [`IndexJoinOutsideLocks`](../../A12Kernel/Reference/Dm/IndexJoinOutsideLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-outside-reads-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-outside-reads-2026-12-02/MANIFEST.sha256) SHA-256 `a6faf45f118b229d000e8b345e045ddb0a801d9d211caf3445e881cf4836f3fa`.
+- `limits`: String fields and `==` only; a negated or `Or`-joined outside leaf, a partner side's comparison with an outside field, an outside field inside a repeatable group, and an outside read beside a fixed-nested pair are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

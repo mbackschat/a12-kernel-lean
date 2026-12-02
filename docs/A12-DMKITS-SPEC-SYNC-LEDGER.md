@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-05"></a>
+### SPEC-2026-12-02-05 — A keyed join reads a field outside its pair once per visit
+
+- `status`: pending
+- `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s lead paragraph.
+- `delta`: Adds that a field outside both sides in a non-repeatable group reads its one value at every visit: `FieldFilled` of a root field or a fixed group's field beside a pair, and an equality of the error side's field with a root field or a fixed group's own index key, fire on a matched row exactly when the outside value meets them. Other outside leaves, an outside read on the partner side and an outside field in a repeatable group are unmeasured.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [outside-read checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-outside-reads).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 272 rows, or records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-04"></a>
 ### SPEC-2026-12-02-04 — A keyed join pairs alike with a side inside a fixed group and beside an unread further nomination
 
