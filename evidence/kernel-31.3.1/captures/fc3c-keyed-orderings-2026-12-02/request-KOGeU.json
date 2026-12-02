@@ -1,0 +1,50 @@
+{
+  "model": "KOGeU.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "N": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinN",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "N": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

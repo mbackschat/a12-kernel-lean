@@ -1,0 +1,84 @@
+{
+  "model": "KOFldU-without-J.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "M": 5,
+          "R": [
+            {
+              "K": "a",
+              "N": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinQ",
+      "documentInline": {
+        "P": {
+          "Q": "b",
+          "M": 5,
+          "R": [
+            {
+              "K": "a",
+              "N": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinM",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "M": 7,
+          "R": [
+            {
+              "K": "a",
+              "N": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinN",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "M": 5,
+          "R": [
+            {
+              "K": "a",
+              "N": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}
