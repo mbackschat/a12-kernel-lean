@@ -321,6 +321,18 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-kinds-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-kinds-2026-12-02/MANIFEST.sha256) SHA-256 `74e097c151d402c44e1230e4f44be3f03a34eeb2e9674c93554a7dbf6ee7d913`.
 - `limits`: one configuration per kind in the matrix; a Number's sign, other temporal formats beside another kind and a custom type over another base are not varied. Runtime covers the Confirm and custom pairs only; a pair of two kinds is [measured at runtime](key-join-and-parallel-probes.md#src-cross-kind-join-keys) where earlier checkpoints say.
 
+<a id="src-fc3c-join-temporal-kinds"></a>
+#### On kernel 31.3.1 two join keys of different temporal kinds pair exactly when their stored texts are equal, measured 2026-12-02
+
+- `producer`: as [the join-kind capture](#src-fc3c-join-kinds)'s; 24 `:adapter:kernelProbe` requests of 36 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 24 models pass `dmtool model check`, recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: the join-kind capture's `JXD_DT` with only the two keys retyped, `J`, `FieldFilled(V) And FieldFilled(/P/R2/V)` in `R1`, joining `R1` and `R2`, for each of the twelve ordered pairs of two different kinds among Date, DateTime, Time and date fragment.
+  - `JT{a}_{b}`: the join-kind capture's configurations, Date at `yyyy-MM-dd`, DateTime at `yyyy-MM-dd'T'HH:mm:ss`, Time at `HH:mm:ss` and date fragment at `yyyy-MM`, with one row `near` holding `2020-01-02`, `2020-01-02T00:00:00`, `00:00:00` or `2020-01` on each side.
+  - `JTCo{a}_{b}`: both keys declaring `yyyy-MM-dd`, with rows `same`, `2020-01-02` on both sides, and `other`, `2020-01-02` beside `2020-01-03`.
+- `runtime`: no `near` row fires `J`; every `same` row fires it once and no `other` row does. Two temporal keys of different kinds therefore pair by equal stored text, the reading the [30.8.1 cross-kind capture](key-join-and-parallel-probes.md#src-cross-kind-join-keys) could not separate from never pairing across kinds.
+- `local`: [`IndexJoinKindLocks`](../../A12Kernel/Reference/Dm/IndexJoinKindLocks.lean) agrees with every row's codes and acceptance, with no Lean change: a rule's join compares temporal keys' cache text.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/MANIFEST.sha256) SHA-256 `2b97ed7d077cbc7df96142fc983d2d348eb8b6a5774d1d541bccb3d2c16e0159`.
+- `limits`: one shared format; a date range beside another temporal kind is refused by the model check, as the join-kind capture records.
+
 <a id="src-fc3c-join-other-leaves"></a>
 #### On kernel 31.3.1 Enumeration, Boolean, Date, `Length` and value-list leaves read the joined row as a fixed group's, measured 2026-12-02
 

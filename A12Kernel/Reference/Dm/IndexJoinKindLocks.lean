@@ -197,4 +197,116 @@ example : runs.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k
 example : runs.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
   native_decide
 
+/-- The [temporal capture](../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/MANIFEST.sha256) joins each ordered pair of two different
+temporal kinds among Date, DateTime, Time and date fragment: the `JT` models at the configurations above, a row
+holding the same day or midnight in each format, and the `JTCo` models with both keys declaring `yyyy-MM-dd`,
+which every temporal kind admits, a row holding one text on both sides and a row holding two. -/
+private def temporal : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTD_DT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTD_DT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTD_DT.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoD_DT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoD_DT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoD_DT.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTD_T.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTD_T.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTD_T.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoD_T.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoD_T.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoD_T.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTD_F.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTD_F.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTD_F.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoD_F.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoD_F.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoD_F.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTDT_D.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTDT_D.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTDT_D.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoDT_D.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoDT_D.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoDT_D.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTDT_T.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTDT_T.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTDT_T.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoDT_T.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoDT_T.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoDT_T.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTDT_F.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTDT_F.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTDT_F.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoDT_F.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoDT_F.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoDT_F.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTT_D.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTT_D.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTT_D.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoT_D.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoT_D.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoT_D.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTT_DT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTT_DT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTT_DT.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoT_DT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoT_DT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoT_DT.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTT_F.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTT_F.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTT_F.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoT_F.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoT_F.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoT_F.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTF_D.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTF_D.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTF_D.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoF_D.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoF_D.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoF_D.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTF_DT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTF_DT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTF_DT.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoF_DT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoF_DT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoF_DT.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTF_T.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTF_T.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTF_T.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/JTCoF_T.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/request-JTCoF_T.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-temporal-kinds-2026-12-02/artifact-JTCoF_T.json" } ]
+
+/-- Two temporal keys of different kinds pair exactly when their stored texts are equal: never under their
+own formats, whose texts differ, and on `2020-01-02` under one shared format. -/
+example : temporal.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)],
+      [("near", [], true)],
+      [("same", ["J"], true), ("other", [], true)]] := by
+  native_decide
+
+example : temporal.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexJoinKindLocks

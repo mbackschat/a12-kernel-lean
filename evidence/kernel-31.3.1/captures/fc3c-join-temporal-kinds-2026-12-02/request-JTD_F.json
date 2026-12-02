@@ -1,0 +1,29 @@
+{
+  "model": "JTD_F.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "near",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "2020-01-02",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "2020-01",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

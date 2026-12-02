@@ -1,0 +1,134 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "JTD_DT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoD_DT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTD_T.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoD_T.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTD_F.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoD_F.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTDT_D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoDT_D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTDT_T.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoDT_T.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTDT_F.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoDT_F.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTT_D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoT_D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTT_DT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoT_DT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTT_F.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoT_F.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTF_D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoF_D.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTF_DT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoF_DT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTF_T.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JTCoF_T.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

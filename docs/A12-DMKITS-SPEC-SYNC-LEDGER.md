@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-03"></a>
+### SPEC-2026-12-02-03 — Two join keys of different temporal kinds pair exactly when their stored texts are equal
+
+- `status`: pending
+- `canonical`: [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s runtime sentence and [§3.6](../spec/07-repetition-and-iteration.md#36-value-identity)'s parallel-join-key row.
+- `delta`: replaces "two kinds declaring one format … whether such keys match is unmeasured" and the identity table's "two keys of different kinds: unmeasured" by the measured rule: each ordered pair of Date, DateTime, Time and date fragment pairs equal text under one shared format, and under their own distinct formats never pairs, so no account reading the kinds themselves separates these keys.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join temporal-kinds checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-temporal-kinds).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 36 rows, or records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-02"></a>
 ### SPEC-2026-12-02-02 — Enumeration, Boolean, Date, `Length` and value-list leaves read the joined row as a fixed group's, with no other pair leaf
 

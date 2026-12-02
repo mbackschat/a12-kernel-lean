@@ -1,0 +1,48 @@
+{
+  "model": "JTCoDT_D.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "same",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "2020-01-02",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "2020-01-02",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "other",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "2020-01-02",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "2020-01-03",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
