@@ -1,0 +1,137 @@
+{
+  "model": "JGNotOneEqU-without-NeedV2.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinK1",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinK2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedV1",
+      "documentInline": {
+        "P": {
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedV2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinV1",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "y"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinV2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "y"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

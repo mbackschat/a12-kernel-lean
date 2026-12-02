@@ -1,0 +1,170 @@
+{
+  "model": "JGAll.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "bothV",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "bothVDiff",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "errVOnly",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "partVOnly",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "keysOnly",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "errUnmatchedV",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "partUnmatchedV",
+      "documentInline": {
+        "P": {
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "apartV",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "errUnmatchedKey",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "partUnmatchedKey",
+      "documentInline": {
+        "P": {
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

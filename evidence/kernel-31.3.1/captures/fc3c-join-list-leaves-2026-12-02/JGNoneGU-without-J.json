@@ -1,0 +1,168 @@
+{
+  "header": {
+    "id": "JGNoneGU-without-J",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "JGNoneGU-without-J",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/Z",
+                "name": "Z",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/R1",
+                "name": "R1",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/K",
+                      "name": "K",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/V",
+                      "name": "V",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    }
+                  ],
+                  "indexFieldName": "K"
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/R2",
+                "name": "R2",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/K",
+                      "name": "K",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/V",
+                      "name": "V",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    }
+                  ],
+                  "indexFieldName": "K"
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/NeedR1",
+                "name": "NeedR1",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "NeedR1",
+                  "errorCondition": "NumberOfFilledGroups(/P/R1*) < 1 Or FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "NeedR1"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/NoV1",
+                "name": "NoV1",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "NoV1",
+                  "errorCondition": "NumberOfFilledFields(/P/R1*/V) > 0 Or FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "NoV1"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/NoV2",
+                "name": "NoV2",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "NoV2",
+                  "errorCondition": "NumberOfFilledFields(/P/R2*/V) > 0 Or FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "NoV2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "model": "JGBothGroupU-without-J.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinK1",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "b"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinK2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedR1",
+      "documentInline": {
+        "P": {
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedR2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

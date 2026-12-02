@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-06"></a>
+### SPEC-2026-12-02-06 — Group presence and field lists read a keyed join's rows as fixed groups, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s lead paragraph and its group-presence paragraph.
+- `delta`: Adds that `GroupNotFilled` of either side fires exactly where the join leaves that side unmatched, the error side's at its `-5` address, never beside a key-only partner row; and that the field lists over one field of each side follow the fixed-group reading on kernel 31.3.1, `AtLeastOneFieldFilled`, `FieldsNotCollectivelyFilled` and `NotAllFieldsFilled` beside the partner's presence firing at the error side's `-5` address for a key only the partner carries, and `NoFieldFilled` beside the error side's `GroupFilled` firing on key-only rows. Longer lists and starred or group operands are unmeasured.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [list-leaf checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-list-leaves).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 542 rows, or records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-05"></a>
 ### SPEC-2026-12-02-05 — A keyed join reads a field outside its pair once per visit
 

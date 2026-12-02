@@ -722,6 +722,25 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - `outside reads`: the contradiction controls `JOCU`, `JONWU`, `JONKU` and `JOCEqU` of the [outside-read capture](sources/fc3c-index-key-probes.md#src-fc3c-join-outside-reads), with its rows, locked by [`IndexJoinOutsideLocks`](../A12Kernel/Reference/Dm/IndexJoinOutsideLocks.lean);
   - `rows`: the [other-leaves capture](sources/fc3c-index-key-probes.md#src-fc3c-join-other-leaves)' rows, locked by [`IndexJoinLeafLocks`](../A12Kernel/Reference/Dm/IndexJoinLeafLocks.lean), and the [join-kind capture](sources/fc3c-index-key-probes.md#src-fc3c-join-kinds)'s rows and 121 model-check outcomes and the [temporal-kind capture](sources/fc3c-index-key-probes.md#src-fc3c-join-temporal-kinds)'s rows, locked by [`IndexJoinKindLocks`](../A12Kernel/Reference/Dm/IndexJoinKindLocks.lean).
 
+<a id="fc3c-index-joins-lists"></a>
+## FC3c keyed joins over group presence and field lists: `test-data-v37`
+
+- `profile`: `test-data-v37` is `test-data-v36`, [FC3c keyed joins over further leaves and key classes](#fc3c-index-joins-other)' profile, with Q1 and Q2 admitting a model that profile admits but for one widening: its rules of the `joining` shape may also hold the `lists` leaves below. Such a model is "new" here when `test-data-v36` refuses it under `indexRoles` for a joining rule's leaves and for no other reason. Every other `indexRoles` refusal stays, and a model `test-data-v36` admits keeps its answer.
+  - `numbering`: as [FC3c keyed joins over further leaves and key classes](#fc3c-index-joins-other)' `numbering`, every `test-data-v36` here reading the profile this one builds on and every `test-data-v37` the next free number.
+- `lists`: beside the leaves `test-data-v36` admits, a leaf whose operands each read unstarred either side or a field directly in either side:
+  - `GroupFilled` or `GroupNotFilled` of either side;
+  - `AllFieldsFilled`, `AtLeastOneFieldFilled`, `MoreThanOneFieldFilled`, `NoFieldFilled`, `NotAllFieldsFilled`, `NotExactlyOneFieldFilled` or `FieldsNotCollectivelyFilled` over two or more such fields.
+
+  The `joining` shape's rule still needs a leaf reading the partner, of any admitted kind, and the model check decides each rule's static legality, the negative-condition and parallel guards among it.
+- `checks`: as `test-data-v36`'s `checks`, with [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s reading of these leaves: a side holding only its key is a filled group, `GroupNotFilled` of a side holds exactly where the join leaves that side unmatched, the error side's at its `-5` address, and a field list counts the filled fields of both joined rows, an unmatched side's reading empty.
+- `measured`: only the [list-leaf capture](sources/fc3c-index-key-probes.md#src-fc3c-join-list-leaves)'s models are measured: String keys, both sides directly in the root, each list over the two sides' `V`, and `J` declared in the first-authored sibling, as its `JG…` models state; for every other model this profile newly admits, and for a captured model at any value outside these cells, every claim this section makes, its reading and model-check outcomes included, is assumed alike, **unverified**.
+- `clean`, `pointers`, `wire`, `world` and `partial`: as `test-data-v36`'s.
+- `refused`: in a model holding a joined pair, these keep or draw the `indexRoles` refusal, every refusal earlier in the order preceding it:
+  - a list or group leaf with a starred operand or a group operand naming a group other than a side, such as a group below a side;
+  - every other shape `test-data-v36` refuses.
+- `constraints`: as `test-data-v36`'s `constraints`; the capture's `model-check.json` records each rule's removal passing the model check and each side's index removal failing it, and this profile admits each rule's removal.
+- `controls`: the contradiction controls `JGAllU`, `JGAnyU`, `JGMoreU`, `JGFncfU`, `JGNotOneGU`, `JGNotOneEqU`, `JGNotAllGU`, `JGNotAllPGU`, `JGNoneGU`, `JGLeftGroupU`, `JGRightGroupU`, `JGBothGroupU`, `JGLeftOrU`, `JGMissLeftU` and `JGMissRightU`, with the seventeen `JG…` models' rows, all of the [list-leaf capture](sources/fc3c-index-key-probes.md#src-fc3c-join-list-leaves) and locked by [`IndexJoinListLocks`](../A12Kernel/Reference/Dm/IndexJoinListLocks.lean); `JGNoneEq` and `JGNotAllEq`, whose equality beside the negative list fires on no document, have rows and no control.
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -1111,6 +1130,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: any other rule touching both groups of a `repeatable siblings` pair and no other repeatable group, and a joining rule beside keys of another kind, each narrowed by the next row from `test-data-v22` | refused | FC3c `joins` |
 | a joining rule's String and Number comparison leaves and Number, Boolean and temporal join keys, in Q1 and Q2 | admitted, `test-data-v22` | FC3c `joins` |
 | `indexRoles`: other leaves in a rule across a pair, Confirm, custom or mixed-kind join keys | refused; the leaves and keys [FC3c keyed joins over further leaves and key classes](#fc3c-index-joins-other) lists admitted, `test-data-v36` | FC3c `joins` |
+| `indexRoles`: group presence and field lists in a rule across a pair | refused; the leaves [FC3c keyed joins over group presence and field lists](#fc3c-index-joins-lists) lists admitted, `test-data-v37` | FC3c `joins` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | none yet |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | none yet |

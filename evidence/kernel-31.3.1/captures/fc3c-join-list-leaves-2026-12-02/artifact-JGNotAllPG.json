@@ -1,0 +1,281 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "JGNotAllPG.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "bothV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "bothVDiff",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "errVOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "partVOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotAllPG",
+              "field" : "P/R1/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R1/K",
+                "P/R1/V",
+                "P/R2/K",
+                "P/R2/V"
+              ],
+              "fillToFix" : [
+                "P/R1/K",
+                "P/R1/V",
+                "P/R2/K",
+                "P/R2/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotAllPG",
+              "field" : "P/R1/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R1/K",
+                "P/R1/V",
+                "P/R2/K",
+                "P/R2/V"
+              ],
+              "fillToFix" : [
+                "P/R1/K",
+                "P/R1/V",
+                "P/R2/K",
+                "P/R2/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "keysOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "errUnmatchedV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "partUnmatchedV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotAllPG",
+              "field" : "/P[1]/R1[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotAllPG",
+              "field" : "/P[1]/R1[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "apartV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotAllPG",
+              "field" : "/P[1]/R1[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotAllPG",
+              "field" : "/P[1]/R1[-5]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R1[-5]/K",
+                "/P[1]/R1[-5]/V",
+                "P/R2/K",
+                "P/R2/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "errUnmatchedKey",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "partUnmatchedKey",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    }
+  ]
+}
