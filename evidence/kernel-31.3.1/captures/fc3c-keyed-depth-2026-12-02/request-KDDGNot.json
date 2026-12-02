@@ -1,0 +1,139 @@
+{
+  "model": "KDDGNot.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "full",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "C": {
+            "D": {
+              "R": [
+                {
+                  "K": "a",
+                  "N": 7,
+                  "V": "v"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "other",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "C": {
+            "D": {
+              "R": [
+                {
+                  "K": "a",
+                  "N": 8
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "onlyKey",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "C": {
+            "D": {
+              "R": [
+                {
+                  "K": "a"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "noMatch",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "C": {
+            "D": {
+              "R": [
+                {
+                  "K": "b",
+                  "N": 7,
+                  "V": "v"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "cEmpty",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "C": {}
+        }
+      }
+    },
+    {
+      "name": "qOther",
+      "documentInline": {
+        "P": {
+          "Q": "b",
+          "C": {
+            "D": {
+              "R": [
+                {
+                  "K": "a",
+                  "N": 7,
+                  "V": "v"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "dup",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "C": {
+            "D": {
+              "R": [
+                {
+                  "K": "a",
+                  "N": 7
+                },
+                {
+                  "K": "a",
+                  "N": 8
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

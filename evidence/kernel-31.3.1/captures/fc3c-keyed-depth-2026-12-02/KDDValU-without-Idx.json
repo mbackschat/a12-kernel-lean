@@ -1,0 +1,194 @@
+{
+  "header": {
+    "id": "KDDValU-without-Idx",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "KDDValU-without-Idx",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/Z",
+                "name": "Z",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Q",
+                "name": "Q",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/C",
+                "name": "C",
+                "Group": {
+                  "repeatability": 1,
+                  "elements": [
+                    {
+                      "type": "Group",
+                      "id": "/P/C/D",
+                      "name": "D",
+                      "Group": {
+                        "repeatability": 1,
+                        "elements": [
+                          {
+                            "type": "Group",
+                            "id": "/P/C/D/R",
+                            "name": "R",
+                            "Group": {
+                              "repeatability": 3,
+                              "elements": [
+                                {
+                                  "type": "Field",
+                                  "id": "/P/C/D/R/K",
+                                  "name": "K",
+                                  "Field": {
+                                    "fieldType": {
+                                      "type": "StringType"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "Field",
+                                  "id": "/P/C/D/R/N",
+                                  "name": "N",
+                                  "Field": {
+                                    "fieldType": {
+                                      "type": "NumberType",
+                                      "NumberType": {}
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "Field",
+                                  "id": "/P/C/D/R/V",
+                                  "name": "V",
+                                  "Field": {
+                                    "fieldType": {
+                                      "type": "StringType"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/J",
+                "name": "J",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "J",
+                  "errorCondition": "[/P/C/D/R/N For \"a\"] == 7 And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "J"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/PinN",
+                "name": "PinN",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "PinN",
+                  "errorCondition": "[/P/C/D/R/N For \"a\"] != 7 And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "PinN"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/Cn",
+                "name": "Cn",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "Cn",
+                  "errorCondition": "FieldNotFilled(/P/C/D/R/N For \"a\") And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "Cn"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/ZOff",
+                "name": "ZOff",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "ZOff",
+                  "errorCondition": "FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "ZOff"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

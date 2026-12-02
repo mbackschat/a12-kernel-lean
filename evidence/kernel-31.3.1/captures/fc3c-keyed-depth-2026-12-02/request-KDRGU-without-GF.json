@@ -1,0 +1,38 @@
+{
+  "model": "KDRGU-without-GF.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forGF",
+      "documentInline": {
+        "P": {
+          "C": {
+            "R": [
+              {
+                "K": "a"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

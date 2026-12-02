@@ -1,0 +1,54 @@
+{
+  "model": "KDRInGU-without-Cn.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "C": {
+            "R": [
+              {
+                "K": "a",
+                "N": 7
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "forPinN",
+      "documentInline": {
+        "P": {
+          "C": {
+            "R": [
+              {
+                "K": "a",
+                "N": 8
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}
