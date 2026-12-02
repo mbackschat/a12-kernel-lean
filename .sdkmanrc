@@ -1,0 +1,2 @@
+# JDK for the sibling measurement checkout's kernel probes; register it with scripts/register-sdkman-jdk.sh.
+java=21.0.13.1+2-tem
