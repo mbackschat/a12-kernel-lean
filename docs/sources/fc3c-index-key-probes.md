@@ -308,6 +308,19 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-controls-2026-11-20/MANIFEST.sha256) SHA-256 `b804b0ae0b1b34828f11b0a100802b38d0234224e3c7d278cf34bb2b2b543e46`.
 - `limits`: validation only.
 
+<a id="src-fc3c-join-kinds"></a>
+#### On kernel 31.3.1 two join keys pair exactly when their kinds share a class, Confirm and custom keys joining at runtime, measured 2026-12-02
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1` clean, dmtool 0.15.0, kernel 31.3.1 built and at runtime; `dmtool model check` over 123 models, recorded in the capture's `model-check.json`, and two `:adapter:kernelProbe` requests of five rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the measurement checkout's status was empty before and after.
+- `models`: the [join-leaf capture](#src-fc3c-join-leaves)'s `JKNum` with only the two keys retyped, so `J`, `FieldFilled(V) And FieldFilled(/P/R2/V)` in `R1`, joins `R1` and `R2`.
+  - `JX{a}_{b}`: the 121 ordered pairs of eleven key kinds, `R1`'s first, one configuration each: String `S`, Number of two fraction digits `N`, Enumeration over `A` and `B` `E`, Boolean `B`, Confirm `C`, Date at `yyyy-MM-dd` `D`, DateTime at `yyyy-MM-dd'T'HH:mm:ss` `DT`, Time at `HH:mm:ss` `T`, date fragment at `yyyy-MM` `F`, date range at `yyyy-MM-dd` with `/` `R`, and a custom type `Code` over String `X`.
+  - `JKConf` and `JKCust`: the join under two Confirm keys and two `Code` keys, the latter registered by the request's pattern `[A-Z]{2}[0-9]`.
+- `static`: a pair is admitted exactly when both keys lie in one class of String with custom, Number, Enumeration, Boolean, Confirm, the four temporal kinds Date, DateTime, Time and date fragment, or date range, 25 pairs; each of the other 96 draws `MVK_ERROR_FIELD_INVALID_INDEX_TYPE` alone, in both directions, so the [first table](inbound-handbacks.md#inbound-2026-09-25b-index-type-table)'s rows hold and its reverses split or pair alike.
+- `runtime`: two `true` Confirm keys pair and fire `J`, and a side without a row fires nothing; equal `Code` keys `AB1` pair and fire `J`, `AB1` beside `AB2` fires nothing, and `ab1` on both sides draws its own `customFieldType.pattern` finding on each side and no `J`, a key its type rejects keying no row.
+- `local`: [`IndexJoinKindLocks`](../../A12Kernel/Reference/Dm/IndexJoinKindLocks.lean) agrees with every model's static classes and every row's codes and acceptance, after `FieldKind.indexTypeGate` was rewritten from the measured direction of each pair to the class rule, which the [reading-scope cases](../../A12Kernel/Conformance/ReadingScope.lean) lock.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-kinds-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-kinds-2026-12-02/MANIFEST.sha256) SHA-256 `74e097c151d402c44e1230e4f44be3f03a34eeb2e9674c93554a7dbf6ee7d913`.
+- `limits`: one configuration per kind in the matrix; a Number's sign, other temporal formats beside another kind and a custom type over another base are not varied. Runtime covers the Confirm and custom pairs only; a pair of two kinds is [measured at runtime](key-join-and-parallel-probes.md#src-cross-kind-join-keys) where earlier checkpoints say.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

@@ -566,8 +566,8 @@ inductive ParallelIndexGate where
       31.1.1 builds, the walk settles on and its name stage refuses (unresolved-parallel-index-2026-11-05,
       `u1`, `u4`, `u5`). -/
   | indexFieldInvalid
-  /-- A shape no row measures: a keyed group both chains share, a second keyed group on the written
-      path, or a pair of kinds `FieldKind.indexTypeGate` leaves unmeasured. -/
+  /-- A shape no row measures: a keyed group both chains share or a second keyed group on the written
+      path. -/
   | unmeasured
   deriving Repr, DecidableEq
 

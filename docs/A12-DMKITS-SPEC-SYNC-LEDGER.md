@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-01"></a>
+### SPEC-2026-12-02-01 — Two join keys pair exactly when their kinds share a class, in either direction, Confirm and custom keys joining at runtime
+
+- `status`: pending
+- `canonical`: [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s key-kind paragraph and its runtime sentence.
+- `delta`: replaces the table measured in one direction, its reverses unmeasured, by a class rule measured over all 121 ordered pairs of eleven kinds: String with a String-based custom type, Number, Enumeration, Boolean, Confirm, the four temporal kinds together, and date range; every other pair draws `MVK_ERROR_FIELD_INVALID_INDEX_TYPE` in both directions. Adds that two equal Confirm keys and two equal custom keys join, and that a custom key its type rejects keys no row. a12-dmkits' KERNEL-FINDINGS already reads the pairing as a base-type match; this measures what its rows left to source reading.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join-kind checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-kinds).
+- `acceptance`: a12-dmkits' static checker agrees with the capture's `model-check.json` on every `JX` model, and its interpreter with `JKConf`'s and `JKCust`'s rows, or each records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-01-03"></a>
 ### SPEC-2026-12-01-03 — A repeated group ends its loop at an iteration matching no text, even below its minimum
 

@@ -116,6 +116,7 @@ import A12Kernel.Reference.Dm.IndexRootLocks
 import A12Kernel.Reference.Dm.IndexDepthLocks
 import A12Kernel.Reference.Dm.IndexKindLocks
 import A12Kernel.Reference.Dm.IndexJoinWideLocks
+import A12Kernel.Reference.Dm.IndexJoinKindLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLeafLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLeafControlLocks

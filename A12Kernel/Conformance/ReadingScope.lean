@@ -354,16 +354,17 @@ example :
   native_decide
 
 /- Keyed by a Number instead, the error field's path meets the String key at the measured type gate
-   (the group rows of the index-gate record) and the Enumeration and Date keys too, while no row
-   measures a Number key against a Boolean one, so that claims no class
-   ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-25b-index-type-table)). -/
+   (the group rows of the index-gate record) and the Enumeration, Boolean and Date keys too
+   ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-25b-index-type-table),
+   [kind matrix](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-join-kinds)), while the Number key is
+   a legal pair this route refuses claiming no class. -/
 example :
     let numberKeyed : FlatModel :=
       { routeModel with fields := routeModel.fields.map fun field =>
           if field.id == 2 then { field with policy := number } else field }
     [["TagsS"], ["TagsN"], ["TagsE"], ["TagsB"], ["TagsD"]].map (routeRead · "TAmount" numberKeyed) =
-    [some (some .errorFieldInvalidIndexType), unclassed, some (some .errorFieldInvalidIndexType),
-      unclassed, some (some .errorFieldInvalidIndexType)] := by
+    [some (some .errorFieldInvalidIndexType), unclassed] ++
+      List.replicate 3 (some (some .errorFieldInvalidIndexType)) := by
   native_decide
 
 /- The peer's type table, the rule's key first
@@ -380,23 +381,24 @@ example :
 
 /- The pairs the table admits are legal parallel iterations: a Date key beside a DateTime or Time
    one, a DateTime beside a Time, and two Numbers of different scale, each refused here claiming no
-   class. Below a legal pair the walk asks the unkeyed level next, as `kf371` measures for one kind;
-   that the walk goes on past a pair of two kinds is this project's assumption, which the same read
-   from a Time key separates, the reverse pair no row measures stopping the walk. -/
+   class, and so is a Time key beside a DateTime one, which the
+   [kind matrix](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-join-kinds) measures. Below a legal
+   pair the walk asks the unkeyed level next, as `kf371` measures for one kind; that the walk goes on past
+   a pair of two kinds is this project's assumption. -/
 example :
     [routeRead ["TagsM"] "TAmount" (rule := ["TagsD"]), routeRead ["TagsT"] "TAmount" (rule := ["TagsD"]),
       routeRead ["TagsT"] "TAmount" (rule := ["TagsM"]), routeRead ["TagsN2"] "TAmount" (rule := ["TagsN"]),
       routeRead ["TagsM", "Parts"] "PAmount" (rule := ["TagsD"]),
       routeRead ["TagsN2", "Parts2"] "PAmount" (rule := ["TagsN"]),
       routeRead ["TagsM", "Parts"] "PAmount" (rule := ["TagsT"])] =
-    List.replicate 4 unclassed ++ [noWildcard, noWildcard, unclassed] := by
+    List.replicate 4 unclassed ++ List.replicate 3 noWildcard := by
   native_decide
 
-/- The type step's table itself, which separates a legal pair from an unmeasured one where a
-   single read cannot. Each measured row, the error field's key first, then the reverse of each
-   measured split and legal pair, which claims nothing
-   ([inbound](../../docs/sources/inbound-handbacks.md#inbound-2026-09-25b-index-type-table)). A custom type is not a
-   `FieldKind`, so the String rows stand for the custom-typed key too. -/
+/- The type step over every ordered pair of kinds, the error field's key first: the measured rows of the
+   [first table](../../docs/sources/inbound-handbacks.md#inbound-2026-09-25b-index-type-table), then their
+   reverses and a Date or a Boolean beside a String, which the
+   [kind matrix](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-join-kinds) measures in both
+   directions. A custom type is not a `FieldKind`, so the String rows stand for the custom-typed key too. -/
 example :
     let text : FieldKind := .string
     let n0 : FieldKind := .number { scale := 0, signed := false }
@@ -415,9 +417,11 @@ example :
         (moment, clock)].map gate,
       ([n0, enum, flag, tick, date, moment, clock, month, range].map (text, ·) ++
         [(n0, text), (n0, enum), (n0, date), (enum, flag), (flag, tick), (date, range)]).map gate,
-      [(tick, flag), (flag, enum), (enum, n0), (range, date), (date, n0), (enum, text),
-        (clock, date), (clock, moment), (moment, date), (n0, flag)].map gate) =
-    (List.replicate 7 .legal, List.replicate 15 .differentType, List.replicate 10 .unmeasured) := by
+      [(clock, date), (clock, moment), (moment, date)].map gate,
+      [(tick, flag), (flag, enum), (enum, n0), (range, date), (date, n0), (enum, text), (n0, flag),
+        (date, text), (flag, text)].map gate) =
+    (List.replicate 7 .legal, List.replicate 15 .differentType, List.replicate 3 .legal,
+      List.replicate 9 .differentType) := by
   native_decide
 
 /- Within a kind the type step assumes a key's configuration does not split the pair, so a date

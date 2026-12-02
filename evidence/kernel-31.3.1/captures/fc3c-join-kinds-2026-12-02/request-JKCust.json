@@ -1,0 +1,72 @@
+{
+  "model": "JKCust.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "customFieldTypes": {
+    "Code": {
+      "pattern": "[A-Z]{2}[0-9]"
+    }
+  },
+  "rows": [
+    {
+      "name": "pair",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "other",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "AB2",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "invalid",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "ab1",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "ab1",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

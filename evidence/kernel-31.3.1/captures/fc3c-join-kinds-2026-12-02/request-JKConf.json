@@ -1,0 +1,43 @@
+{
+  "model": "JKConf.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "pair",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "lone",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ],
+          "R2": []
+        }
+      }
+    }
+  ]
+}
