@@ -679,6 +679,37 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `pointers`, `wire`, `partial`, `world` and `constraints`: as `test-data-v24`'s; the control capture's `model-check.json` records each of `KLCoU`'s rule removals passing the model check and its index removal failing it with `MVK_NO_INDEX_FIELD`, and this profile admits each rule's removal.
 - `controls`: the contradiction control `KLCoU` of the [keyed-kind leaf control capture](sources/fc3c-index-key-probes.md#src-fc3c-keyed-kind-leaf-controls), with `KLCoDate`'s and `KLCoDateRev`'s rows, locked by [`IndexKeyedKindLeafLocks`](../A12Kernel/Reference/Dm/IndexKeyedKindLeafLocks.lean) and [`IndexKeyedKindLeafControlLocks`](../A12Kernel/Reference/Dm/IndexKeyedKindLeafControlLocks.lean).
 
+<a id="fc3c-index-joins-other"></a>
+## FC3c keyed joins over further leaves and key classes: `test-data-v36`
+
+- `profile`: `test-data-v36` is `test-data-v35`, [FC10b partial keyed reads](#fc10b-keyed)' profile, with Q1 and Q2 admitting a model [FC3c keyed joins over comparisons and further key kinds](#fc3c-index-joins-wide)' `profile` admits but for two widenings: its rules of the `joining` shape may also hold the `leaves` below, and its pair's two keys may be two Confirm keys, two keys of one custom type over String, or a String key beside a key of a custom type over String, the pair one the model check admits. Such a model is "new" here when `test-data-v35` refuses it under `indexRoles` for a joining rule's leaves, its keys' kinds, or both, and for no other reason. Every other `indexRoles` refusal stays, and a model `test-data-v35` admits keeps its answer.
+  - `numbering`: should this request be sent before an earlier-numbered request lands, or another request take this number first, this profile takes the next free number and builds on the newest profile the requests before it land: every `test-data-v35` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v36` the next free number.
+- `leaves`: beside the `comparing` leaves, a leaf whose operands each read unstarred a field directly in either sibling:
+  - `==` or `!=` between two Enumeration fields of the same values, or an Enumeration field and one of its values as a literal;
+  - `==` or `!=` between two Boolean fields, or a Boolean field and a Boolean literal;
+  - `==`, `!=`, `<`, `<=`, `>` or `>=` between two Date fields of one format;
+  - `==`, `!=`, `<`, `<=`, `>` or `>=` between two `Length`s of String fields, or a `Length` and a whole-number literal;
+  - `FieldValueIncludedInValueList` or `FieldValueNotIncludedInValueList` of one String field and String literals.
+
+  The `joining` shape's rule still needs a leaf reading the partner, of any admitted kind.
+- `checks`: as [FC3c keyed joins over comparisons and further key kinds](#fc3c-index-joins-wide)' `checks`, with [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s reading of an empty or unmatched side for these leaves: an Enumeration, Boolean or Date comparison and a value list never fire against an empty operand, while a `Length` of an empty or unmatched field reads `0`, so `Length(V) > Length(/P/R2/V)` fires on an unmatched partner.
+  - `keys`: keys pair by [spec/07 §2.2](../spec/07-repetition-and-iteration.md#22-static-gates)'s class rule and §2.3's identity: two Confirm keys, whose one value is `true`, always pair; a custom key, and a String key beside a custom one, pair by equal text; a custom key its type's registered validator rejects draws that validator's finding and pairs with no row.
+- `measured`: only the [join-kind](sources/fc3c-index-key-probes.md#src-fc3c-join-kinds), [other-leaves](sources/fc3c-index-key-probes.md#src-fc3c-join-other-leaves) and [control](sources/fc3c-index-key-probes.md#src-fc3c-join-other-controls) captures' models are measured, as the cells below state; for every other model this profile newly admits, any combination of these dimensions included, and for a captured model at any value outside a cell, every claim this section makes, its reading, pairing and model-check outcomes included, is assumed alike, **unverified**.
+  - `operators`: Enumeration `==` and `!=`, Boolean `==`, Date `<` and `==`, `Length` `>` and `FieldValueIncludedInValueList`, each in a rule of one leaf but for the value list's beside the error side's `FieldFilled`.
+  - `operands`: a field of the error side against the same field of the partner, the value list over the partner's `V`; Enumerations over `A` and `B`, Dates at `yyyy-MM-dd`; matched, with either side empty but its key and with the partner unmatched.
+  - `sides`: every touching rule declared in the first-authored sibling.
+  - `keys`: String keys under every leaf; the presence join under Confirm keys, under two keys of one custom type over String with the pattern `[A-Z]{2}[0-9]` and minimum length 3, and under a String key beside such a key.
+- `clean`: as [FC3c keyed joins](#fc3c-index-joins)' `clean`; a custom key the call's registry rejects is a finding, so no accepted document holds one.
+- `refused`: in a model holding a `repeatable siblings` pair, these keep or draw the `indexRoles` refusal, every refusal earlier in the order preceding it:
+  - a rule touching both siblings and no other repeatable group whose condition is not built from presence, `comparing` and `leaves` leaves as the `joining` shape requires, such as one holding arithmetic, `Not`, a category read, a group operand, or a comparison between two kinds or two temporal formats;
+  - a rule of the `joining` shape beside two keys of different kinds but a String beside a custom key, two temporal keys of different kinds among them; a key pair the model check refuses keeps the `modelCheck` refusal;
+  - in Q3, a model holding a joining rule, which FC1b's `joins` owns;
+  - every other shape `test-data-v35` refuses beside a pair, a keyed read, a non-empty `sValue`, a computation and a join beside a further nomination among them.
+- `pointers`, `wire` and `world`: as [FC3c keyed joins over comparisons and further key kinds](#fc3c-index-joins-wide)' `pointers`, `wire` and `world`.
+- `partial`: a model this profile now admits draws the first refusal later in the order under a partial call, `partialOutsideFragment` where no other precedes it, as [FC3c index key kinds](#fc3c-index-kinds)' `partial` states.
+- `constraints`: as [FC3c keyed joins over comparisons and further key kinds](#fc3c-index-joins-wide)' `constraints`, under every measured key kind; the control capture's `model-check.json` records each rule's removal passing the model check and each sibling's index removal failing it, and this profile admits each rule's removal.
+- `controls`: the contradiction controls `JLEnEqU`, `JLEnNeU`, `JLBoEqU`, `JLDaLtU`, `JLLenU`, `JLListU`, `JKConfU`, `JKCustU` and `JKStrCustU` of the [control capture](sources/fc3c-index-key-probes.md#src-fc3c-join-other-controls), locked by [`IndexJoinLeafControlLocks`](../A12Kernel/Reference/Dm/IndexJoinLeafControlLocks.lean), with the [other-leaves capture](sources/fc3c-index-key-probes.md#src-fc3c-join-other-leaves)' rows, locked by [`IndexJoinLeafLocks`](../A12Kernel/Reference/Dm/IndexJoinLeafLocks.lean), and the [join-kind capture](sources/fc3c-index-key-probes.md#src-fc3c-join-kinds)'s rows and 121 model-check outcomes, locked by [`IndexJoinKindLocks`](../A12Kernel/Reference/Dm/IndexJoinKindLocks.lean).
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
@@ -1067,7 +1098,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | a joining rule beside an FC3c `second` `repeatable siblings` pair of String or Enumeration keys, in Q1 and Q2 | admitted, `test-data-v18` | FC3c `joins` |
 | `indexRoles`: any other rule touching both groups of a `repeatable siblings` pair and no other repeatable group, and a joining rule beside keys of another kind, each narrowed by the next row from `test-data-v22` | refused | FC3c `joins` |
 | a joining rule's String and Number comparison leaves and Number, Boolean and temporal join keys, in Q1 and Q2 | admitted, `test-data-v22` | FC3c `joins` |
-| `indexRoles`: other leaves in a rule across a pair, Confirm, custom or mixed-kind join keys | refused | FC3c `joins` |
+| `indexRoles`: other leaves in a rule across a pair, Confirm, custom or mixed-kind join keys | refused; the leaves and keys [FC3c keyed joins over further leaves and key classes](#fc3c-index-joins-other) lists admitted, `test-data-v36` | FC3c `joins` |
 | `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | none yet |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | none yet |
