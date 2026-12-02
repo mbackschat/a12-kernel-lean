@@ -1,0 +1,319 @@
+{
+  "header": {
+    "id": "JKStrCustU-without-R1Idx",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "JKStrCustU-without-R1Idx",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/Z",
+                "name": "Z",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/R1",
+                "name": "R1",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/K",
+                      "name": "K",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/V",
+                      "name": "V",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/N",
+                      "name": "N",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 2
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/E",
+                      "name": "E",
+                      "Field": {
+                        "fieldType": {
+                          "type": "EnumerationType",
+                          "EnumerationType": {
+                            "values": [
+                              {
+                                "value": "A"
+                              },
+                              {
+                                "value": "B"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/B",
+                      "name": "B",
+                      "Field": {
+                        "fieldType": {
+                          "type": "BooleanType",
+                          "BooleanType": {}
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R1/D",
+                      "name": "D",
+                      "Field": {
+                        "fieldType": {
+                          "type": "DateType",
+                          "DateType": {
+                            "format": "yyyy-MM-dd"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Rule",
+                      "id": "/P/R1/J",
+                      "name": "J",
+                      "Rule": {
+                        "errorEntityRelPath": "../V",
+                        "errorCode": "J",
+                        "errorCondition": "FieldFilled(V) And FieldFilled(/P/R2/V)",
+                        "severity": "ERROR",
+                        "errorMessage": [
+                          {
+                            "locale": "en_US",
+                            "text": "J"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "Rule",
+                      "id": "/P/R1/PinK1",
+                      "name": "PinK1",
+                      "Rule": {
+                        "errorEntityRelPath": "../K",
+                        "errorCode": "PinK1",
+                        "errorCondition": "[K] != \"AB1\"",
+                        "severity": "ERROR",
+                        "errorMessage": [
+                          {
+                            "locale": "en_US",
+                            "text": "PinK1"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/R2",
+                "name": "R2",
+                "Group": {
+                  "repeatability": 3,
+                  "indexFieldName": "K",
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/K",
+                      "name": "K",
+                      "Field": {
+                        "fieldType": {
+                          "type": "CustomFieldType",
+                          "CustomFieldType": {
+                            "name": "Code",
+                            "minLength": 3
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/V",
+                      "name": "V",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/N",
+                      "name": "N",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {
+                            "maxFractionalDigits": 2
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/E",
+                      "name": "E",
+                      "Field": {
+                        "fieldType": {
+                          "type": "EnumerationType",
+                          "EnumerationType": {
+                            "values": [
+                              {
+                                "value": "A"
+                              },
+                              {
+                                "value": "B"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/B",
+                      "name": "B",
+                      "Field": {
+                        "fieldType": {
+                          "type": "BooleanType",
+                          "BooleanType": {}
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R2/D",
+                      "name": "D",
+                      "Field": {
+                        "fieldType": {
+                          "type": "DateType",
+                          "DateType": {
+                            "format": "yyyy-MM-dd"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Rule",
+                      "id": "/P/R2/PinK2",
+                      "name": "PinK2",
+                      "Rule": {
+                        "errorEntityRelPath": "../K",
+                        "errorCode": "PinK2",
+                        "errorCondition": "[K] != \"AB1\"",
+                        "severity": "ERROR",
+                        "errorMessage": [
+                          {
+                            "locale": "en_US",
+                            "text": "PinK2"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/NeedV1",
+                "name": "NeedV1",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "NeedV1",
+                  "errorCondition": "NumberOfFilledFields(/P/R1*/V) < 1 Or FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "NeedV1"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/NeedV2",
+                "name": "NeedV2",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "NeedV2",
+                  "errorCondition": "NumberOfFilledFields(/P/R2*/V) < 1 Or FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "NeedV2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

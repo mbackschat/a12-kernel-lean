@@ -1,0 +1,104 @@
+{
+  "model": "JKCustU-without-NeedV1.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "customFieldTypes": {
+    "Code": {
+      "pattern": "[A-Z]{2}[0-9]"
+    }
+  },
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinK1",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "AB2",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinK2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "AB2",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedV1",
+      "documentInline": {
+        "P": {
+          "R2": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedV2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "AB1",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

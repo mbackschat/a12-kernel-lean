@@ -1,0 +1,435 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "JLEnEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-PinE1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-PinE2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-NeedE1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-NeedE2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-PinE1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-PinE2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-NeedE1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNeU-without-NeedE2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-PinB1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-PinB2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-NeedB1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEqU-without-NeedB2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-PinD1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-PinD2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-NeedD1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLtU-without-NeedD2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLLenU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLLenU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLLenU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLLenU-without-NoR2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU-without-PinV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLListU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKConfU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKConfU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKConfU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKConfU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKCustU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKCustU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKCustU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKCustU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKCustU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKCustU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKStrCustU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKStrCustU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKStrCustU-without-PinK1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKStrCustU-without-PinK2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKStrCustU-without-NeedV1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JKStrCustU-without-NeedV2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnEqU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JLEnEqU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JLEnNeU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JLEnNeU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JLBoEqU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JLBoEqU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JLDaLtU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JLDaLtU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JLLenU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JLLenU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JLListU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JLListU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKConfU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKConfU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKCustU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKCustU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  },
+  {
+   "model": "JKStrCustU-without-R1Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "JKStrCustU-without-R2Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  }
+ ]
+}

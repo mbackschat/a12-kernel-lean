@@ -332,6 +332,21 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-other-leaves-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-other-leaves-2026-12-02/MANIFEST.sha256) SHA-256 `e648d91846d339942c6a908d1720ca02852ed4940adf9bd3fb31454f08a88d08`.
 - `limits`: no row holds two equal Dates, so `JLDaEq` fires on none; one Enumeration, Boolean and Date configuration; `Length` against a number constant across the sides is not measured.
 
+<a id="src-fc3c-join-other-controls"></a>
+#### On kernel 31.3.1 Enumeration, Boolean, Date, `Length` and value-list leaves and Confirm and custom keys alone reject every document a few rules allow, measured 2026-12-02
+
+- `producer`: as [the other-leaves capture](#src-fc3c-join-other-leaves)'s; 59 `:adapter:kernelProbe` requests of 405 rows, both engines agreeing on every row, `source.state: CLEAN`; all 59 models pass `dmtool model check`, while each of the eighteen check-only models removing one sibling's index declaration from a control fails it, `MVK_ERROR_FIELD_NO_INDEX` for `R1` and `MVK_NO_WILDCARD` for `R2`, all recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: the other-leaves capture's siblings, with the [join-control capture](#src-fc3c-join-controls)'s `P` holding a String `Z` its rules report on, each rule in `P` ending `Or FieldFilled(Z)`, and `J` declared in `R1`.
+  - `JLEnEqU`, `JLEnNeU`, `JLBoEqU`, `JLDaLtU` and `JLListU`: `J` compares `E` by `==` and by `!=`, `B` by `==`, `D` by `<`, or is `FieldFilled(V) And FieldValueIncludedInValueList(/P/R2/V, "ab", "x")`; `PinK1` and `PinK2`, `[K] != "a"`, hold both String keys at `a`; `Need…1` and `Need…2` ask a filled operand on each side by `NumberOfFilledFields(/P/R1*/…) < 1`; `Pin…` rules hold each side's operand at the value deciding `J`: `[E] != "A"` on both sides, or beside `[E] != "B"` on `R2`, `[B] == False` on both, `D` at `2020-01-02` and `2020-01-03` through `YearFromDate`, `MonthFromDate` and `DayFromDate`, and `[V] != "ab"` on `R2` alone.
+  - `JLLenU`: `J`, `Length(V) > Length(/P/R2/V)`, with `NeedV1` and `NoR2`, `NumberOfFilledGroups(/P/R2*) > 0`.
+  - `JKConfU`, `JKCustU` and `JKStrCustU`: the presence `J`, `FieldFilled(V) And FieldFilled(/P/R2/V)`, with `NeedV1` and `NeedV2`, under two Confirm keys, two `Code` keys and a String key in `R1` beside a `Code` key in `R2`, the latter two held at `AB1` by `PinK1` and `PinK2`, `Code` registered by each request's pattern `[A-Z]{2}[0-9]`.
+  - each control comes with one model per removal of a rule, and two check-only models, `-without-R1Idx` and `-without-R2Idx`, per removal of a sibling's index declaration.
+- `rows`: each request holds `empty` and, per rule, a row `for…` that only that rule rejects, `JLLenU`'s `NeedV1` taking `empty`.
+- `runtime`: each control rejects every row, and each removal accepts exactly its rule's row; a `false` Boolean counts as filled, an unmatched partner's `Length` reads `0`, and Confirm keys, `Code` keys and a String key beside a `Code` key holding `AB1` pair.
+- `local`: [`IndexJoinLeafControlLocks`](../../A12Kernel/Reference/Dm/IndexJoinLeafControlLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-other-controls-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-other-controls-2026-12-02/MANIFEST.sha256) SHA-256 `62a94be4f172e9cf5cc59b79d8c7ecf614ac4dbe0aa4959193b25adedaaba2d1`.
+- `limits`: no witness control; Date `==`, Date against other temporal kinds, and a pair of two temporal kinds are not forced.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

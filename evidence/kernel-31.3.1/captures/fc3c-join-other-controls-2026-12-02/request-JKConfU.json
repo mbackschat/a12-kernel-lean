@@ -1,0 +1,61 @@
+{
+  "model": "JKConfU.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedV1",
+      "documentInline": {
+        "P": {
+          "R2": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNeedV2",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": true,
+              "V": "x"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
