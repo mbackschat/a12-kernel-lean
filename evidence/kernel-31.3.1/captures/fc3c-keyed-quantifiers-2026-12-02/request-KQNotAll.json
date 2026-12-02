@@ -1,0 +1,159 @@
+{
+  "model": "KQNotAll.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "full",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "N": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "onlyV",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "aEmpty",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "noMatch",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "b",
+              "V": "x",
+              "N": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "noGroup",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "F": {
+            "FV": "y"
+          }
+        }
+      }
+    },
+    {
+      "name": "dup",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "N": 1
+            },
+            {
+              "K": "a",
+              "V": "z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "fEmpty",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "N": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "qOther",
+      "documentInline": {
+        "P": {
+          "Q": "b",
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "N": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "onlyQ",
+      "documentInline": {
+        "P": {
+          "Q": "a"
+        }
+      }
+    }
+  ]
+}

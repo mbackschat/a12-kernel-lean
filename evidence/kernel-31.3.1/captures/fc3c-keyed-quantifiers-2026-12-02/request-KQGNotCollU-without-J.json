@@ -1,0 +1,53 @@
+{
+  "model": "KQGNotCollU-without-J.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forNoF",
+      "documentInline": {
+        "P": {
+          "F": {
+            "FV": "y"
+          },
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

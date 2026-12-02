@@ -518,6 +518,26 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-temporal-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-temporal-2026-12-02/MANIFEST.sha256) SHA-256 `7f237097671f28e7aac96018394b5edb6bfdefbb28b5fdd8a43e4ece42d6a0c2`.
 - `limits`: String keys and the formats named only; DateTime, date fragment, Confirm and custom cells, other temporal functions, `Valid(Date(…))`, `LastDay` beyond the pin, other operators over these reads and other rule loci are not varied.
 
+<a id="src-fc3c-keyed-quantifiers"></a>
+#### On kernel 31.3.1 keyed fields and a keyed group as presence-quantifier operands read a no-match as an unfilled group of unfilled fields, measured 2026-12-02
+
+- `producer`: as [the orderings capture](#src-fc3c-keyed-orderings)'s; 62 `:adapter:kernelProbe` requests of 318 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the capture's `model-check.json` records all 62 models passing `dmtool model check` and each of the eleven check-only models removing the index declaration failing it with `MVK_NO_INDEX_FIELD` once per rule holding a keyed read; the measurement checkout's status was empty before and after.
+- `models`: below a non-repeatable root `P` holding a String `Z`, a String `Q` and a fixed group `F` of one String `FV`, a repeatable `R` of three slots indexed by its String `K` and holding a String `V` and a Number `N`, each rule declared in `P` reporting on `Z` and ending `And FieldNotFilled(Z)`.
+  - runtime, with `Va` and `Na` for `V` and `N` keyed `"a"` and `Ra` for `R For "a"`:
+
+    | Model | Rule `J` |
+    |---|---|
+    | `KQNoF`, `KQAtLeast`, `KQAll`, `KQNotAll` | `NoFieldFilled`, `AtLeastOneFieldFilled`, `AllFieldsFilled`, `NotAllFieldsFilled` of `Va, Na` |
+    | `KQAtLeastQ` | `AtLeastOneFieldFilled(/P/R/V For Q, /P/R/N For Q)` |
+    | `KQGNo`, `KQGAtLeast`, `KQGAll`, `KQGNotAll`, `KQGNotColl` | `NoGroupFilled`, `AtLeastOneGroupFilled`, `AllGroupsFilled`, `NotAllGroupsFilled`, `GroupsNotCollectivelyFilled` of `Ra, /P/F` |
+    | `KQAllG` | `AllFieldsFilled(Ra)` |
+  - controls: one per runtime model, named with `U`, each forcing `J` with field or group presence rules on its operands, a positive quantifier by `FieldNotFilled` or `GroupNotFilled` of each operand it needs and a negative one by `FieldFilled` or `GroupFilled` of each operand, or of both at once, that would silence it; `KQAtLeastQU` also pins `Q` to `a`; each holds `ZOff`, `FieldFilled(Z)`, and comes with one model per removal of a rule and one check-only model removing the index declaration.
+- `rows`: each runtime model reads `P` holding nothing; `Q` `a` and `F` filled beside row `a` holding `V` and `N`, `V` alone or only its key, a row `b` only, no `R`, and two rows `a`; row `a` holding both with `F` absent or `Q` `b`; and `Q` alone. Each control's request holds `empty` and, per rule, a row only that rule rejects, or `empty` where that is the empty document.
+- `runtime`: a key no row carries, an absent `R` and an unmatched `Q` select an unfilled group of unfilled fields, so `NoFieldFilled`, `NotAllFieldsFilled`, `NoGroupFilled` and `NotAllGroupsFilled` fire there as their other operand allows, over `P` holding nothing too, while a row holding only its key is a filled group with unfilled fields; two rows `a` leave the keyed group undecided, so beside their `uniqueIndex` findings only `AtLeastOneGroupFilled`, which the filled `F` decides, fires, as [spec/08 §4.1](../../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields) states. Each control rejects every row, and each removal accepts the rows only that rule rejects.
+- `local`: [`IndexKeyedQuantifierLocks`](../../A12Kernel/Reference/Dm/IndexKeyedQuantifierLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no evaluator change; Lean's codes, computed before the probes, already matched every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-quantifiers-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-quantifiers-2026-12-02/MANIFEST.sha256) SHA-256 `bd65e28eb38db2c72c856f6d1ade546be9751b632aad86afffc3b35eb57d5d15`.
+- `limits`: String keys, two operands and a fixed sibling only; `NotExactlyOneFieldFilled`, `FieldsNotCollectivelyFilled`, a keyed field beside an unkeyed one, a keyed group beside another keyed or repeatable group, a starred operand, other key kinds and other rule loci are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

@@ -1,0 +1,64 @@
+{
+  "model": "KQAllGU-without-J.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "N": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forCV",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "N": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forCN",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

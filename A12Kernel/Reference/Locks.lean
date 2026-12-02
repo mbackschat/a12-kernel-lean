@@ -127,6 +127,7 @@ import A12Kernel.Reference.Dm.IndexKeyedKindLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLeafLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLeafControlLocks
 import A12Kernel.Reference.Dm.IndexKeyedTemporalLocks
+import A12Kernel.Reference.Dm.IndexKeyedQuantifierLocks
 import A12Kernel.Reference.Dm.PowerScaleRangeLocks
 import A12Kernel.Reference.Dm.FormalDomainLocks
 import A12Kernel.Reference.Dm.SampleFormCompletenessLocks

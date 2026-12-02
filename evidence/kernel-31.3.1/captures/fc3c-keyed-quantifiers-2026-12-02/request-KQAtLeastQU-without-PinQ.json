@@ -1,0 +1,60 @@
+{
+  "model": "KQAtLeastQU-without-PinQ.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forC",
+      "documentInline": {
+        "P": {
+          "Q": "a"
+        }
+      }
+    },
+    {
+      "name": "forPinQ",
+      "documentInline": {
+        "P": {
+          "Q": "b",
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}
