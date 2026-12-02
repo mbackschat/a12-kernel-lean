@@ -1,0 +1,50 @@
+{
+  "model": "KXTimeU-without-PinH.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "H": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinH",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "H": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

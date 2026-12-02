@@ -1,0 +1,219 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KXAbs.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbs0.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXTime.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMax.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlaps.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbsU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbsU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbsU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbsU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbsU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXTimeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXTimeU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXTimeU-without-PinH.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXTimeU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXTimeU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMinU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMinU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMinU-without-PinD.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMinU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMinU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMaxU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMaxU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMaxU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMaxU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXMaxU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlapsU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlapsU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlapsU-without-PinDR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlapsU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlapsU-without-NeedA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXOverlapsU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KXAbsU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KXTimeU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KXMinU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KXMaxU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KXOverlapsU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

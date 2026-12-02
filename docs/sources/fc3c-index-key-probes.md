@@ -538,6 +538,26 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-quantifiers-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-quantifiers-2026-12-02/MANIFEST.sha256) SHA-256 `bd65e28eb38db2c72c856f6d1ade546be9751b632aad86afffc3b35eb57d5d15`.
 - `limits`: String keys, two operands and a fixed sibling only; `NotExactlyOneFieldFilled`, `FieldsNotCollectivelyFilled`, a keyed field beside an unkeyed one, a keyed group beside another keyed or repeatable group, a starred operand, other key kinds and other rule loci are not varied.
 
+<a id="src-fc3c-keyed-scalars"></a>
+#### On kernel 31.3.1 `AbsValue`, `Time(…)`, operand-list `Min` and `Max` and `AtLeastOneDateRangeOverlaps` read a keyed cell as its kind's empty value where it selects nothing, measured 2026-12-02
+
+- `producer`: as [the orderings capture](#src-fc3c-keyed-orderings)'s; 32 `:adapter:kernelProbe` requests of 164 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the capture's `model-check.json` records all 32 models passing `dmtool model check` and each of the five check-only models removing the index declaration failing it with `MVK_NO_INDEX_FIELD` once per rule holding a keyed read; the measurement checkout's status was empty before and after.
+- `models`: below a non-repeatable root `P` holding a String `Z`, a Number `M` and Date Ranges `A` and `B` of format `yyyy-MM-dd` and separator `/`, a repeatable `R` of three slots indexed by its String `K` and holding a Number `N`, a Number `H` from `0` to `23`, a Date `D` of `A`'s format and a Date Range `DR` like `A`, each rule declared in `P` reporting on `Z` and ending `And FieldNotFilled(Z)`.
+  - runtime, each cell keyed `"a"`:
+
+    | Model | Rule `J` |
+    |---|---|
+    | `KXAbs`, `KXAbs0` | `AbsValue(N) > 5`, `AbsValue(N) == 0` |
+    | `KXTime` | `Time(H) == "03:00:00"` |
+    | `KXMin`, `KXMax` | `Min([D], "01.03.2024") == "01.02.2024"`, `Max([N], [M]) > -1` |
+    | `KXOverlaps` | `AtLeastOneDateRangeOverlaps(DR In A, B)` |
+  - controls: `KXAbsU`, `KXTimeU`, `KXMinU` and `KXMaxU`, the last with `J` `Max([N], [M]) > 5`, each pin the cell where `J` fires beside `C`, `FieldNotFilled` of it; `KXOverlapsU` pins `DR` to `A` beside `C` and asks `A` with `NeedA`; each holds `ZOff`, `FieldFilled(Z)`, and comes with one model per removal of a rule and one check-only model removing the index declaration.
+- `rows`: each runtime model reads `P` holding nothing; `M` `1`, `A` `2024-01-05/2024-01-20` and `B` `2024-03-01/2024-03-05` beside row `a` holding `-7`, `3`, `2024-02-01` and `2024-01-01/2024-01-10`, holding `2`, `4`, `2024-02-05` and `2024-02-01/2024-02-10`, or holding nothing, a row `b` only, no `R`, and two rows `a`; and the first row with `M`, `A` and `B` empty. Each control's request holds `empty` and, per rule, a row only that rule rejects.
+- `runtime`: a selected cell reads by its value; an empty cell, a key no row carries and an absent `R` read as the kind's empty value of [spec/08 §4.1](../../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields), so `AbsValue` reads `0` and `KXAbs0` fires on them, while `Time(…)` and the overlap over them do not fire; operand-list `Min` skips an empty Date, so the constant wins, and `Max` reads an empty Number as `0`, as [spec/03 A.2](../../spec/03-empty-and-required.md#operand-list-minmax-against-the-aggregates) states, so `Max(-7, empty) > -1` fires; two rows `a` draw only their `uniqueIndex` findings. Each control rejects every row, and each removal accepts exactly its rule's row.
+- `local`: [`IndexKeyedTemporalLocks`](../../A12Kernel/Reference/Dm/IndexKeyedTemporalLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no evaluator change; Lean's codes, computed before the probes, already matched every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/MANIFEST.sha256) SHA-256 `218bbae8a1187225cc78bd254125cbb0b1e075e35302dc6c00a558f23331dfbe`.
+- `limits`: String keys and one keyed operand per call only; `Time(…)` with minute and second components, `Min` and `Max` over other kinds or more operands, `AbsValue` beside arithmetic, other overlap functions, other key kinds and other rule loci are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

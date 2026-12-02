@@ -9,7 +9,7 @@ public meta import A12Kernel.Reference.Dm.CheckOnlyClasses
 
 @[expose] public section
 
-/-! # FC3c's keyed Time, Date Range and temporal-function reads
+/-! # FC3c's keyed Time, Date Range, temporal-function and scalar-function reads
 
 The [temporal capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-temporal-2026-12-02/MANIFEST.sha256) reads cells of a String-keyed repeatable `R` below a non-repeatable root `P`
 by the literal key `"a"`: a Date `D` under `DayFromDate`, `YearFromDate` and `AddDays` against the root Date `W`, the
@@ -283,6 +283,166 @@ private def checkOnly : List (String × String) := [
 
 /-- Removing the index declaration draws `MVK_NO_INDEX_FIELD` once per rule holding a keyed read. -/
 example : classesAgree modelCheck checkOnly = some (9, true) := by
+  native_decide
+
+/-! ## Further scalar functions over a keyed cell
+
+The [scalar capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/MANIFEST.sha256) reads a Number `N` under `AbsValue` and beside the root Number `M` under
+operand-list `Max`, a bounded Number `H` as the hour of `Time(…)`, a Date `D` under operand-list `Min` with a constant,
+and a Date Range `DR` under `AtLeastOneDateRangeOverlaps` against the root ranges `A` and `B`, each keyed `"a"`. Its
+controls pin the cell beside `C`, `FieldNotFilled` of it, and `KXOverlapsU` asks `A` and pins `DR` to it. -/
+
+private def scalars : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbs.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbs.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbs.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbs0.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbs0.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbs0.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTime.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXTime.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXTime.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMax.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMax.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMax.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlaps.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlaps.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlaps.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbsU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbsU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbsU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbsU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbsU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbsU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbsU-without-PinN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbsU-without-PinN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbsU-without-PinN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbsU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbsU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbsU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbsU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXAbsU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXAbsU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTimeU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXTimeU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXTimeU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTimeU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXTimeU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXTimeU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTimeU-without-PinH.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXTimeU-without-PinH.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXTimeU-without-PinH.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTimeU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXTimeU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXTimeU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTimeU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXTimeU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXTimeU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMinU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMinU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMinU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMinU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMinU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMinU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMinU-without-PinD.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMinU-without-PinD.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMinU-without-PinD.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMinU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMinU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMinU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMinU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMinU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMinU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMaxU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMaxU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMaxU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMaxU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMaxU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMaxU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMaxU-without-PinN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMaxU-without-PinN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMaxU-without-PinN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMaxU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMaxU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMaxU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMaxU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXMaxU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXMaxU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlapsU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlapsU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlapsU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlapsU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU-without-PinDR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlapsU-without-PinDR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlapsU-without-PinDR.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlapsU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlapsU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU-without-NeedA.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlapsU-without-NeedA.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlapsU-without-NeedA.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/request-KXOverlapsU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/artifact-KXOverlapsU-without-ZOff.json" } ]
+
+/-- `AbsValue` reads a cell selecting nothing as `0`, and operand-list `Max` reads an empty operand as `0`, so
+`Max(-7, empty) > -1` fires; the other functions over such a cell do not fire; each control rejects every row, and each
+removal accepts the rows only that rule rejects. -/
+example : scalars.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("rootEmpty", ["J"], true)],
+      [("empty", [], true), ("full", [], true), ("other", [], true), ("aEmpty", ["J"], true), ("noMatch", ["J"], true), ("noGroup", ["J"], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("rootEmpty", [], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("rootEmpty", ["J"], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("rootEmpty", ["J"], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", ["J"], true), ("aEmpty", ["J"], true), ("noMatch", ["J"], true), ("noGroup", ["J"], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("rootEmpty", ["J"], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("rootEmpty", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinH", ["PinH"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinH", ["PinH"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinH", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinH", ["PinH"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinH", ["PinH"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinD", ["PinD"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinD", ["PinD"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinD", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinD", ["PinD"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinD", ["PinD"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", [], true)],
+      [("empty", ["C", "NeedA"], true), ("forJ", ["J"], true), ("forPinDR", ["PinDR"], true), ("forC", ["C"], true), ("forNeedA", ["NeedA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "NeedA"], true), ("forJ", [], true), ("forPinDR", ["PinDR"], true), ("forC", ["C"], true), ("forNeedA", ["NeedA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "NeedA"], true), ("forJ", ["J"], true), ("forPinDR", [], true), ("forC", ["C"], true), ("forNeedA", ["NeedA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["NeedA"], true), ("forJ", ["J"], true), ("forPinDR", ["PinDR"], true), ("forC", [], true), ("forNeedA", ["NeedA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinDR", ["PinDR"], true), ("forC", ["C"], true), ("forNeedA", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "NeedA"], true), ("forJ", ["J"], true), ("forPinDR", ["PinDR"], true), ("forC", ["C"], true), ("forNeedA", ["NeedA"], true), ("forZOff", [], true)]] := by
+  native_decide
+
+example : scalars.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+private def scalarModelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/model-check.json"
+
+private def scalarCheckOnly : List (String × String) := [
+  ("KXAbsU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXAbsU-without-Idx.json"),
+  ("KXTimeU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXTimeU-without-Idx.json"),
+  ("KXMinU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMinU-without-Idx.json"),
+  ("KXMaxU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXMaxU-without-Idx.json"),
+  ("KXOverlapsU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-scalars-2026-12-02/KXOverlapsU-without-Idx.json")]
+
+example : classesAgree scalarModelCheck scalarCheckOnly = some (5, true) := by
   native_decide
 
 end A12Kernel.Dm.IndexKeyedTemporalLocks
