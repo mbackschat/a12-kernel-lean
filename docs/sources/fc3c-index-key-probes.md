@@ -473,6 +473,29 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/MANIFEST.sha256) SHA-256 `43951611724689302f49fabbbee333032cc5ce21c9c97c5b53cfdb2cdabab9c8`.
 - `limits`: String keys, a Number `N` and two operands with the keyed read first only; other key kinds, a second keyed operand, a starred or group operand beside it, other list functions, arithmetic and other rule loci are not varied.
 
+<a id="src-fc3c-keyed-field-kinds"></a>
+#### On kernel 31.3.1 a keyed String, Enumeration, Boolean or Date value is not given where it selects nothing, so no comparison of it fires there, measured 2026-12-02
+
+- `producer`: as [the orderings capture](#src-fc3c-keyed-orderings)'s; 63 `:adapter:kernelProbe` requests of 353 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the capture's `model-check.json` records all 63 models passing `dmtool model check` and each of the ten check-only models removing the index declaration failing it with `MVK_NO_INDEX_FIELD` once per rule holding a keyed read; the measurement checkout's status was empty before and after.
+- `models`: below a non-repeatable root `P` holding a String `Z`, a String `Q` and a Date `W` of format `yyyy-MM-dd`, a repeatable `R` of three slots indexed by its String `K` and holding a String `V`, an Enumeration `E` of `A` and `B`, a Boolean `B` and a Date `D` of `W`'s format, each rule declared in `P` reporting on `Z` and ending `And FieldNotFilled(Z)`.
+  - runtime, with `V`, `E`, `B` and `D` keyed `"a"` but in `KKStrQ`:
+
+    | Model | Rule `J` |
+    |---|---|
+    | `KKStrEq`, `KKStrNe` | `V == "x"`, `V != "x"` |
+    | `KKStrQ` | `[/P/R/V For Q] == "x"` |
+    | `KKEnEq`, `KKEnNe` | `E == "A"`, `E != "A"` |
+    | `KKBoEq` | `B == True` |
+    | `KKDaLt`, `KKDaEqW` | `D < "02.01.2024"`, `D == [W]` |
+    | `KKLen`, `KKLen0` | `Length(V) > 1`, `Length(V) == 0` |
+    | `KKList` | `FieldValueIncludedInValueList(V, "ab", "x")` |
+  - controls: one per runtime model but `KKLen0`, named with `U`, each forcing `J` with a comparison of the same cell, `C`, `FieldNotFilled` of it, and in `KKDaEqWU` and `KKStrQU` a pin of `W` or `Q`; each holds `ZOff`, `FieldFilled(Z)`, and comes with one model per removal of a rule and one check-only model removing the index declaration.
+- `rows`: each runtime model reads `P` holding nothing; `Q` `a` and `W` `2024-01-01` beside row `a` holding `x`, `A`, `true` and `2024-01-01`, holding `yz`, `B`, `false` and `2024-01-05`, or holding nothing, a row `b` only, no `R`, and two rows `a`; and beside the first row, `Q` empty or `b`, `W` empty or `2024-01-05`. Each control's request holds `empty` and, per rule, a row only that rule rejects.
+- `runtime`: a selected cell compares by its value; an empty cell, a key no row carries, an empty or unmatched `Q` and an absent `R` are not given, so no comparison over them fires, `!=` and the value list included, where a Number `!=` fires, as [spec/08 §4.1](../../spec/08-paths-and-references.md#41-what-a-semantic-index-read-yields) states, while their `Length` reads `0`, so `KKLen0` fires on them; `D == [W]` with `W` empty stays silent; two rows `a` draw only their `uniqueIndex` findings; and over `P` holding nothing no comparison fires. Each control rejects every row, and each removal accepts exactly its rule's row.
+- `local`: [`IndexKeyedKindLeafLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change; Lean's codes, computed before the probes, already matched every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/MANIFEST.sha256) SHA-256 `80bbf093338f37580a958979fbb39f49f7e6bd6413710570f3ea49b0ac09e611`.
+- `limits`: String keys only; Time, DateTime, date fragment, Date Range, Confirm and custom cells, other Date formats, other operators of these kinds, a field key beside the String `==`, functions over these cells and other rule loci are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

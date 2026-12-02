@@ -1,0 +1,50 @@
+{
+  "model": "KKStrEqU-without-C.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinV",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "V": "y"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

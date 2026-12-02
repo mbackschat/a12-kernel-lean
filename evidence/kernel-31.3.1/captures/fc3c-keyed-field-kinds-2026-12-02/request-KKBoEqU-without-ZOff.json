@@ -1,0 +1,50 @@
+{
+  "model": "KKBoEqU-without-ZOff.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "B": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinB",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "B": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

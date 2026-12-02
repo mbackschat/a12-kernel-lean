@@ -1,0 +1,50 @@
+{
+  "model": "KKEnNeU.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "E": "B"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinA",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "E": "A"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KKStrEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrNe.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnNe.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKBoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaLt.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLen.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLen0.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKList.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrEqU-without-PinV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrEqU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrEqU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrNeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrNeU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrNeU-without-PinX.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrNeU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrNeU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnEqU-without-PinE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnEqU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnEqU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnNeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnNeU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnNeU-without-PinA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnNeU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKEnNeU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKBoEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKBoEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKBoEqU-without-PinB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKBoEqU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKBoEqU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaLtU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaLtU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaLtU-without-PinD.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaLtU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaLtU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqWU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqWU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqWU-without-PinW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqWU-without-PinD.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqWU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKDaEqWU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLenU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLenU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLenU-without-PinV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLenU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKLenU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKListU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKListU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKListU-without-PinV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKListU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKListU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQU-without-PinQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQU-without-PinV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrQU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KKStrEqU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKStrNeU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKEnEqU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKEnNeU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKBoEqU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKDaLtU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKDaEqWU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKLenU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKListU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KKStrQU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

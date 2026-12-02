@@ -1,0 +1,74 @@
+{
+  "model": "KKDaEqWU-without-ZOff.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinW",
+      "documentInline": {
+        "P": {
+          "W": "2024-01-05",
+          "R": [
+            {
+              "K": "a",
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinD",
+      "documentInline": {
+        "P": {
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "D": "2024-01-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forC",
+      "documentInline": {
+        "P": {
+          "W": "2024-01-01"
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "header": {
+    "id": "KKStrEqU-without-C",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "KKStrEqU-without-C",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/Z",
+                "name": "Z",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Q",
+                "name": "Q",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/W",
+                "name": "W",
+                "Field": {
+                  "fieldType": {
+                    "type": "DateType",
+                    "DateType": {
+                      "format": "yyyy-MM-dd"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/R",
+                "name": "R",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/P/R/K",
+                      "name": "K",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R/V",
+                      "name": "V",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R/E",
+                      "name": "E",
+                      "Field": {
+                        "fieldType": {
+                          "type": "EnumerationType",
+                          "EnumerationType": {
+                            "values": [
+                              {
+                                "value": "A"
+                              },
+                              {
+                                "value": "B"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R/B",
+                      "name": "B",
+                      "Field": {
+                        "fieldType": {
+                          "type": "BooleanType",
+                          "BooleanType": {}
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R/D",
+                      "name": "D",
+                      "Field": {
+                        "fieldType": {
+                          "type": "DateType",
+                          "DateType": {
+                            "format": "yyyy-MM-dd"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "indexFieldName": "K"
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/J",
+                "name": "J",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "J",
+                  "errorCondition": "[/P/R/V For \"a\"] == \"x\" And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "J"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/PinV",
+                "name": "PinV",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "PinV",
+                  "errorCondition": "[/P/R/V For \"a\"] != \"x\" And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "PinV"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/ZOff",
+                "name": "ZOff",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "ZOff",
+                  "errorCondition": "FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "ZOff"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

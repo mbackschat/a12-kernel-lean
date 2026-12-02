@@ -1,0 +1,188 @@
+{
+  "model": "KKEnEq.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "full",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "other",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "V": "yz",
+              "E": "B",
+              "B": false,
+              "D": "2024-01-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "aEmpty",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "noMatch",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "b",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "noGroup",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-01"
+        }
+      }
+    },
+    {
+      "name": "dup",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            },
+            {
+              "K": "a",
+              "V": "yz",
+              "E": "B",
+              "B": false,
+              "D": "2024-01-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "qEmpty",
+      "documentInline": {
+        "P": {
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "qOther",
+      "documentInline": {
+        "P": {
+          "Q": "b",
+          "W": "2024-01-01",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "wEmpty",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "wOther",
+      "documentInline": {
+        "P": {
+          "Q": "a",
+          "W": "2024-01-05",
+          "R": [
+            {
+              "K": "a",
+              "V": "x",
+              "E": "A",
+              "B": true,
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

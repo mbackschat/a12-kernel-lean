@@ -16,7 +16,7 @@ with a clock-format Date key, whose spellings coincide.
 
 Each row's Kernel codes are compared with Lean's formal findings, the index preliminary's generated
 findings and the authored rules' messages, and its acceptance under both relations with
-`sampleAcceptance`'s. Later sections lock the keyed value read under orderings and inside list functions, and each
+`sampleAcceptance`'s. Later sections lock the keyed value read under orderings, inside list functions and over further field kinds, and each
 control's index removal by its model-check classes. -/
 
 namespace A12Kernel.Dm.IndexKeyedKindLeafLocks
@@ -516,6 +516,296 @@ private def listCheckOnly : List (String × String) := [
 /-- Removing the index declaration draws `MVK_NO_INDEX_FIELD` once per keyed rule, and `Sum` over the keyed cell alone
 draws its operand-count class `MVK_PARAMSIZE_INVALIDN`. -/
 example : classesAgree listModelCheck listCheckOnly = some (7, true) := by
+  native_decide
+
+/-! ## A keyed value of further field kinds
+
+The [field-kind capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/MANIFEST.sha256) reads a String `V`, an Enumeration `E`, a Boolean `B` and a Date `D`
+of the same String-keyed `R`: `V` under `==` and `!=`, by the literal key and by `Q`, under `Length` and in a value
+list, `E` under `==` and `!=`, `B` under `== True`, and `D` under `<` against a literal and `==` against the root Date
+`W`. Its controls force each leaf with `Pin…`, a comparison of the same cell, beside `C`, `FieldNotFilled` of it, and
+`PinQ` or `PinW` on the root operand; `ZOff` forbids `Z`. -/
+
+private def fieldKinds : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEq.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrEq.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrEq.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNe.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrNe.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrNe.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEq.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnEq.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnEq.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNe.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnNe.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnNe.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEq.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKBoEq.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKBoEq.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLt.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaLt.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaLt.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqW.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqW.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqW.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLen.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLen.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLen.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLen0.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLen0.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLen0.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKList.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKList.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKList.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQ.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQ.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQ.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEqU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrEqU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrEqU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEqU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrEqU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrEqU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEqU-without-PinV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrEqU-without-PinV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrEqU-without-PinV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEqU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrEqU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrEqU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEqU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrEqU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrEqU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNeU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrNeU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrNeU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNeU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrNeU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrNeU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNeU-without-PinX.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrNeU-without-PinX.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrNeU-without-PinX.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNeU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrNeU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrNeU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNeU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrNeU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrNeU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEqU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnEqU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnEqU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEqU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnEqU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnEqU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEqU-without-PinE.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnEqU-without-PinE.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnEqU-without-PinE.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEqU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnEqU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnEqU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEqU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnEqU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnEqU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNeU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnNeU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnNeU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNeU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnNeU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnNeU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNeU-without-PinA.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnNeU-without-PinA.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnNeU-without-PinA.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNeU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnNeU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnNeU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNeU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKEnNeU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKEnNeU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEqU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKBoEqU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKBoEqU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEqU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKBoEqU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKBoEqU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEqU-without-PinB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKBoEqU-without-PinB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKBoEqU-without-PinB.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEqU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKBoEqU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKBoEqU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEqU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKBoEqU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKBoEqU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLtU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaLtU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaLtU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLtU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaLtU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaLtU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLtU-without-PinD.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaLtU-without-PinD.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaLtU-without-PinD.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLtU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaLtU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaLtU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLtU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaLtU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaLtU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqWU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqWU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqWU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqWU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU-without-PinW.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqWU-without-PinW.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqWU-without-PinW.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU-without-PinD.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqWU-without-PinD.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqWU-without-PinD.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqWU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqWU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKDaEqWU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKDaEqWU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLenU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLenU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLenU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLenU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLenU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLenU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLenU-without-PinV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLenU-without-PinV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLenU-without-PinV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLenU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLenU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLenU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLenU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKLenU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKLenU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKListU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKListU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKListU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKListU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKListU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKListU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKListU-without-PinV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKListU-without-PinV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKListU-without-PinV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKListU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKListU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKListU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKListU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKListU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKListU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU-without-PinQ.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQU-without-PinQ.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQU-without-PinQ.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU-without-PinV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQU-without-PinV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQU-without-PinV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/request-KKStrQU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/artifact-KKStrQU-without-ZOff.json" } ]
+
+/-- An empty cell, a key no row carries, an empty `Q` and an absent `R` are not given, so no comparison of these kinds
+fires on them, `!=` included, while their `Length` reads `0`; each control rejects every row, and each removal accepts
+exactly the row only that rule rejects. -/
+example : fieldKinds.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("wEmpty", ["J"], true), ("wOther", ["J"], true)],
+      [("empty", [], true), ("full", [], true), ("other", ["J"], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("wEmpty", [], true), ("wOther", [], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("wEmpty", ["J"], true), ("wOther", ["J"], true)],
+      [("empty", [], true), ("full", [], true), ("other", ["J"], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("wEmpty", [], true), ("wOther", [], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("wEmpty", ["J"], true), ("wOther", ["J"], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("wEmpty", ["J"], true), ("wOther", ["J"], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("wEmpty", [], true), ("wOther", [], true)],
+      [("empty", [], true), ("full", [], true), ("other", ["J"], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("wEmpty", [], true), ("wOther", [], true)],
+      [("empty", [], true), ("full", [], true), ("other", [], true), ("aEmpty", ["J"], true), ("noMatch", ["J"], true), ("noGroup", ["J"], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("wEmpty", [], true), ("wOther", [], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("wEmpty", ["J"], true), ("wOther", ["J"], true)],
+      [("empty", [], true), ("full", ["J"], true), ("other", [], true), ("aEmpty", [], true), ("noMatch", [], true), ("noGroup", [], true), ("dup", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("wEmpty", ["J"], true), ("wOther", ["J"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinX", ["PinX"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinX", ["PinX"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinX", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinX", ["PinX"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinX", ["PinX"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinE", ["PinE"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinE", ["PinE"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinE", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinE", ["PinE"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinE", ["PinE"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinA", ["PinA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinA", ["PinA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinA", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinA", ["PinA"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinA", ["PinA"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinB", ["PinB"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinB", ["PinB"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinB", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinB", ["PinB"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinB", ["PinB"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinD", ["PinD"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinD", ["PinD"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinD", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinD", ["PinD"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinD", ["PinD"], true), ("forZOff", [], true)],
+      [("empty", ["C", "PinW"], true), ("forJ", ["J"], true), ("forPinW", ["PinW"], true), ("forPinD", ["PinD"], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "PinW"], true), ("forJ", [], true), ("forPinW", ["PinW"], true), ("forPinD", ["PinD"], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinW", [], true), ("forPinD", ["PinD"], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "PinW"], true), ("forJ", ["J"], true), ("forPinW", ["PinW"], true), ("forPinD", [], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinW"], true), ("forJ", ["J"], true), ("forPinW", ["PinW"], true), ("forPinD", ["PinD"], true), ("forC", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "PinW"], true), ("forJ", ["J"], true), ("forPinW", ["PinW"], true), ("forPinD", ["PinD"], true), ("forC", ["C"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinV", ["PinV"], true), ("forZOff", [], true)],
+      [("empty", ["C", "PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinV", ["PinV"], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "PinQ"], true), ("forJ", [], true), ("forPinQ", ["PinQ"], true), ("forPinV", ["PinV"], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinQ", [], true), ("forPinV", ["PinV"], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinV", [], true), ("forC", ["C"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinV", ["PinV"], true), ("forC", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C", "PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinV", ["PinV"], true), ("forC", ["C"], true), ("forZOff", [], true)]] := by
+  native_decide
+
+example : fieldKinds.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+private def kindModelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/model-check.json"
+
+private def kindCheckOnly : List (String × String) := [
+  ("KKStrEqU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrEqU-without-Idx.json"),
+  ("KKStrNeU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrNeU-without-Idx.json"),
+  ("KKEnEqU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnEqU-without-Idx.json"),
+  ("KKEnNeU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKEnNeU-without-Idx.json"),
+  ("KKBoEqU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKBoEqU-without-Idx.json"),
+  ("KKDaLtU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaLtU-without-Idx.json"),
+  ("KKDaEqWU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKDaEqWU-without-Idx.json"),
+  ("KKLenU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKLenU-without-Idx.json"),
+  ("KKListU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKListU-without-Idx.json"),
+  ("KKStrQU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/KKStrQU-without-Idx.json")]
+
+example : classesAgree kindModelCheck kindCheckOnly = some (10, true) := by
   native_decide
 
 end A12Kernel.Dm.IndexKeyedKindLeafLocks
