@@ -1,0 +1,73 @@
+{
+  "model": "KTOverlapU-without-C.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "A": "2024-01-01/2024-01-10",
+          "R": [
+            {
+              "K": "a",
+              "DR": "2024-01-01/2024-01-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinDR",
+      "documentInline": {
+        "P": {
+          "A": "2024-03-01/2024-03-10",
+          "R": [
+            {
+              "K": "a",
+              "DR": "2024-01-01/2024-01-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forC",
+      "documentInline": {
+        "P": {
+          "A": "2024-01-01/2024-01-10"
+        }
+      }
+    },
+    {
+      "name": "forNeedA",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "DR": "2024-01-01/2024-01-10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

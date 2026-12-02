@@ -1,0 +1,379 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KTDay.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDay0.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTYear.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAdd.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeLt.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTHours.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlap.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTVad.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTInvalid.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDayU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDayU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDayU-without-PinD.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDayU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDayU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTYearU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTYearU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTYearU-without-PinD.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTYearU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTYearU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddU-without-PinW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddU-without-PinD.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTAddU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeEqU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeEqU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeEqU-without-PinT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeEqU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeEqU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeLtU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeLtU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeLtU-without-PinT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeLtU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTTimeLtU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTHoursU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTHoursU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTHoursU-without-PinT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTHoursU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTHoursU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlapU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlapU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlapU-without-PinDR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlapU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlapU-without-NeedA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTOverlapU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTVadU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTVadU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTVadU-without-PinL.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTVadU-without-C.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTVadU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTInvalidU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTInvalidU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTInvalidU-without-PinMo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTInvalidU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KTDayU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTYearU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTAddU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTTimeEqU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTTimeLtU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTHoursU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTOverlapU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTVadU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "KTInvalidU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD",
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

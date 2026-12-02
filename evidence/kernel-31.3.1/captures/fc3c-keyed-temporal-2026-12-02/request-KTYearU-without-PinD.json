@@ -1,0 +1,50 @@
+{
+  "model": "KTYearU-without-PinD.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "D": "2024-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinD",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "D": "2023-01-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

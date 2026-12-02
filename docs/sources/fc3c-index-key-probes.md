@@ -496,6 +496,28 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-field-kinds-2026-12-02/MANIFEST.sha256) SHA-256 `80bbf093338f37580a958979fbb39f49f7e6bd6413710570f3ea49b0ac09e611`.
 - `limits`: String keys only; Time, DateTime, date fragment, Date Range, Confirm and custom cells, other Date formats, other operators of these kinds, a field key beside the String `==`, functions over these cells and other rule loci are not varied.
 
+<a id="src-fc3c-keyed-temporal"></a>
+#### On kernel 31.3.1 keyed Time, Date Range and day-optional Date cells and temporal functions over keyed cells read a no-match as not given, measured 2026-12-02
+
+- `producer`: as [the orderings capture](#src-fc3c-keyed-orderings)'s; 57 `:adapter:kernelProbe` requests of 307 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the capture's `model-check.json` records all 57 models passing `dmtool model check` and each of the nine check-only models removing the index declaration failing it with `MVK_NO_INDEX_FIELD` once per rule holding a keyed read; the measurement checkout's status was empty before and after.
+- `models`: below a non-repeatable root `P` holding a String `Z`, a String `Q`, a Date `W` of format `yyyy-MM-dd` and a Date Range `A` of that format and separator `/`, a repeatable `R` of three slots indexed by its String `K` and holding a Date `D`, a Time `T` of format `HH:mm:ss`, a Date Range `DR` like `A`, a day-optional Date `PD` and a Number `Mo` from `0` to `12`, each rule declared in `P` reporting on `Z` and ending `And FieldNotFilled(Z)`.
+  - runtime, each cell keyed `"a"` but in `KTAddQ`:
+
+    | Model | Rule `J` |
+    |---|---|
+    | `KTDay`, `KTDay0`, `KTYear` | `DayFromDate(D) == 1`, `DayFromDate(D) == 0`, `YearFromDate(D) > 2023` |
+    | `KTAdd`, `KTAddQ` | `AddDays(D, 1) == [W]`, the second keyed by `Q` |
+    | `KTTimeEq`, `KTTimeLt`, `KTHours` | `T == "10:00:00"`, `T < "12:00:00"`, `HoursFromTime(T) == 10` |
+    | `KTOverlap` | `DateRangesOverlap(DR, A)` |
+    | `KTVad` | `ValueAsDate(PD, FirstDay) == "01.02.2024"` |
+    | `KTInvalid` | `Invalid(Date("01", Mo, "2024"))` |
+  - controls: one per runtime model but `KTDay0` and `KTAddQ`, named with `U`, each forcing `J` with a pin of the same cell beside `C`, `FieldNotFilled` of it, but in `KTInvalidU`, whose `J` fires over an empty `Mo` itself; `KTAddU` also pins `W`, `KTOverlapU` pins `DR` to `A` and asks `A` with `NeedA`, and `KTVadU` pins `ValueAsDate(PD, LastDay)` to `29.02.2024`; each holds `ZOff`, `FieldFilled(Z)`, and comes with one model per removal of a rule and one check-only model removing the index declaration.
+- `rows`: each runtime model reads `P` holding nothing; `Q` `a`, `W` `2024-01-02` and `A` `2024-01-05/2024-01-20` beside row `a` holding `2024-01-01`, `10:00:00`, `2024-01-01/2024-01-10`, `2024-02-00` and `0`, holding `2023-05-07`, `13:30:00`, `2024-02-01/2024-02-10`, `2024-02-01` and `2`, or holding nothing, a row `b` only, no `R`, and two rows `a`; and beside the first row, `Q` `b`, or `W` and `A` empty. Each control's request holds `empty` and, per rule, a row only that rule rejects.
+- `runtime`: a selected cell reads by its value, `2024-02-00` as February 2024, whose first day is `01.02.2024`; an empty cell, a key no row carries, an unmatched `Q` and an absent `R` are not given, so no comparison, `AddDays`, `HoursFromTime` or overlap over them fires, while `DayFromDate` reads them as `0`, so `KTDay0` fires on them, and `Invalid(Date(…))` over a missing month fires, over `P` holding nothing too, as [spec/05 §3.6](../../spec/05-dates-and-time.md#36-valid-and-invalid-over-date) and spec/03's `fires on empty` list state; an empty `W` or `A` silences `KTAdd` and `KTOverlap`; two rows `a` draw only their `uniqueIndex` findings. Each control rejects every row, and each removal accepts the rows only that rule rejects.
+- `local`: [`IndexKeyedTemporalLocks`](../../A12Kernel/Reference/Dm/IndexKeyedTemporalLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no evaluator change; Lean's codes, computed before the probes, already matched every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-temporal-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-temporal-2026-12-02/MANIFEST.sha256) SHA-256 `7f237097671f28e7aac96018394b5edb6bfdefbb28b5fdd8a43e4ece42d6a0c2`.
+- `limits`: String keys and the formats named only; DateTime, date fragment, Confirm and custom cells, other temporal functions, `Valid(Date(…))`, `LastDay` beyond the pin, other operators over these reads and other rule loci are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

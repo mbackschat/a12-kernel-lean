@@ -1,0 +1,50 @@
+{
+  "model": "KTVadU-without-PinL.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "PD": "2024-02-00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinL",
+      "documentInline": {
+        "P": {
+          "R": [
+            {
+              "K": "a",
+              "PD": "2024-03-00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

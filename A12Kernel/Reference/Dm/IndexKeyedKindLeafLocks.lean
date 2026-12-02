@@ -4,6 +4,8 @@ public import Lean.Data.Json
 public meta import Lean.Data.Json
 public import A12Kernel.Reference.Dm.CaptureCodes
 public meta import A12Kernel.Reference.Dm.CaptureCodes
+public import A12Kernel.Reference.Dm.CheckOnlyClasses
+public meta import A12Kernel.Reference.Dm.CheckOnlyClasses
 
 @[expose] public section
 
@@ -21,7 +23,7 @@ control's index removal by its model-check classes. -/
 
 namespace A12Kernel.Dm.IndexKeyedKindLeafLocks
 
-open Lean CaptureCodes
+open Lean CaptureCodes CheckOnlyClasses
 
 private def captures : List Capture :=
   [
@@ -305,30 +307,6 @@ private def orderingCheckOnly : List (String × String) := [
   ("KORevU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/KORevU-without-Idx.json"),
   ("KOZeroU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/KOZeroU-without-Idx.json"),
   ("KOFldU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/KOFldU-without-Idx.json")]
-
-/-- The Kernel's model-check classes for the models `keep` names, in the capture's order. -/
-private def kernelClasses (modelCheck : String) (keep : String → Bool) : Option (List (String × List String)) := do
-  let checks ← ((Json.parse modelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
-  let classes ← checks.toList.mapM fun check => do
-    let model ← (check.getObjValAs? String "model").toOption
-    let codes ← (check.getObjValAs? (Array String) "codes").toOption
-    pure ((model.dropEnd 5).toString, codes.toList)
-  pure (classes.filter (keep ·.1))
-
-/-- The classes Lean's reader gives a model's rules, in rule order. -/
-private def leanClasses (checkOnly : List (String × String)) : Option (List (String × List String)) :=
-  checkOnly.mapM fun (name, text) => do
-    let dm ← ((parseModelJson text).bind (readModel ·)).toOption
-    let language ← Language.ofCode? dm.conditionLanguage
-    pure (name, dm.rules.flatMap fun rule => match checkValidationRule dm language rule with
-      | .ok _ => []
-      | .error refusal => if refusal.kernelClasses.isEmpty then [refusal.detail] else refusal.kernelClasses)
-
-/-- How many check-only models the Kernel lists, and whether Lean gives each the same classes. -/
-private def classesAgree (modelCheck : String) (checkOnly : List (String × String)) : Option (Nat × Bool) := do
-  let kernel ← kernelClasses modelCheck fun name => checkOnly.any (·.1 == name)
-  let lean ← leanClasses checkOnly
-  pure (kernel.length, kernel.length == lean.length && (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)
 
 /-- Removing the index declaration draws `MVK_NO_INDEX_FIELD` once per rule holding a keyed read. -/
 example : classesAgree orderingModelCheck orderingCheckOnly = some (7, true) := by
