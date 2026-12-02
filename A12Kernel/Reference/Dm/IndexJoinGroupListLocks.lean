@@ -108,13 +108,14 @@ private def modelCheck : String := include_str "../../../evidence/kernel-31.3.1/
 
 private def checkOnlyNames : List String := ["JRNoneBoth", "JRNotAllBoth", "JRStarFldCnt", "JRStarGrpAll", "JRStarGrpCnt", "JRStarGrpOwn"]
 
-private def kernelClasses : Option (List (String × List String)) := do
+/-- The Kernel's classes per model `keep` selects in a capture's `model-check.json`. -/
+private def kernelClasses (modelCheck : String) (keep : String → Bool) : Option (List (String × List String)) := do
   let checks ← ((Json.parse modelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
   let classes ← checks.toList.mapM fun check => do
     let model ← (check.getObjValAs? String "model").toOption
     let codes ← (check.getObjValAs? (Array String) "codes").toOption
     pure ((model.dropEnd 5).toString, codes.toList)
-  pure (classes.filter fun (n, _) => checkOnlyNames.contains n)
+  pure (classes.filter (keep ·.1))
 
 private def checkOnly : List (String × String) := [
   ("JRNoneBoth", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRNoneBoth.json"),
@@ -125,7 +126,7 @@ private def checkOnly : List (String × String) := [
   ("JRStarGrpOwn", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpOwn.json")]
 
 /-- The classes Lean's reader gives a model's rules, each once, in first-refusal order. -/
-private def leanClasses : Option (List (String × List String)) :=
+private def leanClasses (checkOnly : List (String × String)) : Option (List (String × List String)) :=
   checkOnly.mapM fun (name, text) => do
     let dm ← ((parseModelJson text).bind (readModel ·)).toOption
     let language ← Language.ofCode? dm.conditionLanguage
@@ -137,10 +138,299 @@ private def leanClasses : Option (List (String × List String)) :=
 /-- The negative group lists alone draw `MVK_PARALLEL_ITERATION_INVALID`, and the starred operands without
 a read of the error field draw the class the Kernel gives each. -/
 example : (do
-    let kernel ← kernelClasses
-    let lean ← leanClasses
+    let kernel ← kernelClasses modelCheck checkOnlyNames.contains
+    let lean ← leanClasses checkOnly
     pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
     some (6, true) := by
+  native_decide
+
+/-! ## Contradiction controls
+
+The [controls capture](../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/MANIFEST.sha256) forces each admitted leaf shape with rules in `P` reporting on a
+String `Z`, each ending `Or FieldFilled(Z)`, which ask or forbid a row or a filled `V` on either side, and with
+`PinK1` and `PinK2` holding both keys at `a`: `JRAllBothU` and `JRCntGt1U` force a key-only row on each side,
+`JRSideFldAllU`, `JRSideFldCntU` and `JRFldCntU` a filled `V` on each, so the two rows pair; `JRAnyBothU` asks any
+`R1` row; `JRGncfBothU` and `JRCntEq1U` an `R1` row without a partner, and `JRNoneRightU`, `JRNotAllGU`,
+`JRCntLt2GU` and `JRSideFldNoneU` an `R1` `V` without one, whose `NoR2` removal row offers a key-only partner.
+Each control comes with one model per removal of a rule, probed over rows one of which only that rule rejects,
+`empty` standing in where that is the empty document, and two check-only models removing one side's index
+declaration. -/
+
+private def controlCaptures : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAllBothU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAllBothU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAllBothU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAllBothU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAllBothU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAllBothU-without-PinK1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAllBothU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAllBothU-without-PinK2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAllBothU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAllBothU-without-NeedR1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-NeedR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAllBothU-without-NeedR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAllBothU-without-NeedR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntGt1U.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntGt1U.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntGt1U-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntGt1U-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntGt1U-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntGt1U-without-PinK1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntGt1U-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntGt1U-without-PinK2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntGt1U-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntGt1U-without-NeedR1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-NeedR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntGt1U-without-NeedR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntGt1U-without-NeedR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAnyBothU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAnyBothU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAnyBothU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAnyBothU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAnyBothU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAnyBothU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAnyBothU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRAnyBothU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRAnyBothU-without-NeedR1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRGncfBothU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRGncfBothU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRGncfBothU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRGncfBothU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRGncfBothU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRGncfBothU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRGncfBothU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRGncfBothU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRGncfBothU-without-NeedR1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRGncfBothU-without-NoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRGncfBothU-without-NoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRGncfBothU-without-NoR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntEq1U.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntEq1U.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntEq1U.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntEq1U-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntEq1U-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntEq1U-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntEq1U-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntEq1U-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntEq1U-without-NeedR1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntEq1U-without-NoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntEq1U-without-NoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntEq1U-without-NoR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNoneRightU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNoneRightU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNoneRightU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNoneRightU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNoneRightU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNoneRightU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNoneRightU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNoneRightU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNoneRightU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNoneRightU-without-NoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNoneRightU-without-NoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNoneRightU-without-NoR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNotAllGU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNotAllGU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNotAllGU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNotAllGU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNotAllGU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNotAllGU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNotAllGU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNotAllGU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNotAllGU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNotAllGU-without-NoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRNotAllGU-without-NoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRNotAllGU-without-NoR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntLt2GU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntLt2GU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntLt2GU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntLt2GU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntLt2GU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntLt2GU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntLt2GU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntLt2GU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntLt2GU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntLt2GU-without-NoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRCntLt2GU-without-NoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRCntLt2GU-without-NoR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldNoneU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldNoneU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldNoneU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldNoneU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldNoneU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldNoneU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldNoneU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldNoneU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldNoneU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldNoneU-without-NoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldNoneU-without-NoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldNoneU-without-NoR2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldAllU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldAllU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldAllU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldAllU-without-PinK1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldAllU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldAllU-without-PinK2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldAllU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldAllU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-NeedV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldAllU-without-NeedV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldAllU-without-NeedV2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldAllU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldAllU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldCntU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldCntU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldCntU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldCntU-without-PinK1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldCntU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldCntU-without-PinK2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldCntU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldCntU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-NeedV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldCntU-without-NeedV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldCntU-without-NeedV2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRSideFldCntU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRSideFldCntU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRFldCntU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRFldCntU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRFldCntU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRFldCntU-without-PinK1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRFldCntU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRFldCntU-without-PinK2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-NeedV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRFldCntU-without-NeedV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRFldCntU-without-NeedV1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-NeedV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRFldCntU-without-NeedV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRFldCntU-without-NeedV2.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/request-JRFldCntU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/artifact-JRFldCntU-without-J.json" } ]
+
+/-- Each control rejects every row, and each removal of one rule accepts exactly the row only that rule rejects:
+a key-only side counts as a filled group and its key as a filled field, and an unmatched side as neither. -/
+example : controlCaptures.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", [], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", [], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", [], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", [], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", [], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", [], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", [], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1", "NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", [], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR2"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", [], true), ("forNeedR2", ["NeedR2"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedR1", ["NeedR1"], true), ("forNeedR2", [], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", [], true)],
+      [("empty", [], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", [], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true), ("forNoR2", [], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", [], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedR1"], true), ("forJ", ["J"], true), ("forNoR2", [], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", [], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", [], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", [], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", [], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", [], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", [], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", [], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR2", ["NoR2"], true)],
+      [("empty", ["NeedV1"], true), ("forJ", ["J"], true), ("forNoR2", [], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", [], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", [], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", [], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", [], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", [], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", [], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", [], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", [], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", [], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", [], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", [], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", [], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", [], true), ("forNeedV2", ["NeedV2"], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", [], true), ("forJ", ["J"], true)],
+      [("empty", ["NeedV1", "NeedV2"], true), ("forPinK1", ["PinK1"], true), ("forPinK2", ["PinK2"], true), ("forNeedV1", ["NeedV1"], true), ("forNeedV2", ["NeedV2"], true), ("forJ", [], true)]] := by
+  native_decide
+
+example : controlCaptures.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+private def controlModelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/model-check.json"
+
+private def controlCheckOnly : List (String × String) := [
+  ("JRAllBothU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-R1Idx.json"),
+  ("JRAllBothU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAllBothU-without-R2Idx.json"),
+  ("JRCntGt1U-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-R1Idx.json"),
+  ("JRCntGt1U-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntGt1U-without-R2Idx.json"),
+  ("JRAnyBothU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAnyBothU-without-R1Idx.json"),
+  ("JRAnyBothU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRAnyBothU-without-R2Idx.json"),
+  ("JRGncfBothU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRGncfBothU-without-R1Idx.json"),
+  ("JRGncfBothU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRGncfBothU-without-R2Idx.json"),
+  ("JRCntEq1U-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntEq1U-without-R1Idx.json"),
+  ("JRCntEq1U-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntEq1U-without-R2Idx.json"),
+  ("JRNoneRightU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNoneRightU-without-R1Idx.json"),
+  ("JRNoneRightU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNoneRightU-without-R2Idx.json"),
+  ("JRNotAllGU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNotAllGU-without-R1Idx.json"),
+  ("JRNotAllGU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRNotAllGU-without-R2Idx.json"),
+  ("JRCntLt2GU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntLt2GU-without-R1Idx.json"),
+  ("JRCntLt2GU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRCntLt2GU-without-R2Idx.json"),
+  ("JRSideFldNoneU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldNoneU-without-R1Idx.json"),
+  ("JRSideFldNoneU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldNoneU-without-R2Idx.json"),
+  ("JRSideFldAllU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-R1Idx.json"),
+  ("JRSideFldAllU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldAllU-without-R2Idx.json"),
+  ("JRSideFldCntU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-R1Idx.json"),
+  ("JRSideFldCntU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRSideFldCntU-without-R2Idx.json"),
+  ("JRFldCntU-without-R1Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-R1Idx.json"),
+  ("JRFldCntU-without-R2Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/JRFldCntU-without-R2Idx.json")]
+
+/-- Removing the error side's index draws `MVK_ERROR_FIELD_NO_INDEX`, and the partner's `MVK_NO_WILDCARD`, under
+every control. -/
+example : (do
+    let kernel ← kernelClasses controlModelCheck (·.endsWith "Idx")
+    let lean ← leanClasses controlCheckOnly
+    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
+    some (24, true) := by
   native_decide
 
 end A12Kernel.Dm.IndexJoinGroupListLocks

@@ -419,6 +419,20 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/MANIFEST.sha256) SHA-256 `94711c9ff52e2f596ad55b923358cf2fa5b99550039373b5f65388e796182172`.
 - `limits`: String keys and fields; two sides with one payload field each; message references and types are not compared; a side with a fixed subgroup or a repeatable descendant as a list operand, a group list over a side and a third group, and the count's other comparisons are not varied.
 
+<a id="src-fc3c-join-group-list-controls"></a>
+#### On kernel 31.3.1 contradiction controls force each group list, group count and side or field count across a keyed join, measured 2026-12-02
+
+- `producer`: as [the group-list capture](#src-fc3c-join-group-lists)'s; 57 `:adapter:kernelProbe` requests of 258 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 57 models pass `dmtool model check`, while each of the 24 check-only models removing one side's index declaration fails it, `MVK_ERROR_FIELD_NO_INDEX` for `R1` and `MVK_NO_WILDCARD` for `R2`, all recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: the [list-leaf capture](#src-fc3c-join-list-leaves)'s controls' `P`, `Z`, `R1`, `R2` and auxiliary rules, `J` in `R1` holding one leaf of the [group-list capture](#src-fc3c-join-group-lists)'s unstarred models or `NumberOfFilledFields(V, /P/R2/V) > 1`.
+  - `JRAllBothU` and `JRCntGt1U`: `AllGroupsFilled` of both sides and `NumberOfFilledGroups` of both `> 1`, with `PinK1`, `PinK2`, `NeedR1` and `NeedR2`; `JRSideFldAllU`, `JRSideFldCntU` and `JRFldCntU`: `AllFieldsFilled(/P/R1, /P/R2)` beside the partner's `V`, `NumberOfFilledFields(/P/R1, /P/R2) > 3` beside `FieldFilled(V)` and `NumberOfFilledFields(V, /P/R2/V) > 1`, with `PinK1`, `PinK2`, `NeedV1` and `NeedV2`.
+  - `JRAnyBothU`: `AtLeastOneGroupFilled` of both sides, with `NeedR1`; `JRGncfBothU` and `JRCntEq1U`: `GroupsNotCollectivelyFilled` of both sides and `NumberOfFilledGroups` of both `== 1`, with `NeedR1` and `NoR2`; `JRNoneRightU`, `JRNotAllGU`, `JRCntLt2GU` and `JRSideFldNoneU`: `NoGroupFilled(/P/R2)`, `NotAllGroupsFilled` of both, `NumberOfFilledGroups` of both `< 2` and `NoFieldFilled(/P/R2)`, each beside `FieldFilled(V)`, with `NeedV1` and `NoR2`.
+  - each control comes with one model per removal of a rule and two check-only models per removal of a side's index declaration.
+- `rows`: each control's request holds `empty` and, per rule, a row `for…` that only that rule rejects, or `empty` where that is the empty document; the `NoR2` row offers a key-only partner beside the `R1` row.
+- `runtime`: each control rejects every row, and each removal accepts exactly its rule's row: a key-only row on each side pairs into a filled pair under `AllGroupsFilled` and `NumberOfFilledGroups > 1`, a key-only partner keeps `NoGroupFilled(/P/R2)`, `NotAllGroupsFilled`, `NumberOfFilledGroups < 2` and `NoFieldFilled(/P/R2)` from firing, and an `R1` row without a partner fires `GroupsNotCollectivelyFilled` and `NumberOfFilledGroups == 1`.
+- `local`: [`IndexJoinGroupListLocks`](../../A12Kernel/Reference/Dm/IndexJoinGroupListLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/MANIFEST.sha256) SHA-256 `96e4cbff06dd291d8c3f58ee8b01cc9da9e06d97970fc67766c99884f304eb4d`.
+- `limits`: as the group-list capture's; the starred side operands have no control.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 
