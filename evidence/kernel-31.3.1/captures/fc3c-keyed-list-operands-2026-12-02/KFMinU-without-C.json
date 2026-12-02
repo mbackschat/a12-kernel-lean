@@ -1,0 +1,159 @@
+{
+  "header": {
+    "id": "KFMinU-without-C",
+    "modelType": "document",
+    "modelVersion": "29.8.0",
+    "locales": [
+      {
+        "code": "en_US"
+      }
+    ],
+    "labels": [],
+    "annotations": [],
+    "modelReferences": []
+  },
+  "content": {
+    "modelInfo": {
+      "name": "KFMinU-without-C",
+      "variant": "cockpit",
+      "revision": "Arbeitsversion",
+      "immutable": false
+    },
+    "modelConfig": {
+      "decimalSeparator": ".",
+      "timeZone": "Europe/Berlin",
+      "conditionLanguage": {
+        "code": "en_US"
+      },
+      "fieldRefByShortNameAllowed": true
+    },
+    "modelRoot": {
+      "rootGroups": [
+        {
+          "type": "Group",
+          "id": "/P",
+          "name": "P",
+          "Group": {
+            "repeatability": 1,
+            "elements": [
+              {
+                "type": "Field",
+                "id": "/P/Z",
+                "name": "Z",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/Q",
+                "name": "Q",
+                "Field": {
+                  "fieldType": {
+                    "type": "StringType"
+                  }
+                }
+              },
+              {
+                "type": "Field",
+                "id": "/P/M",
+                "name": "M",
+                "Field": {
+                  "fieldType": {
+                    "type": "NumberType",
+                    "NumberType": {}
+                  }
+                }
+              },
+              {
+                "type": "Group",
+                "id": "/P/R",
+                "name": "R",
+                "Group": {
+                  "repeatability": 3,
+                  "elements": [
+                    {
+                      "type": "Field",
+                      "id": "/P/R/K",
+                      "name": "K",
+                      "Field": {
+                        "fieldType": {
+                          "type": "StringType"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Field",
+                      "id": "/P/R/N",
+                      "name": "N",
+                      "Field": {
+                        "fieldType": {
+                          "type": "NumberType",
+                          "NumberType": {}
+                        }
+                      }
+                    }
+                  ],
+                  "indexFieldName": "K"
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/J",
+                "name": "J",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "J",
+                  "errorCondition": "MinValue(/P/R/N For \"a\", M) < 3 And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "J"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/PinN",
+                "name": "PinN",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "PinN",
+                  "errorCondition": "[/P/R/N For \"a\"] != 2 And FieldNotFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "PinN"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "Rule",
+                "id": "/P/ZOff",
+                "name": "ZOff",
+                "Rule": {
+                  "errorEntityRelPath": "../Z",
+                  "errorCode": "ZOff",
+                  "errorCondition": "FieldFilled(Z)",
+                  "severity": "ERROR",
+                  "errorMessage": [
+                    {
+                      "locale": "en_US",
+                      "text": "ZOff"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

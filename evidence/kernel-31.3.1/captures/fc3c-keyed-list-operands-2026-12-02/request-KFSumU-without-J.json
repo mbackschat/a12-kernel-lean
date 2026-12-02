@@ -1,0 +1,66 @@
+{
+  "model": "KFSumU-without-J.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "empty",
+      "documentInline": {
+        "P": {}
+      }
+    },
+    {
+      "name": "forJ",
+      "documentInline": {
+        "P": {
+          "M": 3,
+          "R": [
+            {
+              "K": "a",
+              "N": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinN",
+      "documentInline": {
+        "P": {
+          "M": 3,
+          "R": [
+            {
+              "K": "a",
+              "N": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forPinM",
+      "documentInline": {
+        "P": {
+          "M": 2,
+          "R": [
+            {
+              "K": "a",
+              "N": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "forZOff",
+      "documentInline": {
+        "P": {
+          "Z": "z"
+        }
+      }
+    }
+  ]
+}

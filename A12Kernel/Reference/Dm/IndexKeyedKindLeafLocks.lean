@@ -7,7 +7,7 @@ public meta import A12Kernel.Reference.Dm.CaptureCodes
 
 @[expose] public section
 
-/-! # FC3c's keyed value comparisons and group presences over further key kinds
+/-! # FC3c's keyed reads in further positions and over further key kinds
 
 The [keyed-kind leaf capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-kind-leaves-2026-11-20/MANIFEST.sha256) reads a repeatable `R`, indexed by each key kind
 `FC3c kinds` covers, in value comparisons, both field-presence polarities and both group-presence polarities, by a
@@ -16,7 +16,8 @@ with a clock-format Date key, whose spellings coincide.
 
 Each row's Kernel codes are compared with Lean's formal findings, the index preliminary's generated
 findings and the authored rules' messages, and its acceptance under both relations with
-`sampleAcceptance`'s. -/
+`sampleAcceptance`'s. Later sections lock the keyed value read under orderings and inside list functions, and each
+control's index removal by its model-check classes. -/
 
 namespace A12Kernel.Dm.IndexKeyedKindLeafLocks
 
@@ -305,29 +306,216 @@ private def orderingCheckOnly : List (String × String) := [
   ("KOZeroU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/KOZeroU-without-Idx.json"),
   ("KOFldU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/KOFldU-without-Idx.json")]
 
-private def kernelClasses : Option (List (String × List String)) := do
-  let checks ← ((Json.parse orderingModelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
+/-- The Kernel's model-check classes for the models `keep` names, in the capture's order. -/
+private def kernelClasses (modelCheck : String) (keep : String → Bool) : Option (List (String × List String)) := do
+  let checks ← ((Json.parse modelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
   let classes ← checks.toList.mapM fun check => do
     let model ← (check.getObjValAs? String "model").toOption
     let codes ← (check.getObjValAs? (Array String) "codes").toOption
     pure ((model.dropEnd 5).toString, codes.toList)
-  pure (classes.filter (·.1.endsWith "Idx"))
+  pure (classes.filter (keep ·.1))
 
 /-- The classes Lean's reader gives a model's rules, in rule order. -/
-private def leanClasses : Option (List (String × List String)) :=
-  orderingCheckOnly.mapM fun (name, text) => do
+private def leanClasses (checkOnly : List (String × String)) : Option (List (String × List String)) :=
+  checkOnly.mapM fun (name, text) => do
     let dm ← ((parseModelJson text).bind (readModel ·)).toOption
     let language ← Language.ofCode? dm.conditionLanguage
     pure (name, dm.rules.flatMap fun rule => match checkValidationRule dm language rule with
       | .ok _ => []
       | .error refusal => if refusal.kernelClasses.isEmpty then [refusal.detail] else refusal.kernelClasses)
 
+/-- How many check-only models the Kernel lists, and whether Lean gives each the same classes. -/
+private def classesAgree (modelCheck : String) (checkOnly : List (String × String)) : Option (Nat × Bool) := do
+  let kernel ← kernelClasses modelCheck fun name => checkOnly.any (·.1 == name)
+  let lean ← leanClasses checkOnly
+  pure (kernel.length, kernel.length == lean.length && (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)
+
 /-- Removing the index declaration draws `MVK_NO_INDEX_FIELD` once per rule holding a keyed read. -/
-example : (do
-    let kernel ← kernelClasses
-    let lean ← leanClasses
-    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
-    some (7, true) := by
+example : classesAgree orderingModelCheck orderingCheckOnly = some (7, true) := by
+  native_decide
+
+/-! ## A keyed value inside a list function
+
+The [list-operand capture](../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/MANIFEST.sha256) reads the same `[/P/R/N For "a"]` as an operand of `Sum`,
+`FirstFilledValue`, `NumberOfFilledFields`, `MinValue` and `MaxValue` beside the root Number `M`, and of `Sum` by the
+root field key `Q`. Its controls force each function with `PinN`, a `!=` read of the cell, or `NoR`, the keyed group's
+presence, beside `PinM` or `NeedM` on `M`, `C`, `FieldNotFilled` of the cell, or `PinQ` on the key; `ZOff` forbids `Z`. -/
+
+private def listOperands : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSum.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfv.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFFfv.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFFfv.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCnt.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFCnt.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFCnt.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMin.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMin.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMin.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMax.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMax.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMax.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFld.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFld.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFld.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumU-without-PinN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumU-without-PinN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumU-without-PinN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumU-without-PinM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumU-without-PinM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumU-without-PinM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfvU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFFfvU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFFfvU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfvU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFFfvU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFFfvU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfvU-without-NoR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFFfvU-without-NoR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFFfvU-without-NoR.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfvU-without-PinM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFFfvU-without-PinM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFFfvU-without-PinM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfvU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFFfvU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFFfvU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCntU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFCntU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFCntU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCntU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFCntU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFCntU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCntU-without-NoR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFCntU-without-NoR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFCntU-without-NoR.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCntU-without-NeedM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFCntU-without-NeedM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFCntU-without-NeedM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCntU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFCntU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFCntU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMinU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMinU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMinU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMinU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMinU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMinU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMinU-without-PinN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMinU-without-PinN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMinU-without-PinN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMinU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMinU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMinU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMinU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMinU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMinU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMaxU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMaxU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMaxU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMaxU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMaxU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMaxU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMaxU-without-PinN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMaxU-without-PinN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMaxU-without-PinN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMaxU-without-C.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMaxU-without-C.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMaxU-without-C.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMaxU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFMaxU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFMaxU-without-ZOff.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFldU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFldU.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFldU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFldU-without-J.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU-without-PinQ.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFldU-without-PinQ.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFldU-without-PinQ.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU-without-PinM.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFldU-without-PinM.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFldU-without-PinM.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU-without-PinN.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFldU-without-PinN.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFldU-without-PinN.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU-without-ZOff.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/request-KFSumFldU-without-ZOff.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/artifact-KFSumFldU-without-ZOff.json" } ]
+
+/-- The functions skip an empty cell, a key no row carries and an empty `Q` as an absent operand, so `FirstFilledValue`
+falls through to `M`, `NumberOfFilledFields` counts only `M`, and `MinValue` over two empty operands folds to `0`; each
+control rejects every row, and each removal accepts the rows only that rule rejects. -/
+example : listOperands.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("empty", [], true), ("a7m5", ["J"], true), ("a7", ["J"], true), ("a2m5", ["J"], true), ("aEmptyM5", [], true), ("noMatchM5", [], true), ("noGroupM5", [], true), ("onlyQ", [], true), ("dupM5", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("a0m0", [], true), ("a3m3", ["J"], true)],
+      [("empty", [], true), ("a7m5", [], true), ("a7", [], true), ("a2m5", [], true), ("aEmptyM5", ["J"], true), ("noMatchM5", ["J"], true), ("noGroupM5", ["J"], true), ("onlyQ", [], true), ("dupM5", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("a0m0", [], true), ("a3m3", [], true)],
+      [("empty", [], true), ("a7m5", [], true), ("a7", ["J"], true), ("a2m5", [], true), ("aEmptyM5", ["J"], true), ("noMatchM5", ["J"], true), ("noGroupM5", ["J"], true), ("onlyQ", [], true), ("dupM5", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("a0m0", [], true), ("a3m3", [], true)],
+      [("empty", [], true), ("a7m5", [], true), ("a7", [], true), ("a2m5", ["J"], true), ("aEmptyM5", [], true), ("noMatchM5", [], true), ("noGroupM5", [], true), ("onlyQ", ["J"], true), ("dupM5", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("a0m0", ["J"], true), ("a3m3", [], true)],
+      [("empty", [], true), ("a7m5", ["J"], true), ("a7", ["J"], true), ("a2m5", [], true), ("aEmptyM5", [], true), ("noMatchM5", [], true), ("noGroupM5", [], true), ("onlyQ", [], true), ("dupM5", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", ["J"], true), ("qOther", ["J"], true), ("a0m0", [], true), ("a3m3", [], true)],
+      [("empty", [], true), ("a7m5", ["J"], true), ("a7", ["J"], true), ("a2m5", ["J"], true), ("aEmptyM5", [], true), ("noMatchM5", [], true), ("noGroupM5", [], true), ("onlyQ", [], true), ("dupM5", ["uniqueIndex", "uniqueIndex"], true), ("qEmpty", [], true), ("qOther", [], true), ("a0m0", [], true), ("a3m3", ["J"], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forPinM", ["PinM"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", [], true), ("forPinN", ["PinN"], true), ("forPinM", ["PinM"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forPinN", [], true), ("forPinM", ["PinM"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forPinM", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forPinM", ["PinM"], true), ("forZOff", [], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forNoR", ["NoR"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", [], true), ("forNoR", ["NoR"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forNoR", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR", ["NoR"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forNoR", ["NoR"], true), ("forZOff", [], true)],
+      [("empty", ["NeedM"], true), ("forJ", ["J"], true), ("forNoR", ["NoR"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["NeedM"], true), ("forJ", [], true), ("forNoR", ["NoR"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["NeedM"], true), ("forJ", ["J"], true), ("forNoR", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forNoR", ["NoR"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["NeedM"], true), ("forJ", ["J"], true), ("forNoR", ["NoR"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", [], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", [], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", [], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["C"], true), ("forJ", ["J"], true), ("forPinN", ["PinN"], true), ("forZOff", [], true)],
+      [("empty", ["PinM", "PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinM", ["PinM"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM", "PinQ"], true), ("forJ", [], true), ("forPinQ", ["PinQ"], true), ("forPinM", ["PinM"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM"], true), ("forJ", ["J"], true), ("forPinQ", [], true), ("forPinM", ["PinM"], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinM", [], true), ("forPinN", ["PinN"], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM", "PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinM", ["PinM"], true), ("forPinN", [], true), ("forZOff", ["ZOff"], true)],
+      [("empty", ["PinM", "PinQ"], true), ("forJ", ["J"], true), ("forPinQ", ["PinQ"], true), ("forPinM", ["PinM"], true), ("forPinN", ["PinN"], true), ("forZOff", [], true)]] := by
+  native_decide
+
+example : listOperands.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+private def listModelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/model-check.json"
+
+private def listCheckOnly : List (String × String) := [
+  ("KFSumU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumU-without-Idx.json"),
+  ("KFFfvU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFFfvU-without-Idx.json"),
+  ("KFCntU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFCntU-without-Idx.json"),
+  ("KFMinU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMinU-without-Idx.json"),
+  ("KFMaxU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFMaxU-without-Idx.json"),
+  ("KFSumFldU-without-Idx", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSumFldU-without-Idx.json"),
+  ("KFSum0", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/KFSum0.json")]
+
+/-- Removing the index declaration draws `MVK_NO_INDEX_FIELD` once per keyed rule, and `Sum` over the keyed cell alone
+draws its operand-count class `MVK_PARAMSIZE_INVALIDN`. -/
+example : classesAgree listModelCheck listCheckOnly = some (7, true) := by
   native_decide
 
 end A12Kernel.Dm.IndexKeyedKindLeafLocks

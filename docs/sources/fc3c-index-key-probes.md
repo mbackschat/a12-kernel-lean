@@ -446,6 +446,33 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-orderings-2026-12-02/MANIFEST.sha256) SHA-256 `e6566fe9507c7871f1af56a65a239022b03ba977302f94c12df974bfdc7773fa`.
 - `limits`: String keys and a Number `N` only; other key kinds, a Number field of a fixed nominated group, arithmetic beside the read, other rule loci and a compromised column other than a duplicated key are not varied.
 
+<a id="src-fc3c-keyed-list-operands"></a>
+#### On kernel 31.3.1 a keyed Number value inside `Sum`, `FirstFilledValue`, `NumberOfFilledFields`, `MinValue` and `MaxValue` is skipped where it selects nothing, measured 2026-12-02
+
+- `producer`: as [the orderings capture](#src-fc3c-keyed-orderings)'s; 37 `:adapter:kernelProbe` requests of 219 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; the capture's `model-check.json` records all 37 models passing `dmtool model check`, each of the six check-only models removing the index declaration failing it with `MVK_NO_INDEX_FIELD` once per rule holding a keyed read, and `KFSum0`, `Sum` over the keyed cell alone, failing it with `MVK_PARAMSIZE_INVALIDN`; the measurement checkout's status was empty before and after.
+- `models`: the orderings capture's model, each rule declared in `P` reporting on `Z` and ending `And FieldNotFilled(Z)`.
+  - runtime, with `K` for `[/P/R/N For "a"]`:
+
+    | Model | Rule `J` before `And FieldNotFilled(Z)` |
+    |---|---|
+    | `KFSum` | `Sum(K, M) > 5` |
+    | `KFFfv` | `FirstFilledValue(K, M) == 5` |
+    | `KFCnt` | `NumberOfFilledFields(K, M) == 1` |
+    | `KFMin` | `MinValue(K, M) < 3` |
+    | `KFMax` | `MaxValue(K, M) > 6` |
+    | `KFSumFld` | `Sum(/P/R/N For Q, M) > 5` |
+
+  - controls, each holding `ZOff`, `FieldFilled(Z)`, and coming with one model per removal of a rule and one check-only model removing the index declaration:
+    - `KFSumU` pins the cell and `M` to `3`.
+    - `KFFfvU` forbids row `a` with `NoR` and pins `M` to `5`, and `KFCntU` forbids row `a` and asks `M` with `NeedM`.
+    - `KFMinU` and `KFMaxU` pin the cell to `2` and `7` beside `C`, `FieldNotFilled` of it.
+    - `KFSumFldU` pins `Q` to `a`, `M` and the cell to `3`.
+- `rows`: each runtime model reads `P` holding nothing; `Q` `a` and `M` `5` beside `R` row `a` holding `7`, `2` or nothing, a row `b` only, no `R`, and two rows `a`; row `a` holding `7` with `M` empty, with `Q` empty and with `Q` `b`; `Q` alone; and `M` and row `a` both `0` or both `3`. Each control's request holds `empty` and, per rule, a row that rule rejects alone.
+- `runtime`: an empty cell, a key no row carries, an empty or unmatched `Q` and an absent `R` are skipped as an absent operand: `FirstFilledValue` falls through to `M`, `NumberOfFilledFields` counts only `M`, `Sum` adds nothing, `MinValue` and `MaxValue` fold `M` alone, and with `M` empty too `MinValue` folds to the fillable `0`, so `< 3` fires, as [spec/03 A.3](../../spec/03-empty-and-required.md#a3-what-an-all-empty-selection-folds-to-the-aggregate-identities) states; two rows `a` draw only their `uniqueIndex` findings, and over `P` holding nothing no function fires. Each control rejects every row, and each removal accepts the rows only that rule rejects, `KFSumU`'s `PinM` both its own row and `empty`.
+- `local`: [`IndexKeyedKindLeafLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change; Lean's codes, computed before the probes, already matched every row.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-list-operands-2026-12-02/MANIFEST.sha256) SHA-256 `43951611724689302f49fabbbee333032cc5ce21c9c97c5b53cfdb2cdabab9c8`.
+- `limits`: String keys, a Number `N` and two operands with the keyed read first only; other key kinds, a second keyed operand, a starred or group operand beside it, other list functions, arithmetic and other rule loci are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 
