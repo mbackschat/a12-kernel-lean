@@ -28,7 +28,7 @@ inductive ParallelFieldOperand where
   | field (declaration : FlatFieldDecl)
   deriving Repr, DecidableEq
 
-/-- One numeric comparison operand over the joined rows: a Number field, a numeric component of a temporal field, or a fixed list of Number fields. Each keeps the ordinary validation atom's fold; the kind-specific declarations are recovered from the pair, so a payload of the wrong kind fails admission rather than evaluation. An ordinary atom, such as a starred aggregate, reads no joined field and keeps its ordinary meaning at the common outer row (generated rule of the joined-carrier capture's row `j11`, 2026-10-14). -/
+/-- One numeric comparison operand over the joined rows: a Number field, a numeric component of a temporal field, or a fixed list of Number fields. Each keeps the ordinary validation atom's fold; the kind-specific declarations are recovered from the pair, so a payload of the wrong kind fails admission rather than evaluation. An ordinary atom keeps its ordinary meaning at its [binding](A12Kernel.ParallelOrdinaryBinding): a starred aggregate at the common outer row (generated rule of the joined-carrier capture's row `j11`, 2026-10-14), a `Length` of one side's field at that side's joined row. -/
 inductive ParallelNumericAtomOf (Field Ordinary : Type) where
   | field (operand : Field)
   | temporalPart (operand : Field) (part : TemporalNumericPart)
@@ -390,13 +390,16 @@ def admitted (pair : CheckedParallelFieldPair model) (suppress : Bool)
 /-- Direct fields and operation-list wrappers retain the ordinary literal-sensitive guard;
 composite arithmetic has its own parse-tree branch (spec/07 §2). A field list is an entity list in the
 ordinary guard: it rejects mixed references like a wrapper, and a distinct count keeps the ordinary
-positive-threshold rule. -/
+positive-threshold rule. An ordinary atom participates as `atomParticipates` says, as one entity:
+`Length(V) > Length(W)` over both joined rows is admitted as the other comparisons without a number
+constant are ([checkpoint](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-join-other-leaves), `JLLen`). -/
 private def numericGuard (participates : ParallelFieldOperand → Bool)
+    (atomParticipates : ValidationConditionLeaf model → Bool)
     (value : NumericComparisonOf (ParallelNumericAtom model)) : IterationGuardStatus :=
   let rec sensitive : AuthoredNumericExpr (ParallelNumericAtom model) → Option Bool
     | .group body => sensitive body
     | .atom (.aggregate ..) | .atom (.filledCount _) => some true
-    -- An ordinary atom reads no joined field, so it neither participates nor wraps one.
+    -- An ordinary atom is one entity, so it never mixes references.
     | .atom _ => some false
     | .abs _ | .round _ _ _ | .extremum _ _ _ | .extremumCall _ _ => some true
     | _ => none
@@ -404,12 +407,14 @@ private def numericGuard (participates : ParallelFieldOperand → Bool)
     | .group body => count body
     | .atom (.aggregate .distinctCount _) | .atom (.filledCount _) => true
     | _ => false
-  let atomOperands := fun (expression : AuthoredNumericExpr (ParallelNumericAtom model)) =>
-    expression.atoms.flatMap (·.operands)
+  let operandBits := fun (expression : AuthoredNumericExpr (ParallelNumericAtom model)) =>
+    expression.atoms.flatMap fun
+      | .ordinary leaf => [atomParticipates leaf]
+      | atom => atom.operands.map participates
   let classify expression constant (entityOnLeft : Bool) := do
     let rejectMixed ← sensitive expression
     let .literal literal := constant | none
-    let bits := (atomOperands expression).map participates
+    let bits := operandBits expression
     if !bits.any id then return IterationGuardStatus.noReference
     if rejectMixed && !bits.all id then return .unguarded
     let some converted := literal.javaRoundedInt32? | return .unclassified
@@ -425,7 +430,7 @@ private def numericGuard (participates : ParallelFieldOperand → Bool)
   | none => match classify value.right value.left false with
     | some result => result
     | none =>
-        if (atomOperands value.left ++ atomOperands value.right).any participates then .guarded
+        if (operandBits value.left ++ operandBits value.right).any id then .guarded
         else .noReference
 
 /-- Presence quantifiers share one participation rule for ordinary and parallel iteration.
@@ -444,8 +449,10 @@ def guards (pair : CheckedParallelFieldPair model) : ParallelFieldLeaf model →
   | leaf@(.groupPresence .filled _) | leaf@(.presence _ .filled) | leaf@(.numeric _ _ _) =>
       pair.groups.joinedGroups.any (leaf.uses pair ·)
   | .groupPresence .notFilled _ => false
+  -- An ordinary atom reads a joined row exactly when `uses` counts it for that side.
   | .comparison value => decide (numericGuard (fun field =>
-      pair.inJoined (pair.declaration field).groupPath) value = .guarded)
+      pair.inJoined (pair.declaration field).groupPath)
+      (fun leaf => match pair.ordinaryBinding? leaf with | some (.side _) => true | _ => false) value = .guarded)
   | .presence _ .notFilled => false
   | .fill op operands => decide (fillGuard (fun field =>
       pair.inJoined (pair.declaration field).groupPath) op operands = .guarded)
@@ -458,7 +465,10 @@ def guards (pair : CheckedParallelFieldPair model) : ParallelFieldLeaf model →
 def guardAt (pair : CheckedParallelFieldPair model) (level : RepeatableLevel)
     (value : ParallelFieldLeaf model) : IterationGuardStatus :=
   match value with
-  | .comparison value => numericGuard (fun field => (pair.declaration field).repeatableScope.contains level) value
+  | .comparison value => numericGuard (fun field => (pair.declaration field).repeatableScope.contains level)
+      (fun leaf => match ValidationCondition.ordinaryIterationScope (.leaf leaf) with
+        | .ok (some scope) => scope.contains level
+        | _ => false) value
   | .groupPresence op reference =>
       if !reference.boundRepeatableScope.contains level then .noReference
       else if op.canFireOnEmpty then .unguarded else .guarded

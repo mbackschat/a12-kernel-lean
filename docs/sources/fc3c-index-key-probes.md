@@ -321,6 +321,17 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-kinds-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-kinds-2026-12-02/MANIFEST.sha256) SHA-256 `74e097c151d402c44e1230e4f44be3f03a34eeb2e9674c93554a7dbf6ee7d913`.
 - `limits`: one configuration per kind in the matrix; a Number's sign, other temporal formats beside another kind and a custom type over another base are not varied. Runtime covers the Confirm and custom pairs only; a pair of two kinds is [measured at runtime](key-join-and-parallel-probes.md#src-cross-kind-join-keys) where earlier checkpoints say.
 
+<a id="src-fc3c-join-other-leaves"></a>
+#### On kernel 31.3.1 Enumeration, Boolean, Date, `Length` and value-list leaves read the joined row as a fixed group's, measured 2026-12-02
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1` clean, dmtool 0.15.0, kernel 31.3.1 built and at runtime; seven `:adapter:kernelProbe` requests of 35 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all seven models pass `dmtool model check`, recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: the [join-leaf capture](#src-fc3c-join-leaves)'s `JWLeaf` with an Enumeration `E` over `A` and `B`, a Boolean `B` and a Date `D` at `yyyy-MM-dd` added to `R1` and `R2`, each model holding one rule in `R1` as its only leaf: `JLEnEq` `[E] == [/P/R2/E]`, `JLEnNe` its `!=` twin, `JLBoEq` `[B] == [/P/R2/B]`, `JLDaLt` `[D] < [/P/R2/D]`, `JLDaEq` its `==` twin, `JLLen` `Length(V) > Length(/P/R2/V)` and `JLList` `FieldFilled(V) And FieldValueIncludedInValueList(/P/R2/V, "ab", "x")`.
+- `rows`: each request's five rows key both sides `a`: `match` holds `abc`, `A`, `true`, `2020-01-02` beside `ab`, `A`, `true`, `2020-01-03`; `differ` the same error side beside `abcd`, `B`, `false`, `2020-01-01`; `partnerEmpty` and `errorEmpty` empty one side but its key; `unmatched` keys the partner `b`.
+- `runtime`: each comparison fires on `match` or `differ` as its operator holds over the two values, and none on an empty or unmatched side, except `JLLen`, which fires on `match`, `partnerEmpty` and `unmatched`, an empty or absent partner's length reading `0`; `JLList` fires on `match` only. Every finding reports on the error side's field.
+- `local`: [`IndexJoinLeafLocks`](../../A12Kernel/Reference/Dm/IndexJoinLeafLocks.lean) agrees with every model's static class and every row's codes and acceptance, after the parallel guard counted an ordinary atom reading a joined row, which it had treated as reading none, refusing `JLLen` with `MVK_PARALLEL_ITERATION_INVALID`.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-other-leaves-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-other-leaves-2026-12-02/MANIFEST.sha256) SHA-256 `e648d91846d339942c6a908d1720ca02852ed4940adf9bd3fb31454f08a88d08`.
+- `limits`: no row holds two equal Dates, so `JLDaEq` fires on none; one Enumeration, Boolean and Date configuration; `Length` against a number constant across the sides is not measured.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

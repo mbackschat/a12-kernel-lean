@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-02"></a>
+### SPEC-2026-12-02-02 — Enumeration, Boolean, Date, `Length` and value-list leaves read the joined row as a fixed group's, with no other pair leaf
+
+- `status`: pending
+- `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s measured members and its firing sentence.
+- `delta`: adds, as a rule's only leaf across a pair, an Enumeration `==` and `!=`, a Boolean `==`, a Date `<` and `==` and a comparison of the two sides' `Length`s, and value-list membership of a partner field beside the error side's presence test, each admitted and firing as over a fixed group; a `Length` comparison fires on an empty or unmatched partner, reading its `Length` as `0`. The earlier members were measured beside a pair leaf only.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join other-leaves checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-other-leaves).
+- `acceptance`: a12-dmkits' static checker admits the capture's seven models, and its interpreter agrees with their 35 rows, or each records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-01"></a>
 ### SPEC-2026-12-02-01 — Two join keys pair exactly when their kinds share a class, in either direction, Confirm and custom keys joining at runtime
 

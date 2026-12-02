@@ -1,0 +1,127 @@
+{
+  "model": "JLEnNe.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "match",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "abc",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-02"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "ab",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-03"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "differ",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "abc",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-02"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "abcd",
+              "E": "B",
+              "B": false,
+              "D": "2020-01-01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "partnerEmpty",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "abc",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-02"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "errorEmpty",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "ab",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-03"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "unmatched",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "abc",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-02"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "ab",
+              "E": "A",
+              "B": true,
+              "D": "2020-01-03"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

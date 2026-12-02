@@ -1,0 +1,49 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "JLEnEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLEnNe.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLBoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaLt.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLDaEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLLen.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JLList.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
