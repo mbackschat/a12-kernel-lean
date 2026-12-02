@@ -41,7 +41,7 @@ structure ParallelLeafReads where
 namespace ParallelFieldLeaf
 
 private def isCount : ParallelNumericAtom model → Bool
-  | .aggregate .distinctCount _ | .filledCount _ => true
+  | .aggregate .distinctCount _ | .filledCount _ | .filledGroups _ => true
   | _ => false
 
 /-- A group operand's whole subtree. Below a joined group each field keeps the joined row; above both,
@@ -94,7 +94,10 @@ and a distinct or filled count asked to be larger contributes no omission-respon
       | .fieldsNotCollectivelyFilled => pure ⟨both, pure both⟩
   -- An ordinary atom adds its one-atom leaf's ordinary reads.
   | leaf@(.comparison value) => do
-      let all := ((value.left.atoms ++ value.right.atoms).flatMap (·.operands)).map (.joined ∘ pair.declaration)
+      -- A counted group reads its subtree as a presence leaf over it does.
+      let counted ← ((value.left.atoms ++ value.right.atoms).flatMap (·.groups)).mapM (groupReads pair outer)
+      let all := ((value.left.atoms ++ value.right.atoms).flatMap (·.operands)).map (.joined ∘ pair.declaration) ++
+        counted.flatten
       let atoms ← leaf.atomLeaves.mapM (ordinaryReads pair document row outer inputs)
       pure ⟨all ++ atoms.flatMap (·.referenced), do
         let responsible ← atoms.mapM (·.responsible)

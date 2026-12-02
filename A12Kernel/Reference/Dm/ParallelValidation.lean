@@ -51,6 +51,17 @@ private def pairNumericAtom (model : FlatModel) (group : GroupPath) (expression 
       | refuse "NumberOfFilledFields" "plain field operand required"
     if operands.any (·.fieldEntity?.isNone) then refuse "NumberOfFilledFields" "plain field operand required"
     return .filledCount (← operands.mapM (pairListFields model group)).flatten
+  -- Over two or more plain groups the count reads each as its presence leaf does; a sole group keeps
+  -- the ordinary carrier's operand-count refusal.
+  if let .call "NumberOfFilledGroups" arguments none none := expression then
+    let some references := arguments.mapM (fun
+        | .mk operand none => operand.groupReference?.bind (·.resolveAgainst group |>.toOption)
+        | _ => none)
+      | refuse "NumberOfFilledGroups" "plain group operand required"
+    if references.length < 2 || !references.all (model.hasGroupPath ·.path) then
+      refuse "NumberOfFilledGroups" "two or more plain groups required"
+    return .filledGroups (references.map fun reference =>
+      { reference with boundRepeatableScope := model.repeatableScopeForGroupPath reference.path })
   match ← lowerValidationNumericAtom expression with
   | .temporalFieldPart path part => pure (.temporalPart (← pairPath model group path) part)
   | .aggregate op source =>
@@ -369,6 +380,7 @@ where
 
 private def pairGroupReferences (group : GroupPath) : ConditionTree PairSyntaxLeaf → List GroupPath
   | .leaf (.pair (.groupPresence _ reference)) => [reference.path]
+  | .leaf (.pair (.comparison value)) => ((value.left.atoms ++ value.right.atoms).flatMap (·.groups)).map (·.path)
   | .leaf (.ordinary expression _ _) => expression.starredReadPrefixes.filterMap fun path =>
       ((Expr.entity { path }).groupReference?.bind fun reference =>
         (reference.resolveAgainst group).toOption).map (·.path)

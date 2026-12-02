@@ -18,8 +18,6 @@ does. Its admitted `JR…` models hold `AllGroupsFilled`, `AtLeastOneGroupFilled
 side as a group operand of a field list or count. Each reads fourteen rows, ten pairing, separating or omitting
 one row per side and four holding two rows on one side or both.
 
-The capture's three `JRCnt…` models, `NumberOfFilledGroups` over both sides, are not locked here.
-
 Six check-only models are refused: the two negative group lists as the whole condition, and four starred
 operands beside a partner read that never read the error field. Each runtime row's Kernel codes are compared
 with Lean's and its acceptance under both relations with `sampleAcceptance`'s; each check-only model's classes
@@ -37,6 +35,15 @@ private def controls : List Capture :=
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRAnyBoth.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRAnyBoth.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRAnyBoth.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRCntEq1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRCntEq1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRCntEq1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRCntGt1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRCntGt1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRCntGt1.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRCntLt2G.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRCntLt2G.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRCntLt2G.json" },
     { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRGncfBoth.json"
       request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRGncfBoth.json"
       artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRGncfBoth.json" },
@@ -77,6 +84,9 @@ example : controls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, 
     some [
       [("bothV", ["AllBoth"], true), ("bothVDiff", ["AllBoth"], true), ("errVOnly", ["AllBoth"], true), ("partVOnly", ["AllBoth"], true), ("keysOnly", ["AllBoth"], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["AllBoth"], true), ("twoRightKeys", ["AllBoth"], true), ("twoLeft", ["AllBoth"], true), ("twoEach", ["AllBoth", "AllBoth"], true)],
       [("bothV", ["AnyBoth"], true), ("bothVDiff", ["AnyBoth"], true), ("errVOnly", ["AnyBoth"], true), ("partVOnly", ["AnyBoth"], true), ("keysOnly", ["AnyBoth"], true), ("errUnmatchedV", ["AnyBoth"], true), ("partUnmatchedV", ["AnyBoth"], true), ("apartV", ["AnyBoth", "AnyBoth"], true), ("errUnmatchedKey", ["AnyBoth"], true), ("partUnmatchedKey", ["AnyBoth"], true), ("twoRight", ["AnyBoth", "AnyBoth"], true), ("twoRightKeys", ["AnyBoth", "AnyBoth"], true), ("twoLeft", ["AnyBoth", "AnyBoth"], true), ("twoEach", ["AnyBoth", "AnyBoth"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["CntEq1"], true), ("partUnmatchedV", ["CntEq1"], true), ("apartV", ["CntEq1", "CntEq1"], true), ("errUnmatchedKey", ["CntEq1"], true), ("partUnmatchedKey", ["CntEq1"], true), ("twoRight", ["CntEq1"], true), ("twoRightKeys", ["CntEq1"], true), ("twoLeft", ["CntEq1"], true), ("twoEach", [], true)],
+      [("bothV", ["CntGt1"], true), ("bothVDiff", ["CntGt1"], true), ("errVOnly", ["CntGt1"], true), ("partVOnly", ["CntGt1"], true), ("keysOnly", ["CntGt1"], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["CntGt1"], true), ("twoRightKeys", ["CntGt1"], true), ("twoLeft", ["CntGt1"], true), ("twoEach", ["CntGt1", "CntGt1"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["CntLt2G"], true), ("partUnmatchedV", [], true), ("apartV", ["CntLt2G"], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["CntLt2G"], true), ("twoEach", [], true)],
       [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["GncfBoth"], true), ("partUnmatchedV", ["GncfBoth"], true), ("apartV", ["GncfBoth", "GncfBoth"], true), ("errUnmatchedKey", ["GncfBoth"], true), ("partUnmatchedKey", ["GncfBoth"], true), ("twoRight", ["GncfBoth"], true), ("twoRightKeys", ["GncfBoth"], true), ("twoLeft", ["GncfBoth"], true), ("twoEach", [], true)],
       [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["NoneRight"], true), ("partUnmatchedV", [], true), ("apartV", ["NoneRight"], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["NoneRight"], true), ("twoEach", [], true)],
       [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["NotAllG"], true), ("partUnmatchedV", [], true), ("apartV", ["NotAllG"], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["NotAllG"], true), ("twoEach", [], true)],
