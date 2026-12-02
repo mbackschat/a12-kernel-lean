@@ -359,6 +359,21 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-other-controls-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-other-controls-2026-12-02/MANIFEST.sha256) SHA-256 `62a94be4f172e9cf5cc59b79d8c7ecf614ac4dbe0aa4959193b25adedaaba2d1`.
 - `limits`: no witness control; Date `==`, Date against other temporal kinds, and a pair of two temporal kinds are not forced.
 
+<a id="src-fc3c-join-shapes"></a>
+#### On kernel 31.3.1 a keyed join pairs alike with a side inside a fixed group and beside a further nomination, measured 2026-12-02
+
+- `producer`: as [the other-leaves capture](#src-fc3c-join-other-leaves)'s; 27 `:adapter:kernelProbe` requests of 153 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 27 models and two check-only models pass `dmtool model check`, while each of the eight check-only models removing one side's index declaration fails it, `MVK_ERROR_FIELD_NO_INDEX` for `R1` and `MVK_NO_WILDCARD` for `R2`, all recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: below a non-repeatable root `P` holding a String `Z`, two repeatable groups `R1` and `R2`, each indexed by a String `K` and holding a String `V`, with `J`, `FieldFilled(V) And FieldFilled(…/R2/V)`, declared in `R1`, in four shapes.
+  - `Deep`: `R1` inside a fixed `F`, `R2` directly in `P`, as [`PJoinDeep`](#src-fc3c-depth); `DeepBoth`: `R1` inside a fixed `F1` and `R2` inside a fixed `F2`.
+  - `BesideR`: the sibling pair beside a third repeatable `R3` indexed by its own `K`; `BesideF`: the sibling pair beside a fixed `N` nominating its own `K`; neither is read by any rule.
+  - `JDeepBoth`, `JBesideR` and `JBesideF`: `J` alone, with rows `match`, `noMatch` and `extraKey`, the last keying `R1`'s row `e` and `R2`'s `b`, beside a further nomination's row keyed `e`.
+  - `JDeepU`, `JDeepBothU`, `JBesideRU` and `JBesideFU`: contradiction controls adding `PinK1` and `PinK2`, `[K] != "a"`, holding each side's key at `a`, and in `P` `NeedV1` and `NeedV2`, `NumberOfFilledFields(…/R1*/V) < 1 Or FieldFilled(Z)` and its `R2` twin, reporting on `Z`; each comes with one model per removal of a rule and check-only models per removal of an index declaration, `BesideR`'s and `BesideF`'s third one included.
+- `rows`: each control's request holds `empty` and, per rule, a row `for…` that only that rule rejects.
+- `runtime`: each runtime model fires `J` on `match` alone; each control rejects every row, and each removal accepts exactly its rule's row. A fixed group above either side or both, and an unread further nomination beside the pair, leave the join pairing by key; removing the further nomination's index draws nothing.
+- `local`: [`IndexJoinShapeLocks`](../../A12Kernel/Reference/Dm/IndexJoinShapeLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-shapes-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-shapes-2026-12-02/MANIFEST.sha256) SHA-256 `f86518ec8c563edd115949e4b7f904571a6bdaa920bc343e6fbfeaff4e7f86e8`.
+- `limits`: one String key per shape; a further nomination the rule reads, a repeatable frame above a side, and a group nested deeper than one fixed level are not varied.
+
 <a id="src-fc3c-keyed-kinds"></a>
 #### On kernel 31.3.1 a keyed read selects a temporal, Boolean, Confirm or custom key by its stored text and a leading-zero Number key by value, measured 2026-11-20
 

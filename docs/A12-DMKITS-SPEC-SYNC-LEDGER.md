@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-04"></a>
+### SPEC-2026-12-02-04 — A keyed join pairs alike with a side inside a fixed group and beside an unread further nomination
+
+- `status`: pending
+- `canonical`: [spec/07 §2.1](../spec/07-repetition-and-iteration.md#21-frames)'s transparency sentence.
+- `delta`: Adds that with one side or each side inside its own fixed group the join pairs by key as between siblings, and that a third indexed repeatable group or a fixed group nominating its own field beside a sibling pair, unread by the rule, leaves the join unchanged. A further nomination the rule reads and deeper fixed nesting are unmeasured.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [join-shapes checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-shapes).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 153 rows, or records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-03"></a>
 ### SPEC-2026-12-02-03 — Two join keys of different temporal kinds pair exactly when their stored texts are equal
 

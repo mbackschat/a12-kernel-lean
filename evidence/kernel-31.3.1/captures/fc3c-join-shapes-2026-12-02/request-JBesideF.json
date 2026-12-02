@@ -1,0 +1,79 @@
+{
+  "model": "JBesideF.json",
+  "clock": "2026-11-14T23:30:00.700Z",
+  "locale": "en_US",
+  "observe": [
+    "validateFull"
+  ],
+  "rows": [
+    {
+      "name": "match",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "e",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "noMatch",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "a",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "e",
+            "W": "w"
+          }
+        }
+      }
+    },
+    {
+      "name": "extraKey",
+      "documentInline": {
+        "P": {
+          "R1": [
+            {
+              "K": "e",
+              "V": "x"
+            }
+          ],
+          "R2": [
+            {
+              "K": "b",
+              "V": "x"
+            }
+          ],
+          "N": {
+            "K": "e",
+            "W": "w"
+          }
+        }
+      }
+    }
+  ]
+}
