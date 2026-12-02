@@ -1,0 +1,325 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "JRNoneRight.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "bothV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "bothVDiff",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "errVOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "partVOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "keysOnly",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "errUnmatchedV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NoneRight",
+              "field" : "P/R1/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V",
+                "P/R1/K",
+                "P/R1/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NoneRight",
+              "field" : "P/R1/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V",
+                "P/R1/K",
+                "P/R1/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "partUnmatchedV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "apartV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NoneRight",
+              "field" : "P/R1/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V",
+                "P/R1/K",
+                "P/R1/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NoneRight",
+              "field" : "P/R1/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V",
+                "P/R1/K",
+                "P/R1/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "errUnmatchedKey",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "partUnmatchedKey",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "twoRight",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "twoRightKeys",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "twoLeft",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NoneRight",
+              "field" : "P/R1[2]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V",
+                "P/R1[2]/K",
+                "P/R1[2]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NoneRight",
+              "field" : "P/R1[2]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V",
+                "P/R1[2]/K",
+                "P/R1[2]/V"
+              ],
+              "fillToFix" : [
+                "/P[1]/R2[-5]/K",
+                "/P[1]/R2[-5]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "twoEach",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    }
+  ]
+}

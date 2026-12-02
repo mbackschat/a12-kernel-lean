@@ -1,0 +1,136 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "JRAllBoth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRAnyBoth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRCntEq1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRCntGt1.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRCntLt2G.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRGncfBoth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRNoneRight.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRNotAllG.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRSideFldAll.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRSideFldCnt.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRSideFldNone.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRStarFldAny.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRStarFldCntV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRStarGrpAnyV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRStarGrpCntV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRStarGrpOwnV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "JRNoneBoth.json",
+   "valid": false,
+   "codes": [
+    "MVK_PARALLEL_ITERATION_INVALID"
+   ]
+  },
+  {
+   "model": "JRNotAllBoth.json",
+   "valid": false,
+   "codes": [
+    "MVK_PARALLEL_ITERATION_INVALID"
+   ]
+  },
+  {
+   "model": "JRStarFldCnt.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NOT_REFERENCED"
+   ]
+  },
+  {
+   "model": "JRStarGrpAll.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARDS_G_ALLOWED"
+   ]
+  },
+  {
+   "model": "JRStarGrpCnt.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NOT_REFERENCED"
+   ]
+  },
+  {
+   "model": "JRStarGrpOwn.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_AND_ITERATION_INVALID"
+   ]
+  }
+ ]
+}

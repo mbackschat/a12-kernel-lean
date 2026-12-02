@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-02-07"></a>
+### SPEC-2026-12-02-07 — Group lists, group counts and side group operands read a keyed join's rows as fixed groups, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/07 §2.4](../spec/07-repetition-and-iteration.md#24-reading-the-joined-row)'s group-presence paragraph.
+- `delta`: Adds that `GroupsNotCollectivelyFilled`, `NoGroupFilled`, `NotAllGroupsFilled` and `NumberOfFilledGroups` over the sides follow from the sides' presences at the joined row, the negative lists over both sides alone drawing `MVK_PARALLEL_ITERATION_INVALID`; that a side named in a field list or `NumberOfFilledFields` means its fields at the joined row, its key included; and that a starred operand of a side counts every row of that side, `AllGroupsFilled` over a starred side drawing `MVK_NO_WILDCARDS_G_ALLOWED`. Message references and types of these leaves are unmeasured.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [group-list checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-join-group-lists).
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's 224 rows, or records why its account differs.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-06"></a>
 ### SPEC-2026-12-02-06 — Group presence and field lists read a keyed join's rows as fixed groups, measured on kernel 31.3.1
 

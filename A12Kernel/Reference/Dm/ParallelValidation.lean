@@ -24,15 +24,33 @@ private def pairField (model : FlatModel) (group : GroupPath) (value : Bool)
     | refuse "ParallelRule" "plain field operand required"
   pairPath model group path
 
+/-- The fields one operand of a field list contributes beside the join: the field it names, or every
+field in the subtree of the plain group it names (spec/02 A.4.1), which a joined row binds only when
+none of them repeats below that group's own level. A side named so counts its key field too: `AllFieldsFilled`
+and `NumberOfFilledFields` over both sides need all four fields of the joined row
+([checkpoint](../../../docs/sources/fc3c-index-key-probes.md#src-fc3c-join-group-lists), `JRSideFld…`). -/
+private def pairListFields (model : FlatModel) (group : GroupPath) (operand : Expr) :
+    Lowering (List FieldId) := do
+  let some (.path written) := operand.groupReference? | return [← pairField model group false operand]
+  let some resolved := (SurfaceGroupReference.path written).resolveAgainst group |>.toOption
+    | return [← pairField model group false operand]
+  if !model.hasGroupPath resolved.path then return [← pairField model group false operand]
+  let scope := model.repeatableScopeForGroupPath resolved.path
+  let fields := model.groupSubtreeFields resolved.path
+  if fields.isEmpty || fields.any (·.repeatableScope != scope) then
+    refuse "ParallelRule" "group operand repeating below its own level"
+  pure (fields.map (·.id))
+
 /-- A comparison atom is a bracketed field, a temporal component of one field, or an aggregate over a direct field list. Surface shapes reuse the ordinary validation lowering, so starred, filtered and indexed operands are refused there before any pair resolution. -/
 private def pairNumericAtom (model : FlatModel) (group : GroupPath) (expression : Expr) :
     Lowering (ParallelNumericAtomOf FieldId Expr) := do
   if expression.fieldValue?.isSome then
     return .field (← pairField model group true expression)
   if let .call "NumberOfFilledFields" arguments none none := expression then
-    let some paths := arguments.mapM (fun | .mk operand none => operand.fieldEntity? | _ => none)
+    let some operands := arguments.mapM (fun | .mk operand none => some operand | _ => none)
       | refuse "NumberOfFilledFields" "plain field operand required"
-    return .filledCount (← paths.mapM (pairPath model group))
+    if operands.any (·.fieldEntity?.isNone) then refuse "NumberOfFilledFields" "plain field operand required"
+    return .filledCount (← operands.mapM (pairListFields model group)).flatten
   match ← lowerValidationNumericAtom expression with
   | .temporalFieldPart path part => pure (.temporalPart (← pairPath model group path) part)
   | .aggregate op source =>
@@ -146,36 +164,13 @@ private partial def pairSyntax (model : FlatModel) (group : GroupPath) : Expr �
        match name, field.fieldEntity?.isSome with
         | "FieldFilled", true => pure (.leaf (.pair (.presence (← pairField model group false field) .filled)))
         | "FieldNotFilled", true => pure (.leaf (.pair (.presence (← pairField model group false field) .notFilled)))
-        | _, _ => ordinary (.call name [.mk field none] none none)
+        | _, _ => list (.call name [.mk field none] none none) name [.mk field none]
   | expression@(.call "FieldValuesNotUnique" arguments none none) => do
       let some paths := arguments.mapM (fun | .mk operand none => operand.fieldEntity? | _ => none)
         | ordinary expression
       if paths.length < 2 then ordinary expression else
       pure (.leaf (.pair (.valuesNotUnique (← paths.mapM (pairPath model group)))))
-  | expression@(.call name arguments none none) => do
-      -- `AllGroupsFilled` and `AtLeastOneGroupFilled` over plain groups read each group as `GroupFilled` does
-      -- beside the join, an unmatched side's included, so they are the conjunction and the disjunction of those
-      -- presences, firing, referencing and proving a row token as those do (joined-row residual capture, runtime
-      -- rows `ga` and `gl` and static rows `c10` and `c13`, 2026-11-05; over two nonrepeatable groups inside a
-      -- joined group, peer row R12 of Letter I).
-      if let some conjunctive := (match name with
-          | "AllGroupsFilled" => some true
-          | "AtLeastOneGroupFilled" => some false
-          | _ => none) then
-        let presence := joinedGroupPresence model .filled
-        let join : ConditionTree PairSyntaxLeaf → ConditionTree PairSyntaxLeaf → ConditionTree PairSyntaxLeaf :=
-          if conjunctive then .and else .or
-        match arguments.mapM (fun
-            | .mk operand none => operand.groupReference?.bind (·.resolveAgainst group |>.toOption)
-            | _ => none) with
-        | some (first :: rest@(_ :: _)) =>
-            pure (rest.foldl (fun tree reference => join tree (presence reference)) (presence first))
-        | _ => ordinary expression
-      else
-      let some op := fieldFillOp? name | ordinary expression
-      let some operands := arguments.mapM (fun | .mk operand none => some operand | _ => none) | ordinary expression
-      if operands.length < 2 || operands.any (·.fieldEntity?.isNone) then ordinary expression else
-      pure (.leaf (.pair (.fill op (← operands.mapM (pairField model group false)))))
+  | expression@(.call name arguments none none) => list expression name arguments
   | .custom name quoted => do
       let spelling := if quoted then CustomConditionNameSpelling.quoted name else .unquoted name
       let some checkedName := checkCustomConditionName (fun _ => false) spelling
@@ -187,6 +182,32 @@ where
   ordinary (expression : Expr) : Lowering (ConditionTree PairSyntaxLeaf) := do
     let reads ← expression.fieldPaths.mapM (pairPath model group)
     pure (.leaf (.ordinary expression (reads ++ keyReads expression).eraseDups))
+  /-- A group or field list, or an ordinary leaf when its operands are not plain groups or fields. -/
+  list (expression : Expr) (name : String) (arguments : List Argument) : Lowering (ConditionTree PairSyntaxLeaf) := do
+    -- A group list over plain groups reads each group as `GroupFilled` and `GroupNotFilled` do beside the
+    -- join, an unmatched side's included, so it is the presence tree every group list expands to, firing,
+    -- referencing and proving a row token as those leaves do (joined-row residual capture, runtime rows `ga`
+    -- and `gl` and static rows `c10` and `c13`, 2026-11-05; over two nonrepeatable groups inside a joined
+    -- group, peer row R12 of Letter I; the five lists over both sides,
+    -- [checkpoint](../../../docs/sources/fc3c-index-key-probes.md#src-fc3c-join-group-lists), `JR…Both`).
+    if let some quantifier := groupQuantifier? name then
+      match arguments.mapM (fun
+          | .mk operand none => operand.groupReference?.bind (·.resolveAgainst group |>.toOption)
+          | _ => none) with
+      | some (first :: rest) =>
+          if (quantifier.requiresMultipleOperands && rest.isEmpty) ||
+              !(first :: rest).all (model.hasGroupPath ·.path) then ordinary expression else
+          let reads := fun reference =>
+            (joinedGroupPresence model .filled reference, joinedGroupPresence model .notFilled reference)
+          pure (quantifier.conditionTree (reads first) (rest.map reads))
+      | _ => ordinary expression
+    else
+    let some op := fieldFillOp? name | ordinary expression
+    let some operands := arguments.mapM (fun | .mk operand none => some operand | _ => none) | ordinary expression
+    if operands.any (·.fieldEntity?.isNone) then ordinary expression else
+    let fields := (← operands.mapM (pairListFields model group)).flatten
+    if fields.length < 2 then ordinary expression else
+    pure (.leaf (.pair (.fill op fields)))
   /-- The keys a leaf reads that resolve to a field; a key resolving to none is the leaf's own
   refusal, which its ordinary lowering reports. -/
   keyReads (expression : Expr) : List FieldId :=

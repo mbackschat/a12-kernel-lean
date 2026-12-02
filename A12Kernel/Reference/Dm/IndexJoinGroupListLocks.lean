@@ -1,0 +1,136 @@
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
+
+@[expose] public section
+
+/-! # Group lists, group counts and starred operands across a keyed join
+
+The [capture](../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/MANIFEST.sha256) joins two String-keyed repeatable siblings `R1` and `R2`, each holding a
+String `V`, below a non-repeatable root `P`, by one rule `J` in `R1` reporting on its `V`, as the
+[list-leaf capture](../../../evidence/kernel-31.3.1/captures/fc3c-join-list-leaves-2026-12-02/MANIFEST.sha256)
+does. Its admitted `JR…` models hold `AllGroupsFilled`, `AtLeastOneGroupFilled` and
+`GroupsNotCollectivelyFilled` over both sides, `NoGroupFilled` and `NotAllGroupsFilled` beside a presence,
+`NumberOfFilledGroups` over both sides, starred group and field operands of either side beside the pair, and a
+side as a group operand of a field list or count. Each reads fourteen rows, ten pairing, separating or omitting
+one row per side and four holding two rows on one side or both.
+
+The capture's three `JRCnt…` models, `NumberOfFilledGroups` over both sides, are not locked here.
+
+Six check-only models are refused: the two negative group lists as the whole condition, and four starred
+operands beside a partner read that never read the error field. Each runtime row's Kernel codes are compared
+with Lean's and its acceptance under both relations with `sampleAcceptance`'s; each check-only model's classes
+with the ones Lean's reader gives its rules. -/
+
+namespace A12Kernel.Dm.IndexJoinGroupListLocks
+
+open Lean CaptureCodes
+
+private def controls : List Capture :=
+  [
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRAllBoth.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRAllBoth.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRAllBoth.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRAnyBoth.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRAnyBoth.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRAnyBoth.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRGncfBoth.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRGncfBoth.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRGncfBoth.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRNoneRight.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRNoneRight.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRNoneRight.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRNotAllG.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRNotAllG.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRNotAllG.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRSideFldAll.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRSideFldAll.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRSideFldAll.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRSideFldCnt.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRSideFldCnt.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRSideFldCnt.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRSideFldNone.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRSideFldNone.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRSideFldNone.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarFldAny.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRStarFldAny.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRStarFldAny.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarFldCntV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRStarFldCntV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRStarFldCntV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpAnyV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRStarGrpAnyV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRStarGrpAnyV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpCntV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRStarGrpCntV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRStarGrpCntV.json" },
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpOwnV.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/request-JRStarGrpOwnV.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/artifact-JRStarGrpOwnV.json" } ]
+
+/-- Each side reads as a fixed group at its joined row, an unmatched side as an empty row, and a starred
+operand of a side as every row of that side: each runtime row fires as the Kernel does. -/
+example : controls.mapM (fun c => (codeRows c).map (·.map fun (n, k, l) => (n, k, k == l))) =
+    some [
+      [("bothV", ["AllBoth"], true), ("bothVDiff", ["AllBoth"], true), ("errVOnly", ["AllBoth"], true), ("partVOnly", ["AllBoth"], true), ("keysOnly", ["AllBoth"], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["AllBoth"], true), ("twoRightKeys", ["AllBoth"], true), ("twoLeft", ["AllBoth"], true), ("twoEach", ["AllBoth", "AllBoth"], true)],
+      [("bothV", ["AnyBoth"], true), ("bothVDiff", ["AnyBoth"], true), ("errVOnly", ["AnyBoth"], true), ("partVOnly", ["AnyBoth"], true), ("keysOnly", ["AnyBoth"], true), ("errUnmatchedV", ["AnyBoth"], true), ("partUnmatchedV", ["AnyBoth"], true), ("apartV", ["AnyBoth", "AnyBoth"], true), ("errUnmatchedKey", ["AnyBoth"], true), ("partUnmatchedKey", ["AnyBoth"], true), ("twoRight", ["AnyBoth", "AnyBoth"], true), ("twoRightKeys", ["AnyBoth", "AnyBoth"], true), ("twoLeft", ["AnyBoth", "AnyBoth"], true), ("twoEach", ["AnyBoth", "AnyBoth"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["GncfBoth"], true), ("partUnmatchedV", ["GncfBoth"], true), ("apartV", ["GncfBoth", "GncfBoth"], true), ("errUnmatchedKey", ["GncfBoth"], true), ("partUnmatchedKey", ["GncfBoth"], true), ("twoRight", ["GncfBoth"], true), ("twoRightKeys", ["GncfBoth"], true), ("twoLeft", ["GncfBoth"], true), ("twoEach", [], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["NoneRight"], true), ("partUnmatchedV", [], true), ("apartV", ["NoneRight"], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["NoneRight"], true), ("twoEach", [], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["NotAllG"], true), ("partUnmatchedV", [], true), ("apartV", ["NotAllG"], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["NotAllG"], true), ("twoEach", [], true)],
+      [("bothV", ["SideFldAll"], true), ("bothVDiff", ["SideFldAll"], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["SideFldAll"], true), ("twoRightKeys", [], true), ("twoLeft", ["SideFldAll"], true), ("twoEach", ["SideFldAll", "SideFldAll"], true)],
+      [("bothV", ["SideFldCnt"], true), ("bothVDiff", ["SideFldCnt"], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["SideFldCnt"], true), ("twoRightKeys", [], true), ("twoLeft", ["SideFldCnt"], true), ("twoEach", ["SideFldCnt", "SideFldCnt"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", ["SideFldNone"], true), ("partUnmatchedV", [], true), ("apartV", ["SideFldNone"], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["SideFldNone"], true), ("twoEach", [], true)],
+      [("bothV", ["StarFldAny"], true), ("bothVDiff", ["StarFldAny"], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["StarFldAny"], true), ("twoRightKeys", [], true), ("twoLeft", ["StarFldAny"], true), ("twoEach", ["StarFldAny", "StarFldAny"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["StarFldCntV"], true), ("twoRightKeys", [], true), ("twoLeft", [], true), ("twoEach", ["StarFldCntV", "StarFldCntV"], true)],
+      [("bothV", ["StarGrpAnyV"], true), ("bothVDiff", ["StarGrpAnyV"], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["StarGrpAnyV"], true), ("twoRightKeys", [], true), ("twoLeft", ["StarGrpAnyV"], true), ("twoEach", ["StarGrpAnyV", "StarGrpAnyV"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", ["StarGrpCntV"], true), ("twoRightKeys", [], true), ("twoLeft", [], true), ("twoEach", ["StarGrpCntV", "StarGrpCntV"], true)],
+      [("bothV", [], true), ("bothVDiff", [], true), ("errVOnly", [], true), ("partVOnly", [], true), ("keysOnly", [], true), ("errUnmatchedV", [], true), ("partUnmatchedV", [], true), ("apartV", [], true), ("errUnmatchedKey", [], true), ("partUnmatchedKey", [], true), ("twoRight", [], true), ("twoRightKeys", [], true), ("twoLeft", ["StarGrpOwnV"], true), ("twoEach", ["StarGrpOwnV", "StarGrpOwnV"], true)]] := by
+  native_decide
+
+example : controls.all fun c => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+/-- The 31.3.1 model check's codes per check-only model. -/
+private def modelCheck : String := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/model-check.json"
+
+private def checkOnlyNames : List String := ["JRNoneBoth", "JRNotAllBoth", "JRStarFldCnt", "JRStarGrpAll", "JRStarGrpCnt", "JRStarGrpOwn"]
+
+private def kernelClasses : Option (List (String × List String)) := do
+  let checks ← ((Json.parse modelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
+  let classes ← checks.toList.mapM fun check => do
+    let model ← (check.getObjValAs? String "model").toOption
+    let codes ← (check.getObjValAs? (Array String) "codes").toOption
+    pure ((model.dropEnd 5).toString, codes.toList)
+  pure (classes.filter fun (n, _) => checkOnlyNames.contains n)
+
+private def checkOnly : List (String × String) := [
+  ("JRNoneBoth", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRNoneBoth.json"),
+  ("JRNotAllBoth", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRNotAllBoth.json"),
+  ("JRStarFldCnt", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarFldCnt.json"),
+  ("JRStarGrpAll", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpAll.json"),
+  ("JRStarGrpCnt", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpCnt.json"),
+  ("JRStarGrpOwn", include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-group-lists-2026-12-02/JRStarGrpOwn.json")]
+
+/-- The classes Lean's reader gives a model's rules, each once, in first-refusal order. -/
+private def leanClasses : Option (List (String × List String)) :=
+  checkOnly.mapM fun (name, text) => do
+    let dm ← ((parseModelJson text).bind (readModel ·)).toOption
+    let language ← Language.ofCode? dm.conditionLanguage
+    let classes := dm.rules.flatMap fun rule => match checkValidationRule dm language rule with
+      | .ok _ => []
+      | .error refusal => if refusal.kernelClasses.isEmpty then [refusal.detail] else refusal.kernelClasses
+    pure (name, classes.eraseDups)
+
+/-- The negative group lists alone draw `MVK_PARALLEL_ITERATION_INVALID`, and the starred operands without
+a read of the error field draw the class the Kernel gives each. -/
+example : (do
+    let kernel ← kernelClasses
+    let lean ← leanClasses
+    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
+    some (6, true) := by
+  native_decide
+
+end A12Kernel.Dm.IndexJoinGroupListLocks

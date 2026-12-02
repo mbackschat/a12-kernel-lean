@@ -122,6 +122,7 @@ import A12Kernel.Reference.Dm.IndexJoinLeafControlLocks
 import A12Kernel.Reference.Dm.IndexJoinShapeLocks
 import A12Kernel.Reference.Dm.IndexJoinOutsideLocks
 import A12Kernel.Reference.Dm.IndexJoinListLocks
+import A12Kernel.Reference.Dm.IndexJoinGroupListLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLeafLocks
 import A12Kernel.Reference.Dm.IndexKeyedKindLeafControlLocks
