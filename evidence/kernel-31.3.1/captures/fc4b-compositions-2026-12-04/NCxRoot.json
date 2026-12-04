@@ -1,0 +1,120 @@
+{
+ "header": {
+  "id": "NCxRoot",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NCxRoot",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 2,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/T0",
+        "name": "T0",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/O/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/Up",
+           "name": "Up",
+           "Rule": {
+            "errorEntityRelPath": "../V",
+            "errorCode": "Up",
+            "errorCondition": "FieldFilled(V) And FieldNotFilled(/P/T0)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Up"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NoV",
+        "name": "NoV",
+        "Rule": {
+         "errorEntityRelPath": "../T0",
+         "errorCode": "NoV",
+         "errorCondition": "FieldFilled(T0) And NumberOfFilledFields(/P/O*/V) < 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NoV"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

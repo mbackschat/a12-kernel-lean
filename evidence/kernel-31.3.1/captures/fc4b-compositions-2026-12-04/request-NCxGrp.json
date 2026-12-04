@@ -1,0 +1,62 @@
+{
+ "model": "NCxGrp.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "split",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "b",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "I": [
+        {
+         "IK": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "content",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "I": [
+        {
+         "IK": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

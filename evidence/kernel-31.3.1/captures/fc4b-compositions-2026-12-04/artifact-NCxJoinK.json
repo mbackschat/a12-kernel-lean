@@ -1,0 +1,121 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "NCxJoinK.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "keyed",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NoJ",
+              "field" : "P/O/I/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O/I/IK",
+                "P/O/I/V",
+                "P/O/J[2]/IK",
+                "P/O/J[2]/V"
+              ],
+              "fillToFix" : [
+                "P/O/J[2]/IK",
+                "P/O/J[2]/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NoJ",
+              "field" : "P/O/I/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O/I/IK",
+                "P/O/I/V",
+                "P/O/J[2]/IK",
+                "P/O/J[2]/V"
+              ],
+              "fillToFix" : [
+                "P/O/J[2]/IK",
+                "P/O/J[2]/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "secondParent",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NoJ",
+              "field" : "P/O[2]/I[2]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O[2]/I[2]/IK",
+                "P/O[2]/I[2]/V",
+                "P/O[2]/J/IK",
+                "P/O[2]/J/V"
+              ],
+              "fillToFix" : [
+                "P/O[2]/J/IK",
+                "P/O[2]/J/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NoJ",
+              "field" : "P/O[2]/I[2]/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/O[2]/I[2]/IK",
+                "P/O[2]/I[2]/V",
+                "P/O[2]/J/IK",
+                "P/O[2]/J/V"
+              ],
+              "fillToFix" : [
+                "P/O[2]/J/IK",
+                "P/O[2]/J/V"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

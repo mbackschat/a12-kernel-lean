@@ -1,0 +1,58 @@
+{
+ "model": "NCxReq.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "keyOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "filled",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "W": "w"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noRow",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

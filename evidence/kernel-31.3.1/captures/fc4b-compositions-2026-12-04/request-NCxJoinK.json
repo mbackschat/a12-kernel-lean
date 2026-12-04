@@ -1,0 +1,85 @@
+{
+ "model": "NCxJoinK.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "keyed",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "J": [
+        {
+         "IK": "b",
+         "V": "w"
+        },
+        {
+         "IK": "a"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        },
+        {
+         "IK": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "secondParent",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "J": [
+        {
+         "IK": "a",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "J": [
+        {
+         "IK": "a"
+        },
+        {
+         "IK": "b",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "b"
+        },
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

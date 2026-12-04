@@ -1,0 +1,214 @@
+{
+ "header": {
+  "id": "NCxJoinU-without-JIdx",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "NCxJoinU-without-JIdx",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/O/T",
+           "name": "T",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/IK",
+              "name": "IK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/NoJ",
+              "name": "NoJ",
+              "Rule": {
+               "errorEntityRelPath": "../V",
+               "errorCode": "NoJ",
+               "errorCondition": "FieldFilled(V) And FieldNotFilled(/P/O/J/V)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NoJ"
+                }
+               ]
+              }
+             }
+            ],
+            "indexFieldName": "IK"
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/J",
+           "name": "J",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/J/IK",
+              "name": "IK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/J/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/O/NeedV",
+           "name": "NeedV",
+           "Rule": {
+            "errorEntityRelPath": "../T",
+            "errorCode": "NeedV",
+            "errorCondition": "FieldFilled(T) And NumberOfFilledFields(/P/O/I*/V) < 1",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NeedV"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/Two",
+        "name": "Two",
+        "Rule": {
+         "errorEntityRelPath": "../Y",
+         "errorCode": "Two",
+         "errorCondition": "NumberOfFilledFields(/P/O*/T) < 2 Or FieldFilled(Y)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Two"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/OneJ",
+        "name": "OneJ",
+        "Rule": {
+         "errorEntityRelPath": "../Y",
+         "errorCode": "OneJ",
+         "errorCondition": "NumberOfFilledFields(/P/O*/J*/V) > 1 Or FieldFilled(Y)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "OneJ"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

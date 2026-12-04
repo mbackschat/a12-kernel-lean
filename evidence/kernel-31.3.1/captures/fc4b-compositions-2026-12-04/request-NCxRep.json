@@ -1,0 +1,59 @@
+{
+ "model": "NCxRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "two",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "b",
+         "V": "v"
+        },
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "perParent",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

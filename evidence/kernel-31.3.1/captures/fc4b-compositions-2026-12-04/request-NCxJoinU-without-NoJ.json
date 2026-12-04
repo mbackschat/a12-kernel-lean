@@ -1,0 +1,122 @@
+{
+ "model": "NCxJoinU-without-NoJ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "forNoJ",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "T": "t",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forNeedV",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t"
+      },
+      {
+       "K": "o2",
+       "T": "t"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forTwo",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "J": [
+        {
+         "IK": "a",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forOneJ",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "J": [
+        {
+         "IK": "a",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "T": "t",
+       "J": [
+        {
+         "IK": "a",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "model": "NCxVal.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "one",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "N": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "split",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "b",
+         "N": 7,
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "I": [
+        {
+         "IK": "a",
+         "N": 7
+        },
+        {
+         "IK": "b",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a8",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "N": 8
+        },
+        {
+         "IK": "b",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "aKey",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "zRow",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "Z": "z",
+       "I": [
+        {
+         "IK": "a",
+         "N": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noI",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

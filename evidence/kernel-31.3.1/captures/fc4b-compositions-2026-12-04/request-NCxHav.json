@@ -1,0 +1,81 @@
+{
+ "model": "NCxHav.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "hit",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "I": [
+        {
+         "IK": "a",
+         "N": 7,
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "miss",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "I": [
+        {
+         "IK": "a",
+         "N": 3,
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "split",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "I": [
+        {
+         "IK": "a",
+         "N": 3,
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "T": "t",
+       "I": [
+        {
+         "IK": "a",
+         "N": 7,
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

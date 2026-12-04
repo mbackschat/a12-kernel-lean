@@ -1,0 +1,121 @@
+{
+ "model": "NCxJoin.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "match",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "J": [
+        {
+         "IK": "a",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "apart",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "J": [
+        {
+         "IK": "b",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "crossParent",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "J": [
+        {
+         "IK": "a",
+         "V": "w"
+        }
+       ],
+       "I": [
+        {
+         "IK": "c"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "order",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "J": [
+        {
+         "IK": "b",
+         "V": "w"
+        },
+        {
+         "IK": "a"
+        }
+       ],
+       "I": [
+        {
+         "IK": "a",
+         "V": "v"
+        },
+        {
+         "IK": "b",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

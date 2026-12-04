@@ -1,0 +1,177 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "NCxVal.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxCmp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxFSum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxHav.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxFrom.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxRep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxReq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoin.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoinK.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxCorr.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxSum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxOut.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxTwoOut.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxGrp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxDeepReq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxThree.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxRoot.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxKeyU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxKeyU-without-A.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxKeyU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxKeyU-without-OneV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoinU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoinU-without-NoJ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoinU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoinU-without-Two.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxJoinU-without-OneJ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "NCxTwoIn.json",
+   "valid": false,
+   "codes": [
+    "MVK_MULTIPLE_INDEX_FIELDS"
+   ]
+  },
+  {
+   "model": "NCxKeyU-without-IIdx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  },
+  {
+   "model": "NCxJoinU-without-IIdx.json",
+   "valid": false,
+   "codes": [
+    "MVK_ERROR_FIELD_NO_INDEX"
+   ]
+  },
+  {
+   "model": "NCxJoinU-without-JIdx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_WILDCARD"
+   ]
+  }
+ ]
+}

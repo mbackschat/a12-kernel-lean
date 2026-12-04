@@ -1,0 +1,87 @@
+{
+ "model": "NCxFrom.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "across",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v",
+         "W": "w"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v",
+         "W": "w"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "within",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v",
+         "W": "w"
+        },
+        {
+         "IK": "b",
+         "V": "v",
+         "W": "w"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "distinct",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "IK": "a",
+         "V": "v",
+         "W": "w"
+        },
+        {
+         "IK": "b",
+         "V": "u",
+         "W": "u"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

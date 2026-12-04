@@ -1,0 +1,60 @@
+{
+ "model": "NCxRoot.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "noV",
+   "documentInline": {
+    "P": [
+     {
+      "T0": "t"
+     }
+    ]
+   }
+  },
+  {
+   "name": "split",
+   "documentInline": {
+    "P": [
+     {
+      "T0": "t",
+      "O": [
+       {
+        "K": "a",
+        "V": "v"
+       }
+      ]
+     },
+     {
+      "O": [
+       {
+        "K": "a",
+        "V": "v"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "both",
+   "documentInline": {
+    "P": [
+     {
+      "T0": "t",
+      "O": [
+       {
+        "K": "a",
+        "V": "v"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

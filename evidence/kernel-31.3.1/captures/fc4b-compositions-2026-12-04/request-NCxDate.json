@@ -1,0 +1,72 @@
+{
+ "model": "NCxDate.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "within",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "ID": "2020-01-02"
+        },
+        {
+         "ID": "2020-01-02"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "across",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "ID": "2020-01-02"
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "I": [
+        {
+         "ID": "2020-01-02"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noKey",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

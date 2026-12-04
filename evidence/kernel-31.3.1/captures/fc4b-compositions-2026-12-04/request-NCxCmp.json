@@ -1,0 +1,115 @@
+{
+ "model": "NCxCmp.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "match",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "C": 7,
+       "I": [
+        {
+         "IK": "a",
+         "N": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "differ",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "C": 8,
+       "I": [
+        {
+         "IK": "a",
+         "N": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "split",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "C": 5,
+       "I": [
+        {
+         "IK": "b",
+         "N": 5
+        }
+       ]
+      },
+      {
+       "K": "o2",
+       "C": 7,
+       "I": [
+        {
+         "IK": "a",
+         "N": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noMatch",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "C": 5,
+       "I": [
+        {
+         "IK": "b",
+         "N": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noMatchEmpty",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "K": "o1",
+       "T": "t",
+       "I": [
+        {
+         "IK": "b",
+         "N": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

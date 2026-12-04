@@ -1,0 +1,99 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "NCxThree.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "match",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "differ",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CComp",
+              "field" : "P/O/I/C",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[1]/L[0]/N",
+                "/P[1]/O[1]/I[1]/L[0]/V",
+                "P/O/I/C"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[1]/L[0]/N",
+                "/P[1]/O[1]/I[1]/L[0]/V",
+                "P/O/I/C"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CComp",
+              "field" : "P/O/I/C",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/O[1]/I[1]/L[0]/N",
+                "/P[1]/O[1]/I[1]/L[0]/V",
+                "P/O/I/C"
+              ],
+              "fillToFix" : [
+                "/P[1]/O[1]/I[1]/L[0]/N",
+                "/P[1]/O[1]/I[1]/L[0]/V",
+                "P/O/I/C"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "split",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    }
+  ]
+}
