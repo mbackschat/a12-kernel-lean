@@ -1215,7 +1215,7 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 <a id="refusals"></a>
 ## Refusals: the programme denominator
 
-Each refusal fails closed by name. The programme removes one refusal per item; the owner column names the [programme](PLAN.md#q2-full-coverage-programme) item that owns it, and "none yet" means no item names it, so [FC0](PLAN.md#q2-full-coverage-programme)'s triage assigns it.
+Each refusal fails closed by name. The programme removes one refusal per item; the owner column names the [programme](PLAN.md#q2-full-coverage-programme) item that owns it, or `none` with the reason no item needs to; [FC0](PLAN.md#q2-full-coverage-programme)'s triage of 2026-12-04 assigned every row.
 
 - `test-data-v1`: the profile refused computations, dates and times, patterns, custom conditions and validators, index and global roles, relative requiredness, partial validation and nested repetition.
 - `root-iteration`: under the feature `contentFreeRepeatableRoot` at a12-dmkits `35bcbe2cd64a2620b878ac19926661b99fa414f4`, a rule iterating a repeatable root that [spec/03 §A.4](../spec/03-empty-and-required.md#a4-the-row-gate--where-the-substitutions-stop)'s row gate lets run without admitted content, a dispatch [spec/07 §1.3](../spec/07-repetition-and-iteration.md#13-evaluation-domains) records as unobserved.
@@ -1230,33 +1230,34 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | dates and times | admitted, `test-data-v3` | FC2 |
 | `baseYear` outside 1 to 9999 | admitted, `test-data-v12`, but for FC2b's four shapes | [FC2b](#fc2b-base-year-bounds) |
 | `baseYear.unreachedCompletion` and `baseYear.baseYearRead` | admitted, `test-data-v28` | [FC2c](#fc2c-base-year-reads) |
-| `baseYear.unrunnable` and `baseYear.storedYearless` | refused | none yet |
+| `baseYear.unrunnable` | refused | none: the Kernel's runtime loads no such model |
+| `baseYear.storedYearless` | refused | FC2c, once Lean represents a filled cell whose every completing read faults ([SG6](gaps/numeric-and-temporal.md#gap-sg6)) |
 | index role | fragment admitted, `test-data-v4` | FC3 |
 | `indexRoles`: non-empty Enumeration `sValue` | refused | FC3b |
 | `indexRoles`: an `sValue` that is no typeable declared value | refused | FC3d |
-| `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | none yet |
+| `indexRoles`: FC3b's other `refused` shapes, and Q3's reading of a default | refused | FC3d |
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
-| `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | none yet |
-| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, a spelling outside its admitted form, and Q3 over one | refused | none yet |
-| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `second` pair | refused | none yet |
+| `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | FC3c `beside`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
+| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, a spelling outside its admitted form, and Q3 over one | refused | FC3c `beside`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
+| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `second` pair | refused | FC3c `beside`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
 | a joining rule beside an FC3c `second` `repeatable siblings` pair of String or Enumeration keys, in Q1 and Q2 | admitted, `test-data-v18` | FC3c `joins` |
 | `indexRoles`: any other rule touching both groups of a `repeatable siblings` pair and no other repeatable group, and a joining rule beside keys of another kind, each narrowed by the next row from `test-data-v22` | refused | FC3c `joins` |
 | a joining rule's String and Number comparison leaves and Number, Boolean and temporal join keys, in Q1 and Q2 | admitted, `test-data-v22` | FC3c `joins` |
 | `indexRoles`: other leaves in a rule across a pair, Confirm, custom or mixed-kind join keys | refused; the leaves and keys [FC3c keyed joins over further leaves and key classes](#fc3c-index-joins-other) lists admitted, `test-data-v36` | FC3c `joins` |
 | `indexRoles`: group presence and field lists in a rule across a pair | refused; the leaves [FC3c keyed joins over group presence and field lists](#fc3c-index-joins-lists) lists admitted, `test-data-v37` | FC3c `joins` |
-| `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | none yet |
+| `indexRoles`: any other rule touching two unnested repeatable groups beside an FC3c `second` pair | refused | FC3c `joins` |
 | `indexRoles`: Q3 over an FC3c `second` `repeatable siblings` pair | refused | FC1b `joins` |
-| `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | none yet |
+| `indexRoles`: Q3 over an FC3c `second` `nested` or `fixed siblings` pair | refused | FC1b `joins` |
 | an FC3c `root` nomination, a model's only one on a repeatable root, in Q1 and Q2 | admitted, `test-data-v19` | FC3c `root` |
-| `indexRoles`: a keyed read of the root, a non-empty `sValue` or a computation beside an FC3c `root` nomination, and Q3 over one | refused | none yet |
+| `indexRoles`: a keyed read of the root, a non-empty `sValue` or a computation beside an FC3c `root` nomination, and Q3 over one | refused | FC3c `beside`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
 | a second nomination beside an FC3c `root` nomination, in Q1 and Q2 | admitted, `test-data-v20` | FC3c `depth` |
 | any number of nominations at any placement, a spelled one among them, in Q1 and Q2 | admitted, `test-data-v20` | FC3c `depth` |
-| `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `depth` model, and Q3 over one | refused | none yet; a touching rule FC3c `joins` |
+| `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `depth` model, and Q3 over one | refused | FC3c `beside`; a non-empty `sValue` FC3d; Q3 FC1b `index`; a touching rule FC3c `joins` |
 | Date, Time, DateTime, date-range, date-fragment, Boolean, Confirm, leading-zero Number and custom-typed index keys, in Q1 and Q2 | admitted, `test-data-v21` | FC3c `kinds` |
 | a keyed field presence, `FieldFilled` or `FieldNotFilled` of a Number or String field, of a model's only nomination, directly below a non-repeatable root, of a Date, Time, DateTime, date-range, date-fragment, Boolean, Confirm, leading-zero Number or custom-typed key, in a rule of the root reporting on a root field whose every other reference is to a root field, by a literal, a root field of the index's type or, over a Date index declaring `yyyy-MM-dd` or `dd.MM.yyyy`, a root Date field declaring the other, in Q1 and Q2 | admitted, `test-data-v23` | FC3c `kinds` |
 | a keyed value comparison, `[G/F For k]` of a Number field against a Number literal or root Number field under `==` or `!=`, or a keyed group presence, `GroupFilled` or `GroupNotFilled`, of the same nominations, kinds, rules and keys as the `test-data-v23` row, in Q1 and Q2 | admitted, `test-data-v24` | FC3c `kinds` |
 | a keyed read in a `test-data-v24` leaf over a Date index declaring `MMdd` or `ddMM` by a root Date field key declaring the other, in Q1 and Q2 | admitted, `test-data-v25` | FC3c `kinds` |
-| `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `kinds` nomination, a `test-data-v22` joining rule and a `test-data-v23`, `test-data-v24` or `test-data-v25` keyed read excepted, and Q3 over one | refused | a keyed read in another shape, in a computation or in Q3: FC3c, as FC1b `index`'s `keyed` states; a touching rule: FC3c `joins`; a field key of another type, a clock-format Date key over a Time index among them: FC3c `kinds`' later requests; the rest: none yet |
+| `indexRoles`: a keyed read, non-empty `sValue`, computation or touching rule beside an FC3c `kinds` nomination, a `test-data-v22` joining rule and a `test-data-v23`, `test-data-v24` or `test-data-v25` keyed read excepted, and Q3 over one | refused | a keyed read in another shape, in a computation or in Q3: FC3c, as FC1b `index`'s `keyed` states; a touching rule: FC3c `joins`; a field key of another type, a clock-format Date key over a Time index among them: FC3c `kinds`' later requests; the rest as for `depth` |
 | nested repetition | two levels admitted, `test-data-v5` | FC4 |
 | nested topology: further repeatable groups, fixed groups, three or more levels, a repeatable root | admitted, `test-data-v26` ([`topology`](#fc4b-topology)) | FC4b |
 | a fillability call (`--field`, `--group`) over a newly admitted nested model, and a `--group` goal naming FC4's inner group or another group whose parent repeats directly below the root | answered, `test-data-v33` ([`goals`](#fc4b-goals)); a `--field` call with a relevant selection refused, the refusal `test-data-v32` writes, `nestedRepetition` or `relativeRequiredness`, and a selection-excluded goal keeping its usage error | FC4b; FC10b |
@@ -1282,5 +1283,6 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | partial validation | admitted, `test-data-v10` | FC10 |
 | `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35` | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
-| root iteration | refused | none yet |
-| reader differences | refused | none yet |
+| root iteration | refused | FC15, over the [root-iteration capture](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) |
+| reader differences | refused | none: a safe host boundary, as FC0 keeps it |
+| `unboundedRepetition`, a `repeatability` below 1 | refused | none: the Kernel's consistency check refuses it ([spec/01](../spec/01-data-model.md#repeatability)) |
