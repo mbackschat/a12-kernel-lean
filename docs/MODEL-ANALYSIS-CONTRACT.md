@@ -1225,6 +1225,31 @@ Each sub-contract widens Q3's admission, as [FC1 `tables`](#fc1-tables) and [FC1
 - `world`: as [FC2](#fc2-dates-and-times)'s.
 - `controls`: the six captures, locked by [`PartialKeyedControlLocks`](../A12Kernel/Reference/Dm/PartialKeyedControlLocks.lean), which judges each row through the prepared partial call.
 
+<a id="fc10b-remaining"></a>
+## FC10b partial joins, computations, structure and custom conditions: `test-data-v44`
+
+- `profile`: `test-data-v44` is `test-data-v43`, [FC3d untypeable index defaults](#fc3d-untypeable-defaults)' profile, with a partial call admitting the constructs `admitted` lists, in a model that FC10's `fragment`, [FC10b `extents`](#fc10b-extents)' `operands` and [FC10b `keyed`](#fc10b-keyed)'s `admitted` otherwise admit. Every other refusal stays, and a call `test-data-v43` answers keeps its answer.
+  - `numbering`: should this request be sent before an earlier-numbered request lands, or another request take this number first, this profile takes the next free number and builds on the newest profile the requests before it land, at least [FC10b `keyed`](#fc10b-keyed)'s: every `test-data-v43` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v44` the next free number.
+- `admitted`: under a partial call, each read as [spec/10 §5](../spec/10-validation-and-polarity.md#5-full-vs-partial-validation) states:
+  - `joins`: two String indexes written by their names, without an `sValue`, on two repeatable siblings of finite capacity directly below a non-repeatable root `P`, the pair [FC3c keyed joins](#fc3c-index-joins) admits, and a joining rule declared in one sibling and reporting on its direct field whose leaves are `FieldFilled` and `FieldNotFilled` of a direct field of either side, joined by `And` and `Or`. The partner's keys come only from covered index cells, and an unmatched side is decided only under wildcards of its key column and target, or the group ([§5.7](../spec/10-validation-and-polarity.md#57-parallel-iteration-under-partial-validation)); each index's generated checks are FC10b `keyed`'s.
+  - `computations`: a Number computation of one alternative, with or without a precondition, or of two whose preconditions choose between them, whose target is a Number field directly in `P` or directly in a repeatable group `R` of finite capacity directly below `P`, each operation and precondition reading direct Number fields of `P`, and for a target in `R` also of its row, by `+`, a comparison with a number literal, or `Sum` of one starred direct Number field of `R`. Its generated rule answers the call as an authored rule over its target and operands, reporting on the target ([spec/09 §1](../spec/09-computations.md#1-the-ground-rules)), with the tolerance the computation declares.
+  - `root target`: a rule reporting on the root `P`, which a partial call never reports ([§5.2](../spec/10-validation-and-polarity.md#52-which-rules-run-and-where) item 3).
+  - `relative`: a field required relative to its parent, in a fixed group directly below `P`, whose requirement fires only where the call covers its parent's content as well as the field ([spec/03 B.1](../spec/03-empty-and-required.md#b1-the-generated-rule-precisely)).
+  - `repetition`: `CurrentRepetition(/P)` of the non-repeatable root compared with a number, in a rule reporting on a field of `P`, read as 1.
+  - `custom`: a `CustomCondition` of a declarative callback, `returns` or `whenFilled`, in a rule declared in `P` reporting on a field of `P`, whose callback reads the document's cells covered or not, so the rule is decided wherever its error field is covered ([spec/11 B.3](../spec/11-messages-and-custom.md#b3-the-invocation)).
+
+  `test-data-v43` refuses each such call under `partialOutsideFragment`, with its current detail.
+- `measured`: the [parallel](sources/fc10b-partial-probes.md#src-fc10b-partial-parallel), [computation](sources/fc10b-partial-probes.md#src-fc10b-partial-computations), [structure](sources/fc10b-partial-probes.md#src-fc10b-partial-structure) and [custom](sources/fc10b-partial-probes.md#src-fc10b-partial-custom) controls, and their [parallel](sources/fc10b-partial-probes.md#src-fc10b-parallel-forcing), [computation](sources/fc10b-partial-probes.md#src-fc10b-computation-forcing), [structure](sources/fc10b-partial-probes.md#src-fc10b-structure-forcing) and [custom](sources/fc10b-partial-probes.md#src-fc10b-custom-forcing) forcing controls.
+  - `shapes`: one String-keyed pair of capacity two, Number computations over `A`, `B`, `T` and a repeatable `R` of capacity three, one root-target rule declared in a fixed `Meta`, one relative field in a fixed `A`, `CurrentRepetition(/P) == 1` and `!= 1`, and the `returns` and `whenFilled` callbacks. Another capacity, operation, tolerance or callback, and a second such construct in one rule, are assumed alike, **unverified**.
+- `refused`: these keep `partialOutsideFragment`, every refusal earlier in the order preceding it:
+  - a pair of another key kind or placement, a pair beside a third nomination, a joining rule declared in the root, or one holding another leaf;
+  - a computation of another target kind, placement or operation, a keyed or filtered operand, a computation joining a pair, and a compute call over a partial set;
+  - a group target other than `P`, a relative requiredness elsewhere, `CurrentRepetition` of a repeatable group, a custom condition in a computation, a callback of another kind, and a custom field type;
+  - every other construct FC10's, FC10b `extents`' and FC10b `keyed`'s `refused` lists.
+- `wire` and `world`: as FC10b `keyed`'s.
+- `constraints`: no gate here asks an explanation; a joined sibling's index declaration stays fixed by admission, as [FC3c keyed joins](#fc3c-index-joins)' `constraints` states, and every other constraint is classified as FC10b `keyed`'s and FC3c keyed joins' classify it.
+- `controls`: the eight captures, locked by [`PartialParallelControlLocks`](../A12Kernel/Reference/Dm/PartialParallelControlLocks.lean), [`PartialComputationControlLocks`](../A12Kernel/Reference/Dm/PartialComputationControlLocks.lean), [`PartialStructureControlLocks`](../A12Kernel/Reference/Dm/PartialStructureControlLocks.lean) and [`PartialCustomControlLocks`](../A12Kernel/Reference/Dm/PartialCustomControlLocks.lean), each judging its rows through the prepared partial call.
+
 <a id="fc11-fillability-entities"></a>
 ## FC11 fillability entities: `test-data-v11`
 
@@ -1302,7 +1327,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
-| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35` | FC10b |
+| `partialOutsideFragment` | refused; the multi-cell operands [FC10b partial extents](#fc10b-extents) lists admitted, `test-data-v34`; the index and keyed reads [FC10b partial keyed reads](#fc10b-keyed) lists admitted, `test-data-v35`; the joins, computations, structure and custom conditions [FC10b partial joins, computations, structure and custom conditions](#fc10b-remaining) lists admitted, `test-data-v44` | FC10b |
 | field fillability's excluded entities | admitted, `test-data-v11` | FC11 |
 | root iteration | refused | FC15, over the [root-iteration](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) and [dispatch](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) captures |
 | reader differences | refused | none: a safe host boundary, as FC0 keeps it |
