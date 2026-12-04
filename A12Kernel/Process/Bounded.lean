@@ -264,7 +264,7 @@ private def requireFile (label : String) (path : System.FilePath) : IO Unit := d
     throw (IO.userError s!"bounded-process {label} '{path}' is not a file")
 
 /-- Runs `candidate` through `relay`, enforcing input, output, execution, and cleanup limits. The cooperative relay contract is restricted to inherited credentials, working directory, and environment. -/
-def runViaRelay (relay candidate : System.FilePath) (candidateArgs : Array String)
+@[no_expose] def runViaRelay (relay candidate : System.FilePath) (candidateArgs : Array String)
     (input : String) (limits : Limits) : IO (Except Failure Output) := do
   if !supportedHost then
     throw (IO.userError s!"bounded-process supports only macOS and Linux, found '{System.Platform.target}'")

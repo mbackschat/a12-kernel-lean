@@ -57,7 +57,7 @@ private def runCandidate (candidate inputPath : System.FilePath)
   IO.FS.writeFile inputPath (A12Kernel.Process.Bounded.RelayStatus.render exitCode)
   pure 0
 
-def run : List String → IO UInt32
+@[no_expose] def run : List String → IO UInt32
   | candidate :: inputPath :: candidateArgs =>
       runCandidate candidate inputPath candidateArgs.toArray
   | _ =>
