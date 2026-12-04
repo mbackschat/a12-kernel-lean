@@ -1,12 +1,12 @@
 # FC3c keyed operands of presence quantifiers in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, a further keyed request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Undry-run: its dry run follows the [keyed temporal request](FC3C-KEYED-TEMPORAL-UPSTREAM-PROPOSAL.md)'s, whose profile it builds on. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, a further keyed request of item FC3c of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Undry-run: its dry run follows the [keyed value request](FC3C-KEYED-VALUES-UPSTREAM-PROPOSAL.md)'s, whose profile it builds on. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations keyed fields as the operands of the four field quantifiers the contract names, a keyed group beside fixed groups as the operand of the five group quantifiers, and a keyed group alone under `AllFieldsFilled`, wherever the earlier keyed requests admit a keyed presence. It does so under a new profile `test-data-v42`, defined by [FC3c keyed operands of presence quantifiers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-quantifiers): `test-data-v41` with that refusal lifted for exactly a model that `test-data-v42`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every model holding a keyed read in a computation.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations keyed fields as the operands of the four field quantifiers the contract names, a keyed group beside fixed groups as the operand of the five group quantifiers, and a keyed group alone under `AllFieldsFilled`, wherever the earlier keyed requests admit a keyed presence. It does so under a new profile `test-data-v39`, defined by [FC3c keyed operands of presence quantifiers](../MODEL-ANALYSIS-CONTRACT.md#fc3c-keyed-quantifiers): `test-data-v38` with that refusal lifted for exactly a model that `test-data-v39`'s `profile` admits and its `refused` does not refuse. Q3 keeps refusing every model holding a keyed read in a computation.
 
-The work builds on the newest profile the requests before it land, at least the keyed temporal request's `test-data-v41`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
+The work builds on the newest profile the requests before it land, at least the keyed value request's `test-data-v38`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 
@@ -27,16 +27,16 @@ In short, the contract deciding where this is shorter:
 ## Responsibilities
 
 - **a12-dmkits** reads these models as the pointers state, in the generator's encoding and in its interpreter. Where its interpreter's account differs from spec/08 §4.1 or the rows gate 3 names, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Profile and bytes.** `test-data-v42` replaces `test-data-v41`, which retires, and `test-data-v42-with-smt2` replaces `test-data-v41-with-smt2`. Should another request take this number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v41` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v42` the next free number.
+- **Profile and bytes.** `test-data-v39` replaces `test-data-v38`, which retires, and `test-data-v39-with-smt2` replaces `test-data-v38-with-smt2`. Should another request take this number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v38` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v39` the next free number.
   - `changed`: results change only in these places:
-    - the `profile`, which reads `test-data-v42`;
+    - the `profile`, which reads `test-data-v39`;
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every Q1 and Q2 result that `test-data-v41` answers with `indexRoles` for a model that `test-data-v42`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `indexRoles`; a model a refusal earlier in the order answers keeps it.
+    - every Q1 and Q2 result that `test-data-v38` answers with `indexRoles` for a model that `test-data-v39`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `indexRoles`; a model a refusal earlier in the order answers keeps it.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
-  - `unchanged`: for every other input `test-data-v41` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
+  - `unchanged`: for every other input `test-data-v38` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: none; spec/08 §4.1 and spec/03's gate classes already state this reading, which the quantifier capture measures for these operands. Gate 3 requires the interpreter's agreement on the evaluation rows; the handback states whether the interpreter agreed or was corrected.
 - **This repository** owns the semantics in `spec/` and the contract in FC3c, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
 
@@ -78,13 +78,13 @@ In short, the contract deciding where this is shorter:
 
 The handback names the committed a12-dmkits revision and the one command that runs this request's gates 1 to 4 end to end, publishing from the pinned contract archive. The earlier requests' gates may be shown by receipts at the same revision. At that revision the test data generator's gates 1 to 4 still pass, as do Q2-P9's, Q2-P10's, Q2-P11's, Q3's and every FC request's gates the revision implements, each re-pinned only where this request's `changed` reaches it, or as the checkpoint cadence the programme rules for this request's group allows.
 
-From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v42` admits, or answers with a refusal later in the order than `indexRoles`, is excepted and answers as this request states, an excepted admission test taking a refused input outside the profile; the handback lists each.
+From those gates, every gate row, mutant and admission test whose model or refused input `test-data-v39` admits, or answers with a refusal later in the order than `indexRoles`, is excepted and answers as this request states, an excepted admission test taking a refused input outside the profile; the handback lists each.
 
 The handback reports:
 - per control, each answer and its explanation, with its constraints fixed by admission;
 - the mutation kill table;
 - per admission test of `profile` and `refused`, an input it admits and one it refuses;
-- the inputs an interpreter correction changed from their `test-data-v41` answer;
+- the inputs an interpreter correction changed from their `test-data-v38` answer;
 - the interpreter's agreement or correction on gate 3's rows;
 - a public API change, as an observation;
 - any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
