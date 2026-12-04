@@ -1,0 +1,73 @@
+{
+ "model": "RNumQ3.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     },
+     {
+      "V": "y"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "n7",
+   "documentInline": {
+    "P": [
+     {
+      "N": 7
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "low",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 1
+    }
+   }
+  }
+ ]
+}

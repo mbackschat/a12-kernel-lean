@@ -59,13 +59,15 @@ Staged native models without capacities retain their earlier physical-domain acc
 the DM boundary always supplies capacities. A partial call walks the same domain `ungated`, since it
 overrides the content gate (spec/10 §5).
 
-An `ungated` rule, one evaluated without admitted content, runs under a nonrepeatable root that holds
-none, as the Kernel's global rule bucket does
-([KF507](../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf507)): a negative, a small-side count or a
-second root's read over a keyed level fires at its declared rows on a blank root
-([checkpoint](../../docs/sources/model-structure-and-declaration-probes.md#src-blank-root-dispatch-k06)).
-A repeatable root keeps its dispatcher: every negative or small-side count measured over one is
-refused statically, and the second-root rule measured there needs content beside it. -/
+An `ungated` rule, one evaluated without admitted content, bypasses the root dispatcher, as the Kernel's
+global rule bucket does ([KF507](../../../a12-rulekit/docs/KERNEL-FINDINGS.md#kf507)), and walks its declared
+space with the root's axis as any other. Under a nonrepeatable root that holds none, a negative, a small-side
+count or a second root's read over a keyed level fires at its declared rows
+([checkpoint](../../docs/sources/model-structure-and-declaration-probes.md#src-blank-root-dispatch-k06)); under
+a repeatable root, where every negative measured is refused statically, `[N] < 5 And [/Q/O] > 5` fires at every
+declared slot of a root of two or three and at the first and occupied slots of a root of seven, a missing
+instance reading empty
+([checkpoint](../../docs/sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch)). -/
 def fullValidationRowEnvironments (checked : CheckedDocument model)
     (scope : List RepeatableLevel) (ungated : Bool := false) :
     Except ActualRowEnvironmentError (List Env) :=

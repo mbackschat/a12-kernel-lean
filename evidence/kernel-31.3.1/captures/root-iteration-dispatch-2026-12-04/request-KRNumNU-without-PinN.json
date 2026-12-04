@@ -1,0 +1,64 @@
+{
+ "model": "KRNumNU-without-PinN.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "nothing",
+   "documentInline": {}
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": [
+     {
+      "N": 1
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forPinO",
+   "documentInline": {
+    "P": [
+     {
+      "N": 1
+     }
+    ],
+    "Q": {
+     "O": 1
+    }
+   }
+  },
+  {
+   "name": "forPinN",
+   "documentInline": {
+    "P": [
+     {
+      "N": 7
+     },
+     {
+      "N": 7
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

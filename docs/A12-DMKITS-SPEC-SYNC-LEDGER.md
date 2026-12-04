@@ -182,13 +182,13 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `disposition`: open.
 
 <a id="spec-2026-11-27-01"></a>
-### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs only at instances holding the content it reads
+### SPEC-2026-11-27-01 — A rule iterating a repeatable root runs at its content, or at the root's declared slots when it reads a second root
 
 - `status`: pending
 - `canonical`: [spec/07 §1.3](../spec/07-repetition-and-iteration.md#13-evaluation-domains)'s root dispatch.
-- `delta`: a rule declared in a repeatable root reading a second root, or holding a small-side count, beside a positive presence or value comparison of the instance's fields is admitted and fires only at instances holding that content, formerly unobserved; every shape that could hold without content stays refused statically.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [root-iteration checkpoint](sources/model-structure-and-declaration-probes.md#src-root-iteration-content).
-- `acceptance`: a12-dmkits' interpreter agrees with every row of the capture's `RAnd`, `RAlone`, `RCountAnd` and `RNe`, or records per row why its account differs.
+- `delta`: a rule declared in a repeatable root reading a second root, or holding a small-side count, beside a positive presence or value comparison of the instance's fields is admitted and fires only at instances holding that content, formerly unobserved. A rule there reading a second root bypasses root dispatch and walks the root's declared slots under the declared-product rule, a missing instance's fields reading empty, so `[N] < 5 And [/Q/O] > 5` fires at both slots of a `P` of two holding no instance. A negative, a small-side count alone and `Invalid` over a field stay refused statically there.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [root-iteration checkpoint](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) and the [dispatch checkpoint](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch).
+- `acceptance`: a12-dmkits' interpreter agrees with every row of the first capture's `RAnd`, `RAlone`, `RCountAnd` and `RNe` and the second's `RNumQ`, `RNumAlone`, `RNumQ3`, `RNumQ7`, `RAnd3` and `RAnd7`, or records per row why its account differs.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.

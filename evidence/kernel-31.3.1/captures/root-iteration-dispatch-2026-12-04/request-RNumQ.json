@@ -1,0 +1,111 @@
+{
+ "model": "RNumQ.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "nothing",
+   "documentInline": {}
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": [
+     {}
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "emptyTwo",
+   "documentInline": {
+    "P": [
+     {},
+     {}
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "n1",
+   "documentInline": {
+    "P": [
+     {
+      "N": 1
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "n7",
+   "documentInline": {
+    "P": [
+     {
+      "N": 7
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "emptyV",
+   "documentInline": {
+    "P": [
+     {},
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "vLow",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 1
+    }
+   }
+  }
+ ]
+}

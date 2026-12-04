@@ -1,0 +1,287 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "KRNumNU-without-ZOff.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "nothing",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "PinO",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "Q/O",
+                "Q/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "PinO",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "Q/O",
+                "Q/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forJ",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "J",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N",
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P/N",
+                "Q/O",
+                "Q/Z"
+              ]
+            },
+            {
+              "code" : "J",
+              "field" : "P[2]/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/N",
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P[2]/N",
+                "Q/O",
+                "Q/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "J",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N",
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P/N",
+                "Q/O",
+                "Q/Z"
+              ]
+            },
+            {
+              "code" : "J",
+              "field" : "P[2]/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/N",
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P[2]/N",
+                "Q/O",
+                "Q/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forPinO",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "PinO",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "Q/O",
+                "Q/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "PinO",
+              "field" : "Q/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "Q/O",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "Q/O",
+                "Q/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forPinN",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "PinN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P/N",
+                "Q/Z"
+              ]
+            },
+            {
+              "code" : "PinN",
+              "field" : "P[2]/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/N",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P[2]/N",
+                "Q/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "PinN",
+              "field" : "P/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P/N",
+                "Q/Z"
+              ]
+            },
+            {
+              "code" : "PinN",
+              "field" : "P[2]/N",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/N",
+                "Q/Z"
+              ],
+              "fillToFix" : [
+                "P[2]/N",
+                "Q/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forZOff",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    }
+  ]
+}

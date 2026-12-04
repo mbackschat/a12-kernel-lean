@@ -1,0 +1,69 @@
+{
+ "model": "KRNeU-without-PinO.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "nothing",
+   "documentInline": {}
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": [
+     {
+      "V": "y"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forNeedV",
+   "documentInline": {
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forPinO",
+   "documentInline": {
+    "P": [
+     {
+      "V": "y"
+     }
+    ],
+    "Q": {
+     "O": 1
+    }
+   }
+  },
+  {
+   "name": "forPinV",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

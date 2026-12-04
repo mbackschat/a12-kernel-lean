@@ -81,7 +81,7 @@ def FlatModel.validationRowEnvironments (model : FlatModel) (rows : List RowAddr
         actualOuter remaining
 
 /-- The ungated or gated full-validation domain over the rows of each level and `coordinatesOf`, the
-coordinates of the declared `bounds` below a root group, whether its blank root counts as dispatched. -/
+coordinates of the declared `bounds` below a root group, gated by its dispatcher or ungated. -/
 def FlatModel.fullValidationRowEnvironmentsOver (model : FlatModel) (rows : List RowAddr)
     (rowsAt : RepeatableLevel → List RowAddr) (coordinatesOf : List Nat → GroupPath → Bool → List (List Nat))
     (scope : List RepeatableLevel) (ungated : Bool) :
@@ -101,8 +101,7 @@ def FlatModel.fullValidationRowEnvironmentsOver (model : FlatModel) (rows : List
   match bounds? with
   | none => model.validationRowEnvironments rows scope
   | some bounds =>
-      let blankRoot := ungated && (model.repeatableScopeForGroupPath (group.path.take 1)).isEmpty
-      let coordinates := coordinatesOf bounds (group.path.take 1) blankRoot
+      let coordinates := coordinatesOf bounds (group.path.take 1) ungated
       let environments ← coordinates.mapM fun path => scope.mapM fun level => do
         let declaration ← match model.repeatableGroupAtLevel? level with
           | none => throw (.unknownLevel level)
@@ -120,43 +119,45 @@ def FlatModel.fullValidationRowEnvironmentsBy (model : FlatModel) (rows : List R
     (rowsAt : RepeatableLevel → List RowAddr) (occupiedPrefix : List Nat → Bool)
     (rootHas : GroupPath → Nat → Bool) (scope : List RepeatableLevel) (ungated : Bool) :
     Except ActualRowEnvironmentError (List Env) :=
-  model.fullValidationRowEnvironmentsOver rows rowsAt (fun bounds root blankRoot =>
-    RuleIterationDomain.coordinatesWith bounds occupiedPrefix fun i => rootHas root i || (blankRoot && [1].contains i))
+  model.fullValidationRowEnvironmentsOver rows rowsAt (fun bounds root ungated =>
+    if ungated then RuleIterationDomain.descendWith (RuleIterationDomain.optimized bounds) occupiedPrefix [] bounds
+    else RuleIterationDomain.coordinatesWith bounds occupiedPrefix (rootHas root))
     scope ungated
 
 /-- `fullValidationRowEnvironmentsBy` read from `children`, each stem's ascending occupied coordinates, and
-`rootList`, each root's ascending dispatched first coordinates with `1` when its blank root counts: testing
+`rootList`, each root's ascending dispatched first coordinates: testing
 every declared slot cost each occupied row its group's capacity, so a nested rule over four rows of a group
 declaring 1000000 cost 21.5G instructions (scaling probe, 2026-11-29), and a model may declare 1999999999. -/
 def FlatModel.fullValidationRowEnvironmentsFrom (model : FlatModel) (rows : List RowAddr)
     (rowsAt : RepeatableLevel → List RowAddr) (children : List Nat → List Nat)
-    (rootList : GroupPath → Bool → List Nat) (scope : List RepeatableLevel) (ungated : Bool) :
+    (rootList : GroupPath → List Nat) (scope : List RepeatableLevel) (ungated : Bool) :
     Except ActualRowEnvironmentError (List Env) :=
-  model.fullValidationRowEnvironmentsOver rows rowsAt (fun bounds root blankRoot =>
-    RuleIterationDomain.coordinatesFrom bounds children (rootList root blankRoot)) scope ungated
+  model.fullValidationRowEnvironmentsOver rows rowsAt (fun bounds root ungated =>
+    if ungated then RuleIterationDomain.descendFrom (RuleIterationDomain.optimized bounds) children [] bounds
+    else RuleIterationDomain.coordinatesFrom bounds children (rootList root)) scope ungated
 
-/-- `rootList` lists, ascending, exactly the first coordinates a root dispatches, with `1` when its blank root
-counts. -/
-def FlatModel.RootListOf (rootHas : GroupPath → Nat → Bool) (rootList : GroupPath → Bool → List Nat) : Prop :=
-  ∀ root blankRoot, (rootList root blankRoot).Pairwise (· < ·) ∧
-    ∀ i, i ∈ rootList root blankRoot ↔ (rootHas root i || (blankRoot && [1].contains i)) = true
+/-- `rootList` lists, ascending, exactly the first coordinates a root dispatches. -/
+def FlatModel.RootListOf (rootHas : GroupPath → Nat → Bool) (rootList : GroupPath → List Nat) : Prop :=
+  ∀ root, (rootList root).Pairwise (· < ·) ∧ ∀ i, i ∈ rootList root ↔ rootHas root i = true
 
 theorem FlatModel.fullValidationRowEnvironmentsFrom_eq (model : FlatModel) (rows : List RowAddr)
     (rowsAt : RepeatableLevel → List RowAddr) {occupiedPrefix : List Nat → Bool} {children : List Nat → List Nat}
     (exact : RuleIterationDomain.ChildrenOf occupiedPrefix children) {rootHas : GroupPath → Nat → Bool}
-    {rootList : GroupPath → Bool → List Nat} (dispatched : RootListOf rootHas rootList)
+    {rootList : GroupPath → List Nat} (dispatched : RootListOf rootHas rootList)
     (scope : List RepeatableLevel) (ungated : Bool) :
     model.fullValidationRowEnvironmentsFrom rows rowsAt children rootList scope ungated =
       model.fullValidationRowEnvironmentsBy rows rowsAt occupiedPrefix rootHas scope ungated := by
   unfold fullValidationRowEnvironmentsFrom fullValidationRowEnvironmentsBy
   congr 1
-  funext bounds root blankRoot
-  exact RuleIterationDomain.coordinatesFrom_eq exact bounds (dispatched root blankRoot).1
-    (dispatched root blankRoot).2
+  funext bounds root ungated
+  cases ungated
+  · exact RuleIterationDomain.coordinatesFrom_eq exact bounds (dispatched root).1 (dispatched root).2
+  · exact RuleIterationDomain.descendFrom_eq exact _ [] bounds
 
 /-- `CheckedDocument.fullValidationRowEnvironments` over the document's rows, its occupied coordinates and
 its root dispatch, which own the account: `RuleIterationDomain.coordinates_eq_with` makes the tests over
-these lists the semantic coordinates, the blank root's coordinate 1 joining the dispatched roots. -/
+these lists the semantic coordinates of a gated rule, and an ungated one walks its declared space from the empty
+stem, its root's axis as any other. -/
 def FlatModel.fullValidationRowEnvironmentsWith (model : FlatModel) (rows : List RowAddr)
     (occupied : List (List Nat)) (dispatched : GroupPath → List Nat)
     (scope : List RepeatableLevel) (ungated : Bool) :

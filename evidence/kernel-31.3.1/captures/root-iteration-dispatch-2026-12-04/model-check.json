@@ -1,0 +1,227 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "RNumQ.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNumAlone.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRAndU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRAndU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRAndU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRAndU-without-PinO.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRAndU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCountU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCountU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCountU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCountU-without-PinW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRCountU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNegU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNegU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNegU-without-NeedW.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNegU-without-PinV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNegU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNeU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNeU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNeU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNeU-without-PinO.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNeU-without-PinV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNeU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumU-without-PinO.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNumQ3.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNumQ7.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RAnd3.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RAnd7.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumNU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumNU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumNU-without-PinO.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumNU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRNumNU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RLiftQ.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "RNotQ.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "RInvN.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "RInvNQ.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  }
+ ]
+}

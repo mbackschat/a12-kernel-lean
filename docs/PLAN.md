@@ -155,7 +155,7 @@ Owner direction of 2026-11-13: Q2's three operations, `model generate-test-data`
 - [ ] `FC12 corpus closure`: the `finish` measurement.
 - [x] `FC13 gaps no Q2 answer reads`: closed 2026-11-25; its measurable members are measured and locked, and each remaining one is a host, route, consumer or reader-stage boundary its gap bullet names with the reason (SG10, SG12, SG14, SG16, SG17, SG20, SG29; SG10's undeclared-locale build failure is an instance of SG9's read-versus-build stage boundary). The three-group join it found is FC14.
 - [x] `FC14 three-group joins`: closed 2026-11-25; kernel 31.3.1 joins three or four keyed groups by key, outer over every group's keys, each partner meeting the pair's gates beside the error side, the class of the one read first answering where two fail ([checkpoint](sources/key-join-and-parallel-probes.md#src-three-group-join), [gates](sources/key-join-and-parallel-probes.md#src-three-group-gates)), and Lean's carrier joins them as partners of a pair; the unmeasured shapes are [SG9](gaps/paths-and-groups.md#gap-sg9)'s calibration.
-- [ ] `FC15 root iteration`: lifts `contentFreeRepeatableRoot`; its [capture](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) shows the Kernel statically refusing every rule the row gate could run without content.
+- [ ] `FC15 root iteration`: lifts `contentFreeRepeatableRoot`; its [captures](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) show a second root's read walking the root's declared slots and the other measured rules able to run without content refused statically.
 
 <a id="interpreter-verification-checklist"></a>
 ## Interpreter verification checklist

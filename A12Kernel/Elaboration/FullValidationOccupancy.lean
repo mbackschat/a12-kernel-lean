@@ -196,43 +196,38 @@ private theorem lookup_map_pair {candidates : List GroupPath} {value : GroupPath
       · simp only [List.map_cons, List.lookup, beq_false_of_ne same] at lookup
         exact ih lookup
 
-/-- A root's ascending dispatched first coordinates, without and with the blank root's `1`, each derived once
-when first read: derived per level, a root under every block's group sorted all their first coordinates once
-per level, and the guard's full validation grew 2.7 and 3.1 times per doubling of its blocks (2026-11-29). -/
-def rootListsOf (dispatched : List Nat) : Thunk (List Nat) × Thunk (List Nat) :=
-  (Thunk.mk fun _ => RuleIterationDomain.ascendingDistinct dispatched,
-    Thunk.mk fun _ => RuleIterationDomain.ascendingDistinct (dispatched ++ [1]))
+/-- A root's ascending dispatched first coordinates, derived once when first read: derived per level, a root
+under every block's group sorted all their first coordinates once per level, and the guard's full validation grew
+2.7 and 3.1 times per doubling of its blocks (2026-11-29). -/
+def rootListsOf (dispatched : List Nat) : Thunk (List Nat) :=
+  Thunk.mk fun _ => RuleIterationDomain.ascendingDistinct dispatched
 
-/-- `root`'s ascending dispatched first coordinates, with `1` when `blankRoot`, read from its held lists. -/
-def rootListIn (lists : List (GroupPath × (Thunk (List Nat) × Thunk (List Nat))))
-    (dispatched : GroupPath → List Nat) (root : GroupPath) (blankRoot : Bool) : List Nat :=
-  let held := match lists.lookup root with
-    | some found => found
-    | none => rootListsOf (dispatched root)
-  if blankRoot then held.2.get else held.1.get
+/-- `root`'s ascending dispatched first coordinates, read from its held list. -/
+def rootListIn (lists : List (GroupPath × Thunk (List Nat)))
+    (dispatched : GroupPath → List Nat) (root : GroupPath) : List Nat :=
+  match lists.lookup root with
+  | some found => found.get
+  | none => (rootListsOf (dispatched root)).get
 
-theorem rootListIn_of {lists : List (GroupPath × (Thunk (List Nat) × Thunk (List Nat)))}
+theorem rootListIn_of {lists : List (GroupPath × Thunk (List Nat))}
     {dispatched : GroupPath → List Nat}
     (held : ∀ root found, lists.lookup root = some found → found = rootListsOf (dispatched root)) :
     FlatModel.RootListOf (fun root i => (dispatched root).contains i) (rootListIn lists dispatched) := by
-  intro root blankRoot
-  have held : rootListIn lists dispatched root blankRoot =
-      RuleIterationDomain.ascendingDistinct (dispatched root ++ if blankRoot then [1] else []) := by
+  intro root
+  have held : rootListIn lists dispatched root = RuleIterationDomain.ascendingDistinct (dispatched root) := by
     unfold rootListIn
     split
-    · next found lookup =>
-        rw [held root found lookup]
-        cases blankRoot <;> simp [rootListsOf, Thunk.get]
-    · cases blankRoot <;> simp [rootListsOf, Thunk.get]
+    · next found lookup => rw [held root found lookup]; rfl
+    · rfl
   rw [held]
   refine ⟨RuleIterationDomain.pairwise_ascendingDistinct _, fun i => ?_⟩
-  rw [RuleIterationDomain.mem_ascendingDistinct, List.mem_append]
-  cases blankRoot <;> simp
+  rw [RuleIterationDomain.mem_ascendingDistinct]
+  simp
 
 /-- The level domains `of` files: each level's ungated and gated full-validation domains over its group's
 scope, read from each stem's occupied coordinates and each root's dispatched ones. -/
 def levelRowsOf (model : FlatModel) (rows : List RowAddr) (rowsByLevel : Array (List RowAddr))
-    (rowSlots : Nat) (children : List Nat → List Nat) (rootList : GroupPath → Bool → List Nat) :
+    (rowSlots : Nat) (children : List Nat → List Nat) (rootList : GroupPath → List Nat) :
     List FullValidationLevelRows :=
   model.repeatableGroups.map fun group =>
     let scope := model.repeatableScopeForGroupPath group.path
@@ -255,7 +250,7 @@ def levelRowsOf (model : FlatModel) (rows : List RowAddr) (rowsByLevel : Array (
   let childTable := childTableOf occupied
   let childMemo := childTable.map fun bucket => Thunk.mk fun _ => stemsOf bucket
   let rootLists := dispatched.map fun entry => (entry.1, rootListsOf entry.2)
-  let rootList := fun root blankRoot => rootListIn rootLists (dispatchedOf model rows cells) root blankRoot
+  let rootList := rootListIn rootLists (dispatchedOf model rows cells)
   let levels := levelRowsOf model rows rowsByLevel rowSlots (childrenMemo childMemo prefixSlots) rootList
   let depth := model.repeatableGroups.foldl (fun deepest group => max deepest group.path.length) 0
   { occupied, dispatched, prefixSlots, prefixes, rowSlots, rowsByLevel, childSlots := prefixSlots, childTable

@@ -1,0 +1,51 @@
+{
+ "model": "KRCountU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "nothing",
+   "documentInline": {}
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forNeedV",
+   "documentInline": {
+    "Q": {
+     "O": 1
+    }
+   }
+  },
+  {
+   "name": "forPinW",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x",
+      "W": "y"
+     }
+    ]
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

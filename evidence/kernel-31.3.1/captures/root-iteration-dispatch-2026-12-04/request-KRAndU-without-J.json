@@ -1,0 +1,56 @@
+{
+ "model": "KRAndU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "nothing",
+   "documentInline": {}
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forNeedV",
+   "documentInline": {
+    "Q": {
+     "O": 9
+    }
+   }
+  },
+  {
+   "name": "forPinO",
+   "documentInline": {
+    "P": [
+     {
+      "V": "x"
+     }
+    ],
+    "Q": {
+     "O": 1
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}
