@@ -1,0 +1,208 @@
+{
+ "header": {
+  "id": "KFsValU-without-PinN",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KFsValU-without-PinN",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/U",
+        "name": "U",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/U/UK",
+           "name": "UK",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/U/Z",
+           "name": "Z",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/F",
+           "name": "F",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/U/F/FK",
+              "name": "FK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/F/FN",
+              "name": "FN",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/F/FW",
+              "name": "FW",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "FK"
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/B",
+           "name": "B",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/U/B/BK",
+              "name": "BK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/B/BW",
+              "name": "BW",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "BK"
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/J",
+           "name": "J",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "J",
+            "errorCondition": "[F/FN For \"a\"] == 7 And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "J"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/ZOff",
+           "name": "ZOff",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "ZOff",
+            "errorCondition": "FieldFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "ZOff"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedRow",
+        "name": "NeedRow",
+        "Rule": {
+         "errorEntityRelPath": "../Y",
+         "errorCode": "NeedRow",
+         "errorCondition": "NumberOfFilledFields(U*/UK) < 1 And FieldNotFilled(Y)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedRow"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

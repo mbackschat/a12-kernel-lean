@@ -1,0 +1,761 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "KFsReadB.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "b7",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Eq7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Eq7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "b8",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "GFillB",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "GFillB",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "bOther",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Ne7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Ne7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "noB",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Ne7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Ne7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[1]/B[-5]/BK",
+                "/P[1]/U[1]/B[-5]/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[2]/B[-5]/BK",
+                "/P[1]/U[2]/B[-5]/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Ne7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[3]/B[-5]/BK",
+                "/P[1]/U[3]/B[-5]/BN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "full",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "Eq7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Eq7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/B/BK",
+                "P/U[2]/B/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[2]/B/BK",
+                "P/U[2]/B/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Eq7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/B/BK",
+                "P/U[3]/B/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[3]/B/BK",
+                "P/U[3]/B/BN",
+                "P/U[3]/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/B/BK",
+                "P/U[2]/B/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/B/BK",
+                "P/U[3]/B/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "Eq7B",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "Eq7B",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/B/BK",
+                "P/U[2]/B/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[2]/B/BK",
+                "P/U[2]/B/BN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "Eq7B",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/B/BK",
+                "P/U[3]/B/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[3]/B/BK",
+                "P/U[3]/B/BN",
+                "P/U[3]/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/B/BK",
+                "P/U/B/BN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/B/BK",
+                "P/U[2]/B/BN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "GFillB",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/B/BK",
+                "P/U[3]/B/BN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

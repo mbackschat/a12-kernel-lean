@@ -1,0 +1,208 @@
+{
+ "header": {
+  "id": "KFsReadB",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KFsReadB",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/U",
+        "name": "U",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/U/UK",
+           "name": "UK",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/U/Z",
+           "name": "Z",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/F",
+           "name": "F",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/U/F/FK",
+              "name": "FK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/F/FN",
+              "name": "FN",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/F/FW",
+              "name": "FW",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "FK"
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/B",
+           "name": "B",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/U/B/BK",
+              "name": "BK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/B/BN",
+              "name": "BN",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "BK"
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/Eq7B",
+           "name": "Eq7B",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "Eq7B",
+            "errorCondition": "[B/BN For \"b\"] == 7 And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Eq7B"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/Ne7B",
+           "name": "Ne7B",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "Ne7B",
+            "errorCondition": "[B/BN For \"b\"] != 7 And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Ne7B"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/GFillB",
+           "name": "GFillB",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "GFillB",
+            "errorCondition": "GroupFilled(B For \"b\") And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GFillB"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

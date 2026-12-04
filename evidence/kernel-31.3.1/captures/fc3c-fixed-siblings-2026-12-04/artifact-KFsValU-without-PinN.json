@@ -1,0 +1,295 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "KFsValU-without-PinN.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "forJ",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "J",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/F/FK",
+                "P/U/F/FN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/F/FK",
+                "P/U/F/FN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "J",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/F/FK",
+                "P/U[2]/F/FN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[2]/F/FK",
+                "P/U[2]/F/FN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "J",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/F/FK",
+                "P/U[3]/F/FN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[3]/F/FK",
+                "P/U[3]/F/FN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "J",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/F/FK",
+                "P/U/F/FN",
+                "P/U/Z"
+              ],
+              "fillToFix" : [
+                "P/U/F/FK",
+                "P/U/F/FN",
+                "P/U/Z"
+              ]
+            },
+            {
+              "code" : "J",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/F/FK",
+                "P/U[2]/F/FN",
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[2]/F/FK",
+                "P/U[2]/F/FN",
+                "P/U[2]/Z"
+              ]
+            },
+            {
+              "code" : "J",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/F/FK",
+                "P/U[3]/F/FN",
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [
+                "P/U[3]/F/FK",
+                "P/U[3]/F/FN",
+                "P/U[3]/Z"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forPinN",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "forPinN0",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ]
+        }
+      ]
+    },
+    {
+      "name" : "forZOff",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "ZOff",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/Z"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ZOff",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ZOff",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "ZOff",
+              "field" : "P/U/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U/Z"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ZOff",
+              "field" : "P/U[2]/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[2]/Z"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ZOff",
+              "field" : "P/U[3]/Z",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/U[3]/Z"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forNeedRow",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NeedRow",
+              "field" : "P/Y",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[0]/UK",
+                "P/Y"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[0]/UK",
+                "P/Y"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NeedRow",
+              "field" : "P/Y",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/U[0]/UK",
+                "P/Y"
+              ],
+              "fillToFix" : [
+                "/P[1]/U[0]/UK",
+                "P/Y"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

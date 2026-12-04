@@ -1,0 +1,69 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KFsRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsReadB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsValU-without-NeedRow.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KFsNeg.json",
+   "valid": false,
+   "codes": [
+    "MVK_NEG_CONDITION_IN_ITERATION",
+    "MVK_NEG_CONDITION_IN_ITERATION"
+   ]
+  },
+  {
+   "model": "KNfRead.json",
+   "valid": false,
+   "codes": [
+    "MVK_MULTIPLE_INDEX_FIELDS",
+    "MVK_MULTIPLE_INDEX_FIELDS",
+    "MVK_MULTIPLE_INDEX_FIELDS",
+    "MVK_MULTIPLE_INDEX_FIELDS",
+    "MVK_MULTIPLE_INDEX_FIELDS",
+    "MVK_MULTIPLE_INDEX_FIELDS"
+   ]
+  }
+ ]
+}

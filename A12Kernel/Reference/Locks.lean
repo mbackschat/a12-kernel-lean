@@ -110,6 +110,7 @@ import A12Kernel.Reference.Dm.AcceptedSampleControlLocks
 import A12Kernel.Reference.Dm.IndexSampleAcceptanceLocks
 import A12Kernel.Reference.Dm.IndexBesideComputationLocks
 import A12Kernel.Reference.Dm.IndexBesideKeyedLocks
+import A12Kernel.Reference.Dm.IndexFixedSiblingsLocks
 import A12Kernel.Reference.Dm.IndexDefaultReaderLocks
 import A12Kernel.Reference.Dm.IndexSampleControlLocks
 import A12Kernel.Reference.Dm.IndexSpellingLocks

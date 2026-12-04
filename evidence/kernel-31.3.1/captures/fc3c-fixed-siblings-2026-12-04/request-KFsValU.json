@@ -1,0 +1,151 @@
+{
+ "model": "KFsValU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "UK": "r1",
+       "B": {
+        "BK": "b"
+       },
+       "F": {
+        "FK": "a",
+        "FN": 7
+       }
+      },
+      {
+       "UK": "r2",
+       "B": {
+        "BK": "b"
+       },
+       "F": {
+        "FK": "a",
+        "FN": 7
+       }
+      },
+      {
+       "UK": "r3",
+       "B": {
+        "BK": "b"
+       },
+       "F": {
+        "FK": "a",
+        "FN": 7
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forPinN",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "UK": "r1",
+       "B": {
+        "BK": "b"
+       },
+       "F": {
+        "FK": "a",
+        "FN": 8
+       }
+      },
+      {
+       "UK": "r2",
+       "B": {
+        "BK": "b"
+       },
+       "F": {
+        "FK": "a",
+        "FN": 8
+       }
+      },
+      {
+       "UK": "r3",
+       "B": {
+        "BK": "b"
+       },
+       "F": {
+        "FK": "a",
+        "FN": 8
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forPinN0",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "UK": "r1",
+       "B": {
+        "BK": "b"
+       }
+      },
+      {
+       "UK": "r2",
+       "B": {
+        "BK": "b"
+       }
+      },
+      {
+       "UK": "r3",
+       "B": {
+        "BK": "b"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "P": {
+     "U": [
+      {
+       "UK": "r1",
+       "B": {
+        "BK": "b"
+       },
+       "Z": "z"
+      },
+      {
+       "UK": "r2",
+       "B": {
+        "BK": "b"
+       },
+       "Z": "z"
+      },
+      {
+       "UK": "r3",
+       "B": {
+        "BK": "b"
+       },
+       "Z": "z"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forNeedRow",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

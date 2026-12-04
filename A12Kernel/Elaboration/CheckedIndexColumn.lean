@@ -505,7 +505,9 @@ namespace CheckedIndexPreliminary
 has one instance, at the enclosing rows, so its column holds at most that instance's index cell
 ([runtime open cells](../../docs/sources/model-structure-and-declaration-probes.md#src-runtime-open-cells), `ix*`; below a
 repeatable row, [single-instance key](../../docs/sources/model-structure-and-declaration-probes.md#src-single-instance-key),
-`RW1`). An enclosing row over its capacity contributes no cell, as a repeatable row does; that is
+`RW1`). An enclosing row the document does not hold contributes no cell, so a rule walking a declared
+slot without a row reads a clean no-match there ([fixed-siblings checkpoint](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-fixed-siblings),
+`one`). An enclosing row over its capacity contributes none either, as a repeatable row does; that is
 assumed, not measured. `pathFor` names the coordinates of a scope's enclosing rows. -/
 def resolveIndexColumnAt (preliminary : CheckedIndexPreliminary model)
     (group : SemanticIndexGroup) (pathFor : List RepeatableLevel → Except EnvBindingError (List Nat))
@@ -532,7 +534,11 @@ def resolveIndexColumnAt (preliminary : CheckedIndexPreliminary model)
               | some result => pure result
               | none => throw (.incoherentScope group.path)
             if !overLimit && includeAddress { field := declaration.id, path } then
-              preliminary.addIndexCell declaration scope path {}
+              -- Only an absent enclosing row raises `missingRow` here: a fixed group has no row of
+              -- its own, so its one instance is absent too.
+              match preliminary.addIndexCell declaration scope path {} with
+              | .error (.document (.missingRow _)) => pure {}
+              | result => result
             else pure {}
       pure {
         group

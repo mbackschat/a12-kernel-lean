@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-04-05"></a>
+### SPEC-2026-12-04-05 — A fixed nomination at a declared slot without a row reads a clean no-match, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-), the paragraph on a key over a root or fixed-group index.
+- `delta`: Extends the single-instance selection to a declared slot the document does not hold: a rule walking it reads the fixed group's empty column there, so a keyed read is a clean no-match at that slot.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [fixed-siblings checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-fixed-siblings), models `KFsRead` and `KFsReadB`.
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, under the [fixed-siblings request](upstream/FC3C-FIXED-SIBLINGS-UPSTREAM-PROPOSAL.md).
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-04-04"></a>
 ### SPEC-2026-12-04-04 — A root's keyed group presence ignores its index column's compromise, measured on kernel 31.3.1
 

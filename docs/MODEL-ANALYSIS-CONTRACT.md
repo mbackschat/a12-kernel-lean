@@ -408,6 +408,26 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - every shape FC3b's `refused` lists besides the untypeable default, and Q3 over any non-empty `sValue`.
 - `controls`: the forcing controls `FPadU` and `FNumU` with their single removals, of the [untypeable-default capture](sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default), and `IPad` and `IPadRep` of the [index-default capture](sources/fc3c-index-key-probes.md#src-fc3-index-default) as answer controls, locked by [`IndexDefaultReaderLocks`](../A12Kernel/Reference/Dm/IndexDefaultReaderLocks.lean) and [`IndexSampleControlLocks`](../A12Kernel/Reference/Dm/IndexSampleControlLocks.lean).
 
+<a id="fc3c-fixed-siblings"></a>
+## FC3c keyed reads of a fixed-siblings pair's groups: `test-data-v47`
+
+- `profile`: `test-data-v47` is `test-data-v46`, [FC3c keyed reads beside every admitted nomination](#fc3c-keyed-beside)' profile, with Q1 and Q2 admitting a model that is new as `new` defines it. Every other refusal stays, and a model `test-data-v46` admits keeps its answer.
+  - `numbering`: should another request take `test-data-v47` first, this profile takes the next free number and builds on that request's profile: every `test-data-v46` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v47` the next free number.
+- `new`: a model is new when `test-data-v46` refuses it under `indexRoles` only for keyed reads `reads` admits, that is, when it admits the model with every rule holding one removed.
+- `reads`: a keyed read in [FC3c keyed reads](#fc3c-keyed-reads)' positions `value`, `field presence` and `group presence`, with its keys, of either fixed group `F` of an FC3c [second](#fc3c-index-second) `fixed siblings` pair, the rule declared directly in the unindexed repeatable group `U` holding the pair and iterating `U` alone, its read relative to `U`.
+- `reading`: each slot `U` iterates reads its own instance of `F` as FC3c keyed reads' `selection` reads a nomination directly below `P`. The rule walks `U`'s declared slots ([spec/07 §1.3](../spec/07-repetition-and-iteration.md#13-evaluation-domains)), and at a slot without a row `F`'s column is empty, so the read is a clean no-match there, the fillable `0` under `!= 7` ([spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-), [SPEC-2026-12-04-05](A12-DMKITS-SPEC-SYNC-LEDGER.md#spec-2026-12-04-05)). A witness keeping such a rule silent therefore fills every slot the rule would otherwise fire at.
+- `model check`: in such a rule an unguarded `FieldNotFilled` or `GroupNotFilled` of the read draws `MVK_NEG_CONDITION_IN_ITERATION` ([spec/07 §1.8](../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard)), and a keyed read of a `nested` pair's fixed group from its repeatable group draws `MVK_MULTIPLE_INDEX_FIELDS`, its chain crossing both nominations ([spec/08 §4](../spec/08-paths-and-references.md#4-rows-are-addressed-by-semantic-key-never-by-position-)); the model check's answer stands for both, so this profile admits no read of a `nested` pair's fixed group.
+- `measured`: only the [fixed-siblings capture](sources/fc3c-index-key-probes.md#src-fc3c-fixed-siblings)'s models: String keys by a literal key, `U` of three slots, the value pair, `FieldFilled` and `GroupFilled` over `F` and the value pair and `GroupFilled` over `B`, with one value control. For every other model this profile newly admits, field keys, other key kinds and guarded negative positions among them, every claim this section makes is assumed alike, **unverified**.
+- `refused`: in a model holding a keyed read `reads` admits, these keep the `indexRoles` refusal, every refusal earlier in the order preceding it:
+  - a read in a position FC3c keyed reads' `reads` does not list;
+  - a rule holding one declared in `P`, in `F` or in the other fixed group, or iterating a further level;
+  - a keyed read in a computation, and Q3 over a model holding one, as [FC1b `index`](#fc1b-index)'s `keyed` states;
+  - a partial call over a new model, which keeps its refusal;
+  - every other shape `test-data-v46` refuses, a nomination beside a further one included.
+- `clean`, `pointers`, `wire` and `world`: as `test-data-v46`'s.
+- `constraints`: each rule is one removable constraint, and the index declaration a keyed read names is fixed by admission, as [FC3c keyed reads of a nomination below fixed groups](#fc3c-keyed-depth)' `constraints` states; the capture's `model-check.json` records each rule's removal passing the model check, and this profile admits each rule's removal.
+- `controls`: the contradiction control `KFsValU` with its single removals and the reader rows, locked by [`IndexFixedSiblingsLocks`](../A12Kernel/Reference/Dm/IndexFixedSiblingsLocks.lean).
+
 <a id="fc3c-keyed-beside"></a>
 ## FC3c keyed reads beside every admitted nomination: `test-data-v46`
 
@@ -1327,7 +1347,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | `indexRoles`: the shapes FC3c lists | refused | FC3c |
 | `indexRoles`: a keyed read, non-empty `sValue`, computation or two-group iteration beside an FC3c `placements` nomination, and Q3 over one | refused | FC3c `beside`; a keyed read [admitted](#fc3c-keyed-beside), `test-data-v46` at `self`; a computation [admitted](#fc3c-beside-computations), `test-data-v45`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
 | `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `spellings` nomination, a spelling outside its admitted form, and Q3 over one | refused | FC3c `beside`; a keyed read [admitted](#fc3c-keyed-beside), `test-data-v46`; a computation [admitted](#fc3c-beside-computations), `test-data-v45`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
-| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `second` pair | refused | FC3c `beside`; a keyed read [admitted](#fc3c-keyed-beside), `test-data-v46`; a computation [admitted](#fc3c-beside-computations), `test-data-v45`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
+| `indexRoles`: a keyed read, non-empty `sValue` or computation beside an FC3c `second` pair | refused | FC3c `beside`; a keyed read [admitted](#fc3c-keyed-beside), `test-data-v46`, of a `fixed siblings` pair's groups [admitted](#fc3c-fixed-siblings), `test-data-v47`; a computation [admitted](#fc3c-beside-computations), `test-data-v45`; a non-empty `sValue` FC3d; Q3 FC1b `index` |
 | a joining rule beside an FC3c `second` `repeatable siblings` pair of String or Enumeration keys, in Q1 and Q2 | admitted, `test-data-v18` | FC3c `joins` |
 | `indexRoles`: any other rule touching both groups of a `repeatable siblings` pair and no other repeatable group, and a joining rule beside keys of another kind, each narrowed by the next row from `test-data-v22` | refused | FC3c `joins` |
 | a joining rule's String and Number comparison leaves and Number, Boolean and temporal join keys, in Q1 and Q2 | admitted, `test-data-v22` | FC3c `joins` |

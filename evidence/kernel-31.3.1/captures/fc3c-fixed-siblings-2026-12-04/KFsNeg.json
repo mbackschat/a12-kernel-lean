@@ -1,0 +1,191 @@
+{
+ "header": {
+  "id": "KFsNeg",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KFsNeg",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/U",
+        "name": "U",
+        "Group": {
+         "repeatability": 3,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/U/UK",
+           "name": "UK",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/U/Z",
+           "name": "Z",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/F",
+           "name": "F",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/U/F/FK",
+              "name": "FK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/F/FN",
+              "name": "FN",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/F/FW",
+              "name": "FW",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "FK"
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/U/B",
+           "name": "B",
+           "Group": {
+            "repeatability": 1,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/U/B/BK",
+              "name": "BK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/U/B/BW",
+              "name": "BW",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             }
+            ],
+            "indexFieldName": "BK"
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/NotFill",
+           "name": "NotFill",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "NotFill",
+            "errorCondition": "FieldNotFilled(F/FN For \"a\") And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotFill"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/U/GNot",
+           "name": "GNot",
+           "Rule": {
+            "errorEntityRelPath": "../Z",
+            "errorCode": "GNot",
+            "errorCondition": "GroupNotFilled(F For \"a\") And FieldNotFilled(Z)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "GNot"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
