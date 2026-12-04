@@ -83,7 +83,7 @@ fi
 # contract accumulating in it. DOC-DISCIPLINE's closure rule keeps it small; this enforces the bound.
 plan_size="$(wc -c < docs/PLAN.md)"
 if (( plan_size >= 60000 )); then
-  echo "docs/PLAN.md: ${plan_size} bytes, at or past the 60000-byte bound; collapse closed items and move contract text to its owner" >&2
+  echo "docs/PLAN.md: ${plan_size} bytes, at or past the 60000-byte bound; collapse closed items and move contract text to its owner until it is at most 50000 bytes (DOC-DISCIPLINE hysteresis)" >&2
   failed=true
 fi
 
