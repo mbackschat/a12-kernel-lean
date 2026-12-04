@@ -1,0 +1,48 @@
+{
+ "model": "BSelfU-without-cE.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "forIndex",
+   "documentInline": {
+    "P": {
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "forReqEcho",
+   "documentInline": {
+    "P": {
+     "K": "k"
+    }
+   }
+  },
+  {
+   "name": "forNoEq",
+   "documentInline": {
+    "P": {
+     "K": "k",
+     "Echo": "k"
+    }
+   }
+  },
+  {
+   "name": "forcE",
+   "documentInline": {
+    "P": {
+     "K": "k",
+     "Echo": "z"
+    }
+   }
+  }
+ ]
+}

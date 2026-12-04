@@ -1,0 +1,88 @@
+{
+ "model": "BNestedU-without-Index.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "forIndex",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "V": "v",
+         "E": "z"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forNeedV",
+   "documentInline": {}
+  },
+  {
+   "name": "forReqE",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forNoEq",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "V": "v",
+         "E": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forcR",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "V": "v",
+         "E": "z"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "model": "BBoolU.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "forIndex",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     },
+     "Echo": false
+    }
+   }
+  },
+  {
+   "name": "forReqV",
+   "documentInline": {
+    "P": {
+     "Echo": false
+    }
+   }
+  },
+  {
+   "name": "forReqEcho",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": true,
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "forNoEq",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": true,
+      "V": "v"
+     },
+     "Echo": true
+    }
+   }
+  },
+  {
+   "name": "forcE",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": true,
+      "V": "v"
+     },
+     "Echo": false
+    }
+   }
+  }
+ ]
+}

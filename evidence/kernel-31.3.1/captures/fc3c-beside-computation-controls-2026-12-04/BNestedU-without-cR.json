@@ -1,0 +1,167 @@
+{
+ "header": {
+  "id": "BNestedU-without-cR",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BNestedU-without-cR",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/O/W",
+           "name": "W",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/P/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/O/I/K",
+              "name": "K",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/O/I/E",
+              "name": "E",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/ReqE",
+              "name": "ReqE",
+              "Rule": {
+               "errorEntityRelPath": "../E",
+               "errorCode": "ReqE",
+               "errorCondition": "FieldFilled(V) And FieldNotFilled(E)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "ReqE"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/O/I/NoEq",
+              "name": "NoEq",
+              "Rule": {
+               "errorEntityRelPath": "../E",
+               "errorCode": "NoEq",
+               "errorCondition": "FieldFilled(K) And [E] == [K]",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NoEq"
+                }
+               ]
+              }
+             }
+            ],
+            "indexFieldName": "K"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedV",
+        "name": "NeedV",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedV",
+         "errorCondition": "NumberOfFilledFields(O*/I*/V) < 1 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedV"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

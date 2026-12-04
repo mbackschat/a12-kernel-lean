@@ -1,0 +1,89 @@
+{
+ "model": "BBool.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": {
+      "C": 5
+     }
+    }
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": true
+     },
+     "Echo": true
+    }
+   }
+  },
+  {
+   "name": "kStale",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": true
+     },
+     "Echo": false
+    }
+   }
+  },
+  {
+   "name": "echoOnly",
+   "documentInline": {
+    "P": {
+     "Echo": false
+    }
+   }
+  },
+  {
+   "name": "vEcho",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     },
+     "Echo": false
+    }
+   }
+  },
+  {
+   "name": "kv",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": true,
+      "V": "v"
+     },
+     "Echo": true
+    }
+   }
+  }
+ ]
+}

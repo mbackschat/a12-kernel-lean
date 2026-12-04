@@ -1,0 +1,148 @@
+{
+ "header": {
+  "id": "BBool",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BBool",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/A",
+        "name": "A",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Echo",
+        "name": "Echo",
+        "Field": {
+         "fieldType": {
+          "type": "BooleanType",
+          "BooleanType": {}
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "BooleanType",
+             "BooleanType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/C",
+           "name": "C",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType"
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/N/cC",
+           "name": "cC",
+           "Computation": {
+            "computedFieldRelPath": "../C",
+            "computationAlternatives": [
+             {
+              "operation": "5",
+              "precondition": "[/P/A] > 3"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "cC"
+             }
+            ],
+            "roundingMode": "Exact"
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cE",
+        "name": "cE",
+        "Computation": {
+         "computedFieldRelPath": "../Echo",
+         "computationAlternatives": [
+          {
+           "operation": "[N/K]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cE"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

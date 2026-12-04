@@ -1,0 +1,219 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "BBoolU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBoolU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBoolU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBoolU-without-ReqEcho.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBoolU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BBoolU-without-cE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDateU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDateU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDateU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDateU-without-ReqEcho.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDateU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDateU-without-cE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRepU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRepU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRepU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRepU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRepU-without-ReqE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRepU-without-cR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerU-without-ReqEcho.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerU-without-cE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNestedU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNestedU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNestedU-without-NeedV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNestedU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNestedU-without-ReqE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNestedU-without-cR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSelfU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSelfU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSelfU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSelfU-without-ReqEcho.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSelfU-without-cE.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelledU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelledU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelledU-without-NoEq.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelledU-without-ReqEcho.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelledU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelledU-without-cE.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

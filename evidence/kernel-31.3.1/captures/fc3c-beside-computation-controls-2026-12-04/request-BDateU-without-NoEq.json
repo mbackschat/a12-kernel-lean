@@ -1,0 +1,68 @@
+{
+ "model": "BDateU-without-NoEq.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "forIndex",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     },
+     "Echo": "2021-05-06"
+    }
+   }
+  },
+  {
+   "name": "forReqV",
+   "documentInline": {
+    "P": {
+     "Echo": "2021-05-06"
+    }
+   }
+  },
+  {
+   "name": "forReqEcho",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "2020-01-02",
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "forNoEq",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "2020-01-02",
+      "V": "v"
+     },
+     "Echo": "2020-01-02"
+    }
+   }
+  },
+  {
+   "name": "forcE",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "2020-01-02",
+      "V": "v"
+     },
+     "Echo": "2021-05-06"
+    }
+   }
+  }
+ ]
+}

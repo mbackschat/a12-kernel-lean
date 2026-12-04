@@ -652,3 +652,28 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexKeyedKindLeafLocks`](../../A12Kernel/Reference/Dm/IndexKeyedKindLeafLocks.lean) agrees with both rows' codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-coinciding-2026-11-20/MANIFEST.sha256) SHA-256 `e456e0a98c8f2ff277ac15a2ee4a239eea0cdc3ec8075513a6685bb623ab07d1`.
 - `limits`: validation only; no control.
+
+<a id="src-fc3c-beside-computations"></a>
+#### On kernel 31.3.1 a computation beside an index nomination reads the key as any field at every FC3c and FC4b placement, measured 2026-12-04
+
+- `producer`: a12-dmkits `505683610a0c57711fe59fb6ca70d315e6a2f2a1`, the [measurement checkout](cross-layer-routes.md#src-measurement-checkout-route), clean before and after, run offline; dmtool `0.15.0`, Kernel `31.3.1` built and runtime; 9 `:adapter:kernelProbe` requests of 76 rows observing `validateFull` and `compute` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 9 models pass `dmtool model check`, recorded in the capture's `model-check.json`.
+- `models`: authored by script for FC3c `beside`, FC4b and FC1b `index`, each copying a String key into a String `Echo` or a row's `E` beside a String `V`:
+  - fixed: `BInner`, a fixed `N` inside a fixed `F`; `BSpelled`, `N` below the root nominating `./K`; `BDate` and `BBool`, a `yyyy-MM-dd` Date and a Boolean key copied into a field of their kind; each `N` also holding a Number `C` computed `5` where the root `A` exceeds 3.
+  - repeatable: `BInnerRep`, a two-slot `R` inside a fixed `F`; `BNested`, the two-slot `I` in each row of a two-slot `O`; `BRootRep`, a two-slot root nominating its own `K`.
+  - other: `BDepth`, a fixed `N` beside a two-slot `R`, each copied; `BSelf`, the non-repeatable root nominating its own `K`.
+- `rows`: the group absent, holding `V`, holding only a stored `C`, holding the key with its copy, with a stale copy, a stored copy beside an empty key, and for repeatable groups an empty row, a duplicated key and two rows.
+- `runtime`: in full validation the nomination arms its own group kind's checks, a stored `C` counting as content, and the copy's generated rule fires only on a stale copy of a filled key, a stored copy of an empty key drawing nothing; at the root itself the stored copy is content. The compute call writes the key's value; a fixed nomination's unreferenced `V` arms nothing there, while in a repeatable row an empty key draws `mandatoryField` and a duplicated one `uniqueIndex` among the call's operand errors, clearing the row's copy. Equal keys in different outer rows of `BNested` draw nothing.
+- `local`: Lean agreed with every row's codes and computed outcomes before any change; [`IndexBesideComputationLocks`](../../A12Kernel/Reference/Dm/IndexBesideComputationLocks.lean) locks them.
+- `limits`: one bare copy per nomination; other operations, a computation reading another field of the nominating group, a computation inside a fixed nomination, Time, DateTime, Confirm, custom and leading-zero keys, and a pair of repeatable siblings are not observed.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-beside-computations-2026-12-04/), rendered message text redacted, every authored message its model's own; [manifest](../../evidence/kernel-31.3.1/captures/fc3c-beside-computations-2026-12-04/MANIFEST.sha256) SHA-256 `fabfbdfeabe77692f027e1da26e2104639d9fb34b04fd7ab924e32659a60df98`.
+
+<a id="src-fc3c-beside-computation-controls"></a>
+#### On kernel 31.3.1 contradiction controls force a computation's generated rule to read a nominated key at each placement, measured 2026-12-04
+
+- `producer`: as [the reader capture](#src-fc3c-beside-computations)'s; 41 `:adapter:kernelProbe` requests of 241 rows observing `validateFull`, both engines agreeing on every row, `source.state: CLEAN`; all 41 models pass `dmtool model check`.
+- `models`: `BInnerU`, `BSpelledU`, `BDateU` and `BBoolU` hold `N` as their readers do, `ReqV` asking `N/V`, `ReqEcho` asking `Echo`, `NoEq` forbidding `Echo` equal to a filled key and the computation `cE` copying the key into `Echo`; `BSelfU` holds the same on the root itself without `ReqV`. `BInnerRepU` and `BNestedU` hold in each row `ReqE`, `FieldFilled(V) And FieldNotFilled(E)`, `NoEq`, `FieldFilled(K) And [E] == [K]`, and the copy `cR`, beside a root `NeedV` asking a filled `V` by `NumberOfFilledFields(F/R*/V)` or `NumberOfFilledFields(O*/I*/V)`, `< 1 Or FieldFilled(Z)`. Each control comes with one model per removal of a rule, the computation or the index declaration.
+- `rows`: `empty` and, per member, a row `for…` that only that member rejects.
+- `runtime`: each control rejects every row and each removal accepts its member's row, `NeedV`'s also `empty`, which is its row, and `BSelfU`'s `ReqEcho` also `empty`, which only `ReqEcho` rejects there. So with the index removed a key left empty beside a stored copy is accepted, the copy's generated rule silent.
+- `local`: [`IndexBesideComputationLocks`](../../A12Kernel/Reference/Dm/IndexBesideComputationLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-beside-computation-controls-2026-12-04/), rendered message text redacted; [manifest](../../evidence/kernel-31.3.1/captures/fc3c-beside-computation-controls-2026-12-04/MANIFEST.sha256) SHA-256 `d2d5e4325e3d0728a993eac26e0b3f95fe81ee1c75672ed017a417171a49bc53`.
+- `limits`: as the reader capture's; `BRootRep` and `BDepth` have no control.

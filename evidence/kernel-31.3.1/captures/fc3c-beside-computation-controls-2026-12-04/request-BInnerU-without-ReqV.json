@@ -1,0 +1,76 @@
+{
+ "model": "BInnerU-without-ReqV.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "forIndex",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "V": "v"
+      }
+     },
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "forReqV",
+   "documentInline": {
+    "P": {
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "forReqEcho",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k",
+       "V": "v"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "forNoEq",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k",
+       "V": "v"
+      }
+     },
+     "Echo": "k"
+    }
+   }
+  },
+  {
+   "name": "forcE",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k",
+       "V": "v"
+      }
+     },
+     "Echo": "z"
+    }
+   }
+  }
+ ]
+}

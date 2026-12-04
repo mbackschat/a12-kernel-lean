@@ -1,0 +1,59 @@
+{
+ "model": "BSelf.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "K": "k",
+     "Echo": "k"
+    }
+   }
+  },
+  {
+   "name": "kStale",
+   "documentInline": {
+    "P": {
+     "K": "k",
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "echoOnly",
+   "documentInline": {
+    "P": {
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "kv",
+   "documentInline": {
+    "P": {
+     "K": "k",
+     "V": "v",
+     "Echo": "k"
+    }
+   }
+  }
+ ]
+}

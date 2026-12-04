@@ -1,0 +1,59 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "BBool.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BDepth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInner.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BInnerRep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BNested.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BRootRep.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSelf.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "BSpelled.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

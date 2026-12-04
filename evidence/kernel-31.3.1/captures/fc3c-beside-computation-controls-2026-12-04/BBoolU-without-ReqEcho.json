@@ -1,0 +1,141 @@
+{
+ "header": {
+  "id": "BBoolU-without-ReqEcho",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BBoolU-without-ReqEcho",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Echo",
+        "name": "Echo",
+        "Field": {
+         "fieldType": {
+          "type": "BooleanType",
+          "BooleanType": {}
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "BooleanType",
+             "BooleanType": {}
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/ReqV",
+        "name": "ReqV",
+        "Rule": {
+         "errorEntityRelPath": "../N/V",
+         "errorCode": "ReqV",
+         "errorCondition": "FieldNotFilled(N/V)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ReqV"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NoEq",
+        "name": "NoEq",
+        "Rule": {
+         "errorEntityRelPath": "../Echo",
+         "errorCode": "NoEq",
+         "errorCondition": "FieldFilled(N/K) And [Echo] == [N/K]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NoEq"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/cE",
+        "name": "cE",
+        "Computation": {
+         "computedFieldRelPath": "../Echo",
+         "computationAlternatives": [
+          {
+           "operation": "[N/K]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "cE"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

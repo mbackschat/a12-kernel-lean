@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-04-03"></a>
+### SPEC-2026-12-04-03 — A computation beside an index nomination reads the key as any field at every admitted placement, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s placement paragraph.
+- `delta`: Adds that a computation beside a nomination at each FC3c and FC4b placement reads the key in full validation and in the compute call as §B.4 and spec/09 state: a stored computed value in the nominating group is validation content, a stored copy of an empty key draws no generated finding, and a repeatable row's empty or duplicated key draws its finding in the compute call and clears the row's copy.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [computations-beside checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-beside-computations) and its [controls](sources/fc3c-index-key-probes.md#src-fc3c-beside-computation-controls).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows, under the [computations-beside request](upstream/FC3C-BESIDE-COMPUTATIONS-UPSTREAM-PROPOSAL.md).
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-04-02"></a>
 ### SPEC-2026-12-04-02 — An untypeable index default is staged as written, `FieldValueAsNumber` trims it, and a trimmed `sValue` holding a line break draws the line-break class, measured on kernel 31.3.1
 

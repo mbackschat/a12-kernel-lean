@@ -1,0 +1,89 @@
+{
+ "model": "BDate.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "N": {
+      "C": 5
+     }
+    }
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "2020-01-02"
+     },
+     "Echo": "2020-01-02"
+    }
+   }
+  },
+  {
+   "name": "kStale",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "2020-01-02"
+     },
+     "Echo": "2021-05-06"
+    }
+   }
+  },
+  {
+   "name": "echoOnly",
+   "documentInline": {
+    "P": {
+     "Echo": "2021-05-06"
+    }
+   }
+  },
+  {
+   "name": "vEcho",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     },
+     "Echo": "2021-05-06"
+    }
+   }
+  },
+  {
+   "name": "kv",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "2020-01-02",
+      "V": "v"
+     },
+     "Echo": "2020-01-02"
+    }
+   }
+  }
+ ]
+}

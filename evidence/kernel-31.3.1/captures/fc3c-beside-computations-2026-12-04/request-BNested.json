@@ -1,0 +1,175 @@
+{
+ "model": "BNested.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "rV",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "V": "v"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rEmpty",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rK",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "E": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rStale",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "E": "z"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rEOnly",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "E": "z"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rDup",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "E": "a"
+        },
+        {
+         "K": "a",
+         "E": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rTwo",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "E": "a"
+        },
+        {
+         "K": "b",
+         "V": "v",
+         "E": "b"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoO",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "I": [
+        {
+         "K": "a",
+         "E": "a"
+        }
+       ]
+      },
+      {
+       "I": [
+        {
+         "K": "a",
+         "E": "a"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "oW",
+   "documentInline": {
+    "P": {
+     "O": [
+      {
+       "W": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

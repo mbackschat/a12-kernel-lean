@@ -1,0 +1,176 @@
+{
+ "header": {
+  "id": "BInnerRepU",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "BInnerRepU",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/F",
+        "name": "F",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Group",
+           "id": "/P/F/R",
+           "name": "R",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/P/F/R/K",
+              "name": "K",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/F/R/V",
+              "name": "V",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/P/F/R/E",
+              "name": "E",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/F/R/ReqE",
+              "name": "ReqE",
+              "Rule": {
+               "errorEntityRelPath": "../E",
+               "errorCode": "ReqE",
+               "errorCondition": "FieldFilled(V) And FieldNotFilled(E)",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "ReqE"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Rule",
+              "id": "/P/F/R/NoEq",
+              "name": "NoEq",
+              "Rule": {
+               "errorEntityRelPath": "../E",
+               "errorCode": "NoEq",
+               "errorCondition": "FieldFilled(K) And [E] == [K]",
+               "severity": "ERROR",
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "NoEq"
+                }
+               ]
+              }
+             },
+             {
+              "type": "Computation",
+              "id": "/P/F/R/cR",
+              "name": "cR",
+              "Computation": {
+               "computedFieldRelPath": "../E",
+               "computationAlternatives": [
+                {
+                 "operation": "[K]"
+                }
+               ],
+               "errorMessage": [
+                {
+                 "locale": "en_US",
+                 "text": "cR"
+                }
+               ]
+              }
+             }
+            ],
+            "indexFieldName": "K"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/NeedV",
+        "name": "NeedV",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NeedV",
+         "errorCondition": "NumberOfFilledFields(F/R*/V) < 1 Or FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NeedV"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

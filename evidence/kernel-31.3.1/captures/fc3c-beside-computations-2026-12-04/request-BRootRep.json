@@ -1,0 +1,88 @@
+{
+ "model": "BRootRep.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "rV",
+   "documentInline": {
+    "P": [
+     {
+      "V": "v"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rK",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "E": "a"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rStale",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "E": "z"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rEOnly",
+   "documentInline": {
+    "P": [
+     {
+      "E": "z"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rDup",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "E": "a"
+     },
+     {
+      "K": "a",
+      "E": "a"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rTwo",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "E": "a"
+     },
+     {
+      "K": "b",
+      "V": "v",
+      "E": "b"
+     }
+    ]
+   }
+  }
+ ]
+}

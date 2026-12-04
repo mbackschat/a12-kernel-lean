@@ -1,0 +1,101 @@
+{
+ "model": "BInner.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "A": 9,
+     "F": {
+      "N": {
+       "C": 5
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "v",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "V": "v"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "k",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k"
+      }
+     },
+     "Echo": "k"
+    }
+   }
+  },
+  {
+   "name": "kStale",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k"
+      }
+     },
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "echoOnly",
+   "documentInline": {
+    "P": {
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "vEcho",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "V": "v"
+      }
+     },
+     "Echo": "z"
+    }
+   }
+  },
+  {
+   "name": "kv",
+   "documentInline": {
+    "P": {
+     "F": {
+      "N": {
+       "K": "k",
+       "V": "v"
+      }
+     },
+     "Echo": "k"
+    }
+   }
+  }
+ ]
+}
