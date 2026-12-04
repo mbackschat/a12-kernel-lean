@@ -1,0 +1,46 @@
+{
+ "model": "PbCondU-without-NoA.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "forNeedDouble",
+   "documentInline": {
+    "P": {
+     "V": "ab"
+    }
+   }
+  },
+  {
+   "name": "forNeedA",
+   "documentInline": {
+    "P": {
+     "V": "bb"
+    }
+   }
+  },
+  {
+   "name": "forNoA",
+   "documentInline": {
+    "P": {
+     "V": "aa"
+    }
+   }
+  },
+  {
+   "name": "forReqV",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

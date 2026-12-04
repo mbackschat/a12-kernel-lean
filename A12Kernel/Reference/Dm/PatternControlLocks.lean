@@ -459,4 +459,114 @@ example :
     retainedCase "PatFvn-noPattern" = some [("MVK_NO_CONVERT_IN_NUMBER", "/P/NotTwelve")] := by
   native_decide
 
+/-! The [FC8b control capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-controls) gives each
+family FC8b added to the reader a contradiction control over a required String `V` of a root `P`: `PbClassU`
+declares `a\hb` against a rule demanding `a\Hb`, `PbFlagU` `a(?i)b` against one demanding a leading `A`,
+`PbLookU` `(?=.*\d).{2}` against one demanding lowercase letters, `PbLoopU` `(?:^|a){2}` against one demanding
+`a`, and `PbBackU` `(a|b)\1` against one demanding `ab` or `ba`; `PbCondU` declares no pattern and holds a
+backreference, a lookahead and a scoped flag in condition literals. Each single removal, the declared pattern
+included, accepts the row named for it. -/
+
+private def fc8bControls : List (String × Capture) := [
+  ("PbClassU", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbClassU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbClassU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbClassU.json")),
+  ("PbClassU-without-Pattern", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbClassU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbClassU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbClassU-without-Pattern.json")),
+  ("PbClassU-without-NeedNonSpace", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbClassU-without-NeedNonSpace.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbClassU-without-NeedNonSpace.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbClassU-without-NeedNonSpace.json")),
+  ("PbClassU-without-ReqV", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbClassU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbClassU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbClassU-without-ReqV.json")),
+  ("PbFlagU", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbFlagU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbFlagU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbFlagU.json")),
+  ("PbFlagU-without-Pattern", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbFlagU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbFlagU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbFlagU-without-Pattern.json")),
+  ("PbFlagU-without-NeedUpperA", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbFlagU-without-NeedUpperA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbFlagU-without-NeedUpperA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbFlagU-without-NeedUpperA.json")),
+  ("PbFlagU-without-ReqV", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbFlagU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbFlagU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbFlagU-without-ReqV.json")),
+  ("PbLookU", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLookU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLookU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLookU.json")),
+  ("PbLookU-without-Pattern", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLookU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLookU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLookU-without-Pattern.json")),
+  ("PbLookU-without-NeedLetters", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLookU-without-NeedLetters.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLookU-without-NeedLetters.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLookU-without-NeedLetters.json")),
+  ("PbLookU-without-ReqV", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLookU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLookU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLookU-without-ReqV.json")),
+  ("PbLoopU", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLoopU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLoopU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLoopU.json")),
+  ("PbLoopU-without-Pattern", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLoopU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLoopU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLoopU-without-Pattern.json")),
+  ("PbLoopU-without-NeedOneA", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLoopU-without-NeedOneA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLoopU-without-NeedOneA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLoopU-without-NeedOneA.json")),
+  ("PbLoopU-without-ReqV", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbLoopU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbLoopU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbLoopU-without-ReqV.json")),
+  ("PbBackU", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbBackU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbBackU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbBackU.json")),
+  ("PbBackU-without-Pattern", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbBackU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbBackU-without-Pattern.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbBackU-without-Pattern.json")),
+  ("PbBackU-without-NeedMixed", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbBackU-without-NeedMixed.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbBackU-without-NeedMixed.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbBackU-without-NeedMixed.json")),
+  ("PbBackU-without-ReqV", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbBackU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbBackU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbBackU-without-ReqV.json")),
+  ("PbCondU", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbCondU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbCondU.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbCondU.json")),
+  ("PbCondU-without-NeedDouble", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbCondU-without-NeedDouble.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbCondU-without-NeedDouble.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbCondU-without-NeedDouble.json")),
+  ("PbCondU-without-NeedA", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbCondU-without-NeedA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbCondU-without-NeedA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbCondU-without-NeedA.json")),
+  ("PbCondU-without-NoA", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbCondU-without-NoA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbCondU-without-NoA.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbCondU-without-NoA.json")),
+  ("PbCondU-without-ReqV", review (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/PbCondU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/request-PbCondU-without-ReqV.json")
+    (include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-controls-2026-12-04/artifact-PbCondU-without-ReqV.json"))]
+
+/-- Whether the Kernel's codes reject every row of `name`. -/
+private def rejectsAll (name : String) : Bool :=
+  ((fc8bControls.lookup name).bind codeRows).any (·.all fun entry => !entry.2.1.isEmpty)
+
+/-- Whether the Kernel accepts `name`'s row `row`. -/
+private def acceptsRow (name row : String) : Bool :=
+  ((fc8bControls.lookup name).bind codeRows).any (·.any fun entry => entry.1 == row && entry.2.1.isEmpty)
+
+/-- Lean's codes equal the Kernel's on every row of the FC8b control capture. -/
+example : fc8bControls.all (fun entry => (codeRows entry.2).any (·.all fun row => row.2.1 == row.2.2)) := by
+  native_decide
+
+/-- Each control rejects every row, and each model without one member accepts that member's row. -/
+example : ["PbClassU", "PbFlagU", "PbLookU", "PbLoopU", "PbBackU", "PbCondU"].all fun control =>
+    let dropped := (fc8bControls.map (·.1)).filterMap fun name =>
+      (name.dropPrefix? (control ++ "-without-")).map (·.toString)
+    !dropped.isEmpty && rejectsAll control &&
+      dropped.all fun member => acceptsRow (control ++ "-without-" ++ member) ("for" ++ member) := by
+  native_decide
+
+/-- Full validation agrees with `sampleAcceptance` on every row. -/
+example : fc8bControls.all fun entry => (SampleAcceptanceCapture.agreed entry.2.model entry.2.request
+    entry.2.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.PatternControlLocks

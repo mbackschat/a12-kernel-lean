@@ -1,0 +1,139 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "PbClassU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbClassU-without-Pattern.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbClassU-without-NeedNonSpace.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbClassU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbFlagU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbFlagU-without-Pattern.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbFlagU-without-NeedUpperA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbFlagU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLookU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLookU-without-Pattern.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLookU-without-NeedLetters.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLookU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLoopU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLoopU-without-Pattern.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLoopU-without-NeedOneA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbLoopU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbBackU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbBackU-without-Pattern.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbBackU-without-NeedMixed.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbBackU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbCondU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbCondU-without-NeedDouble.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbCondU-without-NeedA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbCondU-without-NoA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "PbCondU-without-ReqV.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

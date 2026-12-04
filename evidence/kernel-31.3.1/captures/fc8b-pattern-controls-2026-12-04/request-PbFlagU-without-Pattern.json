@@ -1,0 +1,38 @@
+{
+ "model": "PbFlagU-without-Pattern.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "forPattern",
+   "documentInline": {
+    "P": {
+     "V": "AB"
+    }
+   }
+  },
+  {
+   "name": "forNeedUpperA",
+   "documentInline": {
+    "P": {
+     "V": "aB"
+    }
+   }
+  },
+  {
+   "name": "forReqV",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

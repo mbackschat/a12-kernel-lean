@@ -1013,6 +1013,22 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `constraints`: the declared pattern, kind `pattern` at the String field's expanded path and removed with its pattern message, is a removable member of `PatDeclU` and `PatAsciiU` and fixed by admission in `PatFvn`, whose number read the model check refuses without it.
 - `controls`: the [pattern-control](sources/kernel-31-calibration-probes.md#src-fc8-pattern-controls), [review](sources/kernel-31-calibration-probes.md#src-fc8-pattern-review) and [composition](sources/kernel-31-calibration-probes.md#src-fc8-pattern-compositions) captures, locked by [`PatternControlLocks`](../A12Kernel/Reference/Dm/PatternControlLocks.lean); `PatCompV`'s validation alone isolates a pattern precondition, since the generator runs no computation.
 
+<a id="fc8b-patterns"></a>
+## FC8b patterns outside FC8's fragment: `test-data-v42`
+
+- `profile`: `test-data-v42` is `test-data-v41`, [FC15 root iteration](#fc15-root-iteration)'s profile, with Q1 and Q2 also admitting, in every carrier FC8's `carriers` names, a pattern holding the constructs FC8's `fragment` leaves to FC8b: `\h`, `\H`, `\v`, `\V`, `\R`, class intersections, the inline flags `i`, `s`, `d`, `m` and `x` with their scopes, lookahead and anchors inside a pattern, quantified or not, a repeated group whose body can match no text, and a backreference to a group outside every repetition and lookahead. The admitted fragment is then exactly the one Lean's reader [`JavaPatternParse`](../A12Kernel/Elaboration/JavaPatternParse.lean) reads. A model is "new" here when `test-data-v41` refuses it under `patternOutsideFragment` only and this fragment holds each of its patterns. Every other `patternOutsideFragment` refusal stays, and a model `test-data-v41` admits keeps its answer.
+  - `numbering`: should another request take `test-data-v42` first, this profile takes the next free number and builds on that request's profile: every `test-data-v41` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v42` the next free number.
+- `semantics`: as FC8's: a declared pattern and both pattern conditions match the whole normalized value as a Java `Pattern` with default flags ([spec/06 §7](../spec/06-strings-and-enumerations.md#pattern-admission-and-execution)); each construct reads as the [FC8b checkpoints](sources/fc8b-pattern-probes.md) measure it, case folding ASCII only, a quantified zero-width item holding as it holds once or freely under a zero minimum, a repeated group ending its loop at an iteration matching no text, and an unset group's backreference matching nothing.
+- `measured`: only the models of the [classes](sources/fc8b-pattern-probes.md#src-fc8b-pattern-classes), [flags](sources/fc8b-pattern-probes.md#src-fc8b-pattern-flags), [assertions](sources/fc8b-pattern-probes.md#src-fc8b-pattern-assertions), [quantified](sources/fc8b-pattern-probes.md#src-fc8b-pattern-quantified), [loops](sources/fc8b-pattern-probes.md#src-fc8b-pattern-loops), [backreferences](sources/fc8b-pattern-probes.md#src-fc8b-pattern-backreferences) and [controls](sources/fc8b-pattern-probes.md#src-fc8b-pattern-controls) captures: declared patterns throughout, and condition literals only in the control capture's `PbCondU`, for a backreference, a lookahead and a scoped `i`. For every other model this profile newly admits, these constructs in any other condition literal or in a `Having` filter or a computation's generated validation among them, every claim this section makes is assumed alike, **unverified**, each capture's `limits` naming its own.
+- `clean`, `pointers`, `wire`, `world` and `partial`: as `test-data-v41`'s.
+- `refused`: these keep `patternOutsideFragment`, its detail as FC8's `carriers` states, every refusal earlier in the order preceding it:
+  - `\p{…}`, `\P{…}`, `\b`, `\B` and the flags `c`, `u` and `U`, a host boundary until a version-pinned Unicode data source is approved;
+  - a backreference to a group inside a repetition or a lookahead, a host boundary, and a named reference;
+  - every other construct the reader leaves outside its fragment;
+  - Q3 over a pattern outside FC8's fragment, as [FC7d `patterns`](#fc7d-patterns) leaves it.
+- `constraints`: as FC8's: the declared pattern, kind `pattern` at the String field's expanded path and removed with its pattern message, is a removable member, as the control capture's removal models measure.
+- `controls`: the contradiction controls `PbClassU`, `PbFlagU`, `PbLookU`, `PbLoopU`, `PbBackU` and `PbCondU`, with their removal models and rows, all of the [control capture](sources/fc8b-pattern-probes.md#src-fc8b-pattern-controls) and locked by [`PatternControlLocks`](../A12Kernel/Reference/Dm/PatternControlLocks.lean).
+
 <a id="fc7d"></a>
 ## FC7d computation-table shapes
 
@@ -1255,7 +1271,7 @@ Each refusal fails closed by name. The programme removes one refusal per item; t
 | pattern conditions, patterned declarations and `FieldValueAsNumber` over a String, in Q3 | admitted, FC7d [`patterns`](#fc7d-patterns) | FC7d |
 | the starred category and the group-list pair over a starred field, in Q3 | admitted, FC7d [`starred`](#fc7d-starred) | FC7d |
 | patterns in the fragment | admitted, `test-data-v8` | FC8 |
-| `patternOutsideFragment` | refused | FC8b |
+| `patternOutsideFragment` | refused | [FC8b](#fc8b-patterns) |
 | custom conditions and validators | admitted, `test-data-v9` | FC9 |
 | a computation reading or writing a Custom field or holding `Valid` or `Invalid` naming a type | admitted, `test-data-v27` | [FC9b](#fc9b-callbacks-in-computations) |
 | partial validation | admitted, `test-data-v10` | FC10 |
