@@ -431,7 +431,22 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `runtime`: each control rejects every row, and each removal accepts exactly its rule's row: a key-only row on each side pairs into a filled pair under `AllGroupsFilled` and `NumberOfFilledGroups > 1`, a key-only partner keeps `NoGroupFilled(/P/R2)`, `NotAllGroupsFilled`, `NumberOfFilledGroups < 2` and `NoFieldFilled(/P/R2)` from firing, and an `R1` row without a partner fires `GroupsNotCollectivelyFilled` and `NumberOfFilledGroups == 1`.
 - `local`: [`IndexJoinGroupListLocks`](../../A12Kernel/Reference/Dm/IndexJoinGroupListLocks.lean) agrees with every row's codes and acceptance and with every check-only model's classes, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-group-list-controls-2026-12-02/MANIFEST.sha256) SHA-256 `96e4cbff06dd291d8c3f58ee8b01cc9da9e06d97970fc67766c99884f304eb4d`.
-- `limits`: as the group-list capture's; the starred side operands have no control.
+- `limits`: as the group-list capture's; the starred side operands' controls are the [starred controls capture](#src-fc3c-join-star-controls)'s.
+
+<a id="src-fc3c-join-star-controls"></a>
+#### On kernel 31.3.1 contradiction controls force each starred side operand across a keyed join to count every row of its side, measured 2026-12-04
+
+- `producer`: as [the group-list capture](#src-fc3c-join-group-lists)'s; 40 `:adapter:kernelProbe` requests of 320 rows observing `validateFull` at the clock `2026-11-14T23:30:00.700Z`, both engines agreeing on every row, `source.state: CLEAN`; all 40 models pass `dmtool model check`, recorded in the capture's `model-check.json`; the measurement checkout's status was empty before and after.
+- `models`: the group-list capture's `P`, `Z`, `R1` and `R2`, `J` in `R1` reading `FieldFilled(V) And FieldFilled(/P/R2/V)` beside one of its starred leaves; `ReqV1` and `ReqV2`, `FieldFilled(K) And FieldNotFilled(V)` in each side; `PinK1` and `PinK2` restricting the keys; and rules in `P` asking rows of a side, each ending `Or FieldFilled(Z)`.
+  - `JRStarFldAnyU` and `JRStarGrpAnyU`: `AtLeastOneFieldFilled(/P/R2*/V)` and `AtLeastOneGroupFilled(/P/R2*)`, both keys pinned to `a`, with `NeedR1` and `NeedR2`.
+  - `JRStarFldCntU` and `JRStarGrpCntU`: `NumberOfFilledFields(/P/R2*/V) > 1` and `NumberOfFilledGroups(/P/R2*) > 1`, `R1`'s key pinned to `a` and `R2`'s to `a` or `b`, with `NeedR1` and `NeedTwoR2`.
+  - `JRStarGrpOwnU`: `NumberOfFilledGroups(/P/R1*) > 1`, `R1`'s key pinned to `a` or `b` and `R2`'s to `a`, with `NeedTwoR1` and `NeedR2`.
+  - each control comes with one model per removal of a rule.
+- `rows`: each control's request holds `empty` and, per rule, a row `for…` that only that rule rejects.
+- `runtime`: each control rejects every row, and each removal accepts exactly its rule's row. So a starred count fires on a pair at `a` beside a second row at `b` on the starred side, which the join leaves unmatched, and stays silent where the starred side holds one row; a starred `AtLeastOne…` fires on a lone pair.
+- `local`: [`IndexJoinGroupListLocks`](../../A12Kernel/Reference/Dm/IndexJoinGroupListLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/), rendered message text redacted, [manifest](../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/MANIFEST.sha256) SHA-256 `c43d31a7810e358b9504b5fd1f9762ed879fdd61009227b5a6f8eb69ff2939e5`.
+- `limits`: String keys; one payload field per side; the starred operand beside both sides' `V`; no other operator over a starred side and no count comparison other than `> 1` is forced.
 
 <a id="src-fc3c-keyed-orderings"></a>
 #### On kernel 31.3.1 a keyed Number value compares under `<`, `<=`, `>` and `>=` as under `==`, a clean no-match reading `0`, measured 2026-12-02

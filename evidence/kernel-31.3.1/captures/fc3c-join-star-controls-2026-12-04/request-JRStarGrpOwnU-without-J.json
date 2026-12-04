@@ -1,0 +1,165 @@
+{
+ "model": "JRStarGrpOwnU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      },
+      {
+       "K": "b",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forPinK1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "c",
+       "V": "x"
+      },
+      {
+       "K": "d",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forPinK2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      },
+      {
+       "K": "b",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "c",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forReqV1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a"
+      },
+      {
+       "K": "b",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forReqV2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      },
+      {
+       "K": "b",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forNeedTwoR1",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forNeedR2",
+   "documentInline": {
+    "P": {
+     "R1": [
+      {
+       "K": "a",
+       "V": "x"
+      },
+      {
+       "K": "b",
+       "V": "x"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -433,4 +433,195 @@ example : (do
     some (24, true) := by
   native_decide
 
+/-! ## Starred side controls
+
+The [starred controls capture](../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/MANIFEST.sha256) forces each starred operand the group-list capture admits,
+`J` in `R1` reading `FieldFilled(V) And FieldFilled(/P/R2/V)` beside it. `ReqV1` and `ReqV2` ask a `V` in every
+row holding a key, `PinK1` and `PinK2` restrict the keys and the `Need…` rules in `P`, each ending
+`Or FieldFilled(Z)`, ask one or two rows of a side. `JRStarFldAnyU` and `JRStarGrpAnyU` force one pair, which a
+star read as empty would let escape. `JRStarFldCntU` and `JRStarGrpCntU` force a pair at `a` beside a second `R2`
+row at `b`, and `JRStarGrpOwnU` a pair at `a` beside a second `R1` row at `b`; there a star read as the joined row
+alone would count one and let the pair escape. -/
+
+private def starControls : List (String × Capture) := [
+  ("JRStarFldAnyU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU.json" }),
+  ("JRStarFldAnyU-without-J",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-J.json" }),
+  ("JRStarFldAnyU-without-NeedR1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-NeedR1.json" }),
+  ("JRStarFldAnyU-without-NeedR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-NeedR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-NeedR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-NeedR2.json" }),
+  ("JRStarFldAnyU-without-PinK1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-PinK1.json" }),
+  ("JRStarFldAnyU-without-PinK2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-PinK2.json" }),
+  ("JRStarFldAnyU-without-ReqV1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-ReqV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-ReqV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-ReqV1.json" }),
+  ("JRStarFldAnyU-without-ReqV2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldAnyU-without-ReqV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldAnyU-without-ReqV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldAnyU-without-ReqV2.json" }),
+  ("JRStarFldCntU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU.json" }),
+  ("JRStarFldCntU-without-J",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-J.json" }),
+  ("JRStarFldCntU-without-NeedR1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-NeedR1.json" }),
+  ("JRStarFldCntU-without-NeedTwoR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-NeedTwoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-NeedTwoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-NeedTwoR2.json" }),
+  ("JRStarFldCntU-without-PinK1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-PinK1.json" }),
+  ("JRStarFldCntU-without-PinK2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-PinK2.json" }),
+  ("JRStarFldCntU-without-ReqV1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-ReqV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-ReqV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-ReqV1.json" }),
+  ("JRStarFldCntU-without-ReqV2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarFldCntU-without-ReqV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarFldCntU-without-ReqV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarFldCntU-without-ReqV2.json" }),
+  ("JRStarGrpAnyU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU.json" }),
+  ("JRStarGrpAnyU-without-J",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-J.json" }),
+  ("JRStarGrpAnyU-without-NeedR1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-NeedR1.json" }),
+  ("JRStarGrpAnyU-without-NeedR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-NeedR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-NeedR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-NeedR2.json" }),
+  ("JRStarGrpAnyU-without-PinK1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-PinK1.json" }),
+  ("JRStarGrpAnyU-without-PinK2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-PinK2.json" }),
+  ("JRStarGrpAnyU-without-ReqV1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-ReqV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-ReqV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-ReqV1.json" }),
+  ("JRStarGrpAnyU-without-ReqV2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpAnyU-without-ReqV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpAnyU-without-ReqV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpAnyU-without-ReqV2.json" }),
+  ("JRStarGrpCntU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU.json" }),
+  ("JRStarGrpCntU-without-J",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-J.json" }),
+  ("JRStarGrpCntU-without-NeedR1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-NeedR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-NeedR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-NeedR1.json" }),
+  ("JRStarGrpCntU-without-NeedTwoR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-NeedTwoR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-NeedTwoR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-NeedTwoR2.json" }),
+  ("JRStarGrpCntU-without-PinK1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-PinK1.json" }),
+  ("JRStarGrpCntU-without-PinK2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-PinK2.json" }),
+  ("JRStarGrpCntU-without-ReqV1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-ReqV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-ReqV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-ReqV1.json" }),
+  ("JRStarGrpCntU-without-ReqV2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpCntU-without-ReqV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpCntU-without-ReqV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpCntU-without-ReqV2.json" }),
+  ("JRStarGrpOwnU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU.json" }),
+  ("JRStarGrpOwnU-without-J",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-J.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-J.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-J.json" }),
+  ("JRStarGrpOwnU-without-NeedR2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-NeedR2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-NeedR2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-NeedR2.json" }),
+  ("JRStarGrpOwnU-without-NeedTwoR1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-NeedTwoR1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-NeedTwoR1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-NeedTwoR1.json" }),
+  ("JRStarGrpOwnU-without-PinK1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-PinK1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-PinK1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-PinK1.json" }),
+  ("JRStarGrpOwnU-without-PinK2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-PinK2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-PinK2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-PinK2.json" }),
+  ("JRStarGrpOwnU-without-ReqV1",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-ReqV1.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-ReqV1.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-ReqV1.json" }),
+  ("JRStarGrpOwnU-without-ReqV2",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/JRStarGrpOwnU-without-ReqV2.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/request-JRStarGrpOwnU-without-ReqV2.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3c-join-star-controls-2026-12-04/artifact-JRStarGrpOwnU-without-ReqV2.json" })]
+
+private def starRows (name : String) : Option (List (String × Bool)) :=
+  ((starControls.lookup name).bind codeRows).map (·.map fun (row, kernel, _) => (row, kernel.isEmpty))
+
+/-- Lean's codes equal the Kernel's on every row of every starred control and removal. -/
+example : starControls.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
+/-- Each control rejects every row, and each removal of one rule accepts exactly the row only that rule rejects:
+a starred operand of a side counts every row of that side, not the joined row. -/
+example : starControls.all fun (name, _) =>
+    match name.splitOn "-without-" with
+    | [_] => (starRows name).any (·.all fun (_, accepted) => !accepted)
+    | [_, rule] => (starRows name).any (·.all fun (row, accepted) => accepted == (row == s!"for{rule}"))
+    | _ => false := by
+  native_decide
+
+example : starControls.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
 end A12Kernel.Dm.IndexJoinGroupListLocks
