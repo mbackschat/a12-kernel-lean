@@ -815,6 +815,23 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
 - `constraints`: as `test-data-v39`'s: each rule is one removable constraint, and the index declaration a keyed read names is fixed by admission; the capture's `model-check.json` records each rule's removal passing the model check and each index removal failing it with `MVK_NO_INDEX_FIELD`, and this profile admits each rule's removal.
 - `controls`: the contradiction controls `ValU`, `InGU`, `GU` and `QU` of each placement, `KDR*`, `KDD*` and `KDF*`, with the runtime models' rows, all of the [depth capture](sources/fc3c-index-key-probes.md#src-fc3c-keyed-depth) and locked by [`IndexKeyedDepthLocks`](../A12Kernel/Reference/Dm/IndexKeyedDepthLocks.lean).
 
+<a id="fc15-root-iteration"></a>
+## FC15 root iteration: `test-data-v41`
+
+- `profile`: `test-data-v41` is `test-data-v40`, [FC3c keyed reads of a nomination below fixed groups](#fc3c-keyed-depth)' profile, with Q1 and Q2 also admitting a rule the [`root-iteration`](#refusals) refusal names when its condition passes [spec/07 §1.8](../spec/07-repetition-and-iteration.md#18-the-negative-condition-guard)'s negative-condition guard at the repeatable root's level and the rule iterates no other repeatable level. Such a model is "new" here when `test-data-v40` refuses it under `contentFreeRepeatableRoot` only, that is, when it admits the model with every such rule removed. Every other `contentFreeRepeatableRoot` refusal stays, and a model `test-data-v40` admits keeps its answer.
+  - `numbering`: should another request take `test-data-v41` first, this profile takes the next free number and builds on that request's profile: every `test-data-v40` here, the comparison base in the proposal's `unchanged` included, then reads the profile this one builds on, and every `test-data-v41` the next free number.
+- `dispatch`: a rule iterating a repeatable root `P` that [spec/07 §1.3](../spec/07-repetition-and-iteration.md#13-evaluation-domains) runs without admitted content, one reading a second root or holding a count on a comparison's small side, bypasses root dispatch: it runs at every coordinate of its declared space under §1.3's declared-product rule, `P`'s axis as any other, so at every declared slot of `P` while the product is at most five, and at `P[1]` and the occupied slots beyond that; a missing instance's fields read empty. Every other rule runs at the instances the dispatcher selects, as before.
+- `measured`: only the models of the [dispatch](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) and [root-iteration](sources/model-structure-and-declaration-probes.md#src-root-iteration-content) captures: one repeatable root `P` of two, three or seven slots beside one non-repeatable root `Q`, every rule declared in `P` or `Q`, String and Number fields, a read of `Q` beside a value comparison or a positive presence of `P`'s fields, and a small-side count beside a positive presence. For every other model this profile newly admits, a `P` of four or five, a second repeatable root, a custom condition and other operators among them, every claim this section makes, its model-check outcomes included, is assumed alike, **unverified**.
+- `clean`, `pointers`, `wire` and `world`: as `test-data-v40`'s.
+- `partial`: a partial call over a model this profile newly admits keeps `contentFreeRepeatableRoot`, no partial call over a repeatable root being measured.
+- `refused`: these keep `contentFreeRepeatableRoot`, every refusal earlier in the order preceding it:
+  - a rule §1.8's guard refuses at the root's level, which the Kernel's model check refuses with `MVK_NEG_CONDITION_IN_ITERATION`, as it refuses `FieldNotFilled(V) And [/Q/O] > 5`, a small-side count beside no positive presence and `Invalid` over a field of `P`;
+  - a rule the `root-iteration` refusal names that iterates a repeatable level besides the root;
+  - Q3 over a computation the `root-iteration` refusal names;
+  - every other shape `test-data-v40` refuses.
+- `constraints`: each rule is one removable constraint; the dispatch capture's `model-check.json` records each rule's removal passing the model check, and this profile admits each rule's removal.
+- `controls`: the contradiction controls `KRAndU`, `KRCountU`, `KRNegU`, `KRNeU` and `KRNumNU`, with the runtime models' rows, all of the [dispatch capture](sources/model-structure-and-declaration-probes.md#src-root-iteration-dispatch) and locked by [`RootIterationLocks`](../A12Kernel/Reference/Dm/RootIterationLocks.lean).
+
 <a id="fc4-nested-repetition"></a>
 ## FC4 nested repetition: `test-data-v5`
 
