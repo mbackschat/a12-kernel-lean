@@ -1,0 +1,326 @@
+{
+ "header": {
+  "id": "QKeyEnum_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QKeyEnum_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "a"
+               },
+               {
+                "value": "b"
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapT",
+        "name": "EGapT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapComp",
+        "name": "EGapComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/Y For \"a\"] < 3",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/R/Y For \"a\"] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapComp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapGuard",
+        "name": "EGapGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapGuardComp",
+        "name": "EGapGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapGuardComp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapGuardS",
+        "name": "EGapGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapGuardSComp",
+        "name": "EGapGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[EGapGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapAlt1",
+        "name": "EGapAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapAlt1Comp",
+        "name": "EGapAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/Y For \"a\"] < 3",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapAlt1S",
+        "name": "EGapAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapAlt1SComp",
+        "name": "EGapAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[EGapAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapAlt2",
+        "name": "EGapAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapAlt2Comp",
+        "name": "EGapAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/Y For \"a\"] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/EGapAlt2S",
+        "name": "EGapAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/EGapAlt2SComp",
+        "name": "EGapAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../EGapAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[EGapAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "EGapAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

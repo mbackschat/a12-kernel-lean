@@ -1,0 +1,625 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "LRoot.json",
+    "locale" : "en_US",
+    "clock" : "2026-12-04T12:00:00Z"
+  },
+  "rows" : [
+    {
+      "name" : "kA",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [
+                  "P/K"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [
+                  "P/K"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "kV",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [
+                  "P/K"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [
+                  "P/K"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "kNone",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [
+                  "P/K"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [
+                "P/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [
+                  "P/K"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "ok",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "dup",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "uniqueIndex",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "uniqueIndex",
+              "field" : "P[2]/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P[2]/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "uniqueIndex",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "uniqueIndex",
+                "field" : "P[2]/K",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P[2]/K"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "uniqueIndex",
+              "field" : "P/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "uniqueIndex",
+              "field" : "P[2]/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P[2]/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "uniqueIndex",
+                "field" : "P/K",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/K"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "uniqueIndex",
+                "field" : "P[2]/K",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P[2]/K"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "two",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P[2]/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P[2]/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "okkA",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/K"
+              ],
+              "fillToFix" : [
+                "P[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P[2]/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P[2]/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P[2]/K"
+                ],
+                "fillToFix" : [
+                  "P[2]/K"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "mandatoryField",
+              "field" : "P[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P[2]/K"
+              ],
+              "fillToFix" : [
+                "P[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P[2]/C",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "3"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P[2]/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P[2]/K"
+                ],
+                "fillToFix" : [
+                  "P[2]/K"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+ "header": {
+  "id": "QKeyGroup_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QKeyGroup_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Probe/R/Items",
+           "name": "Items",
+           "Group": {
+            "repeatability": 3,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Probe/R/Items/W",
+              "name": "W",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minValue": 0,
+                 "maxValue": 9
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntT",
+        "name": "GCntT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntComp",
+        "name": "GCntComp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntT",
+         "computationAlternatives": [
+          {
+           "precondition": "NumberOfFilledFields(/Probe/R For \"a\") > 2",
+           "operation": "1"
+          },
+          {
+           "precondition": "NumberOfFilledFields(/Probe/R For \"a\") <= 2",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntGuard",
+        "name": "GCntGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntGuardComp",
+        "name": "GCntGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntGuardS",
+        "name": "GCntGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntGuardSComp",
+        "name": "GCntGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GCntGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntAlt1",
+        "name": "GCntAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntAlt1Comp",
+        "name": "GCntAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "NumberOfFilledFields(/Probe/R For \"a\") > 2",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntAlt1S",
+        "name": "GCntAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntAlt1SComp",
+        "name": "GCntAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GCntAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntAlt2",
+        "name": "GCntAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntAlt2Comp",
+        "name": "GCntAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "NumberOfFilledFields(/Probe/R For \"a\") <= 2",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GCntAlt2S",
+        "name": "GCntAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GCntAlt2SComp",
+        "name": "GCntAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GCntAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GCntAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GCntAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumT",
+        "name": "GSumT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumComp",
+        "name": "GSumComp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumT",
+         "computationAlternatives": [
+          {
+           "precondition": "Sum(/Probe/R/Items*/W For \"a\") < 5",
+           "operation": "1"
+          },
+          {
+           "precondition": "Sum(/Probe/R/Items*/W For \"a\") >= 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumGuard",
+        "name": "GSumGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumGuardComp",
+        "name": "GSumGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumGuardS",
+        "name": "GSumGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumGuardSComp",
+        "name": "GSumGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GSumGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumAlt1",
+        "name": "GSumAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumAlt1Comp",
+        "name": "GSumAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "Sum(/Probe/R/Items*/W For \"a\") < 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumAlt1S",
+        "name": "GSumAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumAlt1SComp",
+        "name": "GSumAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GSumAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumAlt2",
+        "name": "GSumAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumAlt2Comp",
+        "name": "GSumAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "Sum(/Probe/R/Items*/W For \"a\") >= 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GSumAlt2S",
+        "name": "GSumAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GSumAlt2SComp",
+        "name": "GSumAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GSumAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GSumAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GSumAlt2SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresT",
+        "name": "GPresT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresComp",
+        "name": "GPresComp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresT",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Probe/R For \"a\")",
+           "operation": "1"
+          },
+          {
+           "precondition": "GroupNotFilled(/Probe/R For \"a\")",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresGuard",
+        "name": "GPresGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresGuardComp",
+        "name": "GPresGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresGuardS",
+        "name": "GPresGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresGuardSComp",
+        "name": "GPresGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[GPresGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresAlt1",
+        "name": "GPresAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresAlt1Comp",
+        "name": "GPresAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupFilled(/Probe/R For \"a\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresAlt1S",
+        "name": "GPresAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresAlt1SComp",
+        "name": "GPresAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[GPresAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresAlt2",
+        "name": "GPresAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresAlt2Comp",
+        "name": "GPresAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "GroupNotFilled(/Probe/R For \"a\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/GPresAlt2S",
+        "name": "GPresAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/GPresAlt2SComp",
+        "name": "GPresAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../GPresAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[GPresAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GPresAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

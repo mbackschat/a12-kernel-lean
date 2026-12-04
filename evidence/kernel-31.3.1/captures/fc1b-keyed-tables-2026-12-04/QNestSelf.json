@@ -1,0 +1,568 @@
+{
+ "header": {
+  "id": "QNestSelf_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QNestSelf_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/O",
+        "name": "O",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/O/X",
+           "name": "X",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          },
+          {
+           "type": "Group",
+           "id": "/Probe/O/I",
+           "name": "I",
+           "Group": {
+            "repeatability": 2,
+            "elements": [
+             {
+              "type": "Field",
+              "id": "/Probe/O/I/IK",
+              "name": "IK",
+              "Field": {
+               "fieldType": {
+                "type": "StringType"
+               }
+              }
+             },
+             {
+              "type": "Field",
+              "id": "/Probe/O/I/Y",
+              "name": "Y",
+              "Field": {
+               "fieldType": {
+                "type": "NumberType",
+                "NumberType": {
+                 "maxFractionalDigits": 0,
+                 "minValue": 0,
+                 "maxValue": 9
+                }
+               }
+              }
+             }
+            ],
+            "indexFieldName": "IK"
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosT",
+           "name": "NKPosT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosComp",
+           "name": "NKPosComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosT",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/O/I/IK For \"a\"] == \"b\"",
+              "operation": "1"
+             },
+             {
+              "precondition": "FieldFilled(/Probe/O/I/Y For \"a\")",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosGuard",
+           "name": "NKPosGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosGuardComp",
+           "name": "NKPosGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosGuardS",
+           "name": "NKPosGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosGuardSComp",
+           "name": "NKPosGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[NKPosGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosAlt1",
+           "name": "NKPosAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosAlt1Comp",
+           "name": "NKPosAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "[/Probe/O/I/IK For \"a\"] == \"b\"",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosAlt1S",
+           "name": "NKPosAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosAlt1SComp",
+           "name": "NKPosAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[NKPosAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosAlt2",
+           "name": "NKPosAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosAlt2Comp",
+           "name": "NKPosAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/O/I/Y For \"a\")",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKPosAlt2S",
+           "name": "NKPosAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKPosAlt2SComp",
+           "name": "NKPosAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKPosAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[NKPosAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKPosAlt2SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideT",
+           "name": "NKWideT",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideComp",
+           "name": "NKWideComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideT",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/O/I/Y For \"a\") And NumberOfFilledFields(/Probe/O/I*/Y) == 0",
+              "operation": "1"
+             },
+             {
+              "precondition": "FieldNotFilled(/Probe/O/I/Y For \"a\")",
+              "operation": "2"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideGuard",
+           "name": "NKWideGuard",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideGuardComp",
+           "name": "NKWideGuardComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideGuard",
+            "computationAlternatives": [
+             {
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideGuardComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideGuardS",
+           "name": "NKWideGuardS",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideGuardSComp",
+           "name": "NKWideGuardSComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideGuardS",
+            "computationAlternatives": [
+             {
+              "operation": "[NKWideGuard] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideGuardSComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideAlt1",
+           "name": "NKWideAlt1",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideAlt1Comp",
+           "name": "NKWideAlt1Comp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideAlt1",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldFilled(/Probe/O/I/Y For \"a\") And NumberOfFilledFields(/Probe/O/I*/Y) == 0",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideAlt1Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideAlt1S",
+           "name": "NKWideAlt1S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideAlt1SComp",
+           "name": "NKWideAlt1SComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideAlt1S",
+            "computationAlternatives": [
+             {
+              "operation": "[NKWideAlt1] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideAlt1SComp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideAlt2",
+           "name": "NKWideAlt2",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideAlt2Comp",
+           "name": "NKWideAlt2Comp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideAlt2",
+            "computationAlternatives": [
+             {
+              "precondition": "FieldNotFilled(/Probe/O/I/Y For \"a\")",
+              "operation": "1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideAlt2Comp"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/O/NKWideAlt2S",
+           "name": "NKWideAlt2S",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/Probe/O/NKWideAlt2SComp",
+           "name": "NKWideAlt2SComp",
+           "Computation": {
+            "computedFieldRelPath": "../NKWideAlt2S",
+            "computationAlternatives": [
+             {
+              "operation": "[NKWideAlt2] + 1"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NKWideAlt2SComp"
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

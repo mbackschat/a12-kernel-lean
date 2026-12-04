@@ -269,6 +269,7 @@ import A12Kernel.Reference.Dm.ComputationTableStarListLocks
 import A12Kernel.Reference.Dm.ComputationTableContainingLocks
 import A12Kernel.Reference.Dm.ComputationTableSelfGroupLocks
 import A12Kernel.Reference.Dm.ComputationTableJoinLocks
+import A12Kernel.Reference.Dm.ComputationTableKeyedLocks
 import A12Kernel.Reference.Dm.ComputationTableScalarLocks
 import A12Kernel.Reference.Dm.ComputationTableAggregateLocks
 import A12Kernel.Reference.Dm.ComputationTableDateRangeLocks

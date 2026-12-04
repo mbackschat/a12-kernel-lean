@@ -1,0 +1,312 @@
+{
+ "header": {
+  "id": "QKeySelf_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QKeySelf_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfT",
+        "name": "KSelfT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfComp",
+        "name": "KSelfComp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/K For \"a\"] == \"b\"",
+           "operation": "1"
+          },
+          {
+           "precondition": "FieldFilled(/Probe/R/Y For \"a\")",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfGuard",
+        "name": "KSelfGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfGuardComp",
+        "name": "KSelfGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfGuardComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfGuardS",
+        "name": "KSelfGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfGuardSComp",
+        "name": "KSelfGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[KSelfGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfAlt1",
+        "name": "KSelfAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfAlt1Comp",
+        "name": "KSelfAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/K For \"a\"] == \"b\"",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfAlt1Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfAlt1S",
+        "name": "KSelfAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfAlt1SComp",
+        "name": "KSelfAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[KSelfAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfAlt2",
+        "name": "KSelfAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfAlt2Comp",
+        "name": "KSelfAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "FieldFilled(/Probe/R/Y For \"a\")",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfAlt2Comp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/KSelfAlt2S",
+        "name": "KSelfAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/KSelfAlt2SComp",
+        "name": "KSelfAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../KSelfAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[KSelfAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "KSelfAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

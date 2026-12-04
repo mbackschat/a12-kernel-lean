@@ -1,0 +1,98 @@
+{
+ "model": "LDepthFix.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "kA",
+   "documentInline": {
+    "Q": {
+     "U": [
+      {
+       "F": {
+        "N": {
+         "A": 1
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "kV",
+   "documentInline": {
+    "Q": {
+     "U": [
+      {
+       "F": {
+        "N": {
+         "V": "v"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "kNone",
+   "documentInline": {
+    "Q": {
+     "U": [
+      {
+       "F": {
+        "N": {}
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ok",
+   "documentInline": {
+    "Q": {
+     "U": [
+      {
+       "F": {
+        "N": {
+         "K": "a",
+         "A": 1
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoU",
+   "documentInline": {
+    "Q": {
+     "U": [
+      {
+       "F": {
+        "N": {
+         "K": "a",
+         "A": 1
+        }
+       }
+      },
+      {
+       "F": {
+        "N": {
+         "A": 2
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

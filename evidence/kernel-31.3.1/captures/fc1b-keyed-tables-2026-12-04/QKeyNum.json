@@ -1,0 +1,319 @@
+{
+ "header": {
+  "id": "QKeyNum_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QKeyNum_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Probe",
+     "name": "Probe",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Probe/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Probe/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Probe/R/Y",
+           "name": "Y",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0,
+              "minValue": 0,
+              "maxValue": 9
+             }
+            }
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapT",
+        "name": "NGapT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapComp",
+        "name": "NGapComp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/Y For \"05\"] < 3",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/Probe/R/Y For \"05\"] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapComp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"05\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapGuard",
+        "name": "NGapGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapGuardComp",
+        "name": "NGapGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapGuardComp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"05\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapGuardS",
+        "name": "NGapGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapGuardSComp",
+        "name": "NGapGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[NGapGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapAlt1",
+        "name": "NGapAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapAlt1Comp",
+        "name": "NGapAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/Y For \"05\"] < 3",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"05\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapAlt1S",
+        "name": "NGapAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapAlt1SComp",
+        "name": "NGapAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[NGapAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapAlt2",
+        "name": "NGapAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapAlt2Comp",
+        "name": "NGapAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/Probe/R/Y For \"05\"] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "[/Probe/R/Y For \"05\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Probe/NGapAlt2S",
+        "name": "NGapAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Probe/NGapAlt2SComp",
+        "name": "NGapAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../NGapAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[NGapAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NGapAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

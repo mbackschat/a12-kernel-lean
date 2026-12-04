@@ -1,0 +1,60 @@
+{
+ "model": "QKeySelf.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "a2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ba",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 7
+      },
+      {
+       "K": "a",
+       "Y": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "Probe": {}
+   }
+  }
+ ]
+}

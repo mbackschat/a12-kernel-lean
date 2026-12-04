@@ -1,0 +1,169 @@
+{
+ "model": "QKey.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "a.yNone",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a.y0",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 0,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a.y2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 2,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a.y3",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 3,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a.y4",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 4,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a.y5",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 5,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "a.y7",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 7,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "b.y2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 2,
+       "L": "x"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ba.y7",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 2,
+       "L": "x"
+      },
+      {
+       "K": "a",
+       "Y": 7,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ba.y3",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 2,
+       "L": "x"
+      },
+      {
+       "K": "a",
+       "Y": 3,
+       "L": "y"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "noR",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "noRoot",
+   "documentInline": {}
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+ "model": "QNest.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "xNone.y0",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "I": [
+        {
+         "Y": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xNone.y2",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xNone.y7",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "I": [
+        {
+         "Y": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xNone.y4-5",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "I": [
+        {
+         "Y": 4
+        },
+        {
+         "Y": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xNone.yN",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x0.y0",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 0,
+       "I": [
+        {
+         "Y": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x0.y2",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 0,
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x0.y7",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 0,
+       "I": [
+        {
+         "Y": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x0.y4-5",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 0,
+       "I": [
+        {
+         "Y": 4
+        },
+        {
+         "Y": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x0.yN",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 0,
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x1.y0",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 1,
+       "I": [
+        {
+         "Y": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x1.y2",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 1,
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x1.y7",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 1,
+       "I": [
+        {
+         "Y": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x1.y4-5",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 1,
+       "I": [
+        {
+         "Y": 4
+        },
+        {
+         "Y": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x1.yN",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 1,
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x3.y0",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 3,
+       "I": [
+        {
+         "Y": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x3.y2",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 3,
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x3.y7",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 3,
+       "I": [
+        {
+         "Y": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x3.y4-5",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 3,
+       "I": [
+        {
+         "Y": 4
+        },
+        {
+         "Y": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x3.yN",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 3,
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x4.y0",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 4,
+       "I": [
+        {
+         "Y": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x4.y2",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 4,
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x4.y7",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 4,
+       "I": [
+        {
+         "Y": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x4.y4-5",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 4,
+       "I": [
+        {
+         "Y": 4
+        },
+        {
+         "Y": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "x4.yN",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 4,
+       "I": [
+        {}
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "two.x1x5",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 1,
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      },
+      {
+       "X": 5,
+       "I": [
+        {
+         "Y": 2
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "two.x3x1",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 3,
+       "I": [
+        {
+         "Y": 4
+        }
+       ]
+      },
+      {
+       "X": 1,
+       "I": [
+        {
+         "Y": 7
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "xOnly",
+   "documentInline": {
+    "Probe": {
+     "O": [
+      {
+       "X": 4
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

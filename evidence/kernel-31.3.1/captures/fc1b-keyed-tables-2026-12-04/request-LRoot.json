@@ -1,0 +1,94 @@
+{
+ "model": "LRoot.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "kA",
+   "documentInline": {
+    "P": [
+     {
+      "A": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "kV",
+   "documentInline": {
+    "P": [
+     {
+      "V": "v"
+     }
+    ]
+   }
+  },
+  {
+   "name": "kNone",
+   "documentInline": {
+    "P": [
+     {}
+    ]
+   }
+  },
+  {
+   "name": "ok",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "A": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "A": 1
+     },
+     {
+      "K": "a",
+      "A": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "A": 1
+     },
+     {
+      "K": "b",
+      "A": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "okkA",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "A": 1
+     },
+     {
+      "A": 2
+     }
+    ]
+   }
+  }
+ ]
+}

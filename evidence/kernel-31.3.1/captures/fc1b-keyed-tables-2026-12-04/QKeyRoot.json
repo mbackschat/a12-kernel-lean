@@ -1,0 +1,316 @@
+{
+ "header": {
+  "id": "QKeyRoot_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "QKeyRoot_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 2,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Y",
+        "name": "Y",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0,
+           "minValue": 0,
+           "maxValue": 9
+          }
+         }
+        }
+       }
+      ],
+      "indexFieldName": "K"
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Q",
+     "name": "Q",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Q/RGapT",
+        "name": "RGapT",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapComp",
+        "name": "RGapComp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapT",
+         "computationAlternatives": [
+          {
+           "precondition": "[/P/Y For \"a\"] < 3",
+           "operation": "1"
+          },
+          {
+           "precondition": "[/P/Y For \"a\"] > 5",
+           "operation": "2"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapComp"
+          }
+         ],
+         "commonPrecondition": "[/P/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Q/RGapGuard",
+        "name": "RGapGuard",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapGuardComp",
+        "name": "RGapGuardComp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapGuard",
+         "computationAlternatives": [
+          {
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapGuardComp"
+          }
+         ],
+         "commonPrecondition": "[/P/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Q/RGapGuardS",
+        "name": "RGapGuardS",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapGuardSComp",
+        "name": "RGapGuardSComp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapGuardS",
+         "computationAlternatives": [
+          {
+           "operation": "[RGapGuard] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapGuardSComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Q/RGapAlt1",
+        "name": "RGapAlt1",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapAlt1Comp",
+        "name": "RGapAlt1Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapAlt1",
+         "computationAlternatives": [
+          {
+           "precondition": "[/P/Y For \"a\"] < 3",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapAlt1Comp"
+          }
+         ],
+         "commonPrecondition": "[/P/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Q/RGapAlt1S",
+        "name": "RGapAlt1S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapAlt1SComp",
+        "name": "RGapAlt1SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapAlt1S",
+         "computationAlternatives": [
+          {
+           "operation": "[RGapAlt1] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapAlt1SComp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Q/RGapAlt2",
+        "name": "RGapAlt2",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapAlt2Comp",
+        "name": "RGapAlt2Comp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapAlt2",
+         "computationAlternatives": [
+          {
+           "precondition": "[/P/Y For \"a\"] > 5",
+           "operation": "1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapAlt2Comp"
+          }
+         ],
+         "commonPrecondition": "[/P/Y For \"a\"] > 0"
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/Q/RGapAlt2S",
+        "name": "RGapAlt2S",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/Q/RGapAlt2SComp",
+        "name": "RGapAlt2SComp",
+        "Computation": {
+         "computedFieldRelPath": "../RGapAlt2S",
+         "computationAlternatives": [
+          {
+           "operation": "[RGapAlt2] + 1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RGapAlt2SComp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

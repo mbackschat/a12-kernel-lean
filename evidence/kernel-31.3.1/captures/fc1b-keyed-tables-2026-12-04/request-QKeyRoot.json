@@ -1,0 +1,69 @@
+{
+ "model": "QKeyRoot.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "a2",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "Y": 2
+     }
+    ],
+    "Q": {}
+   }
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "Y": 7
+     }
+    ],
+    "Q": {}
+   }
+  },
+  {
+   "name": "ba4",
+   "documentInline": {
+    "P": [
+     {
+      "K": "b",
+      "Y": 7
+     },
+     {
+      "K": "a",
+      "Y": 4
+     }
+    ],
+    "Q": {}
+   }
+  },
+  {
+   "name": "b7",
+   "documentInline": {
+    "P": [
+     {
+      "K": "b",
+      "Y": 7
+     }
+    ],
+    "Q": {}
+   }
+  },
+  {
+   "name": "noP",
+   "documentInline": {
+    "Q": {}
+   }
+  }
+ ]
+}

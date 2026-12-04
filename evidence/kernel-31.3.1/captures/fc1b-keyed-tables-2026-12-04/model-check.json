@@ -1,0 +1,126 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QKey.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QNest.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QNestKey.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyField.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyNum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyEnum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyGroup.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyRoot.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeySelf.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QNestSelf.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LRoot.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LDepth.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LDepthFix.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LNest.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LSib.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LDate.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "LSpell.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyU-without-TComp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyU-without-T5.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyU-without-NoY5.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyU-without-Idx.json",
+   "valid": false,
+   "codes": [
+    "MVK_NO_INDEX_FIELD"
+   ]
+  }
+ ]
+}

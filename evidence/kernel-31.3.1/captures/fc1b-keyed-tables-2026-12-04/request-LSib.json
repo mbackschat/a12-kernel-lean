@@ -1,0 +1,168 @@
+{
+ "model": "LSib.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "kA",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "A": 1
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "kV",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "V": "v"
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "kNone",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {}
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ok",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "K": "a",
+       "A": 1
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "K": "a",
+       "A": 1
+      },
+      {
+       "K": "a",
+       "A": 2
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "K": "a",
+       "A": 1
+      },
+      {
+       "K": "b",
+       "A": 2
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "okkA",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "K": "a",
+       "A": 1
+      },
+      {
+       "A": 2
+      }
+     ],
+     "R2": [
+      {
+       "K": "a",
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "r2kV",
+   "documentInline": {
+    "Q": {
+     "R1": [
+      {
+       "K": "a",
+       "A": 1
+      }
+     ],
+     "R2": [
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

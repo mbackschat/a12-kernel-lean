@@ -1,0 +1,84 @@
+{
+ "model": "QKeyField.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "Fa.a2",
+   "documentInline": {
+    "Probe": {
+     "F": "a",
+     "R": [
+      {
+       "K": "a",
+       "Y": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Fa.a7",
+   "documentInline": {
+    "Probe": {
+     "F": "a",
+     "R": [
+      {
+       "K": "a",
+       "Y": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Fa.b7a4",
+   "documentInline": {
+    "Probe": {
+     "F": "a",
+     "R": [
+      {
+       "K": "b",
+       "Y": 7
+      },
+      {
+       "K": "a",
+       "Y": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Fb.a7",
+   "documentInline": {
+    "Probe": {
+     "F": "b",
+     "R": [
+      {
+       "K": "a",
+       "Y": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Fnone.a7",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 7
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

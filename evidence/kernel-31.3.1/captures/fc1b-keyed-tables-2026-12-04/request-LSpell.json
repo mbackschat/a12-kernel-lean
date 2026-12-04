@@ -1,0 +1,108 @@
+{
+ "model": "LSpell.json",
+ "clock": "2026-12-04T12:00:00Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "kA",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {
+       "A": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "kV",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "kNone",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {}
+     ]
+    }
+   }
+  },
+  {
+   "name": "ok",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {
+       "K": "a",
+       "A": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "dup",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {
+       "K": "a",
+       "A": 1
+      },
+      {
+       "K": "a",
+       "A": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "two",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {
+       "K": "a",
+       "A": 1
+      },
+      {
+       "K": "b",
+       "A": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "okkA",
+   "documentInline": {
+    "Q": {
+     "R": [
+      {
+       "K": "a",
+       "A": 1
+      },
+      {
+       "A": 2
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
