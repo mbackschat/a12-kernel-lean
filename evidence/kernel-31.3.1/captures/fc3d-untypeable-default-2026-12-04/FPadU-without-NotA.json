@@ -1,0 +1,148 @@
+{
+ "header": {
+  "id": "FPadU-without-NotA_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "FPadU-without-NotA_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "sValue": " A"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NotB",
+           "name": "NotB",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NotB",
+            "errorCondition": "[K] == \"B\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotB"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NotOther",
+           "name": "NotOther",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NotOther",
+            "errorCondition": "[K] != \"A\" And [K] != \"B\" And FieldFilled(K)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NotOther"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/VFill",
+           "name": "VFill",
+           "Rule": {
+            "errorEntityRelPath": "../V",
+            "errorCode": "VFill",
+            "errorCondition": "FieldNotFilled(V)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "VFill"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

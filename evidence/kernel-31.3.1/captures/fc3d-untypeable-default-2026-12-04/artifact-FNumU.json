@@ -1,0 +1,277 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "FNumU.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "forNotOne",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "IsOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NotOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "IsOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NotOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forNotTwo",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NotTwo",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NotTwo",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forIsOne",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "IsOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "IsOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forVFill",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "VFill",
+              "field" : "P/N/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/V"
+              ],
+              "fillToFix" : [
+                "P/N/V"
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "VFill",
+              "field" : "P/N/V",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/V"
+              ],
+              "fillToFix" : [
+                "P/N/V"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "forIndex",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "IsOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "IsOne",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -643,15 +643,19 @@ private def enumerationNotifications (context : FieldTypeContext)
     (value.labels.filter fun label => locales.contains label.locale).map (·.text)
   let categoryTokens := declaration.categories.flatMap (·.tokens)
   let blockOwner := EnumerationDeclaration.ofValues values declaration.categories declaration.sValue
+  -- Both sides are compared after Java's `trim` (inbound 2026-10-18, `checkConsistency` rows). A trimmed
+  -- default still holding a CR or LF draws the codeless line-break class instead of `MVK_S_VALUE_INVALID`,
+  -- while `A\n` and `\n` trim clean and pass (untypeable-default checkpoint, kernel 31.3.1, 2026-12-04).
+  let unmatchedSValue := declaration.sValue.filter fun sValue => !hasSupplementaryScalar sValue &&
+    !(javaTrim sValue).isEmpty && !(tokens.map javaTrim).contains (javaTrim sValue)
   (blockOwner.notifications context.charset).map .enumerationBlock ++
     enumerationLabelNotifications locales values ++
     ((coded tokens).filter hasSeparator).map (.declared .internalValueInvalid [·]) ++
     ((coded countedTexts).filter hasSeparator).map (.declared .displayValueInvalid [·]) ++
     ((coded categoryTokens).filter hasSeparator).map (.declared .categoryValueInvalid [·]) ++
-    raiseIf ((tokens ++ countedTexts ++ categoryTokens).any (hasLineBreak ∘ javaTrim)) .lineBreak ++
-    -- Both sides are compared after Java's `trim` (inbound 2026-10-18, `checkConsistency` rows).
-    raiseIf (declaration.sValue.any fun sValue => !hasSupplementaryScalar sValue &&
-      !(javaTrim sValue).isEmpty && !(tokens.map javaTrim).contains (javaTrim sValue)) .sValueInvalid ++
+    raiseIf ((tokens ++ countedTexts ++ categoryTokens).any (hasLineBreak ∘ javaTrim) ||
+      unmatchedSValue.any (hasLineBreak ∘ javaTrim)) .lineBreak ++
+    raiseIf (unmatchedSValue.any fun sValue => !hasLineBreak (javaTrim sValue)) .sValueInvalid ++
     messageNotifications context .enumerationInvalidValue declaration.messages
 
 /-! ## The judgement of one field -/

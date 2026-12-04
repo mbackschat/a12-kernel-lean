@@ -1,0 +1,191 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "FNumU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FNumU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FNumU-without-IsOne.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FNumU-without-NotOne.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FNumU-without-NotTwo.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FNumU-without-VFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FPadU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FPadU-without-Index.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FPadU-without-NotA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FPadU-without-NotB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FPadU-without-NotOther.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FPadU-without-VFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RBlank.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNumB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNumR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RNumT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RPadB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RPadL.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RPadR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RTab.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UBlank.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UBreak.json",
+   "valid": false,
+   "codes": [
+    null,
+    null
+   ]
+  },
+  {
+   "model": "UBreakCR.json",
+   "valid": false,
+   "codes": [
+    null,
+    null
+   ]
+  },
+  {
+   "model": "UBreakOnly.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UBreakT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UCase.json",
+   "valid": false,
+   "codes": [
+    "MVK_S_VALUE_INVALID",
+    "MVK_S_VALUE_INVALID"
+   ]
+  },
+  {
+   "model": "UNum.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UPadB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UPadL.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UPadR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UTab.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "UUndecl.json",
+   "valid": false,
+   "codes": [
+    "MVK_S_VALUE_INVALID",
+    "MVK_S_VALUE_INVALID"
+   ]
+  }
+ ]
+}

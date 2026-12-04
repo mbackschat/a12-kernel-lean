@@ -86,10 +86,13 @@ def tokenForValue? (source : ResolvedFieldValueAsNumberSource) :
       | .enumeration operand => operand.projection.tokenFor? stored
   | _ => none
 
+/-- The token's Number, read after Java's `String.trim`. Only an index's staged default reaches the trim: a
+typed token carries no surrounding whitespace, while kernel 31.3.1 reads the staged defaults ` 1`, `1 `, `\t1`
+and ` 1 ` as 1 ([untypeable-default checkpoint](../../docs/sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default)). -/
 def valueFor? (source : ResolvedFieldValueAsNumberSource)
     (value : Value) : Option Rat := do
   let token ← source.tokenForValue? value
-  let parsed ← parseJavaDecimalToken? token
+  let parsed ← parseJavaDecimalToken? (javaTrim token)
   pure parsed.value
 
 end ResolvedFieldValueAsNumberSource

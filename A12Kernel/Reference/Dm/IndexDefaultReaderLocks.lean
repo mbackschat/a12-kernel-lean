@@ -1,0 +1,193 @@
+module
+
+public import Lean.Data.Json
+public meta import Lean.Data.Json
+public import A12Kernel.Reference.Dm.CaptureCodes
+public meta import A12Kernel.Reference.Dm.CaptureCodes
+public import A12Kernel.Reference.Dm.ComputeCapture
+public meta import A12Kernel.Reference.Dm.ComputeCapture
+public import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+public meta import A12Kernel.Reference.Dm.FieldTypeDeclarationRead
+
+@[expose] public section
+
+/-! # Readers of an untypeable index default
+
+The [untypeable-default capture](../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/MANIFEST.sha256) gives an Enumeration index of a
+non-repeatable `N` and of a two-slot repeatable `R` an `sValue` that no document can type, a declared value padded
+with ASCII spaces or a tab, or a single space, and reads it with `[K] == "A"`, `[K] != "A"`, `FieldFilled`,
+`FieldNotFilled`, a starred `NumberOfFilledFields`, a computation copying the key and, over the values `1` and `2`,
+`FieldValueAsNumber` ([checkpoint](../../../docs/sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default)).
+The staged text is the `sValue` as written: it fills the key, equals no typed value and is copied unchanged, while
+`FieldValueAsNumber` reads it after Java's `String.trim`, so ` 1`, `1 `, `\t1` and ` 1 ` read 1. Beside it, twelve
+models classify `sValue`s: one that trims to a declared value or to nothing builds, `A\n` and a lone LF included; an
+undeclared or case-variant value draws `MVK_S_VALUE_INVALID`; and one that still holds a CR or LF once trimmed draws
+the codeless line-break class instead. -/
+
+namespace A12Kernel.Dm.IndexDefaultReaderLocks
+
+open Lean CaptureCodes
+
+private def readers : List (String × Capture) := [
+  ("RBlank",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RBlank.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RBlank.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RBlank.json" }),
+  ("RNum",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RNum.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RNum.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RNum.json" }),
+  ("RNumB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RNumB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RNumB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RNumB.json" }),
+  ("RNumR",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RNumR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RNumR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RNumR.json" }),
+  ("RNumT",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RNumT.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RNumT.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RNumT.json" }),
+  ("RPadB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RPadB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RPadB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RPadB.json" }),
+  ("RPadL",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RPadL.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RPadL.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RPadL.json" }),
+  ("RPadR",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RPadR.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RPadR.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RPadR.json" }),
+  ("RTab",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/RTab.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-RTab.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-RTab.json" })]
+
+/-- Lean's computed outcomes and formal-error channel agree with the Kernel's on every row. -/
+example : readers.all fun (_, c) => ComputeCapture.agreed c.model c.request c.artifact := by
+  native_decide
+
+/-- Lean's full-validation codes agree with the Kernel's on every row. -/
+example : readers.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
+private def classified : List (String × String) := [
+  ("UBlank", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UBlank.json"),
+  ("UBreak", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UBreak.json"),
+  ("UBreakCR", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UBreakCR.json"),
+  ("UBreakOnly", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UBreakOnly.json"),
+  ("UBreakT", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UBreakT.json"),
+  ("UCase", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UCase.json"),
+  ("UNum", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UNum.json"),
+  ("UPadB", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UPadB.json"),
+  ("UPadL", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UPadL.json"),
+  ("UPadR", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UPadR.json"),
+  ("UTab", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UTab.json"),
+  ("UUndecl", include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/UUndecl.json")]
+
+/-- The 31.3.1 model check's codes per classified model, a codeless diagnostic as `none`. -/
+private def kernelCodes : Option (List (String × List (Option String))) := do
+  let checks ← ((Json.parse (include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/model-check.json")).toOption >>=
+    (·.getObjValAs? (Array Json) "checks" |>.toOption))
+  let all ← checks.toList.mapM fun check => do
+    let model ← (check.getObjValAs? String "model").toOption
+    let codes ← (check.getObjValAs? (Array Json) "codes").toOption
+    pure ((model.dropEnd 5).toString, codes.toList.map (·.getStr?.toOption))
+  pure (all.filter fun (name, _) => classified.any (·.1 == name))
+
+/-- Lean's declaration labels per classified model, a codeless class as `none`. -/
+private def leanCodes : Option (List (String × List (Option String))) :=
+  classified.mapM fun (name, text) => do
+    let json ← (Json.parse text).toOption
+    let labels ← (fieldTypeDeclarationNotifications json fun _ => .compiled fun _ => true).toOption
+    pure (name, labels.map fun (label, _) => if label.startsWith "codeless:" then none else some label)
+
+/-- Every classified model has the model check's codes, in multiplicity. -/
+example : (do
+    let kernel ← kernelCodes
+    let lean ← leanCodes
+    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
+    some (12, true) := by
+  native_decide
+
+/-! Two forcing controls make the default's reading decide a contradiction in a non-repeatable `N` whose `V` is
+required (`VFill`). `FPadU`'s index of `A` and `B` defaults to ` A`, beside `NotA`, `NotB` and `NotOther`, a filled key
+that is neither; `FNumU`'s of `1` and `2` defaults to ` 1`, beside `NotOne`, `NotTwo` and `IsOne`,
+`FieldValueAsNumber(K) == 1`. Each rejects every row; each removal of a member, the index included, accepts the
+row named for it. `NotOne` is no member: a typed `1` fires `IsOne` too, so its removal still rejects every row. -/
+
+private def controls : List (String × Capture) := [
+  ("FPadU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FPadU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FPadU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FPadU.json" }),
+  ("FPadU-without-NotA",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FPadU-without-NotA.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FPadU-without-NotA.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FPadU-without-NotA.json" }),
+  ("FPadU-without-NotB",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FPadU-without-NotB.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FPadU-without-NotB.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FPadU-without-NotB.json" }),
+  ("FPadU-without-NotOther",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FPadU-without-NotOther.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FPadU-without-NotOther.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FPadU-without-NotOther.json" }),
+  ("FPadU-without-VFill",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FPadU-without-VFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FPadU-without-VFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FPadU-without-VFill.json" }),
+  ("FPadU-without-Index",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FPadU-without-Index.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FPadU-without-Index.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FPadU-without-Index.json" }),
+  ("FNumU",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU.json" }),
+  ("FNumU-without-NotOne",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU-without-NotOne.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU-without-NotOne.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-NotOne.json" }),
+  ("FNumU-without-NotTwo",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU-without-NotTwo.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU-without-NotTwo.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-NotTwo.json" }),
+  ("FNumU-without-IsOne",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU-without-IsOne.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU-without-IsOne.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-IsOne.json" }),
+  ("FNumU-without-VFill",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU-without-VFill.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU-without-VFill.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-VFill.json" }),
+  ("FNumU-without-Index",
+    { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/FNumU-without-Index.json"
+      request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/request-FNumU-without-Index.json"
+      artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-untypeable-default-2026-12-04/artifact-FNumU-without-Index.json" })]
+
+private def rejectsAll (name : String) : Bool :=
+  ((controls.lookup name).bind codeRows).any (·.all fun entry => !entry.2.1.isEmpty)
+
+private def acceptsRow (name row : String) : Bool :=
+  ((controls.lookup name).bind codeRows).any (·.any fun entry => entry.1 == row && entry.2.1.isEmpty)
+
+/-- Lean's codes equal the Kernel's on every control row. -/
+example : controls.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
+/-- Each control rejects every row, each member's removal accepts that member's row, and `NotOne`'s removal
+accepts none. -/
+example : rejectsAll "FPadU" && rejectsAll "FNumU" && rejectsAll "FNumU-without-NotOne" &&
+    ["NotA", "NotB", "NotOther", "VFill", "Index"].all (fun m => acceptsRow s!"FPadU-without-{m}" s!"for{m}") &&
+    ["NotTwo", "IsOne", "VFill", "Index"].all (fun m => acceptsRow s!"FNumU-without-{m}" s!"for{m}") := by
+  native_decide
+
+/-- Full validation agrees with `sampleAcceptance` on every control row. -/
+example : controls.all fun (_, c) => (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome := by
+  native_decide
+
+end A12Kernel.Dm.IndexDefaultReaderLocks

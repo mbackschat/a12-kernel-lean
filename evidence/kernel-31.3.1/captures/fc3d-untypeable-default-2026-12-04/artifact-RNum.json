@@ -1,0 +1,957 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "RNum.json",
+    "locale" : "en_US",
+    "clock" : "2026-11-14T23:30:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "nWitness",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NNeA",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [ ],
+            "formalErrorsInOperands" : [ ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NNeA",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [ ],
+            "formalErrorsInOperands" : [ ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "nTyped",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NEqA",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/N/Echo",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NEqA",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "NNum",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/N/Echo",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "rLone",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "RFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNeA",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            },
+            {
+              "code" : "RNum",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/R/Echo",
+                "cleared" : false,
+                "errored" : false,
+                "value" : " 1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "RFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNeA",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            },
+            {
+              "code" : "RNum",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/R/Echo",
+                "cleared" : false,
+                "errored" : false,
+                "value" : " 1"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.lang.NumberFormatException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "rTwo",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [ ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/R/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/R/K"
+                ],
+                "fillToFix" : [
+                  "P/R/K"
+                ]
+              },
+              {
+                "code" : "mandatoryField",
+                "field" : "P/R[2]/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/R[2]/K"
+                ],
+                "fillToFix" : [
+                  "P/R[2]/K"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [ ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/R/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/R/K"
+                ],
+                "fillToFix" : [
+                  "P/R/K"
+                ]
+              },
+              {
+                "code" : "mandatoryField",
+                "field" : "P/R[2]/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/R[2]/K"
+                ],
+                "fillToFix" : [
+                  "P/R[2]/K"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "rOneTyped",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "REqA",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNum",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/R/Echo",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/R[2]/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/R[2]/K"
+                ],
+                "fillToFix" : [
+                  "P/R[2]/K"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "REqA",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RNum",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "mandatoryField",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/R/Echo",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "1"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "mandatoryField",
+                "field" : "P/R[2]/K",
+                "severity" : "ERROR",
+                "type" : "OMISSION_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/R[2]/K"
+                ],
+                "fillToFix" : [
+                  "P/R[2]/K"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name" : "none",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [ ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "NNotFilled",
+              "field" : "P/N/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/N/K"
+              ],
+              "fillToFix" : [
+                "P/N/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R/K"
+              ],
+              "fillToFix" : [
+                "P/R/K"
+              ]
+            },
+            {
+              "code" : "RNotFilled",
+              "field" : "P/R[2]/K",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/R[2]/K"
+              ],
+              "fillToFix" : [
+                "P/R[2]/K"
+              ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [ ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "model": "RTab.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "nWitness",
+   "documentInline": {
+    "P": {
+     "N": {
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "nTyped",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "A",
+      "V": "v"
+     }
+    }
+   }
+  },
+  {
+   "name": "rLone",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "v"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rTwo",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "rOneTyped",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "A",
+       "V": "v"
+      },
+      {
+       "V": "w"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

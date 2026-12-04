@@ -1,0 +1,350 @@
+{
+ "header": {
+  "id": "RTab_DM",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "RTab_DM",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/PCount",
+        "name": "PCount",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "PCount",
+         "errorCondition": "NumberOfFilledFields(R*/K) == 2 And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "PCount"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/N",
+        "name": "N",
+        "Group": {
+         "repeatability": 1,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/N/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "sValue": "\tA"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/N/Echo",
+           "name": "Echo",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NEqA",
+           "name": "NEqA",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NEqA",
+            "errorCondition": "[K] == \"A\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NEqA"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NNeA",
+           "name": "NNeA",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NNeA",
+            "errorCondition": "[K] != \"A\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NNeA"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NFilled",
+           "name": "NFilled",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NFilled",
+            "errorCondition": "FieldFilled(K)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NFilled"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/N/NNotFilled",
+           "name": "NNotFilled",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "NNotFilled",
+            "errorCondition": "FieldNotFilled(K)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NNotFilled"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/N/NEchoComp",
+           "name": "NEchoComp",
+           "Computation": {
+            "computedFieldRelPath": "../Echo",
+            "computationAlternatives": [
+             {
+              "operation": "[K]"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "NEchoComp"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/R",
+        "name": "R",
+        "Group": {
+         "repeatability": 2,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/R/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "A"
+               },
+               {
+                "value": "B"
+               }
+              ],
+              "sValue": "\tA"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/V",
+           "name": "V",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/R/Echo",
+           "name": "Echo",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/REqA",
+           "name": "REqA",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "REqA",
+            "errorCondition": "[K] == \"A\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "REqA"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/RNeA",
+           "name": "RNeA",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "RNeA",
+            "errorCondition": "[K] != \"A\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RNeA"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/RFilled",
+           "name": "RFilled",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "RFilled",
+            "errorCondition": "FieldFilled(K)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RFilled"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/P/R/RNotFilled",
+           "name": "RNotFilled",
+           "Rule": {
+            "errorEntityRelPath": "../K",
+            "errorCode": "RNotFilled",
+            "errorCondition": "FieldNotFilled(K)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "RNotFilled"
+             }
+            ]
+           }
+          },
+          {
+           "type": "Computation",
+           "id": "/P/R/REchoComp",
+           "name": "REchoComp",
+           "Computation": {
+            "computedFieldRelPath": "../Echo",
+            "computationAlternatives": [
+             {
+              "operation": "[K]"
+             }
+            ],
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "REchoComp"
+             }
+            ]
+           }
+          }
+         ],
+         "indexFieldName": "K"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

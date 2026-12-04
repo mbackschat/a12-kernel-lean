@@ -492,6 +492,16 @@ example :
     labels (enumeration [("BASIC", [])] { sValue := some "\u00A0" }) = ["MVK_S_VALUE_INVALID"] := by
   native_decide
 
+/- A default that still holds a CR or LF once trimmed draws the codeless line-break class in place of
+   `MVK_S_VALUE_INVALID`; one whose line break trims away is compared as any other (untypeable-default
+   checkpoint, kernel 31.3.1, models `UBreak`, `UBreakCR`, `UBreakT` and `UBreakOnly`). -/
+example :
+    labels (enumeration [("A", []), ("B", [])] { sValue := some "A\nB" }) = ["codeless:line-break"] ∧
+    labels (enumeration [("A", []), ("B", [])] { sValue := some "A\rB" }) = ["codeless:line-break"] ∧
+    labels (enumeration [("A", []), ("B", [])] { sValue := some "A\n" }) = [] ∧
+    labels (enumeration [("A", []), ("B", [])] { sValue := some "\n" }) = [] := by
+  native_decide
+
 /- The Enumeration blocks the declaration owner already answers are part of the field's collection
    (o-3), and a field's own message classes are too: the Enumeration's invalid-value text meets the
    message gates, a String's message pairs with its pattern. -/
