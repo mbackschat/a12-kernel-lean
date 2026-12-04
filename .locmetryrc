@@ -56,7 +56,7 @@ spec = "Canonical language-neutral semantics shared with a12-dmkits"
 agent-policy = "Mandatory agent guidance: CLAUDE.md files, with AGENTS.md symlinks not counted"
 overview = "Reader entry points and stable reader guides"
 design = "Stable design, architecture, Lean method and documentation policy"
-consumer-contract = "Public protocol, implementer guide and implementer kits"
+consumer-contract = "Public protocol, implementer guide, implementer kits and the model-analysis contract"
 methodology = "Testing, probing, peer-coordination and release-engineering procedures"
 proposal = "Proposals awaiting an owner decision"
 live-record = "Volatile operational owners: plan, gaps, implementation map, sync ledger, construct inventory"
@@ -103,6 +103,7 @@ match = [
   "A12Kernel/Core.lean",
   "A12Kernel/Cell.lean",
   "A12Kernel/Document.lean",
+  "A12Kernel/FieldBuckets.lean",
   "A12Kernel/Basic.lean",
 ]
 kind = ["source"]
@@ -245,6 +246,14 @@ purpose = "test"
 category = "trust-audit"
 reason = "Audit gate over the elaborated environment; ships no semantics"
 
+[[rules]]
+id = "scaling-guard"
+match = ["A12Kernel/ScalingMain.lean"]
+kind = ["source"]
+purpose = "test"
+category = "verification-tooling"
+reason = "checkScaling, the executable scripts/check-scaling.sh runs over synthetic models of doubling size"
+
 # ── Scripts and configuration ─────────────────────────────────────────────────
 
 [[rules]]
@@ -272,11 +281,11 @@ category = "probe-tooling"
 
 [[rules]]
 id = "recapture-tooling"
-match = ["scripts/recapture-kernel-evidence.py"]
+match = ["scripts/recapture-kernel-evidence.py", "scripts/register-sdkman-jdk.sh"]
 kind = ["source"]
 purpose = "production"
 category = "probe-tooling"
-reason = "Re-runs the retained Kernel evidence on a new kernel through the pinned measurement checkout"
+reason = "Re-runs the retained Kernel evidence on a new kernel through the pinned measurement checkout, and makes the sdkman JDK visible to that checkout's build"
 
 [[rules]]
 id = "report-tooling"
@@ -436,7 +445,7 @@ reason = "docs/README.md lists the capsule-pipeline proposal as an accepted oper
 
 [[rules]]
 id = "consumer-contract"
-match = ["docs/PROTOCOL.md", "docs/IMPLEMENTER-GUIDE.md", "docs/IMPLEMENTER-KIT-*.md"]
+match = ["docs/PROTOCOL.md", "docs/IMPLEMENTER-GUIDE.md", "docs/IMPLEMENTER-KIT-*.md", "docs/MODEL-ANALYSIS-CONTRACT.md"]
 kind = ["documentation"]
 purpose = "production"
 category = "consumer-contract"
@@ -450,7 +459,7 @@ category = "methodology"
 
 [[rules]]
 id = "proposal"
-match = ["docs/*-PROPOSAL.md"]
+match = ["docs/*-PROPOSAL.md", "docs/upstream/*-PROPOSAL.md"]
 except = ["docs/SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md"]
 kind = ["documentation"]
 purpose = "production"
