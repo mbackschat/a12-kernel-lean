@@ -1,0 +1,64 @@
+{
+ "model": "KPsGU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forGF",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ],
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "P": {
+     "S": [
+      {
+       "K": "s"
+      }
+     ],
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

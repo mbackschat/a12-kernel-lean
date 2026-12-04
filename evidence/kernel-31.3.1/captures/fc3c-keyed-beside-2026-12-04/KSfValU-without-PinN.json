@@ -1,0 +1,147 @@
+{
+ "header": {
+  "id": "KSfValU-without-PinN",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KSfValU-without-PinN",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/V",
+        "name": "V",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       }
+      ],
+      "indexFieldName": "K"
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Q",
+     "name": "Q",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Q/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/J",
+        "name": "J",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "J",
+         "errorCondition": "[/P/N For \"a\"] == 7 And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "J"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/Cn",
+        "name": "Cn",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "Cn",
+         "errorCondition": "FieldNotFilled(/P/N For \"a\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "Cn"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/ZOff",
+        "name": "ZOff",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "ZOff",
+         "errorCondition": "FieldFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ZOff"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

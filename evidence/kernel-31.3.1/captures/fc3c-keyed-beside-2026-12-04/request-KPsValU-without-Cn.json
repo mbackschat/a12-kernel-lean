@@ -1,0 +1,83 @@
+{
+ "model": "KPsValU-without-Cn.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 7
+      }
+     ],
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forPinN",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 8
+      }
+     ],
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forCn",
+   "documentInline": {
+    "P": {
+     "S": [
+      {
+       "K": "s"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "P": {
+     "S": [
+      {
+       "K": "s"
+      }
+     ],
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

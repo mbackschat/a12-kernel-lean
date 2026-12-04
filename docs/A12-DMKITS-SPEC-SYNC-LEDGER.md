@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-04-04"></a>
+### SPEC-2026-12-04-04 — A root's keyed group presence ignores its index column's compromise, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/08 §4.2](../spec/08-paths-and-references.md#42-per-lookup-validation-vs-per-column-compute) and the validation-read table of §4.1.
+- `delta`: Narrows the compromised no-match's UNKNOWN: a root's keyed group presence decides on whether some instance carries the key, a duplicated key holding and any other key not, while keyed field reads of the root and every keyed read below a root keep it.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [keyed-beside checkpoint](sources/fc3c-index-key-probes.md#src-fc3c-keyed-beside), models `KRr2`, `KRb2` and `KSf3`.
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, under the [keyed-beside request](upstream/FC3C-KEYED-BESIDE-UPSTREAM-PROPOSAL.md).
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-04-03"></a>
 ### SPEC-2026-12-04-03 — A computation beside an index nomination reads the key as any field at every admitted placement, measured on kernel 31.3.1
 

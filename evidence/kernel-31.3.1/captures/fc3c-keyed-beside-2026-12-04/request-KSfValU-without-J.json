@@ -1,0 +1,44 @@
+{
+ "model": "KSfValU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {}
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "N": 7
+    }
+   }
+  },
+  {
+   "name": "forPinN",
+   "documentInline": {
+    "P": {
+     "K": "a",
+     "N": 8
+    }
+   }
+  },
+  {
+   "name": "forCn",
+   "documentInline": {}
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "Q": {
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

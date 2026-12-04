@@ -1,0 +1,81 @@
+{
+ "model": "KRr2.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "dupA",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     },
+     {
+      "K": "a"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dupAb",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     },
+     {
+      "K": "a"
+     },
+     {
+      "K": "b"
+     }
+    ]
+   }
+  },
+  {
+   "name": "emptyKey",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     },
+     {
+      "N": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "clean",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "N": 7
+     },
+     {
+      "K": "b"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dupAN",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "N": 7
+     },
+     {
+      "K": "a",
+      "N": 7
+     }
+    ]
+   }
+  }
+ ]
+}

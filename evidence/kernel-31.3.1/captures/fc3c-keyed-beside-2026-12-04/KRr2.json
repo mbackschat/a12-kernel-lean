@@ -1,0 +1,198 @@
+{
+ "header": {
+  "id": "KRr2",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "KRr2",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 3,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/K",
+        "name": "K",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/N",
+        "name": "N",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType"
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/V",
+        "name": "V",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       }
+      ],
+      "indexFieldName": "K"
+     }
+    },
+    {
+     "type": "Group",
+     "id": "/Q",
+     "name": "Q",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/Q/Z",
+        "name": "Z",
+        "Field": {
+         "fieldType": {
+          "type": "StringType"
+         }
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/GFillA",
+        "name": "GFillA",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "GFillA",
+         "errorCondition": "GroupFilled(/P For \"a\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GFillA"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/GNotA",
+        "name": "GNotA",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "GNotA",
+         "errorCondition": "GroupNotFilled(/P For \"a\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GNotA"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/GFillB",
+        "name": "GFillB",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "GFillB",
+         "errorCondition": "GroupFilled(/P For \"b\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GFillB"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/GNotC",
+        "name": "GNotC",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "GNotC",
+         "errorCondition": "GroupNotFilled(/P For \"c\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "GNotC"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/FillA",
+        "name": "FillA",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "FillA",
+         "errorCondition": "FieldFilled(/P/N For \"a\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "FillA"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/Q/NotFillC",
+        "name": "NotFillC",
+        "Rule": {
+         "errorEntityRelPath": "../Z",
+         "errorCode": "NotFillC",
+         "errorCondition": "FieldNotFilled(/P/N For \"c\") And FieldNotFilled(Z)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "NotFillC"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

@@ -28,8 +28,35 @@ def groupEnvironments (source : CheckedKeyedEntityExtent model) (document : Docu
         |>.mapError .addressing
       pure rows
 
-/-- Selection failure is unavailable before group content is classified. A missing scalar group
-is cleanly empty, while a missing starred selection contributes no group instances. -/
+def targetsRoot (source : CheckedKeyedEntityExtent model) : Bool :=
+  match source.target with | .group path => path.length == 1 | .starredGroup _ | .star _ => false
+
+/-- A root group's keyed presence ignores its column's compromise: a duplicated key still names an
+instance, which a repeatable root's instantiation fills, and a key no row carries names none, while an
+unavailable key stays UNKNOWN. Below the root the compromise holds, so the same no-match is UNKNOWN there
+([keyed-beside checkpoint](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-beside),
+`KRr2` against `KRb2`). Called only once the ordinary selection reads UNKNOWN, so a clean column pays
+no second resolution. -/
+def rootStateOverCompromise (source : CheckedKeyedEntityExtent model) (document : CheckedDocument model)
+    (outer : Env) (selectedPreliminaries : SelectedIndexPreliminaries document) :
+    Except CheckedAddressingError (Option GroupPresenceState) := do
+  let index := source.selection.indexSource
+  let preliminary ← selectedPreliminaries.get index.indexDeclaration.id |>.mapError .indexPreliminary
+  let column ← preliminary.resolveIndexColumn index.group outer
+    |>.mapError (CheckedAddressingError.semanticIndex ∘ SemanticIndexContextError.checkedColumn)
+  let context := document.computationContextAt outer
+  let key ← index.observeCurrentKey .validation context.read context.storedText |>.mapError .semanticIndex
+  let state (content : Bool) : GroupPresenceState :=
+    { content, erroneous := false, relevance := .fullyRelevant }
+  pure (match semanticIndexObserved .validation index.numericIndex key
+      (fun token => if column.duplicateKeys.contains token then .value () else .empty) .empty with
+    | .value () => some (state true)
+    | .empty => some (state false)
+    | .unknown _ | .poison _ => none)
+
+/-- Selection failure is unavailable before group content is classified, except at a root
+(`rootStateOverCompromise`). A missing scalar group is cleanly empty, while a missing starred selection
+contributes no group instances. -/
 def validationGroupStates (source : CheckedKeyedEntityExtent model) (document : CheckedDocument model)
     (outer : Env) (selectedPreliminaries : SelectedIndexPreliminaries document := .direct document) :
     Except CheckedAddressingError (Option (List GroupPresenceState)) := do
@@ -37,7 +64,11 @@ def validationGroupStates (source : CheckedKeyedEntityExtent model) (document : 
     (document.heldColumnReader selectedPreliminaries)
     outer (document.computationContextAt outer).read (document.computationContextAt outer).storedText
   match selected with
-  | .unknown _ | .poison _ => pure none
+  | .unknown _ =>
+      if source.targetsRoot then
+        pure ((← source.rootStateOverCompromise document outer selectedPreliminaries).map ([·]))
+      else pure none
+  | .poison _ => pure none
   | .empty => pure (some (if source.isStarredGroup then [] else
       [{ content := false, erroneous := false, relevance := .fullyRelevant }]))
   | .value environment =>

@@ -1,0 +1,379 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "KBnGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBnValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KBsValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPnValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KPsValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRb2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRr2.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KRrValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSf3.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSfValU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpGU-without-GF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpGU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpGU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpGU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpRead.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpValU-without-Cn.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpValU-without-J.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpValU-without-PinN.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpValU-without-ZOff.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "KSpValU.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

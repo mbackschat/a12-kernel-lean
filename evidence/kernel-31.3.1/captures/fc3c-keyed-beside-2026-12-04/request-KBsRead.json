@@ -1,0 +1,139 @@
+{
+ "model": "KBsRead.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 7
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "a8",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 8
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "aKey",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "aV",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "V": "v"
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "b7",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "b",
+       "N": 7
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "ab",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "b",
+       "N": 8
+      },
+      {
+       "K": "a",
+       "N": 7
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "aDup",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 7
+      },
+      {
+       "K": "a",
+       "N": 7
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  }
+ ]
+}

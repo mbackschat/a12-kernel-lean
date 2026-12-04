@@ -1,0 +1,98 @@
+{
+ "model": "KRrRead.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "a7",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "N": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "a8",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "N": 8
+     }
+    ]
+   }
+  },
+  {
+   "name": "aKey",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a"
+     }
+    ]
+   }
+  },
+  {
+   "name": "aV",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "V": "v"
+     }
+    ]
+   }
+  },
+  {
+   "name": "b7",
+   "documentInline": {
+    "P": [
+     {
+      "K": "b",
+      "N": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "ab",
+   "documentInline": {
+    "P": [
+     {
+      "K": "b",
+      "N": 8
+     },
+     {
+      "K": "a",
+      "N": 7
+     }
+    ]
+   }
+  },
+  {
+   "name": "aDup",
+   "documentInline": {
+    "P": [
+     {
+      "K": "a",
+      "N": 7
+     },
+     {
+      "K": "a",
+      "N": 7
+     }
+    ]
+   }
+  }
+ ]
+}

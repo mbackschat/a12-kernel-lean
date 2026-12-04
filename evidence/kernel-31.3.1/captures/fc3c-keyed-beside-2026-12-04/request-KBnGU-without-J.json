@@ -1,0 +1,62 @@
+{
+ "model": "KBnGU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K2": "r"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K2": "r"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forGF",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K": "a"
+     },
+     "R": [
+      {
+       "K2": "r"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K2": "r"
+      }
+     ],
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

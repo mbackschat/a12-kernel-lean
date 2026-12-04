@@ -1,0 +1,73 @@
+{
+ "model": "KBsValU-without-J.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "forJ",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 7
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "forPinN",
+   "documentInline": {
+    "P": {
+     "R": [
+      {
+       "K": "a",
+       "N": 8
+      }
+     ],
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "forCn",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K2": "n"
+     }
+    }
+   }
+  },
+  {
+   "name": "forZOff",
+   "documentInline": {
+    "P": {
+     "N": {
+      "K2": "n"
+     },
+     "Z": "z"
+    }
+   }
+  }
+ ]
+}

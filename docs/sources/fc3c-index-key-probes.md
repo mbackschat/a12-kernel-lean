@@ -677,3 +677,22 @@ Measurements this repository takes on kernel 31.3.1 through the [measurement che
 - `local`: [`IndexBesideComputationLocks`](../../A12Kernel/Reference/Dm/IndexBesideComputationLocks.lean) agrees with every row's codes and acceptance, with no Lean change.
 - `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-beside-computation-controls-2026-12-04/), rendered message text redacted; [manifest](../../evidence/kernel-31.3.1/captures/fc3c-beside-computation-controls-2026-12-04/MANIFEST.sha256) SHA-256 `d2d5e4325e3d0728a993eac26e0b3f95fe81ee1c75672ed017a417171a49bc53`.
 - `limits`: as the reader capture's; `BRootRep` and `BDepth` have no control.
+
+<a id="src-fc3c-keyed-beside"></a>
+#### On kernel 31.3.1 a keyed read of a nomination reads alike at every FC3c placement, a root's group presence passing its column's compromise, measured 2026-12-04
+
+- `producer`: as [the computations-beside capture](#src-fc3c-beside-computations)'s, at the same clock; 73 `:adapter:kernelProbe` requests of 352 rows observing `validateFull`, both engines agreeing on every row, `source.state: CLEAN`; all 73 models pass `dmtool model check`.
+- `models`: each layout holds one String-keyed nomination with fields `K`, `N` (Number) and `V`, read by the literal key `"a"`:
+  - `KSp` spells the nomination `./K` on a repeatable `R` below `P`;
+  - `KPs` reads `R` of a `repeatable siblings` pair beside a repeatable `S`, and `KPn` reads `R` of a `nested` pair holding a fixed nomination `F`, as [FC3c second nominations](#src-fc3c-second) place them;
+  - `KBs` holds `R` beside a fixed nomination `N`, and `KBn` reads the fixed nomination beside a repeatable one, a pair FC3c `second` does not list;
+  - `KRr` nominates `K` on a repeatable root `P`, and `KSf` on a non-repeatable root `P`, every rule declared in a second root `Q`.
+  - Each `…Read` reader holds `[… For "a"] == 7` and `!= 7`, field presence of both polarities and group presence of both polarities, each `And FieldNotFilled(Z)`. `KRr2` and `KRb2` read a repeatable root and a repeatable group below the root by `"a"`, `"b"` and `"c"` over duplicated and empty keys; `KSf3` reads a non-repeatable root present without its own key.
+  - Each layout carries a value control `…ValU` (`J`, `PinN`, `Cn`, `ZOff`) and a group control `…GU` (`J`, `GF`, `ZOff`), as the [depth capture](#src-fc3c-keyed-depth)'s, with one model per removal of a rule.
+- `runtime`: every placement reads as a nomination directly below the root: a match reads its row, a clean no-match reads empty, the fillable `0` under `!= 7` wherever the root holds anything, and a duplicated key leaves keyed field reads silent. A root's group presence differs:
+  - `KRr2` fires `GroupFilled(/P For "a")` over a duplicated `a` and `GroupNotFilled(/P For "c")` over a column holding a duplicate or an empty key, where `KRb2`'s same reads of a group below the root stay silent;
+  - `KSf3` fires `GroupNotFilled(/P For "a")` beside `mandatoryField` on a root holding `V` but no `K`, its keyed field reads silent.
+  - Each control rejects every row and each removal accepts its member's row, `empty` being `Cn`'s and `GU`'s `J`'s; removing `Cn` accepts nothing outside `KSp` and `KPn`, whose empty root holds nothing, `PinN` rejecting the no-match's fillable `0` elsewhere.
+- `local`: Lean disagreed on `KRrRead`'s duplicated row, firing no `GroupFilled`; `CheckedKeyedEntityExtent.rootStateOverCompromise` now reads a root's group presence past its column's compromise, predicted on `KRr2` and `KSf3` before their probes, as were `KPs` and `KPn`, and [`IndexBesideKeyedLocks`](../../A12Kernel/Reference/Dm/IndexBesideKeyedLocks.lean) agrees with every row's codes and acceptance.
+- `bytes`: [capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-beside-2026-12-04/), rendered message text redacted, every authored message its model's own; [manifest](../../evidence/kernel-31.3.1/captures/fc3c-keyed-beside-2026-12-04/MANIFEST.sha256) SHA-256 `5df173d37cc006c311ceddd05bf5c3eb521e8d89d688d06060fe4fe9bd059166`.
+- `limits`: String keys and literal keys only; rules declared in `P` or a second root; a formally invalid key, a group-list quantifier, partial validation and computation over a root are unmeasured.

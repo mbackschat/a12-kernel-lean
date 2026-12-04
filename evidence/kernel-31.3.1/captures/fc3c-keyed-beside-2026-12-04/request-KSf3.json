@@ -1,0 +1,48 @@
+{
+ "model": "KSf3.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "none",
+   "documentInline": {}
+  },
+  {
+   "name": "pV",
+   "documentInline": {
+    "P": {
+     "V": "v"
+    }
+   }
+  },
+  {
+   "name": "pVN",
+   "documentInline": {
+    "P": {
+     "V": "v",
+     "N": 7
+    }
+   }
+  },
+  {
+   "name": "a",
+   "documentInline": {
+    "P": {
+     "K": "a"
+    }
+   }
+  },
+  {
+   "name": "b",
+   "documentInline": {
+    "P": {
+     "K": "b",
+     "N": 7
+    }
+   }
+  }
+ ]
+}

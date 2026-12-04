@@ -317,7 +317,7 @@ Sources: [inbound 2026-09-27a current repetition](../docs/sources/inbound-handba
 | a matched empty cell | the kind's empty value |
 | no row carries the key, over a clean column | the kind's empty value |
 | an empty field-valued key, over a clean column | the kind's empty value, as for a key no row carries |
-| no row carries the key, over a compromised column (a duplicated key included) | UNKNOWN |
+| no row carries the key, over a compromised column (a duplicated key included) | UNKNOWN, except under a root's group presence (§4.2) |
 | a matched formally invalid cell | UNKNOWN, reporting only its own class |
 | a field-valued key that is malformed or formally invalid | UNKNOWN |
 
@@ -350,6 +350,7 @@ Sources: [M7 runtime-values adoption](../docs/sources/inbound-handbacks.md#src-m
 **Validation and computation read the same parent-scoped column (§4.1) with different strictness.**
 
 - **Validation judges per lookup.** A compromised cell *elsewhere* in the column does **not** suppress a clean match; the compromise matters only to an unresolved no-match, which then reads UNKNOWN and suppresses by the branch-scoped rule of [§3 B.4](02-logic-and-formal-errors.md#b4-suppression-is-branch-scoped-and-reaches-presence-checks).
+- **A root's keyed group presence ignores the compromise.** Over an indexed repeatable root `P`, `GroupFilled(/P For "a")` holds wherever some instance carries `a`, a duplicated `a` included, and `GroupNotFilled(/P For "c")` fires where no instance carries `c`, over a column holding a duplicate or an empty key alike. A non-repeatable root holding content but not its own key likewise fires `GroupNotFilled(/P For "a")`. Keyed field reads of the same root keep the per-lookup rule, as does every keyed read of a group below a root. Measured in full validation ([keyed reads beside nominations](../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-beside)); a group-list quantifier over a root is assumed to read alike, **unverified**, and a formally invalid key, partial validation and computation over a root are unmeasured.
 - **Computation is stricter and judges per column.** Any compromised cell — malformed, duplicated or empty — poisons every computation read of that column, even one whose key matches a clean row, so every reading computation is cleared ([§11 §5.4](09-computations.md#54-parallel-joins), [§11 §3.2](09-computations.md#32-an-invalidity-clear-poisons)). Over a clean column a matched filled cell, a matched empty cell and a no-match read as §4.1's table gives for validation, while a matched formally invalid cell and a malformed or formally invalid field-valued key poison where validation reads UNKNOWN.
 
 > **Non-normative implementation note.** Make indexed lookup phase-aware and return a `CellObservation`, with a clean no-match returning `empty`, never `unknown` or `poison`: this is the load-bearing difference from "missing ⇒ invalid", and it is why `[X For "k"] == 0` and `FieldNotFilled(X For "k")` fire on absence. Keep the two strictnesses as one explicit lookup policy over one resolved column. Keep `CurrentRepetition` a value-producing operand over a resolved group level, reading the named level's coordinate from the selected environment after `$` has chosen the captured one, give the AST no positional-select constructor, and fail closed on a missing or ambiguous repeatable binding.
