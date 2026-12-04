@@ -1,0 +1,139 @@
+{
+ "model": "QTempPos.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "noroot",
+   "documentInline": {}
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "Probe": {}
+   }
+  },
+  {
+   "name": "pdMar",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-02-00",
+     "Ref": "2024-03-01"
+    }
+   }
+  },
+  {
+   "name": "pdJanClamp",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-01-00",
+     "Ref": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "pdFebPreLeap",
+   "documentInline": {
+    "Probe": {
+     "PD": "2023-02-00",
+     "Ref": "2024-02-29"
+    }
+   }
+  },
+  {
+   "name": "pdYear",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-00-00",
+     "Ref": "2025-06-01"
+    }
+   }
+  },
+  {
+   "name": "pdEmpty",
+   "documentInline": {
+    "Probe": {
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "pdFull",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-03-15",
+     "Ref": "2024-04-15"
+    }
+   }
+  },
+  {
+   "name": "pyKnown",
+   "documentInline": {
+    "Probe": {
+     "PY": "2023-00-00",
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "pyOmitted",
+   "documentInline": {
+    "Probe": {
+     "PY": "0000-00-00",
+     "Ref": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "dtLast",
+   "documentInline": {
+    "Probe": {
+     "PD": "2024-02-00",
+     "Tm": "12:00:00",
+     "DTf": "2024-02-29T12:00:00"
+    }
+   }
+  },
+  {
+   "name": "range",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-01-01",
+     "E": "2024-01-31"
+    }
+   }
+  },
+  {
+   "name": "rangeSame",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-01-01",
+     "E": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "rangeRev",
+   "documentInline": {
+    "Probe": {
+     "S": "2024-02-01",
+     "E": "2024-01-01"
+    }
+   }
+  },
+  {
+   "name": "rangePoison",
+   "documentInline": {
+    "Probe": {
+     "A": 3,
+     "S": "2024-01-01",
+     "E": "2024-01-31"
+    }
+   }
+  }
+ ]
+}

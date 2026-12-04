@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-04-01"></a>
+### SPEC-2026-12-04-01 — `ValueAsDate` reads as its resolved day under month and year shifts and differences and in `DateTime`, and a constructed range compares with a computed one, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/05 §6.3](../spec/05-dates-and-time.md#63-valueasdate)'s Date-operand positions and [§8.4](../spec/05-dates-and-time.md#84-construction-and-equality)'s runtime construction.
+- `delta`: Adds that `AddMonths`, `AddYears`, `DifferenceInMonths` and `DifferenceInYears` admit `ValueAsDate` and read its resolved day, `AddMonths` clamping and `AddYears` correcting into a leap February as for any Date, that `DateTime` over it takes the resolved day, that an unfilled source's month and year differences read 0, that `AddHours` and `DifferenceInHours` over it draw `MVK_WRONG_DATE_FORMAT_FOR_OP`, and that `DateRange(S, E)` beside a computed range compares with its stored form, the range's rejected or poisoned attempt aborting the reader.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, [FC7d temporal positions](sources/fc1b-computation-table-probes.md#src-fc7d-temporal-positions).
+- `acceptance`: a12-dmkits' static gate gives the capture's model-check classes on its 19 one-computation models, and its interpreter agrees with `QTempPos`'s rows, under the [FC7d temporal positions request](upstream/FC7D-TEMPORAL-POSITIONS-UPSTREAM-PROPOSAL.md).
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-02-07"></a>
 ### SPEC-2026-12-02-07 — Group lists, group counts and side group operands read a keyed join's rows as fixed groups, measured on kernel 31.3.1
 

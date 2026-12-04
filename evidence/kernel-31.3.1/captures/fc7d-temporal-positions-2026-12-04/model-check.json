@@ -1,0 +1,120 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.15.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QTempPos.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SAhOp.json",
+   "valid": false,
+   "codes": [
+    "MVK_WRONG_DATE_FORMAT_FOR_OP"
+   ]
+  },
+  {
+   "model": "SAmOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SAmPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SAmtOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SAyOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SAyPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SAyPyOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SCEqCtor.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SCtorEqC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SCtorNeC.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDhOp.json",
+   "valid": false,
+   "codes": [
+    "MVK_WRONG_DATE_FORMAT_FOR_OP"
+   ]
+  },
+  {
+   "model": "SDhPre.json",
+   "valid": false,
+   "codes": [
+    "MVK_WRONG_DATE_FORMAT_FOR_OP"
+   ]
+  },
+  {
+   "model": "SDmOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDmPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDtLt.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDtOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDtPre.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDyOp.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "SDyPre.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

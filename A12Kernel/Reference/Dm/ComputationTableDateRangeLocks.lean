@@ -92,21 +92,22 @@ private def staticModels : List (String × String) := [
   ("TfVadTgt", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadTgt.json"),
   ("TfVadYear", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/TfVadYear.json")]
 
-/-- The 31.3.1 model check's codes per static model, `QTemporal`'s own check left out. -/
-private def kernelClasses : Option (List (String × List String)) := do
-  let checks ← ((Json.parse (include_str
-    "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/model-check.json")).toOption >>=
-    (·.getObjValAs? (Array Json) "checks" |>.toOption))
+/-- The 31.3.1 model check's codes per static model in `modelCheck`, the probe model `probe`'s own left out. -/
+private def kernelClassesIn (modelCheck probe : String) : Option (List (String × List String)) := do
+  let checks ← ((Json.parse modelCheck).toOption >>= (·.getObjValAs? (Array Json) "checks" |>.toOption))
   let all ← checks.toList.mapM fun check => do
     let model ← (check.getObjValAs? String "model").toOption
     let codes ← (check.getObjValAs? (Array String) "codes").toOption
     pure ((model.dropEnd 5).toString, codes.toList)
-  pure (all.filter (·.1 != "QTemporal"))
+  pure (all.filter (·.1 != probe))
+
+private def kernelClasses : Option (List (String × List String)) := kernelClassesIn (include_str
+  "../../../evidence/kernel-31.3.1/captures/fc7d-table-temporal-2026-11-24/model-check.json") "QTemporal"
 
 /-- Lean's static classes of each model's one computation, `[]` when admitted; a refusal the Kernel has no class
 for keeps its detail, so it never reads as an admission. -/
-private def leanClasses : Option (List (String × List String)) :=
-  staticModels.mapM fun (name, text) => do
+private def leanClassesOf (models : List (String × String)) : Option (List (String × List String)) :=
+  models.mapM fun (name, text) => do
     let dm ← ((parseModelJson text).bind (readModel ·)).toOption
     let language ← Language.ofCode? dm.conditionLanguage
     let computation ← dm.computations.head?
@@ -117,7 +118,7 @@ private def leanClasses : Option (List (String × List String)) :=
 /-- Every static model has the model check's classes. -/
 example : (do
     let kernel ← kernelClasses
-    let lean ← leanClasses
+    let lean ← leanClassesOf staticModels
     pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
     some (23, true) := by
   native_decide
@@ -230,6 +231,92 @@ example : omittedYear.all fun (_, c) => agreed c.model c.request c.artifact := b
 
 /-- Lean's full-validation codes agree with the Kernel's on every row. -/
 example : omittedYear.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
+/-! The [positions capture](../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/MANIFEST.sha256) reads `ValueAsDate` at
+the Date positions the temporal capture left out, and the constructor beside a computed range
+([checkpoint](../../../docs/sources/fc1b-computation-table-probes.md#src-fc7d-temporal-positions)). `QTempPos` keeps
+`QTemporal`'s probe layout and its fields `A`, `PD`, `PY`, `Ref`, `S`, `E`, `CN`, `CS`, `Dr` and `DrC`, and adds a
+Time `Tm`, a DateTime `DTf` and the computed `Am`, `AddMonths` of `PD`'s last day; `Ay`, `AddYears` of `PY`'s first;
+`Dm` and `Dy`, the month and year differences from `PD`'s first and last day to `Ref`; `Dt`, `DateTime` of `PD`'s last
+day and `Tm`; and `Sa`, `Ref` shifted by `Dm`'s difference. A table whose first alternative requires
+`ValueAsDate(PD, FirstDay) != ValueAsDate(PD, LastDay)` holds only for a month-only or year-only value:
+
+| Tables | First alternative | Its answer separates |
+|---|---|---|
+| `AmF`, `AmL` | a month shift of the first day landing on a first; of the last day landing on February 29 | the shift reads the day its argument names; `AddMonths` clamps a January 31 into a leap February |
+| `AyL` | a year shift of the last day landing on February 29 | a non-leap February's last day corrects into the leap year |
+| `AyPy` | a year shift of a year-optional value's first day equal to `Ref` | a known year resolves under a year shift |
+| `DmF`, `DyL` | month differences of 1 from the first day and 0 from the last; year differences likewise | each difference reads the day its argument names |
+| `DmE`, `DyE` | either difference over an unfilled `PD` equal to 0 | an unfilled source's difference reads 0, not UNKNOWN |
+| `DtL`, `DtEq` | `DateTime` of the last day after that of the first, then equal to `DTf` | `DateTime` takes the resolved day, not its argument's earliest completion; `DtEq` alone separates nothing, `DTf` being free |
+| `CtorEqC`, `CEqCtor`, `CtorNeC` | the constructor equal to `Dr`, on either side, and unequal to `DrC` | the constructor compares with a computed range; that range's rejected or poisoned attempt aborts the scan |
+| `CtorEqCNo` | the constructor equal to `DrC` | none alone: it never holds, `DrC` starting a day after `S` |
+| `RdAm`, `RdAy`, `RdAyE`, `RdDm`, `RdDyE`, `RdDt`, `RdDtEq`, `RdSa` | the targets read, `Dt` after `DateTime` of the first day, then equal to `DTf` | each operation computes its value, an omitted year nothing and an unfilled source's difference 0 |
+
+Beside it, 19 one-computation models place each read in a precondition or an operation; the 31.3.1 model check
+admits every one but the sub-day ones, `AddHours` and `DifferenceInHours` over the resolved day drawing
+`MVK_WRONG_DATE_FORMAT_FOR_OP`. -/
+
+private def positionModels : List (String × String) := [
+  ("SAhOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAhOp.json"),
+  ("SAmOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAmOp.json"),
+  ("SAmPre", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAmPre.json"),
+  ("SAmtOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAmtOp.json"),
+  ("SAyOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAyOp.json"),
+  ("SAyPre", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAyPre.json"),
+  ("SAyPyOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SAyPyOp.json"),
+  ("SCEqCtor", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SCEqCtor.json"),
+  ("SCtorEqC", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SCtorEqC.json"),
+  ("SCtorNeC", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SCtorNeC.json"),
+  ("SDhOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDhOp.json"),
+  ("SDhPre", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDhPre.json"),
+  ("SDmOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDmOp.json"),
+  ("SDmPre", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDmPre.json"),
+  ("SDtLt", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDtLt.json"),
+  ("SDtOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDtOp.json"),
+  ("SDtPre", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDtPre.json"),
+  ("SDyOp", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDyOp.json"),
+  ("SDyPre", include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/SDyPre.json")]
+
+/-- Every positions model has the model check's classes. -/
+example : (do
+    let kernel ← kernelClassesIn (include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/model-check.json") "QTempPos"
+    let lean ← leanClassesOf positionModels
+    pure (kernel.length, (kernel.zip lean).all fun ((k, kc), (l, lc)) => k == l && kc == lc)) =
+    some (19, true) := by
+  native_decide
+
+private def positionTables : List String := ["AmF", "AmL", "AyL", "AyPy", "DmF", "DyL", "DmE", "DyE", "DtL", "CtorEqC", "CEqCtor", "CtorNeC", "CtorEqCNo", "RdAm", "RdAy", "RdAyE", "RdDm", "RdDyE", "RdDt", "RdSa", "DtEq", "RdDtEq"]
+
+private def positions : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/QTempPos.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/request-QTempPos.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc7d-temporal-positions-2026-12-04/artifact-QTempPos.json" }
+
+/-- `QTempPos` agrees with the Kernel on every row, every target following its scan. Over the whole searched domain:
+`CtorEqCNo`'s first alternative never holds; only a reversed construction, rejected at `Dr` and `DrC`, and `CN`'s
+poison at `A` 3 through `DrC` abort. -/
+example : (do
+    let all ← agreedOutcomes positions.model positions.request positions.artifact
+    let answers ← positionTables.mapM (answersOver all ·)
+    let follows ← (positionTables.map (followsScanOver all ·)).mapM id
+    pure (answers, follows.all id)) == some ([
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false true,
+    answer true [true, true] true false true, answer true [true, true] true false true,
+    answer true [false, true] false false true, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false,
+    answer true [true, true] true false false, answer true [true, true] true false false], true) := by
+  native_decide
+
+/-- Lean's full-validation codes agree with the Kernel's on every positions row. -/
+example : (codeRows positions).any (·.all fun (_, kernel, lean) => kernel == lean) := by
   native_decide
 
 end A12Kernel.Dm.ComputationTableDateRangeLocks
