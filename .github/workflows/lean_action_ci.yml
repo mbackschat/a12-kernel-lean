@@ -27,3 +27,28 @@ jobs:
         run: lake exe checkReferenceProcess
       - name: Check bounded process boundary
         run: lake exe checkBoundedProcess
+
+  # The performance guards of every Tier 1 gate (CLAUDE.md, performance rule), run here so they do not wait
+  # for a quiet local machine. The budget reads per-module build times, so this job builds without the
+  # cache: a restored build replays its modules and would pass the budget without measuring any.
+  guards:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+      - name: Build, saving the log
+        run: lake build 2>&1 | tee build.log
+      - name: Replay retained kernel evidence, saving the log
+        run: lake test 2>&1 | tee test.log
+      - name: Check the lock build budget
+        run: |
+          ./scripts/check-build-budget.sh build.log
+          ./scripts/check-build-budget.sh test.log
+      - name: Check the scaling guard
+        run: ./scripts/check-scaling.sh

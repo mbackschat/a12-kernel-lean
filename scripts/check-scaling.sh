@@ -13,8 +13,8 @@ set -euo pipefail
 # Arguments, when given, are the sizes to run; the default is the guard's own.
 
 cd "$(dirname "$0")/.."
-log="$(mktemp -t check-scaling-build)"
-replayed="$(mktemp -t check-scaling-replay)"
+log="$(mktemp "${TMPDIR:-/tmp}/check-scaling-build.XXXXXX")"
+replayed="$(mktemp "${TMPDIR:-/tmp}/check-scaling-replay.XXXXXX")"
 trap 'rm -f "$log" "$replayed"' EXIT
 if ! nice -n 15 lake build checkScaling a12-kernel-replay >"$log" 2>&1; then
   cat "$log"
