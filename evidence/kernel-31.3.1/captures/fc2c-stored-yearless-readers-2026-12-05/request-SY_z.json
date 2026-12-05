@@ -1,0 +1,81 @@
+{
+ "model": "SY_z.json",
+ "clock": "2026-12-05T12:00:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "dup",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Month2": "07",
+     "G": [
+      {
+       "M": "06",
+       "K": 1
+      },
+      {
+       "M": "06",
+       "K": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "distinct",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Month2": "07",
+     "G": [
+      {
+       "M": "06",
+       "K": 1
+      },
+      {
+       "M": "08",
+       "K": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "seeded",
+   "documentInline": {
+    "P": {
+     "Month": "06",
+     "Month2": "07",
+     "G": [
+      {
+       "M": "06",
+       "K": 1
+      },
+      {
+       "M": "08",
+       "K": 2
+      }
+     ],
+     "DcopyM": "01",
+     "DmaxG": "01",
+     "DminG": "01",
+     "DffG": "01",
+     "NndvG": "42",
+     "NhavCmp": "42",
+     "NhavOp": "42"
+    }
+   }
+  },
+  {
+   "name": "empty",
+   "documentInline": {
+    "P": {}
+   }
+  }
+ ]
+}

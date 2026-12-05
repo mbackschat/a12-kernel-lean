@@ -1,0 +1,1933 @@
+{
+  "schemaVersion" : 1,
+  "producer" : {
+    "dmtoolVersion" : "0.15.0",
+    "kernel" : {
+      "builtAgainst" : "31.3.1",
+      "runtime" : "31.3.1"
+    },
+    "source" : {
+      "revision" : "505683610a0c57711fe59fb6ca70d315e6a2f2a1",
+      "state" : "CLEAN"
+    }
+  },
+  "request" : {
+    "model" : "SY_big.json",
+    "locale" : "en_US",
+    "clock" : "2026-12-05T12:00:00.700Z"
+  },
+  "rows" : [
+    {
+      "name" : "dup",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RcmpM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RffG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RfilM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavCmp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavFil",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/M"
+              ]
+            },
+            {
+              "code" : "RhavOp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K"
+              ]
+            },
+            {
+              "code" : "RmaxG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RminG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RndvG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RrepG",
+              "field" : "P/G/M",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/G/M",
+                "P/G[2]/M"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RrepG",
+              "field" : "P/G[2]/M",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/G/M",
+                "P/G[2]/M"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RuniqG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DcopyM",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DcopyM"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DffG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DffG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DmaxG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DmaxG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DminG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DminG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NhavCmp",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NhavCmp"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NndvG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NndvG"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RcmpM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RffG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RfilM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavCmp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavFil",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/M"
+              ]
+            },
+            {
+              "code" : "RhavOp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K"
+              ]
+            },
+            {
+              "code" : "RmaxG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RminG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RndvG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RrepG",
+              "field" : "P/G/M",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/G/M",
+                "P/G[2]/M"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RrepG",
+              "field" : "P/G[2]/M",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/G/M",
+                "P/G[2]/M"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RuniqG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DcopyM",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DcopyM"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DffG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DffG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DmaxG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DmaxG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DminG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DminG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NhavCmp",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NhavCmp"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NndvG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NndvG"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "distinct",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "RcmpM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RffG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RfilM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavCmp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavFil",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/M"
+              ]
+            },
+            {
+              "code" : "RhavOp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K"
+              ]
+            },
+            {
+              "code" : "RmaxG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RminG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RndvG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DcopyM",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DcopyM"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DffG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DffG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DmaxG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DmaxG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DminG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DminG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NhavCmp",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NhavCmp"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NndvG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NndvG"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "RcmpM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RffG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RfilM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavCmp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavFil",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/M"
+              ]
+            },
+            {
+              "code" : "RhavOp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K"
+              ]
+            },
+            {
+              "code" : "RmaxG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RminG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RndvG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DcopyM",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DcopyM"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DffG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DffG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DmaxG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DmaxG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DminG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DminG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NhavCmp",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NhavCmp"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NndvG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NndvG"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "seeded",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [
+            {
+              "code" : "CcopyM",
+              "field" : "P/DcopyM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "CffG",
+              "field" : "P/DffG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ChavCmp",
+              "field" : "P/NhavCmp",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ChavOp",
+              "field" : "P/NhavOp",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/NhavOp"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/NhavOp"
+              ]
+            },
+            {
+              "code" : "CmaxG",
+              "field" : "P/DmaxG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "CminG",
+              "field" : "P/DminG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "CndvG",
+              "field" : "P/NndvG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RcmpM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RffG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RfilM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavCmp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavFil",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/M"
+              ]
+            },
+            {
+              "code" : "RhavOp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K"
+              ]
+            },
+            {
+              "code" : "RmaxG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RminG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RndvG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/DcopyM",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/DffG",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/DmaxG",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/DminG",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/NhavCmp",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P/NndvG",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DcopyM",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DcopyM"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DffG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DffG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DmaxG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DmaxG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DminG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DminG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NhavCmp",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NhavCmp"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NndvG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NndvG"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [
+            {
+              "code" : "CcopyM",
+              "field" : "P/DcopyM",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "CffG",
+              "field" : "P/DffG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ChavCmp",
+              "field" : "P/NhavCmp",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "ChavOp",
+              "field" : "P/NhavOp",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/NhavOp"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/NhavOp"
+              ]
+            },
+            {
+              "code" : "CmaxG",
+              "field" : "P/DmaxG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "CminG",
+              "field" : "P/DminG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "CndvG",
+              "field" : "P/NndvG",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RcmpM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RffG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RfilM",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "P/Month"
+              ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavCmp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RhavFil",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/M"
+              ]
+            },
+            {
+              "code" : "RhavOp",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "OMISSION_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [
+                "/P[1]/G[0]/K",
+                "/P[1]/G[0]/M",
+                "P/Month"
+              ],
+              "fillToFix" : [
+                "/P[1]/G[0]/K"
+              ]
+            },
+            {
+              "code" : "RmaxG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RminG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            },
+            {
+              "code" : "RndvG",
+              "field" : "P/Month",
+              "severity" : "ERROR",
+              "type" : "VALUE_ERROR",
+              "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+              "referenced" : [ ],
+              "fillToFix" : [ ]
+            }
+          ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/DcopyM",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/DffG",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/DmaxG",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/DminG",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/NhavCmp",
+                "cleared" : true,
+                "errored" : false
+              },
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "2"
+              },
+              {
+                "field" : "P/NndvG",
+                "cleared" : true,
+                "errored" : false
+              }
+            ],
+            "formalErrorsInOperands" : [
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DcopyM",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DcopyM"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DffG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DffG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DmaxG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DmaxG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/DminG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/DminG"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NhavCmp",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NhavCmp"
+                ],
+                "fillToFix" : [ ]
+              },
+              {
+                "code" : "berechnungsWertFehler",
+                "field" : "P/NndvG",
+                "severity" : "ERROR",
+                "type" : "VALUE_ERROR",
+                "message" : "[redacted: Kernel message text, EUPL localisation resource]",
+                "referenced" : [
+                  "P/NndvG"
+                ],
+                "fillToFix" : [ ]
+              }
+            ]
+          },
+          "evaluationRaises" : [
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            },
+            {
+              "observation" : "validateFull",
+              "origin" : "kernel",
+              "chain" : [
+                {
+                  "type" : "java.time.format.DateTimeParseException",
+                  "message" : "[redacted: Kernel message text, EUPL localisation resource]"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name" : "empty",
+      "enginesAgree" : true,
+      "engines" : [
+        {
+          "engine" : "kernel-groovy-dynamic",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NhavCmp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NndvG",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        },
+        {
+          "engine" : "kernel-java-static",
+          "messages" : [ ],
+          "computations" : {
+            "outcomes" : [
+              {
+                "field" : "P/NhavCmp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NhavOp",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              },
+              {
+                "field" : "P/NndvG",
+                "cleared" : false,
+                "errored" : false,
+                "value" : "0"
+              }
+            ],
+            "formalErrorsInOperands" : [ ]
+          }
+        }
+      ]
+    }
+  ]
+}

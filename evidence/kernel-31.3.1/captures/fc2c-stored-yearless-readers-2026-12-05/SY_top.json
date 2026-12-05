@@ -1,0 +1,529 @@
+{
+ "header": {
+  "id": "SY_top",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "SY_top",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false,
+   "baseYear": "292278994"
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "UTC",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Month",
+        "name": "Month",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Month2",
+        "name": "Month2",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Group",
+        "id": "/P/G",
+        "name": "G",
+        "Group": {
+         "repeatability": 5,
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/P/G/M",
+           "name": "M",
+           "Field": {
+            "fieldType": {
+             "type": "DateType",
+             "DateType": {
+              "format": "MM"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/P/G/K",
+           "name": "K",
+           "Field": {
+            "fieldType": {
+             "type": "NumberType",
+             "NumberType": {
+              "maxFractionalDigits": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DcopyM",
+        "name": "DcopyM",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DmaxG",
+        "name": "DmaxG",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DminG",
+        "name": "DminG",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/DffG",
+        "name": "DffG",
+        "Field": {
+         "fieldType": {
+          "type": "DateType",
+          "DateType": {
+           "format": "MM"
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NndvG",
+        "name": "NndvG",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NhavCmp",
+        "name": "NhavCmp",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/NhavOp",
+        "name": "NhavOp",
+        "Field": {
+         "fieldType": {
+          "type": "NumberType",
+          "NumberType": {
+           "maxFractionalDigits": 0
+          }
+         }
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CcopyM",
+        "name": "CcopyM",
+        "Computation": {
+         "computedFieldRelPath": "../DcopyM",
+         "computationAlternatives": [
+          {
+           "operation": "[Month]"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CcopyM"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CmaxG",
+        "name": "CmaxG",
+        "Computation": {
+         "computedFieldRelPath": "../DmaxG",
+         "computationAlternatives": [
+          {
+           "operation": "MaxValue(G*/M)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CmaxG"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CminG",
+        "name": "CminG",
+        "Computation": {
+         "computedFieldRelPath": "../DminG",
+         "computationAlternatives": [
+          {
+           "operation": "MinValue(G*/M)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CminG"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CffG",
+        "name": "CffG",
+        "Computation": {
+         "computedFieldRelPath": "../DffG",
+         "computationAlternatives": [
+          {
+           "operation": "FirstFilledValue(G*/M)"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CffG"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/CndvG",
+        "name": "CndvG",
+        "Computation": {
+         "computedFieldRelPath": "../NndvG",
+         "computationAlternatives": [
+          {
+           "operation": "NumberOfDifferentValues(G*/M)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "CndvG"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/ChavCmp",
+        "name": "ChavCmp",
+        "Computation": {
+         "computedFieldRelPath": "../NhavCmp",
+         "computationAlternatives": [
+          {
+           "operation": "NumberOfFilledFields(G*/K Having [G/M] == [Month2])",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ChavCmp"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Computation",
+        "id": "/P/ChavOp",
+        "name": "ChavOp",
+        "Computation": {
+         "computedFieldRelPath": "../NhavOp",
+         "computationAlternatives": [
+          {
+           "operation": "NumberOfFilledFields(G*/M Having [G/K] > 0)",
+           "toleranceRangeOp": "DiffersWithToleranceRange1"
+          }
+         ],
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "ChavOp"
+          }
+         ],
+         "roundingMode": "Exact"
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RcmpM",
+        "name": "RcmpM",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RcmpM",
+         "errorCondition": "[Month] < [Month2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RcmpM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RfilM",
+        "name": "RfilM",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RfilM",
+         "errorCondition": "FieldFilled(Month)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RfilM"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RuniqG",
+        "name": "RuniqG",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RuniqG",
+         "errorCondition": "FieldFilled(Month) And FieldValuesNotUnique(G*/M)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RuniqG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RrepG",
+        "name": "RrepG",
+        "Rule": {
+         "errorEntityRelPath": "../G/M",
+         "errorCode": "RrepG",
+         "errorCondition": "RepetitionNotUnique(/P/G/M)",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RrepG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RndvG",
+        "name": "RndvG",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RndvG",
+         "errorCondition": "FieldFilled(Month) And NumberOfDifferentValues(G*/M) > 1",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RndvG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RmaxG",
+        "name": "RmaxG",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RmaxG",
+         "errorCondition": "FieldFilled(Month) And MaxValue(G*/M) > [Month2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RmaxG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RminG",
+        "name": "RminG",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RminG",
+         "errorCondition": "FieldFilled(Month) And MinValue(G*/M) < [Month2]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RminG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RffG",
+        "name": "RffG",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RffG",
+         "errorCondition": "FirstFilledValue(G*/M) == [Month]",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RffG"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RhavCmp",
+        "name": "RhavCmp",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RhavCmp",
+         "errorCondition": "FieldFilled(Month) And NumberOfFilledFields(G*/K Having [G/M] == [Month2]) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RhavCmp"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RhavFil",
+        "name": "RhavFil",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RhavFil",
+         "errorCondition": "FieldFilled(Month) And NumberOfFilledFields(G*/K Having FieldFilled(G/M)) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RhavFil"
+          }
+         ]
+        }
+       },
+       {
+        "type": "Rule",
+        "id": "/P/RhavOp",
+        "name": "RhavOp",
+        "Rule": {
+         "errorEntityRelPath": "../Month",
+         "errorCode": "RhavOp",
+         "errorCondition": "FieldFilled(Month) And NumberOfFilledFields(G*/M Having [G/K] > 0) > 0",
+         "severity": "ERROR",
+         "errorMessage": [
+          {
+           "locale": "en_US",
+           "text": "RhavOp"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

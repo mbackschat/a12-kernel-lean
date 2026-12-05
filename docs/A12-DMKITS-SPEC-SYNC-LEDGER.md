@@ -37,6 +37,18 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 
 ## Current queue
 
+<a id="spec-2026-12-05-01"></a>
+### SPEC-2026-12-05-01 — A faulting stored month faults only the readers that complete it, measured on kernel 31.3.1
+
+- `status`: pending
+- `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year), the paragraph on which readers complete a cell, after the paragraph on such a cell staying admitted and filled.
+- `delta`: Narrows [SPEC-2026-11-14-06](#spec-2026-11-14-06)'s completion fault to the readers that complete the cell. `FieldValuesNotUnique` and `RepetitionNotUnique` compare a faulting `MM` Date's stored text and never fault. `MinValue`, `MaxValue` and `NumberOfDifferentValues` complete every cell, and `FirstFilledValue` only its result. A `Having` comparison faults at a faulting row, while `Having` presence and a filtered count read the cell as filled.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [stored yearless readers checkpoint](sources/kernel-31-calibration-probes.md#src-fc2c-stored-yearless-readers), models `SY_z`, `SY_big` and `SY_top` beside the control `SY_ctl`.
+- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows, or records per row why its account differs, under the request that admits `baseYear.storedYearless`; until then that refusal stands and this entry gates no Q2 answer.
+- `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
+- `reviewed a12-dmkits revision`: none yet.
+- `disposition`: open.
+
 <a id="spec-2026-12-04-05"></a>
 ### SPEC-2026-12-04-05 — A fixed nomination at a declared slot without a row reads a clean no-match, measured on kernel 31.3.1
 

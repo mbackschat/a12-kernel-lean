@@ -841,5 +841,38 @@ example : firstDay.all (fun c => ComputeCapture.agreed c.model c.request c.artif
     (SampleAcceptanceCapture.agreed c.model c.request c.artifact).isSome) = true := by
   native_decide
 
+private def storedYearless : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/SY_ctl.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/request-SY_ctl.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/artifact-SY_ctl.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/SY_z.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/request-SY_z.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/artifact-SY_z.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/SY_big.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/request-SY_big.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/artifact-SY_big.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/SY_top.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/request-SY_top.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/artifact-SY_top.json" }]
+
+/-- The [stored yearless readers capture](../../../evidence/kernel-31.3.1/captures/fc2c-stored-yearless-readers-2026-12-05/MANIFEST.sha256)
+reads a stored `MM` Date and a repeatable group's `MM` cells through uniqueness, extremum, first-filled,
+distinct-count and `Having` readers at the Base Years 2000, 0, 1000000000 and 292278994. Lean agrees on
+every row it represents: the control, every `empty` row, and the rows under 292278994 whose months all
+complete. It refuses every row holding a month whose completion is unreached, `mixed`, `mixedRev` and
+`bothLate` included, where the Kernel faults some readers and not others; SG6 owns that cell. -/
+example : (storedYearless.mapM carrierRows ==
+    some [
+      [("dup", some true, true, some true), ("distinct", some true, true, some true),
+        ("seeded", some true, true, some true), ("empty", some true, true, some true)],
+      [("dup", none, false, none), ("distinct", none, false, none),
+        ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("dup", none, false, none), ("distinct", none, false, none),
+        ("seeded", none, false, none), ("empty", some true, true, some true)],
+      [("dup", some true, true, some true), ("distinct", some true, true, some true),
+        ("seeded", some true, true, some true), ("empty", some true, true, some true),
+        ("mixed", none, false, none), ("mixedRev", none, false, none), ("bothLate", none, false, none)]]) = true := by
+  native_decide
+
 end A12Kernel.Dm.TemporalDomainLocks
 
