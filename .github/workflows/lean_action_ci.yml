@@ -16,13 +16,12 @@ jobs:
           fetch-depth: 2
       - uses: leanprover/lean-action@v1
         # Uses the pinned toolchain (lean-toolchain) and runs `lake build`, which also
-        # elaborates the #eval / example smoke checks.
+        # elaborates the #eval / example smoke checks, then `lake test`, which replays the
+        # retained kernel evidence: its auto-configuration finds the test driver.
       - name: Exercise Lean source-hygiene guard
         run: ./scripts/test-check-lean-source-hygiene.sh
       - name: Audit trust and published README statistics
         run: ./scripts/prepare-github-publish.sh --check
-      - name: Replay retained kernel evidence
-        run: lake test
       - name: Check reference process contract
         run: lake exe checkReferenceProcess
       - name: Check bounded process boundary

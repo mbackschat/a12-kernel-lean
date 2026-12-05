@@ -165,9 +165,8 @@ Each SG family's full-coverage owner in the programme. The former K and consumer
 <a id="build-audit-deferrals"></a>
 ## Deferred build work
 
-These wait on their named triggers and do not interrupt the programme. B01–B03 come from the owner-approved build audit of 2026-10-22.
+These wait on their named triggers and do not interrupt the programme. B02 and B03 come from the owner-approved build audit of 2026-10-22.
 
-- [ ] **B01 — single CI evidence replay.** With the next change that touches [the CI workflow](../.github/workflows/lean_action_ci.yml), delete its explicit `lake test` step: lean-action's auto-configuration already runs `lake test`.
 - [ ] **B02 — vocabulary distinctness cost.** When `KernelStaticDiagnostic` passes about 350 classes or [its laws module](../A12Kernel/Proofs/StaticDiagnostic.lean) peaks above about 2.5 GiB, move the distinctness check to the conformance lane as a `native_decide` lock. Nothing consumes it as a theorem. That module's comment records why the cheaper kernel routes measured slower.
 - [ ] **B03 — line budget and comments.** If WHY-comments are cut to keep a module under the 800-line review target, count only code lines for that target and keep the 1,200-line ceiling on all nonblank lines.
 - [ ] **B04 — presence-polarity owner.** The presence-polarity classification is written twice, in `omissionLeafPointers` and `ParallelFieldReference.reads`, which agreed when last compared; extract one owner as its own change when either changes.
