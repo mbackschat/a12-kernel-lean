@@ -8,7 +8,7 @@ The owner, as a12-dmkits' owner, widens Q3's `model analyze-computations` to a t
 
 Q3 now refuses such a model as a whole under `indexRoles`, with no detail, as FC3c second index nominations' `refused` states; that refusal retires for a pair of two String or two Enumeration keys, as the contract's `pair` states, the model's authored rules constraining nothing and a keyed read keeping `indexRoles`.
 
-Once the model is admitted, read at a12-dmkits `98c2c3e47`, not executed, Q3 refuses each such target under `computationConstruct` with the detail `<target>: outside-row read <path>`; that refusal retires for the reads the contract's `joins` admits, and every other unstarred read of another repeatable scope keeps it, as the contract's `refused` lists, a `$`-marked partner read in a filter or term and a table mixing a partner-reading declaration with one reading none among them. A computation beside the pair stays refused in Q1 and Q2 under `indexRoles`. A shape the Kernel model check refuses keeps that refusal. Every other refusal stays as Q3 draws it after the requests the starting revision lands.
+Once the model is admitted, Q3 refuses each such target under `computationConstruct`; that refusal retires for the reads the contract's `joins` admits, and every other unstarred read of another repeatable scope keeps it, as the contract's `refused` lists, a `$`-marked partner read in a filter or term and a table mixing a partner-reading declaration with one reading none among them. This request pins the refusal class of a target that stays refused, not its detail: the detail is as Q3 writes it, and the handback lists it for each still-refused target its tests exercise. A computation beside the pair stays refused in Q1 and Q2 under `indexRoles`. A shape the Kernel model check refuses keeps that refusal. Every other refusal stays as Q3 draws it after the requests the starting revision lands.
 
 The work starts from a revision that lands FC3c's `second` and first `joins` requests, as a12-dmkits `67a76aad05b6d7bf364b5cfaa24b104725f61594` does, and every Q3 request sent before this one. Q3's five questions, the scan account, the derived-model replay and the result's layout stay unchanged in meaning.
 
@@ -81,6 +81,7 @@ The handback names the committed a12-dmkits revision and the one command that ru
 - per control target, each answer and its witness;
 - the mutation kill table, and the encoding tests of the survivors;
 - the list of constructs refused for want of interpreter support;
+- per still-refused target its tests exercise, its refusal class and detail;
 - any semantic disagreement, as an a12-dmkits finding with its kernel measurement, which this repository records as inbound provenance rather than as another outbound entry.
 
 ## Excluded
