@@ -29,15 +29,14 @@ In short, the pointers deciding where this is shorter:
 ## Responsibilities
 
 - **a12-dmkits** encodes the index's generated checks and each admitted keyed read over the call's set under spec/10 §5.5; how it represents them is its choice. Where its interpreter's account differs from the captures, the interpreter is corrected, and every runner's interpreter pin moves to the corrected revision, which the handback names.
-- **Admission.** `partialOutsideFragment` stays for every model and rule the contract's `refused` keeps, with its current detail but for the contract's `index detail`; no token is added. A call is newly admitted exactly when its model's index and keyed reads are those the contract's `admitted` lists and the rest is in FC10's `fragment` and FC10b `extents`' `operands`.
+- **Admission.** `partialOutsideFragment` stays for every model and rule the contract's `refused` keeps, with its current detail, the contract's `index detail` included; no token is added. A call is newly admitted exactly when its model's index and keyed reads are those the contract's `admitted` lists and the rest is in FC10's `fragment` and FC10b `extents`' `operands`.
 - **Profile and bytes.** `test-data-v35` replaces `test-data-v34`, which retires, and `test-data-v35-with-smt2` replaces `test-data-v34-with-smt2`. Should another request take this number first, this request takes the next free number as the contract's `numbering` states: every `test-data-v34` in this file, the comparison base in `unchanged` included, then reads the profile this one builds on, and every `test-data-v35` the next free number.
   - `changed`: results change only in these places:
     - the `profile`, which reads `test-data-v35`;
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
-    - every partial call over a newly admitted model, which `test-data-v34` refuses under `partialOutsideFragment`, now answered, or answered by the first refusal later in the order;
-    - the `field` detail of an index refusal over a path-spelled nomination, as the contract's `index detail` states.
+    - every partial call over a newly admitted model, which `test-data-v34` refuses under `partialOutsideFragment`, now answered, or answered by the first refusal later in the order.
 
     Q3's results, and Q1's other than those the last two bullets change, change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v34` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
@@ -84,7 +83,7 @@ Relevant sets are written in `--relevant`'s spelling, as [FC10](../MODEL-ANALYSI
    - a key looked up among uncovered index cells, and a generated check fired at an uncovered key, each judged by gate 3's keyed-remaining and touched-row rows;
    - `GroupFilled` of the keyed group requiring its fields' coverage beside the key column;
    - another capacity or target kind, and several keyed reads in one rule;
-   - every shape the contract's `refused` keeps, each with its detail, the `index detail` among them, and a later refusal now answering one.
+   - every shape the contract's `refused` keeps, each with its detail, the unchanged `index detail` among them, and a later refusal now answering one.
 
 ## Handback
 

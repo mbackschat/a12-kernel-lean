@@ -50,15 +50,15 @@ In short, the contract deciding where this is shorter:
    | `KDRGU`, `KDDGU`, `KDFGU` | `J`, `GF`, `ZOff` |
    | `KDRQU`, `KDDQU`, `KDFQU` | `J`, `PinQ`, `PinN`, `ZOff` |
 
-   The nomination is `/P/C/R` in `KDR*`, `/P/C/D/R` in `KDD*` and the fixed `/P/C/F` in `KDF*`. Each rule but `ZOff` ends `And FieldNotFilled(Z)`, and `ZOff` forbids `Z`. `J` reads the nomination keyed `"a"`, `[G/N For "a"] == 7`, declared in `P`, or in `G` for `InGU`; `PinN` forbids any other value there, which a no-match's `0` also meets, and `Cn` asks it filled, so only a root holding nothing escapes them. `GU`'s `J` is `GroupNotFilled(G For "a")` and `GF` its opposite. `QU`'s `J` keys by `Q`, and `PinQ` asks `Q` filled as `a`.
+   The nomination is `/P/C/R` in `KDR*`, `/P/C/D/R` in `KDD*` and the fixed `/P/C/F` in `KDF*`. Each rule but `ZOff` ends `And FieldNotFilled(Z)`, and `ZOff` forbids `Z`. `J` reads the nomination keyed `"a"`, `[G/N For "a"] == 7`, declared in `P`, or in `G` for `InGU`; `PinN` forbids any other value there, which a no-match's `0` also meets, and `Cn` asks it filled, so a root holding nothing escapes `J` and `PinN` but fires `Cn`. `GU`'s `J` is `GroupNotFilled(G For "a")` and `GF` its opposite. `QU`'s `J` keys by `Q`, and `PinQ` asks `Q` filled as `a`.
 
    Each single removal of a rule accepts a document, as the capture's `-without-` models measure, so each rule is necessary, and every removal passes the model check, while removing the index declaration fails it, as the capture's `model-check.json` records.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
 3. **Evaluation.** Read these 369 rows from this repository at the pinned revision: every request of the [depth capture](../../evidence/kernel-31.3.1/captures/fc3c-keyed-depth-2026-12-02/), each at its own clock. On each row the interpreter's messages equal the Kernel's in code, multiplicity, referenced fields and the message's `field` address, compared in the capture's notation.
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a keyed read of a nomination below fixed groups still refused: killed by the twelve controls.
-   - Encoding: the nomination's path resolved one level short, or a fixed group on the chain read as absent: killed by `ValU`, `GU` and `QU` of each placement, whose witnesses select through the chain.
-   - Encoding: a keyed read in a rule declared in `G` scoped to no row: killed by `KDRInGU`, `KDDInGU` and `KDFInGU`.
+   - Encoding: the nomination's path resolved one level short, or a fixed group on the chain read as absent: killed by `ValU`, `GU` and `QU` of each placement, whose minimal explanation then shrinks or which then answer `verifiedSat`.
+   - Encoding: a keyed read in a rule declared in `G` evaluated with no row of `G` bound: killed by `KDRInGU`, `KDDInGU` and `KDFInGU`.
    - Encoding: a field key read as selecting no row: killed by `KDRQU`, `KDDQU` and `KDFQU`.
    - Explanation's constraint classification: the index declaration classified as removable: killed by the twelve controls' explanations, each of which lists it as fixed by admission.
 

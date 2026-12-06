@@ -91,7 +91,6 @@ In short, the contract deciding where this is shorter:
    - Admission: a joining rule reading a field outside the pair still refused: killed by `JOCU`, `JONWU`, `JONKU` and `JOCEqU`.
    - Encoding: an Enumeration or Boolean `==` never firing on a matched pair: killed by `JLEnEqU` and `JLBoEqU`, which then answer `verifiedSat`.
    - Encoding: an Enumeration `!=` never firing on a matched pair: killed by `JLEnNeU`.
-   - Encoding: Dates ordered by anything but their day: killed by `JLDaLtU`.
    - Encoding: an unmatched partner's `Length` not reading `0`: killed by `JLLenU`.
    - Encoding: the value list read on the error side's field: killed by `JLListU`.
    - Encoding: Confirm, custom or String-beside-custom keys never paired: killed by `JKConfU`, `JKCustU` and `JKStrCustU` respectively.
@@ -100,7 +99,7 @@ In short, the contract deciding where this is shorter:
    - Explanation's constraint classification: a joined index declaration classified as removable: killed by the seventeen controls' explanations, each of which lists both as fixed by admission.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
-   - every model the contract's `measured` leaves assumed; a leaf firing against an empty or unmatched operand where it must not, which no contradiction control forces; a `false` Boolean read as unfilled; a custom key its validator rejects pairing; two keys of different temporal kinds paired by the day they name rather than their text; and an unread further nomination joined into the pair, whose keys then add only unmatched visits that no control's rule fires on;
+   - every model the contract's `measured` leaves assumed; a leaf firing against an empty or unmatched operand where it must not, which no contradiction control forces; a `false` Boolean read as unfilled; a custom key its validator rejects pairing; two keys of different temporal kinds paired by the day they name rather than their text; Dates ordered by their text or day of month rather than their day, which `JLDaLtU`'s two `yyyy-MM-dd` dates one day apart in one month cannot separate; and an unread further nomination joined into the pair, whose keys then add only unmatched visits that no control's rule fires on;
    - the refusals of other leaves in a rule across a pair, of Q3 over a joining rule, the partial refusal a new model now draws and a later refusal now answering one: the handback names each admission test with a refused and an admitted input;
    - Q1's reading of a new model, and field and entity fillability over one, which no gate here answers.
 
