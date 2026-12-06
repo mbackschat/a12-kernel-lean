@@ -58,7 +58,7 @@ In short, the contract deciding where this is shorter:
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding, its admission or its explanation and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a keyed read of a nomination below fixed groups still refused: killed by the twelve controls.
    - Encoding: the nomination's path resolved one level short, or a fixed group on the chain read as absent: killed by `ValU`, `GU` and `QU` of each placement, whose minimal explanation then shrinks or which then answer `verifiedSat`.
-   - Encoding: a keyed read in a rule declared in `G` evaluated with no row of `G` bound: killed by `KDRInGU`, `KDDInGU` and `KDFInGU`.
+   - Encoding: a keyed read in a rule declared in `G` instantiated for no row of `G`, so that it never fires, which then answers `verifiedSat`: killed by `KDRInGU`, `KDDInGU` and `KDFInGU`.
    - Encoding: a field key read as selecting no row: killed by `KDRQU`, `KDDQU` and `KDFQU`.
    - Explanation's constraint classification: the index declaration classified as removable: killed by the twelve controls' explanations, each of which lists it as fixed by admission.
 
