@@ -2,6 +2,14 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-07f"></a>
+## Accepted the 2026-12-07 batch D handback: FC3c `parent joins`, `step spellings` and `partner joins` land `test-data-v52` to `test-data-v54` as one profile
+
+- `source`: Peer handbacks `a12-dmkits-agent-20261207T184522Z-batch-d-v52-v53-handback`, for the v52 and v53 member gates, and `a12-dmkits-agent-20261207T200219Z-batch-d-v54-exit`, with its evidence archive, SHA-256 `9936ce80bf158f3c20a90372b4b23f68eb9c1101b58eada915f2fc8539408e99`, 646 of 646 members verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: the landing is `8ad1779ccbde09cbb37bc2fab90efa831b6ddc73`; its descendant `ab39db241cfedd3e2295c791b6669af842e1c8aa` changes one admission test only. The pin is a12-kernel-lean `fc3066ad043fea16f827100fb444b6a1904b9f36`.
+- `gates`: [FC3c joins declared in the pair's parent](../MODEL-ANALYSIS-CONTRACT.md#fc3c-parent-joins)' `PFJoin` explains exactly `/P/Demand/HeadReq`, `/P/R`, `/P/ReqV` and `/P/OneD` at `test-data-v52`, read here with the v53 member gates on 2026-12-07. At `test-data-v54` the contradiction control `J3PinU`, byte-equal to the request's, answers `solverReportedUnsatWithinBounds` from a `CLEAN` source, its raw answer read here. The exit suite at `8ad1779c` passed 3,326 of 3,334 tests, with five failures and three skips: an assertion still expecting a pair refusal the contract lifts, whose class passed all 17 tests at `ab39db24`, and four temporal solver timeouts that the same-revision retry of their class kept, over SMT formulas the handback reports byte-equal to `test-data-v53`'s, not re-checked here; the full suite was not rerun.
+- `waived`: `J3PinU`'s explanation and its eleven removal replays, and all eight default-budget answers over `J3O_DM`, `J3R_DM`, `J3P_DM` and `J4K_DM`, each the generator's own `timeout`, an encoder cost; both Kernel strategies and the interpreter accept the empty document on each of the four, as the handback reports. The four temporal timeouts are solver cost. Physical mutation, native qualification and cumulative solver campaigns were waived at issue.
+
 <a id="src-inbound-2026-12-07e"></a>
 ## Accepted the 2026-12-07 FC3c `keyed spellings` handback: relatively spelled keyed reads land at `test-data-v51`
 
