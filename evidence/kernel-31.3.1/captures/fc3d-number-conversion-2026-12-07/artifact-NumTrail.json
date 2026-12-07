@@ -1,0 +1,889 @@
+{
+ "schemaVersion": 2,
+ "producer": {
+  "dmtoolVersion": "0.16.0",
+  "kernel": {
+   "builtAgainst": "31.3.1",
+   "runtime": "31.3.1"
+  },
+  "source": {
+   "revision": "eb90df0d619faa089b0c9bbcb27d11533d9d3de2",
+   "state": "CLEAN"
+  }
+ },
+ "request": {
+  "model": "NumTrail.json",
+  "locale": "en_US",
+  "clock": "2026-11-14T23:30:00.700Z"
+ },
+ "rows": [
+  {
+   "name": "note",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "MISSING_ZERO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Reserve"
+       ],
+       "fillToFix": [
+        "Dispatch/Bay/Reserve"
+       ],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Reserve",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ],
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "NUMBER_ONE",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": [],
+       "possiblyCausing": [
+        []
+       ]
+      },
+      {
+       "code": "NUMBER_TWO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": [],
+       "possiblyCausing": [
+        []
+       ]
+      },
+      {
+       "code": "OTHER_TEXT",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "SERVICE_FILLED",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      }
+     ],
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "java.lang.NumberFormatException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      },
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "java.lang.NumberFormatException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "MISSING_ZERO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Reserve"
+       ],
+       "fillToFix": [
+        "Dispatch/Bay/Reserve"
+       ],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Reserve",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ],
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "NUMBER_ONE",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": [],
+       "possiblyCausing": [
+        []
+       ]
+      },
+      {
+       "code": "NUMBER_TWO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [],
+       "fillToFix": [],
+       "possiblyCausing": [
+        []
+       ]
+      },
+      {
+       "code": "OTHER_TEXT",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "SERVICE_FILLED",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      }
+     ],
+     "evaluationRaises": [
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "java.lang.NumberFormatException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      },
+      {
+       "observation": "validateFull",
+       "origin": "kernel",
+       "chain": [
+        {
+         "type": "java.lang.NumberFormatException",
+         "message": "[redacted: Kernel message text, EUPL localisation resource]"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "note-typed1",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "MISSING_ZERO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Reserve"
+       ],
+       "fillToFix": [
+        "Dispatch/Bay/Reserve"
+       ],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Reserve",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ],
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "NUMBER_ONE",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "SERVICE_FILLED",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "TEXT_ONE",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "MISSING_ZERO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Reserve"
+       ],
+       "fillToFix": [
+        "Dispatch/Bay/Reserve"
+       ],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Reserve",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ],
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "NUMBER_ONE",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "SERVICE_FILLED",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "TEXT_ONE",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "note-typed2",
+   "enginesAgree": true,
+   "engines": [
+    {
+     "engine": "kernel-groovy-dynamic",
+     "messages": [
+      {
+       "code": "MISSING_ZERO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Reserve"
+       ],
+       "fillToFix": [
+        "Dispatch/Bay/Reserve"
+       ],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Reserve",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ],
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "NUMBER_TWO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "OTHER_TEXT",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "SERVICE_FILLED",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "engine": "kernel-java-static",
+     "messages": [
+      {
+       "code": "MISSING_ZERO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "OMISSION_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Reserve"
+       ],
+       "fillToFix": [
+        "Dispatch/Bay/Reserve"
+       ],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Reserve",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ],
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "NUMBER_TWO",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "OTHER_TEXT",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "code": "SERVICE_FILLED",
+       "field": "Dispatch/Bay/Note",
+       "severity": "ERROR",
+       "type": "VALUE_ERROR",
+       "message": "[redacted: Kernel message text, EUPL localisation resource]",
+       "referenced": [
+        "Dispatch/Bay/Note",
+        "Dispatch/Bay/Service"
+       ],
+       "fillToFix": [],
+       "possiblyCausing": [
+        [
+         {
+          "path": "Dispatch/Bay/Note",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         },
+         {
+          "path": "Dispatch/Bay/Service",
+          "repetitionIndexes": [
+           1,
+           1,
+           1
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

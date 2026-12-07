@@ -324,6 +324,8 @@ def readTemporalNumericExpression (context : ScalarComputationContext)
   | .error .nonRelevant => pure (if nonRelevantAsEmpty then .value 0 else .domainFailure)
   | .ok .notEvaluated | .error .silentlyUnavailable => pure .domainFailure
   | .error (.formal cause) => pure (.poison cause)
+  -- A temporal expression holds no `FieldValueAsNumber`; were one to raise, the raise ends the expression.
+  | .error .conversionRaise => pure (.poison .malformed)
   | .error .groupState => throw .unsupportedDateCalendar
 
 /-- Evaluate a checked computation atom without a repeatable document only when its entity-list payload narrows exactly to direct fields. A repeatable operand fails explicitly rather than silently observing an empty synthetic document. -/

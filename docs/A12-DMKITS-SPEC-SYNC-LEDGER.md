@@ -86,13 +86,13 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 - `disposition`: open.
 
 <a id="spec-2026-12-04-02"></a>
-### SPEC-2026-12-04-02 — An untypeable index default is staged as written, `FieldValueAsNumber` trims it, and a trimmed `sValue` holding a line break draws the line-break class, measured on kernel 31.3.1
+### SPEC-2026-12-04-02 — An untypeable index default is staged as written, `FieldValueAsNumber` raises on it, and a trimmed `sValue` holding a line break draws the line-break class, measured on kernel 31.3.1
 
 - `status`: pending
 - `canonical`: [spec/01](../spec/01-data-model.md#enumeration-declarations)'s S-value law, [spec/03 §B.4](../spec/03-empty-and-required.md#b4-the-index-fields-auto-generated-checks--mandatory-and-unique)'s staged-default readers and [spec/04](../spec/04-numbers-and-decimals.md)'s `FieldValueAsNumber` runtime.
-- `delta`: Adds that an `sValue` still holding a CR or LF once trimmed draws the codeless line-break class instead of `MVK_S_VALUE_INVALID`, that a default no document can type is staged as written, reads filled and unequal to every value and is copied unchanged by a computation, and that `FieldValueAsNumber` parses its token after Java's `String.trim`, so the staged ` 1` reads 1.
-- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [untypeable-default checkpoint](sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default).
-- `acceptance`: a12-dmkits' interpreter agrees with the capture's rows and its static gate with its model-check classes, under the [FC3d request](upstream/FC3D-UPSTREAM-PROPOSAL.md).
+- `delta`: Adds that an `sValue` still holding a CR or LF once trimmed draws the codeless line-break class instead of `MVK_S_VALUE_INVALID`, that a default no document can type is staged as written, reads filled and unequal to every value and is copied unchanged by a computation, and that `FieldValueAsNumber` parses its token as written, so reaching a staged ` 1` raises and a validation rule comparing it fires with no references, `== 1` and `== 2` alike; corrected on 2026-12-07 from an earlier trim-to-1 reading the first capture could not separate.
+- `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [untypeable-default checkpoint](sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default), and at `eb90df0d`, the [conversion checkpoint](sources/fc3b-index-default-probes.md#src-fc3d-number-conversion).
+- `acceptance`: a12-dmkits' interpreter agrees with both captures' rows and its static gate with their model-check classes, under the [FC3d request](upstream/FC3D-UPSTREAM-PROPOSAL.md).
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
 - `reviewed a12-dmkits revision`: none yet.
 - `disposition`: open.

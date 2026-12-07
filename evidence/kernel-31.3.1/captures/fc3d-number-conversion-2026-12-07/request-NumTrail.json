@@ -1,0 +1,42 @@
+{
+ "model": "NumTrail.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "note",
+   "documentInline": {
+    "Dispatch": {
+     "Bay": {
+      "Note": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "note-typed1",
+   "documentInline": {
+    "Dispatch": {
+     "Bay": {
+      "Note": "x",
+      "Service": "1"
+     }
+    }
+   }
+  },
+  {
+   "name": "note-typed2",
+   "documentInline": {
+    "Dispatch": {
+     "Bay": {
+      "Note": "x",
+      "Service": "2"
+     }
+    }
+   }
+  }
+ ]
+}

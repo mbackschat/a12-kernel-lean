@@ -56,7 +56,9 @@ def ValidationEvaluationContext.resolveNumericValidationAtom
   | .stringRange field start finish =>
       ((context.fields.observeValidationAt field.id).asStringRangeOperand start finish).toValidationArithmetic
   | .fieldValueAsNumber source =>
-      (source.observeOperand (context.fields.observeValidationAt source.fieldId)).toValidationArithmetic
+      let cell := context.fields.observeValidationAt source.fieldId
+      if source.conversionRaises cell then .error .conversionRaise
+      else (source.observeOperand cell).toValidationArithmetic
   | .dateDifference unit profile left right =>
       match DateDifferenceOperand.evaluate profile unit
           (left.validationOperand profile context.fields)
@@ -613,6 +615,7 @@ def OrderedNumericComparison.evalSelectedResult (comparison : OrderedNumericComp
   let right ← comparison.right.mapM (·.resolveResult context isRelevant)
   let resolved : NumericComparisonOf (Except NumericValidationUnavailable NumericArithmeticOutcome) :=
     { comparison with left, right }
+  if resolved.reachesConversionRaise then throw .numberConversion
   if resolved.reachesPowerScaleRange id then throw .powerScaleRange
   pure (resolved.evalWith id)
 
@@ -624,6 +627,7 @@ def OrderedNumericComparison.evalAddressedResult (comparison : OrderedNumericCom
   let right ← comparison.right.mapM (·.resolveAddressedResult context)
   let resolved : NumericComparisonOf (Except NumericValidationUnavailable NumericArithmeticOutcome) :=
     { comparison with left, right }
+  if resolved.reachesConversionRaise then throw (.inr .numberConversion)
   if resolved.reachesPowerScaleRange id then throw (.inr .powerScaleRange)
   pure (resolved.evalWith id)
 
@@ -794,6 +798,7 @@ private def OrderedNumericValidationAtom.resolveAddressedPartialUnchecked
         right
         suppressExactScaleWarning := comparison.suppressExactScaleWarning
       }
+      if resolved.reachesConversionRaise then throw (.inr .numberConversion)
       if resolved.reachesPowerScaleRange id then throw (.inr .powerScaleRange)
       pure (resolved.evalWith id)
   else

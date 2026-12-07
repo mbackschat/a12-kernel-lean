@@ -218,7 +218,7 @@ private def correlationError : CorrelationRuntimeFault → ComputationPredicateE
   | .groupUnavailable path => .addressing (.unsupportedGroupOperand path)
 
 private def temporalError : ScalarTemporalEvaluationFault → ComputationPredicateError
-  | .temporalValueFailure | .componentNumberInvalid | .powerScaleRange => .valueFailure
+  | .temporalValueFailure | .componentNumberInvalid | .powerScaleRange | .numberConversion => .valueFailure
   | .addressing .worldUnavailable => .contextRequired
   | .addressing (.addressing (.storedTextUnavailable field)) => .addressing (.storedTextUnavailable field)
   | .addressing error => if error.isFilterValueFailure then .valueFailure else .temporalUnavailable

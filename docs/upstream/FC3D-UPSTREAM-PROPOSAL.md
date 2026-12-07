@@ -21,7 +21,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 
 In short, the contract deciding where this is shorter:
 - Admitted: an `sValue` holding no CR or LF whose Java `String.trim` is a declared value or empty, wherever FC3b admits a typeable default.
-- The staged default is the text as written. It reads filled, equal to no declared value, and a computation copies it unchanged. `FieldValueAsNumber` trims it, so the default ` 1` reads 1.
+- The staged default is the text as written. It reads filled, equal to no declared value, and a computation copies it unchanged. Reaching `FieldValueAsNumber` over it raises, so a validation rule comparing it fires with no references whatever the comparison, `== 1` and `== 2` alike, as the [conversion checkpoint](../sources/fc3b-index-default-probes.md#src-fc3d-number-conversion) measures.
 - Measured: five padded or blank texts and four padded numbers, in a fixed group below the root and a two-slot repeatable group. Every other reader and placement is assumed alike, **unverified**. An `sValue` holding a line break, FC3b's other refused shapes and Q3 stay refused.
 
 ## Responsibilities
@@ -60,6 +60,7 @@ In short, the contract deciding where this is shorter:
    - Encoding: the staged default read as the declared value it trims to: killed by `IPad` and `IPadRep`, the default then meeting `NotA`, and by `FPadU`, whose explanation then drops `NotOther`.
    - Encoding: the default not staged, the key read empty: killed by `IPad` and `IPadRep`, the empty key then meeting `KEmpty` or the mandatory check, and by `FPadU`, which then accepts the empty key or, where the mandatory check rejects it, explains without `NotOther`.
    - Encoding: `FieldValueAsNumber` reading the default as no number or as 0: killed by `FNumU`, the default then escaping `IsOne`.
+   - Encoding: `FieldValueAsNumber` trimming the default and reading 1: killed by the conversion checkpoint's `== 2` rule, which then stays silent.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - a computation's copy of the default, which no control reads; gate 3's reader rows separate it for the interpreter;

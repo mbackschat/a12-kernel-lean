@@ -86,14 +86,20 @@ def tokenForValue? (source : ResolvedFieldValueAsNumberSource) :
       | .enumeration operand => operand.projection.tokenFor? stored
   | _ => none
 
-/-- The token's Number, read after Java's `String.trim`. Only an index's staged default reaches the trim: a
-typed token carries no surrounding whitespace, while kernel 31.3.1 reads the staged defaults ` 1`, `1 `, `\t1`
-and ` 1 ` as 1 ([untypeable-default checkpoint](../../docs/sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default)). -/
+/-- The token's Number, parsed as written. -/
 def valueFor? (source : ResolvedFieldValueAsNumberSource)
     (value : Value) : Option Rat := do
   let token ← source.tokenForValue? value
-  let parsed ← parseJavaDecimalToken? (javaTrim token)
+  let parsed ← parseJavaDecimalToken? token
   pure parsed.value
+
+/-- Whether reaching the conversion raises: the selected token exists but is no number. Admission makes every
+typed token parse, so only an index's staged default padded with whitespace reaches this; kernel 31.3.1 raises
+on the staged ` 1`, `1 ` and `\t1` rather than trimming them
+([conversion checkpoint](../../docs/sources/fc3b-index-default-probes.md#src-fc3d-number-conversion)). -/
+def conversionRaises (source : ResolvedFieldValueAsNumberSource) : CellObservation → Bool
+  | .value value => (source.tokenForValue? value).any fun token => (parseJavaDecimalToken? token).isNone
+  | _ => false
 
 end ResolvedFieldValueAsNumberSource
 

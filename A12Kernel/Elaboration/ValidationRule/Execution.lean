@@ -527,7 +527,8 @@ private def evalOrdinaryRepeatableAt
         pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
       else throw (.conditionAddressing error)
   | .error (.inr .calendarUnavailable) | .error (.inr .indexedOperandNotSupported) => throw (.conditionAddressing .temporalUnavailable)
-  | .error (.inr .temporalValueFailure) | .error (.inr .componentNumberInvalid) | .error (.inr .powerScaleRange) =>
+  | .error (.inr .temporalValueFailure) | .error (.inr .componentNumberInvalid) | .error (.inr .powerScaleRange)
+  | .error (.inr .numberConversion) =>
       pure (.abort environment (rule.core.emitRuntimeFailureAt failureErrorPath))
 
 /-- `fullRowsAndRepetitionResults` over full validation's inputs built beforehand, for a caller running or

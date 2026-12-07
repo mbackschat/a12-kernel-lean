@@ -340,6 +340,21 @@ def AuthoredNumericExpr.holdsPower {Atom : Type} : AuthoredNumericExpr Atom → 
 def OrderedNumericComparison.holdsPower (comparison : OrderedNumericComparison model) : Bool :=
   comparison.left.holdsPower || comparison.right.holdsPower
 
+/-- Whether the comparison reads `FieldValueAsNumber`, whose conversion raise only the result evaluators report
+(`NumericComparisonOf.reachesConversionRaise`). -/
+def OrderedNumericComparison.readsFieldValueAsNumber (comparison : OrderedNumericComparison model) : Bool :=
+  let converts : OrderedNumericValidationAtom model → Bool
+    | .ordinary (.fieldValueAsNumber _) => true
+    | _ => false
+  comparison.left.anyAtom converts || comparison.right.anyAtom converts
+
+/-- The flat comparison's `readsFieldValueAsNumber`. -/
+def NumericComparison.readsFieldValueAsNumber (comparison : NumericComparison) : Bool :=
+  let converts : NumericValidationAtom → Bool
+    | .fieldValueAsNumber _ => true
+    | _ => false
+  comparison.left.anyAtom converts || comparison.right.anyAtom converts
+
 /-- Whether partial addressed evaluation has an exact interpretation for an atom. Supported ordinary atoms use per-field relevance, entity-list aggregates use their source-owned extent relevance, and the mixed filled-group count walks its counted groups' own instances. `false` is structural unsupported information, never numeric UNKNOWN.
 
     A bound repetition coordinate **is** supported, and it is the one supported atom that reads no cell: it answers from the row environment, so its relevance query is vacuously satisfied and no coverage can mask it. That is the Kernel's behaviour — a rule reading it answers under a coverage that drives its field-reading twin to UNKNOWN ([checkpoint](../../../docs/sources/group-and-iteration-probes.md#src-repetition-operand-partial-relevance)) — and refusing it here made the whole rule structurally unsupported rather than merely unmasked. Unmaskable is not unconditional: the separate error-field gate still skips the row before any of this is reached, so a coverage naming neither field reports nothing. -/
@@ -367,5 +382,40 @@ structure CheckedOrderedNumericComparison (model : FlatModel) where
   core : OrderedNumericComparison model
   modelWellFormed : model.validate.isOk = true
   wellFormed : core.wellFormedInBool rowGroup operandScope = true
+
+/--
+Whether evaluating the tree reaches a power the host raises on because a product's scale leaves its range ([spec/04 §3](../../../spec/04-numbers-and-decimals.md#3-arithmetic-domain-failures-are-consumer-sensitive)). A power raises only when its base and exponent both have values, as the host's power returns an invalid number for an invalid operand without computing; a sibling without a value does not stop it, which reads the host's operand-first method calls rather than a measured row.
+-/
+def LoweredNumericExpr.reachesPowerScaleRange
+    (read : Atom → Except Error NumericArithmeticOutcome) :
+    LoweredNumericExpr Atom → Bool
+  | .atom _ | .literal _ => false
+  | .binary _ left right | .extremum _ left right =>
+      left.reachesPowerScaleRange read || right.reachesPowerScaleRange read
+  | .power base exponent =>
+      base.reachesPowerScaleRange read || exponent.reachesPowerScaleRange read ||
+        match base.evalNumericOperationTree read, exponent.evalNumericOperationTree read with
+        | .ok (.value baseValue _), .ok (.value exponentValue _) =>
+            match powerChecked baseValue exponentValue with
+            | .error _ => true
+            | .ok _ => false
+        | _, _ => false
+  | .abs body | .extremumCall _ _ body | .round _ _ body => body.reachesPowerScaleRange read
+
+/-- Whether either admitted side of the comparison reaches a power's scale-range raise. `evalWith` alone sees that power as unavailable, so a consumer that fails the rule on the raise asks this first. -/
+def NumericComparisonOf.reachesPowerScaleRange
+    (comparison : NumericComparisonOf Atom)
+    (resolve : Atom → Except Error NumericArithmeticOutcome) : Bool :=
+  let left := comparison.left.lowerForEvaluation
+  let right := comparison.right.lowerForEvaluation
+  (left.isNumericOperation && left.reachesPowerScaleRange resolve) ||
+    (right.isNumericOperation && right.reachesPowerScaleRange resolve)
+
+/-- Whether a resolved operand of either side is a `FieldValueAsNumber` conversion raise. Both sides' atoms are
+read before the comparison decides, so any such operand raises; `evalWith` alone would see it as unknown. -/
+def NumericComparisonOf.reachesConversionRaise {Value : Type}
+    (comparison : NumericComparisonOf (Except NumericValidationUnavailable Value)) : Bool :=
+  let raises : Except NumericValidationUnavailable Value → Bool := (· matches .error .conversionRaise)
+  comparison.left.anyAtom raises || comparison.right.anyAtom raises
 
 end A12Kernel

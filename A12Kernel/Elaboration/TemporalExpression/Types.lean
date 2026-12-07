@@ -111,6 +111,8 @@ inductive ScalarTemporalEvaluationFault where
   | componentNumberInvalid
   | calendarUnavailable
   | powerScaleRange
+  /-- A reached `FieldValueAsNumber` raising on a token that is no number (`NumericValidationUnavailable.conversionRaise`). -/
+  | numberConversion
   | addressing (error : CheckedAddressingError)
   deriving Repr, DecidableEq
 

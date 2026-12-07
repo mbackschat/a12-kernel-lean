@@ -233,21 +233,22 @@ theorem validationCondition_hasHaving_or
       (left.hasHaving || right.hasHaving) := by
   rfl
 
-/-- A relevant checked numeric comparison without a power evaluates exactly as its existing resolved core; one holding a power reads through the ordered carrier, which reports the power's scale-range raise. -/
+/-- A relevant checked numeric comparison without a power or a `FieldValueAsNumber` evaluates exactly as its existing resolved core; one holding either reads through the ordered carrier, which reports the power's scale-range raise and the conversion's raise. -/
 @[simp]
 theorem validationCondition_numeric_evalSelected_of_relevant
     (model : FlatModel) (comparison : NumericComparison)
     (context : ValidationEvaluationContext)
     (isRelevant : FlatRelevance)
     (relevant : comparison.allRelevant isRelevant = true)
-    (noPower : (comparison.left.holdsPower || comparison.right.holdsPower) = false) :
+    (noPower : (comparison.left.holdsPower || comparison.right.holdsPower) = false)
+    (noConversion : comparison.readsFieldValueAsNumber = false) :
     (ValidationCondition.numeric (model := model) comparison).evalSelected
         context isRelevant =
       comparison.evalSelectedWithGroups context := by
   simp only [Bool.or_eq_false_iff] at noPower
   simp [ValidationCondition.numeric, ValidationCondition.evalSelected, ValidationCondition.evalSelectedResult, ValidationCondition.evalWithTemporalResult,
     Except.mapError, Except.toOption,
-    ValidationConditionLeaf.evalSelected, relevant, noPower.1, noPower.2]
+    ValidationConditionLeaf.evalSelected, relevant, noPower.1, noPower.2, noConversion]
 
 /-- A reached resolved group leaf delegates exactly to the established product-state operator. -/
 @[simp]

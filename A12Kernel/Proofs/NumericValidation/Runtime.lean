@@ -367,7 +367,7 @@ theorem numericValidation_fieldValueAsNumber_empty_both
       .ok (.value 0 .both) := by
   simp [FlatContext.resolveNumericValidationAtom,
     ValidationEvaluationContext.resolveNumericValidationAtom, ResolvedFieldValueAsNumberSource.observeOperand,
-    NumericOperand.toValidationArithmetic, observed]
+    ResolvedFieldValueAsNumberSource.conversionRaises, NumericOperand.toValidationArithmetic, observed]
 
 /-- A present admitted String or Enumeration value is projected and parsed once; the resulting value is fixed. -/
 theorem numericValidation_fieldValueAsNumber_value_fixed
@@ -378,7 +378,15 @@ theorem numericValidation_fieldValueAsNumber_value_fixed
     (converted : source.valueFor? value = some amount) :
   context.resolveNumericValidationAtom (.fieldValueAsNumber source) =
       .ok (.value amount .fixed) := by
-  simp [FlatContext.resolveNumericValidationAtom,
+  have parses : source.conversionRaises (.value value) = false := by
+    simp only [ResolvedFieldValueAsNumberSource.valueFor?] at converted
+    cases token : source.tokenForValue? value with
+    | none => simp [token] at converted
+    | some text =>
+        cases parsed : parseJavaDecimalToken? text with
+        | none => simp [token, parsed] at converted
+        | some _ => simp [ResolvedFieldValueAsNumberSource.conversionRaises, token, parsed]
+  simp [FlatContext.resolveNumericValidationAtom, parses,
     ValidationEvaluationContext.resolveNumericValidationAtom, ResolvedFieldValueAsNumberSource.observeOperand,
     NumericOperand.toValidationArithmetic,
     observed, converted]
@@ -392,7 +400,7 @@ theorem numericValidation_fieldValueAsNumber_unknown_preservesCause
       .error (.formal cause) := by
   simp [FlatContext.resolveNumericValidationAtom,
     ValidationEvaluationContext.resolveNumericValidationAtom, ResolvedFieldValueAsNumberSource.observeOperand,
-    NumericOperand.toValidationArithmetic, observed]
+    ResolvedFieldValueAsNumberSource.conversionRaises, NumericOperand.toValidationArithmetic, observed]
 
 theorem numericArithmetic_formalInvalid_left_is_unknown
     (op : NumericValidationOp) (cause : FormalCause)

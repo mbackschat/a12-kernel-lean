@@ -1,0 +1,226 @@
+{
+ "header": {
+  "id": "dispatch-service-conversion",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "dispatch-service-conversion",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/Dispatch",
+     "name": "Dispatch",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Group",
+        "id": "/Dispatch/Bay",
+        "name": "Bay",
+        "Group": {
+         "repeatability": 1,
+         "indexFieldName": "Service",
+         "elements": [
+          {
+           "type": "Field",
+           "id": "/Dispatch/Bay/Service",
+           "name": "Service",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "1"
+               },
+               {
+                "value": "2"
+               }
+              ],
+              "sValue": "1"
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Dispatch/Bay/Reserve",
+           "name": "Reserve",
+           "Field": {
+            "fieldType": {
+             "type": "EnumerationType",
+             "EnumerationType": {
+              "values": [
+               {
+                "value": "1"
+               },
+               {
+                "value": "2"
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "type": "Field",
+           "id": "/Dispatch/Bay/Note",
+           "name": "Note",
+           "Field": {
+            "fieldType": {
+             "type": "StringType"
+            }
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/NUMBER_ONE",
+           "name": "NUMBER_ONE",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "NUMBER_ONE",
+            "errorCondition": "FieldFilled(Note) And FieldValueAsNumber(Service) == 1",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/NUMBER_TWO",
+           "name": "NUMBER_TWO",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "NUMBER_TWO",
+            "errorCondition": "FieldFilled(Note) And FieldValueAsNumber(Service) == 2",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/MISSING_ZERO",
+           "name": "MISSING_ZERO",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "MISSING_ZERO",
+            "errorCondition": "FieldFilled(Note) And FieldValueAsNumber(Reserve) == 0",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/TEXT_ONE",
+           "name": "TEXT_ONE",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "TEXT_ONE",
+            "errorCondition": "FieldFilled(Note) And [Service] == \"1\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/OTHER_TEXT",
+           "name": "OTHER_TEXT",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "OTHER_TEXT",
+            "errorCondition": "FieldFilled(Note) And [Service] != \"1\"",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/SERVICE_FILLED",
+           "name": "SERVICE_FILLED",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "SERVICE_FILLED",
+            "errorCondition": "FieldFilled(Note) And FieldFilled(Service)",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          },
+          {
+           "type": "Rule",
+           "id": "/Dispatch/Bay/MASKED_NUMBER_TWO",
+           "name": "MASKED_NUMBER_TWO",
+           "Rule": {
+            "errorEntityRelPath": "../Note",
+            "errorCode": "MASKED_NUMBER_TWO",
+            "errorCondition": "FieldNotFilled(Note) And FieldValueAsNumber(Service) == 2",
+            "severity": "ERROR",
+            "errorMessage": [
+             {
+              "locale": "en_US",
+              "text": "Authored service rule message."
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

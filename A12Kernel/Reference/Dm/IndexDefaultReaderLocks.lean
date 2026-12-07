@@ -19,7 +19,7 @@ with ASCII spaces or a tab, or a single space, and reads it with `[K] == "A"`, `
 `FieldNotFilled`, a starred `NumberOfFilledFields`, a computation copying the key and, over the values `1` and `2`,
 `FieldValueAsNumber` ([checkpoint](../../../docs/sources/fc3b-index-default-probes.md#src-fc3d-untypeable-default)).
 The staged text is the `sValue` as written: it fills the key, equals no typed value and is copied unchanged, while
-`FieldValueAsNumber` reads it after Java's `String.trim`, so ` 1`, `1 `, `\t1` and ` 1 ` read 1. Beside it, twelve
+`FieldValueAsNumber` reaching ` 1`, `1 `, `\t1` or ` 1 ` raises, which fires its rule as a runtime failure. Beside it, twelve
 models classify `sValue`s: one that trims to a declared value or to nothing builds, `A\n` and a lone LF included; an
 undeclared or case-variant value draws `MVK_S_VALUE_INVALID`; and one that still holds a CR or LF once trimmed draws
 the codeless line-break class instead. -/
@@ -72,6 +72,28 @@ example : readers.all fun (_, c) => ComputeCapture.agreed c.model c.request c.ar
 
 /-- Lean's full-validation codes agree with the Kernel's on every row. -/
 example : readers.all fun (_, c) => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
+  native_decide
+
+/-! The [conversion capture](../../../docs/sources/fc3b-index-default-probes.md#src-fc3d-number-conversion) reads
+an index default staged as ` 1`, `1 ` or tab and `1`, and a typed control, with both `FieldValueAsNumber(K) == 1` and
+`== 2`. A padded default fails the conversion, so both comparisons' rules fire as runtime failures; reading it as 1
+would fire `== 1` alone. -/
+private def conversions : List Capture := [
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/NumLead.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/request-NumLead.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/artifact-NumLead.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/NumTrail.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/request-NumTrail.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/artifact-NumTrail.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/NumTab.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/request-NumTab.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/artifact-NumTab.json" },
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/NumTyped.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/request-NumTyped.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc3d-number-conversion-2026-12-07/artifact-NumTyped.json" }]
+
+/-- Lean's full-validation codes agree with the Kernel's on every row of the conversion capture. -/
+example : conversions.all fun c => (codeRows c).any (·.all fun (_, kernel, lean) => kernel == lean) := by
   native_decide
 
 private def classified : List (String × String) := [

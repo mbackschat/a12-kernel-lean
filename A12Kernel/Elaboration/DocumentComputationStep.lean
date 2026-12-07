@@ -366,7 +366,8 @@ def checkTemporalExpressionComputation? [FlatModel.Validity model] (expression :
                 if error.isFilterValueFailure then return (.valueError .time, DocumentComputationReadBack.poison)
                 else throw (.temporalExpressionAddressing error)
             | .error .calendarUnavailable | .error .indexedOperandNotSupported => throw .temporalExpressionUnavailable
-            | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange => return (.valueError .time, DocumentComputationReadBack.poison)
+            | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange
+            | .error .numberConversion => return (.valueError .time, DocumentComputationReadBack.poison)
           let outcome := target.evaluate (match result with
             | .value (.time value) _ => .value value
             | .value .noValue _ | .value .nonRelevant _ | .notEvaluated => .noValue
@@ -392,7 +393,8 @@ def checkTemporalExpressionComputation? [FlatModel.Validity model] (expression :
                 if error.isFilterValueFailure then return (.valueError .dateTime, DocumentComputationReadBack.poison)
                 else throw (.temporalExpressionAddressing error)
             | .error .calendarUnavailable | .error .indexedOperandNotSupported => throw .temporalExpressionUnavailable
-            | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange => return (.valueError .dateTime, DocumentComputationReadBack.poison)
+            | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange
+            | .error .numberConversion => return (.valueError .dateTime, DocumentComputationReadBack.poison)
           let outcome ← (target.evaluate (match result with
             | .value (.instant value) _ => .value value
             | .value .noValue _ | .value .nonRelevant _ | .notEvaluated => .noValue
@@ -418,7 +420,8 @@ def checkTemporalExpressionComputation? [FlatModel.Validity model] (expression :
                 if error.isFilterValueFailure then return (.valueError .fullDate, DocumentComputationReadBack.poison)
                 else throw (.temporalExpressionAddressing error)
             | .error .calendarUnavailable | .error .indexedOperandNotSupported => throw .temporalExpressionUnavailable
-            | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange => return (.valueError .fullDate, DocumentComputationReadBack.poison)
+            | .error .temporalValueFailure | .error .componentNumberInvalid | .error .powerScaleRange
+            | .error .numberConversion => return (.valueError .fullDate, DocumentComputationReadBack.poison)
           let outcome := match result with
             | .value (.date value) _ | .value (.yearless value _ _) _ => target.evaluateParts value.parts
             | .value .noValue _ | .value .nonRelevant _ | .notEvaluated => .noValue
