@@ -1,0 +1,239 @@
+{
+ "model": "QKeyGroup.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "cntKeyOnly.t1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ],
+     "GCntT": 1
+    }
+   }
+  },
+  {
+   "name": "cntKeyOnly.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ],
+     "GCntT": 2
+    }
+   }
+  },
+  {
+   "name": "cntThree.t1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Items": [
+        {
+         "W": 1
+        },
+        {
+         "W": 1
+        },
+        {
+         "W": 1
+        }
+       ]
+      }
+     ],
+     "GCntT": 1
+    }
+   }
+  },
+  {
+   "name": "cntThree.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Items": [
+        {
+         "W": 1
+        },
+        {
+         "W": 1
+        },
+        {
+         "W": 1
+        }
+       ]
+      }
+     ],
+     "GCntT": 2
+    }
+   }
+  },
+  {
+   "name": "cntOther.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Items": [
+        {
+         "W": 1
+        },
+        {
+         "W": 1
+        },
+        {
+         "W": 1
+        }
+       ]
+      }
+     ],
+     "GCntT": 2
+    }
+   }
+  },
+  {
+   "name": "sumLow.t1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Items": [
+        {
+         "W": 2
+        }
+       ]
+      },
+      {
+       "K": "b",
+       "Items": [
+        {
+         "W": 9
+        }
+       ]
+      }
+     ],
+     "GSumT": 1
+    }
+   }
+  },
+  {
+   "name": "sumLow.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Items": [
+        {
+         "W": 2
+        }
+       ]
+      },
+      {
+       "K": "b",
+       "Items": [
+        {
+         "W": 9
+        }
+       ]
+      }
+     ],
+     "GSumT": 2
+    }
+   }
+  },
+  {
+   "name": "sumHigh.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Items": [
+        {
+         "W": 3
+        },
+        {
+         "W": 4
+        }
+       ]
+      }
+     ],
+     "GSumT": 2
+    }
+   }
+  },
+  {
+   "name": "sumHigh.t1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Items": [
+        {
+         "W": 3
+        },
+        {
+         "W": 4
+        }
+       ]
+      }
+     ],
+     "GSumT": 1
+    }
+   }
+  },
+  {
+   "name": "sumMiss.t1",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Items": [
+        {
+         "W": 9
+        }
+       ]
+      }
+     ],
+     "GSumT": 1
+    }
+   }
+  },
+  {
+   "name": "sumMiss.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Items": [
+        {
+         "W": 9
+        }
+       ]
+      }
+     ],
+     "GSumT": 2
+    }
+   }
+  }
+ ]
+}

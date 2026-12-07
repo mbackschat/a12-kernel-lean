@@ -1,0 +1,24 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "0286433d00cd7e58d4a2ed38b9120ab445f4b286",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "QKey.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "QKeyGroup.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}

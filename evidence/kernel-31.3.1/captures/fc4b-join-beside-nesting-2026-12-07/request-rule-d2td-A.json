@@ -1,0 +1,161 @@
+{
+ "model": "rule-d2td-A.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "matchedPos",
+   "documentInline": {
+    "Form": {
+     "Demand": [
+      {
+       "Dept": "a",
+       "Head": 1,
+       "Lines": [
+        {
+         "Qty": 2
+        }
+       ]
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matchedZero",
+   "documentInline": {
+    "Form": {
+     "Demand": [
+      {
+       "Dept": "a",
+       "Head": 1,
+       "Lines": [
+        {
+         "Qty": 0
+        }
+       ]
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "matchedNoLines",
+   "documentInline": {
+    "Form": {
+     "Demand": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "twoRows",
+   "documentInline": {
+    "Form": {
+     "Demand": [
+      {
+       "Dept": "a",
+       "Head": 1,
+       "Lines": [
+        {
+         "Qty": 2
+        }
+       ]
+      },
+      {
+       "Dept": "b",
+       "Head": 1,
+       "Lines": [
+        {
+         "Qty": 0
+        }
+       ]
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "a",
+       "Head": 1
+      },
+      {
+       "Dept": "b",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "crossLines",
+   "documentInline": {
+    "Form": {
+     "Demand": [
+      {
+       "Dept": "a",
+       "Head": 1
+      },
+      {
+       "Dept": "b",
+       "Head": 1,
+       "Lines": [
+        {
+         "Qty": 2
+        }
+       ]
+      }
+     ],
+     "Supply": [
+      {
+       "Dept": "a",
+       "Head": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "supplyMissing",
+   "documentInline": {
+    "Form": {
+     "Demand": [
+      {
+       "Dept": "a",
+       "Head": 1,
+       "Lines": [
+        {
+         "Qty": 2
+        }
+       ]
+      }
+     ],
+     "Supply": []
+    }
+   }
+  }
+ ]
+}

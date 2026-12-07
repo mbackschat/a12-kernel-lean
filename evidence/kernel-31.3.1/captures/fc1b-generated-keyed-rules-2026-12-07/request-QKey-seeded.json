@@ -1,0 +1,111 @@
+{
+ "model": "QKey.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull",
+  "compute"
+ ],
+ "rows": [
+  {
+   "name": "a3.t4",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 3
+      }
+     ],
+     "KOpT": 4
+    }
+   }
+  },
+  {
+   "name": "a3.t5",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 3
+      }
+     ],
+     "KOpT": 5
+    }
+   }
+  },
+  {
+   "name": "aNone.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ],
+     "KOpT": 2
+    }
+   }
+  },
+  {
+   "name": "aNone.t3",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a"
+      }
+     ],
+     "KOpT": 3
+    }
+   }
+  },
+  {
+   "name": "b3.t2",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 3
+      }
+     ],
+     "KOpT": 2
+    }
+   }
+  },
+  {
+   "name": "b3.t4",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "b",
+       "Y": 3
+      }
+     ],
+     "KOpT": 4
+    }
+   }
+  },
+  {
+   "name": "aDup.t4",
+   "documentInline": {
+    "Probe": {
+     "R": [
+      {
+       "K": "a",
+       "Y": 3
+      },
+      {
+       "K": "a",
+       "Y": 5
+      }
+     ],
+     "KOpT": 4
+    }
+   }
+  }
+ ]
+}

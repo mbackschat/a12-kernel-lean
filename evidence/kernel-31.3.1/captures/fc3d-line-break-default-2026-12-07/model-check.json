@@ -1,0 +1,59 @@
+{
+ "producer": {
+  "command": "dmtool model check",
+  "source": {
+   "revision": "0286433d00cd7e58d4a2ed38b9120ab445f4b286",
+   "state": "CLEAN"
+  },
+  "dmtool": "0.16.0",
+  "kernelBuilt": "31.3.1",
+  "kernelRuntime": "31.3.1"
+ },
+ "checks": [
+  {
+   "model": "RBreakLF.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RBreakT.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "RBreakCR.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FBreakU.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FBreakU-without-NotA.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FBreakU-without-NotB.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FBreakU-without-NotOther.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FBreakU-without-VFill.json",
+   "valid": true,
+   "codes": []
+  },
+  {
+   "model": "FBreakU-without-Index.json",
+   "valid": true,
+   "codes": []
+  }
+ ]
+}
