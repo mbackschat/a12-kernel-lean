@@ -1,12 +1,12 @@
 # FC10b partial joins, computations, structure and custom conditions in a12-dmkits' test data generator
 
-> **Status:** temporary upstream proposal, the `parallel`, `computations`, `structure` and `custom` requests of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), merged into one, drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Undry-run: its dry run follows the [FC10b `keyed` request](FC10B-KEYED-UPSTREAM-PROPOSAL.md)'s, whose index admission it builds on. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
+> **Status:** temporary upstream proposal, the `parallel`, `computations`, `structure` and `custom` requests of item FC10b of the [Q2 full-coverage programme](../PLAN.md#q2-full-coverage-programme), merged into one, drafted for a12-dmkits under the programme's `send` rule and the [upstream engagement rule](../SEMANTIC-CAPSULE-PIPELINE-PROPOSAL.md#upstream-engagement-rule). Undry-run: its dry run follows the [FC10b `keyed` request](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed)'s, whose index admission it builds on. Once a12-dmkits accepts its handback, its durable facts move into their owners and this file is deleted.
 
 ## Request
 
 The owner, as a12-dmkits' owner, lets Q1's and Q2's operations answer a partial call over a model holding a keyed join between two repeatable siblings, a Number computation, a rule reporting on the root, a requiredness relative to a fixed parent, `CurrentRepetition` of the root or a declarative `CustomCondition`, in the shapes [FC10b partial joins, computations, structure and custom conditions](../MODEL-ANALYSIS-CONTRACT.md#fc10b-remaining) admits, under a new profile `test-data-v44`. Every other construct FC10 and FC10b refuse keeps `partialOutsideFragment`, as the contract's `refused` lists.
 
-The work builds on the newest profile the requests before it land, at least [FC10b `keyed`](FC10B-KEYED-UPSTREAM-PROPOSAL.md)'s `test-data-v35`, whose index admission the joins use, and FC10b `extents`' group count, which two controls use; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here.
+The work builds on the newest profile the requests before it land, at least [FC10b `keyed`](../MODEL-ANALYSIS-CONTRACT.md#fc10b-keyed)'s `test-data-v35`, whose index admission the joins use, and FC10b `extents`' group count, which two controls use; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states. Everything those requests leave unchanged stays unchanged in meaning here.
 
 The code and the roadmap are a12-dmkits'; this repository supplies the contract and checks the handback.
 

@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits a computation's keyed read in Q1's and Q2's operations, and admits into Q3 the keyed reads, index nominations and nested models the earlier profiles admit into Q1 and Q2. It does so under a new profile `test-data-v49`, defined by [FC1b keyed, nominated and nested tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables): `test-data-v48` with those refusals lifted for exactly what its `new` and `tables` admit. Q3 over a `second` pair stays [FC1b `joins`](FC1B-JOINS-UPSTREAM-PROPOSAL.md)'s, and a non-empty `sValue` stays FC3d's.
+The owner, as a12-dmkits' owner, admits a computation's keyed read in Q1's and Q2's operations, and admits into Q3 the keyed reads, index nominations and nested models the earlier profiles admit into Q1 and Q2. It does so under a new profile `test-data-v49`, defined by [FC1b keyed, nominated and nested tables](../MODEL-ANALYSIS-CONTRACT.md#fc1b-keyed-tables): `test-data-v48` with those refusals lifted for exactly what its `new` and `tables` admit. Q3 over a `second` pair stays [FC1b `joins`](../MODEL-ANALYSIS-CONTRACT.md#fc1b-joins)'s, and a non-empty `sValue` stays FC3d's.
 
 The work builds on the newest profile the requests before it land, at least the compositions request's `test-data-v48`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
 
