@@ -4,6 +4,8 @@ public import Lean.Data.Json
 public meta import Lean.Data.Json
 public import A12Kernel.Reference.Dm.CaptureCodes
 public meta import A12Kernel.Reference.Dm.CaptureCodes
+public import A12Kernel.Reference.Dm.CapturePointers
+public meta import A12Kernel.Reference.Dm.CapturePointers
 public import A12Kernel.Reference.Dm.ComputeCapture
 public meta import A12Kernel.Reference.Dm.ComputeCapture
 
@@ -27,7 +29,7 @@ findings and the authored rules' messages, and its acceptance under both relatio
 
 namespace A12Kernel.Dm.IndexSampleControlLocks
 
-open Lean CaptureCodes
+open Lean CaptureCodes CapturePointers
 
 private def captures : List Capture := [
   { model := include_str "../../../evidence/kernel-31.3.1/captures/fc3-index-controls-2026-11-14/IUnique.json"
@@ -464,11 +466,16 @@ example : (keyedNonRep.take 2).mapM (fun (_, c) => (codeRows c).map (·.map fun 
         ("keyAS", ["NGF"], true)]] := by
   native_decide
 
-/-- Deliberately refused: the Kernel reports a keyed repeatable group's presence at the bare group path,
-which no Lean placement represents ([SG29](../../../docs/gaps/paths-and-groups.md#gap-sg29),
-`keyed-group-target`). -/
-example : (keyedNonRep.drop 2).map (fun (name, c) => (name, (codeRows c).isNone)) =
-    [("KR1", true), ("KR3", true)] := by
+/-- A keyed repeatable group's presence references a group target at or below that group, and the rule
+reports where a rule with no iteration-bearing reference does: every repeatable level of the target pinned
+to row `1`, rendered bare ([spec/07 §1.1](../../../spec/07-repetition-and-iteration.md#11-iteration-scope)).
+`rowsBA` separates that from selected-reference reanchoring: its key selects row 2, the address stays at
+row 1 while the references name row 2. -/
+example : (keyedNonRep.drop 2).mapM (fun (_, c) => pointerRows c) =
+    some [
+      [([], []), (["RGF@P/R"], ["RGF@P/R"]), ([], []), (["RGF@P/R"], ["RGF@P/R"]), (["RGF@P/R"], ["RGF@P/R"])],
+      [([], []), (["TGF@P/R/T"], ["TGF@P/R/T"]), ([], []), (["TGF@P/R/T"], ["TGF@P/R/T"]),
+        (["TGF@P/R/T"], ["TGF@P/R/T"])]] := by
   native_decide
 
 /-! ## Keyed forcing controls

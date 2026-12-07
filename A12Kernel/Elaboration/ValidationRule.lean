@@ -98,15 +98,16 @@ when reached ([checkpoint](../../docs/sources/key-join-and-parallel-probes.md#sr
 A group-list quantifier and a fixed filled-group count are measured reporting on a group they name
 ([FC11 capture](../../docs/sources/kernel-31-calibration-probes.md#src-fc11-fillability-entities)); a fixed
 count is admitted only beside literals, its other numeric reads unmeasured on a group target. A keyed
-group's presence is measured outside every repeatable level
-([non-repeatable keyed reads](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), `NKeyG`);
-over a repeatable group it reports at a bare path no placement represents. -/
+group's presence is measured outside every repeatable level and over a repeatable group, whose target
+reports at row `1` whatever row the key selects
+([non-repeatable keyed reads](../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep), `NKeyG`,
+`KR1`, `KR3`). -/
 private def ValidationConditionLeaf.supportsGroupTarget : ValidationConditionLeaf model → Bool
   | .flat _ | .repeatableFieldPresence _ _ | .groupPresence _ _ | .orderedNumeric _ _
   | .customCondition _ | .groupList _ _ => true
   | .keyedGroupPresence _ source =>
       match source.target with
-      | .group path => (model.repeatableScopeForGroupPath path).isEmpty
+      | .group _ => true
       | .starredGroup _ | .star _ => false
   -- A `CurrentRepetition` coordinate is measured reporting on a group in its subtree, a fixed
   -- group and a repeatable child, beside a guard

@@ -4,6 +4,8 @@ public import A12Kernel.Reference.Dm.CaptureCodes
 public meta import A12Kernel.Reference.Dm.CaptureCodes
 public import A12Kernel.Reference.Dm.Validate
 public meta import A12Kernel.Reference.Dm.Validate
+public import A12Kernel.Reference.Dm.CapturePointers
+public meta import A12Kernel.Reference.Dm.CapturePointers
 
 @[expose] public section
 
@@ -29,7 +31,7 @@ pointers and parameter queries leave `CurrentRepetition` out. -/
 
 namespace A12Kernel.Dm.CurrentRepetitionReferenceLocks
 
-open Lean CaptureCodes
+open Lean CaptureCodes CapturePointers
 
 private def models : List (String × String) := [
   ("RoSelf", include_str "../../../evidence/kernel-31.3.1/captures/current-repetition-reference-2026-11-20/RoSelf.json"),
@@ -177,32 +179,6 @@ private def runtime : List Capture := [
   { model := include_str "../../../evidence/kernel-31.3.1/captures/current-repetition-reference-2026-11-20/GRep.json"
     request := include_str "../../../evidence/kernel-31.3.1/captures/current-repetition-reference-2026-11-20/request-GRep.json"
     artifact := include_str "../../../evidence/kernel-31.3.1/captures/current-repetition-reference-2026-11-20/artifact-GRep.json" }]
-
-private def sorted (l : List String) : List String := (l.toArray.qsort (· < ·)).toList
-
-/-- One captured row's firings as `code@pointer`, the Kernel's and Lean's, both sorted. -/
-private def pointerRows (capture : Capture) : Option (List (List String × List String)) := do
-  let dm ← ((parseModelJson capture.model).bind (readModel ·)).toOption
-  let request ← (Json.parse capture.request).toOption
-  let artifact ← (Json.parse capture.artifact).toOption
-  let world ← SampleAcceptanceCapture.requestWorld request
-  let language ← Language.ofCode? dm.conditionLanguage
-  let rule ← (checkValidationRule dm language (← dm.rules.head?) world).toOption
-  let prepared ← (prepareFlatStringContext world builtinStringPatternCompiler dm.flat).toOption
-  let requested ← (request.getObjValAs? (Array Json) "rows").toOption
-  let observed ← (artifact.getObjValAs? (Array Json) "rows").toOption
-  requested.toList.mapM fun row => do
-    let name ← (row.getObjValAs? String "name").toOption
-    let kernelRow ← observed.find? fun o => (o.getObjValAs? String "name").toOption == some name
-    if (kernelRow.getObjValAs? Bool "enginesAgree").toOption != some true then none
-    let engine ← (kernelRow.getObjValAs? (Array Json) "engines").toOption >>= (·[0]?)
-    let messages ← (engine.getObjValAs? (Array Json) "messages").toOption
-    let kernel ← messages.toList.mapM fun message => do
-      pure s!"{← (message.getObjValAs? String "code").toOption}@{← (message.getObjValAs? String "field").toOption}"
-    let input ← (readDocument dm (← (row.getObjVal? "documentInline").toOption)).toOption
-    let validated ← ((checkDocument prepared "en_US" input.data).toOption >>= (·.fullValidationDocument.toOption))
-    let fired ← (runValidationRule world validated rule).toOption
-    pure (sorted kernel, sorted (fired.map fun message => let o := observe dm.flat message; s!"{o.code}@{o.pointer}"))
 
 /-- Every runtime row has the Kernel's firings at the Kernel's pointers. -/
 example : (runtime.mapM pointerRows).map (fun ms => (ms.map (·.length) |>.sum, ms.all (·.all fun (k, l) => k == l))) =

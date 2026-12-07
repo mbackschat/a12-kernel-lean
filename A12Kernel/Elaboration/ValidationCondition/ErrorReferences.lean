@@ -528,17 +528,15 @@ private def groupListTargetReference? (model : FlatModel) :
   | .starredGroupPresence source => some { path := source.groupPath, binds := source.path.bindingScope, starred := true }
   | .indexed _ | .keyed _ | .field _ => none
 
-/-- A keyed group's presence outside every repeatable level references its targets as the group's own
-presence does ([non-repeatable keyed reads](../../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep),
-`NKeyG`). A keyed repeatable group reports at its bare path, which no Lean placement represents, so it
-references nothing here and its rule stays refused (`KR1`, `KR3`); a keyed operand of a group-list
-quantifier is unmeasured and references nothing either. -/
+/-- A keyed group's presence references its targets as the group's own presence does, binding no
+repeatable level, since the key selects the row
+([non-repeatable keyed reads](../../../docs/sources/fc3c-index-key-probes.md#src-fc3c-keyed-nonrep),
+`NKeyG` outside every repeatable level, `KR1` and `KR3` over a repeatable group). A keyed operand of a
+group-list quantifier is unmeasured and references nothing. -/
 private def keyedGroupTargetReference? (model : FlatModel) (source : CheckedKeyedEntityExtent model) :
     Option GroupTargetReference :=
   match source.target with
-  | .group path =>
-      if (model.repeatableScopeForGroupPath path).isEmpty then some { path, binds := [], starred := false }
-      else none
+  | .group path => some { path, binds := [], starred := false }
   | .starredGroup _ | .star _ => none
 
 private def groupCountTargetReference (model : FlatModel) :
