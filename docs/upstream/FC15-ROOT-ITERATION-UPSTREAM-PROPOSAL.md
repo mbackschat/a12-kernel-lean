@@ -22,7 +22,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the contract deciding where this is shorter:
 - A rule declared in a repeatable root `P` that reads a second root, or puts a count on a comparison's small side, is admitted when the Kernel's negative-condition guard admits it at `P`'s level and it iterates no other repeatable level.
 - It bypasses root dispatch: it runs at every declared slot of `P` while its declared product is at most five, and at `P[1]` and the occupied slots beyond that, a missing instance's fields reading empty. So `[N] < 5 And [/Q/O] > 5` fires at both slots of a `P` of two holding no instance, while a positive presence or value comparison of `P`'s fields beside it still needs that content.
-- Measured: only the two captures' models, a `P` of two, three or seven slots. For every other newly admitted model, every claim the contract makes, its model-check outcomes included, is assumed alike, **unverified**. A rule the guard refuses, a rule also iterating a nested level, a partial call over a newly admitted model and Q3 over such a computation stay refused.
+- Measured: only the two captures' models, a `P` of two, three or seven slots. For every other newly admitted model, every claim the contract makes, its model-check outcomes included, is assumed alike, **unverified**. A rule the guard refuses, a rule also iterating a nested level, a partial call over a newly admitted model and Q1, Q2 and Q3 over such a computation stay refused.
 
 ## Responsibilities
 
@@ -33,6 +33,7 @@ In short, the contract deciding where this is shorter:
     - the generator result's and Q2-P9's explanation's `contractRevision`, and Q2-P10's result's own `contractRevision`, each of which reads the a12-kernel-lean revision the sending message pins;
     - the schema constants naming them;
     - the profile name in the details of the `modelCheckUnavailable` and `kernelVersion` refusals, and in the CLI's command descriptions, contracts and examples;
+    - a model still refused under `contentFreeRepeatableRoot` whose `test-data-v40` refusal writes the detail of a newly admitted rule, or none, whose detail now names the first rule or `computation <path>` still refused, in the order `test-data-v40`'s check visits them;
     - every Q1 and Q2 full-call result that `test-data-v40` answers with `contentFreeRepeatableRoot` for a model that `test-data-v41`'s `profile` admits and its `refused` does not refuse, now an answer or the first refusal later in the order than `contentFreeRepeatableRoot`; a model a refusal earlier in the order answers keeps it.
 
     Q3's results change only in their `profile`, their run-identity `contractRevision` and the profile name inside the `modelCheckUnavailable` and `kernelVersion` refusal details. Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
@@ -60,7 +61,7 @@ In short, the contract deciding where this is shorter:
 4. **Seeded mutations.** One mutant at each named seam, planted in the generator's encoding or its admission and nowhere else, is killed by a gate-1 answer. A kill is any answer other than the expected one, a refusal, `replayRejected` and a failed run included. The interpreter's own seams are gate 3's.
    - Admission: a rule iterating a repeatable root and reading a second root still refused: killed by the five controls.
    - Encoding: such a rule run only at the instances the document creates: killed by `KRNumNU`, whose document holding no `P` then escapes every rule.
-   - Encoding: a missing instance's Number read as UNKNOWN or absent rather than empty: killed by `KRNumNU` likewise. Read as a filled value of 5 or more it is unseparated: `PinN` then fires at the missing slots in `J`'s place, leaving the same explanation.
+   - Encoding: a missing instance's Number read as UNKNOWN rather than empty: killed by `KRNumNU` likewise. Read as a filled value of 5 or more it is unseparated: `PinN` then fires at the missing slots in `J`'s place, leaving the same explanation.
 
    No gate-1 answer separates these generator seams, and gate 2 catches a generator mutant here only if it changes a witness:
    - the declared-product rule ignored for a `P` of more than five slots, which no control declares; gate 3's `RNumQ7` rows separate it;
@@ -86,4 +87,4 @@ The handback reports:
 
 ## Excluded
 
-A rule iterating a repeatable root that the negative-condition guard refuses, or that also iterates a nested repetition level (FC4b); a partial call over a newly admitted model (FC10b); Q3 over a computation the `root-iteration` refusal names, left to a later FC15 request once a capture measures it; a custom condition's dispatch under a repeatable root, unmeasured; the retained corpus's closure (FC12) and certified UNSAT.
+A rule iterating a repeatable root that the negative-condition guard refuses, or that also iterates a nested repetition level (FC4b); a partial call over a newly admitted model (FC10b); Q1, Q2 and Q3 over a computation the `root-iteration` refusal names, left to a later FC15 request once a capture measures it; a rule that refusal names for a custom condition or a licensed negative, beside a second-root read or not, its dispatch unmeasured; the retained corpus's closure (FC12) and certified UNSAT.

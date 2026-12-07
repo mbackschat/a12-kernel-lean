@@ -26,7 +26,7 @@ In short, the pointers deciding where this is shorter:
 - A generated computation rule runs as an authored rule over its target and operands, so it is decided only where all of them are covered, a `Sum`'s star taking its all-rows extent.
 - A partial call reports no rule on the root; a relative requirement fires only where its parent's content is covered beside the field; `CurrentRepetition(/P)` reads 1.
 - A declarative callback reads cells covered or not, so its rule is decided wherever its error field is covered.
-- Measured: only the eight captures' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
+- Measured: only the nine captures' shapes, as the contract's `measured` states; every other admitted call is assumed alike, **unverified**.
 
 ## Responsibilities
 
