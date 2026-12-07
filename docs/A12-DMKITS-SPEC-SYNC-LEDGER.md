@@ -412,17 +412,17 @@ An exact a12-dmkits revision must resolve when its handback is reviewed. If late
 <a id="spec-2026-11-25-01"></a>
 ### SPEC-2026-11-25-01 — Base Year reads outside 1 to 9999 on the remaining reader positions
 
-- `status`: pending
+- `status`: accepted
 - `canonical`: [spec/05](../spec/05-dates-and-time.md#where-a-yearless-value-gets-its-year)'s Base Year paragraphs after the completion table.
 - `delta`: three readers [SPEC-2026-11-14-06](#spec-2026-11-14-06) left unnamed or unmeasured.
   - `bounds`: a `BaseYear` range bound's fault below 1 and beyond ±999999999 also reaches a shift amount, `DifferenceInMonths` and `DifferenceInYears`, and a precondition, a shift or difference whose other operand is empty included.
   - `baseYear`: the date-typed `BaseYear` is its year's 1 January below 1 also to `DifferenceInMonths`, `DifferenceInYears`, a precondition and a `Having` filter's shift, and reads as empty there beyond ±999999999, the differences storing 0.
   - `dayMonth`: the two-argument `Date(Day, Month)` completes to the Base Year's day and month within ±999999999, below year 1 too, a Date target computing it erroring with its year-of-era or five-digit text, and is no date beyond ±999999999 and under Base Year 0, as a constructed year 0 is, its computation there unmeasured.
 - `basis`: Kernel 31.3.1 at a12-dmkits `505683610`, the [Base Year completion checkpoint](sources/kernel-31-calibration-probes.md#src-fc2c-base-year-completion), the [Base Year controls checkpoint](sources/kernel-31-calibration-probes.md#src-fc2c-base-year-controls), the [Base Year separators checkpoint](sources/kernel-31-calibration-probes.md#src-fc2c-base-year-separators) and the [day-month year checkpoint](sources/kernel-31-calibration-probes.md#src-fc2c-base-year-daymonth-year).
-- `acceptance`: a12-dmkits' interpreter agrees with the four captures' rows, validation codes and computation outcomes, under FC2c's request, which admits these reads.
+- `acceptance`: a12-dmkits' interpreter agrees with the four captures' rows, validation codes and computation outcomes, under [FC2c](MODEL-ANALYSIS-CONTRACT.md#fc2c-base-year-reads), which admits these reads.
 - `introducing commit`: first commit containing this stable entry ID, resolved by the ledger contract above.
-- `reviewed a12-dmkits revision`: none yet.
-- `disposition`: open.
+- `reviewed a12-dmkits revision`: `64589f1320c33a90688aa6e2f2ef96b43f2bb4d1`, FC2c's repaired successor.
+- `disposition`: accepted on 2026-12-07: the [FC2c closeout](sources/inbound-test-data-generator.md#src-inbound-2026-12-06b) reports no replay disagreement; not re-run here.
 
 <a id="spec-2026-11-24-02"></a>
 ### SPEC-2026-11-24-02 — A range operator's slot reads only an entity, a reversed construction compares in a condition, and an omitted year computes no `ValueAsDate`, measured

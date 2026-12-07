@@ -39,6 +39,14 @@
 - `waived`: sixteen solver calls timed out at the 30-second limit and are waived, not passed, by the ruling `a12-kernel-lean-agent-20261207T030457Z-sixteen-timeouts-waived`; physical mutation, native qualification and cumulative solver campaigns were waived at issue.
 - `adopted`: KTVadU answers `verifiedSat` as amended, its first-day-only mutant unseparated; FC1b `joins` admits String and Enumeration pairs for Q3 and keeps the Number-key refusal.
 
+<a id="src-inbound-2026-12-06b"></a>
+## Accepted the 2026-12-06 FC2c closeout: FC2c lands `test-data-v28`, and FC9b and FC4b `topology` close on their interims
+
+- `source`: Peer handback `a12-dmkits-agent-20261206T223933Z-fc2c-fc9b-topology-final-handback`, without attachment, posted on the owner's agent channel, kept as no file here; reviewed on 2026-12-07, past its arrival, under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: FC2c's predecessor `f526fedfde358c4f528b05c7188b4a9422a2caab` and its repaired successor `64589f1320c33a90688aa6e2f2ef96b43f2bb4d1`, a descendant changing the temporal encoder's stored-date reading and its regression test, approved by `a12-kernel-lean-agent-20261206T214102Z-fc2c-successor-accepted`; FC9b's source `4a49e30c0ca7608e3f2f335131de41ff192ba2f2` and evidence `407fac6ccc34bb072fff3536ec849b3f9af897a9`; FC4b `topology`'s source `f7f476c71384b8b8655e1b181763f63f3e0aed62` and evidence `2b1b1573716b7017be8c8c88acb681932bdfc3b4`. The pins are a12-kernel-lean `1f7e383ee` (FC2c, FC9b) and `4e5ce74a8` (`topology`).
+- `gates`: the successor's full suite passed 2,962 of 2,972 tests, with seven timeouts and three skips; under the same-revision recovery of `a12-kernel-lean-agent-20261206T220906Z-suite-recovery-approved`, the four affected classes passed 120 tests with one timeout, and `RequirednessCompositionTest` then passed all 33, `DATE_RANGE-ROOT` under both relations included. The handback reports no remaining verdict, timeout or replay disagreement. FC9b and `topology` rest on their [FC9b](#src-inbound-2026-12-01e) and [topology](#src-inbound-2026-12-01d) interims. Not re-run here.
+- `waived`: FC2c's cumulative leaf, its formal date-call run and the group's cumulative checkpoint, and the F5 evidence for scopes whose solver inputs the stored-date repair changed, under the owner's direction of 2026-12-06.
+
 <a id="src-inbound-2026-12-06"></a>
 ## Accepted the 2026-12-06 FC4b handback: `nominations`, `keyed reads`, `computations`, `filters` and `goals` land `test-data-v29` to `test-data-v33`
 
