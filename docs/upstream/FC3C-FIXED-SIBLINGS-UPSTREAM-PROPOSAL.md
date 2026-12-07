@@ -43,7 +43,7 @@ In short, the contract deciding where this is shorter:
 
 ## Acceptance gates
 
-1. **Control.** Run `KFsValU` of the [fixed-siblings capture](../../evidence/kernel-31.3.1/captures/fc3c-fixed-siblings-2026-12-04/) at the clock `2026-11-14T23:30:00.700Z`, through `model generate-test-data` and `model detect-contradictions` under both acceptance relations. It answers `solverReportedUnsatWithinBounds` under both operations, explained by exactly `J`, `PinN`, `ZOff` and `NeedRow`, and lists the index declaration `/P/U/F`'s as fixed by admission.
+1. **Control.** Run `KFsValU` of the [fixed-siblings capture](../../evidence/kernel-31.3.1/captures/fc3c-fixed-siblings-2026-12-04/) at the clock `2026-11-14T23:30:00.700Z`, through `model generate-test-data` and `model detect-contradictions` under both acceptance relations. It answers `solverReportedUnsatWithinBounds` under both operations, explained by exactly `J`, `PinN`, `ZOff` and `NeedRow`, and lists the index declaration `/P/U/F`'s as fixed by admission, and `/P/U/B`'s too wherever its single removal leaves a model this profile refuses.
 
    `U` is an unindexed repeatable group of three slots below `P`, holding `F` nominating `FK` and `B` nominating `BK`. `J` is `[F/FN For "a"] == 7 And FieldNotFilled(Z)` and `PinN` its `!= 7` twin, both declared in `U`; `ZOff` forbids `Z`, and `NeedRow`, declared in `P`, asks a row. Each single removal accepts a document, as the capture's `-without-` models measure, every removal passing the model check, as its `model-check.json` records; a witness of the removals other than `NeedRow`'s fills all three slots, since `PinN` fires on a slot without a row.
 2. **Witness agreement.** Every witness a gate-1 result carries, the explanations' included, under either relation, is accepted under the interpreter's replay and, through the existing `:adapter:kernelProbe` route observing `validateFull`, under kernel 31.3.1 at the same clock, both strategies agreeing.
@@ -77,4 +77,4 @@ The handback reports:
 
 ## Excluded
 
-A keyed read in a position FC3c keyed reads' `reads` does not list; a rule declared in `P`, in a fixed group or iterating a further level; a read of a `nested` pair's fixed group, which the model check refuses; a nomination beside a further one, in a model no profile admits; a keyed read in a computation; Q3 over a model holding one, FC1b `index`'s; a partial call; the retained corpus's closure (FC12) and certified UNSAT.
+A keyed read in a position FC3c keyed reads' `reads` does not list; a rule declared in `P`, in a fixed group or iterating a further level; a read of a `nested` pair's fixed group, which the model check refuses; any change to the admission of a nomination beside a further one; a keyed read in a computation; Q3 over a model holding one, FC1b `index`'s; a partial call; the retained corpus's closure (FC12) and certified UNSAT.

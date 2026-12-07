@@ -16,12 +16,12 @@ The owner, as a12-dmkits' owner, lets every analysis result write the key a sema
 ## Responsibilities
 
 - **a12-dmkits** writes the key from the interpreter's pointer, whose carrier it already holds, into each result's `groupsOfPossiblyCausingEntities` members, and adds the optional member to the shared `pointer` schema definition.
-- **Profile and bytes.** `test-data-v50` replaces `test-data-v49`, which retires, and `test-data-v50-with-smt2` replaces `test-data-v49-with-smt2`; should another request take this number first, this request takes the next free number as the contract's `profile` states. A result whose messages carry no key keeps its bytes apart from the profile name.
+- **Profile and bytes.** `test-data-v50` replaces `test-data-v49`, which retires, and `test-data-v50-with-smt2` replaces `test-data-v49-with-smt2`; should another request take this number first, this request takes the next free number as the contract's `profile` states. The generator result's and Q2-P9's explanation's `contractRevision`, Q2-P10's result's own `contractRevision` and Q3's `computationContractRevision`, with the schema constants naming them, read the a12-kernel-lean revision the sending message pins. Q3's results carry the key on their possibly-causing members as Q1's and Q2's do. Any other result keeps its bytes apart from these places.
 - **This repository** owns the contract and answers a semantic disagreement through the contract, never through a fixture.
 
 ## Acceptance gates
 
-1. **Control.** Through `model generate-test-data`, over the `IKey` model of the [IKey checkpoint](../sources/fc3c-index-key-probes.md#src-fc3-index-controls) and a document that leaves `Q` keyed `c` with one row of `R` keyed `b`: each message at the no-match carries `c` on both `/P/R/K` and `/P/R/V` members at the `-5` level, and `P/Q`'s member carries none. A Number-keyed twin keeps `7` and `7.0` as two keys.
+1. **Control.** A test feeding the interpreter's messages for the `IKey` model of the [IKey checkpoint](../sources/fc3c-index-key-probes.md#src-fc3-index-controls) and its `wNoMatch` document, `Q` keyed `c` beside one row of `R` keyed `b`, through the code that writes a result's messages: each message at the no-match carries `c` on both `/P/R/K` and `/P/R/V` members at the `-5` level, and `P/Q`'s member carries none. a12-dmkits' existing `UnknownIndexKeyLawsTest` keeps passing for the Number key's scale and the joined row.
 2. **Schema.** Every result the suite writes validates against the changed schemas.
 3. **Suite.** One full suite at `test-data-v50`, under the same-revision recovery rule.
 

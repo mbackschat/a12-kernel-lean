@@ -38,7 +38,7 @@ In short, the contract deciding where this is shorter:
     - every Q1 and Q2 result that `test-data-v48` answers with a refusal for a model `new` admits, now an answer or the first refusal later in the order than the one it drew;
     - every Q3 result that `test-data-v48` answers with `indexRoles` or `nestedRepetition` for a model `tables` admits, now its answers per target, a target neither arm admits drawing `computationConstruct` with its detail, or the first refusal later in the order.
 
-    Q2-P11's own contract-revision field keeps its pin, as does Q3's `computationContractRevision`. Schema descriptions follow.
+    Q2-P11's own contract-revision field keeps its pin. Q3's `computationContractRevision`, and the schema constant naming it, read the a12-kernel-lean revision the sending message pins. Schema descriptions follow.
   - `unchanged`: for every other input `test-data-v48` answers at the revision this work starts from, every byte stays, apart from the `changed` places, run identity (the a12-dmkits and interpreter revisions, source state and solver version), and an input whose answer changes because an interpreter correction this request requires reaches it; the handback lists each such input with its correction.
   - `spec-delta`: none. The clauses above already state every reading the capture measures, and Lean agrees with every row without change.
 - **This repository** owns the semantics in `spec/` and the contract in FC1b, and answers a semantic disagreement through its normal route. It writes no a12-dmkits code.
