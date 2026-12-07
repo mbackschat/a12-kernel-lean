@@ -323,7 +323,7 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - `declarations`: a target whose table, or the table of a computed operand it reads transitively, holds a declaration reading the partner beside one reading none, the per-target `computationConstruct` refusal for its partner reads, its detail as Q3 writes it and the handback lists it, since [spec/09 §5.3](../spec/09-computations.md#53-selection-across-alternatives-and-declarations) passes such a declaration over or lets it clear the target, which Q3's concatenated table does not model;
   - `placement`: a read of a field in a fixed group of the partner row, and a partner read by a table whose own target lies deeper in a sibling, in a fixed group of its row, or outside the pair, the per-target `computationConstruct` refusal, its detail as Q3 writes it and the handback lists it, and so every target reading such a table transitively, a target outside the pair whose computed operand inside it reads the partner among them;
   - `operators`: a starred partner read stays [`rows`](#fc1b-rows)' and its successors'; a group operator over the partner keeps [`containing`](#fc1b-containing)'s refusal;
-  - `Q1 and Q2`: a computation beside the pair keeps `indexRoles`, as [FC3c second index nominations](#fc3c-index-second)' `refused` keeps it, a Q2 control being unmeasured.
+  - `Q1 and Q2`: a computation beside the pair keeps `indexRoles`, as [FC3c second index nominations](#fc3c-index-second)' `refused` keeps it, until [FC3c and FC4b computations beside index nominations](#fc3c-beside-computations)' `test-data-v45` admits it, assumed, **unverified**.
 - `replay`: every target keeps FC1 `tables`' replay, its probe fields beside the target, its probe computations where FC1 `tables` places them, each probe's partner reads its source's.
 - `controls`: `QJoin` and `QJoinE` of the join capture, locked by [`ComputationTableJoinLocks`](../A12Kernel/Reference/Dm/ComputationTableJoinLocks.lean), which judges each table over the captured documents only.
 
@@ -464,7 +464,6 @@ Q3 admits a model holding a `repeatable siblings` pair, which it now refuses as 
   - a computation holding a keyed or semantic-index read, which keeps `indexRoles`, as [FC1b `index`](#fc1b-index)'s `keyed` states;
   - a computation whose generated rule `test-data-v44` would refuse beside the model, a touching rule across a pair among them;
   - in Q3, every model holding a nomination [FC1b `index`](#fc1b-index) does not admit, as before;
-  - a partial call, which draws `partialOutsideFragment` beyond [FC10b](#fc10b-remaining)'s admitted shapes;
   - a fillability call over a new nested model, which keeps FC4b `goals`' refusal.
 - `clean`, `pointers`, `wire` and `world`: as `test-data-v44`'s.
 - `constraints`: each rule, computation and index declaration is one removable constraint; every removal in the control capture passes the model check, as its `model-check.json` records, and leaves a model this profile admits, so no constraint is fixed by admission.

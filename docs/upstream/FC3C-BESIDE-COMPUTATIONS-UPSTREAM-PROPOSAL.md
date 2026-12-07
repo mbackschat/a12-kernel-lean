@@ -4,7 +4,7 @@
 
 ## Request
 
-The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model holding a computation beside an index nomination, wherever FC3c or FC4b admits that nomination, when its computations' generated rules are rules the profile admits beside it. It does so under a new profile `test-data-v45`, defined by [FC3c and FC4b computations beside index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc3c-beside-computations): `test-data-v44` with the `indexRoles` and `nestedRepetition` refusals of a computation beside a nomination lifted for exactly a model that `test-data-v45`'s `new` admits and its `refused` does not refuse. Q3 keeps its refusal, and a partial call draws the refusal the contract's `profile` gives it.
+The owner, as a12-dmkits' owner, admits into Q1's and Q2's operations a model holding a computation beside an index nomination, wherever FC3c or FC4b admits that nomination, when its computations' generated rules are rules the profile admits beside it. It does so under a new profile `test-data-v45`, defined by [FC3c and FC4b computations beside index nominations](../MODEL-ANALYSIS-CONTRACT.md#fc3c-beside-computations): `test-data-v44` with the `indexRoles` and `nestedRepetition` refusals of a computation beside a nomination lifted for exactly a model that `test-data-v45`'s `new` admits and its `refused` does not refuse. Q3 answers as before, and a partial call answers as the contract's `profile` gives it.
 
 The work builds on the newest profile the requests before it land, at least the FC10b merged request's `test-data-v44`; should another request take this number first, it takes the next free number, as the `Profile and bytes` paragraph states.
 
@@ -22,7 +22,7 @@ The code and the roadmap are a12-dmkits'; this repository supplies the contract 
 In short, the contract deciding where this is shorter:
 - Admitted: a computation beside a nomination FC3c or FC4b admits, where replacing each computation by its generated rule leaves a model `test-data-v44` admits.
 - Each computation acts as its generated rule beside the nomination's checks. A stored computed value in the nominating group is content for its check, and a stored copy of an empty key draws no generated finding.
-- Measured: a bare copy of a String, Date or Boolean key at eight placements, as the contract's `measured` lists. Every other new model is assumed alike, **unverified**. A keyed read in a computation, Q3 and a partial call stay refused.
+- Measured: a bare copy of a String, Date or Boolean key at eight placements, as the contract's `measured` lists. Every other new model is assumed alike, **unverified**. A keyed read in a computation stays refused. A partial call answers as the contract's `profile` gives it: inside FC10b's partial shapes it is answered, assumed alike, **unverified**.
 
 ## Responsibilities
 
@@ -85,4 +85,4 @@ The handback reports:
 
 ## Excluded
 
-A keyed or semantic-index read in a computation; a computation whose generated rule the profile refuses beside the model, a touching rule across a pair among them; Q3 over a model holding a nomination FC1b `index` does not admit; a partial call; a fillability call over a new nested model; the retained corpus's closure (FC12) and certified UNSAT.
+A keyed or semantic-index read in a computation; a computation whose generated rule the profile refuses beside the model, a touching rule across a pair among them; Q3 over a model holding a nomination FC1b `index` does not admit; a fillability call over a new nested model; the retained corpus's closure (FC12) and certified UNSAT.
