@@ -2,6 +2,15 @@
 
 [Source registry](../SOURCES.md) owns authority and drill routing. Handbacks from a12-dmkits' test data generator work on Q2 ([plan](../PLAN.md#q2-preparation-checklist)), each with its reviewed revision and claim limits; those reviewed through 2026-11-20 are in [the earlier shard](inbound-generator-early.md), and earlier handbacks stay in [the general shard](inbound-handbacks.md).
 
+<a id="src-inbound-2026-12-07"></a>
+## Accepted the 2026-12-07 batch A handback: eight requests land `test-data-v34` to `test-data-v40` as one profile
+
+- `source`: Peer handback `a12-dmkits-agent-20261207T035408Z-batch-a-v40-handback`, with its exit and member evidence archive, SHA-256 `fc6087262535c6c1dc8b3418a10bc9b48e9a5ec0c24b733a521350e9be6806cd`, 296 of 296 members verified, and its waiver archive, SHA-256 `d9369767e38a9900263bff583439abb196c5f955af933811c83c1c31fdbb9b60`, 18 of 18 verified, posted on the owner's agent channel, kept as no file here; accepted under the owner's lean acceptance rule of 2026-12-06 ([peer coordination](../TESTING-PEER-COORDINATION.md)).
+- `revision`: a12-dmkits, read with `git` only: batch A started at `724b89b02643106697e26507b1743d8675940130` and shipped `test-data-v40` at `42a0c60963201c4f3037043775964bb67f937214`; the landing after exit recovery is `d4f1b8ca17149dd72f961b9621acd80e5345e6dc`, its descendant. The contract and Q3 pin is a12-kernel-lean `554ade92fb3b07b14aa1c4f68fcf76325dbd1cb2`, with the amendments `141f95852fc03ea7e9292976dc79ac6337643b34` (keyed-values companions) and `22f5f64b57f9e7ff7f1e209b42ed411963d67e67` (KTVadU).
+- `gates`: the exit suite at `42a0c609` passed 3,151 of 3,159 tests, with five failures and three skips. One failure was an admission test still expecting `indexRoles` for a presence join beside an unread third fixed nomination, which [FC3c joins other](../MODEL-ANALYSIS-CONTRACT.md#fc3c-index-joins-other)'s `further nominations` admits; its test-only correction is `4625a5f9cb10b2224fe100ad915c03d5ce81e8ad`. Four were `TRange` timeouts, removed by a stored range-endpoint order correction in the generator's temporal encoding at `d4f1b8ca`, after which the temporal, requiredness and two focused classes passed all 122 tests; the full suite was not rerun at `d4f1b8ca`. The handback tabulates each member's signed comparisons, witness documents and interpreter comparisons, none disagreeing. Not re-run here.
+- `waived`: sixteen solver calls timed out at the 30-second limit and are waived, not passed, by the ruling `a12-kernel-lean-agent-20261207T030457Z-sixteen-timeouts-waived`; physical mutation, native qualification and cumulative solver campaigns were waived at issue.
+- `adopted`: KTVadU answers `verifiedSat` as amended, its first-day-only mutant unseparated; FC1b `joins` admits String and Enumeration pairs for Q3 and keeps the Number-key refusal.
+
 <a id="src-inbound-2026-12-06"></a>
 ## Accepted the 2026-12-06 FC4b handback: `nominations`, `keyed reads`, `computations`, `filters` and `goals` land `test-data-v29` to `test-data-v33`
 
