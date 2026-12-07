@@ -131,6 +131,18 @@ example : ((fieldAgreement lineBreaks).map fun rs => (rs.all (·.2.1), (rs.map (
     ((fieldAgreement lineBreaksQuantified).map fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 40) := by
   native_decide
 
+/-! The [optional-group capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-optional-groups) runs
+every quantifier shape over `\R` alone and over a group holding only `\R`, separating the optional group from
+the rest. -/
+private def lineBreaksGrouped : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-optional-groups-2026-12-07/PLineBreakC.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-optional-groups-2026-12-07/request-PLineBreakC.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-optional-groups-2026-12-07/artifact-PLineBreakC.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of the optional-group capture. -/
+example : (fieldAgreement lineBreaksGrouped).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 72) := by
+  native_decide
+
 /-! The [flag capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-flags) runs the inline
 flags `i`, `s`, `d`, `m` and `x`, whole, scoped and switched off, over ASCII-only case folding, the dot's
 terminator sets and comments ending at a terminator that stays a literal. -/

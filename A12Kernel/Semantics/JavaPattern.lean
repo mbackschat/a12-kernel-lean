@@ -153,8 +153,8 @@ inductive JavaPattern where
   | dot
   | charClass (negated : Bool) (items : List JavaClassItem)
   /-- `\R`: a `CR LF` pair or one `\v` member. On a pair it may also end after the CR alone, when the rest of
-  the match needs the LF, except directly under a quantifier, whose iterations each take the pair whole (see
-  `repetition`). A pattern reads its value after CR LF becomes LF, so the pair reaches it only after a CR
+  the match needs the LF, except directly under a quantifier or under one over groups holding only it, other
+  than an optional group's, whose iterations each take the pair whole (see `repetition`). A pattern reads its value after CR LF becomes LF, so the pair reaches it only after a CR
   preceding another CR LF. -/
   | lineBreak
   | anchor (anchor : JavaAnchor)
@@ -235,10 +235,15 @@ def lineBreakWhole (input : Array Char) (starts : List Nat) : List Nat :=
   | .alt left right, starts =>
       distinctPositions input.size (ends input captures left starts ++ ends input captures right starts)
   | .repetition body min max, starts =>
-      -- Kernel 31.3.1 never splits a pair under a quantifier applied directly to `\R`, even where a later
-      -- iteration or the rest of the pattern needs the LF, while a `\R` inside a larger quantified body
-      -- splits across iterations (the line-break capture's `(?:\R){2}` against `(?:\R|x){2}`).
-      let step := if body.isLineBreak then lineBreakWhole input else ends input captures body
+      -- Kernel 31.3.1 never splits a pair under a quantifier applied directly to `\R`, or to groups holding
+      -- only it, even where a later iteration or the rest of the pattern needs the LF, while a `\R` inside a
+      -- larger quantified body splits across iterations (the line-break capture's `(?:\R){2}` against
+      -- `(?:\R|x){2}`). A group made optional reads as a choice between its body and nothing, so its `\R`
+      -- splits as an unquantified one does (the optional-group capture's `(?:\R)?` against `\R?`).
+      let whole := match body with
+        | .lineBreak => true
+        | _ => body.isLineBreak && !(min == 0 && max == some 1)
+      let step := if whole then lineBreakWhole input else ends input captures body
       -- Below the minimum an iteration ending where it began exits the loop at once, so each round before
       -- the last mandatory one keeps only the iterations that consumed, running the body from each start
       -- alone to tell them apart. From the last mandatory round on, free iteration is exact: such an exit

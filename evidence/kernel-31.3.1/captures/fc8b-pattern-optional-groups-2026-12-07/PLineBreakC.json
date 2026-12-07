@@ -1,0 +1,405 @@
+{
+ "header": {
+  "id": "PLineBreakC",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PLineBreakC",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/DOpt",
+        "name": "DOpt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R?\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "DOpt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GOpt",
+        "name": "GOpt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R)?\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GOpt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GLazy",
+        "name": "GLazy",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R)??\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GLazy"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G01",
+        "name": "G01",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){0,1}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G01"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G1",
+        "name": "G1",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){1}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G1"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D01",
+        "name": "D01",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R{0,1}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "D01"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GStar",
+        "name": "GStar",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R)*\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GStar"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GPlus",
+        "name": "GPlus",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R)+\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GPlus"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G02",
+        "name": "G02",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){0,2}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G02"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G12",
+        "name": "G12",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){1,2}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G12"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G1n",
+        "name": "G1n",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){1,}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G1n"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G0n",
+        "name": "G0n",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){0,}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G0n"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GStarL",
+        "name": "GStarL",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R)*?\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GStarL"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G23",
+        "name": "G23",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){2,3}b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G23"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/G2n",
+        "name": "G2n",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){2,}b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "G2n"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GGOpt",
+        "name": "GGOpt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:(?:\\R))?\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GGOpt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/COpt",
+        "name": "COpt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(\\R)?\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "COpt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/D1n",
+        "name": "D1n",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R{1,}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "D1n"
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

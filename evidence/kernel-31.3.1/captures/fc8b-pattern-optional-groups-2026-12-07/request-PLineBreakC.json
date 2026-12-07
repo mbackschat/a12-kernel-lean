@@ -1,0 +1,110 @@
+{
+ "model": "PLineBreakC.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "r0",
+   "documentInline": {
+    "P": {
+     "DOpt": "a\r\r\nb",
+     "GOpt": "a\r\r\nb",
+     "GLazy": "a\r\r\nb",
+     "G01": "a\r\r\nb",
+     "G1": "a\r\r\nb",
+     "D01": "a\r\r\nb",
+     "GStar": "a\r\r\nb",
+     "GPlus": "a\r\r\nb",
+     "G02": "a\r\r\nb",
+     "G12": "a\r\r\nb",
+     "G1n": "a\r\r\nb",
+     "G0n": "a\r\r\nb",
+     "GStarL": "a\r\r\nb",
+     "G23": "a\r\r\nb",
+     "G2n": "a\r\r\nb",
+     "GGOpt": "a\r\r\nb",
+     "COpt": "a\r\r\nb",
+     "D1n": "a\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r1",
+   "documentInline": {
+    "P": {
+     "DOpt": "a\r\r\n\r\r\nb",
+     "GOpt": "a\r\r\n\r\r\nb",
+     "GLazy": "a\r\r\n\r\r\nb",
+     "G01": "a\r\r\n\r\r\nb",
+     "G1": "a\r\r\n\r\r\nb",
+     "D01": "a\r\r\n\r\r\nb",
+     "GStar": "a\r\r\n\r\r\nb",
+     "GPlus": "a\r\r\n\r\r\nb",
+     "G02": "a\r\r\n\r\r\nb",
+     "G12": "a\r\r\n\r\r\nb",
+     "G1n": "a\r\r\n\r\r\nb",
+     "G0n": "a\r\r\n\r\r\nb",
+     "GStarL": "a\r\r\n\r\r\nb",
+     "G23": "a\r\r\n\r\r\nb",
+     "G2n": "a\r\r\n\r\r\nb",
+     "GGOpt": "a\r\r\n\r\r\nb",
+     "COpt": "a\r\r\n\r\r\nb",
+     "D1n": "a\r\r\n\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r2",
+   "documentInline": {
+    "P": {
+     "DOpt": "a\nb",
+     "GOpt": "a\nb",
+     "GLazy": "a\nb",
+     "G01": "a\nb",
+     "G1": "a\nb",
+     "D01": "a\nb",
+     "GStar": "a\nb",
+     "GPlus": "a\nb",
+     "G02": "a\nb",
+     "G12": "a\nb",
+     "G1n": "a\nb",
+     "G0n": "a\nb",
+     "GStarL": "a\nb",
+     "G23": "a\nb",
+     "G2n": "a\nb",
+     "GGOpt": "a\nb",
+     "COpt": "a\nb",
+     "D1n": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "r3",
+   "documentInline": {
+    "P": {
+     "DOpt": "a\n\nb",
+     "GOpt": "a\n\nb",
+     "GLazy": "a\n\nb",
+     "G01": "a\n\nb",
+     "G1": "a\n\nb",
+     "D01": "a\n\nb",
+     "GStar": "a\n\nb",
+     "GPlus": "a\n\nb",
+     "G02": "a\n\nb",
+     "G12": "a\n\nb",
+     "G1n": "a\n\nb",
+     "G0n": "a\n\nb",
+     "GStarL": "a\n\nb",
+     "G23": "a\n\nb",
+     "G2n": "a\n\nb",
+     "GGOpt": "a\n\nb",
+     "COpt": "a\n\nb",
+     "D1n": "a\n\nb"
+    }
+   }
+  }
+ ]
+}
