@@ -1,0 +1,85 @@
+{
+ "model": "PLineBreakB.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "r0",
+   "documentInline": {
+    "P": {
+     "AltRep": "a\r\r\nb",
+     "OptRep": "a\r\r\nb",
+     "NestRep": "a\r\r\nb",
+     "Range": "a\r\r\nb",
+     "OneOut": "a\r\r\nb",
+     "StarIn": "a\r\r\nb",
+     "Look": "a\r\r\nb",
+     "LookIn": "a\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r1",
+   "documentInline": {
+    "P": {
+     "AltRep": "a\r\r\n\r\r\nb",
+     "OptRep": "a\r\r\n\r\r\nb",
+     "NestRep": "a\r\r\n\r\r\nb",
+     "Range": "a\r\r\n\r\r\nb",
+     "OneOut": "a\r\r\n\r\r\nb",
+     "StarIn": "a\r\r\n\r\r\nb",
+     "Look": "a\r\r\n\r\r\nb",
+     "LookIn": "a\r\r\n\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r2",
+   "documentInline": {
+    "P": {
+     "AltRep": "a\r\r\n\nb",
+     "OptRep": "a\r\r\n\nb",
+     "NestRep": "a\r\r\n\nb",
+     "Range": "a\r\r\n\nb",
+     "OneOut": "a\r\r\n\nb",
+     "StarIn": "a\r\r\n\nb",
+     "Look": "a\r\r\n\nb",
+     "LookIn": "a\r\r\n\nb"
+    }
+   }
+  },
+  {
+   "name": "r3",
+   "documentInline": {
+    "P": {
+     "AltRep": "a\n\nb",
+     "OptRep": "a\n\nb",
+     "NestRep": "a\n\nb",
+     "Range": "a\n\nb",
+     "OneOut": "a\n\nb",
+     "StarIn": "a\n\nb",
+     "Look": "a\n\nb",
+     "LookIn": "a\n\nb"
+    }
+   }
+  },
+  {
+   "name": "r4",
+   "documentInline": {
+    "P": {
+     "AltRep": "a\nb",
+     "OptRep": "a\nb",
+     "NestRep": "a\nb",
+     "Range": "a\nb",
+     "OneOut": "a\nb",
+     "StarIn": "a\nb",
+     "Look": "a\nb",
+     "LookIn": "a\nb"
+    }
+   }
+  }
+ ]
+}

@@ -152,9 +152,10 @@ inductive JavaPattern where
   | empty
   | dot
   | charClass (negated : Bool) (items : List JavaClassItem)
-  /-- `\R`, which Java runs as an atomic `CR LF` or one `\v` member: a CR LF pair is one break and is never
-  split. A pattern reads its value after CR LF becomes LF, so the pair reaches it only after a CR preceding
-  another CR LF. -/
+  /-- `\R`: a `CR LF` pair or one `\v` member. On a pair it may also end after the CR alone, when the rest of
+  the match needs the LF, except directly under a quantifier, whose iterations each take the pair whole (see
+  `repetition`). A pattern reads its value after CR LF becomes LF, so the pair reaches it only after a CR
+  preceding another CR LF. -/
   | lineBreak
   | anchor (anchor : JavaAnchor)
   /-- `(?=body)`, or `(?!body)` when negated: a zero-width test that `body` matches some prefix of the
@@ -190,13 +191,27 @@ start sets, so each round applies it only to the positions the previous round ad
 reached in a later round is never revisited, so no round rescans every reached position. A body that
 deduplicates its own ends, an alternation or a repetition, still allocates one position array per round, so
 an unbounded repetition of such a body takes time quadratic in the value's length (measured 2026-11-15:
-`(a|b)*` interpreted over 16k characters in 0.27 s); a lookahead over such a body inside a repetition does
+`(a|b)*` interpreted over 16k characters in 0.27 s), and so does a body holding a split-capable `\R` over a
+value holding a CR LF pair; a lookahead over such a body inside a repetition does
 too, since it runs its body afresh from each position. -/
 private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → List Nat → List Nat → List Nat
   | 0, _, reached, _ => reached
   | rounds + 1, seen, reached, frontier =>
       let (seen, fresh) := freshPositions seen (step frontier)
       if fresh.isEmpty then reached else closeUnder step rounds seen (fresh ++ reached) fresh
+
+/-- Whether the pattern is one `\R`, possibly inside non-capturing groups, which the reader closes as a
+sequence ending in `empty`. -/
+def isLineBreak : JavaPattern → Bool
+  | .lineBreak => true
+  | .seq first .empty => first.isLineBreak
+  | _ => false
+
+/-- The ends of one `\R` taking a `CR LF` pair whole, from each of `starts`. -/
+def lineBreakWhole (input : Array Char) (starts : List Nat) : List Nat :=
+  starts.filterMap fun i =>
+    if input[i]? == some '\r' && input[i + 1]? == some '\n' then some (i + 2)
+    else input[i]?.bind fun c => if JavaWhitespaceClass.vertical.contains c then some (i + 1) else none
 
 /-- The end positions reachable by matching the pattern from any of `starts` in `input` under the fixed
 `captures`, each once when `starts` holds each position once. -/
@@ -208,9 +223,11 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
       starts.filterMap fun i => input[i]?.bind fun c =>
         if JavaClassItem.anyContains items c != negated then some (i + 1) else none
   | .lineBreak, starts =>
-      starts.filterMap fun i =>
-        if input[i]? == some '\r' && input[i + 1]? == some '\n' then some (i + 2)
-        else input[i]?.bind fun c => if JavaWhitespaceClass.vertical.contains c then some (i + 1) else none
+      -- Only a pair adds an end, after its CR, which another start's end may repeat; a value without a pair
+      -- keeps the whole break's single pass.
+      let splits := starts.filter fun i => input[i]? == some '\r' && input[i + 1]? == some '\n'
+      if splits.isEmpty then lineBreakWhole input starts
+      else distinctPositions input.size (lineBreakWhole input starts ++ splits.map (· + 1))
   | .anchor a, starts => starts.filter (a.holds input)
   | .lookahead negated body, starts =>
       starts.filter fun i => (ends input captures body [i]).isEmpty == negated
@@ -218,7 +235,10 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
   | .alt left right, starts =>
       distinctPositions input.size (ends input captures left starts ++ ends input captures right starts)
   | .repetition body min max, starts =>
-      let step := ends input captures body
+      -- Kernel 31.3.1 never splits a pair under a quantifier applied directly to `\R`, even where a later
+      -- iteration or the rest of the pattern needs the LF, while a `\R` inside a larger quantified body
+      -- splits across iterations (the line-break capture's `(?:\R){2}` against `(?:\R|x){2}`).
+      let step := if body.isLineBreak then lineBreakWhole input else ends input captures body
       -- Below the minimum an iteration ending where it began exits the loop at once, so each round before
       -- the last mandatory one keeps only the iterations that consumed, running the body from each start
       -- alone to tell them apart. From the last mandatory round on, free iteration is exact: such an exit
@@ -226,7 +246,7 @@ private def closeUnder (step : List Nat → List Nat) : Nat → Array Bool → L
       -- reaches.
       let (frontier, exits) := (List.range (min - 1)).foldl (fun (frontier, exits) _ =>
           let (next, exits) := frontier.foldl (fun (next, exits) p =>
-            let reached := ends input captures body [p]
+            let reached := step [p]
             (reached.filter (p < ·) ++ next, if reached.contains p then p :: exits else exits)) ([], exits)
           (distinctPositions input.size next, exits)) (starts, [])
       let mandatory := if min = 0 then frontier else step frontier

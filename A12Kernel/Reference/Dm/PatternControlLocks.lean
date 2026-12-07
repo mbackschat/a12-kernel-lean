@@ -113,6 +113,24 @@ private def classes : Capture :=
 example : (fieldAgreement classes).map (fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 79) := by
   native_decide
 
+/-! The [line-break capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-line-breaks) runs `\R`
+bare, grouped, alternated, captured and inside lookahead, quantified directly and inside larger quantified
+bodies, over normalized values holding CR LF pairs that only a split `\R` can cross. -/
+private def lineBreaks : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-line-breaks-2026-12-07/PLineBreak.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-line-breaks-2026-12-07/request-PLineBreak.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-line-breaks-2026-12-07/artifact-PLineBreak.json" }
+
+private def lineBreaksQuantified : Capture :=
+  { model := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-line-breaks-2026-12-07/PLineBreakB.json"
+    request := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-line-breaks-2026-12-07/request-PLineBreakB.json"
+    artifact := include_str "../../../evidence/kernel-31.3.1/captures/fc8b-pattern-line-breaks-2026-12-07/artifact-PLineBreakB.json" }
+
+/-- Lean's field codes agree with the Kernel's on every filled cell of both line-break captures. -/
+example : ((fieldAgreement lineBreaks).map fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 72) ∧
+    ((fieldAgreement lineBreaksQuantified).map fun rs => (rs.all (·.2.1), (rs.map (·.2.2)).sum)) = some (true, 40) := by
+  native_decide
+
 /-! The [flag capture](../../../docs/sources/fc8b-pattern-probes.md#src-fc8b-pattern-flags) runs the inline
 flags `i`, `s`, `d`, `m` and `x`, whole, scoped and switched off, over ASCII-only case folding, the dot's
 terminator sets and comments ending at a terminator that stays a literal. -/

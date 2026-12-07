@@ -1,0 +1,285 @@
+{
+ "header": {
+  "id": "PLineBreak",
+  "modelType": "document",
+  "modelVersion": "29.8.0",
+  "locales": [
+   {
+    "code": "en_US"
+   }
+  ],
+  "labels": [],
+  "annotations": [],
+  "modelReferences": []
+ },
+ "content": {
+  "modelInfo": {
+   "name": "PLineBreak",
+   "variant": "cockpit",
+   "revision": "Arbeitsversion",
+   "immutable": false
+  },
+  "modelConfig": {
+   "decimalSeparator": ".",
+   "timeZone": "Europe/Berlin",
+   "conditionLanguage": {
+    "code": "en_US"
+   },
+   "fieldRefByShortNameAllowed": true
+  },
+  "modelRoot": {
+   "rootGroups": [
+    {
+     "type": "Group",
+     "id": "/P",
+     "name": "P",
+     "Group": {
+      "repeatability": 1,
+      "elements": [
+       {
+        "type": "Field",
+        "id": "/P/Split",
+        "name": "Split",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Split"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Rep",
+        "name": "Rep",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R{2}b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Rep"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/One",
+        "name": "One",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R{1}\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "One"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Opt",
+        "name": "Opt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R?\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Opt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Star",
+        "name": "Star",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R*\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Star"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Plus",
+        "name": "Plus",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R+\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Plus"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Grp",
+        "name": "Grp",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R)\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Grp"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GrpRep",
+        "name": "GrpRep",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R){2}b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GrpRep"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/GrpSeq",
+        "name": "GrpSeq",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R\\n){2}b",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "GrpSeq"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Alt",
+        "name": "Alt",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(?:\\R|x)\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Alt"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Cap",
+        "name": "Cap",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a(\\R)\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Cap"
+            }
+           ]
+          }
+         }
+        }
+       },
+       {
+        "type": "Field",
+        "id": "/P/Lazy",
+        "name": "Lazy",
+        "Field": {
+         "fieldType": {
+          "type": "StringType",
+          "StringType": {
+           "pattern": "a\\R??\\nb",
+           "lineBreaksPermitted": true,
+           "errorMessage": [
+            {
+             "locale": "en_US",
+             "text": "Lazy"
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

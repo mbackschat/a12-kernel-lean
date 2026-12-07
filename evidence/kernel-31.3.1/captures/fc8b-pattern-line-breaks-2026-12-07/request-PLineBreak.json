@@ -1,0 +1,124 @@
+{
+ "model": "PLineBreak.json",
+ "clock": "2026-11-14T23:30:00.700Z",
+ "locale": "en_US",
+ "observe": [
+  "validateFull"
+ ],
+ "rows": [
+  {
+   "name": "r0",
+   "documentInline": {
+    "P": {
+     "Split": "a\r\r\nb",
+     "Rep": "a\r\r\nb",
+     "One": "a\r\r\nb",
+     "Opt": "a\r\r\nb",
+     "Star": "a\r\r\nb",
+     "Plus": "a\r\r\nb",
+     "Grp": "a\r\r\nb",
+     "GrpRep": "a\r\r\nb",
+     "GrpSeq": "a\r\r\nb",
+     "Alt": "a\r\r\nb",
+     "Cap": "a\r\r\nb",
+     "Lazy": "a\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r1",
+   "documentInline": {
+    "P": {
+     "Split": "a\nb",
+     "Rep": "a\nb",
+     "One": "a\nb",
+     "Opt": "a\nb",
+     "Star": "a\nb",
+     "Plus": "a\nb",
+     "Grp": "a\nb",
+     "GrpRep": "a\nb",
+     "GrpSeq": "a\nb",
+     "Alt": "a\nb",
+     "Cap": "a\nb",
+     "Lazy": "a\nb"
+    }
+   }
+  },
+  {
+   "name": "r2",
+   "documentInline": {
+    "P": {
+     "Split": "a\n\nb",
+     "Rep": "a\n\nb",
+     "One": "a\n\nb",
+     "Opt": "a\n\nb",
+     "Star": "a\n\nb",
+     "Plus": "a\n\nb",
+     "Grp": "a\n\nb",
+     "GrpRep": "a\n\nb",
+     "GrpSeq": "a\n\nb",
+     "Alt": "a\n\nb",
+     "Cap": "a\n\nb",
+     "Lazy": "a\n\nb"
+    }
+   }
+  },
+  {
+   "name": "r3",
+   "documentInline": {
+    "P": {
+     "Split": "a\r\r\n\r\r\nb",
+     "Rep": "a\r\r\n\r\r\nb",
+     "One": "a\r\r\n\r\r\nb",
+     "Opt": "a\r\r\n\r\r\nb",
+     "Star": "a\r\r\n\r\r\nb",
+     "Plus": "a\r\r\n\r\r\nb",
+     "Grp": "a\r\r\n\r\r\nb",
+     "GrpRep": "a\r\r\n\r\r\nb",
+     "GrpSeq": "a\r\r\n\r\r\nb",
+     "Alt": "a\r\r\n\r\r\nb",
+     "Cap": "a\r\r\n\r\r\nb",
+     "Lazy": "a\r\r\n\r\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r4",
+   "documentInline": {
+    "P": {
+     "Split": "a\r\nb",
+     "Rep": "a\r\nb",
+     "One": "a\r\nb",
+     "Opt": "a\r\nb",
+     "Star": "a\r\nb",
+     "Plus": "a\r\nb",
+     "Grp": "a\r\nb",
+     "GrpRep": "a\r\nb",
+     "GrpSeq": "a\r\nb",
+     "Alt": "a\r\nb",
+     "Cap": "a\r\nb",
+     "Lazy": "a\r\nb"
+    }
+   }
+  },
+  {
+   "name": "r5",
+   "documentInline": {
+    "P": {
+     "Split": "a\r\n\nb",
+     "Rep": "a\r\n\nb",
+     "One": "a\r\n\nb",
+     "Opt": "a\r\n\nb",
+     "Star": "a\r\n\nb",
+     "Plus": "a\r\n\nb",
+     "Grp": "a\r\n\nb",
+     "GrpRep": "a\r\n\nb",
+     "GrpSeq": "a\r\n\nb",
+     "Alt": "a\r\n\nb",
+     "Cap": "a\r\n\nb",
+     "Lazy": "a\r\n\nb"
+    }
+   }
+  }
+ ]
+}
